@@ -1,0 +1,92 @@
+import type { Rails } from '../../generated/contracts';
+import { sumWords, wholeMa, type Rail } from '../../model/power';
+import type { RackPower } from '../model/rackPower';
+import { NameList } from './NameList';
+import { counted } from '../../model/counted.ts';
+
+const HINT = { over: ' · over the supply', near: ' · nearly full', fine: '' } as const;
+
+/** What the modules on the desk and the planned ones would add, in one sentence. */
+function Waiting({ power: { onDesk, planned, waiting, rails } }: { power: RackPower }) {
+  if (!waiting.count) return null;
+  const who = onDesk.count
+    ? `${counted(onDesk.count, 'module')} on the desk${planned.count ? ` and ${planned.count} planned` : ''}`
+    : counted(planned.count, 'planned module');
+  const known = rails.some(({ rail }) => waiting.rails[rail].known);
+  const sums = rails.flatMap(({ rail, name }) =>
+    waiting.rails[rail].ma ? [`${sumWords(waiting.rails[rail])} at ${name}`] : [],
+  );
+  return (
+    <p>
+      {who}
+      {known ? ` would add ${sums.join(' and ') || 'nothing that is known'}` : ''}
+      {waiting.missing.length > 0 && (
+        <>
+          {known ? '; no value yet for ' : ', with no value yet: '}
+          <NameList names={waiting.missing} />
+        </>
+      )}
+      .
+    </p>
+  );
+}
+
+/** What the rack takes from each rail, how much of the supply that is, and what nobody knows yet. */
+export function PowerFacts({
+  power,
+  supplies,
+  chosen,
+}: {
+  power: RackPower;
+  supplies: number;
+  /** The waiting module in view. */ chosen: { name: string; draw: Rails } | null;
+}) {
+  const { inRack, rails } = power,
+    supplied = rails.some(({ supplyMa }) => supplyMa !== undefined);
+  const added = (rail: Rail) => {
+    const ma = chosen?.draw[rail];
+    return chosen && ma !== 0 && ` · ${chosen.name} ${ma === undefined ? 'unknown' : `+${wholeMa(ma)}`}`;
+  };
+  return (
+    <section className="planning-power" data-testid="planning-power">
+      <h3 className="k-heading">Power</h3>
+      <ul className="planning-space">
+        {rails
+          .filter(({ sum, supplyMa }) => supplyMa !== undefined || sum.ma > 0)
+          .map(({ rail, name, sum, supplyMa, load }) => (
+            <li key={rail} data-load={load}>
+              <span>{name}</span>
+              <small>
+                {supplyMa === undefined
+                  ? sumWords(sum)
+                  : `${sumWords(sum).replace(/ mA$/, '')} of ${supplyMa} mA${sum.known && supplyMa ? `, ${Math.floor((sum.ma / supplyMa) * 100)} %` : ''}`}
+                {load && HINT[load]}
+                {added(rail)}
+              </small>
+              {supplyMa !== undefined && (
+                <meter
+                  min={0}
+                  max={supplyMa || 1}
+                  value={Math.min(sum.ma, supplyMa || 1)}
+                  aria-label={`${wholeMa(sum.ma)} of ${supplyMa} mA used on ${name}`}
+                />
+              )}
+            </li>
+          ))}
+      </ul>
+      <div className="planning-notes">
+        {inRack.missing.length > 0 && (
+          <p data-testid="power-missing">
+            {counted(inRack.missing.length, 'module')} in the rack {inRack.missing.length === 1 ? 'has' : 'have'} no
+            value yet: <NameList names={inRack.missing} />.
+          </p>
+        )}
+        {!supplied && <p>What the supplies give is not entered in Case settings.</p>}
+        {supplied && supplies > 1 && (
+          <p>These are sums for the whole case. How they split over its {supplies} supplies is not known.</p>
+        )}
+        <Waiting power={power} />
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,373 @@
+{
+  "id": "1010music/toolbox",
+  "manufacturer": "1010music",
+  "model": "Toolbox",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Touch screen sequencer for rhythms and notes that also generates LFOs, envelopes and other control voltages, with MIDI and clock sync. Discontinued.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/wp-content/uploads/2021/05/toolbox-by-1010-music-user-manual-v2-1-2.pdf",
+    "label": "Maker manual, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi-in",
+      "label": "MIDI In",
+      "xMm": 12.3,
+      "yMm": 79.51,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.13,
+      "yMm": 91.05,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-1",
+      "label": "CV 1",
+      "xMm": 12.21,
+      "yMm": 102.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-2",
+      "label": "CV 2",
+      "xMm": 12.3,
+      "yMm": 114.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-mod-in-1",
+      "label": "CV Mod In 1",
+      "xMm": 36.81,
+      "yMm": 79.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-mod-in-2",
+      "label": "CV Mod In 2",
+      "xMm": 36.81,
+      "yMm": 91.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-mod-in-3",
+      "label": "CV Mod In 3",
+      "xMm": 36.81,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-mod-in-4",
+      "label": "CV Mod In 4",
+      "xMm": 36.81,
+      "yMm": 114.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-1",
+      "label": "Gate Output 1",
+      "xMm": 51.63,
+      "yMm": 79.51,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-2",
+      "label": "Gate Output 2",
+      "xMm": 51.63,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-3",
+      "label": "Gate Output 3",
+      "xMm": 51.63,
+      "yMm": 102.84,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-4",
+      "label": "Gate Output 4",
+      "xMm": 51.63,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-5",
+      "label": "Gate Output 5",
+      "xMm": 66.37,
+      "yMm": 79.51,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-6",
+      "label": "Gate Output 6",
+      "xMm": 66.37,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-7",
+      "label": "Gate Output 7",
+      "xMm": 66.37,
+      "yMm": 102.84,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-output-8",
+      "label": "Gate Output 8",
+      "xMm": 66.37,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-1",
+      "label": "CV Output 1",
+      "xMm": 80.86,
+      "yMm": 79.51,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-2",
+      "label": "CV Output 2",
+      "xMm": 80.86,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-3",
+      "label": "CV Output 3",
+      "xMm": 80.86,
+      "yMm": 102.84,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-4",
+      "label": "CV Output 4",
+      "xMm": 80.86,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-5",
+      "label": "CV Output 5",
+      "xMm": 95.51,
+      "yMm": 79.51,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-6",
+      "label": "CV Output 6",
+      "xMm": 95.51,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-7",
+      "label": "CV Output 7",
+      "xMm": 95.51,
+      "yMm": 102.84,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv-output-8",
+      "label": "CV Output 8",
+      "xMm": 95.51,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midi-output-1",
+      "label": "MIDI Output 1",
+      "xMm": 119.77,
+      "yMm": 79.84,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midi-output-2",
+      "label": "MIDI Output 2",
+      "xMm": 119.77,
+      "yMm": 91.55,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midi-output-3",
+      "label": "MIDI Output 3",
+      "xMm": 119.77,
+      "yMm": 102.92,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midi-output-4",
+      "label": "MIDI Output 4",
+      "xMm": 119.77,
+      "yMm": 114.54,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.38,
+      "yMm": 17.1,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#161516",
+      "bezel": "#101114"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 119.77,
+      "yMm": 17.1,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#161516",
+      "bezel": "#101114"
+    },
+    {
+      "id": "top-left-knob",
+      "label": "Top left knob",
+      "xMm": 12.47,
+      "yMm": 36.72,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-left-knob",
+      "label": "Bottom left knob",
+      "xMm": 12.63,
+      "yMm": 59.88,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "top-right-knob",
+      "label": "Top right knob",
+      "xMm": 119.93,
+      "yMm": 36.81,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-right-knob",
+      "label": "Bottom right knob",
+      "xMm": 119.77,
+      "yMm": 60.05,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/toolbox-sequencer-function-generator-eurorack-module",
+      "label": "Product page: HP, discontinued, front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2021/05/toolbox-by-1010-music-user-manual-v2-1-2.pdf",
+      "label": "User manual 2.1.2: jack functions and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/1010-music-toolbox",
+      "label": "Dealer page, depth: Depth | 25"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 29.31,
+      "y": 11.71,
+      "width": 73.53,
+      "height": 56.18
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,159 @@
+import * as THREE from 'three';
+import { LIT } from '../../design/scene.ts';
+import type { Project } from '../../generated/contracts.ts';
+import type { LitScene } from '../../rack3d/attention.ts';
+import type { CameraPose, CameraRig } from '../../rack3d/cameraRig.ts';
+import { PANEL_SURFACE_Z } from '../../rack3d/hardwareParts.ts';
+import type { KeyPlace } from '../../rack3d/lighting.ts';
+import type { FollowingCables } from '../followingCables.ts';
+import type { MovableRack } from '../movableRack.ts';
+import type { Director, Layout } from '../motion/director.ts';
+import type { Pose } from '../motion/pose.ts';
+import { glide, type Timing } from '../motion/travel.ts';
+import type { FlatPlan } from './flatPlan.ts';
+
+/**
+ * The way between the rack in the room and the same rack as a flat plan. The rows fold out in front of the case while the
+ * camera steps far back and looks through an ever longer lens, until nothing is left of the perspective. At the end every
+ * panel lies exactly where the flat view draws it, so that can take over unseen.
+ */
+export type FlatPassage = {
+  /** Lays out the plan. Every module has to be where it belongs, and every cable has to hang. */
+  read(project: Project, plan: FlatPlan, caseBounds: THREE.Box3, cameFrom: CameraPose): void;
+  /** `progress` leads from the rack at 0 to the plan at 1. It takes the camera along. */
+  show(progress: number): void;
+  light(): LitScene;
+  keyLight(): KeyPlace;
+};
+
+/** The plan stands in front of the case and above the desk, so that nothing is in its way. */
+const STAGE = { ahead: 70, aboveDesk: 40 };
+/** From so far away, the height of a knob shifts nothing by more than a pixel. */
+const FAR_MM = 9000;
+const ROWS_SPREAD = 0.2;
+/** The light closes in on the plan from all around, in millimetres. */
+const WIDE = 5000,
+  LIT_DEPTH = 70,
+  LIT_EDGE = 24;
+const KEY = { across: -900, up: 900, ahead: 2300 };
+
+export function createFlatPassage({
+  rack,
+  cables,
+  director,
+  rig,
+  updateMatrices,
+}: {
+  rack: MovableRack;
+  cables: FollowingCables;
+  director: Director;
+  rig: CameraRig;
+  updateMatrices(): void;
+}): FlatPassage {
+  let layout: Layout = { modules: new Map() },
+    from: CameraPose | null = null,
+    to: CameraPose | null = null,
+    drawn = false,
+    halfHeight = 0;
+  const object = new THREE.Object3D(),
+    place = {
+      key: 'plan',
+      object,
+      center: new THREE.Vector3(),
+      half: new THREE.Vector3(WIDE, WIDE, WIDE),
+      light: 1,
+      soft: WIDE,
+    };
+  const lit = { room: 1, places: [place] },
+    key: KeyPlace = { from: new THREE.Vector3(), onto: new THREE.Vector3(), part: 0 };
+
+  return {
+    read(project, plan, caseBounds, cameFrom) {
+      const z = caseBounds.max.z + STAGE.ahead,
+        top = caseBounds.min.y + STAGE.aboveDesk + plan.bottom,
+        left = (caseBounds.min.x + caseBounds.max.x) / 2 - plan.middle.x;
+      const onPlan = (x: number, y: number, ahead = 0) => new THREE.Vector3(left + x, top - y, z + ahead);
+      const modules = new Map<string, Pose>(),
+        timing = new Map<string, Timing>(),
+        last = Math.max(1, plan.rows.length - 1);
+      plan.rows.forEach((ids, row) => {
+        for (const id of ids)
+          timing.set(id, { start: (ROWS_SPREAD * row) / last, end: 1 - ROWS_SPREAD * (1 - row / last) });
+      });
+      for (const [id, { x, y, width, height }] of plan.modules)
+        modules.set(id, {
+          position: onPlan(x + width / 2, y + height / 2),
+          quaternion: new THREE.Quaternion(),
+          scale: 1,
+        });
+      layout = { modules, timing };
+      cables.read(project);
+      for (const cable of cables.all()) {
+        const line = plan.cables.get(cable.id),
+          depth = cable.jacks.map(({ position: { z: seat } }) => seat);
+        // Plugs keep their height over the panel, and the cable stays above everything it crosses.
+        cables.shape(
+          cable.id,
+          line
+            ? line.map(({ x, y }, index) => {
+                const t = index / (line.length - 1);
+                return onPlan(x, y, depth[0]! * (1 - t) + depth[1]! * t + 18 + 34 * Math.sin(Math.PI * t));
+              })
+            : null,
+        );
+      }
+      from = cameFrom;
+      const { seen } = plan;
+      to = {
+        target: onPlan(seen.middle.x, seen.middle.y, PANEL_SURFACE_Z),
+        yaw: 0,
+        pitch: 0,
+        distance: FAR_MM,
+        fov: THREE.MathUtils.radToDeg(2 * Math.atan(seen.height / 2 / FAR_MM)),
+      };
+      key.onto.copy(onPlan(plan.middle.x, plan.middle.y));
+      key.from.copy(key.onto).add(new THREE.Vector3(KEY.across, KEY.up, KEY.ahead));
+      place.center.copy(key.onto);
+      halfHeight = plan.bottom / 2;
+    },
+    show(progress) {
+      if (progress > 0 && !director.busy()) director.show('takeover', layout, false);
+      director.hold('takeover', progress);
+      director.step(0);
+      updateMatrices();
+      const part = glide(progress);
+      lit.room = 1 - part;
+      place.light = 1 + (LIT.signals - 1) * part;
+      place.half.set(WIDE, WIDE + (halfHeight - WIDE) * part, WIDE + (LIT_DEPTH - WIDE) * part);
+      place.soft = WIDE + (LIT_EDGE - WIDE) * part;
+      key.part = part;
+      if (from && to) rig.setPose(progress >= 1 ? to : progress <= 0 ? from : throughLens(from, to, part));
+      if (progress <= 0) {
+        if (drawn) cables.rest();
+        drawn = false;
+        return;
+      }
+      drawn = true;
+      for (const cable of cables.all()) cables.draw(cable, part);
+    },
+    light: () => lit,
+    keyLight: () => key,
+  };
+}
+
+const target = new THREE.Vector3(),
+  mix = (a: number, b: number, part: number) => a + (b - a) * part;
+
+/** Between two views, by how much of the world they show and how long their lenses are. What is looked at keeps its size. */
+function throughLens(from: CameraPose, to: CameraPose, part: number): CameraPose {
+  const lens = (pose: CameraPose) => Math.log(Math.tan(THREE.MathUtils.degToRad(pose.fov / 2))),
+    shown = (pose: CameraPose) => lens(pose) + Math.log(pose.distance);
+  const tan = Math.exp(mix(lens(from), lens(to), part));
+  return {
+    target: target.lerpVectors(from.target, to.target, part),
+    yaw: mix(from.yaw - Math.round(from.yaw / (2 * Math.PI)) * 2 * Math.PI, to.yaw, part),
+    pitch: mix(from.pitch, to.pitch, part),
+    distance: Math.exp(mix(shown(from), shown(to), part)) / tan,
+    fov: THREE.MathUtils.radToDeg(2 * Math.atan(tan)),
+  };
+}

@@ -1,0 +1,207 @@
+{
+  "id": "make-noise/wogglebug",
+  "manufacturer": "Make Noise",
+  "model": "Wogglebug",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Random voltage source with its own clock, providing sample and hold, smooth and wobbling control voltages, random gates and noisy audio oscillator outputs.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/wogglebug/wogglebug-manual.pdf",
+    "label": "Maker manual, power: requiring 50mA of +12VDC and 40mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "smoothVco",
+      "label": "Smooth VCO Out",
+      "xMm": 11.32,
+      "yMm": 15.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ringMod",
+      "label": "Ring-Mod Out",
+      "xMm": 25.98,
+      "yMm": 15.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "woggleVco",
+      "label": "Woggle VCO Out",
+      "xMm": 40.47,
+      "yMm": 14.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "egoIn",
+      "label": "External In",
+      "xMm": 6.97,
+      "yMm": 33.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "stepped",
+      "label": "Stepped Out",
+      "xMm": 43.67,
+      "yMm": 33.28,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "influence",
+      "label": "Influence In",
+      "xMm": 6.97,
+      "yMm": 45.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "smoothCv",
+      "label": "Smooth CV Out",
+      "xMm": 44.08,
+      "yMm": 48.33,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "woggleCv",
+      "label": "Woggle CV Out",
+      "xMm": 44.03,
+      "yMm": 62.88,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "speedCv",
+      "label": "Speed CV",
+      "xMm": 6.88,
+      "yMm": 80.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "burst",
+      "label": "Burst Out",
+      "xMm": 44.03,
+      "yMm": 76.97,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "extClk",
+      "label": "Ext. Clock In",
+      "xMm": 6.28,
+      "yMm": 92.12,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "intClk",
+      "label": "Int. Clock Out",
+      "xMm": 44.38,
+      "yMm": 90.03,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "egoId",
+      "label": "Ego/Id Balance",
+      "xMm": 25.67,
+      "yMm": 34.03,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "woggle",
+      "label": "Woggle",
+      "xMm": 25.92,
+      "yMm": 55.88,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 12,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "speedAtt",
+      "label": "Speed CV Att.",
+      "xMm": 25.33,
+      "yMm": 80.32,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "speed",
+      "label": "Speed/Chaos",
+      "xMm": 25.58,
+      "yMm": 105.62,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 12,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "disturb",
+      "label": "Disturb",
+      "xMm": 7.22,
+      "yMm": 111.88,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "color": "#16161a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/wogglebug/",
+      "label": "Make Noise product page: HP, depth, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/wogglebug/wogglebug-manual.pdf",
+      "label": "Make Noise manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

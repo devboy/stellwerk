@@ -1,0 +1,127 @@
+# Drawing a faceplate
+
+Stellwerk draws its own module faces. A face is made from two things: what the library knows about the module
+(`data/library/<maker>/<model>/module.json`) and a short description of what is printed on it
+(`tools/faceplates/modules/<name>.json`). The build draws every face; a module without a description gets a plain one
+with its parts named, so nothing has to be drawn for a new module to work.
+
+```sh
+npm --prefix web ci                                                   # once
+node tools/faceplates/draw.mjs /tmp/faces <maker>/<model>             # draw one and list what is wrong
+```
+
+It writes a PNG and an SVG and reports lettering that touches lettering, a part, a line, a frame or a screw, jacks and
+controls without a name, and rules that fit nothing. A face is done when it says "no overlapping or missing labels" and
+you have looked at it.
+
+| option | what |
+| --- | --- |
+| `--parts` | lists ids, shapes, positions and sizes of jacks and controls: start here |
+| `--photos dir` | puts your own photograph beside the drawing, from the folder of your Stellwerk data |
+| `--grid` | a 5 mm grid over that comparison |
+| `--zoom x,y,w,h` | that region of both, large, with a 1 mm grid: measure here |
+| `--all`, `--set`, `--overview file` | faces without a description, all side by side, a small sheet of many |
+
+## What may be drawn
+
+- Facts: size, position, kind and colour of parts, what labels say, which parts belong together.
+- Nothing is traced or vectorised, and no piece of a photograph goes into a file. A photograph is only looked at.
+- No logo, no lettering that imitates a maker's, no copied illustration or ornament. Names are set in plain type.
+- What may follow the original: lines that show a function, frames that group, plain technical signs (arrows, wave
+  shapes, ticks, scales), colours, and where labels and parts are.
+- What may not: anything drawn for its own sake or with an individual form, such as sunbursts, spirals, groups of dots,
+  shaped title badges, drawn letterforms or unusual key outlines. Put an ornament of ours at other places and in other
+  shapes, or leave it out. Plain is fine.
+
+## Parts belong to the library
+
+What a part is, how large it is and what colour it has goes into `module.json`, because the 3D view builds its bodies
+from the same fields. A colour that differs between faceplates goes into that variant.
+
+| field | on | meaning |
+| --- | --- | --- |
+| `diameterMm` | jack, control | size as seen on the panel (nut, knob, button, toggle nut); for a fader, the slot width |
+| `color`, `bodyColor` | | cap or coloured collar; grip of a knob |
+| `capFinish`, `bodyFinish` | knob | `metal` or `plastic` |
+| `grip`, `flutes` | knob, fader | `knurled`, `fluted`, `scalloped`, `smooth`, `beak`, `faceted`; `ball` for an oval fader cap |
+| `mark`, `markColor`, `faceShare` | knob | pointer: `line`, `dot`, `tab`, `lug`, `none`; share of the radius the face takes |
+| `skirt` | knob | `{ color, ink, knob }`: a numbered dial under a smaller knob |
+| `keycap`, `bezel` | button | `{ widthMm, heightMm, oval, dish }`; rim colour |
+| `collar` | toggle | ring under the lever |
+| `nut`, `turnDeg`, `socket` | jack | `hex` nut and its turn; `din` socket |
+| `capWidthMm`, `capLengthMm`, `axis`, `angleDeg` | slot, lever | cap size and direction of travel |
+
+Positions, ids, jack names and settings are the library's too. Never move a part in a description.
+
+## The description
+
+One file per layout, named after the module. All lengths in millimetres from the top left corner.
+
+```jsonc
+{
+  "variants": { "<maker>/<model>": { "panel": "#…", "ink": "#…", "finish": "brushed", "myRole": "#…" } },
+  "maker": "…", "name": "…",        // only if the panel prints something else than the library says
+  "title": { "at": [x, y], "cap": 3.4, "length": 22, "align": "start" },
+  "sign":  { "at": [x, y], "cap": 2 },          // the maker's name, where the panel has its logo
+  "screwStyle": "hole",                          // default "slot"
+  "type": { "all": { "weight": 700 } },          // weight 200–900, "width", "track"
+  "parts": [ … ], "leds": [ … ], "print": [ … ], "motifs": [ … ]
+}
+```
+
+**Colours.** Every colour in `parts`, `leds`, `print` and `motifs` is written `"$role"` and defined in the palette under
+`variants`, so that a black and a silver faceplate share one layout: add an entry named `<maker>/<model>/<variant>` with
+the same roles. `panel` and `ink` are required. Take the panel as light as it is (bright aluminium is about `#dcdde0` to
+`#e6e6e6`).
+
+**Finish.** `brushed`, `anodised`, `powder` or `satin`. The material lies under the print; do not draw grain yourself.
+
+### parts: how parts are named
+
+`{ "match": "vca*Level", … }`; `match` is an id, a glob, a list, or `shape:glob` (`jack:*`, `knob:pitch`, needed when a
+jack and a control share an id). Later rules override earlier ones. In `label`, `*` is what the glob's `*` matched.
+
+| key | meaning |
+| --- | --- |
+| `label`, `at`, `gap` | name; `below` (default), `above`, `left`, `right`; distance from the part |
+| `labelCap`, `labelLength`, `labelColor`, `labelStyle`, `labelLead` | as for text |
+| `unnamed` | `true` only if the panel prints no name there |
+
+### leds
+
+`{ "x", "y", "d", "color", "lit" }`.
+
+### print
+
+Text: `{ "text": "LEVEL", "at": [x,y] | "partId" | ["partId",dx,dy], "cap", "length" }`, or with `"side"` of a part.
+Also `color`, `align` (`start`, `middle`, `end`), `style` (`title`, `heading`, `label`, `small`), `weight`, `lead` (a sign
+in front, such as `"down"`), `badge` (`{ fill, shape: box|pill|circle, width, height, r }`), `rotate` (degrees clockwise;
+-90 reads upward), `slant`, `over` (on top of the parts, for lettering on keys). `text` may be a list of lines. Always
+give `cap` (height of a capital) and `length`: the font's width follows the length.
+
+| mark | form |
+| --- | --- |
+| line | `{ "line": [p, p, …], "radius", "dash": "dashed\|dotted", "weight": "hair\|rule\|frame\|heavy", "arrow": "end\|start\|both" }` |
+| curve | `{ "curve": [p, c1, c2, p], "arrow" }` |
+| shape | `{ "shape": [p, …], "fill", "radius", "color", "opacity", "speckle" }`: a filled area |
+| box | `{ "box": [x,y,w,h], "fill", "radius", "free": true }` or `{ "around": [ids], "padX", "padTop", "padBottom" }` |
+| ring, arc | `{ "ring": p, "r", "fill" }`, `{ "arc": p, "r", "from", "to", "dots", "arrow" }` (degrees clockwise from 12) |
+| dial | `{ "dial": p, "r", "count", "length", "every", "from", "to", "numbers", "cap" }`: ticks around a knob |
+| scale | `{ "scale": "faderId", "side": "left\|right", "count", "offset", "length", "every", "numbers", "cap" }` |
+| icon | `{ "icon": name, "at": p, "size" }`: `saw ramp tri square pulse sine steps random exp lin glide down up left right peaks:LH` |
+| dot | `{ "dot": p, "r" }` |
+
+Points may also be `{ "x": "partA", "y": "partB" }`. Repeat marks per channel with
+`{ "each": "cv*", "marks": [ … "vca*Level" … ] }` (`*` is what matched, `"@"` the matched part itself).
+
+### motifs: our own ornament
+
+The files in `tools/faceplates/motifs/` are the ornaments there are, each described at its top. A new one is a new file
+with a default export `(plate, params, keepouts) => svg`, deterministic.
+
+`tools/faceplates/modules/quad-vca.json` is a plain panel to start from; `100-grit.json` one with ornament.
+
+## Keep the set consistent
+
+No own line weights, fonts, shadows or materials. Check that the face is recognisable without reading its name, that
+panel and parts are as light or dark as the real ones, and that every label is there and about as large as on the panel.

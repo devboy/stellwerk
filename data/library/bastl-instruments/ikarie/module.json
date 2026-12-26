@@ -1,0 +1,244 @@
+{
+  "id": "bastl-instruments/ikarie",
+  "manufacturer": "Bastl Instruments",
+  "model": "Ikarie",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Resonant filter working in stereo or as two peaks, with a built-in envelope follower and VCA, suited to feedback patching. Made with Casper.",
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 95,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/ikarie",
+    "label": "Maker page, power: power consumption: +12V: 100mA, -12V: 95mA"
+  },
+  "ports": [
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 35.57,
+      "yMm": 33.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "stereoCv",
+      "label": "Stereo CV",
+      "xMm": 4.99,
+      "yMm": 54.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "resCv",
+      "label": "Resonance CV",
+      "xMm": 4.99,
+      "yMm": 70.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "lIn",
+      "label": "L IN",
+      "xMm": 4.74,
+      "yMm": 101.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "rIn",
+      "label": "R IN",
+      "xMm": 15.13,
+      "yMm": 101.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "voct",
+      "label": "V/OCT",
+      "xMm": 25.35,
+      "yMm": 101.21,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "modIn",
+      "label": "MOD In",
+      "xMm": 35.65,
+      "yMm": 101.21,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "lOut",
+      "label": "L OUT (MONO)",
+      "xMm": 4.74,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "rOut",
+      "label": "R OUT",
+      "xMm": 15.13,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "beyond",
+      "label": "BEYOND",
+      "xMm": 25.35,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "follow",
+      "label": "FOLLOW Out",
+      "xMm": 35.65,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 20.12,
+      "yMm": 14.26,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "stereo",
+      "label": "STEREO",
+      "xMm": 9.49,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "stereoMode",
+      "label": "PAN / SPREAD",
+      "xMm": 18.56,
+      "yMm": 42.94,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PAN",
+        "SPREAD"
+      ],
+      "default": "PAN",
+      "diameterMm": 5.4,
+      "angleDeg": 48
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 24,
+      "yMm": 54,
+      "kind": "fader",
+      "default": 6.9,
+      "diameterMm": 2,
+      "travelMm": 28,
+      "angleDeg": 49,
+      "capWidthMm": 5.2,
+      "capLengthMm": 6.4,
+      "color": "#17181a"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 30.66,
+      "yMm": 71.38,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 9.65,
+      "yMm": 85.48,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "followSpeed",
+      "label": "FOLLOW Speed",
+      "xMm": 30.58,
+      "yMm": 89.74,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLOW",
+        "MID",
+        "FAST"
+      ],
+      "default": "MID",
+      "diameterMm": 5.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "voctTrim",
+      "label": "V/OCT Trim",
+      "xMm": 20.28,
+      "yMm": 92.93,
+      "kind": "knob",
+      "diameterMm": 2.6,
+      "color": "#77784f",
+      "bodyColor": "#77784f",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/ikarie",
+      "label": "Maker product page: identity, HP, front photo"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-ikarie-web.pdf",
+      "label": "Maker manual: names, directions, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,317 @@
+{
+  "id": "weston-precision-audio/hv1-hybrid-oscillator",
+  "manufacturer": "Weston Precision Audio",
+  "model": "HV1 Hybrid Oscillator",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Hybrid VCO with an analog triangle core, digital phase shifting and wavetables from an SD card, shown on an OLED display.",
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/hv1manual_r03.pdf",
+    "label": "Maker manual, power: Power consumption: +12V: 125mA -12V: 45mA"
+  },
+  "ports": [
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 6.8,
+      "yMm": 38.8,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 6.8,
+      "yMm": 52.9,
+      "direction": "in",
+      "signal": "sync"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 6.8,
+      "yMm": 67.1,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "voct",
+      "label": "V/OCT",
+      "xMm": 6.8,
+      "yMm": 81.05,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "coreSaw",
+      "label": "Saw (Analog Core)",
+      "xMm": 6.75,
+      "yMm": 97.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "corePulse",
+      "label": "Pulse (Analog Core)",
+      "xMm": 19.5,
+      "yMm": 97.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "coreSine",
+      "label": "Sine (Analog Core)",
+      "xMm": 6.75,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "coreTri",
+      "label": "Triangle (Analog Core)",
+      "xMm": 19.5,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "shiftSaw",
+      "label": "Saw (Digital Phase Shifter)",
+      "xMm": 36.75,
+      "yMm": 97.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "shiftPulse",
+      "label": "Pulse (Digital Phase Shifter)",
+      "xMm": 49.2,
+      "yMm": 97.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "shiftSine",
+      "label": "Sine (Digital Phase Shifter)",
+      "xMm": 36.75,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "shiftTri",
+      "label": "Triangle (Digital Phase Shifter)",
+      "xMm": 49.2,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "auxCv",
+      "label": "Aux CV",
+      "xMm": 61.7,
+      "yMm": 96.95,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-5 V"
+    },
+    {
+      "id": "linPm",
+      "label": "Lin PM",
+      "xMm": 74.4,
+      "yMm": 96.95,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "wt",
+      "label": "WT",
+      "xMm": 61.75,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 74.3,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "CV"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 15,
+      "yMm": 19,
+      "kind": "encoder",
+      "diameterMm": 16.29,
+      "color": "#1a1b1d",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "tuneMenu",
+      "label": "Tune/Menu",
+      "xMm": 36.25,
+      "yMm": 14,
+      "kind": "button",
+      "diameterMm": 4.78,
+      "color": "#8fa6e8",
+      "bezel": "#d9dbe0"
+    },
+    {
+      "id": "left",
+      "label": "Left",
+      "xMm": 36.35,
+      "yMm": 23.3,
+      "kind": "button",
+      "diameterMm": 4.78,
+      "color": "#17181a",
+      "bezel": "#eda41c"
+    },
+    {
+      "id": "up",
+      "label": "+ / Up",
+      "xMm": 73.7,
+      "yMm": 13.95,
+      "kind": "button",
+      "diameterMm": 4.78,
+      "color": "#17181a",
+      "bezel": "#eda41c"
+    },
+    {
+      "id": "right",
+      "label": "Right",
+      "xMm": 73.7,
+      "yMm": 23.1,
+      "kind": "button",
+      "diameterMm": 4.78,
+      "color": "#17181a",
+      "bezel": "#eda41c"
+    },
+    {
+      "id": "down",
+      "label": "- / Down",
+      "xMm": 73.65,
+      "yMm": 32.05,
+      "kind": "button",
+      "diameterMm": 4.78,
+      "color": "#17181a",
+      "bezel": "#eda41c"
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM",
+      "xMm": 22.65,
+      "yMm": 49.3,
+      "kind": "knob",
+      "diameterMm": 13.68,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "phaseAngle",
+      "label": "Phase Angle",
+      "xMm": 47,
+      "yMm": 49.35,
+      "kind": "knob",
+      "diameterMm": 12.16,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "pmCv",
+      "label": "PM CV",
+      "xMm": 70.15,
+      "yMm": 49.3,
+      "kind": "knob",
+      "diameterMm": 12.16,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 22.3,
+      "yMm": 76.5,
+      "kind": "knob",
+      "diameterMm": 12.16,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "wtMorph",
+      "label": "WT Morph",
+      "xMm": 47.3,
+      "yMm": 76.1,
+      "kind": "knob",
+      "diameterMm": 13.14,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV",
+      "xMm": 70,
+      "yMm": 76.05,
+      "kind": "knob",
+      "diameterMm": 13.14,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/hv1.html",
+      "label": "Weston Precision Audio product page: name, HP, depth, features"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/hv1manual_r03.pdf",
+      "label": "HV1 user manual rev 03: controls, jacks, signals, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 42.8,
+      "y": 16.25,
+      "width": 24.5,
+      "height": 13.7
+    }
+  ]
+}

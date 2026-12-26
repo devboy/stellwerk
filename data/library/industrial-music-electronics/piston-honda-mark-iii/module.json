@@ -1,0 +1,447 @@
+{
+  "id": "industrial-music-electronics/piston-honda-mark-iii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Piston Honda Mark III",
+  "variant": "",
+  "hp": 17,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Dual digital wavetable oscillator that morphs through 512 waveforms along three axes under voltage control, with unison, frequency modulation, waveshaping input and presets.",
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.thomannmusic.com/industrial_music_electronics_piston_honda_mkiii.htm",
+    "label": "Dealer page, power: Power requirement: 105 mA (+12 V) / 35 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "syncA",
+      "label": "OSC A Sync",
+      "xMm": 6.31,
+      "yMm": 36.63,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "0–5 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "voctA",
+      "label": "OSC A 1V/Oct",
+      "xMm": 6.23,
+      "yMm": 47.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0–8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvA",
+      "label": "OSC A CV",
+      "xMm": 17.46,
+      "yMm": 47.2,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fmA",
+      "label": "OSC A FM/Ext In",
+      "xMm": 28.6,
+      "yMm": 47.45,
+      "direction": "in",
+      "signal": "audio",
+      "voltage": "AC 10 Vpp",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "syncB",
+      "label": "OSC B Sync",
+      "xMm": 5.98,
+      "yMm": 84.65,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "0–5 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "voctB",
+      "label": "OSC B 1V/Oct",
+      "xMm": 7.05,
+      "yMm": 95.64,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0–8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvB",
+      "label": "OSC B CV",
+      "xMm": 18.19,
+      "yMm": 95.39,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fmB",
+      "label": "OSC B FM/Ext In",
+      "xMm": 29.01,
+      "yMm": 95.64,
+      "direction": "in",
+      "signal": "audio",
+      "voltage": "AC 10 Vpp",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvPreset",
+      "label": "Preset CV",
+      "xMm": 52.86,
+      "yMm": 34.09,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvX",
+      "label": "X Waveform CV",
+      "xMm": 52.69,
+      "yMm": 109.81,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvY",
+      "label": "Y Waveform CV",
+      "xMm": 64.58,
+      "yMm": 109.81,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvZ",
+      "label": "Z Waveform CV",
+      "xMm": 76.05,
+      "yMm": 109.73,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outA",
+      "label": "Output A",
+      "xMm": 7.29,
+      "yMm": 109.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outMix",
+      "label": "Mix Output",
+      "xMm": 18.44,
+      "yMm": 109.89,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outB",
+      "label": "Output B",
+      "xMm": 29.01,
+      "yMm": 109.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqA",
+      "label": "OSC A Frequency (large knob)",
+      "xMm": 12.37,
+      "yMm": 18.19,
+      "kind": "knob",
+      "diameterMm": 18.43,
+      "color": "#dc624a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "markColor": "#dc624a"
+    },
+    {
+      "id": "fineA",
+      "label": "OSC A Frequency (small knob)",
+      "xMm": 31.92,
+      "yMm": 18.58,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "attA",
+      "label": "OSC A CV Attenuverter",
+      "xMm": 34.29,
+      "yMm": 33.61,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmDepthA",
+      "label": "OSC A FM Amount",
+      "xMm": 40.76,
+      "yMm": 47.96,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modeA",
+      "label": "OSC A Mode",
+      "xMm": 21.4,
+      "yMm": 35.19,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#97989d"
+    },
+    {
+      "id": "selectA",
+      "label": "OSC A Select",
+      "xMm": 44.18,
+      "yMm": 35.94,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#ff8a8e"
+    },
+    {
+      "id": "freqB",
+      "label": "OSC B Frequency (large knob)",
+      "xMm": 10.24,
+      "yMm": 66.46,
+      "kind": "knob",
+      "diameterMm": 18.43,
+      "color": "#dc624a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "markColor": "#dc624a"
+    },
+    {
+      "id": "fineB",
+      "label": "OSC B Frequency (small knob)",
+      "xMm": 29.97,
+      "yMm": 66.49,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "attB",
+      "label": "OSC B CV Attenuverter",
+      "xMm": 19.94,
+      "yMm": 81.62,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmDepthB",
+      "label": "OSC B FM Amount",
+      "xMm": 32.73,
+      "yMm": 81.62,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modeB",
+      "label": "OSC B Mode",
+      "xMm": 41.28,
+      "yMm": 72.1,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#b4939a"
+    },
+    {
+      "id": "selectB",
+      "label": "OSC B Select",
+      "xMm": 49.31,
+      "yMm": 72.1,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#ff8a8e"
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "xMm": 45.23,
+      "yMm": 64.53,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#ff8a8e"
+    },
+    {
+      "id": "preset",
+      "label": "Preset",
+      "xMm": 47.73,
+      "yMm": 20.55,
+      "kind": "button",
+      "diameterMm": 6.91,
+      "color": "#b4939a"
+    },
+    {
+      "id": "presetCv",
+      "label": "Preset CV Attenuator",
+      "xMm": 63.8,
+      "yMm": 35.54,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "Preset/Edit Encoder",
+      "xMm": 77.09,
+      "yMm": 35.28,
+      "kind": "encoder",
+      "diameterMm": 13.36,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "sliderX",
+      "label": "X Waveform",
+      "xMm": 57.86,
+      "yMm": 65.76,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 3.1,
+      "travelMm": 36.8,
+      "capWidthMm": 2.6,
+      "capLengthMm": 7
+    },
+    {
+      "id": "attX",
+      "label": "X Waveform CV Attenuverter",
+      "xMm": 50.38,
+      "yMm": 94.15,
+      "kind": "knob",
+      "diameterMm": 11.29,
+      "color": "#dc624a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "sliderY",
+      "label": "Y Waveform",
+      "xMm": 68.51,
+      "yMm": 65.76,
+      "kind": "fader",
+      "default": 5.9,
+      "diameterMm": 3.1,
+      "travelMm": 36.8,
+      "capWidthMm": 2.6,
+      "capLengthMm": 7
+    },
+    {
+      "id": "attY",
+      "label": "Y Waveform CV Attenuverter",
+      "xMm": 64.47,
+      "yMm": 94.03,
+      "kind": "knob",
+      "diameterMm": 11.29,
+      "color": "#dc624a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "sliderZ",
+      "label": "Z Waveform",
+      "xMm": 79.16,
+      "yMm": 65.76,
+      "kind": "fader",
+      "default": 5.6,
+      "diameterMm": 3.1,
+      "travelMm": 36.8,
+      "capWidthMm": 2.6,
+      "capLengthMm": 7
+    },
+    {
+      "id": "attZ",
+      "label": "Z Waveform CV Attenuverter",
+      "xMm": 79.42,
+      "yMm": 94.15,
+      "kind": "knob",
+      "diameterMm": 11.29,
+      "color": "#dc624a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/piston-honda-mark-iii/",
+      "label": "Industrial Music Electronics product page"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/piston-honda-mark-iii/phmk3manual11.pdf",
+      "label": "Operations manual, firmware 1.1: names and jack functions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/industrial-music-electronics-piston-honda-mark-iii",
+      "label": "SchneidersLaden listing: 17 HP, 40 mm depth"
+    },
+    {
+      "url": "https://www.thomannmusic.com/industrial_music_electronics_piston_honda_mkiii.htm",
+      "label": "Dealer page, power: Power requirement: 105 mA (+12 V) / 35 mA (-12 V)"
+    }
+  ],
+  "screens": [
+    {
+      "x": 52.9,
+      "y": 15.4,
+      "width": 27.2,
+      "height": 9.8
+    }
+  ]
+}

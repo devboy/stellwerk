@@ -1,0 +1,115 @@
+{
+  "id": "shakmat/sumdif",
+  "manufacturer": "Shakmat",
+  "model": "SumDif",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two adder and subtractor sections that output the sum and difference of two signals; useful for CV maths, mixing, inverting and mid/side processing.",
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/sd/SD-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 15 mA @ +12V 15 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 4.55,
+      "yMm": 17.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 5.05,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aPlusB",
+      "label": "A+B",
+      "xMm": 5.05,
+      "yMm": 42.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aMinusB",
+      "label": "A-B",
+      "xMm": 5.05,
+      "yMm": 54.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "xMm": 5.05,
+      "yMm": 72.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "xMm": 5.05,
+      "yMm": 84.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cPlusD",
+      "label": "C+D",
+      "xMm": 5.05,
+      "yMm": 97.95,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cMinusD",
+      "label": "C-D",
+      "xMm": 5.05,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/sumdif/",
+      "label": "Shakmat product page: name, width, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/sd/SD-User_Manual.pdf",
+      "label": "Shakmat user manual: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 2.4,
+      "y": 3
+    },
+    {
+      "x": 2.4,
+      "y": 125.5
+    }
+  ]
+}

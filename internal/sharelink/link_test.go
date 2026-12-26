@@ -1,0 +1,200 @@
+package sharelink_test
+
+import (
+	"bytes"
+	"compress/flate"
+	"encoding/base64"
+	"errors"
+	"strings"
+	"testing"
+
+	"github.com/devboy/stellwerk/data"
+	"github.com/devboy/stellwerk/internal/library"
+	"github.com/devboy/stellwerk/internal/project"
+	"github.com/devboy/stellwerk/internal/sharelink"
+)
+
+func module(id string, ports ...string) project.Definition {
+	low, high := 0.0, 10.0
+	d := project.Definition{ID: id, Manufacturer: "Maker", Model: strings.TrimPrefix(id, "maker/"), HP: 8, PanelHeightMM: 128.5, Ports: []project.Port{}, Sources: []project.Source{},
+		Controls: []project.Control{{ID: "gain", Label: "Gain", Kind: "knob", XMM: 10, YMM: 30, Min: &low, Max: &high}}}
+	for i, port := range ports {
+		d.Ports = append(d.Ports, project.Port{ID: port, Label: strings.ToUpper(port), XMM: 5, YMM: 90 + float64(i)*10, Direction: "unknown"})
+	}
+	return d
+}
+
+func rack() project.Project {
+	p := project.Blank()
+	p.Name = "Night Shift"
+	p.Definitions = []project.Definition{module("maker/osc", "out"), module("maker/mine", "in", "out"), module("maker/unused", "in")}
+	p.Instances = []project.Instance{
+		{ID: "a", DefinitionID: "maker/osc", Variant: "black", Status: "owned", Values: map[string]any{"gain": 7.5}, Notes: "bought used", Settings: map[string]any{"mode": "fm"}},
+		{ID: "b", DefinitionID: "maker/mine", Status: "planned", Values: map[string]any{}, RotationDeg: 180, Locked: true},
+		{ID: "c", DefinitionID: "maker/osc", Status: "off-rack", Values: map[string]any{}},
+	}
+	p.Case = project.Case{Name: "Travel", Body: "lake", GeometryConfidence: "unmeasured", SourceNotes: []string{"measured at home"},
+		Banks: []project.Bank{{ID: "bank", Label: "Bank", TiltDeg: 20}}, Rows: []project.Row{{ID: "top", BankID: "bank", Label: "Top", CapacityHP: 84, PitchMM: 133.35}},
+		Placements: []project.Placement{{InstanceID: "a", RowID: "top", XHP: 0}, {InstanceID: "b", RowID: "top", XHP: 20}},
+		Limits:     &project.CaseLimits{ModuleDepthMM: 40, SupplySource: &project.Source{URL: "https://example.com/supply", Label: "Sheet"}}}
+	p.Patch.Connections = []project.Connection{{ID: "x", From: project.Endpoint{InstanceID: "a", PortID: "out"}, To: project.Endpoint{InstanceID: "b", PortID: "in"}, Color: "#ff0000", Annotation: "at noon"}}
+	p.Patch.Paths = []project.Path{{ID: "t", Label: "Audio", Color: "#00ff00", Annotation: "main voice", ConnectionIDs: []string{"x"}}}
+	return p
+}
+
+func encode(t *testing.T, p project.Project, published library.Library, notes bool) (string, []string) {
+	t.Helper()
+	code, standIns, err := sharelink.Encode(p, published, notes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return code, standIns
+}
+
+func decode(t *testing.T, code string, have library.Library) (project.Project, []string) {
+	t.Helper()
+	p, standIns, err := sharelink.Decode(code, have)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return p, standIns
+}
+
+func TestARackGoesThereAndBackAsItWas(t *testing.T) {
+	sent := rack()
+	published := library.Library{sent.Definitions[0]}
+	code, standIns := encode(t, sent, published, true)
+	if len(standIns) != 1 || standIns[0] != "Maker mine" {
+		t.Fatal(standIns)
+	}
+	got, missing := decode(t, code, published)
+	if len(missing) != 1 || got.Name != "Night Shift" || got.Case.Body != "lake" || got.Case.Rows[0].Label != "Top" {
+		t.Fatalf("%v %+v", missing, got.Case)
+	}
+	// What a link carries is the same again, however the ids in it are made.
+	again, _ := encode(t, got, published, true)
+	if again != code {
+		t.Fatalf("not the same rack:\n%s\n%s", code, again)
+	}
+	mine := got.Instances[1]
+	if mine.Status != "planned" || mine.RotationDeg != 180 || !mine.Locked || got.Case.Placements[1].XHP != 20 {
+		t.Fatalf("%+v", mine)
+	}
+	if got.Instances[0].Variant != "black" || got.Instances[0].Values["gain"] != 7.5 || got.Instances[0].Settings["mode"] != "fm" || got.Instances[0].Notes != "bought used" {
+		t.Fatalf("%+v", got.Instances[0])
+	}
+	if c := got.Patch.Connections[0]; c.Color != "#ff0000" || c.Annotation != "at noon" || got.Patch.Paths[0].Annotation != "main voice" {
+		t.Fatalf("%+v", c)
+	}
+}
+
+func TestNotesAndSourcesOnlyTravelWhenAskedFor(t *testing.T) {
+	code, _ := encode(t, rack(), nil, false)
+	got, _ := decode(t, code, nil)
+	text, _ := project.EncodeYAML(got)
+	for _, private := range []string{"bought used", "at noon", "main voice", "measured at home", "example.com"} {
+		if strings.Contains(string(text), private) {
+			t.Errorf("the link carried %q", private)
+		}
+	}
+}
+
+// What a link may carry is decided when it is read, not only when it is written.
+func TestAReaderTakesNoSourcesFromALink(t *testing.T) {
+	got, _ := decode(t, packed(`{"n":"x","m":[],"i":[],"c":{"name":"c","banks":[],"rows":[],"placements":[],"sourceNotes":["private"],"geometryConfidence":"x","limits":{"moduleDepthMm":40,"supplySource":{"url":"https://elsewhere.example/","label":"x"}}}}`), nil)
+	if len(got.Case.SourceNotes) != 0 || got.Case.Limits.SupplySource != nil || got.Case.Limits.ModuleDepthMM != 40 {
+		t.Fatalf("%+v %+v", got.Case, got.Case.Limits)
+	}
+}
+
+func TestAModuleThatLacksAJackStandsIn(t *testing.T) {
+	sent := rack()
+	// The receiver's module of this id has no input.
+	theirs := module("maker/mine", "out")
+	code, _ := encode(t, sent, library.Library{sent.Definitions[0], sent.Definitions[1]}, false)
+	got, standIns := decode(t, code, library.Library{sent.Definitions[0], theirs})
+	if len(standIns) != 1 || got.Instances[1].DefinitionID == "maker/mine" {
+		t.Fatalf("%v %+v", standIns, got.Instances[1])
+	}
+}
+
+// packed is a link of this format with the given content.
+func packed(content string) string {
+	var buffer bytes.Buffer
+	writer, _ := flate.NewWriter(&buffer, flate.BestCompression)
+	writer.Write([]byte(content))
+	writer.Close()
+	return "1." + base64.RawURLEncoding.EncodeToString(buffer.Bytes())
+}
+
+func TestAHostileOrBrokenLinkIsRefused(t *testing.T) {
+	good, _ := encode(t, rack(), nil, false)
+	rows := `"c":{"name":"c","banks":[{"id":"b","label":"b"}],"rows":[{"id":"r","bankId":"b","label":"r","capacityHp":84,"pitchMm":133}],"placements":[],"sourceNotes":[],"geometryConfidence":"x"}`
+	one := func(extra string) string {
+		return `{"n":"x","m":[{"d":"a/b","w":4}],"i":[{"m":0` + extra + `}],` + rows + `}`
+	}
+	decode(t, packed(one("")), nil)
+	for name, code := range map[string]string{
+		"nothing":              "",
+		"no version":           "abc",
+		"version zero":         "0." + good[2:],
+		"cut off":              good[:len(good)/2],
+		"not base64":           "1.***",
+		"not compressed":       "1.aGVsbG8",
+		"not JSON":             packed("{"),
+		"a second value":       packed(one("") + "{}"),
+		"an unknown field":     packed(`{"n":"x","m":[],"i":[],"z":1,` + rows + `}`),
+		"deeply nested":        packed(one(`,"k":{"a":` + strings.Repeat("[", 100000) + strings.Repeat("]", 100000) + `}`)),
+		"nested values":        packed(one(`,"e":{"a":{"b":1}}`)),
+		"a huge number":        packed(one(`,"p":{"r":0,"x":1e999}`)),
+		"a row that isn't":     packed(one(`,"p":{"r":7,"x":0}`)),
+		"a negative module":    packed(`{"n":"x","m":[],"i":[{"m":-1}],` + rows + `}`),
+		"a cable to nothing":   packed(`{"n":"x","m":[],"i":[],"k":[{"a":{"i":0,"p":"a"},"b":{"i":1,"p":"b"}}],` + rows + `}`),
+		"a script as a colour": packed(`{"n":"x","m":[{"d":"a/b","w":4}],"i":[{"m":0},{"m":0}],"k":[{"a":{"i":0,"p":"a"},"b":{"i":1,"p":"b"},"c":"url(javascript:alert(1))"}],` + rows + `}`),
+		"a long name":          packed(`{"n":"` + strings.Repeat("x", 10000) + `","m":[],"i":[],` + rows + `}`),
+		"too wide a module":    packed(`{"n":"x","m":[{"d":"a/b","w":100000}],"i":[{"m":0}],` + rows + `}`),
+		"a path as an id":      packed(`{"n":"x","m":[{"d":"../../etc","w":4}],"i":[{"m":0}],` + rows + `}`),
+		"a listed twice":       packed(`{"n":"x","m":[{"d":"a/b","w":4},{"d":"a/b","w":4}],"i":[],` + rows + `}`),
+		"a decompression bomb": packed(`{"n":"` + strings.Repeat("x", 8<<20) + `"}`),
+		"an endless code":      "1." + strings.Repeat("A", 1<<20),
+	} {
+		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrBroken) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+	for _, code := range []string{"2." + good[2:], "17.x"} {
+		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrNewer) {
+			t.Errorf("%s: %v", code[:3], err)
+		}
+	}
+}
+
+// A link must stay readable: this one was made by format 1 and may be in somebody's messages.
+func TestALinkOfFormatOneStillOpens(t *testing.T) {
+	p, _ := decode(t, "1."+base64.RawURLEncoding.EncodeToString(formatOne()), nil)
+	if p.Name != "x" || len(p.Instances) != 1 || p.Case.Placements[0].XHP != 3 {
+		t.Fatalf("%+v", p)
+	}
+}
+
+func formatOne() []byte {
+	data, _ := base64.RawURLEncoding.DecodeString(packed(`{"n":"x","m":[{"d":"a/b","w":4,"a":"A","o":"B","j":[{"d":"o","l":"Out","x":5,"y":100,"r":"out"}]}],"i":[{"m":0,"p":{"r":0,"x":3}}],"c":{"name":"c","banks":[{"id":"b","label":"b"}],"rows":[{"id":"r","bankId":"b","label":"r","capacityHp":84,"pitchMm":133}],"placements":[],"sourceNotes":[],"geometryConfidence":"x"}}`)[2:])
+	return data
+}
+
+func TestTheDemonstrationRackFitsIntoALink(t *testing.T) {
+	demo, err := data.Demo()
+	if err != nil {
+		t.Fatal(err)
+	}
+	public, err := data.Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, standIns := encode(t, demo, public, true)
+	got, _ := decode(t, code, public)
+	if len(standIns) != 0 || len(code) > 8000 || len(got.Patch.Connections) != len(demo.Patch.Connections) {
+		t.Fatalf("%d characters, %d stand-ins", len(code), len(standIns))
+	}
+	t.Logf("%d modules, %d cables: %d characters", len(demo.Instances), len(demo.Patch.Connections), len(code))
+}

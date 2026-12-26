@@ -1,0 +1,325 @@
+{
+  "id": "noise-engineering/mimetic-digitalis",
+  "manufacturer": "Noise Engineering",
+  "model": "Mimetic Digitalis",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Step sequencer with four CV channels and a trigger output; values are entered or recorded live with an encoder, and patterns can be saved.",
+  "power": {
+    "plus12Ma": 58,
+    "minus12Ma": 22,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/mimetic-digitalis/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 58 mA -12 V : 22 mA"
+  },
+  "ports": [
+    {
+      "id": "t-out",
+      "label": "T Out",
+      "xMm": 5.25,
+      "yMm": 16.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "voltage": "about 6 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "out-1",
+      "label": "1 Out",
+      "xMm": 15.52,
+      "yMm": 16.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "out-2",
+      "label": "2 Out",
+      "xMm": 25.77,
+      "yMm": 16.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "out-3",
+      "label": "3 Out",
+      "xMm": 36,
+      "yMm": 16.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "out-4",
+      "label": "4 Out",
+      "xMm": 46.38,
+      "yMm": 16.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "n-in",
+      "label": "N Trig In",
+      "xMm": 5.25,
+      "yMm": 31.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "about 2.2 V threshold",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "x-in",
+      "label": "X Trig In",
+      "xMm": 15.52,
+      "yMm": 31.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "about 2.2 V threshold",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "y-in",
+      "label": "Y Trig In",
+      "xMm": 25.77,
+      "yMm": 31.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "about 2.2 V threshold",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "r-in",
+      "label": "R Trig In",
+      "xMm": 36,
+      "yMm": 31.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "about 2.2 V threshold",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "o-in",
+      "label": "O Trig In",
+      "xMm": 46.38,
+      "yMm": 31.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "about 2.2 V threshold",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "cv-n-in",
+      "label": "CV-N In",
+      "xMm": 5.25,
+      "yMm": 48.33,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "cv-x-in",
+      "label": "CV-X In",
+      "xMm": 15.52,
+      "yMm": 48.33,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "cv-y-in",
+      "label": "CV-Y In",
+      "xMm": 25.77,
+      "yMm": 48.33,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.3
+    }
+  ],
+  "controls": [
+    {
+      "id": "stop-run",
+      "label": "Stop/Run",
+      "xMm": 41,
+      "yMm": 48.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Run",
+        "Stop"
+      ],
+      "diameterMm": 4.8
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "xMm": 40.1,
+      "yMm": 63.15,
+      "kind": "encoder",
+      "diameterMm": 9.8,
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e"
+    },
+    {
+      "id": "undo",
+      "label": "Undo",
+      "xMm": 46,
+      "yMm": 76.85,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "select-1",
+      "label": "Select 1",
+      "xMm": 5.94,
+      "yMm": 89.33,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "select-2",
+      "label": "Select 2",
+      "xMm": 16.25,
+      "yMm": 89.33,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "select-3",
+      "label": "Select 3",
+      "xMm": 26.81,
+      "yMm": 89.33,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "select-4",
+      "label": "Select 4",
+      "xMm": 37.45,
+      "yMm": 89.33,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "xMm": 4.94,
+      "yMm": 100.52,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 13.94,
+      "yMm": 100.52,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 28.06,
+      "yMm": 100.52,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "rand",
+      "label": "Rand",
+      "xMm": 36.75,
+      "yMm": 100.52,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "origin",
+      "label": "Origin",
+      "xMm": 46.12,
+      "yMm": 95.05,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "load",
+      "label": "Load",
+      "xMm": 4.81,
+      "yMm": 113.65,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "xMm": 13.9,
+      "yMm": 113.65,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "zero",
+      "label": "Zero",
+      "xMm": 28.19,
+      "yMm": 113.65,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    },
+    {
+      "id": "shred",
+      "label": "Shred",
+      "xMm": 36.75,
+      "yMm": 113.65,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/manuals/mimetic-digitalis",
+      "label": "Noise Engineering Mimetic Digitalis manual (names, directions, voltages, controls, HP, depth 0.8 in)"
+    },
+    {
+      "url": "https://noiseengineering.us/products/mimetic-digitalis",
+      "label": "Noise Engineering product page (10 HP, black panel render)"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/mimetic-digitalis/",
+      "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 58 mA -12 V : 22 mA"
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

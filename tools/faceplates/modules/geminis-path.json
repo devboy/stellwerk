@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "shakmat/geminis-path": {"panel":"#d0d0d1","ink":"#18191b","grey":"#86888b","soft":"#97999c","white":"#fbfbf9","dark":"#47484b","lamp":"#c7cbc8","amber":"#e8b56a","finish":"brushed","check":"#6b6e73"}
+  },
+  "maker": "Shakmat",
+  "name": "Gemini's Path",
+  "title": {"text":"GEMINI’S","at":[16.04,2.99],"cap":1.96,"length":12.63,"align":"start"},
+  "screwStyle": "hole",
+  "sign": {"at":[19.97,123.72],"cap":3.07,"length":14.51},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":25.09,"y":32.59,"d":2.56,"color":"$amber","lit":true},
+    {"x":9.98,"y":64.51,"d":2.56,"color":"$lamp"},
+    {"x":9.98,"y":70.82,"d":2.56,"color":"$lamp"},
+    {"x":9.98,"y":79.01,"d":2.56,"color":"$amber","lit":true},
+    {"x":5.12,"y":88.23,"d":2.56,"color":"$lamp"},
+    {"x":15.02,"y":64.51,"d":2.56,"color":"$lamp"},
+    {"x":15.02,"y":70.82,"d":2.56,"color":"$lamp"},
+    {"x":15.02,"y":79.01,"d":2.56,"color":"$amber","lit":true},
+    {"x":15.02,"y":88.23,"d":2.56,"color":"$lamp"},
+    {"x":24.06,"y":74.32,"d":2.56,"color":"$lamp"}
+  ],
+  "print": [
+    {"text":"PATH","at":[16.04,5.55],"cap":1.96,"length":7.34,"align":"start","style":"title"},
+    {"text":"Stereo-Dynamics","at":[19.54,8.7],"cap":1.45,"length":18.09,"weight":440},
+    {"dial":[15.02,21.59],"r":9.56,"count":61,"length":1.19,"color":"$dark","from":-135,"to":135},
+    {"dial":[15.02,45.31],"r":9.56,"count":61,"length":1.19,"color":"$dark","from":-135,"to":135},
+    {"dial":[24.23,64.33],"r":4.1,"count":15,"length":0.77,"weight":0.6,"from":-140,"to":140},
+    {"ring":[4.18,32.59],"r":3.5,"color":"$grey"},
+    {"icon":"right","at":[8.7,32.59],"size":1.54,"color":"$grey"},
+    {"text":"TIME","at":[14.93,32.59],"cap":1.88,"length":7,"color":"$white","badge":{"fill":"$ink","shape":"box","width":9.73,"height":2.73,"radius":0.5}},
+    {"box":[19.88,31.23,8.36,2.73],"fill":"$soft","radius":0.6},
+    {"text":"+","at":[22.01,32.59],"cap":1.54,"length":1.19,"color":"$white"},
+    {"text":"DEPTH","at":[14.93,56.4],"cap":1.88,"length":9.04,"color":"$white","badge":{"fill":"$ink","shape":"box","width":11.43,"height":2.73,"radius":0.5}},
+    {"text":"MODE","at":[4.01,63.74],"cap":1.54,"length":6.31},
+    {"text":"ASSIGN","at":[4.95,75],"cap":1.54,"length":8.02},
+    {"text":"THRSD","at":[24.06,70.48],"cap":1.79,"length":9.56},
+    {"icon":"saw","at":[9.98,61.6],"size":2.56,"weight":0.32},
+    {"icon":"exp","at":[14.93,61.6],"size":2.22,"weight":0.32},
+    {"icon":"sine","at":[9.98,67.49],"size":2.73,"weight":0.32},
+    {"icon":"square","at":[14.93,67.49],"size":2.39,"weight":0.32},
+    {"text":"EXT","at":[24.83,88.82],"cap":1.79,"length":4.95},
+    {"icon":"right","at":[10.24,96.42],"size":1.37},
+    {"text":"IN1","at":[5.2,102.82],"cap":1.79,"length":4.1},
+    {"text":"IN2","at":[15.02,102.82],"cap":1.79,"length":4.78},
+    {"text":"TIME","at":[24.83,102.82],"cap":1.79,"length":6.66,"color":"$white","badge":{"fill":"$ink","shape":"box","width":9.04,"height":2.56,"radius":0.5}},
+    {"text":"OUT1","at":[5.2,116.81],"cap":1.79,"length":7.17},
+    {"text":"OUT2","at":[15.02,116.81],"cap":1.79,"length":7.85},
+    {"text":"DPTH","at":[24.83,116.81],"cap":1.79,"length":7,"color":"$white","badge":{"fill":"$ink","shape":"box","width":9.73,"height":2.56,"radius":0.5}}
+  ],
+  "motifs": [
+    {"motif":"checker","color":"$check","areas":[[1.6,11,27.28,92]]}
+  ],
+  "type": {"all":{"weight":560,"width":100},"title":{"weight":500,"width":100,"track":0.05},"label":{"weight":580,"width":96}}
+}

@@ -1,0 +1,134 @@
+{
+  "id": "eowave/titan-oscillator",
+  "manufacturer": "Eowave",
+  "model": "Titan Oscillator",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Small analog VCO made from discrete transistors, with saw and pulse outputs, coarse and fine tuning and voltage control, from bass drones up to high pitches.",
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/titan",
+    "label": "Maker page, power: 8 mA +12V, 6 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 6.6,
+      "yMm": 90,
+      "direction": "in",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 19,
+      "yMm": 90,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "cv-in",
+      "label": "CV IN",
+      "xMm": 6.4,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod2",
+      "label": "MOD 2",
+      "xMm": 18.9,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 6.4,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "square",
+      "label": "SQUARE",
+      "xMm": 18.7,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "density",
+      "label": "Density",
+      "xMm": 12.5,
+      "yMm": 24,
+      "kind": "knob",
+      "diameterMm": 24.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "skirt": {
+        "color": "#dfe0e1",
+        "ink": "#17181a",
+        "knob": 0.58
+      }
+    },
+    {
+      "id": "fine",
+      "label": "Fine",
+      "xMm": 12.6,
+      "yMm": 44,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "mod2-amt",
+      "label": "Mod2",
+      "xMm": 12,
+      "yMm": 64.6,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/titan",
+      "label": "Eowave product page: name, 5 HP, jacks and functions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-titan-discrete-oscillator",
+      "label": "Dealer page, depth: Depth 26"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

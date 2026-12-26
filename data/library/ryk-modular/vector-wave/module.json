@@ -1,0 +1,279 @@
+{
+  "id": "ryk-modular/vector-wave",
+  "manufacturer": "RYK Modular",
+  "model": "Vector Wave",
+  "variant": "",
+  "hp": 17,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Stereo digital synth voice with sixteen-oscillator FM or additive synthesis, joystick vector morphing, wavefolding, envelopes, LFOs, MIDI input and polyphonic modes.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.dropbox.com/s/hoifnqrvonp6qck/Vector_Wave_Manual_V1.24.pdf?dl=0",
+    "label": "Maker manual, power: Power consumption 60 mA +12V 5 mA -12V 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "voct",
+      "label": "V/Oct",
+      "xMm": 12.53,
+      "yMm": 95.27,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0–6 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 25.99,
+      "yMm": 95.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 39.69,
+      "yMm": 94.89,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 53.27,
+      "yMm": 95.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "m1",
+      "label": "M1",
+      "xMm": 12.53,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V (+8 V on newer modules)",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "m2",
+      "label": "M2",
+      "xMm": 26.11,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V (+8 V on newer modules)",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "m3",
+      "label": "M3",
+      "xMm": 39.69,
+      "yMm": 112.53,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V (+8 V on newer modules)",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "m4",
+      "label": "M4",
+      "xMm": 53.27,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V (+8 V on newer modules)",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midi",
+      "label": "MIDI In",
+      "xMm": 73.77,
+      "yMm": 113.03,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "top1",
+      "label": "Top Row Knob 1",
+      "xMm": 11.05,
+      "yMm": 15.36,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "top2",
+      "label": "Top Row Knob 2",
+      "xMm": 32.16,
+      "yMm": 14.86,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "top3",
+      "label": "Top Row Knob 3",
+      "xMm": 53.64,
+      "yMm": 14.98,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "top4",
+      "label": "Top Row Knob 4",
+      "xMm": 74.38,
+      "yMm": 15.36,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "bottom1",
+      "label": "Bottom Row Knob 1",
+      "xMm": 11.79,
+      "yMm": 54.94,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "bottom2",
+      "label": "Bottom Row Knob 2",
+      "xMm": 32.9,
+      "yMm": 54.82,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "bottom3",
+      "label": "Bottom Row Knob 3",
+      "xMm": 53.52,
+      "yMm": 54.94,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "bottom4",
+      "label": "Bottom Row Knob 4",
+      "xMm": 74.38,
+      "yMm": 54.57,
+      "kind": "encoder",
+      "diameterMm": 10.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#55585e"
+    },
+    {
+      "id": "menu",
+      "label": "Vector/Q/Menu",
+      "xMm": 12.65,
+      "yMm": 72.45,
+      "kind": "button",
+      "diameterMm": 9,
+      "color": "#77797d"
+    },
+    {
+      "id": "bank",
+      "label": "Oscillator Bank A B C D",
+      "xMm": 33.15,
+      "yMm": 72.58,
+      "kind": "button",
+      "diameterMm": 9,
+      "color": "#e02b30"
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "xMm": 53.4,
+      "yMm": 72.33,
+      "kind": "button",
+      "diameterMm": 9,
+      "color": "#0a86e0"
+    },
+    {
+      "id": "env",
+      "label": "ENV/LFO",
+      "xMm": 73.77,
+      "yMm": 72.45,
+      "kind": "button",
+      "diameterMm": 9,
+      "color": "#0a86e0"
+    },
+    {
+      "id": "joystick",
+      "label": "Vector Joystick",
+      "xMm": 74.55,
+      "yMm": 95.14,
+      "kind": "joystick",
+      "diameterMm": 10.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ryk-modular.com/product/vector-wave",
+      "label": "RYK Modular product page"
+    },
+    {
+      "url": "https://www.analoguehaven.com/ryk-modular/vector-wave/manual.pdf",
+      "label": "User manual, firmware 1.24 (hosted by Analogue Haven): names, jacks, 17 HP, 25 mm"
+    },
+    {
+      "url": "https://www.dropbox.com/s/hoifnqrvonp6qck/Vector_Wave_Manual_V1.24.pdf?dl=0",
+      "label": "Maker manual, power: Power consumption 60 mA +12V 5 mA -12V 0 mA 5V"
+    }
+  ],
+  "screens": [
+    {
+      "x": 2.8,
+      "y": 24.3,
+      "width": 80.9,
+      "height": 21.4
+    }
+  ]
+}

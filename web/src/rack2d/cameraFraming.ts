@@ -1,0 +1,76 @@
+import type { RefObject } from 'react';
+import { frame, heldBack, keepInView, scaleRange, type Bounds, type Camera, type Insets, type Stage } from './camera';
+import type { CameraStore } from './cameraStore';
+import { ROW_GUTTER_PX, RULER_PX } from './annotations';
+import { scaled } from '../design/scale';
+import { coveredEdges } from '../views/covered';
+import type { RackLayout } from './rackLayout';
+
+const MARGIN_PX = 20;
+/** The hint line lies over the canvas, though it only says so while it is there. */
+export const HINTS_PX = 52;
+/** Between the bars at the top and the ruler. */
+const UNDER_BARS_PX = 6;
+/** Around a single module: enough to show what stands next to it. */
+const MODULE_MARGIN_PX = 48;
+
+/** The line below which the rack is in the open: under the ruler, which stands under whatever lies over the top. */
+export const openBelow = ({ covered }: Stage) => covered?.top ?? scaled(RULER_PX);
+
+/** What lies over the canvas, with room for the ruler below what is at the top. */
+export function coveredStage(canvas: Element): Insets {
+  const covered = coveredEdges(canvas);
+  return {
+    ...covered,
+    top: scaled(RULER_PX) + (covered.top && covered.top + scaled(UNDER_BARS_PX)),
+    bottom: Math.max(scaled(HINTS_PX), covered.bottom),
+  };
+}
+
+/** The ways the camera is put somewhere: over the whole rack, around a part of it, or closer and further. */
+export function cameraFraming(
+  store: CameraStore,
+  canvas: RefObject<HTMLElement | null>,
+  layout: RefObject<RackLayout>,
+  animated: boolean,
+) {
+  /** Jumps to a place, as far as the rack stays in the picture there. */
+  const fly = (camera: Camera) => store.flyTo(keepInView(camera, store.limits), animated);
+  return {
+    fly,
+    /** The camera that shows the whole rack. */
+    whole(): Camera {
+      const { view } = store.stage,
+        covered = coveredStage(canvas.current!);
+      const insets: Insets = {
+        left: scaled(ROW_GUTTER_PX) + covered.left,
+        right: scaled(MARGIN_PX) + covered.right,
+        top: Math.max(scaled(RULER_PX + MARGIN_PX), covered.top),
+        bottom: scaled(MARGIN_PX) + covered.bottom,
+      };
+      return frame(layout.current.content, view, insets);
+    },
+    around(bounds: Bounds): Camera {
+      const covered = coveredStage(canvas.current!),
+        margin = scaled(MODULE_MARGIN_PX);
+      return frame(bounds, store.stage.view, {
+        left: margin + covered.left,
+        right: margin + covered.right,
+        top: margin + covered.top,
+        bottom: margin + covered.bottom,
+      });
+    },
+    zoomBy(factor: number) {
+      const { destination: camera, limits } = store,
+        { min, max } = scaleRange(limits),
+        at = { x: store.stage.view.width / 2, y: store.stage.view.height / 2 };
+      const scale = Math.max(min, Math.min(max, camera.scale * factor)),
+        ratio = scale / camera.scale;
+      store.flyTo(
+        heldBack({ scale, x: at.x - (at.x - camera.x) * ratio, y: at.y - (at.y - camera.y) * ratio }, limits, camera),
+        animated,
+      );
+    },
+  };
+}
+export type CameraFraming = ReturnType<typeof cameraFraming>;

@@ -1,0 +1,15 @@
+/**
+ * Draw order, front of the picture first: what is drawn early hides what is drawn late before its lighting is worked
+ * out, and the prints cover most of the frame. Blended surfaces come after all solid ones, in the same order.
+ */
+export const DRAW_ORDER = {
+  panel: 0,
+  hardware: 10,
+  blank: 20,
+  cable: 30,
+  case: 40,
+  scenery: 50,
+  rim: 60,
+  outlined: 70,
+  highlight: 200,
+} as const;

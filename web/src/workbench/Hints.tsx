@@ -1,0 +1,137 @@
+import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { HintLine, Swatch } from '../design';
+import { describeDrop } from '../model/dropDescription';
+import { heldCable } from '../model/cableInHand';
+import { createNames } from '../model/names';
+import { PALETTE } from '../model/commands';
+import type { Action, ActionGroup, Workbench } from './api';
+import type { WorkbenchInside } from './coreActions';
+import { hintsOf, keyNames } from './keys';
+import { roomFor, type Room } from './noRoom';
+import './workbench.css';
+
+/** With something in the hand, only what can be done with it is offered. */
+const HANDLING: ReadonlySet<ActionGroup> = new Set(['Cables', 'Modules', 'Studio']);
+
+/** The cable in the hand and what a click here would do. */
+function CableInHandLead({ workbench: { hand, project, color } }: { workbench: WorkbenchInside }) {
+  if (hand.kind !== 'cable') return null;
+  const held = heldCable(project, hand.cable),
+    names = createNames(project),
+    from = held?.plugged;
+  return (
+    <span className="in-hand">
+      <Swatch color={held?.color ?? ''} name="" />
+      <strong>{from ? `From ${names.place(from)}` : 'Cable'}</strong>
+      <span>{from ? 'Click the other jack' : 'Click a jack'}</span>
+      <span className="hand-colours" role="group" aria-label="Colour">
+        {PALETTE.map((item, index) => (
+          <button
+            key={item}
+            type="button"
+            aria-label={`Colour ${index + 1}`}
+            aria-pressed={item === held?.color}
+            onClick={() => color(item)}
+            style={{ '--colour': item } as CSSProperties}
+          >
+            <i />
+            {index + 1}
+          </button>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** No place in the whole case takes what is in the hand, so it is said once, with the ways out. */
+function NoRoomLead({
+  workbench: { aim, putDown, widenCase },
+  what,
+  widerHp,
+}: {
+  workbench: WorkbenchInside;
+  what: string;
+  widerHp: number | null;
+}) {
+  return (
+    <span className="in-hand" data-tone="blocked">
+      <strong>No free place for {what}</strong>
+      <button
+        type="button"
+        className="in-hand__way"
+        onClick={() => {
+          aim({ on: 'desk' });
+          putDown();
+        }}
+      >
+        Put on the desk
+      </button>
+      {widerHp !== null && (
+        <button type="button" className="in-hand__way" onClick={() => widenCase(widerHp)}>
+          Make the case wider
+        </button>
+      )}
+    </span>
+  );
+}
+
+/** What only leads somewhere while the case has room. */
+const NEEDS_ROOM: ReadonlySet<string> = new Set(['module.put-down', 'module.next-fit']);
+
+export function Hints({
+  workbench,
+  actions,
+  shown,
+  guide,
+}: {
+  workbench: WorkbenchInside;
+  actions: readonly Action[];
+  /** The project with the hand in it. */
+  shown: Workbench['project'];
+  /** Shows a newcomer around while the hand is empty. */
+  guide: ReactNode;
+}) {
+  const { hand } = workbench,
+    carried = hand.kind === 'modules' ? hand.modules : null;
+  const room = useMemo((): Room | null => carried && roomFor(shown, carried), [shown, carried]);
+  const stuck = room?.room === false ? room : null;
+  const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown, hand.modules, hand.drop) : null;
+  const lead = stuck ? (
+    <NoRoomLead
+      workbench={workbench}
+      what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown).module(carried!.leader)}
+      widerHp={stuck.widerHp}
+    />
+  ) : drop ? (
+    <span className="in-hand" data-tone={drop.tone}>
+      <strong>{drop.title}</strong>
+      {drop.detail && <span>{drop.detail}</span>}
+    </span>
+  ) : hand.kind === 'cable' ? (
+    <CableInHandLead workbench={workbench} />
+  ) : (
+    guide || undefined
+  );
+  const offered =
+    hand.kind === 'empty'
+      ? actions
+      : actions.filter(({ id, group }) => HANDLING.has(group) && !(stuck && NEEDS_ROOM.has(id)));
+  return (
+    <section
+      className="hint-place"
+      aria-label="Actions"
+      data-testid="hints"
+      onMouseDown={event => event.preventDefault()}
+    >
+      <HintLine
+        lead={lead}
+        hints={hintsOf(offered, workbench.selection.kind).map(({ id, keys, hint, run }) => ({
+          id,
+          label: hint!.label,
+          keys: keys?.[0] ? keyNames(keys[0]) : undefined,
+          run,
+        }))}
+      />
+    </section>
+  );
+}

@@ -1,0 +1,322 @@
+{
+  "id": "intellijel/quad-vca",
+  "manufacturer": "Intellijel",
+  "model": "Quad VCA",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Four voltage-controlled amplifiers in one module that can also be cascaded as a mixer, for shaping the level of audio and CV signals.",
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/quad-vca/",
+    "label": "Maker page, power: Power 65mA @ -12V 65mA @ 12V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 6.7,
+      "yMm": 21.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 6.7,
+      "yMm": 43.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 6.7,
+      "yMm": 65.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 6.7,
+      "yMm": 88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 9.2,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 23.2,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 37.4,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 51.4,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 9.2,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 23.2,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 37.4,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 51.4,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "vca1CvAttenuator",
+      "label": "VCA 1 CV amount",
+      "xMm": 20,
+      "yMm": 15.167,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca1Level",
+      "label": "VCA 1 Level",
+      "xMm": 51,
+      "yMm": 14.31,
+      "kind": "knob",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "vca1Boost",
+      "label": "VCA 1 Boost",
+      "xMm": 33,
+      "yMm": 12.38,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4.6,
+      "collar": "#de8f76",
+      "axis": "horizontal"
+    },
+    {
+      "id": "vca1Response",
+      "label": "VCA 1 Linear / Exponential response",
+      "xMm": 33,
+      "yMm": 22,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca2CvAttenuator",
+      "label": "VCA 2 CV amount",
+      "xMm": 20,
+      "yMm": 36.7,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca2Level",
+      "label": "VCA 2 Level",
+      "xMm": 51.25,
+      "yMm": 36.62,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "vca2Boost",
+      "label": "VCA 2 Boost",
+      "xMm": 33,
+      "yMm": 34.31,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "diameterMm": 4.6,
+      "collar": "#de8f76",
+      "axis": "horizontal"
+    },
+    {
+      "id": "vca2Response",
+      "label": "VCA 2 Linear / Exponential response",
+      "xMm": 33,
+      "yMm": 43.94,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca3CvAttenuator",
+      "label": "VCA 3 CV amount",
+      "xMm": 20,
+      "yMm": 58.7,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca3Level",
+      "label": "VCA 3 Level",
+      "xMm": 51.56,
+      "yMm": 59.19,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "vca3Boost",
+      "label": "VCA 3 Boost",
+      "xMm": 32.94,
+      "yMm": 56.31,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "diameterMm": 4.6,
+      "collar": "#de8f76",
+      "axis": "horizontal"
+    },
+    {
+      "id": "vca3Response",
+      "label": "VCA 3 Linear / Exponential response",
+      "xMm": 32.88,
+      "yMm": 65.88,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca4CvAttenuator",
+      "label": "VCA 4 CV amount",
+      "xMm": 20,
+      "yMm": 80.9,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "vca4Level",
+      "label": "VCA 4 Level",
+      "xMm": 51.44,
+      "yMm": 81.5,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "vca4Boost",
+      "label": "VCA 4 Boost",
+      "xMm": 32.88,
+      "yMm": 78.44,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "diameterMm": 4.6,
+      "collar": "#de8f76",
+      "axis": "horizontal"
+    },
+    {
+      "id": "vca4Response",
+      "label": "VCA 4 Linear / Exponential response",
+      "xMm": 33,
+      "yMm": 87.94,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/quad-vca/",
+      "label": "Intellijel Quad VCA product reference; anchors are procedural approximations"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

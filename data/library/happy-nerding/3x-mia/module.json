@@ -1,0 +1,200 @@
+{
+  "id": "happy-nerding/3x-mia",
+  "manufacturer": "Happy Nerding",
+  "model": "3x MIA",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Six-channel DC-coupled mixer and attenuverter in three linkable pairs; unpatched inputs provide voltage offsets for scaling and shifting CV.",
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/3xmia/",
+    "label": "Maker page, power: 80 mA +12V 80 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "a1In",
+      "label": "A1 input",
+      "xMm": 5.295,
+      "yMm": 86.364,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b1In",
+      "label": "B1 input",
+      "xMm": 15.436,
+      "yMm": 86.495,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "1 output (+A+B)",
+      "xMm": 25.578,
+      "yMm": 86.364,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "a2In",
+      "label": "A2 input",
+      "xMm": 5.295,
+      "yMm": 98.272,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b2In",
+      "label": "B2 input",
+      "xMm": 15.371,
+      "yMm": 98.6,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "2 output (+A+B)",
+      "xMm": 25.578,
+      "yMm": 98.272,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "a3In",
+      "label": "A3 input",
+      "xMm": 5.295,
+      "yMm": 110.18,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b3In",
+      "label": "B3 input",
+      "xMm": 15.371,
+      "yMm": 110.573,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "3 output (+A+B)",
+      "xMm": 25.447,
+      "yMm": 110.573,
+      "direction": "out",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Channel 1 A level (inner concentric)",
+      "xMm": 15.404,
+      "yMm": 18.156,
+      "kind": "knob",
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Channel 2 A level (inner concentric)",
+      "xMm": 15.436,
+      "yMm": 41.939,
+      "kind": "knob",
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Channel 3 A level (inner concentric)",
+      "xMm": 15.371,
+      "yMm": 65.231,
+      "kind": "knob",
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mix1",
+      "label": "Mix channel 1 with next section",
+      "xMm": 26.624,
+      "yMm": 30.031,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 5,
+      "travelMm": 8
+    },
+    {
+      "id": "mix2",
+      "label": "Mix channel 2 with next section",
+      "xMm": 26.624,
+      "yMm": 53.193,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 5,
+      "travelMm": 8
+    },
+    {
+      "id": "level1B",
+      "label": "Channel 1 B level (outer concentric)",
+      "xMm": 15.404,
+      "yMm": 18.156,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2B",
+      "label": "Channel 2 B level (outer concentric)",
+      "xMm": 15.436,
+      "yMm": 41.939,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3B",
+      "label": "Channel 3 B level (outer concentric)",
+      "xMm": 15.371,
+      "yMm": 65.231,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/3xmia/",
+      "label": "Happy Nerding manufacturer product description (function and control behavior)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

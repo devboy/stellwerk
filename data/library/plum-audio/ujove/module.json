@@ -1,0 +1,148 @@
+{
+  "id": "plum-audio/ujove",
+  "manufacturer": "Plum Audio",
+  "model": "uJove",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "Multimode filter after the Roland Jupiter 6 design, with 24 and 12 dB low-pass, band-pass and high-pass modes, offered as a DIY build.",
+  "ports": [
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 6.954,
+      "yMm": 98.582,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 19.945,
+      "yMm": 98.831,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 32.895,
+      "yMm": 99.123,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.87,
+      "yMm": 111.115,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.945,
+      "yMm": 111.677,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 32.999,
+      "yMm": 111.74,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "resonance",
+      "label": "RES",
+      "xMm": 6.954,
+      "yMm": 19.946,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "fluted",
+      "markColor": "#f4e6bd"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 33.166,
+      "yMm": 19.134,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#f4e6bd"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 19.446,
+      "yMm": 50.634,
+      "kind": "knob",
+      "diameterMm": 23.5,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "fluted",
+      "markColor": "#f4e6bd"
+    },
+    {
+      "id": "level2Feedback",
+      "label": "LEVEL 2 / FBK",
+      "xMm": 6.475,
+      "yMm": 81.968,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "fluted",
+      "markColor": "#f4e6bd"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 19.55,
+      "yMm": 81.697,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "fluted",
+      "markColor": "#f4e6bd"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 33.228,
+      "yMm": 81.634,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#17151a",
+      "bodyColor": "#17151a",
+      "grip": "fluted",
+      "markColor": "#f4e6bd"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pushermanproductions.com/product/plum-audio-ujove-pcb-and-8hp-aluminium-panel/",
+      "label": "Plum Audio uJove DIY panel source"
+    },
+    {
+      "url": "https://github.com/Shayshez/uJOVE",
+      "label": "uJOVE DIY hardware repository, including panel artwork/design files"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

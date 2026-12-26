@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "intellijel/quad-vca": {"panel":"#e6e7e9","ink":"#202429","chip":"#737d90","curve":"#7d2b22","well":"#1f2334","onWell":"#f4f3ee","lamp":"#efece0","faint":"#85888d","finish":"brushed"}
+  },
+  "maker": "Intellijel",
+  "title": {"text":"Quad VCA","at":[30.6,2.95],"cap":3.4,"weight":720,"length":22.3},
+  "sign": {"at":[30.48,125],"cap":2.5},
+  "parts": [
+    {"match":"vca*Level","label":"LEVEL *","gap":2,"labelCap":1.9,"labelLength":10.4},
+    {"match":"in*","label":"IN *","gap":1.2,"labelCap":1.85,"labelLength":4.6},
+    {"match":"out*","label":"OUT *","gap":1.2,"labelColor":"$onWell","labelCap":1.9,"labelLength":7.6},
+    {"match":["cv*","vca*CvAttenuator","vca*Response","vca*Boost"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":11.9,"y":15.3,"d":2.8,"color":"$lamp"},
+    {"x":11.9,"y":37.2,"d":2.8,"color":"$lamp"},
+    {"x":11.9,"y":59.3,"d":2.8,"color":"$lamp"},
+    {"x":11.9,"y":81.4,"d":2.8,"color":"$lamp"}
+  ],
+  "print": [
+    {"each":"cv*","marks":[{"text":"CV","at":["cv*",0,-13],"cap":1.8,"color":"$onWell","badge":{"fill":"$chip","shape":"box","width":5.2,"height":3.25,"radius":0.6},"length":3.9},{"line":[["cv*",0,-10.6],["cv*",0,-5]],"arrow":"end"},{"line":["cv*.top",{"x":"cv*","y":"vca*Level"},["vca*Level",-8.2,0]],"radius":3.2,"arrow":"end"},{"text":"BOOST","at":["vca*Boost",0,-4.6],"style":"small","cap":1.45,"length":7},{"line":[["vca*Boost",5,-4.6],["vca*Boost",6.7,-4.6],["vca*Boost",6.7,0],["vca*Boost",3.8,0]],"weight":"hair","radius":0.6},{"icon":"exp","at":["vca*Response",-4.9,-4],"size":2,"color":"$onWell","badge":{"fill":"$curve","size":2.9}},{"icon":"lin","at":["vca*Response",4.9,-4],"size":2,"color":"$onWell","badge":{"fill":"$curve","size":2.9}},{"curve":[["vca*Response",-2.3,-4.2],["vca*Response",-1,-5.4],["vca*Response",1,-5.4],["vca*Response",2.3,-4.2]],"weight":"hair","arrow":"both","head":1.3},{"curve":[["vca*Response",4.2,-0.2],["vca*Response",8,-0.1],["vca*Level",-9,8.4],["vca*Level",-5.8,5.2]],"dash":"dotted","color":"$faint","weight":0.55}]},
+    {"each":"out*","marks":[{"around":["out*"],"padX":1.3,"padTop":0.7,"padBottom":3.6,"fill":"$well","radius":0.9}]},
+    {"icon":"right","at":[16.2,113.3],"size":2.4},
+    {"icon":"right","at":[30.3,113.3],"size":2.4},
+    {"icon":"right","at":[44.4,113.3],"size":2.4}
+  ],
+  "type": {"all":{"weight":700}}
+}

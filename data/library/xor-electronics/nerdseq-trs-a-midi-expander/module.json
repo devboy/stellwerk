@@ -1,0 +1,76 @@
+{
+  "id": "xor-electronics/nerdseq-trs-a-midi-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ TRS-A MIDI Expander",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 15,
+  "description": "Narrow MIDI expander for the NerdSEQ sequencer with TRS-A input, output and a third port that serves as thru or second output.",
+  "passive": true,
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN (TRS-A)",
+      "xMm": 5.1,
+      "yMm": 16.281,
+      "direction": "in",
+      "signal": "midi",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT (TRS-A)",
+      "xMm": 5.1,
+      "yMm": 89.567,
+      "direction": "out",
+      "signal": "midi",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "midiThruOut",
+      "label": "MIDI OUT 2 / THRU (TRS-A)",
+      "xMm": 5.1,
+      "yMm": 111.552,
+      "direction": "out",
+      "signal": "midi",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "outThruSwitch",
+      "label": "OUT / THRU",
+      "xMm": 5.1,
+      "yMm": 102,
+      "kind": "switch",
+      "options": [
+        "OUT 2",
+        "THRU"
+      ],
+      "diameterMm": 3.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xor-electronics.com/product/nerdseq-2hp-trs-a-midi-expander",
+      "label": "XOR Electronics product page (three TRS-A MIDI jacks; third configurable as second output or thru)"
+    },
+    {
+      "url": "https://xor-electronics.com/forum/showthread.php?tid=988&pid=5940",
+      "label": "Manufacturer forum announcement describing MIDI IN, OUT and configurable OUT/THRU"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/xor-electronics-nerdseq-trs-midi-eurorack-expander-module",
+      "label": "Dealer page, depth: Depth: 15mm"
+    },
+    {
+      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+      "label": "Maker manual, width: 2HP width"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

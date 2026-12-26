@@ -1,0 +1,94 @@
+{
+  "id": "erica-synths/pico-input",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Input",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Narrow stereo input module that amplifies line level signals to modular level, with separate gain controls for the left and right channels.",
+  "power": {
+    "plus12Ma": 18,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1226/file_id/20/",
+    "label": "Maker manual, power: Power consumption +18mA, -8mA"
+  },
+  "ports": [
+    {
+      "id": "inl",
+      "label": "IN L / STEREO",
+      "xMm": 7.6,
+      "yMm": 19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "inr",
+      "label": "IN R",
+      "xMm": 7.6,
+      "yMm": 34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "outl",
+      "label": "OUT L",
+      "xMm": 7.6,
+      "yMm": 94.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "outr",
+      "label": "OUT R",
+      "xMm": 7.6,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainl",
+      "label": "GAIN L",
+      "xMm": 7.6,
+      "yMm": 53.7,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gainr",
+      "label": "GAIN R",
+      "xMm": 7.6,
+      "yMm": 74.9,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-input-23/",
+      "label": "Erica Synths Pico Input product page"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1226/file_id/20/",
+      "label": "Erica Synths Pico Input manual: HP, depth, jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

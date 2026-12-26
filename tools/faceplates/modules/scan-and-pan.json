@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "verbos-electronics/scan-pan": {"fleck":"#767a82","panel":"#a4a9b8","ink":"#15181f","grey":"#a7a8b1","black":"#16181c","white":"#e8e8ee","yellow":"#d9c21c","lamp":"#c81620","finish":"powder"}
+  },
+  "name": "Scan & Pan",
+  "title": {"at":[14.16,2.87],"cap":2.01,"length":18.09,"align":"start","weight":620,"slant":0},
+  "sign": {"at":[14.93,125.74],"cap":2.11,"length":30.62,"align":"start","weight":620,"slant":0},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":3.92,"y":71.29,"d":2.8,"color":"$yellow"},
+    {"x":8.04,"y":71.29,"d":2.8,"color":"$lamp"},
+    {"x":16.56,"y":71.29,"d":2.8,"color":"$yellow"},
+    {"x":20.67,"y":71.29,"d":2.8,"color":"$lamp"},
+    {"x":29.09,"y":71.29,"d":2.8,"color":"$yellow"},
+    {"x":33.21,"y":71.29,"d":2.8,"color":"$lamp"},
+    {"x":41.63,"y":71.29,"d":2.8,"color":"$yellow"},
+    {"x":45.74,"y":71.29,"d":2.8,"color":"$lamp"}
+  ],
+  "print": [
+    {"box":[0.4,5.65,70.32,117.13],"fill":"$black","radius":0,"speckle":"$fleck"},
+    {"box":[0.19,6.32,48.33,116.17],"fill":"$grey","radius":0},
+    {"line":[[0.19,84.88],[48.61,84.88]],"color":"$black","weight":"heavy"},
+    {"line":[[0.19,108.04],[48.61,108.04]],"color":"$black","weight":"heavy"},
+    {"dial":"width","r":8,"count":11,"from":-150,"to":150,"length":0.01,"weight":1,"color":"$white"},
+    {"dial":"center","r":8,"count":11,"from":-150,"to":150,"length":0.01,"weight":1,"color":"$white"},
+    {"arc":"widthCvAmount","r":8.2,"from":-38,"to":38,"arrow":"both","head":1.7,"color":"$white"},
+    {"line":[["widthCvAmount",0,-9.5],["widthCvAmount",0,-6.999999999999999]],"color":"$white","weight":"rule"},
+    {"arc":"centerCvAmount","r":8.2,"from":-38,"to":38,"arrow":"both","head":1.7,"color":"$white"},
+    {"line":[["centerCvAmount",0,-9.5],["centerCvAmount",0,-6.999999999999999]],"color":"$white","weight":"rule"},
+    {"box":[49,9.86,10.23,10.24],"radius":0,"color":"$white","weight":"rule"},
+    {"box":[59.9,9.86,10.34,10.24],"radius":0,"color":"$white","weight":"rule"},
+    {"text":"gain","at":[24.78,20.1],"cap":1.91,"length":4.78},
+    {"text":"1","at":[5.93,23.25],"cap":1.63,"length":0.77},
+    {"text":"1","at":[5.93,120.29],"cap":1.63,"length":0.77},
+    {"text":"2","at":[18.56,23.25],"cap":1.63,"length":0.77},
+    {"text":"2","at":[18.56,120.29],"cap":1.63,"length":0.77},
+    {"text":"3","at":[31,23.25],"cap":1.63,"length":0.77},
+    {"text":"3","at":[31.1,120.29],"cap":1.63,"length":0.77},
+    {"text":"4","at":[43.54,23.25],"cap":1.63,"length":0.77},
+    {"text":"4","at":[43.54,120.29],"cap":1.63,"length":0.77},
+    {"text":"level","at":[24.78,67.75],"cap":1.91,"length":5.17},
+    {"text":"pan","at":[24.78,96.08],"cap":1.91,"length":4.21},
+    {"text":"input","at":[24.78,120.29],"cap":1.91,"length":5.55},
+    {"text":"L","at":[52.25,21.63],"cap":1.72,"length":1.05,"color":"$white"},
+    {"text":"outputs","at":[59.62,21.63],"cap":1.82,"length":8.9,"color":"$white"},
+    {"text":"R","at":[66.99,21.63],"cap":1.72,"length":1.24,"color":"$white"},
+    {"text":"SCAN","at":[65.93,120.1],"cap":2.3,"length":8.42,"color":"$white"},
+    {"line":[[59.71,58.66],[59.71,61.72]],"color":"$white","weight":"hair"},
+    {"line":[[59.71,106.32],[59.71,109.57]],"color":"$white","weight":"hair"},
+    {"text":"width","at":[69.28,45.17],"cap":2.11,"length":8.13,"color":"$white","rotate":-90},
+    {"text":"center","at":[69.28,93.01],"cap":2.11,"length":9.57,"color":"$white","rotate":-90}
+  ],
+  "type": {"all":{"weight":700,"slant":10},"maker":{"slant":0}}
+}

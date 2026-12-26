@@ -1,0 +1,173 @@
+{
+  "id": "mutable-instruments/ripples",
+  "manufacturer": "Mutable Instruments",
+  "model": "Ripples (2020)",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog resonant filter with two-pole band-pass, two-pole and four-pole low-pass outputs, voltage control of cutoff and resonance, and a built-in VCA.",
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_2020/manual/",
+    "label": "Maker manual, power: The module draws 35mA from both the +12V and -12V supply rails."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.991,
+      "yMm": 81.621,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.991,
+      "yMm": 96.129,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 20.012,
+      "yMm": 81.621,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 20.012,
+      "yMm": 96.129,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 32.041,
+      "yMm": 81.621,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 32.041,
+      "yMm": 96.129,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hpOut",
+      "label": "HP",
+      "xMm": 7.991,
+      "yMm": 110.642,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bpOut",
+      "label": "BP",
+      "xMm": 20.012,
+      "yMm": 110.642,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lpOut",
+      "label": "LP",
+      "xMm": 32.041,
+      "yMm": 110.642,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 13.212,
+      "yMm": 25.479,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#1c1d20",
+      "bodyColor": "#1c1d20",
+      "markColor": "#f1f1ef"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 30.249,
+      "yMm": 46.942,
+      "kind": "knob",
+      "diameterMm": 10.5,
+      "color": "#1c1d20",
+      "bodyColor": "#1c1d20",
+      "markColor": "#f1f1ef"
+    },
+    {
+      "id": "input1Level",
+      "label": "INPUT 1 LEVEL",
+      "xMm": 7.991,
+      "yMm": 65.85,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1c1d20",
+      "bodyColor": "#1c1d20",
+      "markColor": "#f1f1ef"
+    },
+    {
+      "id": "fmAttenuverter",
+      "label": "FM ATTENUVERTER",
+      "xMm": 20.012,
+      "yMm": 65.85,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1c1d20",
+      "bodyColor": "#1c1d20",
+      "markColor": "#f1f1ef"
+    },
+    {
+      "id": "slope",
+      "label": "SLOPE",
+      "xMm": 32.341,
+      "yMm": 25.479,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "12 dB/oct",
+        "24 dB/oct"
+      ],
+      "diameterMm": 4.8,
+      "travelMm": 9.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_2020/manual/",
+      "label": "Mutable Instruments Ripples 2020 manual"
+    },
+    {
+      "url": "https://github.com/pichenettes/eurorack/blob/8bd0d8ecb19c6c11366d4d8f4d0bf94bfbe87b3f/ripples/hardware_design/panel/ripples2.ai",
+      "label": "Mutable Instruments Ripples 2020 panel vector CAD, commit 8bd0d8ecb19c6c11366d4d8f4d0bf94bfbe87b3f (CC BY-SA 3.0)"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_2020/",
+      "label": "Maker page, depth: Depth 25mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

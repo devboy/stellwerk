@@ -1,0 +1,1059 @@
+{
+  "id": "intellijel/atlantix",
+  "manufacturer": "Intellijel",
+  "model": "Atlantix",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A whole subtractive synthesizer voice in analog circuitry: dual oscillators feeding a multimode filter and VCA, plus envelope, noise, sample and hold.",
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 138,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/atlantix_manual_2024.09.12.pdf",
+    "label": "Maker manual, power: Current Draw 140 mA @ +12V, (Atlantix) 138 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "pitchAIn",
+      "label": "PITCH A",
+      "xMm": 8.699,
+      "yMm": 14.713,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1 V/Oct",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE",
+      "xMm": 21.677,
+      "yMm": 14.713,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "retrigIn",
+      "label": "RETRIG",
+      "xMm": 34.656,
+      "yMm": 14.713,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "levelIn",
+      "label": "LEVEL",
+      "xMm": 47.891,
+      "yMm": 14.713,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "envOut",
+      "label": "ENV",
+      "xMm": 60.806,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "invEnvOut",
+      "label": "INVERSE ENV",
+      "xMm": 74.105,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to -5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sineAOut",
+      "label": "VCO A SINE",
+      "xMm": 87.02,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "spikeBOut",
+      "label": "VCO B SPIKE",
+      "xMm": 100.127,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shOut",
+      "label": "S&H",
+      "xMm": 113.169,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "noiseOut",
+      "label": "NOISE",
+      "xMm": 126.148,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "noise",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "modXOut",
+      "label": "MOD X",
+      "xMm": 139.191,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "modYOut",
+      "label": "MOD Y",
+      "xMm": 152.233,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "qIn",
+      "label": "Q",
+      "xMm": 165.469,
+      "yMm": 14.713,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixerOut",
+      "label": "MIXER",
+      "xMm": 178.512,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcfOut",
+      "label": "VCF",
+      "xMm": 191.49,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 204.533,
+      "yMm": 14.713,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp max",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchBIn",
+      "label": "PITCH B",
+      "xMm": 8.699,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1 V/Oct",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fmBIn",
+      "label": "FM B",
+      "xMm": 21.677,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "syncBIn",
+      "label": "SYNC B",
+      "xMm": 34.656,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "syncAIn",
+      "label": "SYNC A",
+      "xMm": 47.891,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "imIn",
+      "label": "IM",
+      "xMm": 60.806,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1AIn",
+      "label": "FM 1 (VCO A)",
+      "xMm": 74.105,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2AIn",
+      "label": "FM 2 (VCO A)",
+      "xMm": 87.02,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pwmIn",
+      "label": "PWM",
+      "xMm": 100.127,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "holdIn",
+      "label": "HOLD",
+      "xMm": 113.169,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sampIn",
+      "label": "SAMP",
+      "xMm": 126.148,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1VcfIn",
+      "label": "FM 1 (VCF)",
+      "xMm": 139.191,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2VcfIn",
+      "label": "FM 2 (VCF)",
+      "xMm": 152.233,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcfIn",
+      "label": "VCF IN",
+      "xMm": 165.469,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaIn",
+      "label": "VCA IN",
+      "xMm": 178.512,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux1In",
+      "label": "AUX 1",
+      "xMm": 191.49,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux2In",
+      "label": "AUX 2",
+      "xMm": 204.533,
+      "yMm": 27.692,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "octaveA",
+      "label": "OCTAVE A",
+      "xMm": 12.49,
+      "yMm": 50.822,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "diameterMm": 14.3,
+      "startDeg": -105,
+      "endDeg": 105,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "octaveB",
+      "label": "OCTAVE B",
+      "xMm": 12.747,
+      "yMm": 75.944,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "diameterMm": 14.3,
+      "startDeg": -105,
+      "endDeg": 105,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "modXSource",
+      "label": "MOD X (1 SINE, 2 TRI, 3 SAW, 4 SQR, 5 S&H, 6 NOISE, 7 VCF, 8 VCA)",
+      "xMm": 15.445,
+      "yMm": 109.032,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "diameterMm": 14.3,
+      "startDeg": -105,
+      "endDeg": 105,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "modYSource",
+      "label": "MOD Y (1 SINE, 2 TRI, 3 SAW, 4 SQR, 5 S&H, 6 NOISE, 7 VCF, 8 MIX)",
+      "xMm": 41.788,
+      "yMm": 109.032,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "diameterMm": 14.3,
+      "startDeg": -105,
+      "endDeg": 105,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "pitchA",
+      "label": "PITCH A",
+      "xMm": 44.229,
+      "yMm": 50.758,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "pitchB",
+      "label": "PITCH B",
+      "xMm": 44.422,
+      "yMm": 75.751,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "im",
+      "label": "IM",
+      "xMm": 61.062,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 0.7,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "index",
+      "label": "INDEX",
+      "xMm": 74.105,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 7.6,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "fm2A",
+      "label": "FM 2 (VCO A)",
+      "xMm": 87.148,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 7.1,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 100.191,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 6.3,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 113.234,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 3.9,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "fm1Vcf",
+      "label": "FM 1 (VCF)",
+      "xMm": 139.358,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "fm2Vcf",
+      "label": "FM 2 (VCF)",
+      "xMm": 152.362,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "envAmount",
+      "label": "ENV (VCF)",
+      "xMm": 165.405,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 2.1,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 191.49,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 7.9,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 204.469,
+      "yMm": 59.624,
+      "kind": "fader",
+      "default": 3.6,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 61.062,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 4.3,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 74.105,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 8.8,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 87.148,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 6.6,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 100.191,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 3.7,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "aux1",
+      "label": "AUX 1",
+      "xMm": 113.234,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 6.7,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "aux2",
+      "label": "AUX 2",
+      "xMm": 126.276,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 4.8,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "attack",
+      "label": "A",
+      "xMm": 152.362,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 3.7,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "xMm": 165.405,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 7.2,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "xMm": 178.383,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 7.6,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "xMm": 191.49,
+      "yMm": 101.901,
+      "kind": "fader",
+      "default": 0.9,
+      "diameterMm": 2.1,
+      "travelMm": 27,
+      "capWidthMm": 5.6,
+      "capLengthMm": 5.8
+    },
+    {
+      "id": "syncType",
+      "label": "SYNC TYPE",
+      "xMm": 28.462,
+      "yMm": 42.084,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "HARD",
+        "X",
+        "SOFT"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "syncASource",
+      "label": "SYNC A SOURCE",
+      "xMm": 48.084,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO B SAW",
+        "GATE"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "fmType",
+      "label": "TZFM / EXP",
+      "xMm": 28.488,
+      "yMm": 50.629,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TZFM",
+        "EXP"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "tzfmCoupling",
+      "label": "AC / DC",
+      "xMm": 28.488,
+      "yMm": 59.174,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AC",
+        "DC"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "lfoVco",
+      "label": "LFO / VCO",
+      "xMm": 28.488,
+      "yMm": 67.167,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "pitchSource",
+      "label": "PITCH SOURCE",
+      "xMm": 28.616,
+      "yMm": 84.296,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A+B",
+        "B"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "modXUni",
+      "label": "MOD X UNI",
+      "xMm": 8.506,
+      "yMm": 94.191,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BIPOLAR",
+        "UNI"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "modXPolarity",
+      "label": "MOD X POLARITY",
+      "xMm": 22.512,
+      "yMm": 94.255,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "+"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "modYUni",
+      "label": "MOD Y UNI",
+      "xMm": 34.527,
+      "yMm": 94.191,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BIPOLAR",
+        "UNI"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "modYPolarity",
+      "label": "MOD Y POLARITY",
+      "xMm": 48.598,
+      "yMm": 94.255,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "+"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "pwmSource",
+      "label": "PWM SOURCE",
+      "xMm": 100.319,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO B SINE",
+        "ENV"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "holdSource",
+      "label": "HOLD SOURCE",
+      "xMm": 113.362,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO B SQUARE",
+        "GATE"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "shMode",
+      "label": "S&H / T&H",
+      "xMm": 126.341,
+      "yMm": 49.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "T&H",
+        "S&H"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "pulsePosition",
+      "label": "PULSE POSITION",
+      "xMm": 126.341,
+      "yMm": 62.708,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "EDGE",
+        "CENTER"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "phz",
+      "label": "VCF / PHZ",
+      "xMm": 174.952,
+      "yMm": 49.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PHZ",
+        "VCF"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "filterMode",
+      "label": "LP / BP / HP",
+      "xMm": 182.109,
+      "yMm": 49.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "poles",
+      "label": "2P / 4P",
+      "xMm": 178.473,
+      "yMm": 60.999,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2P",
+        "4P"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "fm2Polarity",
+      "label": "FM 2 POLARITY",
+      "xMm": 175.003,
+      "yMm": 72.05,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "+"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "envPolarity",
+      "label": "ENV POLARITY",
+      "xMm": 182.109,
+      "yMm": 72.05,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "INVERTED",
+        "NORMAL"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "aux1Source",
+      "label": "AUX 1 SOURCE",
+      "xMm": 191.619,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO A TRI",
+        "VCO B SQUARE"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "aux2Source",
+      "label": "AUX 2 SOURCE",
+      "xMm": 204.404,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO A SINE",
+        "VCO B SAW"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "subType",
+      "label": "SUB TYPE",
+      "xMm": 139.383,
+      "yMm": 89.822,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "OR",
+        "-2"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "noiseType",
+      "label": "NOISE TYPE",
+      "xMm": 139.383,
+      "yMm": 101.772,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PINK",
+        "WHITE"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "aux2Routing",
+      "label": "AUX 2 ROUTING",
+      "xMm": 139.448,
+      "yMm": 113.98,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCA",
+        "MIXER"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "envRate",
+      "label": "ENVELOPE RATE",
+      "xMm": 204.469,
+      "yMm": 89.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLOW",
+        "FAST",
+        "MED"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "envGate",
+      "label": "ENV / GATE",
+      "xMm": 204.597,
+      "yMm": 101.772,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ENV",
+        "GATE"
+      ],
+      "diameterMm": 4,
+      "axis": "horizontal",
+      "collar": "#de9a86"
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 204.469,
+      "yMm": 113.98,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ASYM",
+        "X",
+        "SYM"
+      ],
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "manualGate",
+      "label": "MANUAL GATE",
+      "xMm": 126.469,
+      "yMm": 75.879,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#e0303c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/atlantix/",
+      "label": "Intellijel Atlantix product page: 42 HP, 25 mm depth, silver panel image"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/atlantix_manual_2024.09.12.pdf",
+      "label": "Intellijel Atlantix Manual 2024.09.12: jack and control names, directions, ranges and switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

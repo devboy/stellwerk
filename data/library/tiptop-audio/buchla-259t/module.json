@@ -1,0 +1,523 @@
+{
+  "id": "tiptop-audio/buchla-259t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 259t",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Complex oscillator after Buchla: principal and modulation VCOs with waveshaping for timbre and harmonics, a modulation bus and automatic tuning.",
+  "power": {
+    "plus12Ma": 260,
+    "minus12Ma": 105,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_259t.pdf",
+    "label": "Maker manual, power: Power: +12V 260mA/ -12V 105mA"
+  },
+  "ports": [
+    {
+      "id": "mod-triangle-out",
+      "label": "Modulation Osc Triangle Out",
+      "xMm": 12.31,
+      "yMm": 16.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9
+    },
+    {
+      "id": "mod-cv-out",
+      "label": "Modulation Osc c.v. Out",
+      "xMm": 25.12,
+      "yMm": 16.31,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "color": "#1d5592"
+    },
+    {
+      "id": "mod-signal-out",
+      "label": "Modulation Osc Signal Out",
+      "xMm": 38.19,
+      "yMm": 16.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9
+    },
+    {
+      "id": "mod-gate-out",
+      "label": "Modulation Gate Out",
+      "xMm": 51.19,
+      "yMm": 16.31,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.2,
+      "color": "#b8101c"
+    },
+    {
+      "id": "principal-sine-out",
+      "label": "Principal Osc Sine Out",
+      "xMm": 92,
+      "yMm": 16.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "principal-square-out",
+      "label": "Principal Osc Square Out",
+      "xMm": 105.25,
+      "yMm": 16.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "principal-final-out",
+      "label": "Principal Osc Final Out",
+      "xMm": 118.31,
+      "yMm": 16.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "principal-gate-out",
+      "label": "Principal Gate Out",
+      "xMm": 131.25,
+      "yMm": 16.31,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.2,
+      "color": "#b8101c"
+    },
+    {
+      "id": "symmetry-cv-in",
+      "label": "Symmetry c.v. In",
+      "xMm": 166.31,
+      "yMm": 16.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    },
+    {
+      "id": "order-cv-in",
+      "label": "Order c.v. In",
+      "xMm": 166.31,
+      "yMm": 42.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    },
+    {
+      "id": "phase-lock-in",
+      "label": "Phase Lock Input",
+      "xMm": 111.44,
+      "yMm": 38.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "mod-fm-in",
+      "label": "Modulation Osc f.m. In",
+      "xMm": 16.19,
+      "yMm": 111.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "mod-keyboard-art-in",
+      "label": "Modulation Osc Keyboard / ART Input",
+      "xMm": 33.38,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1V/OCT or ART",
+      "diameterMm": 10,
+      "color": "#a9a9ad"
+    },
+    {
+      "id": "mod-cv-in",
+      "label": "Modulation Osc Frequency c.v. In",
+      "xMm": 51.38,
+      "yMm": 111.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    },
+    {
+      "id": "mod-index-cv-in",
+      "label": "Mod. Index c.v. In",
+      "xMm": 71.94,
+      "yMm": 111.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    },
+    {
+      "id": "principal-fm-in",
+      "label": "Principal Osc f.m. In",
+      "xMm": 96.31,
+      "yMm": 111.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "principal-keyboard-art-in",
+      "label": "Principal Osc Keyboard / ART Input",
+      "xMm": 113.75,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1V/OCT or ART",
+      "diameterMm": 10,
+      "color": "#a9a9ad"
+    },
+    {
+      "id": "principal-cv-in",
+      "label": "Principal Osc Pitch c.v. In",
+      "xMm": 131.5,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    },
+    {
+      "id": "timbre-cv-in",
+      "label": "Timbre c.v. In",
+      "xMm": 156.38,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mod-frequency",
+      "label": "Modulation Frequency (Hz)",
+      "xMm": 25.44,
+      "yMm": 67.5,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "mod-fine",
+      "label": "Modulation Fine Tune",
+      "xMm": 51.06,
+      "yMm": 60.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "mod-fm-amount",
+      "label": "Modulation f.m. Amount",
+      "xMm": 11.88,
+      "yMm": 94.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "mod-cv-amount",
+      "label": "Modulation c.v. Attenuverter",
+      "xMm": 51.06,
+      "yMm": 94.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "mod-index",
+      "label": "Mod. Index",
+      "xMm": 71.62,
+      "yMm": 69.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "mod-index-cv-amount",
+      "label": "Mod. Index c.v. Attenuverter",
+      "xMm": 71.62,
+      "yMm": 94.19,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "principal-pitch",
+      "label": "Principal Pitch (Hz)",
+      "xMm": 104.94,
+      "yMm": 67.5,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "principal-fine",
+      "label": "Principal Fine Tune",
+      "xMm": 131.31,
+      "yMm": 60.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "principal-fm-amount",
+      "label": "Principal f.m. Amount",
+      "xMm": 92,
+      "yMm": 94.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "principal-cv-amount",
+      "label": "Principal c.v. Attenuverter",
+      "xMm": 131.25,
+      "yMm": 94.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "phase-lock-gain",
+      "label": "Phase Lock Gain",
+      "xMm": 131.31,
+      "yMm": 40.31,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "symmetry",
+      "label": "Harmonics Symmetry (even / odd)",
+      "xMm": 152.25,
+      "yMm": 26.44,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "order",
+      "label": "Harmonics Order (low / high)",
+      "xMm": 152.31,
+      "yMm": 52.56,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "timbre",
+      "label": "Timbre",
+      "xMm": 156.44,
+      "yMm": 74.19,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "timbre-cv-amount",
+      "label": "Timbre c.v. Attenuverter",
+      "xMm": 156.19,
+      "yMm": 94.12,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "fluted",
+      "markColor": "#1a1a20"
+    },
+    {
+      "id": "phase-lock",
+      "label": "Phase Lock switch",
+      "xMm": 77.88,
+      "yMm": 16.06,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "color": "#2668c8"
+    },
+    {
+      "id": "amplitude-mod",
+      "label": "Ampl. Mod. switch",
+      "xMm": 77.88,
+      "yMm": 28.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "color": "#2668c8"
+    },
+    {
+      "id": "pitch-mod",
+      "label": "Pitch Mod. switch",
+      "xMm": 77.88,
+      "yMm": 40.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "color": "#2668c8"
+    },
+    {
+      "id": "timbre-mod",
+      "label": "Timbre Mod. switch",
+      "xMm": 77.94,
+      "yMm": 52.06,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "color": "#2668c8"
+    },
+    {
+      "id": "waveshape",
+      "label": "Modulation Signal Waveshape",
+      "xMm": 51.62,
+      "yMm": 38.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "triangle",
+        "square",
+        "sawtooth"
+      ],
+      "diameterMm": 7,
+      "color": "#2668c8"
+    },
+    {
+      "id": "range",
+      "label": "Modulation Range (low / high / ART)",
+      "xMm": 24.81,
+      "yMm": 38.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "options": [
+        "low",
+        "high",
+        "ART"
+      ],
+      "diameterMm": 7.6,
+      "color": "#dedee0",
+      "bezel": "#a9a9ad"
+    },
+    {
+      "id": "art",
+      "label": "Principal 1V/OCT / ART",
+      "xMm": 92.44,
+      "yMm": 38.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "options": [
+        "1V/OCT",
+        "ART"
+      ],
+      "diameterMm": 7.6,
+      "color": "#dedee0",
+      "bezel": "#a9a9ad"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Tiptop Audio product page (identity, width, front panel image)"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_259t.pdf",
+      "label": "Tiptop Audio 259t manual (width, depth, power, jack and control functions)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

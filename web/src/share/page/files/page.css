@@ -1,0 +1,80 @@
+@font-face { font-family: 'Stellwerk Sans'; src: url('font.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root { --light: #fbfaf6; --light-2: #cfcec9; --light-3: #a4a39f; --night: #060607; --line: rgb(251 250 246 / .14); --edge: clamp(20px, 5vw, 72px); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--light); font: 450 16px/1.45 'Stellwerk Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
+:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 3px; }
+
+header { position: relative; height: min(100svh, 72vw); min-height: 62svh; overflow: hidden; }
+header :is(video, img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+header::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#06060700 45%, #060607a6 78%, var(--night)); pointer-events: none; }
+.words { position: absolute; z-index: 1; inset: auto var(--edge) clamp(24px, 6vh, 64px); }
+h1 { max-width: 22ch; font-size: clamp(36px, 5.2vw, 76px); font-weight: 560; font-stretch: 112%; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.words p { max-width: 56ch; margin-top: 16px; font-size: clamp(16px, 1.5vw, 21px); color: var(--light-2); text-wrap: pretty; }
+
+.patch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 6vw, 88px) var(--edge); align-items: start; }
+.stage { position: sticky; top: 24px; }
+#drawing { display: block; width: 100%; height: auto; max-height: calc(100svh - 48px); touch-action: pan-y; cursor: grab; }
+#drawing:active { cursor: grabbing; }
+.zoom { display: none; gap: 6px; margin-top: 14px; }
+.ready .zoom { display: flex; }
+.zoom button { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 3px; background: rgb(251 250 246 / .1); text-align: center; }
+.zoom button:hover { background: rgb(251 250 246 / .17); }
+
+.body { fill: #1b1d20; } .row { fill: #08090a; }
+.missing { fill: #5b5f62; } .screw { fill: #c9c8c2; stroke: #33363a; stroke-width: .35; }
+.dark { fill: #25272a; } .light { fill: #d9d6cc; } .metal { fill: #b7b4ac; } .plain { fill: #3a3f43; }
+.nut { fill: #c9c6be; } .hole { fill: #0b0c0d; } .button { fill: #8f8c85; } .slot { fill: #0d0e0f; stroke: #8f8c85; stroke-width: .4; }
+.knob { fill: #141517; stroke: #6d6b66; stroke-width: .5; } .ring { fill: #2a2c2f; stroke: #6d6b66; stroke-width: .5; }
+.pointer { stroke: #fbfaf6; stroke-width: .9; stroke-linecap: round; }
+.panel:not(.used) { opacity: .5; }
+.panel text { fill: var(--light); font-weight: 600; text-anchor: middle; }
+.cables path { fill: none; stroke-linecap: round; } .cables .shadow { stroke: #000; stroke-opacity: .5; stroke-width: 3; } .cables .edge { stroke: #060607; stroke-width: 3.4; } .cables .line { stroke: currentColor; stroke-width: 2.2; }
+.plug { fill: currentColor; stroke: #060607; stroke-width: .6; } .tip { fill: #060607; }
+[data-cable] { transition: opacity .17s; } .showing [data-cable]:not(.on) { opacity: .1; }
+
+.list { display: grid; gap: 34px; }
+h2 { font-size: 26px; font-weight: 580; font-stretch: 106%; letter-spacing: -.015em; }
+h3 { font-size: 19px; font-weight: 580; font-stretch: 106%; letter-spacing: -.012em; }
+.list section > p { margin-top: 4px; color: var(--light-3); font-size: 14px; }
+.list ol { margin-top: 10px; list-style: none; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); }
+.list button { position: relative; display: grid; width: 100%; padding: 10px 8px 10px 24px; }
+.list h3 button { padding-block: 4px; }
+.list i { position: absolute; left: 3px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.list h3 i { top: 12px; }
+.list li i { bottom: 18px; height: auto; }
+.list span { color: var(--light-2); font-size: 15px; } .list h3 span { color: var(--light); font-size: inherit; } .list b { font-weight: 580; color: var(--light); }
+.list small { margin-top: 4px; color: var(--light-3); font-size: 13px; }
+.list button:hover, .list button[aria-pressed=true] { background: rgb(251 250 246 / .1); }
+
+.turn { position: relative; user-select: none; -webkit-user-select: none; }
+.turn img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; touch-action: pan-y; }
+.turn.live { cursor: ew-resize; }
+.turn button, .turn p { position: absolute; left: 50%; bottom: clamp(20px, 5vw, 56px); translate: -50% 0; padding: 14px 24px; border-radius: 3px; white-space: nowrap; }
+.turn button { background: var(--light); color: #101114; font-weight: 600; }
+.turn p { background: #060607c7; pointer-events: none; transition: opacity .34s; }
+.turn.live button { display: none; } html:not(.ready) .turn button { display: none; }
+
+.modules { padding: clamp(36px, 6vw, 88px) var(--edge); }
+.modules ul { margin-top: 18px; list-style: none; columns: 260px; column-gap: 48px; color: var(--light-3); }
+.modules li { padding: 5px 0; break-inside: avoid; } .modules b { font-weight: 580; color: var(--light); }
+footer { padding: 24px var(--edge) 48px; color: var(--light-3); font-size: 14px; }
+
+@media (max-width: 860px) {
+  header { height: 78svh; }
+  .patch { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .stage { top: 0; z-index: 1; padding: 8px 0 12px; background: var(--night); }
+  #drawing { max-height: 52svh; } .zoom { padding-inline: var(--edge); } .list { padding-inline: var(--edge); }
+  .turn img { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* On a very large screen read from the same distance, words grow with it. */
+@media (min-width: 2400px) {
+  :root { --larger: 1.4; --edge: 4.5vw; } .patch { grid-template-columns: minmax(0, 1fr) 540px; }
+  .words, .zoom, .list, .modules, footer, .turn :is(button, p) { zoom: var(--larger); }
+  .words, .modules, footer { --edge: calc(4.5vw / var(--larger)); }
+}
+@media (min-width: 3400px) { :root { --larger: 1.75; } .patch { grid-template-columns: minmax(0, 1fr) 680px; } }

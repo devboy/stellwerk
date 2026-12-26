@@ -1,0 +1,40 @@
+/** What the first line teaches a newcomer, one step at a time. */
+export type Lesson = 'look' | 'cable' | 'sound' | 'module';
+/** What someone has done that bears on it. `went-on` is taking something else in hand or opening a sheet. */
+export type Deed = 'looked' | 'took-cable' | 'plugged' | 'went-on' | 'added' | 'chose-sound' | 'closed';
+export type Progress = {
+  learnt: readonly Lesson[];
+  /** A first cable is in, so sound has something to be about. */ plugged: boolean;
+  closed: boolean;
+};
+
+export const START: Progress = { learnt: [], plugged: false, closed: false };
+
+const TEACHES: Record<Exclude<Deed, 'plugged' | 'went-on' | 'closed'>, readonly Lesson[]> = {
+  looked: ['look'],
+  // Who does the next thing has no need of the one before.
+  'took-cable': ['look', 'cable'],
+  added: ['look', 'module'],
+  'chose-sound': ['sound'],
+};
+
+/** The progress after this; the same object if it teaches nothing new. */
+export function after(progress: Progress, deed: Deed): Progress {
+  if (progress.closed) return progress;
+  if (deed === 'closed') return { ...progress, closed: true };
+  if (deed === 'plugged') return progress.plugged ? progress : { ...progress, plugged: true };
+  // The offer of sound is made once: whoever goes on has seen it.
+  const taught = deed === 'went-on' ? (progress.plugged ? ['sound' as const] : []) : TEACHES[deed];
+  const news = taught.filter(lesson => !progress.learnt.includes(lesson));
+  return news.length ? { ...progress, learnt: [...progress.learnt, ...news] } : progress;
+}
+
+/** What to say now, or null when there is nothing left to say. In an empty rack only adding a module makes sense. */
+export function lessonNow({ learnt, plugged, closed }: Progress, soundOn: boolean, empty = false): Lesson | null {
+  if (closed) return null;
+  if (empty) return learnt.includes('module') ? null : 'module';
+  if (!learnt.includes('look')) return 'look';
+  if (!learnt.includes('cable')) return 'cable';
+  if (plugged && !soundOn && !learnt.includes('sound')) return 'sound';
+  return learnt.includes('module') ? null : 'module';
+}

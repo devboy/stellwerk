@@ -1,0 +1,59 @@
+{
+  "variants": {
+    "make-noise/wogglebug": {"panel":"#19191c","ink":"#eeede8","gold":"#c3a362","patch":"#e4e6e3","finish":"satin","glow":"#66731f","amber":"#f39a2c","red":"#a8283e"}
+  },
+  "maker": "Make Noise",
+  "screwStyle": "hole",
+  "title": {"at":[25.58,4.35],"cap":3.58,"length":28.65,"weight":650},
+  "parts": [
+    {"match":["jack:*","knob:*","button:*"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":16.97,"y":91.92,"d":3.58,"color":"#5b6cff","lit":true}
+  ],
+  "type": {"all":{"weight":500},"maker":{"weight":500}},
+  "print": [
+    {"ring":[7.5,3],"r":2.45,"fill":"$gold"},
+    {"ring":[7.5,125.5],"r":2.45,"fill":"$gold"},
+    {"ring":[43,3],"r":2.45,"fill":"$gold"},
+    {"ring":[43,125.5],"r":2.45,"fill":"$gold"},
+    {"text":"RICHTER","at":[26.43,1.28],"cap":1.88,"length":9.38,"color":"$gold","weight":350},
+    {"text":"SMOOTH","at":[3.75,14.92],"cap":2.9,"length":10.06,"weight":450,"rotate":-90},
+    {"text":"WOGGLE","at":[47.92,14.92],"cap":2.9,"length":10.06,"weight":450,"rotate":90},
+    {"text":"AUDIO","at":[4.26,21.74],"cap":2.3,"length":5.97,"color":"$gold"},
+    {"line":[[1.02,23.88],[13.22,23.88]],"color":"$gold","weight":0.42},
+    {"line":[[38.37,23.88],[50.14,23.88]],"color":"$gold","weight":0.42},
+    {"text":"EXTERNAL","at":[6.99,26.09],"cap":2.9,"length":11.08,"weight":320},
+    {"text":"STEPPED","at":[43.83,26.43],"cap":2.9,"length":10.23,"weight":320},
+    {"box":[0.6,28.31,22.94,10.83],"radius":0.3,"fill":"$patch"},
+    {"box":[0.6,40.42,11.85,11.34],"radius":0.3,"fill":"$patch"},
+    {"box":[27.29,28.39,14.5,10.83],"radius":0.6,"fill":"$glow"},
+    {"icon":"steps","at":[34.79,33.77],"size":4.78,"color":"$gold"},
+    {"line":[[23.28,39.82],[20.98,42.29]],"weight":0.35},
+    {"line":[[28.82,40.08],[30.87,42.12]],"weight":0.35},
+    {"text":"EGO","at":[20.55,43.49],"cap":2.22,"length":3.58,"weight":320},
+    {"text":"Id","at":[31.21,43.49],"cap":2.22,"length":2.05,"weight":320},
+    {"text":"SMOOTH","at":[44.17,41.1],"cap":2.9,"length":9.81,"weight":320},
+    {"icon":"sine","at":[27.29,46.05],"size":4.6},
+    {"line":[[30.27,46.05],[39.91,44.85]],"weight":0.42,"arrow":"end"},
+    {"text":"INFLUENCE","at":[6.82,54.15],"cap":3.15,"length":12.11,"weight":320},
+    {"text":"WOGGLE","at":[45.19,55.77],"cap":2.9,"length":9.81,"weight":320},
+    {"text":"CV","at":[2.98,61.56],"cap":2.56,"length":4.09,"color":"$gold"},
+    {"text":"CLK","at":[4.01,65.83],"cap":2.56,"length":6.4,"color":"$gold"},
+    {"line":[[1.02,63.61],[18.08,63.61],[18.08,70.01],[50.31,70.01]],"color":"$gold","weight":0.5},
+    {"icon":"random","at":[28.82,66.17],"size":4.26},
+    {"line":[[31.55,66.17],[38.88,65.66]],"weight":0.42,"arrow":"end"},
+    {"text":"SPEED","at":[6.22,71.88],"cap":3.24,"length":8.36,"weight":300},
+    {"box":[0.6,74.44,12.96,10.4],"radius":0.3,"fill":"$patch"},
+    {"line":[[13.56,79.3],[20.29,79.3]],"weight":0.55},
+    {"line":[[27.2,85.7],[27.2,92.52]],"weight":0.42,"arrow":"end"},
+    {"text":"BURST","at":[36.67,85.01],"cap":2.3,"length":8.53,"weight":330,"rotate":-42},
+    {"text":"INT","at":[38.03,93.8],"cap":2.3,"length":3.58,"weight":330,"rotate":32},
+    {"text":"CLK","at":[34.79,98.06],"cap":2.3,"length":3.92,"weight":330,"rotate":32}
+  ],
+  "motifs": [
+    {"motif":"flint","pieces":[{"kind":"broken","points":[[6.82,7.5],[17.57,10.23],[19.78,8.36]],"color":"$ink"},{"kind":"broken","points":[[31.38,8.36],[33.6,10.23],[44.34,7.5]],"color":"$ink"},{"kind":"hatch","area":[16.37,18.59,6.65,4.09],"color":"$ink","angle":50},{"kind":"hatch","area":[28.31,18.59,6.65,4.09],"color":"$ink","angle":130},{"kind":"sparks","area":[17.57,6.65,16.2,2.22],"color":"$gold","count":8},{"kind":"grid","area":[32.74,73.33,6.48,7.25],"color":"$amber","step":1.5,"r":0.45,"keep":0.55},{"kind":"broken","points":[[0.85,89.11],[2.73,86.12],[11.08,86.63],[14.5,97.63],[19.78,101.04],[20.29,98.06]],"color":"$gold"},{"kind":"broken","points":[[0.85,98.91],[5.97,105.05],[2.56,118.52]],"color":"$ink"},{"kind":"broken","points":[[1.88,98.57],[8.53,101.98],[17.05,118.52],[23.02,120.74]],"color":"$ink","width":0.35},{"kind":"hatch","area":[10.23,95.5,4.26,5.54],"color":"$gold","angle":20},{"kind":"sparks","area":[10.23,104.03,9.55,16.2],"color":"$ink","count":14},{"kind":"grid","area":[1.19,119.38,12.45,2.13],"color":"$gold"},{"kind":"sparks","area":[32.83,105.73,14.07,12.79],"color":"$red","count":12,"size":1.8}]}
+  ],
+  "name": "WOGGLEBUG",
+  "sign": {"at":[25.41,124.49],"cap":2,"length":12.5}
+}

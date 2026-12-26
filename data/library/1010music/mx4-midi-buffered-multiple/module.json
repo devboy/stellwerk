@@ -1,0 +1,77 @@
+{
+  "id": "1010music/mx4-midi-buffered-multiple",
+  "manufacturer": "1010music",
+  "model": "MX4 MIDI Buffered Multiple",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "description": "Powered MIDI splitter with 3.5 mm minijacks: one incoming MIDI signal is buffered and copied to four outputs. Discontinued.",
+  "power": {
+    "plus12Ma": 4,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/mx4",
+    "label": "Maker page, power: +12V: 4mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi-in",
+      "label": "MIDI IN",
+      "xMm": 7.7,
+      "yMm": 16.2,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8
+    },
+    {
+      "id": "midi-out1",
+      "label": "MIDI OUT 1",
+      "xMm": 7.7,
+      "yMm": 78.1,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8
+    },
+    {
+      "id": "midi-out2",
+      "label": "MIDI OUT 2",
+      "xMm": 7.7,
+      "yMm": 89.85,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8
+    },
+    {
+      "id": "midi-out3",
+      "label": "MIDI OUT 3",
+      "xMm": 7.7,
+      "yMm": 102,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8
+    },
+    {
+      "id": "midi-out4",
+      "label": "MIDI OUT 4",
+      "xMm": 7.7,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/mx4",
+      "label": "1010music product page: 3 HP, function, discontinued status"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2017/08/MX4-by-1010-Music-User-Guide.pdf",
+      "label": "MX4 User Guide: one MIDI input, four outputs, TRS mapping"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

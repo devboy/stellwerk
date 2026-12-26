@@ -1,0 +1,262 @@
+{
+  "id": "shakmat/time-wizard",
+  "manufacturer": "Shakmat",
+  "model": "Time Wizard",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Six-way clock divider and multiplier with unusual ratios, arranged in two sections with auto reset and logic combinations for rhythmic triggers and gates.",
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/tw/TW-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 20 mA @ +12V 0 mA @ -12V 0 mA @ +5V"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 5.8,
+      "yMm": 96.3,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA1",
+      "label": "A1",
+      "xMm": 15.45,
+      "yMm": 96.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA2",
+      "label": "A2",
+      "xMm": 25.2,
+      "yMm": 96.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA3",
+      "label": "A3",
+      "xMm": 34.95,
+      "yMm": 96.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "rstInB",
+      "label": "RST / IN B",
+      "xMm": 5.8,
+      "yMm": 110.3,
+      "direction": "in",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB4",
+      "label": "B4",
+      "xMm": 15.45,
+      "yMm": 110.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB5",
+      "label": "B5",
+      "xMm": 25.2,
+      "yMm": 110.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB6",
+      "label": "B6",
+      "xMm": 34.95,
+      "yMm": 110.3,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "multiA",
+      "label": "MULTI A",
+      "xMm": 4.9,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "x4",
+        "x3",
+        "x1"
+      ],
+      "default": "x1",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "clockB",
+      "label": "CLOCK B",
+      "xMm": 15.3,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "IN B",
+        "B4",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "logicA2",
+      "label": "LOGIC A2",
+      "xMm": 25.5,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OR A3",
+        "AND B5",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "resetB6",
+      "label": "RESET B6",
+      "xMm": 36.4,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A+B",
+        "A",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "divA1",
+      "label": "A1",
+      "xMm": 10.15,
+      "yMm": 42.25,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#47484b",
+      "bodyColor": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    },
+    {
+      "id": "divA2",
+      "label": "A2",
+      "xMm": 10.15,
+      "yMm": 60.8,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#47484b",
+      "bodyColor": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    },
+    {
+      "id": "divA3",
+      "label": "A3",
+      "xMm": 10.15,
+      "yMm": 79.5,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#47484b",
+      "bodyColor": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    },
+    {
+      "id": "divB4",
+      "label": "B4",
+      "xMm": 30.55,
+      "yMm": 42.25,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "bodyColor": "#47484b",
+      "color": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    },
+    {
+      "id": "divB5",
+      "label": "B5",
+      "xMm": 30.55,
+      "yMm": 60.8,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#47484b",
+      "bodyColor": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    },
+    {
+      "id": "divB6",
+      "label": "B6",
+      "xMm": 30.55,
+      "yMm": 79.5,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#47484b",
+      "bodyColor": "#47484b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#d6d7d9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/time-wizard/",
+      "label": "Shakmat product page: name, width, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/tw/TW-User_Manual.pdf",
+      "label": "Shakmat user manual: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

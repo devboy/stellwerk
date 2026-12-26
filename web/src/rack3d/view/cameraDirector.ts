@@ -1,0 +1,361 @@
+import * as THREE from 'three';
+import { scaled } from '../../design/scale.ts';
+import { coveredEdges } from '../../views/covered.ts';
+import { HP_MM } from '../../generated/contracts.ts';
+import { indexProject } from '../../model/projectIndex.ts';
+import { type CameraRequest } from '../../views/scene.ts';
+import type { Arrival } from '../arrival.ts';
+import { caseFrontAt } from '../cabinet.ts';
+import { createCameraFlight } from '../cameraFlight.ts';
+import type { CameraLimits } from '../cameraLimits.ts';
+import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
+import type { CableStand } from '../cableStand.ts';
+import { pointBox } from '../highlights.ts';
+import type { PickPanel } from '../picker.ts';
+import { FOCUS_ROOM, HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, type Framing } from '../views.ts';
+import { meanNormal, panelCorners, viewportOf } from './screenSpace.ts';
+import type { ViewCamera } from './specialViews.ts';
+import type { RackModel } from './rackModel.ts';
+import type { Scene3DProps } from './updates.ts';
+
+export type CameraSurroundings = {
+  host: HTMLElement;
+  rig: CameraRig;
+  stand: CableStand;
+  model: RackModel;
+  rack: THREE.Object3D;
+  views: ViewCamera;
+  arrival: Arrival;
+  props(): Scene3DProps;
+  /** Whether there is anything to look at yet. */
+  loaded(): boolean;
+  /** Brings the rack in line with the props before it is framed. */
+  sync(): void;
+  wake(): void;
+  /** Draws again with the camera where it is. */
+  invalidate(): void;
+};
+
+export type CameraDirector = {
+  /** Keeps this in the picture from now on. */
+  frame(framing: Framing, animated?: boolean): void;
+  /** Frames it anew, because the window or the rack changed. */
+  refit(): void;
+  /** Goes to look at something and, with null, back to exactly where the camera was. */
+  visit(what: Framing | null): void;
+  request(wanted: CameraRequest): void;
+  /** The user takes the camera by hand. */
+  userTakes(): void;
+  /** A special view takes the camera. Returns where it is, or where it was about to come to rest. */
+  viewTakes(): CameraPose;
+  /** No view has the camera any more; whatever was framed before comes back. */
+  viewsReturned(): void;
+  /** Eases back far enough to have these points in the picture too, if they are not, looking the same way. */
+  reveal(points: readonly THREE.Vector3[]): void;
+  /** Goes back to where it was before the last reveal, unless someone has moved it since. */
+  unreveal(): void;
+  /** Goes where it was sent, without framing anything. */
+  land(pose: CameraPose): void;
+  /** Where it is going, or where it is. */
+  destination(): CameraPose;
+  flying(): boolean;
+  /** Moves on. Returns whether the camera moved. */
+  step(now: number): boolean;
+};
+
+const MODULE_MARGIN = 1.65;
+const ZOOM_STEP = 1.3,
+  TURN_STEP = { yaw: 0.35, pitch: 0.28 };
+/** From further away the rack is too small to do anything with. */
+const FARTHEST_MM = { rack: 2600, views: 5200 };
+
+export function createCameraDirector({
+  host,
+  rig,
+  stand,
+  model,
+  rack,
+  views,
+  arrival,
+  props,
+  loaded,
+  sync,
+  wake,
+  invalidate,
+}: CameraSurroundings): CameraDirector {
+  const flight = createCameraFlight(rig);
+  let framing: Framing | null = !props().studioEnvironment ? { kind: 'rack', view: 'isometric' } : { kind: 'home' };
+  /** What the camera was framing before a special view took it, and the case as it was then. */
+  let setAside: { framing: Framing | null; caseKey: string } | null = null;
+  /** Where the camera was before it went to look at something for a while. */
+  let before: { pose: CameraPose; framing: Framing | null } | null = null;
+  /** What somebody asked to see while the rack was folding. */
+  let postponed: CameraRequest | null = null;
+  /** Where the camera was before it drew back to show something on the desk. */
+  let unrevealed: { pose: CameraPose; framing: Framing | null } | null = null;
+  /** A stretch of a row somebody wants to have in the picture, once the camera rests. */
+  let toSee: { rowId: string; xHp: number; hp: number } | null = null;
+
+  /** The part of the picture that nothing lies over. */
+  const uncovered = (): FreeArea => {
+    const { left, right, bottom } = coveredEdges(host),
+      width = Math.max(1, host.clientWidth),
+      height = Math.max(1, host.clientHeight);
+    return {
+      width: 1 - (left + right) / width,
+      height: 1 - bottom / height,
+      aside: (right - left) / width,
+      raise: bottom / 2 / height,
+    };
+  };
+  /** The corners of all that belongs to the rack: the case, the cable holder and what lies on the desk. */
+  const setUp = (): THREE.Vector3[] => {
+    const { project, modulesInHand } = props(),
+      { placements } = indexProject(project),
+      inHand = new Set(modulesInHand?.ids);
+    const onDesk = [...model.panels.values()].filter(
+      ({ instanceId }) => !placements.has(instanceId) && !inHand.has(instanceId),
+    );
+    return [...boxCorners(rackBounds(project)), ...boxCorners(stand.bounds()), ...onDesk.flatMap(panelCorners)];
+  };
+  /** The user can take the camera anywhere around the rack and what belongs to it, but not away from it. */
+  const limits = (): CameraLimits => {
+    const cabinet = model.cabinet,
+      around = new THREE.Box3().setFromPoints(setUp()).union(cabinet.bounds),
+      beyond = views.bounds();
+    if (beyond)
+      return { around: around.union(beyond), deskY: -Infinity, farthest: FARTHEST_MM.views, frontAt: () => -Infinity };
+    // Beside the case stand the lamp, the loudspeakers and the cable holder, so there the camera stays in front of all of it.
+    const { min, max } = cabinet.bounds;
+    return {
+      around,
+      deskY: model.layout.desk.topY,
+      farthest: FARTHEST_MM.rack,
+      frontAt: (x, y) => (x > min.x && x < max.x ? caseFrontAt(cabinet, y) : max.z),
+    };
+  };
+
+  /** Seen from between the ways they face, panels fill the picture, not the empty corners of a box around them. */
+  const several = (panels: readonly PickPanel[]): CameraPose =>
+    rig.framing(
+      panels.flatMap(panelCorners),
+      { yaw: 0.06, pitch: THREE.MathUtils.clamp(Math.asin(meanNormal(panels).y), 0.12, 0.95), margin: 1.08 },
+      uncovered(),
+    );
+  /** One module from the front; in focus, with room for what is written around it. */
+  const one = (panel: PickPanel, inFocus: boolean): CameraPose => {
+    const normal = new THREE.Vector3(0, 0, 1).transformDirection(panel.object.matrixWorld),
+      { clientWidth: width, clientHeight: height } = host;
+    const around = inFocus
+      ? {
+          width: Math.max(0.3, 1 - (scaled(FOCUS_ROOM.beside) * 2) / width),
+          height: Math.max(0.4, 1 - scaled(FOCUS_ROOM.above + FOCUS_ROOM.below) / height),
+          raise: scaled(FOCUS_ROOM.below - FOCUS_ROOM.above) / 2 / height,
+        }
+      : uncovered();
+    return rig.framing(
+      new THREE.Box3().setFromPoints(panelCorners(panel)),
+      {
+        yaw: Math.hypot(normal.x, normal.z) < 1e-6 ? 0 : Math.atan2(normal.x, normal.z),
+        pitch: Math.asin(THREE.MathUtils.clamp(normal.y, -1, 1)),
+        margin: inFocus ? 1 : MODULE_MARGIN,
+      },
+      around,
+    );
+  };
+  const module = (id: string, animated: boolean): CameraPose | null => {
+    const panel = model.panels.get(id),
+      inFocus = props().focusedId === id;
+    if (!panel) return null;
+    return (inFocus ? views.closeUp(id, animated) : null) ?? one(panel, inFocus);
+  };
+  const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
+    if (next.kind === 'studio') return studioPose(model.layout, rig.camera.aspect);
+    if (next.kind === 'home') {
+      // Next to words the rack counts, not what stands around it, which would keep it away from them.
+      const free = uncovered();
+      return rig.framing(free.width < 1 ? rackBounds(props().project) : setUp(), HOME_VIEW, free);
+    }
+    if (next.kind === 'rack') return rig.framing(rackBounds(props().project), RACK_VIEWS[next.view], uncovered());
+    if (next.kind === 'found') return views.found();
+    if (next.kind === 'holder') return rig.framing(stand.bounds(), { yaw: 0.2, pitch: 0.2, margin: 1.5 });
+    rack.updateMatrixWorld(true);
+    if (next.kind === 'module') return module(next.id, animated);
+    const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
+    if (panels.length > 1) return several(panels);
+    return panels[0] ? module(panels[0].instanceId, animated) : null;
+  };
+
+  const frame = (next: Framing, animated = props().animations) => {
+    framing = next;
+    unrevealed = null;
+    if (!loaded()) return;
+    sync();
+    const pose = poseFor(next, animated);
+    if (!pose) return;
+    if (arrival.running() && !animated) {
+      arrival.aim(pose);
+      wake();
+      return;
+    }
+    arrival.end();
+    flight.to(pose, animated);
+    wake();
+  };
+
+  /** One step of the keys that turn the camera or move it nearer. */
+  const nudge = (to: 'closer' | 'further' | 'left' | 'right' | 'up' | 'down') => {
+    framing = unrevealed = null;
+    const { target, ...pose } = flight.destination(),
+      turn = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1], closer: [0, 0], further: [0, 0] }[to];
+    const distance = pose.distance * (to === 'closer' ? 1 / ZOOM_STEP : to === 'further' ? ZOOM_STEP : 1);
+    rig.limitTo(limits());
+    flight.to(
+      rig.within({
+        ...pose,
+        target,
+        distance,
+        yaw: pose.yaw + turn[0]! * TURN_STEP.yaw,
+        pitch: pose.pitch + turn[1]! * TURN_STEP.pitch,
+      }),
+      props().animations,
+    );
+    wake();
+  };
+  const request = (wanted: CameraRequest) => {
+    if ('rack front side studio'.includes(wanted.to) && views.overview(props().animations)) return;
+    if (views.folded()) {
+      if (views.travelling()) postponed = wanted;
+      return;
+    }
+    views.release();
+    switch (wanted.to) {
+      case 'rack':
+        return frame({ kind: 'home' });
+      case 'front':
+      case 'side':
+        return frame({ kind: 'rack', view: wanted.to });
+      case 'studio':
+      case 'holder':
+        return frame({ kind: wanted.to });
+      case 'modules':
+        return frame({ kind: 'modules', ids: wanted.instanceIds });
+      case 'stretch':
+        toSee = wanted;
+        wake();
+        return;
+      case 'actual':
+        return;
+      default:
+        nudge(wanted.to);
+    }
+  };
+  /** Frames the whole set-up if a wanted stretch of a row is out of sight. */
+  const showStretch = () => {
+    if (!toSee || flight.flying()) return;
+    const surface = model.rowSurface(toSee.rowId),
+      { xHp, hp } = toSee,
+      view = viewportOf(host);
+    toSee = null;
+    if (!surface) return;
+    const { left, top, height, host: bank } = surface;
+    const seen = [xHp, xHp + hp].every(at =>
+      [top, top - height].every(y =>
+        pointBox(new THREE.Vector3(left + at * HP_MM, y, 0).applyMatrix4(bank.matrixWorld), rig.camera, view, 0),
+      ),
+    );
+    if (!seen) frame({ kind: 'home' });
+  };
+
+  return {
+    frame,
+    request,
+    refit() {
+      if (framing) frame(framing, false);
+      else invalidate();
+    },
+    visit(next) {
+      if (next)
+        before ??= { pose: views.home() ?? flight.destination(), framing: framing ?? setAside?.framing ?? null };
+      else if (!before) return;
+      views.release();
+      if (next) {
+        frame(next);
+        return;
+      }
+      flight.to(before!.pose, props().animations);
+      framing = before!.framing;
+      before = null;
+      wake();
+    },
+    reveal(points) {
+      if (!loaded() || arrival.running() || setAside) return;
+      const { left, right, bottom } = coveredEdges(host),
+        width = Math.max(1, host.clientWidth),
+        height = Math.max(1, host.clientHeight),
+        edge = new THREE.Vector3();
+      // Within the part nothing lies over.
+      const seen = points.every(point => {
+        edge.copy(point).project(rig.camera);
+        return (
+          edge.z < 1 &&
+          edge.x > (2 * left) / width - 1 &&
+          edge.x < 1 - (2 * right) / width &&
+          edge.y > (2 * bottom) / height - 1 &&
+          edge.y < 1
+        );
+      });
+      if (seen) return;
+      const pose = flight.destination();
+      unrevealed = { pose, framing };
+      if (framing?.kind !== 'home') framing = null;
+      const next = framing
+        ? poseFor(framing, true)!
+        : rig.framing([...setUp(), ...points], { yaw: pose.yaw, pitch: pose.pitch, margin: 1.03 }, uncovered());
+      flight.to(next, props().animations);
+      wake();
+    },
+    unreveal() {
+      if (!unrevealed) return;
+      flight.to(unrevealed.pose, props().animations);
+      framing = unrevealed.framing;
+      unrevealed = null;
+      wake();
+    },
+    userTakes() {
+      rig.limitTo(limits());
+      framing = setAside = unrevealed = null;
+      flight.stop();
+      views.release();
+    },
+    viewTakes() {
+      const pose = views.home() ?? flight.destination();
+      flight.stop();
+      setAside ??= framing && { framing, caseKey: model.caseKey };
+      framing = null;
+      return pose;
+    },
+    viewsReturned() {
+      if (setAside) {
+        const { framing: was, caseKey } = setAside;
+        framing ??= was;
+        setAside = null;
+        // The way back led to where the camera was before; the case may have changed since, or another view been asked for.
+        if ((model.caseKey !== caseKey || framing !== was) && framing) frame(framing);
+      }
+      if (postponed) {
+        const wanted = postponed;
+        postponed = null;
+        request(wanted);
+      }
+    },
+    land: pose => flight.to(pose, true),
+    destination: flight.destination,
+    flying: flight.flying,
+    step(now) {
+      const moved = flight.step(now);
+      showStretch();
+      return moved;
+    },
+  };
+}

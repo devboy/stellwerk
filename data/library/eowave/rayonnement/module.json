@@ -1,0 +1,131 @@
+{
+  "id": "eowave/rayonnement",
+  "manufacturer": "Eowave",
+  "model": "Rayonnement",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "description": "ADSR envelope generator with gate and retrigger inputs, which can also loop as an attack-decay cycle and so act as a simple LFO.",
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://escapefromnoise.com/sv/begagnat/produkt/begagnad-eowave-rayonnement.html",
+    "label": "Dealer page, power: Consumption: +12V 22mA, -12V 5mA"
+  },
+  "ports": [
+    {
+      "id": "trig-in",
+      "label": "DÉCL.",
+      "xMm": 6.6,
+      "yMm": 102.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "gate-in",
+      "label": "PORTE",
+      "xMm": 6.4,
+      "yMm": 114.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "env-out",
+      "label": "SORTIE",
+      "xMm": 18.8,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "Attaque",
+      "xMm": 12.9,
+      "yMm": 23.2,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#dfe0e1",
+      "faceShare": 0.78
+    },
+    {
+      "id": "decay",
+      "label": "Chute",
+      "xMm": 13.3,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#dfe0e1",
+      "faceShare": 0.78
+    },
+    {
+      "id": "sustain",
+      "label": "Sustain",
+      "xMm": 12.8,
+      "yMm": 65,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#dfe0e1",
+      "faceShare": 0.78
+    },
+    {
+      "id": "release",
+      "label": "Relâche",
+      "xMm": 12.8,
+      "yMm": 86.3,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#dfe0e1",
+      "faceShare": 0.78
+    },
+    {
+      "id": "loop",
+      "label": "Boucle",
+      "xMm": 19,
+      "yMm": 102.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "LOOP"
+      ],
+      "default": "OFF",
+      "diameterMm": 5.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/rayonnement",
+      "label": "Eowave legacy product page: name, 5 HP, controls, 0-10 V range"
+    },
+    {
+      "url": "https://www.eowave.com/modules/tempete",
+      "label": "Eowave product page (successor check, with its manual)"
+    },
+    {
+      "url": "https://escapefromnoise.com/sv/begagnat/produkt/begagnad-eowave-rayonnement.html",
+      "label": "Dealer page, power: Consumption: +12V 22mA, -12V 5mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

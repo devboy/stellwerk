@@ -1,0 +1,314 @@
+{
+  "id": "neuzeit-instruments/warp",
+  "manufacturer": "Neuzeit Instruments",
+  "model": "Warp",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Digital synth voice combining additive and wavetable synthesis, with spectral filter, effects, envelopes, LFOs and a modulation matrix.",
+  "power": {
+    "plus12Ma": 225,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.neuzeit-instruments.com/mediafiles/Manuals/Warp/Warp_Manual_v2_00.pdf",
+    "label": "Maker manual, power: Current: +12V: 225 mA max - 12V: 25 mA + 5V: 0 mA"
+  },
+  "ports": [
+    {
+      "id": "v-oct",
+      "label": "V/OCT",
+      "xMm": 10.06,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "posx-cv",
+      "label": "POSX",
+      "xMm": 21.44,
+      "yMm": 113.38,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "posy-cv",
+      "label": "POSY",
+      "xMm": 32.75,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "amt-cv",
+      "label": "AMT",
+      "xMm": 44.12,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "spec-cv",
+      "label": "SPEC",
+      "xMm": 55.38,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "spd-cv",
+      "label": "SPD",
+      "xMm": 66.56,
+      "yMm": 113.38,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "warp-cv",
+      "label": "WARP",
+      "xMm": 77.69,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "detn-cv",
+      "label": "DETN",
+      "xMm": 89.06,
+      "yMm": 113.31,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "out-1",
+      "label": "OUT1",
+      "xMm": 100.31,
+      "yMm": 113.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "out-2",
+      "label": "OUT2",
+      "xMm": 111.56,
+      "yMm": 113.31,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 32.69,
+      "yMm": 101.94,
+      "direction": "in",
+      "signal": "gate/trigger"
+    },
+    {
+      "id": "omni-cv",
+      "label": "OMNI",
+      "xMm": 89.19,
+      "yMm": 101.69,
+      "direction": "in",
+      "signal": "CV"
+    }
+  ],
+  "controls": [
+    {
+      "id": "posx",
+      "label": "POSX",
+      "xMm": 13.01,
+      "yMm": 18.5,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "amt",
+      "label": "AMT",
+      "xMm": 12.94,
+      "yMm": 42.69,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "spd",
+      "label": "SPD",
+      "xMm": 12.94,
+      "yMm": 67.25,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 12.88,
+      "yMm": 91.81,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "posy",
+      "label": "POSY",
+      "xMm": 109.15,
+      "yMm": 18.5,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "spec",
+      "label": "SPEC",
+      "xMm": 109,
+      "yMm": 42.69,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "warp",
+      "label": "WARP",
+      "xMm": 109.06,
+      "yMm": 67.25,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "detn",
+      "label": "DETN",
+      "xMm": 109.12,
+      "yMm": 91.88,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#b9b9c2"
+    },
+    {
+      "id": "matrix-posx",
+      "label": "POSX modulation amount",
+      "xMm": 36.38,
+      "yMm": 47.69,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "matrix-posy",
+      "label": "POSY modulation amount",
+      "xMm": 85.5,
+      "yMm": 47.69,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "matrix-spec",
+      "label": "SPEC modulation amount",
+      "xMm": 36.44,
+      "yMm": 72.31,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "matrix-warp",
+      "label": "WARP modulation amount",
+      "xMm": 85.56,
+      "yMm": 72.31,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "back",
+      "label": "BACK",
+      "xMm": 52,
+      "yMm": 91.88,
+      "kind": "button",
+      "diameterMm": 7,
+      "color": "#1a1ab8"
+    },
+    {
+      "id": "parameter",
+      "label": "PARA",
+      "xMm": 70,
+      "yMm": 91.88,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#121115",
+      "bodyColor": "#121115",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.neuzeit-instruments.com/products/warp",
+      "label": "Neuzeit Instruments product page"
+    },
+    {
+      "url": "https://www.neuzeit-instruments.com/mediafiles/Manuals/Warp/Warp_Manual_v2_00.pdf",
+      "label": "Neuzeit Instruments Warp manual"
+    },
+    {
+      "url": "https://www.neuzeit-instruments.com/mediafiles/Manuals/Warp/Warp_Quickstart_v2.pdf",
+      "label": "Neuzeit Instruments Warp quickstart and panel diagram"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 46.4,
+      "y": 45,
+      "width": 29.3,
+      "height": 29.7
+    }
+  ]
+}

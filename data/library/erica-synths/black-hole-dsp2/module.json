@@ -1,0 +1,228 @@
+{
+  "id": "erica-synths/black-hole-dsp2",
+  "manufacturer": "Erica Synths",
+  "model": "Black Hole DSP2",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Stereo effects processor covering reverb, delay, chorus and pitch programs, with a display, CV control of the parameters and clock rate, and an analogue dry/wet mix.",
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 56,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/298/file_id/214/",
+    "label": "Maker manual, power: Power consumption +170mA, -56mA"
+  },
+  "ports": [
+    {
+      "id": "p1cv",
+      "label": "PARAM1 CV",
+      "xMm": 8.1,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "p2cv",
+      "label": "PARAM2 CV",
+      "xMm": 24.35,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "p3cv",
+      "label": "PARAM3 CV",
+      "xMm": 40.6,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "patchcv",
+      "label": "PATCH CV",
+      "xMm": 56.85,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "crushcv",
+      "label": "CRUSH CV",
+      "xMm": 72.95,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "inl",
+      "label": "IN L",
+      "xMm": 8.1,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "inr",
+      "label": "IN R",
+      "xMm": 24.35,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "drywetcv",
+      "label": "DRY/WET CV",
+      "xMm": 40.6,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "outl",
+      "label": "OUT L",
+      "xMm": 56.85,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "outr",
+      "label": "OUT R",
+      "xMm": 72.95,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "crush",
+      "label": "CRUSH",
+      "xMm": 13.15,
+      "yMm": 23.4,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "patch",
+      "label": "PATCH",
+      "xMm": 69,
+      "yMm": 23.4,
+      "kind": "encoder",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "p1",
+      "label": "PARAM 1",
+      "xMm": 13.2,
+      "yMm": 48.15,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "p2",
+      "label": "PARAM 2",
+      "xMm": 41.15,
+      "yMm": 48.15,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "p3",
+      "label": "PARAM 3",
+      "xMm": 69.1,
+      "yMm": 48.15,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "inlevel",
+      "label": "IN LEVEL",
+      "xMm": 13.25,
+      "yMm": 72.9,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "drywet",
+      "label": "DRY/WET",
+      "xMm": 41.2,
+      "yMm": 72.85,
+      "kind": "knob",
+      "diameterMm": 23,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "crushcvlvl",
+      "label": "CRUSH CV LVL",
+      "xMm": 69.15,
+      "yMm": 72.9,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-hole-dsp2-334/",
+      "label": "Erica Synths Black Hole DSP2 product page"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/298/file_id/214/",
+      "label": "Erica Synths Black Hole DSP2 manual: HP, depth, jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 30.4,
+      "y": 17,
+      "width": 20.9,
+      "height": 13.1
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "id": "eowave/tempete-magnetique",
+  "manufacturer": "Eowave",
+  "model": "Tempête Magnétique",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four analog multimode filters in one module with several routing options and voltage control, for low-pass, band-pass and high-pass filtering of one or more signals.",
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/tempete",
+    "label": "Maker page, power: 250 mA +12V, 85 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "modulate-cv",
+      "label": "Modulate CV",
+      "xMm": 56,
+      "yMm": 53.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in-a",
+      "label": "IN A",
+      "xMm": 8,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-a",
+      "label": "MOD A",
+      "xMm": 19.9,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-a",
+      "label": "OUT A",
+      "xMm": 32.2,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-x",
+      "label": "MOD X",
+      "xMm": 43.9,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "follow-in",
+      "label": "FOLLOW IN",
+      "xMm": 55.8,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in-c",
+      "label": "IN C",
+      "xMm": 67.7,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-c",
+      "label": "MOD C",
+      "xMm": 79.8,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-c",
+      "label": "OUT C",
+      "xMm": 91.9,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-y",
+      "label": "MOD Y",
+      "xMm": 103.7,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in-b",
+      "label": "IN B",
+      "xMm": 8,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-b",
+      "label": "MOD B",
+      "xMm": 19.9,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-b",
+      "label": "OUT B",
+      "xMm": 32.2,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-x",
+      "label": "OUT X",
+      "xMm": 43.9,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "ping-in",
+      "label": "PING IN",
+      "xMm": 55.8,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in-d",
+      "label": "IN D",
+      "xMm": 67.7,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod-d",
+      "label": "MOD D",
+      "xMm": 79.8,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-d",
+      "label": "OUT D",
+      "xMm": 91.9,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out-y",
+      "label": "OUT Y",
+      "xMm": 103.7,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq-a",
+      "label": "Freq A",
+      "xMm": 14,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "reson-a",
+      "label": "Reson A",
+      "xMm": 14,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "freq-b",
+      "label": "Freq B",
+      "xMm": 38.1,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "reson-b",
+      "label": "Reson B",
+      "xMm": 38.1,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "freq-c",
+      "label": "Freq C",
+      "xMm": 74.3,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "reson-c",
+      "label": "Reson C",
+      "xMm": 74.3,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "freq-d",
+      "label": "Freq D",
+      "xMm": 98.1,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "reson-d",
+      "label": "Reson D",
+      "xMm": 98.1,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "modulate",
+      "label": "Modulate",
+      "xMm": 56,
+      "yMm": 29,
+      "kind": "fader",
+      "default": 6.5,
+      "diameterMm": 2.6,
+      "travelMm": 27.5,
+      "capWidthMm": 2,
+      "capLengthMm": 4,
+      "color": "#e8c9a0"
+    },
+    {
+      "id": "mode-a",
+      "label": "Mode A",
+      "xMm": 7.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "mode-b",
+      "label": "Mode B",
+      "xMm": 44,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "mode-c",
+      "label": "Mode C",
+      "xMm": 67.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "mode-d",
+      "label": "Mode D",
+      "xMm": 103.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "sync-ab",
+      "label": "Sync A-B",
+      "xMm": 19.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "sync-xy",
+      "label": "Sync X-Y",
+      "xMm": 56,
+      "yMm": 64.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "sync-cd",
+      "label": "Sync C-D",
+      "xMm": 79.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "route-ab",
+      "label": "A>B / A+B",
+      "xMm": 31.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A+B",
+        "A>B"
+      ],
+      "default": "A+B",
+      "diameterMm": 4.9
+    },
+    {
+      "id": "route-cd",
+      "label": "C>D / C+D",
+      "xMm": 91.9,
+      "yMm": 64.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "C+D",
+        "C>D"
+      ],
+      "default": "C+D",
+      "diameterMm": 4.9
+    },
+    {
+      "id": "follow-ab",
+      "label": "Follow B / AB",
+      "xMm": 26,
+      "yMm": 76.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "B",
+        "AB"
+      ],
+      "default": "B",
+      "diameterMm": 2.8,
+      "travelMm": 4.3,
+      "axis": "horizontal"
+    },
+    {
+      "id": "follow-cd",
+      "label": "Follow D / CD",
+      "xMm": 86.5,
+      "yMm": 76.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "D",
+        "CD"
+      ],
+      "default": "CD",
+      "diameterMm": 2.8,
+      "travelMm": 4.3,
+      "axis": "horizontal"
+    },
+    {
+      "id": "sens",
+      "label": "Sens",
+      "xMm": 56,
+      "yMm": 73.5,
+      "kind": "knob",
+      "diameterMm": 0.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.88
+    },
+    {
+      "id": "in-a-gain",
+      "label": "In A",
+      "xMm": 11,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "follow-x",
+      "label": "Follow X",
+      "xMm": 26,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "mod-x-amt",
+      "label": "Mod X",
+      "xMm": 41,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 56,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "in-c-gain",
+      "label": "In C",
+      "xMm": 71,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "follow-y",
+      "label": "Follow Y",
+      "xMm": 85.9,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    },
+    {
+      "id": "mod-y-amt",
+      "label": "Mod Y",
+      "xMm": 100.9,
+      "yMm": 84.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "capFinish": "plastic",
+      "markColor": "#f1f1ec",
+      "faceShare": 0.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/tempete",
+      "label": "Eowave product page: name, 22 HP, functions"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OMoQ04OyljiTy_QqZIXKKcwk8r_YKoFW/view",
+      "label": "Eowave user manual (beta): controls, jacks, directions, normalisation"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-tempete-magnetique",
+      "label": "Dealer page, depth: Depth 20"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,368 @@
+{
+  "id": "bastl-instruments/aikido",
+  "manufacturer": "Bastl Instruments",
+  "model": "Aikido",
+  "variant": "",
+  "hp": 11,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Four VCAs and mixer with switchable submixes and a pair of envelope followers for ducking, sidechain and dynamics patches.",
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 120,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/files/manual-aikido-web.pdf",
+    "label": "Maker manual, power: Current consumption: +12V <120 mA, -12V <120 mA"
+  },
+  "ports": [
+    {
+      "id": "cv-a",
+      "label": "CV A",
+      "xMm": 7,
+      "yMm": 84.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "cv-b",
+      "label": "CV B",
+      "xMm": 20.8,
+      "yMm": 84.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "cv-c",
+      "label": "CV C",
+      "xMm": 34.8,
+      "yMm": 84.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "cv-d",
+      "label": "CV D",
+      "xMm": 49,
+      "yMm": 84.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-a",
+      "label": "IN A",
+      "xMm": 7,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-b",
+      "label": "IN B",
+      "xMm": 20.8,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-c",
+      "label": "IN C",
+      "xMm": 34.8,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-d",
+      "label": "IN D",
+      "xMm": 49,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-a",
+      "label": "OUT A",
+      "xMm": 7,
+      "yMm": 105.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-b",
+      "label": "OUT B",
+      "xMm": 20.8,
+      "yMm": 105.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-c",
+      "label": "OUT C",
+      "xMm": 34.8,
+      "yMm": 105.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-d",
+      "label": "OUT D",
+      "xMm": 49,
+      "yMm": 105.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "side-chain-in",
+      "label": "SIDE CHAIN IN",
+      "xMm": 7,
+      "yMm": 115.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "side-chain-env",
+      "label": "SIDE CHAIN ENV",
+      "xMm": 20.8,
+      "yMm": 115.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 34.8,
+      "yMm": 115.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "spectral-env",
+      "label": "SPECTRAL ENV",
+      "xMm": 49,
+      "yMm": 115.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute-a",
+      "label": "MUTE A",
+      "xMm": 6.7,
+      "yMm": 12.8,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "color": "#17181a"
+    },
+    {
+      "id": "mute-b",
+      "label": "MUTE B",
+      "xMm": 20.9,
+      "yMm": 12.8,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "color": "#17181a"
+    },
+    {
+      "id": "mute-c",
+      "label": "MUTE C",
+      "xMm": 34.8,
+      "yMm": 12.8,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "color": "#17181a"
+    },
+    {
+      "id": "mute-d",
+      "label": "MUTE D",
+      "xMm": 49,
+      "yMm": 12.8,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "color": "#17181a"
+    },
+    {
+      "id": "level-a",
+      "label": "LEVEL A",
+      "xMm": 7.1,
+      "yMm": 35.25,
+      "kind": "fader",
+      "default": 5.3,
+      "diameterMm": 2,
+      "travelMm": 26.7,
+      "capWidthMm": 6,
+      "capLengthMm": 7,
+      "color": "#17181a"
+    },
+    {
+      "id": "level-b",
+      "label": "LEVEL B",
+      "xMm": 21,
+      "yMm": 35.25,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2,
+      "travelMm": 26.7,
+      "capWidthMm": 6,
+      "capLengthMm": 7,
+      "color": "#17181a"
+    },
+    {
+      "id": "level-c",
+      "label": "LEVEL C",
+      "xMm": 34.9,
+      "yMm": 35.25,
+      "kind": "fader",
+      "default": 8.6,
+      "diameterMm": 2,
+      "travelMm": 26.7,
+      "capWidthMm": 6,
+      "capLengthMm": 7,
+      "color": "#17181a"
+    },
+    {
+      "id": "level-d",
+      "label": "LEVEL D",
+      "xMm": 48.9,
+      "yMm": 35.25,
+      "kind": "fader",
+      "default": 2.7,
+      "diameterMm": 2,
+      "travelMm": 26.7,
+      "capWidthMm": 6,
+      "capLengthMm": 7,
+      "color": "#17181a"
+    },
+    {
+      "id": "att-a",
+      "label": "CV A attenuverter",
+      "xMm": 6.2,
+      "yMm": 72.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "att-b",
+      "label": "CV B attenuverter",
+      "xMm": 20.5,
+      "yMm": 58.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "att-c",
+      "label": "CV C attenuverter",
+      "xMm": 34.8,
+      "yMm": 72.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "att-d",
+      "label": "CV D attenuverter",
+      "xMm": 49.4,
+      "yMm": 58.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "side-chain",
+      "label": "SIDE CHAIN",
+      "xMm": 7,
+      "yMm": 58.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLOW",
+        "MID",
+        "FAST"
+      ],
+      "default": "MID",
+      "diameterMm": 5
+    },
+    {
+      "id": "spectral",
+      "label": "SPECTRAL",
+      "xMm": 49,
+      "yMm": 71.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BASS",
+        "MID",
+        "TREB"
+      ],
+      "default": "MID",
+      "diameterMm": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/aikido",
+      "label": "Bastl product page: name, functions, width, depth"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-aikido-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

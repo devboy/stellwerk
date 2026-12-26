@@ -1,0 +1,146 @@
+{
+  "id": "wmd/4tten",
+  "manufacturer": "WMD",
+  "model": "4tten",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Four passive attenuators on sliders; with nothing patched in, each slider instead sends out a manual offset voltage from zero to five volts.",
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/4tten",
+    "label": "Maker manual, power: Current Draw: +5mA, -5mA"
+  },
+  "ports": [
+    {
+      "id": "aOut",
+      "label": "A output",
+      "xMm": 4.997,
+      "yMm": 13.575,
+      "direction": "out",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "aIn",
+      "label": "A input / normalled +5V",
+      "xMm": 4.955,
+      "yMm": 23.194,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "bOut",
+      "label": "B output",
+      "xMm": 4.913,
+      "yMm": 34.978,
+      "direction": "out",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "bIn",
+      "label": "B input / normalled +5V",
+      "xMm": 4.913,
+      "yMm": 44.555,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cOut",
+      "label": "C output",
+      "xMm": 15.407,
+      "yMm": 13.575,
+      "direction": "out",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "cIn",
+      "label": "C input / normalled +5V",
+      "xMm": 15.448,
+      "yMm": 23.235,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "dOut",
+      "label": "D output",
+      "xMm": 15.365,
+      "yMm": 34.978,
+      "direction": "out",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "dIn",
+      "label": "D input / normalled +5V",
+      "xMm": 15.323,
+      "yMm": 44.555,
+      "direction": "in",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "aFader",
+      "label": "A attenuation fader",
+      "xMm": 5,
+      "yMm": 67.77,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "travelMm": 28,
+      "color": "#b9aeaa",
+      "capWidthMm": 5.4,
+      "capLengthMm": 6.2
+    },
+    {
+      "id": "bFader",
+      "label": "B attenuation fader",
+      "xMm": 5,
+      "yMm": 103.56,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "travelMm": 28,
+      "color": "#b9aeaa",
+      "capWidthMm": 5.4,
+      "capLengthMm": 6.2
+    },
+    {
+      "id": "cFader",
+      "label": "C attenuation fader",
+      "xMm": 15.47,
+      "yMm": 67.77,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "travelMm": 28,
+      "color": "#b9aeaa",
+      "capWidthMm": 5.4,
+      "capLengthMm": 6.2
+    },
+    {
+      "id": "dFader",
+      "label": "D attenuation fader",
+      "xMm": 15.47,
+      "yMm": 103.56,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "travelMm": 28,
+      "color": "#b9aeaa",
+      "capWidthMm": 5.4,
+      "capLengthMm": 6.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/4tten",
+      "label": "WMD manufacturer manual (4HP, four jack pairs and slider rows; passive attenuator and +5V normaling)"
+    },
+    {
+      "url": "https://wmdevices.com/products/4tten",
+      "label": "WMD manufacturer product page"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

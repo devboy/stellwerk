@@ -1,0 +1,111 @@
+import { useMemo, useRef, useState } from 'react';
+import type { Project } from '../generated/contracts';
+import { RACK_ID } from '../planning/model/workspace';
+import type { useProject } from '../client/useProject';
+import type { Locked, Workbench } from './api';
+import type { Shown } from '../model/marks';
+import { useQueue } from './useQueue';
+
+type Options = {
+  /** Another state of the project that is only being looked at. */
+  shown: Shown | null;
+  stopShowing(): void;
+  /** Set while only some changes are possible. */
+  locked: Locked | null;
+  notify: Workbench['notify'];
+};
+
+/**
+ * Who may change the project and when: changes and undo wait for their turn, belong to the project that was on the screen
+ * when they were made, and are refused, saying why, while that is not possible.
+ */
+export function useEditing(store: ReturnType<typeof useProject>, { shown, stopShowing, locked, notify }: Options) {
+  const { busy, needsReload, hasRecovery, load, document, project: saved } = store;
+  // The queue takes its next job when these change, so they change only with what they do.
+  const queue = useQueue(
+    useMemo(
+      () => ({ document, commit: store.commit, undo: store.undo, redo: store.redo, open: store.open }),
+      [document, store.commit, store.undo, store.redo, store.open],
+    ),
+    busy,
+  );
+  /** What is being opened. What is still on the screen belongs to the project before and can't be changed any more. */
+  const [opening, setOpening] = useState<string | null>(null),
+    opens = useRef<{ name: string } | null>(null);
+  const canChange = !needsReload && !hasRecovery && !shown && opening === null;
+
+  const refuse = () => {
+    if (opens.current !== null) notify({ text: `Opening ${opens.current.name}` });
+    else if (shown)
+      notify({ text: 'This is only a look at another state', action: { label: 'Back', run: stopShowing } });
+    else
+      notify({
+        text: needsReload ? 'The project has to be loaded again first' : 'An unsaved change is waiting',
+        tone: 'problem',
+        action: needsReload ? { label: 'Reload', run: () => void load() } : undefined,
+      });
+  };
+  const refuseLocked = () => notify({ text: locked!.text, action: locked!.action });
+  const allows = (before: Project | undefined, after: Project | undefined) =>
+    !locked || !before || !after || before === after || locked.allows(before, after);
+
+  /** An edit waits for its turn, and is not made once another project is open. */
+  const inThisProject = (
+    edit: (operations: Pick<typeof store, 'commit' | 'undo' | 'redo'>, madeIn: string) => Promise<boolean>,
+  ) => {
+    const madeIn = document?.rack ?? RACK_ID;
+    return queue(operations => {
+      if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations, madeIn);
+      notify({
+        text: `That change was not made, because ${operations.document?.name ?? 'your rack'} is open now`,
+        tone: 'problem',
+      });
+      return Promise.resolve(false);
+    });
+  };
+  const change: Workbench['change'] = (work, lead, about) => {
+    if (!canChange || opens.current !== null) {
+      refuse();
+      return Promise.resolve(false);
+    }
+    return inThisProject(({ commit }, madeIn) =>
+      commit(
+        madeIn,
+        current => {
+          const next = work(current);
+          if (allows(current, next)) return next;
+          refuseLocked();
+          return current;
+        },
+        lead,
+        about,
+      ),
+    );
+  };
+  const step = (how: 'undo' | 'redo') => {
+    if (!allows(saved, (how === 'undo' ? store.past : store.future).at(-1))) refuseLocked();
+    else if (canChange && opens.current === null) void inThisProject((operations, madeIn) => operations[how](madeIn));
+    else refuse();
+  };
+
+  return {
+    canChange,
+    change,
+    refuse,
+    /** Set while modules have to stay where they are; it says why. */
+    refuseLocked: locked ? refuseLocked : null,
+    undo: () => step('undo'),
+    redo: () => step('redo'),
+    open(next: Workbench['document']): Promise<boolean> {
+      const request = (opens.current = { name: next?.name ?? 'your rack' });
+      setOpening(request.name);
+      return queue(async ({ open }) => {
+        // Only the last one asked for is opened.
+        if (opens.current !== request) return false;
+        const opened = await open(next);
+        if (opens.current === request) setOpening((opens.current = null));
+        return opened;
+      });
+    },
+  };
+}

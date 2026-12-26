@@ -1,0 +1,253 @@
+{
+  "id": "eowave/domino",
+  "manufacturer": "Eowave",
+  "model": "Domino",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 37,
+  "description": "Self-contained analog mono voice: a saw and pulse VCO feeds a ladder filter and an amplifier, shaped by a decay envelope; plays without patch cables.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/domino",
+    "label": "Maker page, power: 50 mA +12V, 26 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 7,
+      "yMm": 89.45,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1 V/oct",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 19.4,
+      "yMm": 89.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 31.6,
+      "yMm": 89.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mix1",
+      "label": "MIX 1 IN",
+      "xMm": 44.2,
+      "yMm": 89.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 7,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "pmod-in",
+      "label": "P MOD",
+      "xMm": 19.4,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "fmod-in",
+      "label": "F MOD",
+      "xMm": 31.6,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mix2",
+      "label": "MIX 2 IN",
+      "xMm": 43.9,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "saw",
+      "label": "Saw out",
+      "xMm": 6.9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "square",
+      "label": "Square out",
+      "xMm": 19.3,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "env",
+      "label": "Envelope out",
+      "xMm": 31.5,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 43.9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "cutoff",
+      "xMm": 13.2,
+      "yMm": 23.8,
+      "kind": "knob",
+      "diameterMm": 24.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "skirt": {
+        "color": "#dfe0e1",
+        "ink": "#17181a",
+        "knob": 0.58
+      },
+      "faceShare": 0.84
+    },
+    {
+      "id": "reson",
+      "label": "reson",
+      "xMm": 38.1,
+      "yMm": 38.05,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "vca-source",
+      "label": "VCA gate / envelope",
+      "xMm": 9.9,
+      "yMm": 44.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "GATE",
+        "ENV"
+      ],
+      "default": "GATE",
+      "diameterMm": 2.6,
+      "travelMm": 4.4
+    },
+    {
+      "id": "pitch",
+      "label": "pitch",
+      "xMm": 10,
+      "yMm": 59.35,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 25.45,
+      "yMm": 59.35,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "pmod",
+      "label": "p mod",
+      "xMm": 40.85,
+      "yMm": 59.35,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "xMm": 10,
+      "yMm": 74.65,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "fenv",
+      "label": "f env",
+      "xMm": 25.45,
+      "yMm": 74.65,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "fmod",
+      "label": "f mod",
+      "xMm": 40.85,
+      "yMm": 74.65,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/domino",
+      "label": "Eowave product page: identity, HP, functions, current draw, front image"
+    },
+    {
+      "url": "https://drive.google.com/file/d/15FDuNypAkkyfU38iCngMWBTpjA9Q5q6V/view?usp=sharing",
+      "label": "Domino manual: control and jack names, directions, normalling"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-domino",
+      "label": "Dealer page, depth: Depth 37"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,252 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import * as THREE from 'three';
+import type { Control, Definition, Instance, Port } from '../generated/contracts.ts';
+import { libraryModules } from '../model/testLibrary.ts';
+import { createHardwareBatches } from './hardwareBatches.ts';
+import { describePanelHardware, detentParts } from './hardwareParts.ts';
+import { createShapeLibrary } from './hardwareShapes.ts';
+import { createSurfaceLibrary } from './surfaces.ts';
+
+const instance = { id: 'x', definitionId: 'd', status: 'owned', values: {} } as Instance;
+const definitionWith = (controls: Partial<Control>[]) =>
+  ({
+    id: 'd',
+    manufacturer: '',
+    model: '',
+    variant: '',
+    hp: 20,
+    panelHeightMm: 128.5,
+    sources: [],
+    ports: [],
+    controls: controls.map((control, index) => ({
+      id: `c${index}`,
+      label: '',
+      kind: 'knob',
+      xMm: 20 + index * 40,
+      yMm: 60,
+      ...control,
+    })),
+  }) as unknown as Definition;
+
+test('every jack and independent control in the library gets a body', () => {
+  let checked = 0;
+  for (const definition of libraryModules()) {
+    for (const site of describePanelHardware(definition, instance).sites) {
+      assert.ok(site.volume, `${definition.id} ${site.kind} ${site.id} has no body`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 500, `only ${checked} sites were checked`);
+});
+
+test('a fader cap sits at its value', () => {
+  const definition = definitionWith([{ kind: 'fader', min: 0, max: 10 }]);
+  const capY = (value: number) =>
+    describePanelHardware(definition, { ...instance, values: { c0: value } }).parts.find(
+      part => part.shape === 'faderCap',
+    )!.position[1];
+  assert.ok(capY(10) > capY(5) && capY(5) > capY(0));
+});
+
+const slotted = (control: Partial<Control>, value?: string | number) =>
+  describePanelHardware(definitionWith([control]), { ...instance, values: value === undefined ? {} : { c0: value } });
+
+test('a horizontal fader turns its slot, cap and pointer volume, with low on the left', () => {
+  const control = { kind: 'fader', axis: 'horizontal', travelMm: 30, diameterMm: 7, min: 0, max: 10 } as const;
+  const { parts, sites } = slotted(control, 0);
+  const volume = sites[0]!.volume!;
+  assert.deepEqual([volume.width, volume.height, volume.shape === 'box' && volume.angleDeg], [7, 30, 90]);
+  const [plate] = parts,
+    cap = parts.find(part => part.shape === 'faderCap')!;
+  assert.deepEqual([plate!.scale[0], plate!.scale[1], plate!.turn, cap.turn], [7, 30, -Math.PI / 2, -Math.PI / 2]);
+  assert.ok(cap.position[0] < 20 && Math.abs(cap.position[1] + 60) < 1e-9);
+});
+
+test('a slide has a slot and a ribbed cap instead of a bat, and steps through its options', () => {
+  const control = { kind: 'switch', physicalType: 'slide', travelMm: 12, options: ['a', 'b', 'c'] } as const;
+  const capY = (value?: string) => slotted(control, value).parts.find(part => part.shape === 'slideCap')!.position[1];
+  const { parts } = slotted(control);
+  assert.equal(
+    parts.some(part => part.shape === 'bat' || part.shape === 'toggleNut'),
+    false,
+  );
+  assert.ok(parts.some(part => part.finish === 'bore' && part.scale[1] === 12));
+  assert.ok(capY('c') > capY('b') && capY('b') > capY('a'));
+  assert.equal(capY(), capY('a'));
+});
+
+test('a cap travels the full slot without leaving it', () => {
+  for (const control of [
+    { kind: 'fader', travelMm: 35.6 },
+    { kind: 'switch', physicalType: 'slide', travelMm: 6.1, min: 0, max: 10 },
+  ] as const) {
+    for (const [value, end] of [
+      [0, -1],
+      [10, 1],
+    ] as const) {
+      const cap = slotted(control, value).parts.find(part => part.shape === 'faderCap' || part.shape === 'slideCap')!;
+      // The cap's end meets the slot's end.
+      assert.ok(Math.abs(cap.position[1] + 60 - (end * (control.travelMm - cap.scale[1])) / 2) < 1e-9);
+    }
+  }
+});
+
+test('rotary detents stand at the angles given, clockwise from straight up', () => {
+  const marks = detentParts(10, -20, 5, [0, Math.PI / 2, Math.PI, Math.PI * 1.5]);
+  assert.deepEqual(
+    marks.map(({ position: [x, y] }) => [Math.round((x - 10) * 10) / 10, Math.round((y + 20) * 10) / 10]),
+    [
+      [0, 5.4],
+      [5.4, 0],
+      [0, -5.4],
+      [-5.4, 0],
+    ].map(([x, y]) => [x! + 0, y! + 0]),
+  );
+});
+
+const patch = (color: Rgb) => Array.from({ length: 9 }, () => color);
+/** Which way the lever of the only switch points on the panel, as it is drawn: the batch's own transform. */
+function leverDirection(control: Partial<Control>, value: string) {
+  const { parts } = describePanelHardware(definitionWith([{ kind: 'switch', options: ['a', 'b'], ...control }]), {
+    ...instance,
+    values: { c0: value },
+  });
+  const batches = createHardwareBatches(createShapeLibrary(), createSurfaceLibrary()),
+    host = new THREE.Group();
+  batches.set('x', host, parts);
+  batches.sync();
+  const lever = batches.object.children.find(mesh => mesh.name.startsWith('hardware:bat:')) as THREE.InstancedMesh;
+  const matrix = new THREE.Matrix4();
+  lever.getMatrixAt(0, matrix);
+  return new THREE.Vector3().setFromMatrixColumn(matrix, 2).normalize();
+}
+
+test('a lever tips up and down, or left and right on a horizontal switch', () => {
+  const round = (vector: THREE.Vector3) => [vector.x, vector.y].map(value => Math.sign(Math.round(value * 100)) + 0);
+  assert.deepEqual(
+    [round(leverDirection({}, 'a')), round(leverDirection({}, 'b'))],
+    [
+      [0, -1],
+      [0, 1],
+    ],
+  );
+  assert.deepEqual(
+    [round(leverDirection({ axis: 'horizontal' }, 'a')), round(leverDirection({ axis: 'horizontal' }, 'b'))],
+    [
+      [-1, 0],
+      [1, 0],
+    ],
+  );
+});
+
+test('a colour makes a jack collar and a plastic lever, and without one both stay metal', () => {
+  const definition = {
+    ...definitionWith([{ kind: 'switch', color: '#1f5fbf' }, { kind: 'switch' }]),
+    ports: [
+      { id: 'red', label: '', xMm: 10, yMm: 100, direction: 'in', color: '#c8232c' },
+      { id: 'bare', label: '', xMm: 40, yMm: 100, direction: 'in' },
+    ] as Port[],
+  };
+  const { parts, sites } = describePanelHardware(definition, instance);
+  const collars = parts.filter(part => part.shape === 'jackCollar'),
+    [redNut, bareNut] = parts.filter(part => part.shape === 'nut');
+  assert.deepEqual(
+    collars.map(part => [part.color, part.position[0]]),
+    [[0xc8232c, 10]],
+  );
+  // The collar takes the jack's size, so outlines and pointers stay as for a metal one.
+  assert.equal(collars[0]!.scale[0], bareNut!.scale[0]);
+  assert.ok(redNut!.scale[0] < bareNut!.scale[0]);
+  assert.equal(sites[0]!.volume!.width, sites[1]!.volume!.width);
+  assert.deepEqual(
+    parts.filter(part => part.shape === 'bat').map(part => [part.finish, part.color]),
+    [
+      ['plastic', 0x1f5fbf],
+      ['nickel', undefined],
+    ],
+  );
+});
+
+test('a fader cap takes its colour, with a mark that shows on it', () => {
+  const cap = (color?: string) => {
+    const { parts } = slotted({ kind: 'fader', travelMm: 30, color });
+    return [
+      parts.find(part => part.shape === 'faderCap')!.color,
+      parts.find(part => part.shape === 'box' && part.finish === 'paint')!.color,
+    ];
+  };
+  assert.deepEqual(cap(), [0x141517, 0xf0efe9]);
+  assert.deepEqual(cap('#f0efe9'), [0xf0efe9, 0x141517]);
+});
+
+test('a joystick stands upright on its base whatever is noted', () => {
+  const parts = (value?: string) => slotted({ kind: 'joystick', diameterMm: 12 }, value).parts;
+  assert.deepEqual(parts('top left'), parts());
+  assert.equal(slotted({ kind: 'joystick', diameterMm: 12 }).sites[0]!.volume!.width, 12);
+  assert.ok(parts().some(part => part.shape === 'bat' && !part.tilt));
+});
+
+test('glass and screws are where the definition says, and screws otherwise where the width puts them', () => {
+  const at = (more: Partial<Definition>, shape: 'glass' | 'screw') =>
+    describePanelHardware({ ...definitionWith([]), ...more }, instance)
+      .parts.filter(part => (shape === 'glass' ? part.finish === 'glass' : part.shape === 'screw'))
+      .map(part => [part.position[0], -part.position[1]]);
+  assert.deepEqual(at({ screens: [{ x: 1, y: 2, width: 10, height: 4 }] }, 'glass'), [[6, 4]]);
+  assert.deepEqual(at({}, 'glass'), []);
+  assert.equal(at({}, 'screw').length, 4);
+  assert.deepEqual(
+    at(
+      {
+        screws: [
+          { x: 7.5, y: 3 },
+          { x: 7.5, y: 125.5 },
+        ],
+      },
+      'screw',
+    ),
+    [
+      [7.5, 3],
+      [7.5, 125.5],
+    ],
+  );
+  assert.deepEqual(at({ screws: [] }, 'screw'), []);
+});
+
+test('a tilted fader runs its cap along the slant, high end up and to the right', () => {
+  const control = { kind: 'fader', angleDeg: 45, travelMm: 30, diameterMm: 3, min: 0, max: 10 } as const;
+  const cap = (value: number) => slotted(control, value).parts.find(part => part.shape === 'faderCap')!;
+  const [lowX, lowY] = cap(0).position,
+    [highX, highY] = cap(10).position;
+  assert.ok(highX > 20 && highY > -60 && lowX < 20 && lowY < -60);
+  assert.ok(Math.abs(highX - lowX - (highY - lowY)) < 1e-9);
+  assert.equal(cap(0).turn, -Math.PI / 4);
+});
+
+test('a measured cap is as wide and long as said, and a toggle can lean another way', () => {
+  const cap = slotted({ kind: 'fader', travelMm: 30, diameterMm: 3, capWidthMm: 9, capLengthMm: 2.5 }).parts.find(
+    part => part.shape === 'faderCap',
+  )!;
+  assert.deepEqual([cap.scale[0], cap.scale[1]], [9, 2.5]);
+  const diagonal = leverDirection({ angleDeg: -45 }, 'b');
+  assert.ok(diagonal.x < -0.1 && diagonal.y > 0.1 && Math.abs(diagonal.x + diagonal.y) < 1e-6);
+});
+
+test('a knob looks as the library says, and else is black plastic', () => {
+  const look = (control: Partial<Control>) =>
+    describePanelHardware(definitionWith([{ diameterMm: 10, ...control }]), instance)
+      .parts.filter(part => part.shape === 'knob' || part.shape === 'knobSmooth' || part.shape === 'capInsert')
+      .map(part => [part.finish, part.color]);
+  assert.deepEqual(look({}), [
+    ['plastic', 0x17191b],
+    ['plastic', 0x1d2022],
+  ]);
+  assert.deepEqual(look({ bodyFinish: 'metal', color: '#c8232c' }), [
+    ['metal', 0xb2b5b8],
+    ['plastic', 0xc8232c],
+  ]);
+  assert.deepEqual(look({ bodyColor: '#141517', capFinish: 'metal' }), [
+    ['plastic', 0x141517],
+    ['metal', 0xb2b5b8],
+  ]);
+});

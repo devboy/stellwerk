@@ -1,0 +1,31 @@
+import { createRoot } from 'react-dom/client';
+import { setBackend } from './backend';
+import { endStartScreen } from './startScreen';
+import { ErrorBoundary } from './views/ErrorBoundary';
+import { Studio } from './workbench/Studio';
+import './app.css';
+
+const root = createRoot(document.getElementById('root')!);
+
+async function start() {
+  // A build for plain files has no server to ask.
+  if (import.meta.env.MODE === 'static') {
+    const { browserBackend } = await import('./backend/browser');
+    setBackend(browserBackend(new URL(import.meta.env.BASE_URL, window.location.href)));
+  }
+  root.render(
+    <ErrorBoundary wholeApp>
+      <Studio />
+    </ErrorBoundary>,
+  );
+}
+
+start().catch(cause => {
+  endStartScreen();
+  root.render(
+    <main className="opening k-ui">
+      <h1>Stellwerk</h1>
+      <p role="alert">{cause instanceof Error ? cause.message : String(cause)}</p>
+    </main>,
+  );
+});

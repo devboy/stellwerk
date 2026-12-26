@@ -1,0 +1,181 @@
+{
+  "id": "rides-in-the-storm/qam",
+  "manufacturer": "Rides in the Storm",
+  "model": "QAM",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Buffered multiple with four channels, each copying one input to three outputs with little noise or distortion, for audio and control voltages.",
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://rides-in-the-storm.de/modules/qam",
+    "label": "Maker page, power: Power consumption: +/- 10mA"
+  },
+  "ports": [
+    {
+      "id": "aOut3",
+      "label": "A output 3",
+      "xMm": 5.1,
+      "yMm": 16.2,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut3",
+      "label": "B output 3",
+      "xMm": 15.2,
+      "yMm": 16.2,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aOut2",
+      "label": "A output 2",
+      "xMm": 5.1,
+      "yMm": 28.5,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut2",
+      "label": "B output 2",
+      "xMm": 15.2,
+      "yMm": 28.5,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aOut1",
+      "label": "A output 1",
+      "xMm": 5.1,
+      "yMm": 40.6,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut1",
+      "label": "B output 1",
+      "xMm": 15.2,
+      "yMm": 40.6,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aIn",
+      "label": "A input",
+      "xMm": 5.1,
+      "yMm": 54.2,
+      "direction": "in",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn",
+      "label": "B input",
+      "xMm": 15.2,
+      "yMm": 54.2,
+      "direction": "in",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn",
+      "label": "C input",
+      "xMm": 5.1,
+      "yMm": 74.7,
+      "direction": "in",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn",
+      "label": "D input",
+      "xMm": 15.2,
+      "yMm": 74.7,
+      "direction": "in",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cOut1",
+      "label": "C output 1",
+      "xMm": 5.1,
+      "yMm": 87.9,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dOut1",
+      "label": "D output 1",
+      "xMm": 15.2,
+      "yMm": 88.713,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cOut2",
+      "label": "C output 2",
+      "xMm": 5.1,
+      "yMm": 100.2,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dOut2",
+      "label": "D output 2",
+      "xMm": 15.2,
+      "yMm": 100.2,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cOut3",
+      "label": "C output 3",
+      "xMm": 5.1,
+      "yMm": 112.6,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dOut3",
+      "label": "D output 3",
+      "xMm": 15.2,
+      "yMm": 112.6,
+      "direction": "out",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://rides-in-the-storm.de/modules/qam",
+      "label": "Rides in the Storm manufacturer page: Quad Active Multiple; one input and three outputs per channel"
+    },
+    {
+      "url": "https://framerusercontent.com/assets/MRFfYceqq8A2ML2eqwABVtWM60A.pdf",
+      "label": "Rides in the Storm QAM manufacturer manual"
+    },
+    {
+      "url": "https://www.thomannmusic.com/rides_in_the_storm_qam.htm",
+      "label": "Dealer page, depth: Depth: 25mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

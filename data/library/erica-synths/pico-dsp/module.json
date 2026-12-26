@@ -1,0 +1,116 @@
+{
+  "id": "erica-synths/pico-dsp",
+  "manufacturer": "Erica Synths",
+  "model": "Pico DSP",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Small digital effects module with eight programs such as delay and reverb, a mono input, stereo outputs and voltage control, taking very little rack space.",
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1216/file_id/18/",
+    "label": "Maker manual, power: Power consumption +30mA, -20mA"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 7.6,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 7.6,
+      "yMm": 83.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 7.5,
+      "yMm": 96.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 7.5,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "par1",
+      "label": "PAR1",
+      "xMm": 7.65,
+      "yMm": 19.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "par2",
+      "label": "PAR2",
+      "xMm": 7.65,
+      "yMm": 34.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 7.65,
+      "yMm": 49.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "effect",
+      "label": "Effect select",
+      "xMm": 10.7,
+      "yMm": 62.6,
+      "kind": "button",
+      "diameterMm": 3.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-dsp-21/",
+      "label": "Erica Synths product page: name, width, depth, panel photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1216/file_id/18/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

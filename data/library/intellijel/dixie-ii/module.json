@@ -1,0 +1,238 @@
+{
+  "id": "intellijel/dixie-ii",
+  "manufacturer": "Intellijel",
+  "model": "Dixie II+",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Analog triangle-core oscillator that works as VCO or LFO, with several waveforms, a sub-oscillator, sync, frequency modulation and pulse width control.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/dixie-2-plus_manual_2021.08.01.pdf",
+    "label": "Maker manual, power: Current Draw 60 mA @ +12V, 70 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "fm1",
+      "label": "FM1",
+      "xMm": 7.05,
+      "yMm": 74.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2",
+      "label": "FM2",
+      "xMm": 20.3,
+      "yMm": 74.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 33.3,
+      "yMm": 74.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "voct",
+      "label": "1V/OCT",
+      "xMm": 6.98,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 20.3,
+      "yMm": 87.2,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "flip",
+      "label": "FLIP",
+      "xMm": 33.45,
+      "yMm": 87.2,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 7.05,
+      "yMm": 100.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "triangle",
+      "label": "TRIANGLE",
+      "xMm": 20.22,
+      "yMm": 100.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "zigzag",
+      "label": "ZIG-ZAG",
+      "xMm": 33.3,
+      "yMm": 100.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 6.9,
+      "yMm": 113.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 20.15,
+      "yMm": 113.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 33.22,
+      "yMm": 113.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 20.3,
+      "yMm": 13.1,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "default": "0",
+      "diameterMm": 4.4,
+      "travelMm": 26.8,
+      "axis": "horizontal",
+      "capWidthMm": 4.4,
+      "capLengthMm": 5.9
+    },
+    {
+      "id": "expLin",
+      "label": "EXP/LIN",
+      "xMm": 4.15,
+      "yMm": 29.1,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "EXP",
+      "diameterMm": 3.2,
+      "travelMm": 5.3,
+      "capWidthMm": 3,
+      "capLengthMm": 2.2
+    },
+    {
+      "id": "vcoLfo",
+      "label": "VCO/LFO",
+      "xMm": 36.45,
+      "yMm": 29.1,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "default": "VCO",
+      "diameterMm": 3.2,
+      "travelMm": 5.3,
+      "capWidthMm": 3,
+      "capLengthMm": 2.2
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 20.45,
+      "yMm": 28.95,
+      "kind": "knob",
+      "diameterMm": 18.8,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "fm1Att",
+      "label": "FM1 Attenuator",
+      "xMm": 7.15,
+      "yMm": 43.9,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "pwmAtt",
+      "label": "PWM Attenuator",
+      "xMm": 33.4,
+      "yMm": 43.9,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 20.3,
+      "yMm": 54.05,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/dixie-2-plus/",
+      "label": "Intellijel product page: identity, HP, depth, front photo"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/dixie-2-plus_manual_2021.08.01.pdf",
+      "label": "Intellijel manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

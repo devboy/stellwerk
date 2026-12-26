@@ -1,0 +1,246 @@
+{
+  "id": "noise-engineering/loquelic-iteritas",
+  "manufacturer": "Noise Engineering",
+  "model": "Loquelic Iteritas",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25.4,
+  "description": "Digital complex oscillator with VOSIM, summation and phase modulation synthesis, two pitch controls, hard sync and voltage control of the tone.",
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/loquelic-iteritas/",
+    "label": "Maker manual, power: +12 V : 150 mA ( 80 mA if using +5 V supply) -12 V : 5 mA +5 V : 90 mA (optional)"
+  },
+  "ports": [
+    {
+      "id": "pitchA",
+      "label": "Pitch A",
+      "xMm": 6.28,
+      "yMm": 96.03,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV",
+      "xMm": 17.66,
+      "yMm": 96.09,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 29.28,
+      "yMm": 96.22,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 44.72,
+      "yMm": 96.28,
+      "direction": "in",
+      "signal": "trigger",
+      "voltage": "rising edge around 2 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "pitchB",
+      "label": "Pitch B",
+      "xMm": 6.53,
+      "yMm": 111.03,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "modulateCv",
+      "label": "Modulate CV",
+      "xMm": 17.66,
+      "yMm": 111.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "dampCv",
+      "label": "Damp CV",
+      "xMm": 29.22,
+      "yMm": 111.22,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.72,
+      "yMm": 111.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarseA",
+      "label": "Pitch A Coarse",
+      "xMm": 9.16,
+      "yMm": 15.28,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "coarseB",
+      "label": "Pitch B Coarse",
+      "xMm": 29.78,
+      "yMm": 15.28,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fineA",
+      "label": "Pitch A Fine",
+      "xMm": 16.28,
+      "yMm": 35.78,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fineB",
+      "label": "Pitch B Fine",
+      "xMm": 37.66,
+      "yMm": 38.47,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 9.53,
+      "yMm": 53.72,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 29.97,
+      "yMm": 54.78,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "modulate",
+      "label": "Modulate",
+      "xMm": 20.91,
+      "yMm": 73.78,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "damp",
+      "label": "Damp",
+      "xMm": 41.53,
+      "yMm": 78.09,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "algorithm",
+      "label": "Algorithm",
+      "xMm": 45.25,
+      "yMm": 16.94,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PM",
+        "SS",
+        "VO"
+      ],
+      "default": "SS",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "xMm": 6.56,
+      "yMm": 76.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "Both",
+        "A"
+      ],
+      "default": "Both",
+      "diameterMm": 7.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/loquelic-iteritas/",
+      "label": "Noise Engineering product page: identity, HP, product status"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/loquelic-iteritas/",
+      "label": "Noise Engineering manual: depth, jacks, controls, voltages"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/accessibility-documentation/",
+      "label": "Noise Engineering accessibility documentation: control and jack layout, switch direction"
+    },
+    {
+      "url": "https://noiseengineering.us/discontinued/",
+      "label": "Noise Engineering discontinued archive: no newer version listed"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

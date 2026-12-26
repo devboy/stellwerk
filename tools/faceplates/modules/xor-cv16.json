@@ -1,0 +1,59 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-cv16-expander/grey-black": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","finish":"brushed"}
+  },
+  "type": {"all":{"weight":560,"width":120},"title":{"weight":620}},
+  "maker": "XOR ELECTRONICS",
+  "sign": {"at":[20.53,126.75],"cap":1.45,"length":16.54,"weight":700},
+  "title": {"text":"NERDSEQ","at":[20.36,3.23],"cap":1.62,"length":12.96},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"box":[2.46,7.32,35.89,114.92],"radius":1,"fill":"$field"},
+    {"text":"MORE CV16","at":[20.53,9.36],"cap":1.79,"length":15.52,"color":"$onField"},
+    {"text":"1","at":[15.16,12.18],"cap":1.62,"color":"$onField"},
+    {"text":"9","at":[28.46,12.18],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,15.76],[17.72,15.76]],"color":"$onField"},
+    {"line":[[26.84,15.76],[30.93,15.76]],"color":"$onField"},
+    {"ring":[33.66,15.76],"r":2.47,"fill":"#34373c"},
+    {"text":"2","at":[15.16,26.16],"cap":1.62,"color":"$onField"},
+    {"text":"10","at":[28.46,26.16],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,29.74],[17.72,29.74]],"color":"$onField"},
+    {"line":[[26.84,29.74],[30.93,29.74]],"color":"$onField"},
+    {"ring":[33.66,29.74],"r":2.47,"fill":"#34373c"},
+    {"text":"3","at":[15.16,40.23],"cap":1.62,"color":"$onField"},
+    {"text":"11","at":[28.46,40.23],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,43.81],[17.72,43.81]],"color":"$onField"},
+    {"line":[[26.84,43.81],[30.93,43.81]],"color":"$onField"},
+    {"ring":[33.66,43.81],"r":2.47,"fill":"#34373c"},
+    {"text":"4","at":[15.16,54.21],"cap":1.62,"color":"$onField"},
+    {"text":"12","at":[28.46,54.21],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,57.79],[17.72,57.79]],"color":"$onField"},
+    {"line":[[26.84,57.79],[30.93,57.79]],"color":"$onField"},
+    {"ring":[33.66,57.79],"r":2.47,"fill":"#34373c"},
+    {"text":"5","at":[15.16,68.1],"cap":1.62,"color":"$onField"},
+    {"text":"13","at":[28.46,68.1],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,71.68],[17.72,71.68]],"color":"$onField"},
+    {"line":[[26.84,71.68],[30.93,71.68]],"color":"$onField"},
+    {"ring":[33.66,71.68],"r":2.47,"fill":"#34373c"},
+    {"text":"6","at":[15.16,82.08],"cap":1.62,"color":"$onField"},
+    {"text":"14","at":[28.46,82.08],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,85.66],[17.72,85.66]],"color":"$onField"},
+    {"line":[[26.84,85.66],[30.93,85.66]],"color":"$onField"},
+    {"ring":[33.66,85.66],"r":2.47,"fill":"#34373c"},
+    {"text":"7","at":[15.16,96.06],"cap":1.62,"color":"$onField"},
+    {"text":"15","at":[28.46,96.06],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,99.64],[17.72,99.64]],"color":"$onField"},
+    {"line":[[26.84,99.64],[30.93,99.64]],"color":"$onField"},
+    {"ring":[33.66,99.64],"r":2.47,"fill":"#34373c"},
+    {"text":"8","at":[15.16,110.04],"cap":1.62,"color":"$onField"},
+    {"text":"16","at":[28.46,110.04],"cap":1.62,"color":"$onField"},
+    {"line":[[13.29,113.62],[17.72,113.62]],"color":"$onField"},
+    {"line":[[26.84,113.62],[30.93,113.62]],"color":"$onField"},
+    {"ring":[33.66,113.62],"r":2.47,"fill":"#34373c"}
+  ]
+}

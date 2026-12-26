@@ -1,0 +1,140 @@
+{
+  "id": "weston-precision-audio/m3s-mini-stereo-mixer",
+  "manufacturer": "Weston Precision Audio",
+  "model": "M3S Mini Stereo Mixer",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Three-channel mixer for stereo signals that can also work as two mono mixers; a signal at a left input feeds the right one.",
+  "power": {
+    "plus12Ma": 26,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/m3smanual_r01.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): +12V: 26mA -12V: 26mA"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "1 L In",
+      "xMm": 5.15,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "in1R",
+      "label": "1 R In",
+      "xMm": 15.25,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "in2L",
+      "label": "2 L In",
+      "xMm": 5.15,
+      "yMm": 97.1,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "in2R",
+      "label": "2 R In",
+      "xMm": 15.25,
+      "yMm": 97.1,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "in3L",
+      "label": "3 L In",
+      "xMm": 5.15,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "in3R",
+      "label": "3 R In",
+      "xMm": 15.25,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 25.25,
+      "yMm": 90,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 25.25,
+      "yMm": 103.9,
+      "direction": "out",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 14.95,
+      "yMm": 15,
+      "kind": "knob",
+      "diameterMm": 12.96,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 15,
+      "yMm": 38.9,
+      "kind": "knob",
+      "diameterMm": 12.96,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 14.9,
+      "yMm": 62.8,
+      "kind": "knob",
+      "diameterMm": 12.96,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/m3s.html",
+      "label": "Weston Precision Audio product page: name, HP, depth, features"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/m3smanual_r01.pdf",
+      "label": "M3S user manual rev 01: MK2 unit, inputs, normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

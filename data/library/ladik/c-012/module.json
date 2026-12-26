@@ -1,0 +1,118 @@
+{
+  "id": "ladik/c-012",
+  "manufacturer": "Ladik",
+  "model": "C-012",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Dual slew limiter (lag, portamento) with selectable rising, falling or both edges and CV inputs for smoothing control voltages.",
+  "ports": [
+    {
+      "id": "upperInput",
+      "label": "Upper channel input",
+      "xMm": 9.62,
+      "yMm": 16.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8
+    },
+    {
+      "id": "upperLaggedOutput",
+      "label": "Upper channel lagged output",
+      "xMm": 10.26,
+      "yMm": 58.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8
+    },
+    {
+      "id": "lowerInput",
+      "label": "Lower channel input",
+      "xMm": 10,
+      "yMm": 71.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8
+    },
+    {
+      "id": "lowerLaggedOutput",
+      "label": "Lower channel lagged output",
+      "xMm": 9.88,
+      "yMm": 112.88,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "upperLagTime",
+      "label": "Upper channel lag time",
+      "xMm": 10.16,
+      "yMm": 30.42,
+      "kind": "knob",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "diameterMm": 12.2,
+      "color": "#e9e6dc",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "markColor": "#17171a",
+      "faceShare": 0.62
+    },
+    {
+      "id": "upperEdge",
+      "label": "Upper channel edge selection",
+      "xMm": 9.81,
+      "yMm": 44.69,
+      "kind": "switch",
+      "options": [
+        "UP",
+        "BOTH",
+        "DOWN"
+      ],
+      "diameterMm": 8,
+      "axis": "horizontal"
+    },
+    {
+      "id": "lowerLagTime",
+      "label": "Lower channel lag time",
+      "xMm": 10.16,
+      "yMm": 86.13,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#e9e6dc",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "markColor": "#17171a",
+      "faceShare": 0.62
+    },
+    {
+      "id": "lowerEdge",
+      "label": "Lower channel edge selection",
+      "xMm": 10.31,
+      "yMm": 99.56,
+      "kind": "switch",
+      "options": [
+        "UP",
+        "BOTH",
+        "DOWN"
+      ],
+      "diameterMm": 8,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://ladik.eu/?page_id=7",
+      "label": "Ladik manufacturer module catalog; exact module documentation and panel geometry not established"
+    },
+    {
+      "url": "https://ladik.ladik.eu/?page_id=1873",
+      "label": "Ladik C-012 product page; maker specifies 4TE/4HP/20 mm width and 35 mm maximum depth; silver/black options; planned unit variant unconfirmed"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

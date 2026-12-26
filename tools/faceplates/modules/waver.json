@@ -1,0 +1,71 @@
+{
+  "variants": {
+    "bastl-instruments/waver": {"panel":"#141416","ink":"#f2f2ee","black":"#17181a","redled":"#8a2630","greenled":"#2f7a5a","dim":"#77786f","finish":"satin","tape":"#e9ebe8"}
+  },
+  "maker": "BASTL",
+  "sign": {"at":[20.17,126.13],"cap":2.29,"length":14.41},
+  "parts": [
+    {"match":["jack:*","knob:*","button:*","fader:*"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":20.25,"y":45.35,"d":3.05,"color":"$redled"},
+    {"x":20.25,"y":72.59,"d":3.05,"color":"$redled"}
+  ],
+  "print": [
+    {"text":"WAVE","at":[20.93,5.21],"cap":1.44,"length":16.95,"weight":700},
+    {"text":"WRANGLER","at":[20.08,7],"cap":1.44,"length":34.75,"weight":700},
+    {"text":"BREAK CV","at":[6.78,18.87],"cap":1.44,"length":10},
+    {"ring":[13.73,18.96],"r":1.1,"weight":0.3},
+    {"line":[[13.14,18.96],[14.32,18.96]],"weight":0.3},
+    {"line":[[13.73,18.36],[13.73,19.56]],"weight":0.3},
+    {"line":[[13.14,17.85],[11.95,16.31]],"weight":0.3},
+    {"icon":"up","at":[11.78,16.05],"size":1.44,"rotate":-40},
+    {"text":"SHAPE","at":[20.17,18.96],"cap":1.36,"length":5.93,"color":"$panel","badge":{"fill":"$ink","shape":"pill","width":8.47,"height":2.29}},
+    {"text":"MIX","at":[33.05,18.96],"cap":1.36,"length":3.22,"color":"$panel","badge":{"fill":"$ink","shape":"pill","width":6.1,"height":2.29}},
+    {"arc":[26.69,13.58],"r":1.27,"from":-90,"to":90,"weight":0.7},
+    {"box":[25.08,13.41,0.76,1.2],"fill":"$ink","radius":0.3},
+    {"box":[27.54,13.41,0.76,1.2],"fill":"$ink","radius":0.3},
+    {"text":"A IN","at":[7.29,30.23],"cap":1.44,"length":4.75},
+    {"text":"B IN","at":[20.17,30.23],"cap":1.44,"length":4.92},
+    {"text":"C IN","at":[33.14,30.23],"cap":1.44,"length":4.92},
+    {"text":"A CV","at":[7.29,41.93],"cap":1.44,"length":4.75},
+    {"text":"SHAPE CV","at":[20.17,41.93],"cap":1.44,"length":10.17},
+    {"text":"C CV","at":[33.14,41.93],"cap":1.44,"length":4.75},
+    {"line":[[11.44,36.38],[15,36.38],[17.2,31.85],[23.14,31.85],[25.34,36.38],[27.54,36.38]],"weight":0.3,"color":"$dim"},
+    {"icon":"right","at":[28.05,36.38],"size":1.86,"color":"$dim"},
+    {"line":[[12.29,51.67],[16.53,51.67]],"weight":0.3},
+    {"text":"!","at":[25.93,51.67],"cap":3.73,"weight":900},
+    {"text":"BREAK","at":[7.12,57.39],"cap":1.95,"length":12.71,"weight":850},
+    {"text":"CV","at":[6.95,59.69],"cap":1.95,"length":5.08,"weight":850},
+    {"text":"SHAPE","at":[33.14,57.39],"cap":1.95,"length":12.71,"weight":850},
+    {"text":"CV","at":[33.73,59.69],"cap":1.95,"length":5.08,"weight":850},
+    {"box":[15.17,56.7,5.08,2.05],"fill":"$redled","radius":0.2},
+    {"box":[20.25,56.7,5.17,2.05],"fill":"$greenled","radius":0.2},
+    {"line":[[5.85,63.36],[2.03,63.36],[2.03,68.23]],"weight":0.3},
+    {"line":[[34.66,63.36],[38.14,63.36],[38.14,68.23]],"weight":0.3},
+    {"text":"SHAPE","at":[20.08,67.55],"cap":1.27,"length":28.81,"weight":600},
+    {"text":"MIX","at":[3.9,69.26],"cap":1.44,"length":4.24},
+    {"text":"FOLD","at":[20.08,69.26],"cap":1.44,"length":5.59},
+    {"text":"SQUARE","at":[34.07,69.26],"cap":1.44,"length":8.14},
+    {"line":[[6.36,69.26],[16.69,69.26]],"weight":0.3},
+    {"line":[[23.47,69.26],[29.66,69.26]],"weight":0.3},
+    {"text":"–","at":[1.1,80.87],"cap":1.44,"length":1.19},
+    {"text":"–","at":[27.54,80.87],"cap":1.44,"length":1.19},
+    {"text":"+","at":[13.31,80.87],"cap":1.44,"length":1.36},
+    {"text":"+","at":[39.58,80.87],"cap":1.44,"length":1.36},
+    {"text":"A CV","at":[6.95,84.63],"cap":1.86,"length":8.81,"weight":850},
+    {"text":"B PASS","at":[20.08,84.63],"cap":1.86,"length":13.22,"weight":850},
+    {"text":"C CV","at":[33.39,84.63],"cap":1.86,"length":8.81,"weight":850},
+    {"ring":[7.29,117.42],"r":2.03,"fill":"$black"},
+    {"ring":[33.31,117.42],"r":2.03,"fill":"$black"},
+    {"text":"A","at":[7.29,120.92],"cap":2.03,"length":2.37,"weight":850},
+    {"text":"B","at":[20.17,119.47],"cap":2.03,"length":2.37,"weight":850},
+    {"text":"C","at":[33.14,120.92],"cap":2.03,"length":2.37,"weight":850},
+    {"text":"CASPER","at":[20.08,123.06],"cap":1.86,"length":18.98,"weight":900}
+  ],
+  "motifs": [
+    {"motif":"dashes","color":"$tape","areas":[[1,88,39.6,26]],"seed":5}
+  ],
+  "type": {"all":{"weight":600,"width":125}},
+  "title": {"text":"WAVER","at":[20.17,2.65],"cap":2.54,"length":16.61,"weight":850}
+}

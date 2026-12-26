@@ -1,0 +1,390 @@
+{
+  "id": "verbos-electronics/scan-pan",
+  "manufacturer": "Verbos Electronics",
+  "model": "Scan & Pan",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Mixer for four signals with CV over volume and stereo placement, plus center and width controls that scan or crossfade between the inputs.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/scan-pan/",
+    "label": "Maker page, power: 14HP +12v 50mA -12v 20mA"
+  },
+  "ports": [
+    {
+      "id": "outL",
+      "label": "Output L",
+      "xMm": 53.91,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "outR",
+      "label": "Output R",
+      "xMm": 64.97,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "widthCv",
+      "label": "Width CV",
+      "xMm": 59.57,
+      "yMm": 65.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "centerCv",
+      "label": "Center CV",
+      "xMm": 59.89,
+      "yMm": 113.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "level1Cv",
+      "label": "Level 1 CV",
+      "xMm": 6.23,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "level2Cv",
+      "label": "Level 2 CV",
+      "xMm": 18.52,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "level3Cv",
+      "label": "Level 3 CV",
+      "xMm": 31.05,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "level4Cv",
+      "label": "Level 4 CV",
+      "xMm": 43.59,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "pan1Cv",
+      "label": "Pan 1 CV",
+      "xMm": 6.23,
+      "yMm": 102.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "pan2Cv",
+      "label": "Pan 2 CV",
+      "xMm": 18.44,
+      "yMm": 102.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "pan3Cv",
+      "label": "Pan 3 CV",
+      "xMm": 31.05,
+      "yMm": 102.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "pan4Cv",
+      "label": "Pan 4 CV",
+      "xMm": 43.59,
+      "yMm": 102.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 6.23,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 18.6,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 31.3,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 43.59,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.5
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "xMm": 5.98,
+      "yMm": 13.6,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "xMm": 18.44,
+      "yMm": 13.6,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "gain3",
+      "label": "Gain 3",
+      "xMm": 30.97,
+      "yMm": 13.6,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "gain4",
+      "label": "Gain 4",
+      "xMm": 43.59,
+      "yMm": 13.6,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 5.98,
+      "yMm": 45.48,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 2.9,
+      "travelMm": 38.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 18.52,
+      "yMm": 45.48,
+      "kind": "fader",
+      "default": 3.5,
+      "diameterMm": 2.9,
+      "travelMm": 38.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 31.05,
+      "yMm": 45.48,
+      "kind": "fader",
+      "default": 5.5,
+      "diameterMm": 2.9,
+      "travelMm": 38.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 43.51,
+      "yMm": 45.48,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 2.9,
+      "travelMm": 38.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pan1",
+      "label": "Pan 1",
+      "xMm": 5.98,
+      "yMm": 89.74,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "pan2",
+      "label": "Pan 2",
+      "xMm": 18.44,
+      "yMm": 89.74,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "pan3",
+      "label": "Pan 3",
+      "xMm": 30.97,
+      "yMm": 89.74,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "pan4",
+      "label": "Pan 4",
+      "xMm": 43.59,
+      "yMm": 89.74,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "width",
+      "label": "Width",
+      "xMm": 59.81,
+      "yMm": 32.62,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "widthCvAmount",
+      "label": "Width CV amount",
+      "xMm": 59.89,
+      "yMm": 51.96,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "center",
+      "label": "Center",
+      "xMm": 59.89,
+      "yMm": 80.97,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "centerCvAmount",
+      "label": "Center CV amount",
+      "xMm": 59.89,
+      "yMm": 100.31,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/scan-pan/",
+      "label": "Verbos product page: name, HP, power"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Scan+&+Pan+Tech+Card.pdf",
+      "label": "Verbos tech card: function, names and directions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-scan-pan",
+      "label": "Dealer page, depth: HP 14 Depth 26 +12V 50 –12V 20"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

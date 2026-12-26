@@ -1,0 +1,367 @@
+{
+  "id": "1010music/mok-waverazor-dual-oscillator",
+  "manufacturer": "1010music",
+  "model": "MOK Waverazor Dual Oscillator",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Dual digital oscillator that slices waveforms into segments for complex timbres, with touch screen editing, CV inputs and MIDI. Discontinued.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/waverazor-dual-oscillator-module",
+    "label": "Maker page, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 11.9,
+      "yMm": 80,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 11.9,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 12,
+      "yMm": 103,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "1 V/oct or Hz/V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "aud-cv2",
+      "label": "AUD / CV 2",
+      "xMm": 12,
+      "yMm": 114.55,
+      "direction": "in",
+      "signal": "audio / pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r1c1",
+      "label": "MODULATION INPUT row 1 col 1",
+      "xMm": 36.5,
+      "yMm": 80.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r1c2",
+      "label": "MODULATION INPUT row 1 col 2",
+      "xMm": 51.35,
+      "yMm": 80.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r1c3",
+      "label": "MODULATION INPUT row 1 col 3",
+      "xMm": 65.85,
+      "yMm": 80.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r1c4",
+      "label": "MODULATION INPUT row 1 col 4",
+      "xMm": 80.6,
+      "yMm": 80.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r1c5",
+      "label": "MODULATION INPUT row 1 col 5",
+      "xMm": 95.1,
+      "yMm": 80.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r2c1",
+      "label": "MODULATION INPUT row 2 col 1",
+      "xMm": 36.5,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r2c2",
+      "label": "MODULATION INPUT row 2 col 2",
+      "xMm": 51.35,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r2c3",
+      "label": "MODULATION INPUT row 2 col 3",
+      "xMm": 65.85,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r2c4",
+      "label": "MODULATION INPUT row 2 col 4",
+      "xMm": 80.6,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r2c5",
+      "label": "MODULATION INPUT row 2 col 5",
+      "xMm": 95.1,
+      "yMm": 91.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r3c1",
+      "label": "MODULATION INPUT row 3 col 1",
+      "xMm": 36.5,
+      "yMm": 102.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r3c2",
+      "label": "MODULATION INPUT row 3 col 2",
+      "xMm": 51.35,
+      "yMm": 102.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r3c3",
+      "label": "MODULATION INPUT row 3 col 3",
+      "xMm": 65.85,
+      "yMm": 102.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r3c4",
+      "label": "MODULATION INPUT row 3 col 4",
+      "xMm": 80.6,
+      "yMm": 102.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r3c5",
+      "label": "MODULATION INPUT row 3 col 5",
+      "xMm": 95.1,
+      "yMm": 102.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r4c1",
+      "label": "MODULATION INPUT row 4 col 1",
+      "xMm": 36.5,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r4c2",
+      "label": "MODULATION INPUT row 4 col 2",
+      "xMm": 51.35,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r4c3",
+      "label": "MODULATION INPUT row 4 col 3",
+      "xMm": 65.85,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r4c4",
+      "label": "MODULATION INPUT row 4 col 4",
+      "xMm": 80.6,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod-r4c5",
+      "label": "MODULATION INPUT row 4 col 5",
+      "xMm": 95.1,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "audio1",
+      "label": "AUDIO 1",
+      "xMm": 119.9,
+      "yMm": 80,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "audio2",
+      "label": "AUDIO 2",
+      "xMm": 119.9,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 119.9,
+      "yMm": 103,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 119.9,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 11.35,
+      "yMm": 17.1,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#303238",
+      "bezel": "#111215"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 120.05,
+      "yMm": 17.1,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#303238",
+      "bezel": "#111215"
+    },
+    {
+      "id": "knob1",
+      "label": "Control Knob 1",
+      "xMm": 12,
+      "yMm": 36.8,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#1f2024",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob2",
+      "label": "Control Knob 2",
+      "xMm": 120.2,
+      "yMm": 36.8,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#1f2024",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob3",
+      "label": "Control Knob 3",
+      "xMm": 11.9,
+      "yMm": 60.2,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#1f2024",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob4",
+      "label": "Control Knob 4",
+      "xMm": 120.2,
+      "yMm": 60.3,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#1f2024",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/waverazor-dual-oscillator-module",
+      "label": "1010music product page: identity, 26 HP, discontinued status"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2019/09/Waverazor_Dual_Oscillator_Manual.pdf",
+      "label": "Waverazor Dual Oscillator Manual v1.0: jacks, directions, signals, controls"
+    },
+    {
+      "url": "https://www.perfectcircuit.com/1010-music-waverazor.html",
+      "label": "Perfect Circuit dealer page: depth 25 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 27.8,
+      "y": 10.6,
+      "width": 76.1,
+      "height": 58.9
+    }
+  ]
+}

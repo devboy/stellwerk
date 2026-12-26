@@ -1,0 +1,283 @@
+{
+  "id": "noise-engineering/basimilus-iteritas-alia",
+  "manufacturer": "Noise Engineering",
+  "model": "Basimilus Iteritas Alia",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Digital drum voice using additive and FM synthesis with noise and a wavefolder, for kicks, percussion and bass; firmware is swappable.",
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/basimilus-iteritas-alia/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 105 mA -12 V : 10 mA 5 V : 0mA"
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "Pitch CV",
+      "xMm": 5.09,
+      "yMm": 83.78,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "-2 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "attackCv",
+      "label": "Attack CV",
+      "xMm": 18.53,
+      "yMm": 83.66,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "slmCv",
+      "label": "S/L/M CV",
+      "xMm": 31.97,
+      "yMm": 83.47,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "batCv",
+      "label": "B/A/T CV",
+      "xMm": 45.41,
+      "yMm": 83.28,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV",
+      "xMm": 5.03,
+      "yMm": 98.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV",
+      "xMm": 18.47,
+      "yMm": 98.22,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay CV",
+      "xMm": 31.97,
+      "yMm": 98.22,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "envOut",
+      "label": "Env Out",
+      "xMm": 45.66,
+      "yMm": 98.28,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "harmCv",
+      "label": "Harm CV",
+      "xMm": 5.16,
+      "yMm": 112.84,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 18.53,
+      "yMm": 112.97,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "trigIn",
+      "label": "Trig",
+      "xMm": 31.97,
+      "yMm": 112.91,
+      "direction": "in",
+      "signal": "trigger",
+      "voltage": "threshold about +1.8 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 45.56,
+      "yMm": 112.88,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "up to about 14 V peak to peak",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 8.72,
+      "yMm": 19.09,
+      "kind": "encoder",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 43.09,
+      "yMm": 19.03,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 25.59,
+      "yMm": 30.03,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 8.78,
+      "yMm": 40.72,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 42.72,
+      "yMm": 40.66,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 25.78,
+      "yMm": 51.84,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "harmonic",
+      "label": "Harmonic",
+      "xMm": 8.53,
+      "yMm": 64.66,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "algorithm",
+      "label": "Skin/Liquid/Metal",
+      "xMm": 42.88,
+      "yMm": 58.56,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Skin",
+        "Liquid",
+        "Metal"
+      ],
+      "default": "Liquid",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range",
+      "label": "Bass/Alto/Treble",
+      "xMm": 43.12,
+      "yMm": 67.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Bass",
+        "Alto",
+        "Treble"
+      ],
+      "default": "Alto",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "hit",
+      "label": "Hit",
+      "xMm": 24.47,
+      "yMm": 69.78,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/basimilus-iteritas-alia/",
+      "label": "Noise Engineering product page: identity, HP, product status"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/basimilus-iteritas-alia/",
+      "label": "Noise Engineering manual: depth, jacks, controls, voltages"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/accessibility-documentation/",
+      "label": "Noise Engineering accessibility documentation: control and jack layout, switch direction"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

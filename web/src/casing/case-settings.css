@@ -1,0 +1,12 @@
+.geometry-measurements > summary { display: grid; gap: var(--gap-1); padding: var(--gap-4) 0; box-shadow: 0 -1px var(--hairline-faint); cursor: pointer; list-style: none; }
+.geometry-measurements > summary::-webkit-details-marker { display: none; }
+.geometry-measurements > summary > :first-child::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: var(--gap-3); border: solid var(--light-2); border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(-45deg); transition: transform var(--quick); }
+.geometry-measurements[open] > summary > :first-child::after { transform: translateY(-4px) rotate(45deg); }
+.geometry-conflict { display: grid; gap: var(--gap-2); padding: var(--gap-4) 0; color: var(--light-2); }
+.geometry-conflict > :first-child { color: var(--warn); }
+.geometry-conflict ul { display: grid; gap: var(--gap-1); padding-left: 20px; }
+.case-specification { display: grid; grid-template-columns: auto 1fr; gap: var(--gap-1) var(--gap-4); }
+.case-specification dt { color: var(--light-3); }
+.case-warnings { padding-bottom: var(--gap-3); }
+.case-warnings strong { color: var(--warn); font-weight: 580; }
+.case-warnings ul { padding-left: 1.2rem; }

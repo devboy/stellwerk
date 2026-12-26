@@ -1,0 +1,522 @@
+{
+  "id": "verbos-electronics/harmonic-oscillator",
+  "manufacturer": "Verbos Electronics",
+  "model": "Harmonic Oscillator",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Additive analog oscillator offering the first eight harmonics as separate sine outputs, blended by sliders, CV, scanning and spectral tilt, plus basic waveforms.",
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 90,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/harmonic-oscillator/",
+    "label": "Maker page, power: 32HP +12v 120mA -12v 90mA"
+  },
+  "ports": [
+    {
+      "id": "triOut",
+      "label": "Triangle",
+      "xMm": 6.12,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "squareOut",
+      "label": "Square",
+      "xMm": 17.94,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sawOut",
+      "label": "Saw",
+      "xMm": 30.07,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "masterOut",
+      "label": "Master out",
+      "xMm": 41.99,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm1Out",
+      "label": "Harmonic 1",
+      "xMm": 54.74,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm2Out",
+      "label": "Harmonic 2",
+      "xMm": 68.94,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm3Out",
+      "label": "Harmonic 3",
+      "xMm": 82.94,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm4Out",
+      "label": "Harmonic 4",
+      "xMm": 97.04,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm5Out",
+      "label": "Harmonic 5",
+      "xMm": 111.24,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm6Out",
+      "label": "Harmonic 6",
+      "xMm": 125.13,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm7Out",
+      "label": "Harmonic 7",
+      "xMm": 139.13,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm8Out",
+      "label": "Harmonic 8",
+      "xMm": 153.13,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm1Cv",
+      "label": "Level 1 CV",
+      "xMm": 54.84,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm2Cv",
+      "label": "Level 2 CV",
+      "xMm": 69.15,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm3Cv",
+      "label": "Level 3 CV",
+      "xMm": 83.25,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm4Cv",
+      "label": "Level 4 CV",
+      "xMm": 97.25,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm5Cv",
+      "label": "Level 5 CV",
+      "xMm": 111.24,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm6Cv",
+      "label": "Level 6 CV",
+      "xMm": 125.24,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm7Cv",
+      "label": "Level 7 CV",
+      "xMm": 139.23,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "harm8Cv",
+      "label": "Level 8 CV",
+      "xMm": 153.23,
+      "yMm": 80.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fmIn",
+      "label": "f.m. input",
+      "xMm": 9.12,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvIn",
+      "label": "c.v. input",
+      "xMm": 30.07,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "voct",
+      "label": "v/oct",
+      "xMm": 42.3,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "widthCv",
+      "label": "Width CV",
+      "xMm": 58.06,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "centerCv",
+      "label": "Center CV",
+      "xMm": 95.17,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tiltCv",
+      "label": "Spectral tilt CV",
+      "xMm": 133.22,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "xMm": 24.05,
+      "yMm": 56.42,
+      "kind": "knob",
+      "diameterMm": 29.3,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.56
+    },
+    {
+      "id": "fine",
+      "label": "Fine frequency",
+      "xMm": 42.09,
+      "yMm": 38.27,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 55.05,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 8.6,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 69.05,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 83.15,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 97.14,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 7.2,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "xMm": 111.24,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "xMm": 125.24,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 5.9,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level7",
+      "label": "Level 7",
+      "xMm": 139.13,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level8",
+      "label": "Level 8",
+      "xMm": 153.13,
+      "yMm": 44.49,
+      "kind": "fader",
+      "default": 0.6,
+      "diameterMm": 3.2,
+      "travelMm": 38.6,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "fmAmount",
+      "label": "f.m. amount",
+      "xMm": 8.5,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cvAmount",
+      "label": "c.v. amount",
+      "xMm": 29.75,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "widthCvAmount",
+      "label": "Width CV amount",
+      "xMm": 58.06,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "width",
+      "label": "Width",
+      "xMm": 76.72,
+      "yMm": 97.18,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "centerCvAmount",
+      "label": "Center CV amount",
+      "xMm": 95.17,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "center",
+      "label": "Center",
+      "xMm": 113.94,
+      "yMm": 97.18,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "tiltCvAmount",
+      "label": "Tilt CV amount",
+      "xMm": 133.53,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "tilt",
+      "label": "Tilt (low / high)",
+      "xMm": 151.67,
+      "yMm": 97.28,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/harmonic-oscillator/",
+      "label": "Verbos product page: name, HP, power"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Harmonic+Oscillator+Tech+Card.pdf",
+      "label": "Verbos tech card: function, names and directions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-harmonic-oscillator",
+      "label": "Dealer page, depth: HP 32 Depth 26 +12V 120 –12V 90"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

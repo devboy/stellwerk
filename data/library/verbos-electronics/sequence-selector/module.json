@@ -1,0 +1,486 @@
+{
+  "id": "verbos-electronics/sequence-selector",
+  "manufacturer": "Verbos Electronics",
+  "model": "Sequence Selector",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Five-step analog sequencer with voltage-controlled stage selection and transposing, plus two five-to-one switches for routing or picking between other signals.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/sequence-selector/",
+    "label": "Maker page, power: 16HP +12v 50mA -12v 30mA"
+  },
+  "ports": [
+    {
+      "id": "stage-out-1",
+      "label": "Stage out 1",
+      "xMm": 6.8,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stage-out-2",
+      "label": "Stage out 2",
+      "xMm": 18.8,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stage-out-3",
+      "label": "Stage out 3",
+      "xMm": 30.9,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stage-out-4",
+      "label": "Stage out 4",
+      "xMm": 43,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stage-out-5",
+      "label": "Stage out 5",
+      "xMm": 55,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate-out",
+      "label": "gate out",
+      "xMm": 72.7,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-out",
+      "label": "c.v. out",
+      "xMm": 72.5,
+      "yMm": 42.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "transpose",
+      "label": "transpose in",
+      "xMm": 72.5,
+      "yMm": 55.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "analog",
+      "label": "analog in",
+      "xMm": 72.5,
+      "yMm": 68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-1",
+      "label": "Selector a in 1",
+      "xMm": 6.8,
+      "yMm": 80.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-2",
+      "label": "Selector a in 2",
+      "xMm": 19,
+      "yMm": 80.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-3",
+      "label": "Selector a in 3",
+      "xMm": 31.1,
+      "yMm": 80.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-4",
+      "label": "Selector a in 4",
+      "xMm": 43,
+      "yMm": 80.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-5",
+      "label": "Selector a in 5",
+      "xMm": 55.1,
+      "yMm": 80.7,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a-out",
+      "label": "Selector a out",
+      "xMm": 72.5,
+      "yMm": 80.5,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-1",
+      "label": "Selector b in 1",
+      "xMm": 6.9,
+      "yMm": 93.1,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-2",
+      "label": "Selector b in 2",
+      "xMm": 18.9,
+      "yMm": 93.1,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-3",
+      "label": "Selector b in 3",
+      "xMm": 31.1,
+      "yMm": 93.1,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-4",
+      "label": "Selector b in 4",
+      "xMm": 43.1,
+      "yMm": 92.9,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-5",
+      "label": "Selector b in 5",
+      "xMm": 55.1,
+      "yMm": 93,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b-out",
+      "label": "Selector b out",
+      "xMm": 72.4,
+      "yMm": 93,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select-1",
+      "label": "Stage select in 1",
+      "xMm": 6.9,
+      "yMm": 106,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select-2",
+      "label": "Stage select in 2",
+      "xMm": 19,
+      "yMm": 105.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select-3",
+      "label": "Stage select in 3",
+      "xMm": 31.1,
+      "yMm": 106,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select-4",
+      "label": "Stage select in 4",
+      "xMm": 43.2,
+      "yMm": 106,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select-5",
+      "label": "Stage select in 5",
+      "xMm": 55.2,
+      "yMm": 106.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "advance",
+      "label": "advance",
+      "xMm": 72.5,
+      "yMm": 106,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "gate-sw-1",
+      "label": "Stage 1 gate",
+      "xMm": 6.9,
+      "yMm": 26.93,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 5.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "gate-sw-2",
+      "label": "Stage 2 gate",
+      "xMm": 19.02,
+      "yMm": 26.96,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 5.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "gate-sw-3",
+      "label": "Stage 3 gate",
+      "xMm": 30.98,
+      "yMm": 26.99,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 5.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "gate-sw-4",
+      "label": "Stage 4 gate",
+      "xMm": 42.94,
+      "yMm": 27.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 5.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "gate-sw-5",
+      "label": "Stage 5 gate",
+      "xMm": 55.04,
+      "yMm": 27.06,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 5.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "cv-1",
+      "label": "Stage 1 c.v.",
+      "xMm": 6.99,
+      "yMm": 52.75,
+      "kind": "fader",
+      "default": 4,
+      "diameterMm": 3,
+      "travelMm": 30.12,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "cv-2",
+      "label": "Stage 2 c.v.",
+      "xMm": 19.03,
+      "yMm": 52.78,
+      "kind": "fader",
+      "default": 1.6,
+      "diameterMm": 3,
+      "travelMm": 30.11,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "cv-3",
+      "label": "Stage 3 c.v.",
+      "xMm": 31.07,
+      "yMm": 52.8,
+      "kind": "fader",
+      "default": 8,
+      "diameterMm": 3,
+      "travelMm": 30.1,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "cv-4",
+      "label": "Stage 4 c.v.",
+      "xMm": 43.1,
+      "yMm": 52.82,
+      "kind": "fader",
+      "default": 1.6,
+      "diameterMm": 3,
+      "travelMm": 30.09,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "cv-5",
+      "label": "Stage 5 c.v.",
+      "xMm": 55.12,
+      "yMm": 52.85,
+      "kind": "fader",
+      "default": 1.5,
+      "diameterMm": 3,
+      "travelMm": 30.08,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "button-1",
+      "label": "Stage 1 select",
+      "xMm": 7,
+      "yMm": 116,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "button-2",
+      "label": "Stage 2 select",
+      "xMm": 19.1,
+      "yMm": 116,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "button-3",
+      "label": "Stage 3 select",
+      "xMm": 31.1,
+      "yMm": 116,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "button-4",
+      "label": "Stage 4 select",
+      "xMm": 43.2,
+      "yMm": 116,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "button-5",
+      "label": "Stage 5 select",
+      "xMm": 55.2,
+      "yMm": 116,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "advance-button",
+      "label": "advance button",
+      "xMm": 72.8,
+      "yMm": 116.1,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#e8e8ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/sequence-selector/",
+      "label": "Verbos Electronics product page: identity, HP, functions"
+    },
+    {
+      "url": "https://verboselectronics.com/wp-content/uploads/2025/10/SequenceSelectorTechCard.pdf",
+      "label": "Verbos Electronics tech card: jacks, controls, signal directions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-sequence-selector",
+      "label": "Dealer page, depth: HP 16 Depth 26 +12V 50 –12V 30"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 75.5,
+      "y": 3
+    },
+    {
+      "x": 75.5,
+      "y": 125.5
+    }
+  ]
+}

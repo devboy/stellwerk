@@ -1,0 +1,149 @@
+{
+  "id": "noise-engineering/viol-ruina",
+  "manufacturer": "Noise Engineering",
+  "model": "Viol Ruina",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Distortion combined with a resonant low-pass filter, with built-in envelope follower, self-modulating cutoff and feedback FM.",
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/viol-ruina/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 40 mA -12 V : 35 mA"
+  },
+  "ports": [
+    {
+      "id": "frqCv",
+      "label": "Frq CV",
+      "xMm": 5,
+      "yMm": 77.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "filterOut",
+      "label": "Filter Out",
+      "xMm": 15.2,
+      "yMm": 81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "filterIn",
+      "label": "Filter In",
+      "xMm": 5,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "mangleIn",
+      "label": "Mangle In",
+      "xMm": 5.2,
+      "yMm": 105.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "mangleOut",
+      "label": "Mangle Out",
+      "xMm": 15.2,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "flow",
+      "label": "Flow",
+      "xMm": 3.9,
+      "yMm": 22.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "MILD",
+        "HIGH"
+      ],
+      "default": "HIGH",
+      "diameterMm": 7
+    },
+    {
+      "id": "frq",
+      "label": "Frq",
+      "xMm": 12.6,
+      "yMm": 15.8,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 7.3,
+      "yMm": 36.5,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "xMm": 16.3,
+      "yMm": 42.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "MILD",
+        "HIGH"
+      ],
+      "default": "HIGH",
+      "diameterMm": 6.2
+    },
+    {
+      "id": "mangle",
+      "label": "Mangle",
+      "xMm": 13,
+      "yMm": 59.3,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/viol-ruina/",
+      "label": "Noise Engineering product page: identity, width, black panel"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/viol-ruina/",
+      "label": "Noise Engineering manual: names, functions, signals, HP and depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

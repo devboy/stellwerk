@@ -1,0 +1,324 @@
+import {
+  useId,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react';
+import { Icon, type IconName } from './icons';
+import { Keys } from './keys';
+import './controls.css';
+
+type Press = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'className'>;
+
+/** `main` is the one thing to do here, `plain` everything else, `remove` takes something away. `submit` sends its form. */
+export function Button({
+  look = 'plain',
+  icon,
+  keys,
+  submit,
+  children,
+  ...button
+}: Press & { look?: 'main' | 'plain' | 'remove'; icon?: IconName; keys?: readonly string[]; submit?: boolean }) {
+  return (
+    <button type={submit ? 'submit' : 'button'} className={`k-button k-button--${look}`} {...button}>
+      {icon && <Icon name={icon} size={18} />}
+      <span>{children}</span>
+      {keys && <Keys names={keys} />}
+    </button>
+  );
+}
+
+/** Only for signs everybody knows, and always named: the name shows with its key after a moment. */
+export function IconButton({
+  icon,
+  label,
+  keys,
+  side = 'below',
+  on,
+  ...button
+}: Omit<Press, 'aria-label'> & {
+  icon: IconName;
+  label: string;
+  keys?: readonly string[];
+  side?: TipSide;
+  on?: boolean;
+}) {
+  return (
+    <Tip text={label} keys={keys} side={side}>
+      <button type="button" className="k-icon-button" aria-label={label} aria-pressed={on} {...button}>
+        <Icon name={icon} />
+      </button>
+    </Tip>
+  );
+}
+
+/** `below-start` hangs from the left end of what it names, for words that are long or stand at the left edge. */
+type TipSide = 'below' | 'below-start' | 'above' | 'left' | 'right';
+
+/** Names what it holds, after a short wait and on keyboard focus. Without text it stays silent. */
+export function Tip({
+  text,
+  keys,
+  side = 'below',
+  children,
+}: {
+  text: string | undefined;
+  keys?: readonly string[];
+  side?: TipSide;
+  children: ReactNode;
+}) {
+  return (
+    <span className="k-tip" data-side={side}>
+      {children}
+      {text && (
+        <span className="k-tip__text" aria-hidden="true">
+          {text}
+          {keys && <Keys names={keys} />}
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function Toggle({
+  label,
+  detail,
+  on,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  detail?: string;
+  on: boolean;
+  onChange(on: boolean): void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className="k-toggle"
+      role="switch"
+      aria-checked={on}
+      disabled={disabled}
+      onClick={() => onChange(!on)}
+    >
+      <span>
+        {label}
+        {detail && <small>{detail}</small>}
+      </span>
+      <i aria-hidden="true" />
+    </button>
+  );
+}
+
+/** A choice between a few things that are all worth seeing at once. `titled` writes its name above it. */
+export function Choice<Value extends string>({
+  label,
+  titled,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  titled?: boolean;
+  value: Value;
+  options: readonly { value: Value; label: string; icon?: IconName }[];
+  onChange(value: Value): void;
+}) {
+  const name = useId();
+  const choice = (
+    <div className="k-choice" role="radiogroup" aria-label={label}>
+      {options.map(option => (
+        <label key={option.value}>
+          <input type="radio" name={name} checked={option.value === value} onChange={() => onChange(option.value)} />
+          <span>
+            {option.icon && <Icon name={option.icon} size={18} />}
+            {option.label}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+  return titled ? (
+    <div className="k-titled">
+      <span aria-hidden="true">{label}</span>
+      {choice}
+    </div>
+  ) : (
+    choice
+  );
+}
+
+type Labelled = { label: string; hint?: string; problem?: string };
+
+/** A label over a control of one's own, with a hint or a problem under it. */
+export function Field({
+  label,
+  hint,
+  problem,
+  children,
+}: Labelled & { children(ids: { id: string; describedBy?: string; invalid?: true }): ReactNode }) {
+  const id = useId(),
+    note = problem ?? hint;
+  return (
+    <div className="k-field">
+      <label htmlFor={id}>{label}</label>
+      {children({ id, describedBy: note ? `${id}-note` : undefined, invalid: problem ? true : undefined })}
+      {note && (
+        <p id={`${id}-note`} className="k-field__note" data-problem={problem ? true : undefined}>
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function TextField({
+  label,
+  hint,
+  problem,
+  onChange,
+  ...input
+}: Labelled & Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> & { onChange(value: string): void }) {
+  return (
+    <Field label={label} hint={hint} problem={problem}>
+      {({ id, describedBy, invalid }) => (
+        <input
+          {...input}
+          id={id}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          onChange={event => onChange(event.target.value)}
+        />
+      )}
+    </Field>
+  );
+}
+
+export function TextArea({
+  label,
+  hint,
+  problem,
+  onChange,
+  ...input
+}: Labelled & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'onChange'> & { onChange(value: string): void }) {
+  return (
+    <Field label={label} hint={hint} problem={problem}>
+      {({ id, describedBy, invalid }) => (
+        <textarea
+          {...input}
+          id={id}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          onChange={event => onChange(event.target.value)}
+        />
+      )}
+    </Field>
+  );
+}
+
+export function SelectField({
+  label,
+  hint,
+  problem,
+  onChange,
+  children,
+  ...select
+}: Labelled & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> & { onChange(value: string): void }) {
+  return (
+    <Field label={label} hint={hint} problem={problem}>
+      {({ id, describedBy, invalid }) => (
+        <select
+          {...select}
+          id={id}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          onChange={event => onChange(event.target.value)}
+        >
+          {children}
+        </select>
+      )}
+    </Field>
+  );
+}
+
+/** A value on a line. The words for it stand at its end, in place of a bare number where that says more. */
+export function Slider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  shown,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  shown?: string;
+  onChange(value: number): void;
+}) {
+  return (
+    <label className="k-slider">
+      <span>{label}</span>
+      <output>{shown ?? value}</output>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        style={{ '--part': (value - min) / (max - min || 1) } as object}
+        onChange={event => onChange(Number(event.target.value))}
+      />
+    </label>
+  );
+}
+
+/** A cable colour. */
+export function Swatch({ color, name, on, onClick }: { color: string; name: string; on?: boolean; onClick?(): void }) {
+  return onClick ? (
+    <button
+      type="button"
+      className="k-swatch"
+      style={{ background: color }}
+      aria-label={name}
+      title={name}
+      aria-pressed={on}
+      onClick={onClick}
+    />
+  ) : (
+    <i className="k-swatch" style={{ background: color }} title={name} />
+  );
+}
+
+/** A short fact beside a name, such as a width or a signal. */
+export function Chip({
+  color,
+  children,
+  tone,
+  removeLabel = 'Remove',
+  onRemove,
+}: {
+  color?: string;
+  children: ReactNode;
+  /** A chip with a body: `on` belongs to what is in view, `partly` only to some of it. */ tone?: 'on' | 'partly';
+  removeLabel?: string;
+  onRemove?(): void;
+}) {
+  return (
+    <span className="k-chip" data-tone={tone}>
+      {color && <Swatch color={color} name="" />}
+      {children}
+      {onRemove && (
+        <button type="button" aria-label={removeLabel} onClick={onRemove}>
+          <Icon name="close" size={14} />
+        </button>
+      )}
+    </span>
+  );
+}

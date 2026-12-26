@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import * as THREE from 'three';
+import type { CameraPose } from '../../rack3d/cameraRig.ts';
+import type { ViewKit } from '../takeoverView.ts';
+import { createSignalView } from './signalView.ts';
+import type { SignalWorld } from './signalWorld.ts';
+
+/** The view over a patch of two modules, which counts how often it asks for the next frame. */
+function view() {
+  let asked = 0,
+    pose: CameraPose = { target: new THREE.Vector3(), yaw: 0, pitch: 0, distance: 1000, fov: 30 };
+  const shown: number[] = [];
+  const world = {
+    read() {},
+    empty: () => false,
+    show: (_: number, seconds: number) => {
+      shown.push(seconds);
+    },
+    step: () => false,
+    bringForward() {},
+    corners: () => [new THREE.Vector3(-100, 0, 0), new THREE.Vector3(100, 128, 0)],
+  } as unknown as SignalWorld;
+  const kit = {
+    rig: {
+      pose: () => ({ ...pose, target: pose.target.clone() }),
+      setPose: (next: CameraPose) => {
+        pose = next;
+      },
+    },
+    director: { step: () => false },
+    wake: () => {
+      asked += 1;
+    },
+    viewport: () => ({ width: 1600, height: 1000 }),
+    takeCamera: () => ({ ...pose }),
+    cameraIsAway: () => false,
+  } as unknown as ViewKit;
+  const signal = createSignalView(kit, () => world),
+    rack = { project: {} as never, caseBounds: new THREE.Box3() };
+  /** Runs frames for some seconds, and says how many of them asked for another and drew. */
+  const run = (seconds: number, animated = true) => {
+    let wanted = 0,
+      drawn = 0;
+    for (let frame = 0; frame < seconds * 60; frame += 1) {
+      const before = asked,
+        { redraw } = signal.step(1 / 60, animated);
+      if (asked > before) wanted += 1;
+      if (redraw) drawn += 1;
+    }
+    return { wanted, drawn };
+  };
+  return { signal, rack, run, shown };
+}
+
+test('the light keeps asking for frames as long as the world is open, and stops once it has closed', () => {
+  const { signal, rack, run, shown } = view();
+  assert.deepEqual(run(1), { wanted: 0, drawn: 0 });
+  signal.enter(rack, true);
+  run(5);
+  assert.deepEqual(run(600), { wanted: 36000, drawn: 36000 });
+  assert.ok(Math.abs(shown.at(-1)! - 605) < 0.001, `the light has run ${shown.at(-1)} s`);
+  signal.leave(true);
+  run(5);
+  assert.deepEqual(run(5), { wanted: 0, drawn: 0 });
+});
+
+test('without animations it stands still', () => {
+  const { signal, rack, run, shown } = view();
+  signal.enter(rack, false);
+  run(1, false);
+  assert.deepEqual(run(2, false), { wanted: 0, drawn: 0 });
+  assert.ok(shown.every(seconds => seconds === 0));
+});

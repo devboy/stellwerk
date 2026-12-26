@@ -1,0 +1,286 @@
+{
+  "id": "schlappi-engineering/100-grit",
+  "manufacturer": "Schlappi Engineering",
+  "model": "100 Grit",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Distortion unit with a VCA, a low-pass filter, touchable brass contacts and feedback paths, ranging from warm saturation to noisy self-oscillating chaos.",
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.controlvoltage.net/schlappi-engineering-100-grit-black.html",
+    "label": "Dealer page, power: +12V 55mA -12V 70mA +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "resCv",
+      "label": "RES",
+      "xMm": 52.142,
+      "yMm": 98.706,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "distOut",
+      "label": "DIST OUT",
+      "xMm": 62.996,
+      "yMm": 111.892,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 8.458,
+      "yMm": 111.788,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.353,
+      "yMm": 111.726,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 30.206,
+      "yMm": 111.892,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "fm2",
+      "label": "FM 2",
+      "xMm": 41.1,
+      "yMm": 111.5,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN",
+      "xMm": 52,
+      "yMm": 111.5,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "vcaOut",
+      "label": "VCA OUT",
+      "xMm": 62.8,
+      "yMm": 98.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "touchDist2AmpPin",
+      "label": "DIST 2 AMP PIN",
+      "xMm": 15.9,
+      "yMm": 23.5,
+      "direction": "both",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchGainCvLeft",
+      "label": "GAIN CV",
+      "xMm": 15.916,
+      "yMm": 13.337,
+      "direction": "in",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchResCv",
+      "label": "RES CV IN",
+      "xMm": 5.75,
+      "yMm": 23.336,
+      "direction": "in",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDist1AmpPin",
+      "label": "DIST 1 AMP PIN",
+      "xMm": 55.829,
+      "yMm": 13.337,
+      "direction": "both",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchFreqCv",
+      "label": "FREQ CV",
+      "xMm": 66.662,
+      "yMm": 13.337,
+      "direction": "in",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDistOut",
+      "label": "DIST OUT",
+      "xMm": 66.4,
+      "yMm": 23.5,
+      "direction": "out",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchGainCvRight",
+      "label": "GAIN CV",
+      "xMm": 55.913,
+      "yMm": 23.336,
+      "direction": "in",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDist2Out",
+      "label": "DIST 2 OUT",
+      "xMm": 5.416,
+      "yMm": 13.337,
+      "direction": "out",
+      "physicalType": "contact",
+      "diameterMm": 6.3
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 35.4,
+      "yMm": 32.9,
+      "kind": "knob",
+      "diameterMm": 19.4,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "in1Level",
+      "label": "IN 1 (DIST 2)",
+      "xMm": 10.2,
+      "yMm": 45,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "gainSwitch",
+      "label": "x100 GAIN",
+      "xMm": 60.8,
+      "yMm": 38.9,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on",
+        "momentary on"
+      ],
+      "diameterMm": 7
+    },
+    {
+      "id": "in2Level",
+      "label": "IN 2 (DIST FB)",
+      "xMm": 10.2,
+      "yMm": 69.1,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "resonance",
+      "label": "RES",
+      "xMm": 35.4,
+      "yMm": 60.9,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 60.8,
+      "yMm": 54.9,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fm1Level",
+      "label": "FM 1 (DIST FB)",
+      "xMm": 10.2,
+      "yMm": 93.9,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "cvDist2",
+      "label": "CV (DIST 2)",
+      "xMm": 35.4,
+      "yMm": 86.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "cvPole2",
+      "label": "CV (POLE 2)",
+      "xMm": 60.8,
+      "yMm": 80.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#24262a",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://schlappiengineering.com/products/100-grit",
+      "label": "Schlappi Engineering 100 Grit product page, panel and quickstart/manual links"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0549/4538/2479/files/100_GRIT_MANUAL_20190826.pdf?v=1641466795",
+      "label": "Schlappi Engineering 100 Grit manual (panel labels and jack/control functions)"
+    },
+    {
+      "url": "https://www.controlvoltage.net/schlappi-engineering-100-grit-black.html",
+      "label": "Dealer page, power: +12V 55mA -12V 70mA +5V 0mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

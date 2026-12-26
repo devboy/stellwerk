@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "weston-precision-audio/tz0-thru-zero-vco": {"panel":"#252527","ink":"#c8c9cb","lamp":"#77731f","finish":"powder"}
+  },
+  "type": {"all":{"weight":640},"title":{"weight":700},"small":{"weight":560}},
+  "maker": "Weston",
+  "sign": {"at":[31.01,3.65],"cap":4.94,"length":33.5,"weight":800},
+  "title": {"text":"TZ0 Through-Zero VCO","at":[30.5,125.8],"cap":2.39,"length":35.8},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":14.73,"y":54.71,"d":2.9,"color":"$lamp"},
+    {"x":14.73,"y":69.71,"d":2.9,"color":"$lamp"},
+    {"x":14.65,"y":88.55,"d":2.9,"color":"$lamp"}
+  ],
+  "print": [
+    {"dial":"fine","r":7.33,"length":2.3,"count":11,"from":-150,"to":150,"weight":"rule"},
+    {"dial":"coarse","r":12.96,"length":2.39,"count":21,"from":-150,"to":150,"weight":"rule"},
+    {"dial":"modDepth","r":7.16,"length":2.39,"count":11,"from":-150,"to":150,"weight":"rule"},
+    {"dial":"tzOffset","r":7.16,"length":2.39,"count":11,"from":-150,"to":150,"weight":"rule"},
+    {"dial":"pwmDepth","r":6.48,"length":1.88,"count":11,"from":-150,"to":150,"weight":"rule"},
+    {"dial":"pw","r":6.48,"length":1.88,"count":11,"from":-150,"to":150,"weight":"rule"},
+    {"text":"Fine","at":[12.09,28.63],"cap":2.3,"length":5.28},
+    {"text":"1 V/OCT","at":[6.55,44.82],"cap":2.3,"length":9.97},
+    {"text":"Sync In","at":[18.65,44.82],"cap":2.3,"length":9.12},
+    {"text":"Coarse","at":[43.12,42.86],"cap":2.3,"length":8.86},
+    {"text":"Lin FM","at":[6.55,60.85],"cap":2.3,"length":8.18},
+    {"text":"Env In","at":[6.64,75.77],"cap":2.3,"length":7.5},
+    {"text":"Mod Depth","at":[28.97,68.86],"cap":2.3,"length":13.81},
+    {"text":"TZ Offset","at":[51.13,68.86],"cap":2.3,"length":12.1},
+    {"text":"PWM","at":[6.64,94.69],"cap":2.3,"length":6.39},
+    {"text":"PWM Depth","at":[28.8,99.55],"cap":2.3,"length":14.83},
+    {"text":"PW","at":[50.96,99.55],"cap":2.3,"length":4.18},
+    {"line":[[19.76,17.55],[28.97,17.55],[31.7,18.74]],"radius":1.5},
+    {"line":[[11.07,38.69],[14.22,38.69]]},
+    {"line":[[23.17,38.69],[28.97,38.69],[34.08,34.94]],"radius":3},
+    {"line":[[11.07,54.71],[13.46,54.71]]},
+    {"line":[[16.35,54.71],[17.21,54.71],[19.08,57.95],[23,57.95]],"radius":1.5},
+    {"line":[[14.73,56.25],[14.73,68.01]]},
+    {"line":[[11.07,69.71],[13.28,69.71]]},
+    {"line":[[36.47,57.95],[45.16,57.95]]},
+    {"line":[[11.07,88.72],[13.37,88.72]]},
+    {"line":[[16.35,88.72],[23,88.72]]},
+    {"line":[[36.3,88.72],[45.33,88.72]]},
+    {"icon":"sine","at":[6.64,118.22],"size":5.46,"weight":0.5},
+    {"icon":"tri","at":[18.65,118.22],"size":5.11,"weight":0.5},
+    {"icon":"saw","at":[30.67,118.22],"size":4.43,"weight":0.5},
+    {"icon":"square","at":[42.61,118.22],"size":5.28,"weight":0.5},
+    {"icon":"square","at":[54.54,118.22],"size":5.28,"weight":0.5}
+  ]
+}

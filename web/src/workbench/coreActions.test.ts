@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type { Project } from '../generated/contracts.ts';
+import type { Pointed } from '../views/scene.ts';
+import { takeLooseCable, takeNewCable } from '../model/cableInHand.ts';
+import { planDrop, type ModulesInHand } from '../model/moduleInHand.ts';
+import { NOTHING, oneModule, type Selection } from '../model/selection.ts';
+import { cable, jack, patched } from '../model/testProject.ts';
+import { gather } from './actions.ts';
+import type { Hand } from './api.ts';
+import { coreActions, type WorkbenchInside } from './coreActions.ts';
+import { hintsOf } from './keys.ts';
+
+const project: Project = patched(cable('1', 'a.out1', 'b.in1'), cable('2', 'a.out2', 'c.in1'));
+const modules: ModulesInHand = { ids: ['a'], leader: 'a', grip: null, added: [], formation: null, turned: false };
+const HANDS: Hand[] = [
+  { kind: 'empty' },
+  { kind: 'cable', cable: takeLooseCable({ color: '#fff' }) },
+  { kind: 'cable', cable: takeNewCable(jack('a.out1'), { color: '#fff' }) },
+  { kind: 'cable', cable: { kind: 'replug', cableId: '1', side: 'to' } },
+  { kind: 'modules', modules, drop: planDrop(project, modules, { on: 'nowhere' }) },
+];
+const SELECTIONS: Selection[] = [
+  NOTHING,
+  oneModule('a'),
+  { kind: 'modules', ids: ['a', 'b'], primary: 'b' },
+  { kind: 'cables', ids: ['1'] },
+  { kind: 'cables', ids: ['1', '2'] },
+];
+
+/** Every state in which a key could mean something, as far as the actions can tell. */
+function* states(): Generator<{ name: string; workbench: WorkbenchInside }> {
+  const nothing = () => {};
+  for (const hand of HANDS)
+    for (const selection of SELECTIONS)
+      for (const part of [null, { instanceId: 'a', kind: 'port' as const, id: 'out1' }])
+        for (const focusedId of [null, 'a'])
+          for (const view of ['2D', '3D'] as const) {
+            if (part && selection.kind !== 'modules') continue;
+            const workbench = new Proxy(
+              {
+                project,
+                hand,
+                selection,
+                part,
+                focusedId,
+                view,
+                followed: null,
+                lost: false,
+                cablesShown: 'all',
+                menuCableId: hand.kind === 'empty' && selection.kind === 'cables' ? selection.ids.at(-1)! : null,
+              } as Partial<WorkbenchInside>,
+              { get: (known, key) => (key in known ? known[key as keyof typeof known] : nothing) },
+            ) as WorkbenchInside;
+            yield { name: JSON.stringify([hand.kind, selection, part, focusedId, view]), workbench };
+          }
+}
+
+test('no key has two meanings in any state', () => {
+  for (const { name, workbench } of states()) {
+    const taken = new Map<string, string>();
+    for (const { id, keys = [] } of gather(coreActions(workbench), [], null).filter(({ when }) => !when || when()))
+      for (const chord of keys) {
+        assert.equal(taken.get(chord), undefined, `${chord} means ${taken.get(chord)} and ${id} in ${name}`);
+        taken.set(chord, id);
+      }
+  }
+});
+
+test('while a sheet is open only Escape is left of them', () => {
+  for (const { workbench } of states()) {
+    assert.deepEqual(
+      gather(coreActions(workbench), [], 'planning')
+        .filter(({ keys, when }) => keys && (!when || when()))
+        .map(({ id }) => id),
+      ['back'],
+    );
+  }
+});
+
+test('a full hand always offers the way back among its hints', () => {
+  for (const { name, workbench } of states())
+    if (workbench.hand.kind !== 'empty')
+      assert.ok(
+        hintsOf(gather(coreActions(workbench), [], null)).some(({ id }) => id === 'back'),
+        name,
+      );
+});
+
+test('titles and ids are unique', () => {
+  for (const { workbench } of states()) {
+    const ids = coreActions(workbench).map(({ id }) => id);
+    assert.equal(new Set(ids).size, ids.length);
+  }
+});
+
+const selected = (selection: Selection, known: Partial<WorkbenchInside> = {}): WorkbenchInside => {
+  const nothing = () => {};
+  return new Proxy(
+    {
+      project,
+      hand: { kind: 'empty' },
+      selection,
+      part: null,
+      focusedId: null,
+      view: '2D',
+      followed: null,
+      lost: false,
+      cablesShown: 'all',
+      menuCableId: null,
+      ...known,
+    } as Partial<WorkbenchInside>,
+    { get: (all, key) => (key in all ? all[key as keyof typeof all] : nothing) },
+  ) as WorkbenchInside;
+};
+const offered = (selection: Selection) =>
+  hintsOf(gather(coreActions(selected(selection)), [], null), selection.kind).map(({ hint, keys }) => [
+    hint!.label,
+    keys![0],
+  ]);
+
+test('selected modules offer picking up, turning, copying, looking closer and a cable, in this order', () => {
+  const all = [
+    ['Pick up', 'g'],
+    ['Turn', 'r'],
+    ['Copy', 'q'],
+    ['Look closer', 'f'],
+    ['Take a cable', 'c'],
+  ];
+  assert.deepEqual(offered(oneModule('a')), all);
+  assert.deepEqual(offered({ kind: 'modules', ids: ['a', 'b'], primary: 'b' }), all);
+});
+
+test('without selected modules the line offers no more than before', () => {
+  assert.deepEqual(
+    offered(NOTHING).map(([label]) => label),
+    ['Take a cable', 'Add a module', 'Patch', 'Search'],
+  );
+});
+
+test('copying takes the selection wherever the pointer is, and without one what is under it', () => {
+  const copied: unknown[] = [];
+  const overD: Pointed = {
+    target: { on: 'module', instanceId: 'd' },
+    gripOn: id => (id === 'd' ? { x: 1, y: 2 } : null),
+  };
+  const known = {
+    pointed: () => overD,
+    copyModules: (...args: unknown[]) => {
+      copied.push(args);
+    },
+    takeNewModule: (definition: string) => {
+      copied.push(definition);
+    },
+  };
+  const copy = (selection: Selection) =>
+    coreActions(selected(selection, known))
+      .find(({ id }) => id === 'copy')!
+      .run();
+  copy({ kind: 'modules', ids: ['a', 'b'], primary: 'b' });
+  copy(NOTHING);
+  assert.deepEqual(copied, [[['a', 'b'], 'b', null], 'def-d']);
+});

@@ -1,0 +1,44 @@
+.k-hints { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-m); white-space: nowrap; }
+.k-hints__lead { display: flex; align-items: center; gap: 9px; padding: 0 16px 0 10px; font-weight: 580; }
+.k-hints button { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 9px; border: 0; border-radius: var(--round); background: none; color: var(--light); font-weight: 540; cursor: pointer; transition: background var(--quick); }
+.k-hints button:hover:not(:disabled) { background: var(--lit-more); }
+.k-hints button:disabled { opacity: 1; }
+.k-hints button[hidden] { display: none; }
+
+.k-notice { display: flex; align-items: center; gap: 18px; box-sizing: border-box; min-height: 50px; max-width: min(680px, calc(100vw - 2 * var(--edge))); padding: 7px 8px 7px 18px; font-weight: 520; box-shadow: var(--shadow-near); animation: k-rise var(--move) var(--settle) backwards; }
+/* What lies under a message can still be reached; only its button takes clicks. */
+.k-notice--passing { pointer-events: none; }
+.k-notice--passing > .k-button { pointer-events: auto; }
+.k-notice > span { flex: 1; min-width: 0; padding-block: 5px; }
+.k-notice[data-tone='problem'] > span { color: var(--warn); }
+@keyframes k-rise { from { opacity: 0; transform: translateY(16px); } }
+
+.k-sheet { position: absolute; z-index: var(--over-sheet); display: flex; flex-direction: column; box-sizing: border-box; min-height: 0; }
+.k-sheet--side { inset: 14px 14px 14px auto; width: min(420px, calc(100vw - 28px)); animation: k-from-side var(--move) var(--settle) backwards; }
+.k-sheet--whole { inset: 14px; animation: k-rise var(--move) var(--settle) backwards; }
+.k-sheet__head { display: flex; align-items: flex-start; gap: 10px; flex: none; padding: 24px 16px 18px 26px; }
+.k-sheet__head > div { flex: 1; min-width: 0; }
+.k-sheet__head .k-title { display: -webkit-box; overflow: hidden; padding-bottom: .12em; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.k-sheet__head .k-small { margin-top: 6px; }
+.k-sheet__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; flex: 1; min-height: 0; padding: 0 26px 26px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+/* It stands under the project's name and leaves the hint line free. The scene behind it is dark, see LIGHT in scene.ts. */
+/* The rack is about as wide as the window is high. Both stand in the middle together, and the rack makes room for that, see covered.ts. */
+.k-sheet--beside { --wide: min(400px, 34vw); --from-edge: max(var(--edge), calc((100vw - var(--wide) - 96vh) / 2 - 40px)); inset: 84px auto 84px var(--from-edge); width: var(--wide); animation: k-rise var(--move) var(--settle) backwards; }
+/* A dark of its own that ends softly towards the rack, because the studio behind it may be fully lit. */
+.k-sheet--beside::before { content: ''; position: absolute; z-index: -1; inset: -84px -170px -84px calc(-1 * var(--from-edge)); background: linear-gradient(90deg, rgb(6 6 7 / .9) calc(100% - 210px), transparent); pointer-events: none; }
+.k-sheet--beside > .k-sheet__head { padding: 0 0 var(--gap-3); }
+.k-sheet--beside > .k-sheet__body { margin-inline: -12px; padding: 0 12px var(--gap-3); }
+@keyframes k-from-side { from { opacity: 0; transform: translateX(36px); } }
+
+.k-empty { display: grid; justify-items: start; gap: 8px; padding: 26px 0; }
+.k-empty > .k-button { margin-top: 10px; }
+
+.k-label { display: flex; align-items: baseline; gap: 9px; width: max-content; font-size: var(--text-m); line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.k-label strong { font-weight: 600; }
+.k-label > span { color: var(--light); font-weight: 480; }
+.k-label[data-tone='warn'] > span { color: var(--warn); }
+.k-label[data-tone='refuse'] > span { color: var(--refuse); }
+.k-label > * :is(button), .k-label > button { pointer-events: auto; }
+.k-ask { position: fixed; z-index: var(--over-notice); left: 50%; top: 72px; translate: -50%; display: grid; gap: var(--gap-3); box-sizing: border-box; width: min(520px, calc(100vw - 2 * var(--edge))); padding: 16px 12px 12px 18px; box-shadow: var(--shadow-near); animation: k-rise var(--move) var(--settle) backwards; }
+.k-ask h2, .k-ask p { margin: 0; }
+.k-ask__answers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gap-2); }

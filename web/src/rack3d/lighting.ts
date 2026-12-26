@@ -1,0 +1,173 @@
+import * as THREE from 'three';
+import { areaLight, FIRST_LAYER, LAYER_COUNT, LAYERS, type AreaSource } from './areaLighting.ts';
+import { stripLines, type StripLine } from './scenery/fixtures.ts';
+import type { ShadowLayers } from './shadowLayers.ts';
+import type { Point3, WorkspaceLayout } from './workspaceLayout.ts';
+
+/** Somewhere else for the key light and what it is to light there; `part` is how far it has got, from 0 to 1. */
+export type KeyPlace = {
+  from: THREE.Vector3;
+  onto: THREE.Vector3;
+  part: number;
+  /** How bright and how large it is there, compared with its own place. */ strength?: number;
+  size?: number;
+};
+
+/**
+ * The three broad sources that light the rack, and the shadows they cast. Nothing here knows the camera: shadows are
+ * drawn when something in the room moves, and stay as they are otherwise.
+ */
+export type RackLighting = {
+  /** Moves the sources to suit this room and a rack around this point. Every shadow is out of date then. */
+  arrange(layout: WorkspaceLayout, focus: Point3): void;
+  setNeutral(neutral: boolean): void;
+  /** Takes the key light part of the way from the rack to something else it should light. Null for its own place. A light that moves puts every shadow out of date. */
+  lead(key: KeyPlace | null): void;
+  /** Every shadow is out of date. `update` redraws them within a few frames. */
+  markStale(): void;
+  /** Redraws some of the shadows that are out of date. Returns whether others still are. */
+  update(): boolean;
+};
+
+const KEY = { irradiance: 3.7, angle: 0.56, penumbra: 0.4, spread: 85, bias: -0.00004 };
+const OVERHEAD = { irradiance: 0.4, color: 0xfffaf4, angle: 1, bias: -0.0001 };
+const AMBIENT = {
+  irradiance: 0.7,
+  neutralIrradiance: 1.5,
+  color: 0xf2f5fa,
+  reach: 1750,
+  distance: 3200,
+  bias: -0.0002,
+};
+const LAYERS_PER_FRAME = 4;
+
+/** Low-discrepancy pair in [0, 1). Any run of consecutive ones covers the square evenly. */
+function sequence(index: number): [number, number] {
+  return [(0.5 + index * 0.7548776662466927) % 1, (0.5 + index * 0.5698402909980532) % 1];
+}
+
+const setColor = (target: THREE.Vector4, { r, g, b }: THREE.Color) => target.set(r, g, b, 1);
+
+/** Layers in the order they are redrawn, with every source spread evenly over it. */
+const ORDER = (Object.keys(LAYERS) as AreaSource[])
+  .flatMap(source =>
+    Array.from({ length: LAYERS[source] }, (_, index) => ({
+      source,
+      layer: FIRST_LAYER[source] + index,
+      at: (index + 0.5) / LAYERS[source],
+    })),
+  )
+  .sort((a, b) => a.at - b.at);
+
+export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shadows: ShadowLayers): RackLighting {
+  const focus = new THREE.Vector3(),
+    keyHome = new THREE.Vector3(),
+    overheadTarget = new THREE.Vector3();
+  let lines: StripLine[] = [];
+  const spot = (angle: number, near: number, far: number) =>
+    new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(angle * 2), 1, near, far);
+  const { reach } = AMBIENT;
+  const cameras = {
+    key: spot(KEY.angle, 500, 5200),
+    overhead: spot(OVERHEAD.angle, 300, 4600),
+    ambient: new THREE.OrthographicCamera(-reach, reach, reach, -reach, 100, 6500),
+  };
+  const biases: Record<AreaSource, number> = { key: KEY.bias, overhead: OVERHEAD.bias, ambient: AMBIENT.bias };
+
+  const keyAt = new THREE.Vector3(),
+    keyOnto = new THREE.Vector3(),
+    toward = new THREE.Vector3();
+  let strength = 1,
+    size = 1,
+    led: KeyPlace | null = null;
+  const lightKey = () => {
+    const part = led?.part ?? 0;
+    keyAt.lerpVectors(keyHome, led?.from ?? keyHome, part);
+    keyOnto.lerpVectors(focus, led?.onto ?? focus, part);
+    strength = THREE.MathUtils.lerp(1, led?.strength ?? 1, part);
+    size = THREE.MathUtils.lerp(1, led?.size ?? 1, part);
+    toward.subVectors(keyAt, keyOnto).normalize();
+    areaLight.key[0]!.set(keyAt.x, keyAt.y, keyAt.z, KEY.irradiance * strength * keyAt.distanceToSquared(keyOnto));
+    areaLight.keyCone[0]!.set(toward.x, toward.y, toward.z, Math.cos(KEY.angle));
+  };
+  let next = 0,
+    stale = LAYER_COUNT;
+  const arrange = (layout: WorkspaceLayout, middle: Point3) => {
+    const { floorY, room } = layout;
+    stale = LAYER_COUNT;
+    focus.set(middle.x, middle.y, middle.z);
+    lines = stripLines(layout);
+    keyHome.set(focus.x - 1650, room.ceilingY - 200, focus.z + 1000);
+    overheadTarget.set(focus.x, floorY, focus.z + 350);
+    lightKey();
+    areaLight.overheadTarget[0]!.set(...overheadTarget.toArray(), Math.cos(KEY.angle * (1 - KEY.penumbra)));
+  };
+  arrange(layout, middle);
+  setColor(areaLight.overheadColor[0]!, new THREE.Color(OVERHEAD.color));
+
+  const place: Record<AreaSource, (index: number, camera: THREE.Camera, sample: THREE.Vector4) => void> = {
+    key(index, camera) {
+      const [u, v] = sequence(index);
+      camera.position
+        .set((u - 0.5) * 2, v - 0.5, v - 0.5)
+        .multiplyScalar(KEY.spread * size)
+        .add(keyAt);
+      camera.lookAt(keyOnto);
+    },
+    overhead(index, camera, sample) {
+      const [u] = sequence(index),
+        line = lines[index % lines.length]!;
+      camera.position.set(line.x, line.y - 20, line.minZ + (line.maxZ - line.minZ) * (0.3 + 0.6 * u));
+      camera.lookAt(overheadTarget);
+      sample.set(...camera.position.toArray(), OVERHEAD.irradiance * camera.position.distanceToSquared(focus));
+    },
+    // Cosine-weighted directions over the upper hemisphere: averaged, they are ambient light with true occlusion.
+    ambient(index, camera, sample) {
+      const [u, v] = sequence(index),
+        radius = Math.sqrt(u) * 0.97,
+        angle = v * Math.PI * 2;
+      const direction = new THREE.Vector3(
+        Math.cos(angle) * radius,
+        Math.sqrt(1 - radius * radius),
+        Math.sin(angle) * radius,
+      );
+      camera.position.copy(direction).multiplyScalar(AMBIENT.distance).add(focus);
+      camera.lookAt(focus);
+      sample.set(...direction.toArray(), 0);
+    },
+  };
+
+  const drawNext = () => {
+    const { source, layer } = ORDER[next]!;
+    place[source](layer - FIRST_LAYER[source], cameras[source], areaLight.samples[layer]!);
+    shadows.render(layer, cameras[source], biases[source], areaLight.matrices[layer]!);
+    next = (next + 1) % ORDER.length;
+  };
+
+  const setNeutral = (neutral: boolean) => {
+    const color = new THREE.Color(AMBIENT.color).multiplyScalar(
+      neutral ? AMBIENT.neutralIrradiance : AMBIENT.irradiance,
+    );
+    setColor(areaLight.ambientColor[0]!, color);
+  };
+  setNeutral(false);
+  return {
+    arrange,
+    setNeutral,
+    lead(key) {
+      const fromBefore = keyAt.clone(),
+        ontoBefore = keyOnto.clone(),
+        sizeBefore = size;
+      led = key;
+      lightKey();
+      if (size !== sizeBefore || !keyAt.equals(fromBefore) || !keyOnto.equals(ontoBefore)) stale = LAYER_COUNT;
+    },
+    markStale() {
+      stale = LAYER_COUNT;
+    },
+    update() {
+      for (let left = LAYERS_PER_FRAME; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
+      return stale > 0;
+    },
+  };
+}

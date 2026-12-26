@@ -1,0 +1,361 @@
+{
+  "id": "weston-precision-audio/2v2-dual-analog-oscillator",
+  "manufacturer": "Weston Precision Audio",
+  "model": "2V2 Dual Analog Oscillator",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Dual analog VCO with through-zero FM and five outputs per oscillator; the right one can sync to the left, and both can run as LFOs.",
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 95,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/2v2manual_r02.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 125mA / 95mA"
+  },
+  "ports": [
+    {
+      "id": "voctA",
+      "label": "1 V/OCT A",
+      "xMm": 6.64,
+      "yMm": 32.86,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "envA",
+      "label": "Env In A",
+      "xMm": 6.64,
+      "yMm": 47.78,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "fmA",
+      "label": "FM A",
+      "xMm": 6.88,
+      "yMm": 62.86,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "sineA",
+      "label": "Sine Out A",
+      "xMm": 6.8,
+      "yMm": 81.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "triA",
+      "label": "Triangle Out A",
+      "xMm": 6.8,
+      "yMm": 95.88,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sawA",
+      "label": "Saw Out A",
+      "xMm": 6.88,
+      "yMm": 111.13,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "pulseA",
+      "label": "Pulse Out A",
+      "xMm": 19.51,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "subA",
+      "label": "Sub Square Out A",
+      "xMm": 32.3,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "pwmA",
+      "label": "PWM A",
+      "xMm": 35.13,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "voctB",
+      "label": "1 V/OCT B",
+      "xMm": 74.4,
+      "yMm": 32.86,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "envB",
+      "label": "Env In B",
+      "xMm": 74.48,
+      "yMm": 47.78,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "fmB",
+      "label": "FM B",
+      "xMm": 74.4,
+      "yMm": 62.86,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "sineB",
+      "label": "Sine Out B",
+      "xMm": 74.48,
+      "yMm": 81.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "triB",
+      "label": "Triangle Out B",
+      "xMm": 74.56,
+      "yMm": 95.88,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sawB",
+      "label": "Saw Out B",
+      "xMm": 74.4,
+      "yMm": 111.13,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "pulseB",
+      "label": "Pulse Out B",
+      "xMm": 61.93,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "subB",
+      "label": "Sub Square Out B",
+      "xMm": 49.22,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "pwmB",
+      "label": "PWM B",
+      "xMm": 46.31,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "CV"
+    }
+  ],
+  "controls": [
+    {
+      "id": "lfoA",
+      "label": "LFO A",
+      "xMm": 6.88,
+      "yMm": 16.96,
+      "kind": "button",
+      "diameterMm": 6.51,
+      "color": "#e8e5d8"
+    },
+    {
+      "id": "coarseA",
+      "label": "Coarse A",
+      "xMm": 23.07,
+      "yMm": 15.9,
+      "kind": "knob",
+      "diameterMm": 13.03,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fineA",
+      "label": "Fine A",
+      "xMm": 23.07,
+      "yMm": 39.83,
+      "kind": "knob",
+      "diameterMm": 13.03,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fmAmountA",
+      "label": "FM Amount A",
+      "xMm": 23.15,
+      "yMm": 63.27,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "bodyColor": "#e3c81f",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fmTypeA",
+      "label": "FM Type A",
+      "xMm": 35.22,
+      "yMm": 73.59,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TZ Lin",
+        "Exp"
+      ],
+      "default": "TZ Lin",
+      "diameterMm": 3.47,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "pwA",
+      "label": "PW A",
+      "xMm": 22.83,
+      "yMm": 85.23,
+      "kind": "knob",
+      "diameterMm": 11.94,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "lfoB",
+      "label": "LFO B",
+      "xMm": 74.48,
+      "yMm": 16.96,
+      "kind": "button",
+      "diameterMm": 6.51,
+      "color": "#e8e5d8"
+    },
+    {
+      "id": "coarseB",
+      "label": "Coarse B",
+      "xMm": 58.29,
+      "yMm": 15.9,
+      "kind": "knob",
+      "diameterMm": 13.03,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fineB",
+      "label": "Fine B",
+      "xMm": 58.13,
+      "yMm": 39.83,
+      "kind": "knob",
+      "diameterMm": 13.03,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fmAmountB",
+      "label": "FM Amount B",
+      "xMm": 57.96,
+      "yMm": 63.27,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "fmTypeB",
+      "label": "FM Type B",
+      "xMm": 46.06,
+      "yMm": 73.59,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TZ Lin",
+        "Exp"
+      ],
+      "default": "TZ Lin",
+      "diameterMm": 3.47,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "pwB",
+      "label": "PW B",
+      "xMm": 58.29,
+      "yMm": 85.23,
+      "kind": "knob",
+      "diameterMm": 11.94,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 45.5,
+      "yMm": 26.22,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Hard",
+        "Off",
+        "Soft"
+      ],
+      "default": "Off",
+      "diameterMm": 4.56,
+      "color": "#c4c6c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/2v2.html",
+      "label": "Maker product page: description, 16 HP, depth 25 mm (prebuilt), front photo"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/2v2manual_r02.pdf",
+      "label": "Maker user manual Rev 02: jacks, controls, sync and FM switches"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "2025",
+      "name": "2025 panel"
+    }
+  ],
+  "defaultVariant": "2025"
+}

@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-multi-io-expander/grey-black": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","slot":"#060708","lamp":"#8d7c5c","finish":"brushed","metal":"#b9bcc0","port":"#08090a","tongue":"#e6e4dc"}
+  },
+  "type": {"all":{"weight":560,"width":120},"title":{"weight":620}},
+  "maker": "XOR ELECTRONICS",
+  "sign": {"at":[20.46,126.63],"cap":1.45,"length":16.71,"weight":700},
+  "title": {"text":"NERDSEQ","at":[28.64,3.23],"cap":1.96,"length":15.35,"align":"end"},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":24.55,"y":23.01,"d":3.07,"color":"$lamp"},
+    {"x":24.55,"y":35.64,"d":3.07,"color":"$lamp"},
+    {"x":15.25,"y":56.78,"d":3.07,"color":"$lamp"},
+    {"x":16.96,"y":69.41,"d":3.07,"color":"$lamp"},
+    {"x":22.67,"y":69.41,"d":3.07,"color":"$lamp"}
+  ],
+  "print": [
+    {"text":"MULTI-IO","at":[15.25,7.58],"cap":1.96,"length":14.16},
+    {"box":[2.12,10.22,26.01,49.72],"radius":1,"fill":"$field"},
+    {"box":[2.12,75.2,26.01,42.98],"radius":1,"fill":"$field"},
+    {"ring":[3.06,13.38],"r":2.73,"fill":"$slot"},
+    {"ring":[3.06,13.38],"r":1.19,"color":"#3a3d42","weight":"rule"},
+    {"ring":[27.36,13.38],"r":2.73,"fill":"$slot"},
+    {"ring":[27.36,13.38],"r":1.19,"color":"#3a3d42","weight":"rule"},
+    {"ring":[3.06,111.96],"r":2.73,"fill":"$slot"},
+    {"ring":[3.06,111.96],"r":1.19,"color":"#3a3d42","weight":"rule"},
+    {"ring":[27.36,111.96],"r":2.73,"fill":"$slot"},
+    {"ring":[27.36,111.96],"r":1.19,"color":"#3a3d42","weight":"rule"},
+    {"text":"MIDI","at":[15.25,12.18],"cap":2.47,"length":8.36,"color":"$onField"},
+    {"text":"HOST","at":[12.78,17.64],"cap":1.88,"length":8.53,"color":"$onField"},
+    {"text":"DEVICE","at":[12.87,29.07],"cap":1.88,"length":10.92,"color":"$onField"},
+    {"text":"TRS-A","at":[15.17,43.74],"cap":1.88,"length":9.81,"color":"$onField"},
+    {"text":"IN","at":[8,46.3],"cap":1.88,"length":2.56,"color":"$onField"},
+    {"text":"OUT","at":[22.33,46.21],"cap":1.88,"length":6.31,"color":"$onField"},
+    {"text":"I2C","at":[15.17,61.65],"cap":2.39,"length":5.97},
+    {"text":"A","at":[17.04,66.17],"cap":1.62},
+    {"text":"B","at":[22.76,66.17],"cap":1.62},
+    {"box":[5.79,19.43,14.5,6.99],"radius":0.8,"fill":"$metal"},
+    {"box":[6.64,20.28,12.79,5.12],"radius":0.3,"fill":"$port"},
+    {"box":[7.66,22.76,10.75,1.54],"radius":0.2,"fill":"$tongue"},
+    {"box":[6.98,30.69,12.28,10.32],"radius":0.8,"fill":"$metal"},
+    {"box":[7.92,31.63,10.4,8.44],"radius":0.3,"fill":"$tongue"},
+    {"box":[10.22,34.44,5.8,4.61],"radius":0.2,"fill":"$port"},
+    {"line":[[20.46,23.01],[23.18,23.01]],"color":"$onField"},
+    {"line":[[19.43,35.64],[23.18,35.64]],"color":"$onField"},
+    {"line":[[11.93,55.25],[13.97,56.61]],"color":"$onField"},
+    {"line":[[18.41,55.25],[16.53,56.61]],"color":"$onField"},
+    {"line":[[12.78,69.41],[15.51,69.41]]},
+    {"text":"EDIT","at":[15.08,77],"cap":2.22,"length":8.19,"color":"$onField"},
+    {"ring":[15.08,86.38],"r":7.5,"fill":"$slot"},
+    {"text":"X","at":[5.11,98.06],"cap":1.88,"color":"$onField"},
+    {"text":"Y","at":[15.17,98.06],"cap":1.88,"color":"$onField"},
+    {"text":"Z","at":[25.15,98.06],"cap":1.88,"color":"$onField"}
+  ]
+}

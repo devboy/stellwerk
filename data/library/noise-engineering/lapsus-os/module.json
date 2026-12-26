@@ -1,0 +1,250 @@
+{
+  "id": "noise-engineering/lapsus-os",
+  "manufacturer": "Noise Engineering",
+  "model": "Lapsus Os",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Four-channel attenuverter, attenuator and offset utility with faders for scaling, inverting and shifting CV or other signals.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/lapsus-os/",
+    "label": "Maker manual, power: Power : 2x8 Eurorack +12 V : 60 mA -12 V : 50 mA"
+  },
+  "ports": [
+    {
+      "id": "ch1PlusIn",
+      "label": "CH 1 + input",
+      "xMm": 6.496,
+      "yMm": 81.614,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch1XIn",
+      "label": "CH 1 × input",
+      "xMm": 6.537,
+      "yMm": 92.065,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch1CvOut1",
+      "label": "CH 1 output 1",
+      "xMm": 6.621,
+      "yMm": 102.808,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch1CvOut2",
+      "label": "CH 1 output 2",
+      "xMm": 6.704,
+      "yMm": 113.384,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch2PlusIn",
+      "label": "CH 2 + input",
+      "xMm": 18.405,
+      "yMm": 78.366,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch2XIn",
+      "label": "CH 2 × input",
+      "xMm": 18.446,
+      "yMm": 88.9,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch2CvOut1",
+      "label": "CH 2 output 1",
+      "xMm": 18.654,
+      "yMm": 99.602,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch2CvOut2",
+      "label": "CH 2 output 2",
+      "xMm": 18.696,
+      "yMm": 110.22,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch3PlusIn",
+      "label": "CH 3 + input",
+      "xMm": 30.938,
+      "yMm": 81.489,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch3XIn",
+      "label": "CH 3 × input",
+      "xMm": 31.021,
+      "yMm": 92.107,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch3CvOut1",
+      "label": "CH 3 output 1",
+      "xMm": 31.021,
+      "yMm": 102.725,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch3CvOut2",
+      "label": "CH 3 output 2",
+      "xMm": 31.063,
+      "yMm": 113.384,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch4PlusIn",
+      "label": "CH 4 + input",
+      "xMm": 42.972,
+      "yMm": 78.366,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch4XIn",
+      "label": "CH 4 × input",
+      "xMm": 43.013,
+      "yMm": 89.275,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch4CvOut1",
+      "label": "CH 4 output 1",
+      "xMm": 43.055,
+      "yMm": 99.519,
+      "direction": "out",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "ch4CvOut2",
+      "label": "CH 4 output 2",
+      "xMm": 43.097,
+      "yMm": 110.261,
+      "direction": "out",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Fader",
+      "label": "CH 1 fader",
+      "xMm": 6.02,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 4.2,
+      "travelMm": 34.3
+    },
+    {
+      "id": "ch1Mode",
+      "label": "CH 1 Uni/Bi switch",
+      "xMm": 6.038,
+      "yMm": 71.245,
+      "kind": "switch",
+      "options": [
+        "Unipolar",
+        "Bipolar"
+      ],
+      "diameterMm": 6.8
+    },
+    {
+      "id": "ch2Fader",
+      "label": "CH 2 fader",
+      "xMm": 18.78,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 4.2,
+      "travelMm": 34.3
+    },
+    {
+      "id": "ch2Mode",
+      "label": "CH 2 Uni/Bi switch",
+      "xMm": 18.863,
+      "yMm": 68.331,
+      "kind": "switch",
+      "options": [
+        "Unipolar",
+        "Bipolar"
+      ],
+      "diameterMm": 6.8
+    },
+    {
+      "id": "ch3Fader",
+      "label": "CH 3 fader",
+      "xMm": 31.14,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 4.2,
+      "travelMm": 34.3
+    },
+    {
+      "id": "ch3Mode",
+      "label": "CH 3 Uni/Bi switch",
+      "xMm": 31.646,
+      "yMm": 71.245,
+      "kind": "switch",
+      "options": [
+        "Unipolar",
+        "Bipolar"
+      ],
+      "diameterMm": 6.8
+    },
+    {
+      "id": "ch4Fader",
+      "label": "CH 4 fader",
+      "xMm": 43.98,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 4.2,
+      "travelMm": 34.3
+    },
+    {
+      "id": "ch4Mode",
+      "label": "CH 4 Uni/Bi switch",
+      "xMm": 44.388,
+      "yMm": 68.331,
+      "kind": "switch",
+      "options": [
+        "Unipolar",
+        "Bipolar"
+      ],
+      "diameterMm": 6.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/manuals/lapsus-os/",
+      "label": "Manufacturer manual (interface, channel jack groups, fader and Uni/Bi controls, 10HP)",
+      "license": "Documentation; panel image not redistributed"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,546 @@
+{
+  "project": {
+    "version": 1,
+    "name": "Rack",
+    "definitions": [
+      {
+        "id": "vco",
+        "manufacturer": "Maker",
+        "model": "vco",
+        "variant": "",
+        "hp": 8,
+        "panelHeightMm": 128.5,
+        "ports": [],
+        "controls": [
+          {
+            "id": "x",
+            "label": "X",
+            "xMm": 1,
+            "yMm": 1,
+            "kind": "knob"
+          }
+        ],
+        "sources": [],
+        "defaultVariant": "silver",
+        "variants": [
+          {
+            "id": "silver",
+            "name": "Silver"
+          },
+          {
+            "id": "black",
+            "name": "Black"
+          }
+        ]
+      },
+      {
+        "id": "vcf",
+        "manufacturer": "Maker",
+        "model": "vcf",
+        "variant": "",
+        "hp": 8,
+        "panelHeightMm": 128.5,
+        "ports": [],
+        "controls": [],
+        "sources": []
+      }
+    ],
+    "instances": [
+      {
+        "id": "a",
+        "definitionId": "vco",
+        "status": "owned",
+        "values": {}
+      },
+      {
+        "id": "b",
+        "definitionId": "vcf",
+        "status": "owned",
+        "values": {}
+      }
+    ],
+    "case": {
+      "name": "Case",
+      "banks": [
+        {
+          "id": "bank",
+          "label": "Bank",
+          "tiltDeg": 0,
+          "xMm": 0,
+          "yMm": 0,
+          "zMm": 0,
+          "wallDepthMm": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "row",
+          "bankId": "bank",
+          "label": "Row",
+          "capacityHp": 84,
+          "pitchMm": 133.35,
+          "offsetMm": 0
+        }
+      ],
+      "placements": [
+        {
+          "instanceId": "a",
+          "rowId": "row",
+          "xHp": 0
+        },
+        {
+          "instanceId": "b",
+          "rowId": "row",
+          "xHp": 8
+        }
+      ],
+      "sourceNotes": [],
+      "geometryConfidence": "measured"
+    },
+    "patch": {
+      "connections": [],
+      "paths": []
+    }
+  },
+  "changes": [
+    {
+      "name": "modules listed in another order",
+      "sameBuild": true,
+      "replaces": {
+        "instances": [
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          },
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {}
+          }
+        ],
+        "definitions": [
+          {
+            "id": "vcf",
+            "manufacturer": "Maker",
+            "model": "vcf",
+            "variant": "",
+            "hp": 8,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [],
+            "sources": []
+          },
+          {
+            "id": "vco",
+            "manufacturer": "Maker",
+            "model": "vco",
+            "variant": "",
+            "hp": 8,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [
+              {
+                "id": "x",
+                "label": "X",
+                "xMm": 1,
+                "yMm": 1,
+                "kind": "knob"
+              }
+            ],
+            "sources": [],
+            "defaultVariant": "silver",
+            "variants": [
+              {
+                "id": "silver",
+                "name": "Silver"
+              },
+              {
+                "id": "black",
+                "name": "Black"
+              }
+            ]
+          }
+        ],
+        "case": {
+          "name": "Case",
+          "banks": [
+            {
+              "id": "bank",
+              "label": "Bank",
+              "tiltDeg": 0,
+              "xMm": 0,
+              "yMm": 0,
+              "zMm": 0,
+              "wallDepthMm": 0
+            }
+          ],
+          "rows": [
+            {
+              "id": "row",
+              "bankId": "bank",
+              "label": "Row",
+              "capacityHp": 84,
+              "pitchMm": 133.35,
+              "offsetMm": 0
+            }
+          ],
+          "placements": [
+            {
+              "instanceId": "b",
+              "rowId": "row",
+              "xHp": 8
+            },
+            {
+              "instanceId": "a",
+              "rowId": "row",
+              "xHp": 0
+            }
+          ],
+          "sourceNotes": [],
+          "geometryConfidence": "measured"
+        }
+      }
+    },
+    {
+      "name": "a control turned and a note",
+      "sameBuild": true,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {
+              "x": 1
+            },
+            "settings": {
+              "s": "t"
+            },
+            "notes": "note"
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "the default faceplate named",
+      "sameBuild": true,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {},
+            "variant": "silver"
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "a faceplate the module does not have",
+      "sameBuild": true,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {},
+            "variant": "gold"
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "the library description edited",
+      "sameBuild": true,
+      "replaces": {
+        "definitions": [
+          {
+            "id": "vco",
+            "manufacturer": "Maker",
+            "model": "vco",
+            "variant": "",
+            "hp": 8,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [
+              {
+                "id": "x",
+                "label": "X",
+                "xMm": 1,
+                "yMm": 1,
+                "kind": "knob"
+              }
+            ],
+            "sources": [],
+            "defaultVariant": "silver",
+            "variants": [
+              {
+                "id": "silver",
+                "name": "Silver"
+              },
+              {
+                "id": "black",
+                "name": "Black"
+              }
+            ],
+            "description": "new"
+          },
+          {
+            "id": "vcf",
+            "manufacturer": "Maker",
+            "model": "vcf",
+            "variant": "",
+            "hp": 8,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [],
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "another faceplate",
+      "sameBuild": false,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {},
+            "variant": "black"
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "turned",
+      "sameBuild": false,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {},
+            "rotationDeg": 180
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "locked",
+      "sameBuild": false,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "owned",
+            "values": {},
+            "locked": true
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "to the desk",
+      "sameBuild": false,
+      "replaces": {
+        "instances": [
+          {
+            "id": "a",
+            "definitionId": "vco",
+            "status": "off-rack",
+            "values": {}
+          },
+          {
+            "id": "b",
+            "definitionId": "vcf",
+            "status": "owned",
+            "values": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "moved",
+      "sameBuild": false,
+      "replaces": {
+        "case": {
+          "name": "Case",
+          "banks": [
+            {
+              "id": "bank",
+              "label": "Bank",
+              "tiltDeg": 0,
+              "xMm": 0,
+              "yMm": 0,
+              "zMm": 0,
+              "wallDepthMm": 0
+            }
+          ],
+          "rows": [
+            {
+              "id": "row",
+              "bankId": "bank",
+              "label": "Row",
+              "capacityHp": 84,
+              "pitchMm": 133.35,
+              "offsetMm": 0
+            }
+          ],
+          "placements": [
+            {
+              "instanceId": "a",
+              "rowId": "row",
+              "xHp": 20
+            },
+            {
+              "instanceId": "b",
+              "rowId": "row",
+              "xHp": 8
+            }
+          ],
+          "sourceNotes": [],
+          "geometryConfidence": "measured"
+        }
+      }
+    },
+    {
+      "name": "another case",
+      "sameBuild": false,
+      "replaces": {
+        "case": {
+          "name": "Other",
+          "banks": [
+            {
+              "id": "bank",
+              "label": "Bank",
+              "tiltDeg": 0,
+              "xMm": 0,
+              "yMm": 0,
+              "zMm": 0,
+              "wallDepthMm": 0
+            }
+          ],
+          "rows": [
+            {
+              "id": "row",
+              "bankId": "bank",
+              "label": "Row",
+              "capacityHp": 84,
+              "pitchMm": 133.35,
+              "offsetMm": 0
+            }
+          ],
+          "placements": [
+            {
+              "instanceId": "a",
+              "rowId": "row",
+              "xHp": 0
+            },
+            {
+              "instanceId": "b",
+              "rowId": "row",
+              "xHp": 8
+            }
+          ],
+          "sourceNotes": [],
+          "geometryConfidence": "measured"
+        }
+      }
+    },
+    {
+      "name": "a wider module",
+      "sameBuild": false,
+      "replaces": {
+        "definitions": [
+          {
+            "id": "vco",
+            "manufacturer": "Maker",
+            "model": "vco",
+            "variant": "",
+            "hp": 10,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [
+              {
+                "id": "x",
+                "label": "X",
+                "xMm": 1,
+                "yMm": 1,
+                "kind": "knob"
+              }
+            ],
+            "sources": [],
+            "defaultVariant": "silver",
+            "variants": [
+              {
+                "id": "silver",
+                "name": "Silver"
+              },
+              {
+                "id": "black",
+                "name": "Black"
+              }
+            ]
+          },
+          {
+            "id": "vcf",
+            "manufacturer": "Maker",
+            "model": "vcf",
+            "variant": "",
+            "hp": 8,
+            "panelHeightMm": 128.5,
+            "ports": [],
+            "controls": [],
+            "sources": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+import * as THREE from 'three';
+import { createSmoothLine } from './smoothLine.ts';
+import type { Point3, RopeEnd } from '../hardware/rope.ts';
+import { withOwnLight } from './attention.ts';
+import type { CableAnchor } from './cableRoute.ts';
+import type { CableRims, RimLook } from './cableRim.ts';
+import { coated, standard } from './surfaceMaterial.ts';
+import { createRubber } from './cableRubber.ts';
+import type { ContactShadows } from './contactShadows.ts';
+import { DRAW_ORDER } from './drawOrder.ts';
+import { PLUG_TAIL, type PlugShapes } from './plugShapes.ts';
+
+/** A cable as it is drawn: a jacket along any line, with a plug at either end. It knows nothing about how it hangs. */
+export type CableBody = {
+  object: THREE.Group;
+  /** The middle of the jacket, ring by ring, as last drawn. */
+  readonly centers: readonly THREE.Vector3[];
+  /** Counts the times its shape has changed. */
+  readonly revision: number;
+  /** How solid it is, from 1 to 0. */
+  readonly opacity: number;
+  /** Darkens the sides of the jacket that something presses on: per ring, the way to it and how close it is from 0 to 1. */
+  press(pressed: Float32Array): void;
+  /** What can be seen of the plug at its start or end. */
+  plugMeshes(end: 'start' | 'end'): readonly THREE.Mesh[];
+  /** Draws the jacket along the points and puts the plugs onto their anchors. `lifts` hold them off, in millimetres. */
+  pose(points: readonly Point3[], ends: readonly [CableAnchor, CableAnchor], lifts?: readonly [number, number]): void;
+  style(color: string): void;
+  /** Fades the cable back behind others that matter more right now: 1 stands out, 0 is faint. */
+  emphasis(level: number): void;
+  /** Keeps it in the light from end to end while the rack around it is in dusk. */
+  inLight(kept: boolean): void;
+  /** Lets it shine in its own colour, from 0 for not at all. */
+  glow(strength: number): void;
+  /** Fades the whole cable, from 1 for solid to 0. */
+  fade(opacity: number): void;
+  rim(look: RimLook | null): void;
+  /** Draws the jacket in another material, with a wider shell around it. Null gives it its own look again. */
+  dress(coat: CableCoat | null): void;
+  dispose(): void;
+};
+
+export type CableCoat = { jacket: THREE.Material; halo: THREE.Material };
+
+/** How much light is left on a cable that stands back. */
+const DUSK = 0.16;
+/** How much of its colour a cable that is kept in the light shows even in full shadow. */
+const FILL = 0.16;
+export const RINGS = 112;
+export const SIDES = 10;
+/** Cosine and sine for each point around the jacket. */
+const AROUND = Float64Array.from({ length: (SIDES + 1) * 2 }, (_, index) =>
+  (index % 2 ? Math.sin : Math.cos)(((index >> 1) / SIDES) * Math.PI * 2),
+);
+export const JACKET_RADIUS = 1.75;
+const PLUG_INSERTION = 1.2;
+const axisY = new THREE.Vector3(0, 1, 0);
+
+const unit = (direction: THREE.Vector3) =>
+  direction.lengthSq() > 1e-12 ? direction.clone().normalize() : axisY.clone();
+
+/** How far from a plug the jacket is shaded by it, and how much right where it comes out. */
+const AT_PLUG = { reach: 12, shade: 0.7 };
+
+/** Where the jacket leaves a plug that sits on this anchor, and in which direction. */
+export function plugTail(
+  { position, normal, exit }: CableAnchor,
+  lift = 0,
+  into: CableAnchor = { position: new THREE.Vector3(), normal: new THREE.Vector3() },
+): CableAnchor {
+  const { up: height, out } = PLUG_TAIL[exit ? 'stackable' : 'straight'];
+  if (normal.lengthSq() > 1e-12) into.normal.copy(normal).normalize();
+  else into.normal.copy(axisY);
+  into.position.copy(position).addScaledVector(into.normal, height - PLUG_INSERTION + lift);
+  if (exit) {
+    into.position.addScaledVector(exit, out);
+    into.normal.copy(exit);
+  }
+  return into;
+}
+
+/** Where a rope takes over from a plug that sits on this. */
+export function ropeEnd(anchor: CableAnchor, lift = 0): RopeEnd {
+  const { position, normal } = plugTail(anchor, lift);
+  return { at: position, direction: normal };
+}
+
+/** Cable materials always blend, so dimming one never makes the renderer compile another shader. */
+function setOpacity(material: THREE.Material, opacity: number) {
+  material.opacity = opacity;
+  material.depthWrite = opacity >= 1;
+  // Nothing shows through a solid one, which spares the graphics card what is hidden behind it.
+  material.blending = opacity >= 1 ? THREE.NoBlending : THREE.NormalBlending;
+}
+
+/** Lays down a dimmed cable's depth first, so only its nearest surface shows and not every rib inside it. */
+const silhouette = new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false });
+
+export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: ContactShadows): CableBody {
+  const object = new THREE.Group(),
+    whole = new THREE.Group();
+  object.add(whole);
+  object.name = 'patch-cable';
+  const positions = new THREE.BufferAttribute(new Float32Array((RINGS + 1) * (SIDES + 1) * 3), 3).setUsage(
+    THREE.DynamicDrawUsage,
+  );
+  const normals = new THREE.BufferAttribute(new Float32Array(positions.array.length), 3).setUsage(
+    THREE.DynamicDrawUsage,
+  );
+  const indices: number[] = [];
+  for (let ring = 0; ring < RINGS; ring += 1)
+    for (let side = 0; side < SIDES; side += 1) {
+      const a = ring * (SIDES + 1) + side,
+        b = a + SIDES + 1;
+      indices.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', positions);
+  geometry.setAttribute('normal', normals);
+  // Millimetres from the start, so that what travels along a jacket goes evenly however its points are spread.
+  const alongs = new THREE.BufferAttribute(new Float32Array((RINGS + 1) * (SIDES + 1)), 1).setUsage(
+    THREE.DynamicDrawUsage,
+  );
+  geometry.setAttribute('cableAlong', alongs);
+  const tangents = new THREE.BufferAttribute(new Float32Array(positions.array.length), 3).setUsage(
+    THREE.DynamicDrawUsage,
+  );
+  const shades = new THREE.BufferAttribute(new Uint8Array((RINGS + 1) * (SIDES + 1)), 1, true).setUsage(
+    THREE.DynamicDrawUsage,
+  );
+  geometry.setAttribute('cableTangent', tangents);
+  geometry.setAttribute('cableShade', shades);
+  geometry.setIndex(indices);
+  const { material: jacket, light: sheen } = createRubber({ transparent: true });
+  const moulding = coated({ transparent: true, roughness: 0.5, clearcoat: 0.18, clearcoatRoughness: 0.45 });
+  const metal = standard({ transparent: true, color: 0xd3d1ca, metalness: 1, roughness: 0.2 });
+  const ownLight = withOwnLight([jacket, moulding, metal]);
+  const solids: THREE.Mesh[] = [],
+    silhouettes: THREE.Mesh[] = [];
+  let rimMeshes: THREE.Mesh[] = [],
+    halo: THREE.Mesh | undefined;
+
+  const add = (parent: THREE.Object3D, shape: THREE.BufferGeometry, material: THREE.Material) => {
+    const mesh = new THREE.Mesh(shape, material),
+      shadowed = new THREE.Mesh(shape, silhouette);
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.renderOrder = DRAW_ORDER.cable;
+    shadowed.renderOrder = DRAW_ORDER.cable - 1;
+    shadowed.visible = false;
+    parent.add(mesh, shadowed);
+    solids.push(mesh);
+    silhouettes.push(shadowed);
+    return mesh;
+  };
+  const span = add(whole, geometry, jacket);
+  span.name = 'cable-span';
+  span.frustumCulled = silhouettes[0]!.frustumCulled = false;
+  const plugs = (['start', 'end'] as const).map(name => {
+    const plug = new THREE.Group();
+    plug.name = `cable-plug:${name}`;
+    const kinds = { straight: new THREE.Group(), stackable: new THREE.Group() };
+    for (const kind of ['straight', 'stackable'] as const) {
+      add(kinds[kind], shapes[kind].body, moulding);
+      add(kinds[kind], shapes[kind].metal, metal);
+      plug.add(kinds[kind]);
+    }
+    const contact = add(plug, shapes.contact, metal);
+    contact.visible = false;
+    const shadow = contacts.plug();
+    // Just above the panel the plug's jack is in.
+    shadow.position.y = PLUG_INSERTION - 1.7;
+    plug.add(shadow);
+    whole.add(plug);
+    return { plug, kinds, contact, shadow, seated: 1 };
+  });
+
+  const centers = Array.from({ length: RINGS + 1 }, () => new THREE.Vector3());
+  const line = createSmoothLine(RINGS + 1),
+    spoke = new THREE.Vector3(),
+    basis = new THREE.Matrix4();
+  const at = positions.array as Float32Array,
+    facing = normals.array as Float32Array,
+    going = tangents.array as Float32Array;
+  let revision = 0;
+
+  /** How much of the light the plugs at the ends and whatever presses on the jacket keep from each point. */
+  const shade = (pressed?: Float32Array) => {
+    const long = alongs.array as Float32Array,
+      into = shades.array as Uint8Array,
+      length = long[long.length - 1]!;
+    for (let ring = 0, vertex = 0; ring <= RINGS; ring += 1) {
+      const along = long[ring * (SIDES + 1)]!;
+      const end = AT_PLUG.shade * (1 - THREE.MathUtils.smoothstep(Math.min(along, length - along), 0, AT_PLUG.reach));
+      const strength = pressed?.[ring * 4 + 3] ?? 0;
+      // Nothing presses on most rings, which are the same all around.
+      if (!strength) {
+        into.fill(end * 255, vertex, (vertex += SIDES + 1));
+        continue;
+      }
+      for (let side = 0; side <= SIDES; side += 1, vertex += 1) {
+        const toward = Math.max(
+          0,
+          facing[vertex * 3]! * pressed![ring * 4]! +
+            facing[vertex * 3 + 1]! * pressed![ring * 4 + 1]! +
+            facing[vertex * 3 + 2]! * pressed![ring * 4 + 2]!,
+        );
+        into[vertex] = Math.min(1, end + strength * toward) * 255;
+      }
+    }
+    shades.needsUpdate = true;
+  };
+
+  const drawJacket = (points: readonly Point3[]) => {
+    const laid = line.through(points);
+    let sideX = 0,
+      sideY = 0,
+      sideZ = 0,
+      vertex = 0,
+      along = 0;
+    for (let ring = 0; ring <= RINGS; ring += 1) {
+      const x = laid[ring * 3]!,
+        y = laid[ring * 3 + 1]!,
+        z = laid[ring * 3 + 2]!,
+        ahead = Math.min(RINGS, ring + 1) * 3,
+        behind = Math.max(0, ring - 1) * 3;
+      centers[ring]!.set(x, y, z);
+      if (ring) along += centers[ring]!.distanceTo(centers[ring - 1]!);
+      (alongs.array as Float32Array).fill(along, ring * (SIDES + 1), (ring + 1) * (SIDES + 1));
+      let alongX = laid[ahead]! - laid[behind]!,
+        alongY = laid[ahead + 1]! - laid[behind + 1]!,
+        alongZ = laid[ahead + 2]! - laid[behind + 2]!;
+      const way = Math.hypot(alongX, alongY, alongZ) || 1;
+      alongX /= way;
+      alongY /= way;
+      alongZ /= way;
+      if (ring === 0) {
+        if (Math.abs(alongY) < 0.9) {
+          sideX = -alongZ;
+          sideY = 0;
+          sideZ = alongX;
+        } else {
+          sideX = 0;
+          sideY = alongZ;
+          sideZ = -alongY;
+        }
+      } else {
+        // Carried on from ring to ring, so that the jacket never twists.
+        const turned = sideX * alongX + sideY * alongY + sideZ * alongZ;
+        sideX -= alongX * turned;
+        sideY -= alongY * turned;
+        sideZ -= alongZ * turned;
+      }
+      const long = Math.hypot(sideX, sideY, sideZ) || 1;
+      sideX /= long;
+      sideY /= long;
+      sideZ /= long;
+      const upX = alongY * sideZ - alongZ * sideY,
+        upY = alongZ * sideX - alongX * sideZ,
+        upZ = alongX * sideY - alongY * sideX;
+      for (let index = 0; index <= SIDES; index += 1, vertex += 3) {
+        const cos = AROUND[index * 2]!,
+          sin = AROUND[index * 2 + 1]!,
+          outX = sideX * cos + upX * sin,
+          outY = sideY * cos + upY * sin,
+          outZ = sideZ * cos + upZ * sin;
+        going[vertex] = alongX;
+        going[vertex + 1] = alongY;
+        going[vertex + 2] = alongZ;
+        facing[vertex] = outX;
+        facing[vertex + 1] = outY;
+        facing[vertex + 2] = outZ;
+        at[vertex] = x + outX * JACKET_RADIUS;
+        at[vertex + 1] = y + outY * JACKET_RADIUS;
+        at[vertex + 2] = z + outZ * JACKET_RADIUS;
+      }
+    }
+    positions.needsUpdate = true;
+    normals.needsUpdate = true;
+    tangents.needsUpdate = true;
+    alongs.needsUpdate = true;
+    revision += 1;
+    shade();
+  };
+
+  let level = 1,
+    opacity = 1;
+  const own = new THREE.Color(),
+    bare = metal.color.clone();
+  /** A cable that matters less right now falls into dusk; it never becomes see-through, which would look washed out. */
+  let glowing = 0;
+  /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
+  const shine = () => {
+    for (const material of [jacket, moulding])
+      material.emissive.copy(material.color).multiplyScalar(Math.max(glowing, ownLight.value * FILL));
+  };
+  /** A plug throws no shadow on a panel while it is out of its jack or faded. */
+  const seat = () => {
+    for (const { shadow, seated } of plugs) contacts.setStrength(shadow, seated * opacity);
+  };
+  const paint = () => {
+    const light = THREE.MathUtils.lerp(DUSK, 1, level);
+    jacket.color.copy(own).multiplyScalar(light);
+    moulding.color.copy(own).multiplyScalar(light);
+    metal.color.copy(bare).multiplyScalar(light);
+    sheen.value = light;
+    seat();
+    for (const material of [jacket, moulding, metal]) setOpacity(material, opacity);
+    const solid = opacity >= 1;
+    // One that has faded away would still hide what is behind it.
+    whole.visible = opacity > 0;
+    for (const mesh of solids) mesh.castShadow = solid;
+    for (const mesh of silhouettes) mesh.visible = !solid;
+    shine();
+  };
+
+  return {
+    object,
+    centers,
+    get revision() {
+      return revision;
+    },
+    get opacity() {
+      return opacity;
+    },
+    press: shade,
+    plugMeshes: end =>
+      Object.values(plugs[end === 'start' ? 0 : 1]!.kinds)
+        .filter(({ visible }) => visible)
+        .flatMap(({ children }) => children.filter((mesh): mesh is THREE.Mesh => solids.includes(mesh as THREE.Mesh))),
+    pose(points, ends, lifts = [0, 0]) {
+      ends.forEach(({ position, normal, exit, onPlug }, index) => {
+        const slot = plugs[index]!,
+          { plug, kinds, contact } = slot,
+          outward = unit(normal);
+        plug.position.copy(position).addScaledVector(outward, lifts[index]! - PLUG_INSERTION);
+        if (exit)
+          plug.quaternion.setFromRotationMatrix(basis.makeBasis(exit, outward, spoke.crossVectors(exit, outward)));
+        else plug.quaternion.setFromUnitVectors(axisY, outward);
+        contact.visible = lifts[index]! > 0.01;
+        slot.seated = onPlug ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
+        kinds.straight.visible = !exit;
+        kinds.stackable.visible = !!exit;
+      });
+      seat();
+      drawJacket(points);
+    },
+    style(color) {
+      own.set(color);
+      paint();
+    },
+    emphasis(next) {
+      level = next;
+      paint();
+    },
+    inLight(kept) {
+      ownLight.value = kept ? 1 : 0;
+      shine();
+    },
+    glow(strength) {
+      glowing = strength;
+      shine();
+    },
+    fade(next) {
+      opacity = next;
+      paint();
+    },
+    rim(look) {
+      for (const mesh of rimMeshes) mesh.removeFromParent();
+      rimMeshes = look
+        ? solids.flatMap(source =>
+            rims.materials(look).map((material, layer) => {
+              const mesh = new THREE.Mesh(source.geometry, material);
+              mesh.frustumCulled = source.frustumCulled;
+              mesh.renderOrder = DRAW_ORDER.rim + layer;
+              source.parent!.add(mesh);
+              return mesh;
+            }),
+          )
+        : [];
+      for (const mesh of solids) mesh.renderOrder = look ? DRAW_ORDER.outlined : DRAW_ORDER.cable;
+    },
+    dress(coat) {
+      span.material = coat?.jacket ?? jacket;
+      if (!coat) {
+        halo?.removeFromParent();
+        return;
+      }
+      ownLight.value = 1;
+      if (!halo) {
+        halo = new THREE.Mesh(geometry, coat.halo);
+        halo.frustumCulled = false;
+        halo.renderOrder = DRAW_ORDER.rim;
+      }
+      halo.material = coat.halo;
+      whole.add(halo);
+    },
+    dispose() {
+      geometry.dispose();
+      jacket.dispose();
+      moulding.dispose();
+      metal.dispose();
+      object.clear();
+    },
+  };
+}

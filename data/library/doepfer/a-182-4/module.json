@@ -1,0 +1,138 @@
+{
+  "id": "doepfer/a-182-4",
+  "manufacturer": "Doepfer",
+  "model": "A-182-4",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Two passive four-position rotary switches that work in both directions, selecting one of four inputs or sending one signal to four destinations.",
+  "passive": true,
+  "powerSource": {
+    "url": "https://doepfer.de/A1824.htm",
+    "label": "Maker page, power: Strombedarf/Current: 0mA (+12V) / 0mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "label": "A 1",
+      "xMm": 4.708,
+      "yMm": 67,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "a2",
+      "label": "A 2",
+      "xMm": 4.833,
+      "yMm": 78.708,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "a3",
+      "label": "A 3",
+      "xMm": 4.833,
+      "yMm": 90.167,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "a4",
+      "label": "A 4",
+      "xMm": 4.833,
+      "yMm": 101.667,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "b1",
+      "label": "B 1",
+      "xMm": 14.333,
+      "yMm": 67.083,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "b2",
+      "label": "B 2",
+      "xMm": 14.458,
+      "yMm": 78.625,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "b3",
+      "label": "B 3",
+      "xMm": 14.333,
+      "yMm": 90.375,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "b4",
+      "label": "B 4",
+      "xMm": 14.25,
+      "yMm": 101.667,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "aCommon",
+      "label": "A C",
+      "xMm": 4.875,
+      "yMm": 113,
+      "direction": "both",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "bCommon",
+      "label": "B C",
+      "xMm": 14.417,
+      "yMm": 112.958,
+      "direction": "both",
+      "diameterMm": 9.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "switchA",
+      "label": "Switch A",
+      "xMm": 9.875,
+      "yMm": 25.833,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "diameterMm": 10.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "switchB",
+      "label": "Switch B",
+      "xMm": 9.875,
+      "yMm": 47.042,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "diameterMm": 10.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/A1824.htm",
+      "label": "Doepfer A-182-4 product description; two passive four-position selectors and bidirectional sockets"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

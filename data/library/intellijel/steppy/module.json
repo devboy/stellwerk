@@ -1,0 +1,270 @@
+{
+  "id": "intellijel/steppy",
+  "manufacturer": "Intellijel",
+  "model": "Steppy",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Gate and trigger sequencer with four tracks of up to 64 steps each, programmed on a button grid, for drum patterns and rhythms.",
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/steppy_manual_1.2_2020.10.26.pdf",
+    "label": "Maker manual, power: Current Draw 15 mA @ +12V | <1 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "outA",
+      "label": "OUT A (Track A gate output)",
+      "xMm": 20.25,
+      "yMm": 14.88,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "+5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B (Track B gate output)",
+      "xMm": 33.31,
+      "yMm": 15.19,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "+5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outC",
+      "label": "OUT C (Track C gate output)",
+      "xMm": 20.19,
+      "yMm": 32.25,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "+5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outD",
+      "label": "OUT D (Track D gate output)",
+      "xMm": 33.56,
+      "yMm": 32.19,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "+5 V",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clk",
+      "label": "CLK input",
+      "xMm": 7,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "rst",
+      "label": "RST input",
+      "xMm": 7,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "step01Button",
+      "label": "Step 1 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 48.3,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step02Button",
+      "label": "Step 2 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 56.8,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step03Button",
+      "label": "Step 3 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 65.3,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step04Button",
+      "label": "Step 4 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 73.8,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step05Button",
+      "label": "Step 5 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 82.3,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step06Button",
+      "label": "Step 6 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 90.8,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step07Button",
+      "label": "Step 7 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 99.3,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step08Button",
+      "label": "Step 8 multifunction grid button",
+      "xMm": 12.2,
+      "yMm": 107.7,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step09Button",
+      "label": "Step 9 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 48.19,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step10Button",
+      "label": "Step 10 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 56.69,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step11Button",
+      "label": "Step 11 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 65.19,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step12Button",
+      "label": "Step 12 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 73.69,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step13Button",
+      "label": "Step 13 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 82.25,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step14Button",
+      "label": "Step 14 multifunction grid button",
+      "xMm": 28.44,
+      "yMm": 90.62,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step15Button",
+      "label": "Step 15 multifunction grid button",
+      "xMm": 28.44,
+      "yMm": 99.25,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "step16Button",
+      "label": "Step 16 multifunction grid button",
+      "xMm": 28.38,
+      "yMm": 107.75,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "select",
+      "label": "SELECT mode button",
+      "xMm": 12.2,
+      "yMm": 115.8,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#18191c"
+    },
+    {
+      "id": "edit",
+      "label": "EDIT mode button",
+      "xMm": 28.44,
+      "yMm": 115.81,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#e0303c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/downloads/manuals/steppy_manual_1.2_2020.10.26.pdf",
+      "label": "Manufacturer Steppy 3U manual (front panel, jack functions, 8HP; manual pp. 10–14)"
+    },
+    {
+      "url": "https://intellijel.com/shop/eurorack/steppy/",
+      "label": "Manufacturer product page (3U variant and 8HP width)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

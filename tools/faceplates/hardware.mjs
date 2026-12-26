@@ -1,0 +1,640 @@
+// The hardware as it sits on a panel, lit from the upper left. The app lays 3D bodies over knobs and buttons and reads
+// their colours back from the middle and near the rim, so those keep their true colour there.
+import { BORE, BRASS, HARDWARE, METAL } from './style.mjs';
+import { around, circle, el, group, path, rect } from './svg.mjs';
+import { setText } from './type.mjs';
+
+/** Gradients the parts share. */
+export function hardwareDefs() {
+  const linear = (id, stops, direction = { x1: '0.15', y1: '0.1', x2: '0.85', y2: '0.9' }) =>
+    el(
+      'linearGradient',
+      { id, ...direction },
+      stops.map(([offset, color, opacity]) => el('stop', { offset, 'stop-color': color, 'stop-opacity': opacity })),
+    );
+  const radial = (id, stops, centre = {}) =>
+    el(
+      'radialGradient',
+      { id, ...centre },
+      stops.map(([offset, color, opacity]) => el('stop', { offset, 'stop-color': color, 'stop-opacity': opacity })),
+    );
+  return el('defs', {}, [
+    linear('nickel', [
+      [0, METAL.light],
+      [0.38, METAL.mid],
+      [0.62, METAL.light],
+      [1, METAL.dark],
+    ]),
+    linear('nickel-inner', [
+      [0, METAL.dark],
+      [0.55, METAL.mid],
+      [1, METAL.light],
+    ]),
+    linear('relief', [
+      [0, '#fff', 0.34],
+      [0.45, '#fff', 0],
+      [0.55, '#000', 0],
+      [1, '#000', 0.42],
+    ]),
+    radial('shadow', [
+      [0.6, '#000', 0.36],
+      [0.82, '#000', 0.13],
+      [1, '#000', 0],
+    ]),
+    linear('glass', [
+      [0, '#1d252b'],
+      [0.45, '#0b0f12'],
+      [1, '#151b20'],
+    ]),
+    radial(
+      'gloss',
+      [
+        [0, '#fff', 0.5],
+        [0.35, '#fff', 0.14],
+        [0.7, '#fff', 0],
+      ],
+      { cx: '0.35', cy: '0.28', r: '0.72' },
+    ),
+    radial('face', [
+      [0, '#fff', 0.05],
+      [0.8, '#000', 0],
+      [1, '#000', 0.16],
+    ]),
+    radial(
+      'brass',
+      [
+        [0, '#fffbe6'],
+        [0.18, BRASS.light],
+        [0.6, BRASS.mid],
+        [0.92, BRASS.dark],
+        [1, '#b08a3c'],
+      ],
+      { cx: '0.4', cy: '0.34', r: '0.68' },
+    ),
+  ]);
+}
+
+/** The soft shadow of something this wide and tall, falling down and to the right. */
+const shadow = (x, y, r, height = 1) =>
+  circle(x + r * 0.08 * height, y + r * 0.16 * height, r * (1.08 + 0.08 * height), { fill: 'url(#shadow)' });
+
+const luminance = color => {
+  const value = Number.parseInt(color.slice(1), 16);
+  return 0.299 * (value >> 16) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255);
+};
+const markOn = color => (luminance(color) > 140 ? '#17191b' : '#f4f3ee');
+
+const spots = points => points.map(spot => spot.join(' ')).join('L');
+
+/** Short radial ridges around a circle, each with a lit and a shaded flank. */
+function knurl(x, y, inner, outer, count) {
+  let light = '',
+    dark = '';
+  for (let index = 0; index < count; index += 1) {
+    const angle = (index / count) * 360,
+      half = 90 / count;
+    light += `M${spots([around([x, y], inner, angle), around([x, y], outer, angle)])}`;
+    dark += `M${spots([around([x, y], inner, angle + half * 2), around([x, y], outer, angle + half * 2)])}`;
+  }
+  const width = (outer * 1.9) / count;
+  return (
+    path(light, { stroke: '#fff', 'stroke-opacity': 0.28, 'stroke-width': width }) +
+    path(dark, { stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': width })
+  );
+}
+
+/** The fan of light and shade that a turned metal face throws back. */
+function conic(x, y, r) {
+  let wedges = '';
+  for (let index = 0; index < 90; index += 1) {
+    const angle = index * 4,
+      wave = Math.cos(((angle + 40) * Math.PI) / 90);
+    wedges += path(`M${x} ${y}L${spots([around([x, y], r, angle), around([x, y], r, angle + 4.6)])}Z`, {
+      fill: wave > 0 ? '#fff' : '#000',
+      'fill-opacity': Math.round(Math.abs(wave) ** 3 * (wave > 0 ? 0.34 : 0.3) * 100) / 100,
+    });
+  }
+  return wedges;
+}
+
+/** A six-sided nut, flats lit from above, with the sleeve and bore of its jack. */
+function hexNut(x, y, r, turned) {
+  const corners = Array.from({ length: 6 }, (_, index) => around([x, y], r, index * 60 + turned));
+  return (
+    path(`M${spots(corners)}Z`, {
+      fill: 'url(#nickel)',
+      stroke: '#35383b',
+      'stroke-width': 0.2,
+      'stroke-linejoin': 'round',
+    }) +
+    circle(x, y, r * 0.8, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }) +
+    circle(x, y, r * 0.68, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 })
+  );
+}
+
+/** A five-pin DIN socket: its metal flange with two screws, and the pins on an arc in the black insert. */
+function dinSocket({ x, y, d, color, turn: turned = 0 }) {
+  const r = d / 2;
+  const screws = [turned - 90, turned + 90].map(angle => {
+    const [sx, sy] = around([x, y], r * 0.83, angle);
+    return (
+      circle(sx, sy, r * 0.11, { fill: 'url(#nickel-inner)', stroke: '#2e3134', 'stroke-width': 0.14 }) +
+      path(`M${sx - r * 0.07} ${sy}h${r * 0.14}M${sx} ${sy - r * 0.07}v${r * 0.14}`, {
+        stroke: '#2e3134',
+        'stroke-width': r * 0.035,
+      })
+    );
+  });
+  return [
+    shadow(x, y, r, 0.8),
+    circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.2 }),
+    ...screws,
+    circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }),
+    circle(x, y, r * 0.56, { fill: '#111214' }),
+    // The notch that keys the plug, at the top, and five pins below on a half circle.
+    rect(x - r * 0.09, y - r * 0.56, r * 0.18, r * 0.16, { fill: '#77797c' }),
+    ...[-90, -135, 180, 135, 90].map(angle =>
+      circle(...around([x, y], r * 0.34, angle + turned), r * 0.075, {
+        fill: BORE,
+        stroke: '#8d8f92',
+        'stroke-width': r * 0.028,
+      }),
+    ),
+  ].join('');
+}
+
+function jack(part) {
+  if (part.socket === 'din') return dinSocket(part);
+  const { x, y, d, color, nut: kind, turn: turned = 8 } = part,
+    r = d / 2,
+    nut = color ? r * 0.7 : r;
+  if (kind === 'hex') {
+    return [
+      shadow(x, y, r, 0.8),
+      color ? circle(x, y, r, { fill: color }) : '',
+      hexNut(x, y, nut, turned),
+      circle(x, y, nut * 0.52, { fill: 'url(#nickel-inner)', stroke: '#45484b', 'stroke-width': 0.16 }),
+      circle(x, y, nut * 0.42, { fill: BORE }),
+    ].join('');
+  }
+  return [
+    shadow(x, y, r, 0.8),
+    // A coloured collar of plastic under the nut.
+    color
+      ? circle(x, y, r, { fill: color }) +
+        circle(x, y, r * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 })
+      : '',
+    circle(x, y, nut, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
+    knurl(x, y, nut * 0.84, nut * 0.97, Math.round(nut * 9)),
+    circle(x, y, nut * 0.78, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 }),
+    circle(x, y, nut * 0.62, { fill: 'url(#nickel-inner)', stroke: '#45484b', 'stroke-width': 0.16 }),
+    circle(x, y, nut * 0.48, { fill: BORE }),
+    // The contact spring glints at the back of the bore.
+    path(
+      `M${spots([around([x, y], nut * 0.34, 130)])}A${nut * 0.34} ${nut * 0.34} 0 0 1 ${spots([around([x, y], nut * 0.34, 230)])}`,
+      {
+        fill: 'none',
+        stroke: '#8d8f90',
+        'stroke-opacity': 0.55,
+        'stroke-width': nut * 0.07,
+        'stroke-linecap': 'round',
+      },
+    ),
+  ].join('');
+}
+
+/**
+ * Grips that are not round: how many cuts go around, how deep they reach (of the radius) and how narrow they are (the
+ * higher, the narrower).
+ */
+const CUTS = { fluted: { count: 9, depth: 0.085, sharpness: 3 }, scalloped: { count: 6, depth: 0.11, sharpness: 1.6 } };
+
+/** The outline of a knob grip with rounded cuts in it. */
+function cutOutline(x, y, r, count, { count: usual, depth: deepest, sharpness }) {
+  // More cuts are shallower ones.
+  const points = [],
+    depth = deepest * Math.min(1, (usual / count) ** 1.5);
+  for (let step = 0; step < count * 14; step += 1) {
+    const angle = (step / (count * 14)) * 360,
+      groove = Math.max(0, Math.cos((angle * count * Math.PI) / 180)) ** sharpness;
+    points.push(around([x, y], r * (1 - depth * groove), angle));
+  }
+  return `M${spots(points)}Z`;
+}
+
+/** A wide dial under a knob, numbered and ticked, as some cutoff knobs have. */
+function skirtDial(x, y, r, { color, ink }) {
+  const parts = [
+    circle(x, y, r, { fill: color, stroke: '#2b2d2f', 'stroke-width': 0.3 }),
+    conic(x, y, r * 0.99),
+    circle(x, y, r * 0.985, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.03 }),
+  ];
+  for (let index = 0; index < 50; index += 1) {
+    const angle = index * 7.2,
+      inner = index % 5 ? 0.9 : 0.85;
+    parts.push(
+      path(`M${spots([around([x, y], r * inner, angle), around([x, y], r * 0.965, angle)])}`, {
+        stroke: ink,
+        'stroke-width': 0.2,
+      }),
+    );
+  }
+  for (let value = 0; value < 10; value += 1) {
+    const [tx, ty] = around([x, y], r * 0.73, value * 36);
+    const set = setText(String(value), { cap: r * 0.15, weight: 700, width: 90, track: 0 });
+    parts.push(group([set.draw(tx, ty, ink)], { transform: `rotate(${value * 36} ${tx} ${ty})` }));
+  }
+  return parts.join('');
+}
+
+/** The line or dot that shows where a knob points. */
+function pointer({ x, y, d, turn = 0, mark = 'line', markColor, body }, face, cap) {
+  if (mark === 'none') return '';
+  // A tab lies on the grip, from the edge of the face to the rim.
+  const angle = (turn * 180) / Math.PI,
+    ink = markColor ?? markOn(mark === 'tab' ? body : cap);
+  // A lug: a small eye that stands out from the rim.
+  if (mark === 'lug') {
+    const [lx, ly] = around([x, y], d * 0.5, angle),
+      eye = markColor ?? body;
+    return (
+      circle(lx, ly, d * 0.11, { fill: eye, stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': d * 0.012 }) +
+      circle(lx, ly, d * 0.045, { fill: BORE })
+    );
+  }
+  if (mark === 'tab')
+    return path(`M${spots([around([x, y], face * 0.92, angle), around([x, y], d * 0.49, angle)])}`, {
+      stroke: ink,
+      'stroke-width': d * 0.18,
+      'stroke-linejoin': 'round',
+    });
+  if (mark === 'dot') return circle(...around([x, y], face * 0.64, angle), d * 0.055, { fill: ink });
+  const from = around([x, y], d * 0.11, angle),
+    to = around([x, y], Math.min(d * 0.46, face * 1.14), angle);
+  return path(`M${spots([from, to])}`, {
+    stroke: ink,
+    'stroke-width': Math.max(0.45, d * 0.062),
+    'stroke-linecap': 'round',
+  });
+}
+
+/** A glossy knob cut in flat facets, `flutes` of them around (8 unless said). */
+function faceted({ x, y, d, body, color, turn = 0, flutes: count = 8, mark, markColor }, below) {
+  const r = d / 2,
+    cap = color ?? body,
+    top = r * 0.62,
+    step = 360 / count,
+    angle = (turn * 180) / Math.PI;
+  const rim = index => around([x, y], r, index * step),
+    crown = index => around([x, y], top, index * step);
+  const parts = [
+    below,
+    path(`M${spots(Array.from({ length: count }, (_, index) => rim(index)))}Z`, {
+      fill: body,
+      stroke: '#000',
+      'stroke-width': r * 0.03,
+      'stroke-linejoin': 'round',
+    }),
+  ];
+  for (let index = 0; index < count; index += 1) {
+    // Lit from the upper left: the flank facing 315 degrees is brightest.
+    const facing = Math.cos((((index + 0.5) * step - 315) * Math.PI) / 180);
+    const flank = `M${spots([rim(index), rim(index + 1), crown(index + 1), crown(index)])}Z`;
+    parts.push(
+      path(flank, {
+        fill: facing > 0 ? '#fff' : '#000',
+        'fill-opacity': Math.round(Math.abs(facing) ** 2 * (facing > 0 ? 0.34 : 0.5) * 100) / 100,
+      }),
+    );
+    parts.push(
+      path(`M${spots([rim(index), crown(index)])}`, {
+        stroke: '#fff',
+        'stroke-opacity': 0.22,
+        'stroke-width': r * 0.035,
+      }),
+    );
+  }
+  const face = `M${spots(Array.from({ length: count }, (_, index) => crown(index)))}Z`;
+  parts.push(
+    path(face, {
+      fill: cap,
+      stroke: '#fff',
+      'stroke-opacity': 0.28,
+      'stroke-width': r * 0.035,
+      'stroke-linejoin': 'round',
+    }),
+  );
+  parts.push(circle(x, y, r * 0.95, { fill: 'url(#gloss)', 'fill-opacity': 0.8 }));
+  if (mark !== 'none')
+    parts.push(
+      path(`M${spots([around([x, y], r * 0.12, angle), around([x, y], r * 0.86, angle)])}`, {
+        stroke: markColor ?? markOn(cap),
+        'stroke-width': Math.max(0.5, d * 0.062),
+        'stroke-linecap': 'round',
+      }),
+    );
+  return parts.join('');
+}
+
+/**
+ * A knob seen from above: its grip in the body colour, and on it the face in the cap colour. `grip` is knurled, fluted,
+ * smooth or beak; `metal` turns the face on a lathe.
+ */
+function knob(part) {
+  const { x, y, d, body, color, turn = 0, grip = 'knurled', metal, skirt, face: faceShare } = part;
+  // A dial knob is a smaller knob standing on a wide numbered skirt.
+  if (skirt)
+    return (
+      shadow(x, y, d / 2, 0.7) + skirtDial(x, y, d / 2, skirt) + knob({ ...part, d: d * skirt.knob, skirt: undefined })
+    );
+  const r = d / 2,
+    cap = color ?? body,
+    face = r * (faceShare ?? (grip === 'smooth' ? 0.74 : 0.7)),
+    angle = (turn * 180) / Math.PI;
+  const parts = [shadow(x, y, r, 1.3)];
+  const outline = CUTS[grip]
+    ? cutOutline(x, y, r, part.flutes ?? CUTS[grip].count, CUTS[grip])
+    : `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`;
+  parts.push(path(outline, { fill: body }), path(outline, { fill: 'url(#relief)', 'fill-opacity': 0.7 }));
+  if (grip === 'knurled')
+    parts.push(knurl(x, y, r * 0.8, r * 0.975, Math.max(20, Math.round(d * 4))), circle(x, y, r * 0.8, { fill: body }));
+  // A thin lit edge keeps the cuts visible on a black knob.
+  if (CUTS[grip]) parts.push(path(outline, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.07 }));
+  // Flat flanks around a glossy crown, each catching the light by the way it faces.
+  if (grip === 'faceted') return faceted(part, shadow(x, y, r, 1.3));
+  if (grip === 'beak') {
+    // A pointer knob: a round body and a tapering nose, together no wider than the knob.
+    const nose = [
+      [0.56, -56],
+      [1, -9],
+      [1, 9],
+      [0.56, 56],
+      [0.74, 146],
+      [0.9, 180],
+      [0.74, 214],
+    ].map(([reach, turnedBy]) => around([x, y], r * reach, angle + turnedBy));
+    const shape = `M${spots(nose)}Z`;
+    parts.push(
+      path(shape, {
+        fill: cap,
+        stroke: '#000',
+        'stroke-opacity': 0.55,
+        'stroke-width': r * 0.035,
+        'stroke-linejoin': 'round',
+      }),
+      path(shape, { fill: 'url(#relief)', 'fill-opacity': 0.85 }),
+    );
+    parts.push(
+      path(`M${spots([around([x, y], r * 0.2, angle), around([x, y], r * 0.94, angle)])}`, {
+        stroke: part.markColor ?? markOn(cap),
+        'stroke-width': r * 0.1,
+        'stroke-linecap': 'round',
+      }),
+    );
+    return parts.join('');
+  }
+  // The wall of the face, lit from above, then the face itself.
+  parts.push(circle(x, y + r * 0.035, face * 1.06, { fill: '#000', 'fill-opacity': 0.4 }));
+  parts.push(circle(x, y, face, { fill: cap }));
+  if (metal) parts.push(conic(x, y, face * 0.96));
+  parts.push(
+    circle(x, y, face, { fill: 'url(#face)' }),
+    circle(x, y, face * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': face * 0.07 }),
+  );
+  parts.push(circle(x, y, r, { fill: 'url(#gloss)', 'fill-opacity': luminance(cap) > 140 ? 0.3 : 0.45 }));
+  parts.push(pointer(part, face, cap));
+  return parts.join('');
+}
+
+/** How far a lever's ball stands from its nut, in radii: seen from the front it is foreshortened. */
+export const LEVER = 0.82;
+
+const toggleCollar = ({ x, y, d, collar }) =>
+  circle(x, y, d * 0.64, { fill: collar }) +
+  circle(x, y, d * 0.61, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': d * 0.06 });
+
+/** A lever on a hex nut; `lean` runs from -1 to 1 along the travel, which leans by `angleDeg` from upright. */
+function toggle({ x, y, d, lean, color, collar, angleDeg = 0 }) {
+  const r = d / 2;
+  const hex = (radius, from) =>
+    `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], radius, index * 60 + from)))}Z`;
+  const [tipX, tipY] = around([x, y], r * LEVER * Math.abs(lean), angleDeg + (lean < 0 ? 180 : 0));
+  return [
+    shadow(x, y, r),
+    collar ? toggleCollar({ x, y, d, collar }) : '',
+    path(hex(r * 0.98, 18), {
+      fill: 'url(#nickel)',
+      stroke: '#3c3f42',
+      'stroke-width': 0.18,
+      'stroke-linejoin': 'round',
+    }),
+    circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.16 }),
+    circle(x, y, r * 0.4, { fill: '#2b2e31' }),
+    // The lever's shadow, its shaft and the ball at its end.
+    path(`M${x + r * 0.3} ${y + r * 0.45}L${tipX + r * 0.4} ${tipY + r * 0.7}`, {
+      stroke: '#000',
+      'stroke-opacity': 0.3,
+      'stroke-width': r * 0.6,
+      'stroke-linecap': 'round',
+    }),
+    path(`M${x} ${y}L${tipX} ${tipY}`, {
+      stroke: color ?? METAL.dark,
+      'stroke-width': r * 0.56,
+      'stroke-linecap': 'round',
+    }),
+    path(`M${x} ${y}L${tipX} ${tipY}`, {
+      stroke: '#fff',
+      'stroke-opacity': 0.6,
+      'stroke-width': r * 0.18,
+      'stroke-linecap': 'round',
+    }),
+    circle(tipX, tipY, r * 0.38, { fill: color ?? METAL.mid }),
+    circle(tipX, tipY, r * 0.38, { fill: 'url(#gloss)' }),
+    circle(tipX - r * 0.1, tipY - r * 0.12, r * 0.09, { fill: '#fff', 'fill-opacity': 0.9 }),
+  ].join('');
+}
+
+function button({ x, y, d, cap, color, bezel = '#141517' }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r, 0.9),
+    circle(x, y, r, { fill: bezel }),
+    circle(x, y, r * 0.98, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.08 }),
+    circle(x, y + r * 0.04, r * 0.82, { fill: '#000', 'fill-opacity': 0.45 }),
+    circle(x, y, r * 0.8, { fill: color ?? cap }),
+    circle(x, y, r * 0.8, { fill: 'url(#face)' }),
+    circle(x, y, r * 0.76, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 }),
+    circle(x, y, r * 0.8, { fill: 'url(#gloss)' }),
+  ].join('');
+}
+
+/** A rectangular keycap, as wide and tall as `key` says. */
+function keycap({ x, y, key: [width, height], cap, color, oval, dish, bezel = '#141517' }) {
+  const face = color ?? cap,
+    block = (inset, attributes) =>
+      rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {
+        rx: oval ? Math.min(width, height) / 2 - inset : Math.min(width, height) * 0.1,
+        ...attributes,
+      });
+  return [
+    rect(x - width / 2 + 0.2, y - height / 2 + 0.5, width, height, {
+      rx: oval ? Math.min(width, height) / 2 : Math.min(width, height) * 0.12,
+      fill: '#000',
+      'fill-opacity': 0.3,
+    }),
+    block(0, { fill: bezel }),
+    block(0.45, { fill: face }),
+    block(0.45, { fill: 'url(#relief)', 'fill-opacity': 0.7 }),
+    block(1.1, { fill: face }),
+    block(1.1, { fill: 'url(#gloss)', 'fill-opacity': 0.5 }),
+    // A shallow round dish in the middle of the cap, shaded on the side the light comes from.
+    dish
+      ? circle(x, y, Math.min(width, height) * 0.3, {
+          fill: face,
+          stroke: 'url(#nickel-inner)',
+          'stroke-width': 0.3,
+          'stroke-opacity': 0.5,
+        }) + circle(x, y, Math.min(width, height) * 0.3, { fill: 'url(#face)' })
+      : '',
+  ].join('');
+}
+
+const slotPlate = (x, y, shape, { width, length }) =>
+  (shape === 'slide'
+    ? rect(x - width / 2 - 0.35, y - length / 2 - 0.35, width + 0.7, length + 0.7, { rx: 0.6, fill: '#3a3d40' })
+    : '') +
+  rect(x - width / 2, y - length / 2, width, length, {
+    rx: Math.min(width, length) / 2.4,
+    fill: BORE,
+    stroke: '#77797c',
+    'stroke-width': 0.18,
+  });
+
+const slotTrack = ({ x, y, shape, slot }) =>
+  group([slotPlate(x, y, shape, slot)], {
+    transform: slot.angleDeg ? `rotate(${slot.angleDeg} ${x} ${y})` : undefined,
+  });
+
+/** A slot with its cap at the low end of the travel, or where the description rests it. */
+function slotted({ x, y, shape, slot, color, markColor, grip: kind, rest = 0 }) {
+  const { width, length, capWidth, capLength, angleDeg } = slot;
+  const cap = color ?? HARDWARE.fader.cap,
+    along = y + (0.5 - rest) * (length - capLength),
+    slide = shape === 'slide';
+  const left = x - capWidth / 2,
+    top = along - capLength / 2,
+    ink = markColor ?? markOn(cap);
+  const track = [slotPlate(x, y, shape, slot)];
+  const turned = angleDeg ? `rotate(${angleDeg} ${x} ${y})` : undefined;
+  // A glossy bulb in place of the ridged block.
+  if (kind === 'ball') {
+    const oval = (dx, dy, attributes) =>
+      el('ellipse', { cx: x + dx, cy: along + dy, rx: capWidth / 2, ry: capLength / 2, ...attributes });
+    return group(
+      [
+        ...track,
+        oval(0.3, 0.6, { fill: '#000', 'fill-opacity': 0.32 }),
+        oval(0, 0, { fill: cap }),
+        oval(0, 0, { fill: 'url(#relief)' }),
+        oval(0, 0, { fill: 'url(#gloss)' }),
+      ],
+      { transform: turned },
+    );
+  }
+  const grip = (slide ? [-1.35, -0.45, 0.45, 1.35] : [-0.32 * capLength, 0.32 * capLength]).map(
+    step =>
+      rect(left + 0.25, along + step - 0.2, capWidth - 0.5, 0.4, { fill: '#000', 'fill-opacity': 0.5 }) +
+      rect(left + 0.25, along + step + 0.2, capWidth - 0.5, 0.22, { fill: '#fff', 'fill-opacity': 0.28 }),
+  );
+  return group(
+    [
+      ...track,
+      rect(left + 0.2, top + 0.45, capWidth, capLength, { rx: 0.7, fill: '#000', 'fill-opacity': 0.3 }),
+      rect(left, top, capWidth, capLength, {
+        rx: 0.6,
+        fill: cap,
+        stroke: '#000',
+        'stroke-opacity': 0.6,
+        'stroke-width': 0.2,
+      }),
+      rect(left, top, capWidth, capLength, { rx: 0.6, fill: 'url(#relief)' }),
+      ...grip,
+      slide ? '' : rect(left, along - 0.35, capWidth, 0.7, { fill: ink }),
+    ],
+    { transform: turned },
+  );
+}
+
+/** A brass ball head, polished. */
+function contact({ x, y, d }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r, 1.3),
+    circle(x, y, r, { fill: 'url(#brass)', stroke: BRASS.dark, 'stroke-width': 0.14 }),
+    circle(x - r * 0.3, y - r * 0.34, r * 0.13, { fill: '#fff', 'fill-opacity': 0.85 }),
+    path(
+      `M${spots([around([x, y], r * 0.72, 115)])}A${r * 0.72} ${r * 0.72} 0 0 1 ${spots([around([x, y], r * 0.72, 205)])}`,
+      {
+        fill: 'none',
+        stroke: BRASS.light,
+        'stroke-opacity': 0.55,
+        'stroke-width': r * 0.11,
+        'stroke-linecap': 'round',
+      },
+    ),
+  ].join('');
+}
+
+/** A round base with a boot and a short stick. */
+function joystick({ x, y, d }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r),
+    circle(x, y, r, { fill: '#17181a' }),
+    circle(x, y, r * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.1 }),
+    circle(x, y, r * 0.56, { fill: '#232528', stroke: '#000', 'stroke-width': r * 0.04 }),
+    circle(x, y, r * 0.3, { fill: 'url(#nickel)' }),
+    circle(x, y, r * 0.3, { fill: 'url(#gloss)' }),
+  ].join('');
+}
+
+/** A capacitive key without artwork of its own: a flat plated ring. */
+const touchpad = ({ x, y, d }) =>
+  circle(x, y, d / 2 - 0.2, { fill: '#8a8d90', 'fill-opacity': 0.22, stroke: '#b9bcbe', 'stroke-width': 0.35 });
+
+const DRAW = { jack, knob, toggle, button, joystick, fader: slotted, slide: slotted, contact, touchpad };
+
+/** The glass of a display, dark until the description prints something on it. */
+export const drawScreen = ({ x, y, width, height }) =>
+  rect(x - 0.4, y - 0.4, width + 0.8, height + 0.8, { rx: 0.9, fill: '#050607' }) +
+  rect(x, y, width, height, { rx: 0.5, fill: 'url(#glass)' });
+
+export const drawPart = part => (part.key ? keycap(part) : DRAW[part.shape](part));
+
+/**
+ * What of a part is flat on the plate, for a view that builds the part itself: the dial under a knob, the collar under a
+ * toggle, the slot of a fader, the ring of a touch key.
+ */
+export function drawFlat(part) {
+  // A touch key is flat whatever its outline.
+  if (part.key) return part.shape === 'touchpad' ? keycap(part) : '';
+  if (part.shape === 'knob') return part.skirt ? skirtDial(part.x, part.y, part.d / 2, part.skirt) : '';
+  if (part.shape === 'toggle') return part.collar ? toggleCollar(part) : '';
+  if (part.shape === 'fader' || part.shape === 'slide') return slotTrack(part);
+  return part.shape === 'touchpad' ? touchpad(part) : '';
+}
+
+export function drawLed({ x, y, d = 2.6, color, lit }) {
+  const r = d / 2;
+  return [
+    lit
+      ? circle(x, y, r * 1.75, { fill: color, 'fill-opacity': 0.16 }) +
+        circle(x, y, r * 1.35, { fill: color, 'fill-opacity': 0.28 })
+      : '',
+    circle(x, y, r * 1.2, { fill: '#000', 'fill-opacity': 0.42 }),
+    circle(x, y, r, { fill: color }),
+    circle(x, y, r, { fill: 'url(#face)' }),
+    circle(x, y, r, { fill: 'url(#gloss)' }),
+    circle(x - r * 0.3, y - r * 0.33, r * 0.2, { fill: '#fff', 'fill-opacity': 0.8 }),
+  ].join('');
+}

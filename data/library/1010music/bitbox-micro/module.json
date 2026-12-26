@@ -1,0 +1,299 @@
+{
+  "id": "1010music/bitbox-micro",
+  "manufacturer": "1010music",
+  "model": "Bitbox Micro",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Compact sampler with eight stereo pads and a touch screen: records, loops, slices and plays samples from microSD under gate, CV or MIDI control.",
+  "power": {
+    "plus12Ma": 400,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/bitbox-micro",
+    "label": "Maker page, power: +12V: 400mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "in-1",
+      "label": "In 1",
+      "xMm": 15.57,
+      "yMm": 79.47,
+      "direction": "in",
+      "signal": "audio / gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-2",
+      "label": "In 2",
+      "xMm": 15.57,
+      "yMm": 91.11,
+      "direction": "in",
+      "signal": "audio / gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-3",
+      "label": "In 3",
+      "xMm": 30.31,
+      "yMm": 79.47,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-4",
+      "label": "In 4",
+      "xMm": 30.31,
+      "yMm": 91.11,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-5",
+      "label": "In 5",
+      "xMm": 44.9,
+      "yMm": 79.47,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-6",
+      "label": "In 6",
+      "xMm": 44.9,
+      "yMm": 91.11,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-7",
+      "label": "In 7",
+      "xMm": 59.65,
+      "yMm": 79.47,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in-8",
+      "label": "In 8",
+      "xMm": 59.65,
+      "yMm": 91.11,
+      "direction": "in",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-1",
+      "label": "Out 1",
+      "xMm": 15.57,
+      "yMm": 102.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-2",
+      "label": "Out 2",
+      "xMm": 15.57,
+      "yMm": 114.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-3",
+      "label": "Out 3",
+      "xMm": 30.31,
+      "yMm": 102.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-4",
+      "label": "Out 4",
+      "xMm": 30.31,
+      "yMm": 114.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-5",
+      "label": "Out 5",
+      "xMm": 44.9,
+      "yMm": 102.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-6",
+      "label": "Out 6",
+      "xMm": 44.9,
+      "yMm": 114.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-7",
+      "label": "Out 7",
+      "xMm": 59.65,
+      "yMm": 102.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-8",
+      "label": "Out 8",
+      "xMm": 59.65,
+      "yMm": 114.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midi-in",
+      "label": "MIDI In",
+      "xMm": 76.03,
+      "yMm": 96.92,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midi-out",
+      "label": "MIDI Out",
+      "xMm": 76.11,
+      "yMm": 114.13,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "Home",
+      "xMm": 13.35,
+      "yMm": 15.48,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 6.2,
+      "keycap": {
+        "widthMm": 18.4,
+        "heightMm": 6.2
+      },
+      "color": "#aeb2bd",
+      "bezel": "#6e6c72"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "xMm": 34.98,
+      "yMm": 15.48,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 6.2,
+      "keycap": {
+        "widthMm": 18.4,
+        "heightMm": 6.2
+      },
+      "color": "#aeb2bd",
+      "bezel": "#6e6c72"
+    },
+    {
+      "id": "left-arrow",
+      "label": "Left arrow",
+      "xMm": 56.61,
+      "yMm": 15.48,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 6.2,
+      "keycap": {
+        "widthMm": 18.4,
+        "heightMm": 6.2
+      },
+      "color": "#aeb2bd",
+      "bezel": "#6e6c72"
+    },
+    {
+      "id": "right-arrow",
+      "label": "Right arrow",
+      "xMm": 78.16,
+      "yMm": 15.48,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 6.2,
+      "keycap": {
+        "widthMm": 18.4,
+        "heightMm": 6.2
+      },
+      "color": "#aeb2bd",
+      "bezel": "#6e6c72"
+    },
+    {
+      "id": "top-knob",
+      "label": "Top knob",
+      "xMm": 81.36,
+      "yMm": 32.61,
+      "kind": "knob",
+      "diameterMm": 17.4,
+      "color": "#2c2830",
+      "bodyColor": "#221e26",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-knob",
+      "label": "Bottom knob",
+      "xMm": 81.6,
+      "yMm": 58.01,
+      "kind": "knob",
+      "diameterMm": 17.4,
+      "color": "#2c2830",
+      "bodyColor": "#221e26",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/bitbox-micro",
+      "label": "Product page: HP, power, features, front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2026/08/Bitbox-Micro-User-Manual-2.3.4.pdf",
+      "label": "User manual 2.3.4: jack functions and directions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/1010-music-bitbox-micro-black",
+      "label": "Dealer page, depth: Depth | 25"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 4.26,
+      "y": 23.51,
+      "width": 65.79,
+      "height": 43.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "silver"
+}

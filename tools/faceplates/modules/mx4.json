@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "1010music/mx4-midi-buffered-multiple": {"panel":"#ecebe6","ink":"#2b2724","finish":"satin","trace":"#d9d7d3"}
+  },
+  "screwStyle": "hole",
+  "title": {"text":"MX4","at":[7.6,50.7],"cap":3.9,"length":13,"weight":300},
+  "sign": {"at":[7.6,37.6],"cap":2.1},
+  "parts": [
+    {"match":"jack:*","unnamed":true}
+  ],
+  "print": [
+    {"text":"MIDI","at":[7.6,8],"cap":2.2,"length":6.6,"weight":850},
+    {"text":"IN","at":[7.6,10.9],"cap":2.2,"length":2.8,"weight":850},
+    {"text":"MIDI","at":[7.6,67.5],"cap":2.2,"length":6.6,"weight":850},
+    {"text":"OUT","at":[7.6,70.4],"cap":2.2,"length":6.2,"weight":850},
+    {"ring":[7.7,78.1],"r":5.1,"dash":"dotted","weight":0.5,"free":true},
+    {"line":[[7.7,83.2],[7.7,84.75]],"color":"$ink","weight":0.36,"dash":"dotted"},
+    {"ring":[7.7,89.85],"r":5.1,"dash":"dotted","weight":0.5,"free":true},
+    {"line":[[7.7,94.95],[7.7,96.9]],"color":"$ink","weight":0.36,"dash":"dotted"},
+    {"ring":[7.7,102],"r":5.1,"dash":"dotted","weight":0.5,"free":true},
+    {"line":[[7.7,107.1],[7.7,108.8]],"color":"$ink","weight":0.36,"dash":"dotted"},
+    {"ring":[7.7,113.9],"r":5.1,"dash":"dotted","weight":0.5,"free":true}
+  ],
+  "motifs": [
+    {"motif":"echoes","color":"$trace","centre":[15.2,128.5],"radius":46}
+  ]
+}

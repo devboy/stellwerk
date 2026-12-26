@@ -1,0 +1,848 @@
+{
+  "id": "verbos-electronics/voltage-multistage-10",
+  "manufacturer": "Verbos Electronics",
+  "model": "Voltage Multistage 10",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Ten-step analog sequencer with sliders, internal voltage-controlled clock, a gate output per step and stage select inputs; also usable as a complex envelope or LFO.",
+  "power": {
+    "plus12Ma": 68,
+    "minus12Ma": 28,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/tech-cards/VMS-10+Tech+Cards.pdf",
+    "label": "Maker manual, power: 30HP • 300g • +12v 68mA • -12v 28mA"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "Stage 1 gate out",
+      "xMm": 5.54,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate2",
+      "label": "Stage 2 gate out",
+      "xMm": 16.23,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate3",
+      "label": "Stage 3 gate out",
+      "xMm": 26.73,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate4",
+      "label": "Stage 4 gate out",
+      "xMm": 37.23,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate5",
+      "label": "Stage 5 gate out",
+      "xMm": 47.72,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate6",
+      "label": "Stage 6 gate out",
+      "xMm": 58.22,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate7",
+      "label": "Stage 7 gate out",
+      "xMm": 68.72,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate8",
+      "label": "Stage 8 gate out",
+      "xMm": 79.21,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate9",
+      "label": "Stage 9 gate out",
+      "xMm": 89.71,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate10",
+      "label": "Stage 10 gate out",
+      "xMm": 100.21,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate out",
+      "xMm": 112.74,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "ref",
+      "label": "Ref.",
+      "xMm": 123.83,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvA",
+      "label": "c.v. a",
+      "xMm": 134.71,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvB",
+      "label": "c.v. b",
+      "xMm": 145.79,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "timeCv",
+      "label": "Time c.v.",
+      "xMm": 112.74,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "enable",
+      "label": "Enable",
+      "xMm": 123.63,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sustain",
+      "label": "Sustain",
+      "xMm": 134.71,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "analog",
+      "label": "Analog",
+      "xMm": 145.69,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "start",
+      "label": "Start",
+      "xMm": 112.55,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "xMm": 123.63,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "advance",
+      "label": "Advance",
+      "xMm": 134.71,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "strobe",
+      "label": "Strobe",
+      "xMm": 145.6,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select1",
+      "label": "Stage 1 select",
+      "xMm": 5.15,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select2",
+      "label": "Stage 2 select",
+      "xMm": 16.13,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select3",
+      "label": "Stage 3 select",
+      "xMm": 26.53,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select4",
+      "label": "Stage 4 select",
+      "xMm": 37.13,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select5",
+      "label": "Stage 5 select",
+      "xMm": 47.62,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select6",
+      "label": "Stage 6 select",
+      "xMm": 58.12,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select7",
+      "label": "Stage 7 select",
+      "xMm": 68.62,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select8",
+      "label": "Stage 8 select",
+      "xMm": 79.12,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select9",
+      "label": "Stage 9 select",
+      "xMm": 89.61,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "select10",
+      "label": "Stage 10 select",
+      "xMm": 100.11,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "slide1",
+      "label": "Stage 1 slide / off / on",
+      "xMm": 5.54,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide2",
+      "label": "Stage 2 slide / off / on",
+      "xMm": 16.04,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide3",
+      "label": "Stage 3 slide / off / on",
+      "xMm": 26.53,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide4",
+      "label": "Stage 4 slide / off / on",
+      "xMm": 37.03,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "SLIDE",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide5",
+      "label": "Stage 5 slide / off / on",
+      "xMm": 47.53,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide6",
+      "label": "Stage 6 slide / off / on",
+      "xMm": 58.02,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide7",
+      "label": "Stage 7 slide / off / on",
+      "xMm": 68.72,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide8",
+      "label": "Stage 8 slide / off / on",
+      "xMm": 79.21,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide9",
+      "label": "Stage 9 slide / off / on",
+      "xMm": 89.61,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "SLIDE",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "slide10",
+      "label": "Stage 10 slide / off / on",
+      "xMm": 100.11,
+      "yMm": 26.24,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF",
+        "SLIDE"
+      ],
+      "default": "ON",
+      "diameterMm": 7.2,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "a1",
+      "label": "c.v. a 1",
+      "xMm": 5.44,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a2",
+      "label": "c.v. a 2",
+      "xMm": 15.94,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 3.5,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a3",
+      "label": "c.v. a 3",
+      "xMm": 26.44,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 5.4,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a4",
+      "label": "c.v. a 4",
+      "xMm": 37.03,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.2,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a5",
+      "label": "c.v. a 5",
+      "xMm": 47.53,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 5.2,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a6",
+      "label": "c.v. a 6",
+      "xMm": 58.02,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.2,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a7",
+      "label": "c.v. a 7",
+      "xMm": 68.52,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a8",
+      "label": "c.v. a 8",
+      "xMm": 79.02,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a9",
+      "label": "c.v. a 9",
+      "xMm": 89.52,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "a10",
+      "label": "c.v. a 10",
+      "xMm": 100.01,
+      "yMm": 48.5,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b1",
+      "label": "c.v. b 1",
+      "xMm": 5.44,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b2",
+      "label": "c.v. b 2",
+      "xMm": 15.94,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b3",
+      "label": "c.v. b 3",
+      "xMm": 26.44,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b4",
+      "label": "c.v. b 4",
+      "xMm": 37.03,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 4.5,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b5",
+      "label": "c.v. b 5",
+      "xMm": 47.53,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b6",
+      "label": "c.v. b 6",
+      "xMm": 58.02,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 6.4,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b7",
+      "label": "c.v. b 7",
+      "xMm": 68.52,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b8",
+      "label": "c.v. b 8",
+      "xMm": 79.02,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 6,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b9",
+      "label": "c.v. b 9",
+      "xMm": 89.52,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "b10",
+      "label": "c.v. b 10",
+      "xMm": 100.01,
+      "yMm": 88.99,
+      "kind": "fader",
+      "default": 6,
+      "diameterMm": 2.7,
+      "travelMm": 29.5,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "xMm": 129.85,
+      "yMm": 45.98,
+      "kind": "knob",
+      "diameterMm": 19,
+      "bodyColor": "#df3f2b",
+      "color": "#d3d5d9",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "timeCvAmount",
+      "label": "Time c.v. amount",
+      "xMm": 118.48,
+      "yMm": 70.96,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "analogSelect",
+      "label": "Analog stage select",
+      "xMm": 140.74,
+      "yMm": 70.86,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "startButton",
+      "label": "Start",
+      "xMm": 112.65,
+      "yMm": 110.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#3b3f48"
+    },
+    {
+      "id": "stopButton",
+      "label": "Stop",
+      "xMm": 123.83,
+      "yMm": 110.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#d3201f"
+    },
+    {
+      "id": "advanceButton",
+      "label": "Advance",
+      "xMm": 134.81,
+      "yMm": 110.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#e8e8ee"
+    },
+    {
+      "id": "strobeButton",
+      "label": "Strobe",
+      "xMm": 145.89,
+      "yMm": 110.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#e8e8ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/voltage-multistage-10/",
+      "label": "Verbos product page: name, HP, power"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/VMS-10+Tech+Cards.pdf",
+      "label": "Verbos tech card: function, names and directions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-voltage-multistage-10",
+      "label": "Dealer page, depth: HP 30 Depth 24 +12V 68 –12V 28"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

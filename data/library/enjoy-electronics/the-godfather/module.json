@@ -1,0 +1,755 @@
+{
+  "id": "enjoy-electronics/the-godfather",
+  "manufacturer": "Enjoy Electronics",
+  "model": "The GodFather",
+  "variant": "",
+  "hp": 60,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Four-channel performance mixer and effects processor with compressor, filters, saturation, delay, reverb, looper and LFOs; works on the desktop or in a rack.",
+  "power": {
+    "plus12Ma": 900,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.enjoy-lab.com/_files/ugd/7513ab_c84e6294ea0d49bc84fe92d1d26feccd.pdf",
+    "label": "Maker manual, power: supply a minimum of 900mA ... from the +12V power rail. The -12V power rail is not used"
+  },
+  "ports": [
+    {
+      "id": "ch1AudioIn",
+      "label": "CH 1 audio input (audio input 1)",
+      "xMm": 280.357,
+      "yMm": 28.274,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "ch2AudioIn",
+      "label": "CH 2 audio input (audio input 2)",
+      "xMm": 280.372,
+      "yMm": 41.653,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "ch3AudioIn",
+      "label": "CH 3 audio input (audio input 3)",
+      "xMm": 280.372,
+      "yMm": 55.187,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "ch4AudioIn",
+      "label": "CH 4 audio input (audio input 4)",
+      "xMm": 280.372,
+      "yMm": 68.878,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out1L",
+      "label": "OUT 1 / L (maker overview: audio up-triangle 1)",
+      "xMm": 293.75,
+      "yMm": 28.144,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out2R",
+      "label": "OUT 2 / R (maker overview: audio up-triangle 2)",
+      "xMm": 293.75,
+      "yMm": 41.703,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3 audio output (maker overview: audio up-triangle 3)",
+      "xMm": 293.75,
+      "yMm": 55.263,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4 audio output (maker overview: audio up-triangle 4)",
+      "xMm": 293.75,
+      "yMm": 68.822,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvIn1",
+      "label": "CV input 1",
+      "xMm": 266.889,
+      "yMm": 28.289,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV input 2 (maker overview: CV down-triangle 2)",
+      "xMm": 266.946,
+      "yMm": 41.703,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvIn3",
+      "label": "CV input 3 (maker overview: CV down-triangle 3)",
+      "xMm": 266.946,
+      "yMm": 55.263,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvIn4",
+      "label": "CV input 4 (maker overview: CV down-triangle 4)",
+      "xMm": 266.946,
+      "yMm": 68.822,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV output 1",
+      "xMm": 293.832,
+      "yMm": 95.955,
+      "direction": "out",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV output 2 (maker overview: CV up-triangle 2)",
+      "xMm": 293.75,
+      "yMm": 109.501,
+      "direction": "out",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "gateIn1",
+      "label": "Gate/clock input 1 (maker overview: GATE down-triangle 1)",
+      "xMm": 280.506,
+      "yMm": 82.382,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "gateIn2",
+      "label": "Gate/clock input 2 (maker overview: GATE down-triangle 2)",
+      "xMm": 293.75,
+      "yMm": 82.382,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate/clock output",
+      "xMm": 266.889,
+      "yMm": 14.74,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI IN (TRS)",
+      "xMm": 280.349,
+      "yMm": 14.74,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT (TRS)",
+      "xMm": 293.839,
+      "yMm": 14.747,
+      "direction": "out",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "CH 1 Revolver / level",
+      "xMm": 27.921,
+      "yMm": 24.36,
+      "kind": "encoder",
+      "diameterMm": 19.2,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1Saturator",
+      "label": "CH 1 Saturator amount",
+      "xMm": 52.517,
+      "yMm": 26.252,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1Delay",
+      "label": "CH 1 Delay amount",
+      "xMm": 74.59,
+      "yMm": 20.576,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1DpdAmount",
+      "label": "CH 1 DPD amount",
+      "xMm": 96.664,
+      "yMm": 26.252,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1Reverb",
+      "label": "CH 1 Reverb amount",
+      "xMm": 118.738,
+      "yMm": 20.576,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1Filter",
+      "label": "CH 1 Filter amount",
+      "xMm": 140.496,
+      "yMm": 26.252,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Level",
+      "label": "CH 2 Revolver / level",
+      "xMm": 27.921,
+      "yMm": 51.794,
+      "kind": "encoder",
+      "diameterMm": 19.2,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Saturator",
+      "label": "CH 2 Saturator amount",
+      "xMm": 52.606,
+      "yMm": 54.056,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Delay",
+      "label": "CH 2 Delay amount",
+      "xMm": 74.586,
+      "yMm": 48.245,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2DpdAmount",
+      "label": "CH 2 DPD amount",
+      "xMm": 96.684,
+      "yMm": 53.989,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Reverb",
+      "label": "CH 2 Reverb amount",
+      "xMm": 118.739,
+      "yMm": 48.32,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Filter",
+      "label": "CH 2 Filter amount",
+      "xMm": 140.636,
+      "yMm": 54.086,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Level",
+      "label": "CH 3 Revolver / level",
+      "xMm": 27.921,
+      "yMm": 79.544,
+      "kind": "encoder",
+      "diameterMm": 19.2,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Saturator",
+      "label": "CH 3 Saturator amount",
+      "xMm": 52.584,
+      "yMm": 82.07,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Delay",
+      "label": "CH 3 Delay amount",
+      "xMm": 74.59,
+      "yMm": 76.39,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3DpdAmount",
+      "label": "CH 3 DPD amount",
+      "xMm": 96.664,
+      "yMm": 82.382,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Reverb",
+      "label": "CH 3 Reverb amount",
+      "xMm": 118.738,
+      "yMm": 76.39,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Filter",
+      "label": "CH 3 Filter amount",
+      "xMm": 140.629,
+      "yMm": 82.055,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Level",
+      "label": "CH 4 Revolver / level",
+      "xMm": 27.921,
+      "yMm": 106.663,
+      "kind": "encoder",
+      "diameterMm": 19.2,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Saturator",
+      "label": "CH 4 Saturator amount",
+      "xMm": 52.532,
+      "yMm": 109.973,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Delay",
+      "label": "CH 4 Delay amount",
+      "xMm": 74.59,
+      "yMm": 104.14,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4DpdAmount",
+      "label": "CH 4 DPD amount",
+      "xMm": 96.692,
+      "yMm": 109.965,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Reverb",
+      "label": "CH 4 Reverb amount",
+      "xMm": 118.738,
+      "yMm": 104.14,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Filter",
+      "label": "CH 4 Filter amount",
+      "xMm": 140.614,
+      "yMm": 109.958,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "reverbSize",
+      "label": "Reverb Size",
+      "xMm": 162.69,
+      "yMm": 82.048,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "reverbAmount",
+      "label": "Reverb Amount",
+      "xMm": 184.744,
+      "yMm": 76.274,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "reverbFilter",
+      "label": "Reverb Filter",
+      "xMm": 206.627,
+      "yMm": 82.055,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "delayTime",
+      "label": "Delay Time",
+      "xMm": 162.885,
+      "yMm": 109.816,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "delayFeedback",
+      "label": "Delay Feedback",
+      "xMm": 206.62,
+      "yMm": 109.683,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "delayOffset",
+      "label": "Delay Offset",
+      "xMm": 184.752,
+      "yMm": 103.871,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfo1Amount",
+      "label": "LFO 1 Amount",
+      "xMm": 228.905,
+      "yMm": 82.108,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfo1RateDestination",
+      "label": "LFO 1 Rate/Dest",
+      "xMm": 250.951,
+      "yMm": 82.048,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfo2Amount",
+      "label": "LFO 2 Amount",
+      "xMm": 228.79,
+      "yMm": 109.816,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfo2RateDestination",
+      "label": "LFO 2 Rate/Dest",
+      "xMm": 250.87,
+      "yMm": 109.653,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "xMm": 273.568,
+      "yMm": 109.816,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#3b3530",
+      "bodyColor": "#332e29",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "menuEncoder",
+      "label": "MENU navigation encoder",
+      "xMm": 239.723,
+      "yMm": 35.849,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#3b3530",
+      "bodyColor": "#5c4a42",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch1Trigger",
+      "label": "CH 1 Trigger button",
+      "xMm": 9,
+      "yMm": 23.414,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "ch2Trigger",
+      "label": "CH 2 Trigger button",
+      "xMm": 9,
+      "yMm": 51.163,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "ch3Trigger",
+      "label": "CH 3 Trigger button",
+      "xMm": 9.063,
+      "yMm": 79.035,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "ch4Trigger",
+      "label": "CH 4 Trigger button",
+      "xMm": 9,
+      "yMm": 106.978,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "ch1Pan",
+      "label": "PAN function button",
+      "xMm": 162.885,
+      "yMm": 14.584,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "compButton",
+      "label": "COMP function button",
+      "xMm": 184.643,
+      "yMm": 14.584,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "dpdButton",
+      "label": "DPD function button",
+      "xMm": 206.866,
+      "yMm": 14.673,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "fpdButton",
+      "label": "FDP function button",
+      "xMm": 228.92,
+      "yMm": 14.688,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "gainButton",
+      "label": "GAIN function button",
+      "xMm": 250.864,
+      "yMm": 14.584,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "offButton",
+      "label": "OFF button",
+      "xMm": 228.927,
+      "yMm": 55.44,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    },
+    {
+      "id": "shiftButton",
+      "label": "SHIFT button",
+      "xMm": 250.951,
+      "yMm": 55.448,
+      "kind": "button",
+      "diameterMm": 9.2,
+      "color": "#332e29",
+      "bezel": "#3b3530"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.enjoy-lab.com/godfather",
+      "label": "Manufacturer product page (60HP variant; control and patchbay specifications)"
+    },
+    {
+      "url": "https://www.enjoy-lab.com/gf-user-manual",
+      "label": "Manufacturer user manual RL 2.01 / GodFather Notebook (panel legend and function labels)"
+    },
+    {
+      "url": "https://www.enjoy-lab.com/_files/ugd/7513ab_c84e6294ea0d49bc84fe92d1d26feccd.pdf",
+      "label": "Maker manual, power: supply a minimum of 900mA ... from the +12V power rail. The -12V power rail is not used"
+    },
+    {
+      "url": "https://schneidersladen.de/en/enjoy-electronics-the-godfather",
+      "label": "Dealer page, depth: Depth | 36"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 156.4,
+      "y": 25,
+      "width": 56.6,
+      "height": 29.2
+    }
+  ]
+}

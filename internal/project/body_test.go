@@ -1,0 +1,45 @@
+package project
+
+import "testing"
+
+func TestTravelCaseSizeIsReadableFromBanksAndRows(t *testing.T) {
+	travel := func() Case {
+		return Case{Body: BodyTravel,
+			Banks: []Bank{{ID: "bank-upright"}},
+			Rows:  []Row{{ID: "a", BankID: "bank-upright", CapacityHP: 104}, {ID: "b", BankID: "bank-upright", CapacityHP: 104}}}
+	}
+	for name, valid := range map[string]func(*Case){
+		"upright only": func(*Case) {},
+		"with base": func(c *Case) {
+			c.Banks = append(c.Banks, Bank{ID: "bank-angled", TiltDeg: 45}, Bank{ID: "bank-flat", TiltDeg: 90})
+			c.Rows = append(c.Rows, Row{ID: "c", BankID: "bank-angled", CapacityHP: 104}, Row{ID: "d", BankID: "bank-flat", CapacityHP: 104})
+		},
+		"own case of any shape": func(c *Case) { c.Body, c.Rows[1].CapacityHP = "", 60 },
+	} {
+		c := travel()
+		valid(&c)
+		if err := validateBody(c); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+	for name, spoil := range map[string]func(*Case){
+		"unknown body":    func(c *Case) { c.Body = "suitcase" },
+		"uneven rows":     func(c *Case) { c.Rows[1].CapacityHP = 84 },
+		"too narrow":      func(c *Case) { c.Rows[0].CapacityHP, c.Rows[1].CapacityHP = 30, 30 },
+		"half a base":     func(c *Case) { c.Banks = append(c.Banks, Bank{ID: "bank-angled", TiltDeg: 45}) },
+		"leaning upright": func(c *Case) { c.Banks[0].TiltDeg = 10 },
+		"no upright row":  func(c *Case) { c.Rows = []Row{} },
+		"an unknown bank": func(c *Case) { c.Banks = append(c.Banks, Bank{ID: "bank-top"}) },
+		"seven upright rows": func(c *Case) {
+			for _, id := range []string{"c", "d", "e", "f", "g"} {
+				c.Rows = append(c.Rows, Row{ID: id, BankID: "bank-upright", CapacityHP: 104})
+			}
+		},
+	} {
+		c := travel()
+		spoil(&c)
+		if validateBody(c) == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+}

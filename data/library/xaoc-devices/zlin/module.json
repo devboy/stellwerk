@@ -1,0 +1,107 @@
+{
+  "id": "xaoc-devices/zlin",
+  "manufacturer": "Xaoc Devices",
+  "model": "Zlin",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Voltage-controlled crossfader that blends two signals, audio or CV, by knob or control voltage, with an additional input and output.",
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xaocdevices.com/manuals/xaoc_zlin_manual_A4.pdf",
+    "label": "Maker manual, power: +25mA 32mm (including cable 3hp protected bracket) -25mA"
+  },
+  "ports": [
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 7.56,
+      "yMm": 19.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 7.56,
+      "yMm": 33.12,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "input-a",
+      "label": "A",
+      "xMm": 7.62,
+      "yMm": 53.382,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "input-b",
+      "label": "B",
+      "xMm": 7.62,
+      "yMm": 96.937,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xfade-cv",
+      "label": "XFADE CV",
+      "xMm": 7.62,
+      "yMm": 109.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "crossfade",
+      "label": "Crossfade",
+      "xMm": 7.62,
+      "yMm": 74.9,
+      "kind": "fader",
+      "min": -5,
+      "max": 5,
+      "step": 0.01,
+      "diameterMm": 2.8,
+      "travelMm": 26.2,
+      "color": "#e0211c",
+      "capWidthMm": 3,
+      "capLengthMm": 3.6
+    },
+    {
+      "id": "aux-function",
+      "label": "AUX function",
+      "xMm": 3.56,
+      "yMm": 43.12,
+      "kind": "switch",
+      "options": [
+        "sum input",
+        "copy output",
+        "xfade CV output"
+      ],
+      "diameterMm": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xaocdevices.com/main/zlin",
+      "label": "Xaoc Devices manufacturer product page"
+    },
+    {
+      "url": "https://xaocdevices.com/manuals/xaoc_zlin_manual_A4.pdf",
+      "label": "Xaoc Devices Zlin operator's manual and panel diagram"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

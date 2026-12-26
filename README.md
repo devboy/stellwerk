@@ -1,0 +1,32 @@
+![Stellwerk](docs/header.svg)
+
+[![CI](https://github.com/devboy/stellwerk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devboy/stellwerk/actions/workflows/ci.yml)
+
+Plan and patch your eurorack case in 2D and 3D.
+
+**[Open Stellwerk in your browser](https://devboy.github.io/stellwerk/)**: what you do stays in that browser.
+
+![A case in 3D with patch cables, on a desk between two speakers](docs/screenshot.jpg)
+
+## Run it
+
+You need Go 1.24 or newer, Node 22.12 or newer and `make`.
+
+```sh
+npm --prefix web ci
+make run
+```
+
+Then open http://127.0.0.1:8123. What you change is saved in `.studio/`.
+
+## Add a module
+
+In the app, the library adds and edits modules of your own. To have one added for everybody, [open a "Module" issue](https://github.com/devboy/stellwerk/issues/new?template=module.yml); [CONTRIBUTING](CONTRIBUTING.md) says what an entry holds. Pull requests are closed for now, as it is early days.
+
+## Makers
+
+Names belong to their owners, we have no connection to them, and the drawings are our own. [For makers](MAKERS.md).
+
+## Licence
+
+[AGPL-3.0-or-later](LICENSE) for our code, drawings and module data; parts of others keep their own licences, listed in `licences.txt` of every build.

@@ -1,0 +1,276 @@
+{
+  "id": "shakmat/mod-medusa",
+  "manufacturer": "Shakmat",
+  "model": "Mod Medusa",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "Four-output LFO whose cycle lengths follow Euclidean and other rhythmic patterns synced to a clock, with adjustable wave shape, symmetry and clock division.",
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/mm/MM-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 55 mA @ +12V 30 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 5.49,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 15.41,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lengthCv",
+      "label": "LNGTH",
+      "xMm": 25.57,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "densityCv",
+      "label": "DNST",
+      "xMm": 35.49,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE",
+      "xMm": 45.57,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "symmetryCv",
+      "label": "SYM",
+      "xMm": 55.57,
+      "yMm": 99.18,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 5.49,
+      "yMm": 111.07,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aGate",
+      "label": "A GT",
+      "xMm": 15.41,
+      "yMm": 111.07,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 25.57,
+      "yMm": 111.07,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 35.49,
+      "yMm": 111.07,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 45.57,
+      "yMm": 111.07,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 55.57,
+      "yMm": 111.07,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 13.77,
+      "yMm": 14.84,
+      "kind": "button",
+      "diameterMm": 6.31,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "uni",
+      "label": "UNI",
+      "xMm": 8.28,
+      "yMm": 25.25,
+      "kind": "button",
+      "diameterMm": 6.31,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "peakSync",
+      "label": "P SYNC",
+      "xMm": 13.77,
+      "yMm": 36.07,
+      "kind": "button",
+      "diameterMm": 6.31,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "lengthPlus",
+      "label": "LENGTH+ / MENU",
+      "xMm": 46.89,
+      "yMm": 36.07,
+      "kind": "button",
+      "diameterMm": 6.31,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "shiftBack",
+      "label": "SHIFT <",
+      "xMm": 46.89,
+      "yMm": 14.84,
+      "kind": "button",
+      "diameterMm": 5.46,
+      "color": "#161618"
+    },
+    {
+      "id": "shiftForward",
+      "label": "SHIFT >",
+      "xMm": 52.21,
+      "yMm": 25.33,
+      "kind": "button",
+      "diameterMm": 5.46,
+      "color": "#161618"
+    },
+    {
+      "id": "table",
+      "label": "TABLE / DIV",
+      "xMm": 7.7,
+      "yMm": 46.07,
+      "kind": "button",
+      "diameterMm": 5.46,
+      "color": "#161618"
+    },
+    {
+      "id": "mode",
+      "label": "MODE / A GT",
+      "xMm": 52.87,
+      "yMm": 46.07,
+      "kind": "button",
+      "diameterMm": 5.46,
+      "color": "#161618"
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 30.08,
+      "yMm": 27.46,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "bodyColor": "#3b3c40",
+      "color": "#161618",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 30.16,
+      "yMm": 53.52,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 14.84,
+      "yMm": 77.62,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 46.31,
+      "yMm": 77.62,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/mod-medusa/",
+      "label": "Shakmat product page: name, width, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/mm/MM-User_Manual.pdf",
+      "label": "Shakmat user manual: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

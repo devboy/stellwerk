@@ -1,0 +1,23 @@
+.printed-steps { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 13mm; }
+  html { color-scheme: light !important; }
+  html, body { position: static !important; height: auto !important; overflow: visible !important; background: #fff !important; }
+  body:has(> .printed-steps) > :not(.printed-steps) { display: none !important; }
+  .printed-steps { display: block; color: #000; font: 9.5pt/1.3 'Stellwerk Sans', system-ui, sans-serif; }
+  .printed-steps h1 { margin: 0; font-size: 20pt; font-weight: 600; line-height: 1.1; }
+  .printed-steps header p { margin: 1.5mm 0 0; white-space: pre-wrap; }
+  .printed-steps h2 { margin: 7mm 0 1.5mm; font-size: 11pt; font-weight: 600; break-after: avoid; }
+  .printed-steps table { width: 100%; border-collapse: collapse; }
+  .printed-steps thead { display: table-header-group; }
+  .printed-steps tr { break-inside: avoid; }
+  .printed-steps :is(td, th) { padding: 1.4mm 2.5mm 1.4mm 0; border-bottom: .2mm solid #999; text-align: left; vertical-align: top; }
+  .printed-steps th { font-size: 8pt; font-weight: 500; }
+  .printed-steps small { display: block; font-size: 8pt; color: #444; }
+  .printed-steps__number { width: 6mm; font-variant-numeric: tabular-nums; }
+  .printed-steps__box { width: 6mm; }
+  .printed-steps__box::before { content: ''; display: block; width: 3.4mm; height: 3.4mm; border: .3mm solid #000; }
+  .printed-steps__colour { white-space: nowrap; }
+  .printed-steps i { display: inline-block; width: 5mm; margin-right: 1.5mm; border-top: 1.2mm solid; vertical-align: middle; }
+}

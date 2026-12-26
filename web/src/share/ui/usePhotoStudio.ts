@@ -1,0 +1,40 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Project } from '../../generated/contracts.ts';
+import type { Workbench } from '../../workbench/api.ts';
+import { openPhotoStudio, type PhotoStudio } from '../studio/photoStudio.ts';
+
+function has3D(): boolean {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return !!gl;
+}
+
+/** Borrows the rack for as long as a component is shown. Null while it is not there yet. Closes the sheet where there is no 3D to photograph. */
+export function usePhotoStudio(workbench: Workbench, project: Project): PhotoStudio | null {
+  const [studio, setStudio] = useState<PhotoStudio | null>(null),
+    now = useRef(workbench);
+  now.current = workbench;
+  useEffect(() => {
+    if (!now.current.scene3D() && !has3D()) {
+      now.current.openSheet(null);
+      now.current.notify({ text: 'Pictures of the rack need 3D, which this browser does not offer.', tone: 'problem' });
+      return;
+    }
+    const leaving = new AbortController();
+    let opened: PhotoStudio | null = null;
+    void openPhotoStudio(() => now.current.scene3D(), project, leaving.signal).then(next => {
+      if (leaving.signal.aborted) {
+        next?.close();
+        return;
+      }
+      opened = next;
+      setStudio(next);
+    });
+    return () => {
+      leaving.abort();
+      opened?.close();
+    };
+    // The picture shows the rack as it was when the camera came out, whatever is saved meanwhile.
+  }, []);
+  return studio;
+}

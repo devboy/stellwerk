@@ -1,0 +1,195 @@
+{
+  "id": "erica-synths/black-wavetable-vco",
+  "manufacturer": "Erica Synths",
+  "model": "Black Wavetable VCO",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Digital wavetable oscillator with 1V/octave tracking, voltage controlled wave scanning and bank selection, a bitcrusher, a suboscillator output and an integrated VCA.",
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/504/file_id/68/",
+    "label": "Maker manual, power: Power consumption +48mA, -12mA"
+  },
+  "ports": [
+    {
+      "id": "voct",
+      "label": "1V/OCT",
+      "xMm": 8.45,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9
+    },
+    {
+      "id": "wavecv",
+      "label": "WAVE CV (IN)",
+      "xMm": 19.45,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9
+    },
+    {
+      "id": "cvin",
+      "label": "CV IN",
+      "xMm": 30.6,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9
+    },
+    {
+      "id": "subout",
+      "label": "SUB OUT",
+      "xMm": 41.8,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 53.05,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 30.55,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 27,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "bank",
+      "label": "BANK",
+      "xMm": 9.15,
+      "yMm": 37,
+      "kind": "button",
+      "diameterMm": 8.8,
+      "color": "#1c1d20"
+    },
+    {
+      "id": "range",
+      "label": "COARSE / FINE",
+      "xMm": 52.5,
+      "yMm": 37.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FINE",
+        "COARSE"
+      ],
+      "default": "COARSE",
+      "diameterMm": 7
+    },
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 13.5,
+      "yMm": 60.6,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "bitcrush",
+      "label": "BITCHRUSH",
+      "xMm": 48.2,
+      "yMm": 60.6,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "wavecvlevel",
+      "label": "WAVE CV",
+      "xMm": 13.6,
+      "yMm": 86.9,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "cvlevel",
+      "label": "CV LEVEL",
+      "xMm": 48.2,
+      "yMm": 86.9,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted"
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 30.65,
+      "yMm": 86.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "default": "2",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-wavetable-vco-43/",
+      "label": "Erica Synths Black Wavetable VCO product page"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/504/file_id/68/",
+      "label": "Erica Synths Black Wavetable VCO manual: HP, depth, jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.1,
+      "y": 2.7
+    },
+    {
+      "x": 7.1,
+      "y": 125.6
+    },
+    {
+      "x": 54.5,
+      "y": 2.7
+    },
+    {
+      "x": 54.6,
+      "y": 125.8
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "eowave/portail",
+  "manufacturer": "Eowave",
+  "model": "Portail",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "Converts MIDI from TRS or USB-C into eight control voltage and eight velocity-capable gate outputs, configurable from a phone, tablet or computer.",
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/portail",
+    "label": "Maker page, power: 110 mA +12V, 20 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "midi-in",
+      "label": "Midi IN",
+      "xMm": 18.85,
+      "yMm": 25,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 6.25,
+      "yMm": 40.15,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 19,
+      "yMm": 40.15,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 6.25,
+      "yMm": 50.35,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 19,
+      "yMm": 50.35,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 6.25,
+      "yMm": 60.45,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 19,
+      "yMm": 60.45,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 6.25,
+      "yMm": 70.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 19,
+      "yMm": 70.55,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 6.25,
+      "yMm": 80.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 19,
+      "yMm": 80.55,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 6.25,
+      "yMm": 90.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 19,
+      "yMm": 90.55,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 6.25,
+      "yMm": 100.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 19,
+      "yMm": 100.5,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "xMm": 6.25,
+      "yMm": 110.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 19,
+      "yMm": 110.55,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#e9eaec"
+    }
+  ],
+  "controls": [
+    {
+      "id": "select",
+      "label": "Select",
+      "xMm": 5.45,
+      "yMm": 13.45,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#2a2b2e"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 19.4,
+      "yMm": 13.45,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#2a2b2e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/portail",
+      "label": "Eowave product page: identity, HP, functions, current draw, front image"
+    },
+    {
+      "url": "https://drive.google.com/file/d/1f-CBGsoNcTpe_blxI6dH2XDuSmyQyvuR/view?usp=drive_link",
+      "label": "Portail manual V0.9: MIDI input, output ranges and directions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-portail-midi-cv-interface",
+      "label": "Dealer page, depth: Depth 34"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.05
+    },
+    {
+      "x": 17.9,
+      "y": 125.5
+    }
+  ]
+}

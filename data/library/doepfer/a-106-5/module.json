@@ -1,0 +1,156 @@
+{
+  "id": "doepfer/a-106-5",
+  "manufacturer": "Doepfer",
+  "model": "A-106-5",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Voltage-controlled 12 dB multimode filter in the SEM style, sweeping from low-pass through notch to high-pass, with a separate band-pass output.",
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1065.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1-in",
+      "label": "CV1 In",
+      "xMm": 6.94,
+      "yMm": 23.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.4
+    },
+    {
+      "id": "cv2-in",
+      "label": "CV2 In",
+      "xMm": 6.94,
+      "yMm": 43.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.4
+    },
+    {
+      "id": "audio-in",
+      "label": "Audio In",
+      "xMm": 6.9,
+      "yMm": 64.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 10.4
+    },
+    {
+      "id": "bp-out",
+      "label": "BP Out",
+      "xMm": 6.94,
+      "yMm": 84.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.4
+    },
+    {
+      "id": "lp-hp-out",
+      "label": "LP/HP Out",
+      "xMm": 7.05,
+      "yMm": 105.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "xMm": 27.42,
+      "yMm": 23.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 27.38,
+      "yMm": 43.75,
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 14.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "lev",
+      "label": "Lev.",
+      "xMm": 27.33,
+      "yMm": 64.25,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "xMm": 27.38,
+      "yMm": 84.56,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 27.33,
+      "yMm": 105,
+      "kind": "knob",
+      "diameterMm": 14.6,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1065.htm",
+      "label": "Doepfer A-106-5 product page (inputs, outputs, controls, 8 HP, depth 55 mm)"
+    },
+    {
+      "url": "https://www.thomann.de/de/doepfer_a1065_sem_filter.htm",
+      "label": "Thomann listing (front panel photo)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

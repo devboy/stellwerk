@@ -1,0 +1,294 @@
+{
+  "id": "weston-precision-audio/se1-shaped-vc-envelope",
+  "manufacturer": "Weston Precision Audio",
+  "model": "SE1 Shaped VC Envelope",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog ADSR envelope generator with selectable logarithmic, linear or exponential stage curves, looping and gate outputs for the individual stages.",
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/se1manual.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 70mA / 35mA"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "Envelope CV (A)",
+      "xMm": 7.8,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "cvD",
+      "label": "Envelope CV (D)",
+      "xMm": 18.95,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "cvS",
+      "label": "Envelope CV (S)",
+      "xMm": 29.8,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "cvR",
+      "label": "Envelope CV (R)",
+      "xMm": 40.7,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "gate",
+      "label": "Gate/Trig",
+      "xMm": 52.85,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "high above 2 V"
+    },
+    {
+      "id": "susEnv",
+      "label": "Sustain Env In",
+      "xMm": 29.8,
+      "yMm": 31.8,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-5 V"
+    },
+    {
+      "id": "gateA",
+      "label": "State Gate (A)",
+      "xMm": 8.15,
+      "yMm": 94,
+      "direction": "out",
+      "signal": "gate"
+    },
+    {
+      "id": "gateD",
+      "label": "State Gate (D)",
+      "xMm": 19,
+      "yMm": 94,
+      "direction": "out",
+      "signal": "gate"
+    },
+    {
+      "id": "gateS",
+      "label": "State Gate (S)",
+      "xMm": 29.9,
+      "yMm": 94,
+      "direction": "out",
+      "signal": "gate"
+    },
+    {
+      "id": "gateR",
+      "label": "State Gate (R)",
+      "xMm": 40.75,
+      "yMm": 94,
+      "direction": "out",
+      "signal": "gate"
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 53.1,
+      "yMm": 94,
+      "direction": "out",
+      "signal": "trigger"
+    },
+    {
+      "id": "levelCv",
+      "label": "Level CV",
+      "xMm": 8.05,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-5 V"
+    },
+    {
+      "id": "outInv",
+      "label": "Inverted Out",
+      "xMm": 40.8,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "5 V or 8 V peak"
+    },
+    {
+      "id": "out",
+      "label": "Envelope Out",
+      "xMm": 53.1,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "5 V or 8 V peak"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attackShape",
+      "label": "Attack Shape",
+      "xMm": 7.95,
+      "yMm": 32,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Log",
+        "Lin",
+        "Exp"
+      ],
+      "default": "Lin",
+      "diameterMm": 4.09,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "decayShape",
+      "label": "Decay Shape",
+      "xMm": 18.75,
+      "yMm": 32,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Exp",
+        "Lin",
+        "Log"
+      ],
+      "default": "Lin",
+      "diameterMm": 4.09,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "releaseShape",
+      "label": "Release Shape",
+      "xMm": 40.65,
+      "yMm": 32,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Exp",
+        "Lin",
+        "Log"
+      ],
+      "default": "Lin",
+      "diameterMm": 4.09,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "gateTrig",
+      "label": "Gate / Trig",
+      "xMm": 52.9,
+      "yMm": 32.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig",
+        "Gate"
+      ],
+      "default": "Trig",
+      "diameterMm": 4.09,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "manual",
+      "label": "Manual Trigger",
+      "xMm": 53,
+      "yMm": 44.6,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#222325"
+    },
+    {
+      "id": "attack",
+      "label": "A",
+      "xMm": 7.95,
+      "yMm": 64.4,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.22,
+      "travelMm": 27,
+      "capWidthMm": 2.56,
+      "color": "#2b2d2f",
+      "capLengthMm": 4.77,
+      "markColor": "#d9d321"
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "xMm": 18.7,
+      "yMm": 64.4,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.22,
+      "travelMm": 27,
+      "capWidthMm": 2.56,
+      "color": "#2b2d2f",
+      "capLengthMm": 4.77,
+      "markColor": "#d9d321"
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "xMm": 29.6,
+      "yMm": 64.4,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.22,
+      "travelMm": 27,
+      "capWidthMm": 2.56,
+      "color": "#2b2d2f",
+      "capLengthMm": 4.77,
+      "markColor": "#d9d321"
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "xMm": 40.55,
+      "yMm": 64.4,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.22,
+      "travelMm": 27,
+      "capWidthMm": 2.56,
+      "color": "#2b2d2f",
+      "capLengthMm": 4.77,
+      "markColor": "#d9d321"
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "xMm": 51.6,
+      "yMm": 75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 4.09,
+      "color": "#c4c6c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/se1.html",
+      "label": "Weston Precision Audio product page: name, HP, depth, features"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/se1manual.pdf",
+      "label": "SE1 user manual rev 01: controls, switch behaviour, jacks, signals, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

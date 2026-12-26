@@ -1,0 +1,51 @@
+{
+  "id": "tiptop-audio/uzeus",
+  "manufacturer": "Tiptop Audio",
+  "model": "uZeus",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Small rack power unit with flexible busboard cables, feeding a system with +12 V, -12 V and +5 V from an external adapter.",
+  "ports": [],
+  "controls": [
+    {
+      "id": "power",
+      "label": "Power ON / OFF",
+      "xMm": 15.977,
+      "yMm": 66.577,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "diameterMm": 6.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/uzeus/",
+      "label": "Tiptop Audio product page (4 HP, current ratings)"
+    },
+    {
+      "url": "https://www.tiptopaudio.com/manuals/Tiptop_Audio_uzeuswfbb.pdf",
+      "label": "Tiptop Audio user guide (power switch, three indicator lights, DC inlet)"
+    },
+    {
+      "url": "https://schneidersladen.de/en/tiptop-audio-uzeus-modul-mit-flying-bus-boards-black",
+      "label": "SchneidersLaden dealer photo of the black panel (positions measured from it)"
+    },
+    {
+      "url": "https://www.thomann.co.uk/tiptop_audio_uzeus.htm",
+      "label": "Thomann dealer listing (36 mm depth)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

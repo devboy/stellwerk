@@ -1,0 +1,417 @@
+{
+  "id": "make-noise/maths",
+  "manufacturer": "Make Noise",
+  "model": "MATHS",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Two voltage-controlled slope generators usable as envelope, LFO or slew limiter, plus a mixer with attenuverters and sum, OR and inverted outputs.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/maths/maths-manual.pdf",
+    "label": "Maker manual, power: requiring 60mA of +12VDC and 50mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "ch1Signal",
+      "label": "Signal In 1",
+      "xMm": 7.78,
+      "yMm": 15.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1Trig",
+      "label": "Trig 1",
+      "xMm": 19.08,
+      "yMm": 15.62,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch2Signal",
+      "label": "Signal In 2",
+      "xMm": 35.72,
+      "yMm": 15.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch3Signal",
+      "label": "Signal In 3",
+      "xMm": 65.78,
+      "yMm": 15.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4Trig",
+      "label": "Trig 4",
+      "xMm": 82.97,
+      "yMm": 15.48,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4Signal",
+      "label": "Signal In 4",
+      "xMm": 94.43,
+      "yMm": 15.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1RiseCv",
+      "label": "Rise CV 1",
+      "xMm": 7.53,
+      "yMm": 50.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4RiseCv",
+      "label": "Rise CV 4",
+      "xMm": 94.62,
+      "yMm": 50.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1BothCv",
+      "label": "Both CV 1",
+      "xMm": 9.82,
+      "yMm": 61.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4BothCv",
+      "label": "Both CV 4",
+      "xMm": 91.97,
+      "yMm": 61.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1FallCv",
+      "label": "Fall CV 1",
+      "xMm": 7.38,
+      "yMm": 74.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4FallCv",
+      "label": "Fall CV 4",
+      "xMm": 94.62,
+      "yMm": 73.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1CycleIn",
+      "label": "Cycle In 1",
+      "xMm": 10.52,
+      "yMm": 86.07,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4CycleIn",
+      "label": "Cycle In 4",
+      "xMm": 91.78,
+      "yMm": 86.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 33.17,
+      "yMm": 101.43,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 45.22,
+      "yMm": 101.43,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 56.78,
+      "yMm": 101.38,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 68.62,
+      "yMm": 101.43,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "eor",
+      "label": "EOR",
+      "xMm": 7.12,
+      "yMm": 113.57,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch1Unity",
+      "label": "Unity Out 1",
+      "xMm": 19.67,
+      "yMm": 113.38,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "or",
+      "label": "OR",
+      "xMm": 38.92,
+      "yMm": 113.78,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sum",
+      "label": "SUM",
+      "xMm": 51.03,
+      "yMm": 113.82,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "inv",
+      "label": "INV",
+      "xMm": 62.62,
+      "yMm": 113.12,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4Unity",
+      "label": "Unity Out 4",
+      "xMm": 82.47,
+      "yMm": 113.47,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 94.57,
+      "yMm": 113.72,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Att",
+      "label": "Attenuverter 1",
+      "xMm": 50.72,
+      "yMm": 21.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch2Att",
+      "label": "Attenuverter 2",
+      "xMm": 50.53,
+      "yMm": 42.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch3Att",
+      "label": "Attenuverter 3",
+      "xMm": 50.72,
+      "yMm": 61.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch4Att",
+      "label": "Attenuverter 4",
+      "xMm": 51.17,
+      "yMm": 81.12,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch1Rise",
+      "label": "Rise 1",
+      "xMm": 29.02,
+      "yMm": 32.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch4Rise",
+      "label": "Rise 4",
+      "xMm": 72.03,
+      "yMm": 32.53,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch1Fall",
+      "label": "Fall 1",
+      "xMm": 28.98,
+      "yMm": 54.92,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch4Fall",
+      "label": "Fall 4",
+      "xMm": 72.72,
+      "yMm": 55.33,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch1Response",
+      "label": "Vari-Response 1",
+      "xMm": 29.33,
+      "yMm": 80.47,
+      "kind": "knob",
+      "default": 8.5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch4Response",
+      "label": "Vari-Response 4",
+      "xMm": 72.57,
+      "yMm": 79.72,
+      "kind": "knob",
+      "default": 8.5,
+      "diameterMm": 11.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch1Cycle",
+      "label": "Cycle 1",
+      "xMm": 10.27,
+      "yMm": 31.52,
+      "kind": "button",
+      "diameterMm": 11.2,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "ch4Cycle",
+      "label": "Cycle 4",
+      "xMm": 91.93,
+      "yMm": 31.83,
+      "kind": "button",
+      "diameterMm": 11.2,
+      "color": "#1c1c1f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/maths/",
+      "label": "Make Noise product page: HP, depth, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/maths/maths-manual.pdf",
+      "label": "Make Noise manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

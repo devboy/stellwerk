@@ -1,0 +1,199 @@
+{
+  "id": "noise-engineering/zularic-repetitor",
+  "manufacturer": "Noise Engineering",
+  "model": "Zularic Repetitor",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Rhythm generator with four gate outputs, based on African and other traditional patterns; three parts can be shifted against the main one by CV.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/zularic-repetitor/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 50 mA -12 V : 5 mA"
+  },
+  "ports": [
+    {
+      "id": "motherCv",
+      "label": "Mother CV",
+      "xMm": 32.8,
+      "yMm": 17.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child1Cv",
+      "label": "Child 1 CV",
+      "xMm": 30.4,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child2Cv",
+      "label": "Child 2 CV",
+      "xMm": 33.1,
+      "yMm": 41.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child3Cv",
+      "label": "Child 3 CV",
+      "xMm": 30.6,
+      "yMm": 52.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "motherOut",
+      "label": "Mother Out",
+      "xMm": 33.4,
+      "yMm": 65.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child1Out",
+      "label": "Child 1 Out",
+      "xMm": 33.2,
+      "yMm": 80.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child2Out",
+      "label": "Child 2 Out",
+      "xMm": 33.1,
+      "yMm": 95,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "child3Out",
+      "label": "Child 3 Out",
+      "xMm": 33.1,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "measure",
+      "label": "Measure",
+      "xMm": 5.9,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "beat",
+      "label": "Beat",
+      "xMm": 5.9,
+      "yMm": 110.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "mother",
+      "label": "Mother",
+      "xMm": 11.4,
+      "yMm": 16.9,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "child1",
+      "label": "Child 1",
+      "xMm": 11.4,
+      "yMm": 38,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "child2",
+      "label": "Child 2",
+      "xMm": 11.4,
+      "yMm": 58.9,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "child3",
+      "label": "Child 3",
+      "xMm": 11.3,
+      "yMm": 80,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 17.4,
+      "yMm": 96.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#17181b"
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "xMm": 20.5,
+      "yMm": 109.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Old",
+        "New"
+      ],
+      "default": "New",
+      "diameterMm": 6.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/zularic-repetitor/",
+      "label": "Noise Engineering product page: identity, width, black panel"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/zularic-repetitor/",
+      "label": "Noise Engineering manual: names, functions, signals, HP and depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

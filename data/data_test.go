@@ -1,0 +1,109 @@
+package data
+
+import (
+	"bytes"
+	"encoding/json"
+	"io/fs"
+	"testing"
+
+	"github.com/devboy/stellwerk/internal/project"
+)
+
+func TestShippedDataIsValid(t *testing.T) {
+	demo, err := Demo()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := project.Validate(demo); err != nil {
+		t.Fatal(err)
+	}
+	if warnings := project.PlacementIssues(demo); len(warnings) != 0 || len(demo.Patch.Connections) == 0 {
+		t.Fatal("the demonstration rack needs cables and no warnings", warnings)
+	}
+	modules := map[string]project.Definition{}
+	for _, module := range demo.Definitions {
+		modules[module.ID] = module
+		if module.StandIn {
+			t.Errorf("the demonstration rack uses %s, which the library does not have", module.ID)
+		}
+		if module.PanelAsset != nil {
+			t.Errorf("%s ships a photograph", module.ID)
+		}
+	}
+
+	limits := demo.Case.Limits
+	if limits == nil || limits.SupplyMa == nil {
+		t.Fatal("the case of the demonstration rack says nothing about its supplies")
+	}
+	placed := map[string]project.Definition{}
+	var draw [3]float64
+	for _, instance := range demo.Instances {
+		module := modules[instance.DefinitionID]
+		placed[instance.ID] = module
+		if module.DepthMM > limits.ModuleDepthMM {
+			t.Errorf("%s is too deep for the case", module.ID)
+		}
+		if module.Power == nil {
+			t.Errorf("%s does not say what it draws", module.ID)
+			continue
+		}
+		for rail, ma := range []*float64{module.Power.Plus12Ma, module.Power.Minus12Ma, module.Power.Plus5Ma} {
+			if ma != nil {
+				draw[rail] += *ma
+			}
+		}
+	}
+	for rail, ma := range []*float64{limits.SupplyMa.Plus12Ma, limits.SupplyMa.Minus12Ma, limits.SupplyMa.Plus5Ma} {
+		if ma == nil || draw[rail] > *ma {
+			t.Errorf("rail %d of the case cannot give %g mA", rail, draw[rail])
+		}
+	}
+
+	tagged := map[string]bool{}
+	for _, tag := range demo.Patch.Paths {
+		for _, cable := range tag.ConnectionIDs {
+			tagged[cable] = true
+		}
+	}
+	direction := func(end project.Endpoint) project.PortDirection {
+		for _, port := range placed[end.InstanceID].Ports {
+			if port.ID == end.PortID {
+				return port.Direction
+			}
+		}
+		return ""
+	}
+	for _, cable := range demo.Patch.Connections {
+		if direction(cable.From) != "out" || direction(cable.To) != "in" {
+			t.Errorf("cable %s does not go from an output to an input", cable.ID)
+		}
+		if !tagged[cable.ID] {
+			t.Errorf("cable %s has no tag", cable.ID)
+		}
+	}
+	cases, err := fs.Glob(files, "library/cases/*/*/case.json")
+	if err != nil || len(cases) == 0 {
+		t.Fatal("no cases", err)
+	}
+	for _, name := range cases {
+		content, err := files.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var entry project.Case
+		decoder := json.NewDecoder(bytes.NewReader(content))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&entry); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		// A travel case has no size of its own.
+		if entry.Body == project.BodyTravel && entry.Rows == nil {
+			continue
+		}
+		rack := project.Blank()
+		rack.Case = entry
+		if _, err := project.Validate(rack); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}

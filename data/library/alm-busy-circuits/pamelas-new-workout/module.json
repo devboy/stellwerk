@@ -1,0 +1,172 @@
+{
+  "id": "alm-busy-circuits/pamelas-new-workout",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pamela's NEW Workout",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Clock source and modulator with eight outputs, each with its own clock divider or multiplier, waveform, LFO or envelope shape, Euclidean rhythm and swing.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0.5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm017-manual.pdf",
+    "label": "Maker manual, power: Supply: +12V 50mA Max / -12v 0.5mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 5.2,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 15.5,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 25.5,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 35.872,
+      "yMm": 91.503,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 5.2,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 15.157,
+      "yMm": 108.554,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 25.5,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 35.7,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clockIn",
+      "label": "Clock In",
+      "xMm": 5.2,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "runIn",
+      "label": "Run / Reset In",
+      "xMm": 15.5,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvIn1",
+      "label": "CV In 1",
+      "xMm": 25.6,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV In 2",
+      "xMm": 35.8,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Program encoder",
+      "xMm": 31.12,
+      "yMm": 52.12,
+      "kind": "encoder",
+      "diameterMm": 15.8,
+      "color": "#0a5a88",
+      "bodyColor": "#141418",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "startStop",
+      "label": "Start / Stop",
+      "xMm": 31.06,
+      "yMm": 68.69,
+      "kind": "button",
+      "diameterMm": 10.2,
+      "color": "#fbc30c",
+      "bezel": "#141418"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm017",
+      "label": "Manufacturer description, specifications and downloadable manual"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm017-manual.pdf",
+      "label": "Manufacturer user manual including panel layout and jack labels"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 7.4,
+      "y": 31.7,
+      "width": 25.5,
+      "height": 7.8
+    }
+  ]
+}

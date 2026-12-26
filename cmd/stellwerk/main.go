@@ -1,0 +1,130 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"time"
+
+	shipped "github.com/devboy/stellwerk/data"
+	"github.com/devboy/stellwerk/internal/app"
+	"github.com/devboy/stellwerk/internal/filestore"
+	"github.com/devboy/stellwerk/internal/httpapi"
+	"github.com/devboy/stellwerk/internal/panelasset"
+	"github.com/devboy/stellwerk/internal/project"
+	"github.com/devboy/stellwerk/internal/share"
+	"github.com/devboy/stellwerk/internal/webp"
+)
+
+const defaultData = "stellwerk-project.json"
+
+func main() {
+	addr := flag.String("addr", "127.0.0.1:8000", "HTTP listen address (loopback only)")
+	data := flag.String("data", defaultData, "durable project snapshot file")
+	seed := flag.String("seed", "", "optional JSON or YAML project to start a new data file with, instead of the demonstration rack")
+	web := flag.String("web", "", "optional built web directory to serve")
+	assetsDir := flag.String("panel-assets-dir", "", "optional directory for imported panel images")
+	cacheDir := flag.String("cache-dir", "", "optional directory for regenerable files; defaults to the user cache")
+	flag.Parse()
+
+	if !loopbackListenAddress(*addr) {
+		log.Fatal("HTTP listen address must be a loopback address")
+	}
+	if *seed == "" {
+		if err := filestore.Start(*data, shipped.Demo); err != nil {
+			log.Fatal(err)
+		}
+	}
+	rack, err := filestore.OpenProject(*data, *seed)
+	if err != nil {
+		log.Fatal(err)
+	}
+	dataPath, err := filepath.Abs(*data)
+	if err != nil {
+		log.Fatal(err)
+	}
+	assetPath := *assetsDir
+	if assetPath == "" {
+		assetPath = filepath.Join(filepath.Dir(dataPath), "panel-assets")
+	}
+	store, err := panelasset.NewStore(assetPath)
+	if err != nil {
+		log.Fatal(err)
+	}
+	webRoot, err := webDirectory(*web)
+	if err != nil {
+		log.Fatal(err)
+	}
+	builtin := func(name string) ([]byte, error) { return readBuiltinPanelAsset(webRoot, name) }
+	displays := newDisplays(*cacheDir, store, builtin)
+	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
+	published, err := shipped.Library()
+	if err != nil {
+		log.Fatal(err)
+	}
+	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: pictures{store, builtin}, Pages: pages, Published: published})
+	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
+	log.Printf("Stellwerk listening on http://%s", *addr)
+	// Only a slow header is cut off: a film or a page of many megabytes may take its time.
+	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(server.ListenAndServe())
+}
+
+// webDirectory resolves the built frontend to serve; "" serves none.
+func webDirectory(path string) (string, error) {
+	if path == "" {
+		return "", nil
+	}
+	root, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	root, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		return "", err
+	}
+	if stat, err := os.Stat(root); err != nil || !stat.IsDir() {
+		return "", fmt.Errorf("web directory is unavailable: %s", root)
+	}
+	return root, nil
+}
+
+// newDisplays makes the small panel pictures and begins with those of the uploads.
+func newDisplays(cacheDir string, store *panelasset.Store, builtin func(string) ([]byte, error)) *panelasset.Displays {
+	if cacheDir == "" {
+		userCache, err := os.UserCacheDir()
+		if err != nil {
+			userCache = os.TempDir()
+		}
+		cacheDir = filepath.Join(userCache, "stellwerk")
+	}
+	encode := webp.Find()
+	if encode == nil {
+		log.Print("cwebp is not installed: small panel pictures stay PNG and are several times larger")
+	}
+	displays := panelasset.NewDisplays(filepath.Join(cacheDir, "panel-display"), encode, pictures{store, builtin}.Read)
+	if paths, err := store.Paths(); err == nil {
+		go displays.Prepare(paths)
+	}
+	return displays
+}
+
+// newAPI serves the contract over the files of the data folder, which add the rack and its versions to the ports.
+func newAPI(dataDir string, rack *project.Service, ports app.Ports) http.Handler {
+	versions := filestore.OpenPlanning(filepath.Join(dataDir, "planning"), rack)
+	ports.Versions = versions
+	ports.Rack = func(id string) (app.Rack, error) {
+		if id == "" {
+			return versions.Rack(), nil
+		}
+		document, err := versions.Document(id)
+		if err != nil {
+			return nil, err
+		}
+		return document, nil
+	}
+	return httpapi.New(app.New(ports))
+}

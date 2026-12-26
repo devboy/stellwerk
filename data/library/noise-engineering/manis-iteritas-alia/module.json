@@ -1,0 +1,268 @@
+{
+  "id": "noise-engineering/manis-iteritas-alia",
+  "manufacturer": "Noise Engineering",
+  "model": "Manis Iteritas Alia",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Digital synth voice with sawtooth oscillators, modulation and distortion for gritty bass, lead, drum and drone sounds; firmware is swappable.",
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/manis-iteritas-alia/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 105 mA -12 V : 10 mA 5 V : 0 mA"
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "Pitch CV",
+      "xMm": 5.1,
+      "yMm": 83.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "envelopeCv",
+      "label": "Envelope CV",
+      "xMm": 18.4,
+      "yMm": 83.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "slmCv",
+      "label": "S/L/M CV",
+      "xMm": 31.7,
+      "yMm": 83.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "batCv",
+      "label": "B/A/T CV",
+      "xMm": 45.2,
+      "yMm": 83.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "bashCv",
+      "label": "Bash CV",
+      "xMm": 5.2,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "lpfCv",
+      "label": "LPF CV",
+      "xMm": 18.4,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "sawModCv",
+      "label": "Saw Mod CV",
+      "xMm": 31.7,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "envOut",
+      "label": "Env Out",
+      "xMm": 45.1,
+      "yMm": 98.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "deepCv",
+      "label": "Deep CV",
+      "xMm": 5.2,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "smashCv",
+      "label": "Smash CV",
+      "xMm": 18.4,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 31.7,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 45.1,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 8.5,
+      "yMm": 19.3,
+      "kind": "encoder",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "envelope",
+      "label": "Envelope",
+      "xMm": 42.6,
+      "yMm": 19.1,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 25.6,
+      "yMm": 29.9,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "bash",
+      "label": "Bash",
+      "xMm": 8.4,
+      "yMm": 40.8,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "sawMod",
+      "label": "Saw Mod",
+      "xMm": 42.6,
+      "yMm": 40.8,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "smash",
+      "label": "Smash",
+      "xMm": 25.4,
+      "yMm": 51.9,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "profundity",
+      "label": "Profundity",
+      "xMm": 8.4,
+      "yMm": 64.4,
+      "kind": "knob",
+      "diameterMm": 11.1,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "slm",
+      "label": "Skin/Liquid/Metal",
+      "xMm": 42.8,
+      "yMm": 58.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Skin",
+        "Liquid",
+        "Metal"
+      ],
+      "default": "Liquid",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "bat",
+      "label": "Bass/Alto/Treble",
+      "xMm": 42.7,
+      "yMm": 68,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Bass",
+        "Alto",
+        "Treble"
+      ],
+      "default": "Alto",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "hit",
+      "label": "Hit",
+      "xMm": 24.3,
+      "yMm": 70.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/manis-iteritas-alia/",
+      "label": "Noise Engineering product page: identity, width, black panel"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/manis-iteritas-alia/",
+      "label": "Noise Engineering manual: names, functions, signals, HP and depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

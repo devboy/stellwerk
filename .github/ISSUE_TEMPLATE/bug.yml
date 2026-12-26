@@ -1,0 +1,25 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for looking closely. Pull requests are closed for now, as it is early days, so an issue is the way to get something fixed.
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got instead.
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Where
+      options: [The page in the browser, Run on my own computer]
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Browser and system
+      placeholder: Firefox on Linux
+  - type: textarea
+    attributes:
+      label: Pictures or files
+      description: Only ones that everyone may see; this page is public. A file with your racks holds your notes.

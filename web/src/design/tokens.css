@@ -1,0 +1,68 @@
+@font-face { font-family: 'Stellwerk Sans'; src: url('./fonts/StellwerkSans.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+
+/*
+ * The interface is made of light and has no colour of its own: whatever is lit matters now, and the only colours on
+ * screen are the ones of cables and panels. The exceptions are a warning, a refusal and the lamp of the logo.
+ */
+:root {
+  /* Light, from full to faint. Text uses the first three; all of them are readable on every shade below. */
+  --light: #fbfaf6;
+  --light-2: #cfcec9;
+  --light-3: #a4a39f;
+  --hairline: rgb(251 250 246 / .34);
+  --hairline-faint: rgb(251 250 246 / .14);
+  --lit: rgb(251 250 246 / .1);
+  --lit-more: rgb(251 250 246 / .17);
+
+  /* Darkness, from the back of the room forward. */
+  --night: #060607;
+  --dusk: #0e0f11;
+  --dusk-2: #17181b;
+  --dusk-3: #222327;
+  --ink: #101114;
+
+  --warn: #ffc069;
+  --refuse: #ff8573;
+  --lamp: #5fd6a8;
+
+  --shadow-near: 0 1px 2px rgb(0 0 0 / .5), 0 6px 18px rgb(0 0 0 / .34);
+  --shadow-far: 0 2px 6px rgb(0 0 0 / .4), 0 28px 80px rgb(0 0 0 / .56);
+
+  --font: 'Stellwerk Sans', ui-sans-serif, system-ui, sans-serif;
+  --text-s: 13px;
+  --text-m: 15px;
+  --text-l: 19px;
+  --text-xl: 30px;
+  --text-xxl: 56px;
+  /* To be read while standing at the real rack. */
+  --text-far: clamp(40px, 3.8vw, 84px);
+
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 14px;
+  --gap-4: 24px;
+  --gap-5: 40px;
+  --gap-6: 72px;
+  --edge: 28px;
+  --round: 3px;
+  --round-2: 6px;
+
+  /* What lies above what. */
+  --over-scene: 5;
+  --over-labels: 10;
+  --over-sheet: 20;
+  --over-search: 30;
+  --over-notice: 40;
+  --over-tip: 50;
+
+  /* `settle` is the `lift` spring of motion.ts, so markup and scene move alike. */
+  --settle: linear(0, 0.0442, 0.1357, 0.249, 0.3673, 0.4805, 0.583, 0.6721, 0.7472, 0.8089, 0.8584, 0.8974, 0.9275, 0.9502, 0.967, 0.9792, 0.9879, 0.9938, 0.9977, 1.0002, 1.0017, 1.0024, 1.0027, 1.0027, 1.0025, 1.0022, 1.0019, 1.0016, 1.0013, 1.001, 1.0008, 1.0006, 1);
+  --leave: cubic-bezier(.4, 0, 1, .6);
+  --at-once: 90ms;
+  --quick: 170ms;
+  --move: 340ms;
+  --travel: 700ms;
+}
+
+/* The Animations switch, and nothing else, decides this. Things then change place without a way in between. */
+:root[data-motion='off'] { --at-once: 0ms; --quick: 0ms; --move: 0ms; --travel: 0ms; }

@@ -1,0 +1,325 @@
+import * as THREE from 'three';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
+export type Shape =
+  | 'nut'
+  | 'jackCollar'
+  | 'disc'
+  | 'ring'
+  | 'sleeve'
+  | 'knob'
+  | 'knobSmooth'
+  | 'capInsert'
+  | 'indicator'
+  | 'collar'
+  | 'button'
+  | 'toggleNut'
+  | 'bat'
+  | 'box'
+  | 'faderCap'
+  | 'slideCap'
+  | 'screw'
+  | 'pad'
+  | 'hexNut'
+  | 'knobFluted'
+  | 'knobScalloped'
+  | 'knobFaceted'
+  | 'capFaceted'
+  | 'keycap'
+  | 'ballCap';
+
+type ProfilePoint = readonly [radius: number, height: number, fluted?: boolean];
+type Fluting = { count: number; depth: number };
+
+/** Turns a radius/height profile around Z. Fluted points are cut inward at regular angles, like a knurl. */
+function turned(profile: readonly ProfilePoint[], segments: number, fluting?: Fluting): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const indices: number[] = [];
+  for (const [radius, height, fluted] of profile) {
+    for (let index = 0; index < segments; index += 1) {
+      const angle = (index / segments) * Math.PI * 2;
+      const cut = fluted && fluting ? 1 - fluting.depth * Math.pow(0.5 - 0.5 * Math.cos(angle * fluting.count), 2) : 1;
+      positions.push(Math.cos(angle) * radius * cut, Math.sin(angle) * radius * cut, height);
+    }
+  }
+  for (let ring = 0; ring < profile.length - 1; ring += 1) {
+    for (let index = 0; index < segments; index += 1) {
+      const next = (index + 1) % segments;
+      const a = ring * segments + index,
+        b = ring * segments + next,
+        c = a + segments,
+        d = b + segments;
+      if (profile[ring]![0] > 0) indices.push(a, b, d);
+      if (profile[ring + 1]![0] > 0) indices.push(a, d, c);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  const creased = toCreasedNormals(geometry, THREE.MathUtils.degToRad(32));
+  geometry.dispose();
+  return creased;
+}
+
+function standingBox() {
+  return new THREE.BoxGeometry(1, 1, 1).translate(0, 0, 0.5);
+}
+
+/** A dished finger grip: high front and back edges with a hollow between them. */
+function faderCap() {
+  const outline = new THREE.Shape();
+  outline.moveTo(-0.5, 0);
+  outline.lineTo(-0.44, 0.92);
+  outline.quadraticCurveTo(-0.42, 1, -0.34, 1);
+  outline.quadraticCurveTo(0, 0.5, 0.34, 1);
+  outline.quadraticCurveTo(0.42, 1, 0.44, 0.92);
+  outline.lineTo(0.5, 0);
+  return acrossWidth(outline);
+}
+
+/** Extrudes a side view (length, height) across the unit width. */
+function acrossWidth(outline: THREE.Shape) {
+  const extruded = new THREE.ExtrudeGeometry(outline, { depth: 1, bevelEnabled: false, curveSegments: 8 });
+  extruded.applyMatrix4(
+    new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)),
+  );
+  extruded.translate(-0.5, 0, 0);
+  return extruded;
+}
+
+/** A low slide knob with three grip ribs. */
+function slideCap() {
+  const side: [number, number][] = [
+    [-0.5, 0],
+    [-0.5, 1],
+    [-0.3, 1],
+    [-0.3, 0.7],
+    [-0.1, 0.7],
+    [-0.1, 1],
+    [0.1, 1],
+    [0.1, 0.7],
+    [0.3, 0.7],
+    [0.3, 1],
+    [0.5, 1],
+    [0.5, 0],
+  ];
+  return acrossWidth(new THREE.Shape(side.map(([u, v]) => new THREE.Vector2(u, v))));
+}
+
+const KNOB_PROFILE: readonly ProfilePoint[] = [
+  [0.5, 0],
+  [0.5, 0.1],
+  [0.475, 0.15],
+  [0.462, 0.17, true],
+  [0.436, 0.86, true],
+  [0.41, 0.955],
+  [0.372, 1],
+  [0, 1],
+];
+
+/** A square cap with rounded corners and a softened top edge. */
+function keycap() {
+  const half = 0.47,
+    round = 0.1,
+    outline = new THREE.Shape();
+  outline.moveTo(-half + round, -half);
+  for (const [x, y, from] of [
+    [half, -half, -90],
+    [half, half, 0],
+    [-half, half, 90],
+    [-half, -half, 180],
+  ] as const) {
+    outline.absarc(
+      x - Math.sign(x) * round,
+      y - Math.sign(y) * round,
+      round,
+      (from * Math.PI) / 180,
+      ((from + 90) * Math.PI) / 180,
+      false,
+    );
+  }
+  return new THREE.ExtrudeGeometry(outline, {
+    depth: 0.9,
+    bevelEnabled: true,
+    bevelThickness: 0.1,
+    bevelSize: 0.03,
+    bevelSegments: 2,
+    curveSegments: 4,
+  });
+}
+
+const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
+  nut: () =>
+    turned(
+      [
+        [0.5, 0, true],
+        [0.5, 0.74, true],
+        [0.455, 1],
+        [0.345, 1],
+        [0.31, 0.86],
+        [0.31, 0.05],
+      ],
+      48,
+      { count: 16, depth: 0.055 },
+    ),
+  jackCollar: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.75],
+        [0.46, 1],
+        [0.32, 1],
+        [0.32, 0],
+      ],
+      32,
+    ),
+  sleeve: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 1],
+        [0.36, 1],
+        [0.36, 0],
+      ],
+      20,
+    ),
+  disc: () => new THREE.CircleGeometry(0.5, 24),
+  ring: () => new THREE.RingGeometry(0.4825, 0.5, 48),
+  knob: () => turned(KNOB_PROFILE, 72, { count: 18, depth: 0.075 }),
+  knobSmooth: () => turned(KNOB_PROFILE, 40),
+  knobFluted: () => turned(KNOB_PROFILE, 72, { count: 9, depth: 0.16 }),
+  knobScalloped: () => turned(KNOB_PROFILE, 72, { count: 6, depth: 0.2 }),
+  knobFaceted: () => turned(KNOB_PROFILE, 8),
+  capFaceted: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.55],
+        [0.47, 1],
+        [0, 1],
+      ],
+      8,
+    ),
+  keycap,
+  // Half a ball's height stands below the plate, as on the oval caps of long faders.
+  ballCap: () => new THREE.SphereGeometry(0.5, 24, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5),
+  hexNut: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.74],
+        [0.46, 1],
+        [0.345, 1],
+        [0.31, 0.86],
+        [0.31, 0.05],
+      ],
+      6,
+    ),
+  capInsert: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.55],
+        [0.47, 1],
+        [0, 1],
+      ],
+      36,
+    ),
+  indicator: () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5),
+  collar: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.7],
+        [0.46, 1],
+        [0.42, 1],
+        [0.42, 0],
+      ],
+      32,
+    ),
+  button: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.72],
+        [0.485, 0.86],
+        [0.44, 0.96],
+        [0.3, 1],
+        [0, 1],
+      ],
+      32,
+    ),
+  toggleNut: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.45],
+        [0.46, 0.55],
+        [0.34, 0.55],
+        [0.34, 1],
+        [0.26, 1],
+        [0, 0.9],
+      ],
+      24,
+    ),
+  bat: () =>
+    turned(
+      [
+        [0.3, 0],
+        [0.34, 0.25],
+        [0.48, 0.82],
+        [0.5, 0.9],
+        [0.42, 0.97],
+        [0.22, 1],
+        [0, 1],
+      ],
+      18,
+    ),
+  box: standingBox,
+  faderCap,
+  slideCap,
+  screw: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.45],
+        [0.44, 0.8],
+        [0.32, 1],
+        [0.24, 1],
+        [0.24, 0.45],
+        [0, 0.45],
+      ],
+      24,
+    ),
+  pad: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.6],
+        [0.45, 1],
+        [0, 1],
+      ],
+      28,
+    ),
+};
+
+export type ShapeLibrary = { get(shape: Shape): THREE.BufferGeometry; dispose(): void };
+
+export function createShapeLibrary(): ShapeLibrary {
+  const geometries = new Map<Shape, THREE.BufferGeometry>();
+  return {
+    get(shape) {
+      let geometry = geometries.get(shape);
+      if (!geometry) {
+        geometry = BUILDERS[shape]();
+        geometries.set(shape, geometry);
+      }
+      return geometry;
+    },
+    dispose() {
+      geometries.forEach(geometry => geometry.dispose());
+      geometries.clear();
+    },
+  };
+}

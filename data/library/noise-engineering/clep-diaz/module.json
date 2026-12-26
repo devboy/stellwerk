@@ -1,0 +1,165 @@
+{
+  "id": "noise-engineering/clep-diaz",
+  "manufacturer": "Noise Engineering",
+  "model": "Clep Diaz",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Small CV source that works as a stepped sequence, random voltage generator or LFO, the number of steps follows CV, and it sends a trigger when each cycle ends.",
+  "power": {
+    "plus12Ma": 44,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/clep-diaz/",
+    "label": "Maker manual, power: Power : 2x5 Eurorack +12 V : 44 mA -12 V : 10 mA"
+  },
+  "ports": [
+    {
+      "id": "rst",
+      "label": "Rst",
+      "xMm": 4.66,
+      "yMm": 75.97,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "at least 2.2 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv",
+      "label": "Cv",
+      "xMm": 15.09,
+      "yMm": 80.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clk",
+      "label": "Clk",
+      "xMm": 4.84,
+      "yMm": 91.59,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "at least 2.2 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "boc",
+      "label": "BOC",
+      "xMm": 14.84,
+      "yMm": 96.16,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "bi",
+      "label": "Bi",
+      "xMm": 4.66,
+      "yMm": 105.91,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "uni",
+      "label": "Uni",
+      "xMm": 15.03,
+      "yMm": 111.97,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "count",
+      "label": "Count",
+      "xMm": 9.84,
+      "yMm": 34.91,
+      "kind": "encoder",
+      "diameterMm": 10.5,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "mode",
+      "label": "step/rand/lfo",
+      "xMm": 9.81,
+      "yMm": 12.81,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "step",
+        "rand",
+        "lfo"
+      ],
+      "default": "step",
+      "diameterMm": 6.8,
+      "axis": "horizontal"
+    },
+    {
+      "id": "direction",
+      "label": "up/updn/dn",
+      "xMm": 9.81,
+      "yMm": 21.75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "up",
+        "updn",
+        "dn"
+      ],
+      "default": "up",
+      "diameterMm": 6.8,
+      "axis": "horizontal"
+    },
+    {
+      "id": "stepButton",
+      "label": "Step",
+      "xMm": 15.09,
+      "yMm": 54.97,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#17181b"
+    },
+    {
+      "id": "rstButton",
+      "label": "Rst button",
+      "xMm": 15.09,
+      "yMm": 66.34,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#17181b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/clep-diaz/",
+      "label": "Noise Engineering product page: identity, HP, product status"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/clep-diaz/",
+      "label": "Noise Engineering manual: depth, jacks, controls, voltages"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/accessibility-documentation/",
+      "label": "Noise Engineering accessibility documentation: control and jack layout, switch direction"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

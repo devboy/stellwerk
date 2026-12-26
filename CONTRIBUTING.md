@@ -1,0 +1,68 @@
+# Contributing
+
+Pull requests are closed for now, as it is early days. Bugs, missing modules and ideas are welcome as [issues](https://github.com/devboy/stellwerk/issues/new/choose). The rest of this page is for running and changing Stellwerk yourself.
+
+## Start
+
+You need Go 1.24 or newer, Node 22.12 or newer and `make`: `npm --prefix web ci`, then `make run`.
+
+While it loads for the first time, the public page shows a soft picture of the room. After the look has changed, `make still` renders it anew (it needs Chrome).
+
+## The code
+
+The rules are Go and run twice: in the server on your computer, and as WebAssembly in the public page. The web app is what you see and touch.
+
+**Go** (`internal/`)
+
+| | |
+| --- | --- |
+| `contract` | everything the web app asks for, with requests, answers and errors; `cmd/contractgen` writes its TypeScript into `web/src/generated`, never edited by hand |
+| `app` | carries out the contract over whatever storage it is given |
+| `project`, `planning`, `library` | the rules of a rack, of its versions and saved patches, and of the module library; no HTTP |
+| `sharelink`, `sharepage`, `archive`, `modulebundle`, `modulargridcsv`, `panelimage` | what goes in and out: links, share pages, the file with everything, module bundles, CSV, pictures |
+| `filestore`, `durable`, `panelasset`, `share` | what is kept in files: racks, pictures, share pages |
+| `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
+| `site`, `webp` | building the public page, small pictures |
+
+**Web** (`web/src/`), from the bottom up. A folder imports only from its own layer and those below; `layers.test.ts` holds that.
+
+| | |
+| --- | --- |
+| `generated`, `hardware`, `model`, `planning/model` | the contract, the shapes of panel hardware, what a project means and how it changes |
+| `backend`, `client` | the two ways to the contract (no other code fetches from the API), and the open project with its history |
+| `workbench` | state, actions, keys and sheets |
+| `views`, `design`, `overlays`, `frames`, `sound` | what the views share: pointer and hand, the look, names at the pointer, pacing, sounds |
+| `rack2d`, `rack3d`, `view3d` | the flat view, the 3D engine, and the React component around it |
+| `spatial` | the views that rearrange the 3D rack: focus, search, signal world, history |
+| `casing`, `catalog`, `planning`, `share`, `keeping` | features: the case, the library, versions and patches, sharing and photos, data kept in the browser |
+
+One change, a module moved, goes through `views/pressMachine.ts`, `workbench/useHand.ts`, `model/moduleInHand.ts`, `client/session.ts`, `backend`, then `contract`, `app`, `project` and `filestore` or `browser`.
+
+`data/` is the public library and the demonstration rack a new user starts with, `tools/` draws faceplates and checks content, and [INTERACTION.md](INTERACTION.md) says how the app is meant to be used.
+
+## A module or a case
+
+In the app, the library adds and edits modules, imports a ModularGrid CSV that you exported yourself, and takes module bundles; the rack's own menu changes its case. Both are saved on your computer. In the repository, a module is `data/library/<maker>/<model>/module.json`; colours and editions of its faceplate are its `variants`. A case is `data/library/cases/<maker>/<model>/case.json`, and `web/src/model/libraryCases.ts` lists it. How a faceplate is drawn is in [docs/faceplates.md](docs/faceplates.md).
+
+To have one added for everybody, open a "Module" issue.
+
+## Sources and pictures
+
+- Facts come from the maker's page or manual, and each entry names its source.
+- ModularGrid is not a source: no addresses of it, and no pictures from it.
+- Pictures are our own drawings, or ones whose owner lets us redistribute them: CC0, a compatible licence, or written permission. No product photographs without that.
+- Every picture has an entry: a face in a module's folder in its `module.json`, with source and permission; everything else in a `CREDITS.md` beside or above it.
+- Pictures carry no camera or editor data.
+- No file holds an absolute path of your computer, a mail address or a key.
+
+`make check-content` enforces this. Words of your own that must never be committed, such as the names of your racks, go into `.git/info/private-words`, one pattern per line.
+
+## Checks
+
+`make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier. `make build` builds the app.
+
+`make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the two `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+
+## Style
+
+Everything should have clear, high-level abstractions, so that it is cleanly separated by concern. Follow the pattern the code around you already uses, delete what is no longer needed, and write a comment only where the reason is not obvious, in one line. Commit messages say plainly what changes.

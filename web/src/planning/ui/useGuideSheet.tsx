@@ -1,0 +1,149 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Action, Workbench } from '../../workbench/api';
+import { NOTHING, oneModule } from '../../model/selection';
+import type { Planner } from '../usePlanner';
+import { GuideSheet } from './GuideSheet';
+import { isLongNote } from './GuideWords';
+import type { Pair } from './useCompareSheet';
+import { useGuideSteps } from './useGuideSteps';
+import { useScenery } from './useScenery';
+
+const GUIDE = 'planning.guide';
+
+/** Leads through a patch, or through the way from one version to another, one thing at a time at the real rack. */
+export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
+  const [pair, setPair] = useState<Pair | null>(null),
+    [at, setAt] = useState<string | null>(null),
+    [printing, setPrinting] = useState(false);
+  const list = useRef<HTMLDivElement>(null),
+    [listed, setListed] = useState(false),
+    [wholeNote, setWholeNote] = useState(false);
+  const isOpen = workbench.sheet === GUIDE;
+  const guide = useGuideSteps(workbench, planner, isOpen, pair, at),
+    { steps, step, index, subject, shown } = guide;
+  useScenery(workbench, isOpen, {
+    shown,
+    cables: step ? (step.cableId ? [step.cableId] : []) : null,
+    light: step ? { look: 'guide', instanceIds: step.instanceIds } : null,
+  });
+  useEffect(() => setWholeNote(false), [step?.key]);
+  useEffect(() => {
+    if (!isOpen || !step) return;
+    list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+    if (!pair && step.controlId)
+      workbench.select(oneModule(step.instanceIds[0]!), {
+        instanceId: step.instanceIds[0]!,
+        kind: 'control',
+        id: step.controlId,
+      });
+    else workbench.select(NOTHING);
+    workbench.camera({ to: 'modules', instanceIds: [...step.instanceIds] });
+  }, [isOpen, step?.key, listed]);
+  useEffect(() => {
+    if (isOpen)
+      return () => {
+        workbench.select(NOTHING);
+        workbench.camera({ to: 'rack' });
+        setPrinting(false);
+        setListed(false);
+      };
+  }, [isOpen]);
+
+  if (!planner) return { actions: [], sheet: null, rebuild: () => undefined };
+  const begin = (next: Pair | null) => {
+    setPair(next);
+    setAt(null);
+    workbench.openSheet(GUIDE);
+  };
+  const go = (by: number) => {
+    const next = steps?.[Math.max(0, Math.min(steps.length - 1, index + by))];
+    if (next) setAt(next.key);
+  };
+  const mark = (isDone: boolean) => {
+    if (!step) return;
+    void planner.markDone(subject, [step.key], isDone);
+    if (isDone) go(1);
+    else setAt(step.key);
+  };
+  const restart = () => {
+    setAt(steps?.[0]?.key ?? null);
+    void planner.markDone(subject, steps?.map(({ key }) => key) ?? [], false);
+  };
+  const during = { during: GUIDE, group: 'Plan', when: () => !!step } as const;
+  const actions: Action[] = [
+    {
+      id: 'planning.guide',
+      title: 'Patch it step by step at the rack',
+      words: 'guide tutorial walk through checklist',
+      group: 'Plan',
+      keys: ['t'],
+      when: () => workbench.project.patch.connections.length > 0,
+      run: () => begin(null),
+    },
+    {
+      id: 'planning.print',
+      title: 'Print a patch sheet',
+      words: 'paper pdf a4',
+      group: 'Plan',
+      when: () => workbench.project.patch.connections.length > 0,
+      run: () => {
+        begin(null);
+        setPrinting(true);
+      },
+    },
+    { id: 'planning.guide.done', title: 'Done, go on', keys: ['enter', ' '], run: () => mark(true), ...during },
+    {
+      id: 'planning.guide.undone',
+      title: 'Not done after all',
+      keys: ['backspace'],
+      run: () => mark(false),
+      ...during,
+    },
+    {
+      id: 'planning.guide.next',
+      title: 'Next step',
+      keys: ['arrowright', 'arrowdown'],
+      repeats: true,
+      run: () => go(1),
+      ...during,
+    },
+    {
+      id: 'planning.guide.previous',
+      title: 'Previous step',
+      keys: ['arrowleft', 'arrowup'],
+      repeats: true,
+      run: () => go(-1),
+      ...during,
+    },
+    { id: 'planning.guide.list', title: 'Show all steps', keys: ['l'], run: () => setListed(on => !on), ...during },
+    {
+      id: 'planning.guide.note',
+      title: 'Read the whole note',
+      keys: ['n'],
+      run: () => setWholeNote(on => !on),
+      ...during,
+      when: () => isLongNote(step?.note),
+    },
+    { id: 'planning.guide.print', title: 'Print these steps', keys: ['p'], run: () => setPrinting(true), ...during },
+  ];
+  return {
+    actions,
+    rebuild: begin,
+    sheet: isOpen ? (
+      <GuideSheet
+        workbench={workbench}
+        planner={planner}
+        pair={pair}
+        at={guide}
+        listed={{ on: listed, set: setListed }}
+        wholeNote={{ on: wholeNote, set: setWholeNote }}
+        printing={{ on: printing, set: setPrinting }}
+        list={list}
+        onGoTo={setAt}
+        onGo={go}
+        onDone={() => mark(true)}
+        onRestart={restart}
+      />
+    ) : null,
+  };
+}

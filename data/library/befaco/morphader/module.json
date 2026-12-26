@@ -1,0 +1,374 @@
+{
+  "id": "befaco/morphader",
+  "manufacturer": "Befaco",
+  "model": "Morphader",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Voltage-controlled crossfader for four pairs of audio or CV signals, with a master fader, lag, per-channel linear or equal-power response and a normalled mix output.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/docs/Morphader/Morphader_User-Manual.pdf",
+    "label": "Maker manual, power: +12v: 50mA * -12v: 50mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1 input",
+      "xMm": 25.6,
+      "yMm": 14.5,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2 input",
+      "xMm": 35,
+      "yMm": 14.5,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3 input",
+      "xMm": 45.3,
+      "yMm": 14.5,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4 input",
+      "xMm": 55.464,
+      "yMm": 14.666,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in1A",
+      "label": "Channel 1 A input",
+      "xMm": 5.809,
+      "yMm": 32.396,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in1B",
+      "label": "Channel 1 B input",
+      "xMm": 15.74,
+      "yMm": 32.396,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in2A",
+      "label": "Channel 2 A input",
+      "xMm": 5.809,
+      "yMm": 48.127,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in2B",
+      "label": "Channel 2 B input",
+      "xMm": 15.906,
+      "yMm": 48.111,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in3A",
+      "label": "Channel 3 A input",
+      "xMm": 5.771,
+      "yMm": 65.707,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in3B",
+      "label": "Channel 3 B input",
+      "xMm": 15.802,
+      "yMm": 65.687,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in4A",
+      "label": "Channel 4 A input",
+      "xMm": 5.767,
+      "yMm": 81.46,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "in4B",
+      "label": "Channel 4 B input",
+      "xMm": 15.823,
+      "yMm": 81.322,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "color": "#08090a"
+    },
+    {
+      "id": "out1",
+      "label": "Crossfade 1 output",
+      "xMm": 25.15,
+      "yMm": 100.56,
+      "direction": "out",
+      "diameterMm": 9,
+      "color": "#c4202c"
+    },
+    {
+      "id": "out2",
+      "label": "Crossfade 2 output",
+      "xMm": 35.185,
+      "yMm": 100.726,
+      "direction": "out",
+      "diameterMm": 9,
+      "color": "#c4202c"
+    },
+    {
+      "id": "out3",
+      "label": "Crossfade 3 output",
+      "xMm": 45.162,
+      "yMm": 100.339,
+      "direction": "out",
+      "diameterMm": 9,
+      "color": "#c4202c"
+    },
+    {
+      "id": "out4Mix",
+      "label": "Crossfade 4 / mix output",
+      "xMm": 55.214,
+      "yMm": 100.455,
+      "direction": "out",
+      "diameterMm": 9,
+      "color": "#c4202c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "masterLag",
+      "label": "Master fader lag",
+      "xMm": 10.73,
+      "yMm": 98.919,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#c4202c",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#efeee9",
+      "faceShare": 0.76
+    },
+    {
+      "id": "masterCrossfade",
+      "label": "Master A/B crossfade",
+      "xMm": 30.438,
+      "yMm": 114.259,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 35.6,
+      "axis": "horizontal",
+      "color": "#0e0f10",
+      "capWidthMm": 9,
+      "capLengthMm": 8.4
+    },
+    {
+      "id": "cv1Amount",
+      "label": "CV 1 attenuator",
+      "xMm": 10.726,
+      "yMm": 14.866,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#f4f4f0",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel1A",
+      "label": "Channel 1 A attenuator",
+      "xMm": 30.255,
+      "yMm": 30.381,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#f4f4f0",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel1Mode",
+      "label": "Channel 1 CV/audio mode",
+      "xMm": 41.39,
+      "yMm": 31.313,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 4.4,
+      "travelMm": 7.9,
+      "color": "#0e0f10",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel1B",
+      "label": "Channel 1 B attenuator",
+      "xMm": 52.611,
+      "yMm": 30.356,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#f4f4f0",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel2A",
+      "label": "Channel 2 A attenuator",
+      "xMm": 30.238,
+      "yMm": 47.773,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#cfd1d2",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel2Mode",
+      "label": "Channel 2 CV/audio mode",
+      "xMm": 41.39,
+      "yMm": 48.843,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 4.4,
+      "travelMm": 7.9,
+      "color": "#0e0f10",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel2B",
+      "label": "Channel 2 B attenuator",
+      "xMm": 52.624,
+      "yMm": 47.832,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#cfd1d2",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel3A",
+      "label": "Channel 3 A attenuator",
+      "xMm": 30.226,
+      "yMm": 65.295,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#6c6e73",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel3Mode",
+      "label": "Channel 3 CV/audio mode",
+      "xMm": 41.39,
+      "yMm": 66.332,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 4.4,
+      "travelMm": 7.9,
+      "color": "#0e0f10",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel3B",
+      "label": "Channel 3 B attenuator",
+      "xMm": 52.624,
+      "yMm": 65.291,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#6c6e73",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel4A",
+      "label": "Channel 4 A attenuator",
+      "xMm": 30.222,
+      "yMm": 82.888,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#18191b",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel4Mode",
+      "label": "Channel 4 CV/audio mode",
+      "xMm": 41.39,
+      "yMm": 83.945,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 4.4,
+      "travelMm": 7.9,
+      "color": "#0e0f10",
+      "mark": "dot",
+      "faceShare": 0.76
+    },
+    {
+      "id": "channel4B",
+      "label": "Channel 4 B attenuator",
+      "xMm": 52.615,
+      "yMm": 82.809,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#18191b",
+      "bodyColor": "#0e0f10",
+      "grip": "smooth",
+      "mark": "dot",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/docs/Morphader/Morphader_User-Manual.pdf",
+      "label": "Befaco Morphader user manual (panel reference and channel behavior)"
+    },
+    {
+      "url": "https://www.befaco.org/morphader-2",
+      "label": "Befaco manufacturer product page"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

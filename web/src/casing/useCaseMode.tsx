@@ -1,0 +1,206 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CASE_MODE, type Action, type Feature, type Workbench } from '../workbench/api';
+import {
+  caseWithoutRow,
+  caseWords,
+  entryOf,
+  lockedOut,
+  otherCase,
+  recase,
+  sameCase,
+  shapeOf,
+  sizedCase,
+  travelSizeLike,
+  widened,
+} from '../model/caseChange';
+import { CASES } from '../model/libraryCases';
+import { travelSize, UPRIGHT_BANK, type TravelSize } from '../model/travelCase';
+import { CaseBar } from './CaseBar';
+import { CaseHandles } from './CaseHandles';
+import { draftOf, followSaved, isEdited, previewOf, type CaseDraft } from './draft';
+import { createCaseFollower } from './places';
+import { counted } from '../model/counted.ts';
+
+const toDeskWords = (modules: number) => (modules ? `${counted(modules, 'module')} to the desk` : '');
+
+/** The case as it is being chosen: begun when the mode opens, gone when it closes, and following what is saved meanwhile. */
+function useCaseDraft(workbench: Workbench, open: boolean, onOpenOrClose: () => void) {
+  const { project, openSheet, document } = workbench;
+  const [draft, setDraft] = useState<CaseDraft | null>(null);
+  useEffect(() => {
+    onOpenOrClose();
+    if (!open) {
+      setDraft(null);
+      return;
+    }
+    if (workbench.refusesRebuild()) {
+      openSheet(null);
+      return;
+    }
+    workbench.focus(null);
+    const fresh = draftOf(project.case),
+      hp = workbench.wantedCaseHp;
+    setDraft(hp ? { ...fresh, to: widened(fresh.to, hp) } : fresh);
+  }, [open, document?.rack]);
+  useEffect(() => setDraft(current => current && followSaved(current, project.case)), [project.case]);
+  return [draft, setDraft] as const;
+}
+
+/**
+ * The camera stays put while the side is dragged and frames every new size once: tried here, kept, taken back, or that of
+ * another rack. A view that was hidden meanwhile has not heard of it, so each view remembers what it has framed. `shape`
+ * is null while the side is dragged.
+ */
+function useFramedShape({ view, camera }: Workbench, open: boolean, shape: string | null) {
+  const framed = useRef<Partial<Record<Workbench['view'], string>>>({});
+  useEffect(() => {
+    if (shape === null) return;
+    const before = framed.current[view];
+    framed.current[view] = shape;
+    if (open || (before !== undefined && before !== shape)) camera({ to: 'rack' });
+  }, [open, shape, view]);
+}
+
+/** Choosing the case and its size on the case itself. Nothing of it is saved before "Done". */
+export function useCaseMode(workbench: Workbench): Feature {
+  const { project, sheet, openSheet, view } = workbench,
+    open = sheet === CASE_MODE;
+  const [follower] = useState(createCaseFollower);
+  /** The width before the drag that is going on. */
+  const [draggedFromHp, setDraggedFromHp] = useState<number | null>(null);
+  const [draft, setDraft] = useCaseDraft(workbench, open, () => setDraggedFromHp(null));
+
+  const preview = useMemo(
+    () => (open && draft ? previewOf(project, draft, draggedFromHp) : null),
+    [open, draft, project, draggedFromHp],
+  );
+  useLayoutEffect(() => {
+    workbench.reshape(
+      preview && {
+        project: preview.project,
+        marks: preview.marks,
+        report: follower.report,
+        resizing: draggedFromHp !== null,
+      },
+    );
+  }, [preview]);
+
+  useFramedShape(workbench, open, draggedFromHp !== null ? null : shapeOf(draft?.to ?? project.case));
+
+  const to = draft?.to,
+    size = to && travelSize(to);
+  const rows = useMemo(() => to?.rows.filter(row => row.bankId === UPRIGHT_BANK) ?? [], [to]);
+  const reshape = (next: (draft: CaseDraft) => CaseDraft['to']) =>
+    setDraft(current => current && { ...current, to: next(current) });
+  const resize = (wanted: Partial<TravelSize>) =>
+    reshape(({ from, to }) => {
+      const now = travelSize(to);
+      return now ? sizedCase(to, { ...now, ...wanted }, from) : to;
+    });
+
+  const done = () => {
+    if (!draft) return;
+    const wanted = followSaved(draft, project.case).to;
+    if (!isEdited(draft) || sameCase(project.case, wanted)) {
+      openSheet(null);
+      return;
+    }
+    const locked = lockedOut(project, wanted);
+    if (locked.length) {
+      workbench.notify({ text: `Unlock ${locked.join(', ')} before it goes to the desk`, tone: 'problem' });
+      return;
+    }
+    const title = [caseWords(wanted), toDeskWords(recase(project, wanted).toDesk.length)].filter(Boolean).join(' · ');
+    void workbench
+      .change(current => recase(current, wanted).project, undefined, { title })
+      .then(saved => {
+        if (saved) openSheet(null);
+      });
+  };
+
+  const during = { during: CASE_MODE, group: 'Studio' } as const;
+  const actions: Action[] = [
+    {
+      id: 'case.mode',
+      title: 'Case…',
+      words: 'size width hp rows base travel rack resize',
+      group: 'Studio',
+      when: () => !workbench.shown,
+      run: () => openSheet(CASE_MODE),
+    },
+    { ...during, id: 'case.done', title: 'Done', keys: ['enter'], run: done },
+    {
+      ...during,
+      id: 'case.view',
+      title: 'Switch between 2D and 3D',
+      keys: ['v'],
+      run: () => workbench.setView(view === '2D' ? '3D' : '2D'),
+    },
+    {
+      ...during,
+      id: 'case.whole',
+      title: 'Show the whole rack',
+      keys: ['0'],
+      run: () => workbench.camera({ to: 'rack' }),
+    },
+    {
+      ...during,
+      id: 'case.closer',
+      title: 'Closer',
+      keys: ['+', '='],
+      repeats: true,
+      run: () => workbench.camera({ to: 'closer' }),
+    },
+    {
+      ...during,
+      id: 'case.further',
+      title: 'Further away',
+      keys: ['-'],
+      repeats: true,
+      run: () => workbench.camera({ to: 'further' }),
+    },
+  ];
+  if (!draft || !preview) return { actions };
+
+  const cost = toDeskWords(preview.toDesk),
+    own = entryOf(draft.from) ? [] : [draft.from.name];
+  const choose = (name: string) =>
+    reshape(({ from, to }) => {
+      const entry = CASES.find(candidate => candidate.name === name);
+      return !entry || entry === entryOf(from) ? from : otherCase(to, entry);
+    });
+  return {
+    actions,
+    layer: (
+      <>
+        <CaseBar
+          cases={[...own, ...CASES.map(({ name }) => name)]}
+          chosen={entryOf(draft.to)?.name ?? draft.to.name}
+          size={size}
+          like={travelSizeLike(draft.to)}
+          cost={cost}
+          onCase={choose}
+          onSize={resize}
+          onDone={done}
+          onBack={() => openSheet(null)}
+        />
+        {size && (
+          <CaseHandles
+            follower={follower}
+            size={size}
+            rows={rows}
+            dragging={draggedFromHp !== null}
+            says={[`${size.hp} HP`, draggedFromHp !== null && cost].filter(Boolean).join(' · ')}
+            onDrag={hp => {
+              setDraggedFromHp(from => from ?? size.hp);
+              if (hp !== size.hp) resize({ hp });
+            }}
+            onDrop={() => setDraggedFromHp(null)}
+            onAddRow={() => resize({ rows: size.rows + 1 })}
+            onRemoveRow={id => reshape(({ to }) => caseWithoutRow(to, id))}
+          />
+        )}
+      </>
+    ),
+  };
+}

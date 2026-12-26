@@ -1,0 +1,340 @@
+{
+  "id": "gamechanger-audio/plasma-voice",
+  "manufacturer": "Gamechanger Audio",
+  "model": "PLASMA Voice",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Synth voice whose sound comes from high-voltage sparks in a tube, driven by digital engines, with envelope, filter, CV, trigger and MIDI control.",
+  "power": {
+    "plus12Ma": 220,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://gamechangeraudio.com/plasma-voice/",
+    "label": "Maker page, power: Power draw: Peak 220mA at +12V (mean 75mA), 35mA at -12V. 0 at +5V"
+  },
+  "ports": [
+    {
+      "id": "pitch-cv",
+      "label": "PITCH 1 V/oct",
+      "xMm": 7.728,
+      "yMm": 101.224,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "±10 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "time-cv",
+      "label": "TIME CV",
+      "xMm": 21.018,
+      "yMm": 101.245,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "mod-cv",
+      "label": "MOD CV",
+      "xMm": 33.8,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "harm-cv",
+      "label": "HARM CV",
+      "xMm": 46.993,
+      "yMm": 101.266,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "flux-cv",
+      "label": "FLUX CV",
+      "xMm": 60.075,
+      "yMm": 101.182,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "filter-cv",
+      "label": "FILTER CV",
+      "xMm": 73.135,
+      "yMm": 101.245,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "trigger",
+      "label": "TRIG",
+      "xMm": 14.456,
+      "yMm": 112.41,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "2 V minimum",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "accent",
+      "label": "ACC",
+      "xMm": 27.579,
+      "yMm": 112.514,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "2 V minimum",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "multi-cv",
+      "label": "MULTICV",
+      "xMm": 40.682,
+      "yMm": 112.326,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "±5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "midi-in",
+      "label": "MIDI",
+      "xMm": 53.388,
+      "yMm": 112.535,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 66.49,
+      "yMm": 112.41,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "±8 V max",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 47.1,
+      "yMm": 36.4,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "xMm": 60.3,
+      "yMm": 36.4,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "treble",
+      "label": "TREB",
+      "xMm": 73.4,
+      "yMm": 36.4,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "time",
+      "label": "TIME CV attenuverter",
+      "xMm": 20.9,
+      "yMm": 51.8,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "mod",
+      "label": "MOD CV attenuverter",
+      "xMm": 33.8,
+      "yMm": 51.8,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "harmonics",
+      "label": "HARM CV attenuverter",
+      "xMm": 47.1,
+      "yMm": 51.8,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "flux",
+      "label": "FLUX CV attenuverter",
+      "xMm": 60.3,
+      "yMm": 51.8,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER CV attenuverter",
+      "xMm": 72.99,
+      "yMm": 51.898,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a"
+    },
+    {
+      "id": "pitch-slider",
+      "label": "PITCH",
+      "xMm": 8.103,
+      "yMm": 77.373,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "time-slider",
+      "label": "TIME",
+      "xMm": 21.08,
+      "yMm": 77.415,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "mod-slider",
+      "label": "MOD",
+      "xMm": 34.058,
+      "yMm": 77.415,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "harm-slider",
+      "label": "HARM",
+      "xMm": 47.139,
+      "yMm": 77.415,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "flux-slider",
+      "label": "FLUX",
+      "xMm": 60.116,
+      "yMm": 77.415,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "filter-slider",
+      "label": "FILTER",
+      "xMm": 73.094,
+      "yMm": 77.415,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "travelMm": 28.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "encoder",
+      "label": "Bank and sound encoder",
+      "xMm": 7.9,
+      "yMm": 36.7,
+      "kind": "encoder",
+      "diameterMm": 12.8,
+      "mark": "none"
+    },
+    {
+      "id": "alt",
+      "label": "ALT",
+      "xMm": 8.186,
+      "yMm": 51.294,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "color": "#fff4d0",
+      "bezel": "#d8454f"
+    },
+    {
+      "id": "trigger-button",
+      "label": "Trigger",
+      "xMm": 4.958,
+      "yMm": 114.097,
+      "kind": "button",
+      "diameterMm": 6.6,
+      "color": "#c3c4c6",
+      "bezel": "#9a9c9f"
+    },
+    {
+      "id": "clutch",
+      "label": "Clutch",
+      "xMm": 75.885,
+      "yMm": 114.035,
+      "kind": "button",
+      "diameterMm": 6.6,
+      "color": "#c3c4c6",
+      "bezel": "#9a9c9f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://gamechangeraudio.com/plasma-voice",
+      "label": "Gamechanger Audio manufacturer product page"
+    },
+    {
+      "url": "https://gamechangeraudio.com/wp-content/uploads/2024/04/PlasmaVoice_instruc_WEB_v2.2.pdf",
+      "label": "Gamechanger Audio PLASMA Voice manufacturer manual, control and voltage reference"
+    },
+    {
+      "url": "https://gamechangeraudio.com/plasma-voice/",
+      "label": "Maker page, power: Power draw: Peak 220mA at +12V (mean 75mA), 35mA at -12V. 0 at +5V"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 19.3,
+      "y": 12.9,
+      "width": 41.9,
+      "height": 13.1
+    }
+  ]
+}

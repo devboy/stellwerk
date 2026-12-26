@@ -1,0 +1,100 @@
+import {
+  copiesInHand,
+  fittingPlaces,
+  heldInPlace,
+  newInstance,
+  NOWHERE,
+  planDrop,
+  projectWithHand,
+  putDown,
+  type Aim,
+  type ModulesInHand,
+  type Point,
+} from '../../model/moduleInHand';
+import { createNames } from '../../model/names';
+import { indexProject } from '../../model/projectIndex';
+import { EMPTY, type HandCore } from './held';
+
+/** Picking modules up, new ones and copies among them, turning them, and putting them down. */
+export function moduleHandling({
+  project,
+  now,
+  hold,
+  ready,
+  save,
+  notify,
+  keepsModules,
+  unlock,
+  miss,
+  onPlaced,
+}: HandCore) {
+  /** Modules without a place are offered the first free one; anything else would move others before the user has pointed anywhere. */
+  const firstFree = (modules: ModulesInHand): Aim => {
+    const place = fittingPlaces(projectWithHand(project!, modules), modules)[0];
+    return place ? { on: 'row', rowId: place.rowId, xHp: place.xHp } : NOWHERE;
+  };
+  const mayTake = () => {
+    if (!project || !ready()) return false;
+    keepsModules?.();
+    return !keepsModules;
+  };
+  /** Takes modules that are not in the project yet. */
+  const takeAdded = (modules: ModulesInHand) => {
+    if (mayTake()) hold({ cable: null, modules, aim: firstFree(modules) });
+  };
+  return {
+    takeModules(ids: readonly string[], leader: string, grip: Point | null = null) {
+      if (!mayTake()) return;
+      const names = createNames(project!),
+        kept = heldInPlace(project!, ids);
+      if (kept?.reason === 'locked') {
+        notify({ text: `${names.module(kept.id)} is locked`, action: { label: 'Unlock', run: () => unlock(kept.id) } });
+        return;
+      }
+      if (kept) {
+        notify({ text: `${names.module(kept.id)} is not part of the rack` });
+        return;
+      }
+      const start = indexProject(project!).placements.get(leader),
+        modules: ModulesInHand = { ids, leader, grip, added: [], formation: null, turned: false };
+      hold({
+        cable: null,
+        modules,
+        aim: start ? { on: 'row', rowId: start.rowId, xHp: start.xHp } : firstFree(modules),
+      });
+    },
+    takeNew(definitionId: string, variant?: string) {
+      const added = newInstance(definitionId, { variant });
+      takeAdded({ ids: [added.id], leader: added.id, grip: null, added: [added], formation: null, turned: false });
+    },
+    takeCopies(ids: readonly string[], leader: string, grip: Point | null) {
+      const copies = project && copiesInHand(project, ids, leader, grip);
+      if (copies) takeAdded(copies);
+    },
+    turn() {
+      const { modules } = now();
+      if (modules) hold({ ...now(), modules: { ...modules, turned: !modules.turned } });
+    },
+    async putDown() {
+      const { modules: carried, aim } = now();
+      if (!project || !carried || !ready()) return;
+      const seen = project,
+        plan = planDrop(projectWithHand(project, carried), carried, aim);
+      if (plan.error) {
+        miss();
+        return;
+      }
+      if (!plan.changes) {
+        hold(EMPTY);
+        return;
+      }
+      // Only what was shown is put down: nothing if the project has changed since.
+      if (
+        !(await save(current => (current === seen ? putDown(current, carried, plan) : current), new Set(carried.ids)))
+      )
+        return;
+      hold(EMPTY);
+      onPlaced(carried.ids, carried.leader);
+    },
+  };
+}

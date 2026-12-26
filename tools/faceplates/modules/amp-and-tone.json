@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "verbos-electronics/amp-tone": {"fleck":"#767a82","panel":"#a4a9b8","ink":"#15181f","grey":"#a7a8b1","black":"#16181c","white":"#e8e8ee","finish":"powder"}
+  },
+  "name": "Amp & Tone",
+  "title": {"at":[14.15,2.9],"cap":1.88,"length":18.93,"align":"start","weight":620,"slant":0},
+  "sign": {"at":[14.15,125.83],"cap":2.05,"length":30.69,"align":"start","weight":620,"slant":0},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"box":[0.4,5.71,50,117.05],"fill":"$black","radius":0,"speckle":"$fleck"},
+    {"box":[0,6.14,22.34,116.28],"fill":"$grey","radius":0},
+    {"dial":"gain","r":8,"count":11,"from":-150,"to":150,"length":0.01,"weight":1,"color":"$ink"},
+    {"dial":"cutoff","r":8,"count":11,"from":-150,"to":150,"length":0.01,"weight":1,"color":"$ink"},
+    {"dial":"resonance","r":8,"count":11,"from":-150,"to":150,"length":0.01,"weight":1,"color":"$ink"},
+    {"dial":"amplitude","r":11.2,"count":11,"from":-150,"to":150,"length":0.01,"weight":1.6,"color":"$white"},
+    {"arc":"freqCvAmount","r":8.4,"from":-38,"to":38,"arrow":"both","head":1.7,"color":"$ink"},
+    {"line":[["freqCvAmount",0,-9.700000000000001],["freqCvAmount",0,-7.2]],"color":"$ink","weight":"rule"},
+    {"arc":"linCvAmount","r":8.4,"from":-38,"to":38,"arrow":"both","head":1.7,"color":"$white"},
+    {"line":[["linCvAmount",0,-9.700000000000001],["linCvAmount",0,-7.2]],"color":"$white","weight":"rule"},
+    {"arc":"expCvAmount","r":8.4,"from":-38,"to":38,"arrow":"both","head":1.7,"color":"$white"},
+    {"line":[["expCvAmount",0,-9.700000000000001],["expCvAmount",0,-7.2]],"color":"$white","weight":"rule"},
+    {"around":["out"],"pad":1.05,"radius":0,"color":"$white","weight":"rule"},
+    {"text":"output","at":[44.59,22.17],"cap":2.05,"length":8.27,"color":"$white"},
+    {"text":"input gain","at":[11.85,30.95],"cap":2.05,"length":15.35},
+    {"text":"cutoff","at":[11.85,56.35],"cap":2.05,"length":8.87},
+    {"text":"resonance","at":[11.85,82.52],"cap":2.05,"length":15.6},
+    {"text":"AMPLITUDE","at":[36.57,56.61],"cap":2.13,"length":16.03,"color":"$white","weight":800},
+    {"text":"(normal)","at":[28.05,107.08],"cap":2.05,"length":9.21,"color":"$white"},
+    {"text":"input","at":[5.63,120.2],"cap":2.05,"length":7.5},
+    {"text":"freq. cv","at":[16.62,120.2],"cap":2.05,"length":9.21},
+    {"text":"exp. cv","at":[31.29,120.2],"cap":2.05,"length":8.78,"color":"$white"},
+    {"text":"lin. cv","at":[44.59,120.2],"cap":2.05,"length":7.33,"color":"$white"},
+    {"line":[[11.51,105.03],[11.76,106.99],[12.62,109.97]],"color":"$ink","radius":3,"weight":"hair"},
+    {"line":[[20.46,113.55],[27.28,113.55]],"color":"$white","weight":"hair"},
+    {"dot":[21.06,113.55],"r":0.45},
+    {"curve":[[41.77,75.45],[48.59,79.28],[47.06,86.1],[46.97,91.22]],"color":"$white","weight":"hair"},
+    {"line":[[46.97,91.22],[46.97,103.15],[46.29,109.97]],"color":"$white","radius":2,"weight":"hair"},
+    {"curve":[[36.74,103.58],[37.08,106.99],[35.81,108.27],[34.78,110.83]],"color":"$white","weight":"hair"}
+  ],
+  "type": {"all":{"weight":700,"slant":10},"maker":{"slant":0}}
+}

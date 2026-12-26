@@ -1,0 +1,297 @@
+{
+  "id": "weston-precision-audio/ad110-analog-drums",
+  "manufacturer": "Weston Precision Audio",
+  "model": "AD110 Analog Drums",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog drum machine voices for kick, snare, clap, two hi-hats and a ride, with single outputs, a mix and accent.",
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/ad110builddocs.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 85mA / 45mA"
+  },
+  "ports": [
+    {
+      "id": "kickIn",
+      "label": "Kick Trig In",
+      "xMm": 6.69,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "snareIn",
+      "label": "Snare Trig In",
+      "xMm": 20.32,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "chIn",
+      "label": "CH Trig In",
+      "xMm": 33.87,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "ohIn",
+      "label": "OH Trig In",
+      "xMm": 47.82,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "cymbalIn",
+      "label": "Cymbal Trig In",
+      "xMm": 61.37,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "clapIn",
+      "label": "Clap Trig In",
+      "xMm": 74.91,
+      "yMm": 16.47,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "accentIn",
+      "label": "Accent Input",
+      "xMm": 6.53,
+      "yMm": 91.05,
+      "direction": "in",
+      "signal": "trigger"
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 74.75,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "kickOut",
+      "label": "Kick Out",
+      "xMm": 6.69,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "snareOut",
+      "label": "Snare Out",
+      "xMm": 20.32,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "chOut",
+      "label": "CH Out",
+      "xMm": 33.87,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "ohOut",
+      "label": "OH Out",
+      "xMm": 47.58,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "cymbalOut",
+      "label": "Cymbal Out",
+      "xMm": 61.2,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "clapOut",
+      "label": "Clap Out",
+      "xMm": 74.83,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "kickPitch",
+      "label": "Kick Pitch",
+      "xMm": 9.14,
+      "yMm": 41.88,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "snarePitch",
+      "label": "Snare Pitch",
+      "xMm": 29.79,
+      "yMm": 41.88,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "clapSpread",
+      "label": "Clap Spread",
+      "xMm": 72.22,
+      "yMm": 41.96,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "kickResonance",
+      "label": "Kick Resonance",
+      "xMm": 9.14,
+      "yMm": 68.43,
+      "kind": "knob",
+      "diameterMm": 13.14,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "snareDecay",
+      "label": "Snare Decay",
+      "xMm": 29.62,
+      "yMm": 68.51,
+      "kind": "knob",
+      "diameterMm": 13.14,
+      "bodyColor": "#e3c81f",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "cymbalDecay",
+      "label": "Cymbal Decay",
+      "xMm": 51.74,
+      "yMm": 56.63,
+      "kind": "knob",
+      "diameterMm": 13.14,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "clapReverb",
+      "label": "Clap Reverb",
+      "xMm": 71.98,
+      "yMm": 68.51,
+      "kind": "knob",
+      "diameterMm": 13.25,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "accentAmount",
+      "label": "Accent Amount",
+      "xMm": 23.09,
+      "yMm": 92.28,
+      "kind": "knob",
+      "diameterMm": 12.16,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "mixBalance",
+      "label": "Mix Balance",
+      "xMm": 58.19,
+      "yMm": 92.11,
+      "kind": "knob",
+      "diameterMm": 12.16,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/ad110.html",
+      "label": "Maker product page: description, 16 HP, depth 25 mm (prebuilt), front photo"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/ad110builddocs.pdf",
+      "label": "Maker build document: inputs, outputs, accent, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 74.4,
+      "y": 3
+    },
+    {
+      "x": 74.1,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "2025",
+      "name": "2025 panel"
+    }
+  ],
+  "defaultVariant": "2025"
+}

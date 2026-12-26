@@ -1,0 +1,173 @@
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { Button } from '../design';
+import { useFolding } from '../spatial/flat/useFolding';
+import { endStartScreen, startProgress } from '../startScreen';
+import type { Scene3DProps } from '../rack3d/view/updates';
+import type { RackScene } from '../rack3d/rackScene';
+import type { Rack3DProps } from './Rack3D';
+import type { Sharpness } from '../rack3d/sharpness';
+import './rack3dLayer.css';
+
+const HINT_AFTER_MS = 1000;
+const IDLE_TIMEOUT_MS = 1500;
+
+function Notice({ title, text, action, onAction }: { title: string; text: string; action: string; onAction(): void }) {
+  return (
+    <div className="rack3d-layer__notice k-solid k-ui" role="alert">
+      <p className="k-heading">{title}</p>
+      <p>{text}</p>
+      <Button look="main" onClick={onAction}>
+        {action}
+      </Button>
+    </div>
+  );
+}
+
+/** Says how far the 3D view is, but only if there is a wait worth mentioning. */
+function LoadingHint({ fraction }: { fraction: number }) {
+  const [due, setDue] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDue(true), HINT_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!due) return null;
+  return (
+    <div className="rack3d-layer__hint k-shade k-ui" role="status">
+      Setting up the studio
+      <progress max={1} value={fraction} />
+    </div>
+  );
+}
+
+export type Rack3DLayerProps = Scene3DProps & {
+  visible: boolean;
+  sharpness: Sharpness;
+  performanceMeter: boolean;
+  onUnavailable(): void;
+  /** Shown in place of the 3D view until that has something to show. */
+  children: ReactNode;
+};
+
+/**
+ * The 3D view as a layer over the 2D one. It loads in the background once the page is idle, takes over with a short
+ * fade when its first picture is complete, and is kept when hidden. A page that opens in 3D stays dark until then.
+ * Once it is there, the rack folds out from one view into the other.
+ */
+export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children, ...scene }: Rack3DLayerProps) {
+  const [View, setView] = useState<ComponentType<Rack3DProps> | null>(null);
+  const [wanted, setWanted] = useState(visible);
+  const [progress, setProgress] = useState(0);
+  const [problem, setProblem] = useState<'outdated' | 'failed' | null>(null);
+  const [attempt, setAttempt] = useState(0),
+    [opening, setOpening] = useState(visible);
+  useEffect(() => {
+    if (!wanted) return;
+    // Not React.lazy: that holds back what it loaded for 300 ms. A failure means the server has moved on to another build.
+    let current = true;
+    import('./Rack3D')
+      .then(({ Rack3D }) => {
+        if (current) setView(() => Rack3D);
+      })
+      .catch(error => {
+        console.error(error);
+        if (current) setProblem('outdated');
+      });
+    return () => {
+      current = false;
+    };
+  }, [wanted]);
+  useEffect(() => {
+    if (wanted) return;
+    if (visible) {
+      setWanted(true);
+      return;
+    }
+    const start = () => setWanted(true);
+    if (!('requestIdleCallback' in window)) {
+      const timer = setTimeout(start, 300);
+      return () => clearTimeout(timer);
+    }
+    const request = requestIdleCallback(start, { timeout: IDLE_TIMEOUT_MS });
+    return () => cancelIdleCallback(request);
+  }, [visible, wanted]);
+
+  const ready = progress >= 1 && !problem,
+    three = useRef<RackScene | null>(null);
+  const phase = useFolding(
+    visible ? 'rack' : 'plan',
+    ready && scene.animations && !scene.focusedId && !scene.modulesInHand,
+    ready,
+    () => three.current,
+  );
+  const shown = phase !== 'plan' && ready,
+    folding = shown && phase === 'folding',
+    changing = shown && phase === 'changing';
+  useEffect(() => {
+    if (shown || !visible || problem) setOpening(false);
+  }, [shown, visible, problem]);
+  useEffect(() => {
+    if (!opening) endStartScreen();
+  }, [opening]);
+  // Until the first picture there is nothing the controls could be about. Keys work all the time.
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-opening', opening);
+  }, [opening]);
+  const retry = () => {
+    setProblem(null);
+    setProgress(0);
+    setAttempt(count => count + 1);
+  };
+  return (
+    <>
+      {(!shown || folding || changing) && !opening && (
+        <div className="rack3d-layer__below" inert={visible || folding || changing}>
+          {children}
+        </div>
+      )}
+      {View && (
+        <div
+          className={`rack3d-layer${shown ? ' rack3d-layer--shown' : ''}`}
+          data-folding={folding || undefined}
+          inert={!shown || folding || changing}
+        >
+          <View
+            key={attempt}
+            {...scene}
+            reportCase={visible ? scene.reportCase : null}
+            active={visible || folding}
+            onScene3D={next => {
+              three.current = next;
+              scene.onScene3D(next);
+            }}
+            performanceMeter={performanceMeter}
+            onUnavailable={onUnavailable}
+            onProgress={fraction => {
+              setProgress(fraction);
+              startProgress(fraction);
+            }}
+            onOutdated={() => setProblem('outdated')}
+            onFailure={() => setProblem('failed')}
+          />
+        </div>
+      )}
+      {visible && problem === 'outdated' && (
+        <Notice
+          title="New version available"
+          text="Reload the page to use the 3D view."
+          action="Reload"
+          onAction={() => window.location.reload()}
+        />
+      )}
+      {visible && problem === 'failed' && (
+        <Notice
+          title="The 3D view could not be set up"
+          text="Your project is not affected."
+          action="Try again"
+          onAction={retry}
+        />
+      )}
+      {/* While the page opens, the start screen says how far it is. */}
+      {visible && !shown && !problem && !opening && <LoadingHint fraction={progress} />}
+    </>
+  );
+}

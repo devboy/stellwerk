@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "shakmat/hipass": {"panel":"#d0d0d1","ink":"#18191b","finish":"brushed","check":"#6b6e73"}
+  },
+  "maker": "Shakmat",
+  "name": "HiPass",
+  "title": {"text":"HIPASS","at":[4.69,9.3],"cap":1.71,"length":7.34},
+  "screwStyle": "hole",
+  "sign": {"at":[5.12,121.25],"cap":1.88,"length":7.85},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"line":[[4.69,23.04],[4.69,24.74]],"arrow":"end","head":1.19,"weight":0.5},
+    {"line":[[4.69,48.04],[4.69,49.74]],"arrow":"end","head":1.19,"weight":0.5},
+    {"line":[[4.69,78.16],[4.69,79.86]],"arrow":"end","head":1.19,"weight":0.5},
+    {"line":[[4.69,103.16],[4.69,104.86]],"arrow":"end","head":1.19,"weight":0.5},
+    {"text":"-18db","at":[3.16,35.75],"cap":1.45,"length":5.12},
+    {"text":"30Hz","at":[3.5,37.63],"cap":1.45,"length":4.78},
+    {"line":[[6.57,37.63],[7.76,35.92],[9.04,35.92]],"weight":0.35,"radius":0.5},
+    {"text":"-18db","at":[3.16,90.87],"cap":1.45,"length":5.12},
+    {"text":"100Hz","at":[3.5,92.75],"cap":1.45,"length":5.63},
+    {"line":[[6.57,92.75],[7.76,91.04],[9.04,91.04]],"weight":0.35,"radius":0.5}
+  ],
+  "motifs": [
+    {"motif":"checker","color":"$check","areas":[[1.6,11,6.959999999999999,92]]}
+  ],
+  "type": {"all":{"weight":560,"width":100},"title":{"weight":500,"width":100,"track":0.05},"label":{"weight":580,"width":96}}
+}

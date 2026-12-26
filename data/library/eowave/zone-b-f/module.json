@@ -1,0 +1,129 @@
+{
+  "id": "eowave/zone-b-f",
+  "manufacturer": "Eowave",
+  "model": "Zone B.F.",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two digital LFOs, each choosing among sixteen shapes including noise and random ones, with speed control by voltage or reset from a sync input.",
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/zone-bf",
+    "label": "Maker page, power: 40 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "sync1",
+      "label": "SYNC 1",
+      "xMm": 6.99,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "sync2",
+      "label": "SYNC 2",
+      "xMm": 18.9,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.65,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 18.9,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "speed1",
+      "label": "speed (LFO1)",
+      "xMm": 12.6,
+      "yMm": 22.5,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "wave1",
+      "label": "wave (LFO1)",
+      "xMm": 12.5,
+      "yMm": 43.4,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "speed2",
+      "label": "speed (LFO2)",
+      "xMm": 12.6,
+      "yMm": 64.4,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "wave2",
+      "label": "wave (LFO2)",
+      "xMm": 12.6,
+      "yMm": 84.3,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/zone-bf",
+      "label": "Eowave product page: identity, HP, functions, waveforms, current draw, front image"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-zone-b.f.-dual-lfo",
+      "label": "Dealer page, depth: Depth 40"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,409 @@
+{
+  "id": "behringer/system-100-173",
+  "manufacturer": "Behringer",
+  "model": "System 100 173 Quad Gate/Multiples",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Four voltage-controlled gates that switch buffered signals on and off by normal or inverted gate inputs, together with passive multiples for splitting signals.",
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAL",
+    "label": "Maker page, power: Eurorack specs : 16 HP, 40 mA +12 V, 40 mA -12 V"
+  },
+  "ports": [
+    {
+      "id": "ch1GateIn",
+      "label": "GATE 1 IN",
+      "xMm": 10.1,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch1GateOut",
+      "label": "GATE 1 OUT",
+      "xMm": 30.4,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch1GateCv",
+      "label": "GATE 1 control input (positive/active high)",
+      "xMm": 10.1,
+      "yMm": 24.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch1GateCvInverted",
+      "label": "GATE 1 control input (negative/active low)",
+      "xMm": 30.4,
+      "yMm": 24.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch2GateIn",
+      "label": "GATE 2 IN",
+      "xMm": 50.8,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch2GateOut",
+      "label": "GATE 2 OUT",
+      "xMm": 71.1,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch2GateCv",
+      "label": "GATE 2 control input (positive/active high)",
+      "xMm": 50.8,
+      "yMm": 24.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch2GateCvInverted",
+      "label": "GATE 2 control input (negative/active low)",
+      "xMm": 71.1,
+      "yMm": 24.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch3GateIn",
+      "label": "GATE 3 IN",
+      "xMm": 10.1,
+      "yMm": 36.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch3GateOut",
+      "label": "GATE 3 OUT",
+      "xMm": 30.4,
+      "yMm": 36.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch3GateCv",
+      "label": "GATE 3 control input (positive/active high)",
+      "xMm": 10.1,
+      "yMm": 47.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch3GateCvInverted",
+      "label": "GATE 3 control input (negative/active low)",
+      "xMm": 30.4,
+      "yMm": 47.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch4GateIn",
+      "label": "GATE 4 IN",
+      "xMm": 50.8,
+      "yMm": 36.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch4GateOut",
+      "label": "GATE 4 OUT",
+      "xMm": 71.1,
+      "yMm": 36.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch4GateCv",
+      "label": "GATE 4 control input (positive/active high)",
+      "xMm": 50.8,
+      "yMm": 47.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "ch4GateCvInverted",
+      "label": "GATE 4 control input (negative/active low)",
+      "xMm": 71.1,
+      "yMm": 47.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMultA",
+      "label": "MULTIPLE 1 socket A",
+      "xMm": 10.1,
+      "yMm": 59.8,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMultB",
+      "label": "MULTIPLE 1 socket B",
+      "xMm": 30.4,
+      "yMm": 59.8,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMultC",
+      "label": "MULTIPLE 1 socket C",
+      "xMm": 50.8,
+      "yMm": 59.8,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMultD",
+      "label": "MULTIPLE 1 socket D",
+      "xMm": 71.1,
+      "yMm": 59.8,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult2A",
+      "label": "MULTIPLE 2 socket A",
+      "xMm": 10.1,
+      "yMm": 70.6,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult2B",
+      "label": "MULTIPLE 2 socket B",
+      "xMm": 30.4,
+      "yMm": 70.6,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult2C",
+      "label": "MULTIPLE 2 socket C",
+      "xMm": 50.8,
+      "yMm": 70.6,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult2D",
+      "label": "MULTIPLE 2 socket D",
+      "xMm": 71.1,
+      "yMm": 70.6,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult3A",
+      "label": "MULTIPLE 3 socket A",
+      "xMm": 10.1,
+      "yMm": 81.4,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult3B",
+      "label": "MULTIPLE 3 socket B",
+      "xMm": 30.4,
+      "yMm": 81.4,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult3C",
+      "label": "MULTIPLE 3 socket C",
+      "xMm": 50.8,
+      "yMm": 81.4,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult3D",
+      "label": "MULTIPLE 3 socket D",
+      "xMm": 71.1,
+      "yMm": 81.4,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult4A",
+      "label": "MULTIPLE 4 socket A",
+      "xMm": 10.1,
+      "yMm": 92.1,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult4B",
+      "label": "MULTIPLE 4 socket B",
+      "xMm": 30.4,
+      "yMm": 92.1,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult4C",
+      "label": "MULTIPLE 4 socket C",
+      "xMm": 50.8,
+      "yMm": 92.1,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult4D",
+      "label": "MULTIPLE 4 socket D",
+      "xMm": 71.1,
+      "yMm": 92.1,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult5A",
+      "label": "MULTIPLE 5 socket A",
+      "xMm": 10.1,
+      "yMm": 102.9,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult5B",
+      "label": "MULTIPLE 5 socket B",
+      "xMm": 30.4,
+      "yMm": 102.9,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult5C",
+      "label": "MULTIPLE 5 socket C",
+      "xMm": 50.8,
+      "yMm": 102.9,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult5D",
+      "label": "MULTIPLE 5 socket D",
+      "xMm": 71.1,
+      "yMm": 102.9,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult6A",
+      "label": "MULTIPLE 6 socket A",
+      "xMm": 10.1,
+      "yMm": 113.7,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult6B",
+      "label": "MULTIPLE 6 socket B",
+      "xMm": 30.4,
+      "yMm": 113.7,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult6C",
+      "label": "MULTIPLE 6 socket C",
+      "xMm": 50.8,
+      "yMm": 113.7,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    },
+    {
+      "id": "triggerMult6D",
+      "label": "MULTIPLE 6 socket D",
+      "xMm": 71.1,
+      "yMm": 113.7,
+      "direction": "both",
+      "diameterMm": 8.69,
+      "color": "#121314"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAL",
+      "label": "Behringer 173 QUAD GATE/MULTIPLES manufacturer page and product information"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/6b2495b3f899473ea37feda3ea2eb841/AE2_CREA-PROD_QSG_BE_0720-AAL_173%20QUAD%20GATE-MULTIPLES_2026-04-15.pdf",
+      "label": "Behringer 173 quick-start guide"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

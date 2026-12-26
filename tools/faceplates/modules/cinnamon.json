@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "bastl-instruments/cinnamon/black": {"panel":"#141416","ink":"#f2f2ee","black":"#17181a","olive":"#77784f","finish":"satin"}
+  },
+  "maker": "BASTL",
+  "sign": {"at":[7.06,125.77],"cap":2.21,"length":12.77},
+  "parts": [
+    {"match":["jack:*","knob:*","slide:*"],"unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"text":"STATE VARIABLE FILTER","at":[12.51,6.4],"cap":0.85,"length":23.49},
+    {"text":"POST SOUND","at":[12.6,7.68],"cap":0.94,"length":21.45,"weight":800},
+    {"text":"CUTOFF","at":[12.6,22.1],"cap":1.79,"length":13.11,"weight":850},
+    {"line":[[5.11,25.77],[6.98,25.77],[6.98,24.15],[8.85,24.15],[8.85,25.77],[10.72,25.77],[10.72,27.22],[12.6,27.22],[12.6,28.07]],"weight":0.35},
+    {"line":[[12.6,40.61],[12.6,43.43],[11.06,43.43],[10.47,45.14],[9.19,43.86],[8.34,45.99],[7.32,45.31],[5.11,45.31]],"weight":0.35,"radius":0.6},
+    {"text":"RESO","at":[18.74,28.03],"cap":1.62,"length":6.81,"weight":850,"width":90,"rotate":47},
+    {"text":"NANCE","at":[19.69,37.96],"cap":1.62,"length":8.51,"weight":850,"width":90,"rotate":122},
+    {"ring":[12.43,34.04],"r":5.79,"color":"$olive","weight":1.3},
+    {"text":"CHARACTER","at":[3.23,35.07],"cap":1.45,"length":10.89,"rotate":-90},
+    {"text":"DRIVE","at":[3.23,56.74],"cap":1.45,"length":5.96,"rotate":-90},
+    {"text":"FM","at":[12.26,61.01],"cap":1.79,"length":4.77,"weight":850},
+    {"text":"INPUT LEVEL","at":[12.34,80.55],"cap":1.79,"length":20.26,"weight":850},
+    {"arc":[12.6,53.33],"r":6.38,"from":-90,"to":90,"weight":0.3},
+    {"line":[[6.21,53.33],[6.21,54.69]],"weight":0.3},
+    {"line":[[19.06,53.75],[24.26,53.75],[24.26,88.14],[23.23,88.14]],"weight":0.3},
+    {"arc":[12.6,72.78],"r":6.3,"from":-90,"to":90,"weight":0.3},
+    {"line":[[6.3,73.29],[0.68,73.29],[0.68,99.32],[1.7,99.32]],"weight":0.3},
+    {"text":"V/OCT","at":[6.04,93.52],"cap":1.28,"length":6.3},
+    {"text":"FM","at":[18.81,93.52],"cap":1.28,"length":2.55},
+    {"text":"INPUT","at":[6.04,104.78],"cap":1.28,"length":6.13},
+    {"text":"HIGHPASS","at":[18.81,104.86],"cap":1.19,"length":10.04,"color":"$panel","badge":{"fill":"$ink","shape":"pill","width":11.57,"height":2.13}},
+    {"text":"BANDPASS","at":[6.04,116.13],"cap":1.28,"length":10.04,"color":"$panel","badge":{"fill":"$ink","shape":"pill","width":11.4,"height":2.3}},
+    {"text":"LOWPASS","at":[18.81,116.13],"cap":1.28,"length":8.85,"color":"$panel","badge":{"fill":"$ink","shape":"pill","width":11.4,"height":2.3}},
+    {"ring":[21.36,45.73],"r":2.55,"fill":"$black"}
+  ],
+  "motifs": [
+
+  ],
+  "type": {"all":{"weight":600,"width":125}},
+  "title": {"text":"CINNAMON","at":[10.04,4.86],"cap":1.11,"length":17.53,"weight":850}
+}

@@ -1,0 +1,386 @@
+{
+  "id": "1010music/synthbox",
+  "manufacturer": "1010music",
+  "model": "Synthbox",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four-voice polyphonic wavetable synthesizer voice with filters, envelopes, LFOs and effects, edited on a touch screen and played by CV/gate or MIDI. Discontinued.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/wp-content/uploads/2017/10/Synthbox-by-1010-Music-User-Guide.pdf",
+    "label": "Maker manual, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 12.6,
+      "yMm": 80.2,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.6,
+      "yMm": 91.6,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 12.85,
+      "yMm": 102.95,
+      "direction": "in",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 12.95,
+      "yMm": 114.5,
+      "direction": "in",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ptch-v4",
+      "label": "PTCH voice 4",
+      "xMm": 37.15,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 5 V, 1 V/oct",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-v4",
+      "label": "GATE voice 4",
+      "xMm": 51.5,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1-v4",
+      "label": "EXT1 voice 4",
+      "xMm": 66.1,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2-v4",
+      "label": "EXT2 voice 4",
+      "xMm": 80.6,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3-v4",
+      "label": "EXT3 voice 4",
+      "xMm": 95.1,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ptch-v3",
+      "label": "PTCH voice 3",
+      "xMm": 37.15,
+      "yMm": 91.65,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 5 V, 1 V/oct",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-v3",
+      "label": "GATE voice 3",
+      "xMm": 51.5,
+      "yMm": 91.65,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1-v3",
+      "label": "EXT1 voice 3",
+      "xMm": 66.1,
+      "yMm": 91.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2-v3",
+      "label": "EXT2 voice 3",
+      "xMm": 80.6,
+      "yMm": 91.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3-v3",
+      "label": "EXT3 voice 3",
+      "xMm": 95.1,
+      "yMm": 91.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ptch-v2",
+      "label": "PTCH voice 2",
+      "xMm": 37.15,
+      "yMm": 103.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 5 V, 1 V/oct",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-v2",
+      "label": "GATE voice 2",
+      "xMm": 51.5,
+      "yMm": 103.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1-v2",
+      "label": "EXT1 voice 2",
+      "xMm": 66.1,
+      "yMm": 103.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2-v2",
+      "label": "EXT2 voice 2",
+      "xMm": 80.6,
+      "yMm": 103.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3-v2",
+      "label": "EXT3 voice 2",
+      "xMm": 95.1,
+      "yMm": 103.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ptch-v1",
+      "label": "PTCH voice 1",
+      "xMm": 37.15,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 5 V, 1 V/oct",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate-v1",
+      "label": "GATE voice 1",
+      "xMm": 51.5,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1-v1",
+      "label": "EXT1 voice 1",
+      "xMm": 66.1,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2-v1",
+      "label": "EXT2 voice 1",
+      "xMm": 80.6,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3-v1",
+      "label": "EXT3 voice 1",
+      "xMm": 95.1,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx1",
+      "label": "FX1",
+      "xMm": 119.7,
+      "yMm": 80.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx2",
+      "label": "FX2",
+      "xMm": 119.7,
+      "yMm": 91.55,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 119.7,
+      "yMm": 102.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 119.7,
+      "yMm": 114.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.05,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#1a1a1d",
+      "bezel": "#101114"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 120.4,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#1a1a1d",
+      "bezel": "#101114"
+    },
+    {
+      "id": "knob1",
+      "label": "Control Knob 1",
+      "xMm": 11.8,
+      "yMm": 37.1,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob2",
+      "label": "Control Knob 2",
+      "xMm": 120.7,
+      "yMm": 37.1,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob3",
+      "label": "Control Knob 3",
+      "xMm": 12.05,
+      "yMm": 60.45,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob4",
+      "label": "Control Knob 4",
+      "xMm": 120.3,
+      "yMm": 60.5,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/synthbox-polyphonic-synthesizer-module",
+      "label": "1010music product page: identity, discontinued status"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2017/10/Synthbox-by-1010-Music-User-Guide.pdf",
+      "label": "Synthbox User Manual: jack names, directions, CV grid columns and voice rows, knob numbering, 26 HP"
+    },
+    {
+      "url": "https://schneidersladen.de/en/1010-music-synthbox",
+      "label": "SchneidersLaden dealer page: depth 25 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 28.8,
+      "y": 11.9,
+      "width": 74.4,
+      "height": 57.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 126,
+      "y": 3
+    },
+    {
+      "x": 124.3,
+      "y": 125.4
+    }
+  ]
+}

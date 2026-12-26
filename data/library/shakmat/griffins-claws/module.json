@@ -1,0 +1,267 @@
+{
+  "id": "shakmat/griffins-claws",
+  "manufacturer": "Shakmat",
+  "model": "Griffin's Claws",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Four faders that attenuate or offset signals and record their movements as synced loops, with cascaded mixing, gate outputs, sample and hold and presets.",
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/gc/GC-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 75 mA @ +12v 45 mA @ -12v"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 5.21,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 15.37,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 25.46,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 35.62,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 45.85,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 56.07,
+      "yMm": 15.55,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 5.21,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 15.37,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 25.46,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 35.62,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 45.85,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 56.07,
+      "yMm": 27.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-10 to +10V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "fader1",
+      "label": "Attenuation 1",
+      "xMm": 7.72,
+      "yMm": 60.54,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 40.7,
+      "capWidthMm": 6.83,
+      "capLengthMm": 13.65,
+      "color": "#141416"
+    },
+    {
+      "id": "fader2",
+      "label": "Attenuation 2",
+      "xMm": 22.99,
+      "yMm": 60.54,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 40.7,
+      "capWidthMm": 6.83,
+      "capLengthMm": 13.65,
+      "color": "#141416"
+    },
+    {
+      "id": "fader3",
+      "label": "Attenuation 3",
+      "xMm": 38.23,
+      "yMm": 60.54,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 40.7,
+      "capWidthMm": 6.83,
+      "capLengthMm": 13.65,
+      "color": "#141416"
+    },
+    {
+      "id": "fader4",
+      "label": "Attenuation 4",
+      "xMm": 53.34,
+      "yMm": 60.54,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 40.7,
+      "capWidthMm": 6.83,
+      "capLengthMm": 13.65,
+      "color": "#141416"
+    },
+    {
+      "id": "fnct",
+      "label": "FNCT",
+      "xMm": 15.49,
+      "yMm": 90.23,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "direct",
+      "label": "DIRECT / LOAD",
+      "xMm": 30.54,
+      "yMm": 90.23,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "erase",
+      "label": "ERASE / SAVE",
+      "xMm": 45.78,
+      "yMm": 90.23,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "btn1",
+      "label": "Channel 1 (RATE)",
+      "xMm": 7.75,
+      "yMm": 111.73,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "btn2",
+      "label": "Channel 2 (AMPLITUDE)",
+      "xMm": 22.92,
+      "yMm": 111.73,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "btn3",
+      "label": "Channel 3 (SYNC)",
+      "xMm": 38.16,
+      "yMm": 111.73,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "btn4",
+      "label": "Channel 4 (OFFSET)",
+      "xMm": 53.4,
+      "yMm": 111.73,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/griffin-claws/",
+      "label": "Shakmat product page: identity, HP, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/gc/GC-User_Manual.pdf",
+      "label": "Shakmat user manual: jack and control names, directions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

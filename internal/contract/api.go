@@ -1,0 +1,64 @@
+// Package contract is everything the app needs from outside: the operations with their requests, answers and errors.
+// The HTTP routes, the browser bridge and the TypeScript client all follow from this one definition.
+package contract
+
+import (
+	"context"
+
+	"github.com/devboy/stellwerk/internal/modulebundle"
+)
+
+// Racks loads and saves the current rack and every version of it.
+type Racks interface {
+	LoadRack(context.Context, RackQuery) (RackState, error)
+	SaveRack(context.Context, RackSave) (RackState, error)
+	ImportRack(context.Context, RackImport) (RackState, error)
+	ExportRack(context.Context, RackQuery) (File, error)
+}
+
+// Modules brings modules and their pictures into the library and out of it.
+type Modules interface {
+	PreviewModuleCSV(context.Context, CSVUpload) (ModuleDrafts, error)
+	ExportModules(context.Context, ModuleExport) (File, error)
+	PreviewModules(context.Context, BundleUpload) (modulebundle.BundlePreview, error)
+	ImportModules(context.Context, ModuleImport) (ImportedModules, error)
+	AddPicture(context.Context, PictureUpload) (Picture, error)
+	AddPreparedPicture(context.Context, PreparedPicture) (Picture, error)
+}
+
+// Planning keeps the list of versions and saved patches.
+type Planning interface {
+	LoadPlanning(context.Context, None) (PlanningState, error)
+	SavePlanning(context.Context, PlanningSave) (PlanningState, error)
+	AddVersion(context.Context, VersionCopy) (PlanningState, error)
+	RestorePlanning(context.Context, None) (PlanningState, error)
+	LoadLockedRack(context.Context, None) (RackState, error)
+}
+
+// Sharing shows a rack to others: by a link that carries it, or by a page.
+type Sharing interface {
+	MakeLink(context.Context, LinkOrder) (Link, error)
+	ReadLink(context.Context, LinkCode) (LinkedRack, error)
+	// WritePage and RevealPage work with folders on the user's computer.
+	WritePage(context.Context, PageRequest) (Page, error)
+	RevealPage(context.Context, PageFolder) (None, error)
+	// PackPage gives a page as one file, to be put on the web by hand.
+	PackPage(context.Context, PageRequest) (File, error)
+}
+
+// Archives is the way out and back in for everything at once.
+type Archives interface {
+	SaveEverything(context.Context, None) (File, error)
+	OpenEverything(context.Context, ArchiveUpload) (None, error)
+	// UndoOpening brings back what was there before the last file was opened.
+	UndoOpening(context.Context, None) (None, error)
+}
+
+// API is the whole contract. Every operation fails with an *Error.
+type API interface {
+	Racks
+	Modules
+	Planning
+	Sharing
+	Archives
+}

@@ -1,0 +1,716 @@
+{
+  "id": "erica-synths/black-sequencer",
+  "manufacturer": "Erica Synths",
+  "model": "Black Sequencer",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four-track step sequencer for CV, gate and modulation with sixteen encoders and a display, offering song chaining, quantizer, LFO and envelope functions, MIDI and SD card storage.",
+  "power": {
+    "plus12Ma": 145,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/413/file_id/482/",
+    "label": "Maker manual, power: Power consumption. +145mA, -25mA"
+  },
+  "ports": [
+    {
+      "id": "clkin",
+      "label": "CLK IN",
+      "xMm": 15.25,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "clkout",
+      "label": "CLK OUT",
+      "xMm": 29,
+      "yMm": 19.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cvin",
+      "label": "CV IN",
+      "xMm": 43,
+      "yMm": 19.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 57,
+      "yMm": 19.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 71,
+      "yMm": 19.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 85.05,
+      "yMm": 19.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 99.15,
+      "yMm": 19.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "rstin",
+      "label": "RST IN",
+      "xMm": 15.25,
+      "yMm": 31.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "rstout",
+      "label": "RST OUT",
+      "xMm": 29,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gatein",
+      "label": "GATE IN",
+      "xMm": 43,
+      "yMm": 31.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE1",
+      "xMm": 57,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE2",
+      "xMm": 71,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE3",
+      "xMm": 85.05,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE4",
+      "xMm": 99.15,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "midiin",
+      "label": "MIDI IN",
+      "xMm": 15.25,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "midiout",
+      "label": "MIDI OUT",
+      "xMm": 29,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "modin",
+      "label": "MOD IN",
+      "xMm": 43,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "mod1",
+      "label": "MOD1",
+      "xMm": 57,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "mod2",
+      "label": "MOD2",
+      "xMm": 71,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "mod3",
+      "label": "MOD3",
+      "xMm": 85.05,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "mod4",
+      "label": "MOD4",
+      "xMm": 99.15,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#f2f2ee"
+    }
+  ],
+  "controls": [
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 17.15,
+      "yMm": 61.5,
+      "kind": "encoder",
+      "diameterMm": 18,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "ch1",
+      "label": "CH1",
+      "xMm": 85.3,
+      "yMm": 55.4,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#ff3b46"
+    },
+    {
+      "id": "ch2",
+      "label": "CH2",
+      "xMm": 99.3,
+      "yMm": 55.4,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "ch3",
+      "label": "CH3",
+      "xMm": 85.3,
+      "yMm": 67.35,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "ch4",
+      "label": "CH4",
+      "xMm": 99.3,
+      "yMm": 67.35,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "cv",
+      "label": "CV / GLIDE",
+      "xMm": 15.1,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#ff3b46"
+    },
+    {
+      "id": "gate",
+      "label": "GATE / PROBAB",
+      "xMm": 29,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "ratchet",
+      "label": "RATCHET / REPEAT",
+      "xMm": 43.1,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "shuffle",
+      "label": "SHUFFLE / µTIMING",
+      "xMm": 57.2,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "mod",
+      "label": "MOD / ARP",
+      "xMm": 71.2,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "direction",
+      "label": "DRCTN RANGE",
+      "xMm": 85.3,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE / SOLO",
+      "xMm": 99.3,
+      "yMm": 86.5,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "pattern",
+      "label": "PATTERN",
+      "xMm": 15.1,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "bank",
+      "label": "BANK / SONG",
+      "xMm": 29,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "copy",
+      "label": "COPY",
+      "xMm": 43.1,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "paste",
+      "label": "PASTE",
+      "xMm": 57.2,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 71.2,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE / QUANT",
+      "xMm": 85.3,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "magic",
+      "label": "MAGIC",
+      "xMm": 99.3,
+      "yMm": 98.55,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 15.1,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "setup",
+      "label": "SETUP",
+      "xMm": 29,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "barprev",
+      "label": "BAR <",
+      "xMm": 43.1,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "barnext",
+      "label": "BAR >",
+      "xMm": 57.2,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 71.2,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "stop",
+      "label": "STOP",
+      "xMm": 85.3,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#ff3b46"
+    },
+    {
+      "id": "record",
+      "label": "RECORD",
+      "xMm": 99.3,
+      "yMm": 110.6,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#d8bfb0"
+    },
+    {
+      "id": "step1",
+      "label": "Step 1",
+      "xMm": 119.45,
+      "yMm": 28.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2",
+      "xMm": 144.5,
+      "yMm": 28.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3",
+      "xMm": 169.65,
+      "yMm": 28.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4",
+      "xMm": 194.8,
+      "yMm": 28.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5",
+      "xMm": 119.45,
+      "yMm": 54.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6",
+      "xMm": 144.5,
+      "yMm": 54.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7",
+      "xMm": 169.65,
+      "yMm": 54.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8",
+      "xMm": 194.8,
+      "yMm": 54.3,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step9",
+      "label": "Step 9",
+      "xMm": 119.45,
+      "yMm": 80.4,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step10",
+      "label": "Step 10",
+      "xMm": 144.5,
+      "yMm": 80.4,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step11",
+      "label": "Step 11",
+      "xMm": 169.65,
+      "yMm": 80.4,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step12",
+      "label": "Step 12",
+      "xMm": 194.8,
+      "yMm": 80.4,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step13",
+      "label": "Step 13",
+      "xMm": 119.45,
+      "yMm": 106.5,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step14",
+      "label": "Step 14",
+      "xMm": 144.5,
+      "yMm": 106.5,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step15",
+      "label": "Step 15",
+      "xMm": 169.65,
+      "yMm": 106.5,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    },
+    {
+      "id": "step16",
+      "label": "Step 16",
+      "xMm": 194.8,
+      "yMm": 106.5,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#1d1e22",
+      "bodyColor": "#1d1e22",
+      "capFinish": "plastic",
+      "grip": "faceted",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-sequencer-546/",
+      "label": "Erica Synths Black Sequencer product page"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/413/file_id/482/",
+      "label": "Erica Synths Black Sequencer manual: HP, depth, jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 30.3,
+      "y": 52.3,
+      "width": 36.3,
+      "height": 18.6
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.6,
+      "y": 2.8
+    },
+    {
+      "x": 6.5,
+      "y": 125.7
+    },
+    {
+      "x": 206.5,
+      "y": 2.6
+    },
+    {
+      "x": 206.7,
+      "y": 125.7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-trs-a-midi-expander": {"panel":"#1e2127","ink":"#e8ebee","finish":"powder"}
+  },
+  "type": {"all":{"weight":560,"width":120},"title":{"weight":620}},
+  "maker": "XOR",
+  "sign": {"at":[5.1,120.88],"cap":1.45,"length":5.97,"weight":700},
+  "title": {"text":["TRS-A","MIDI","EXPANDER"],"at":[5.1,48.67],"cap":1.45,"length":[5.8,3.92,9.55],"leading":2.6,"weight":520},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"line":[[0.33,32.13],[9.88,32.13]],"dash":"dashed"},
+    {"line":[[0.33,72.8],[9.88,72.8]],"dash":"dashed"},
+    {"text":"IN","at":[5.02,22.33],"cap":1.45,"length":1.88},
+    {"text":"OUT","at":[4.93,95.05],"cap":1.45,"length":3.58},
+    {"text":"OUT/THRU","at":[5.1,105.6],"cap":1.45,"length":9.72}
+  ]
+}

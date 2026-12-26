@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "zlob/vnicursal-vca/classic": {"panel":"#0c0c0d","ink":"#eeede9","red":"#e0302c","finish":"satin"}
+  },
+  "maker": "Złob",
+  "name": "VnIcursal VCA",
+  "title": {"text":" ","at":[1,1],"cap":0.1},
+  "sign": {"at":[20.22,125.51],"cap":1.71,"length":9.39},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":27.39,"y":57.51,"d":2.73,"color":"$red","lit":true},
+    {"x":27.39,"y":67.41,"d":2.73,"color":"$red","lit":true},
+    {"x":27.39,"y":77.3,"d":2.73,"color":"$red","lit":true},
+    {"x":27.39,"y":87.12,"d":2.73,"color":"$red","lit":true},
+    {"x":27.39,"y":96.76,"d":2.73,"color":"$red","lit":true},
+    {"x":27.39,"y":106.57,"d":2.73,"color":"$red","lit":true}
+  ],
+  "print": [
+    {"text":"VNICURSAL","at":[20.22,1.79],"cap":1.71,"weight":800,"length":15.7},
+    {"text":"VCA","at":[20.05,4.61],"cap":1.71,"weight":800,"length":6.48},
+    {"text":"I","at":[20.22,11.26],"cap":3.07,"weight":600,"length":0.85},
+    {"text":"II","at":[6.4,20.99],"cap":3.07,"weight":600,"length":2.39},
+    {"text":"III","at":[33.87,20.99],"cap":3.07,"weight":600,"length":3.58},
+    {"text":"IV","at":[6.57,51.88],"cap":3.07,"weight":600,"length":3.58},
+    {"text":"V","at":[33.87,51.88],"cap":3.07,"weight":600,"length":1.88},
+    {"text":"VI","at":[20.22,43.77],"cap":3.07,"weight":600,"length":3.58},
+    {"text":"C","at":[14.85,52.22],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,54.61],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"I","at":[15.02,58.7],"cap":2.05,"weight":650,"length":0.68},
+    {"text":"IN","at":[10.15,56.31],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,55.29],[14.08,53.24]],"weight":0.45},
+    {"text":"OUT","at":[27.13,62.63],"cap":1.62,"weight":850,"length":5.8},
+    {"text":"C","at":[14.85,61.95],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,64.33],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"II","at":[15.02,68.34],"cap":2.05,"weight":650,"length":1.71},
+    {"text":"IN","at":[10.15,66.13],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,65.1],[14.08,62.97]],"weight":0.45},
+    {"text":"OUT","at":[27.13,72.53],"cap":1.62,"weight":850,"length":5.8},
+    {"text":"C","at":[14.85,71.93],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,74.32],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"III","at":[15.02,78.24],"cap":2.05,"weight":650,"length":2.73},
+    {"text":"IN","at":[10.15,76.11],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,75.09],[14.08,72.95]],"weight":0.45},
+    {"text":"OUT","at":[27.13,82.42],"cap":1.62,"weight":850,"length":5.8},
+    {"text":"C","at":[14.85,81.83],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,84.22],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"IV","at":[15.02,88.05],"cap":2.05,"weight":650,"length":2.56},
+    {"text":"IN","at":[10.15,85.84],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,84.81],[14.08,82.85]],"weight":0.45},
+    {"text":"OUT","at":[27.13,92.24],"cap":1.62,"weight":850,"length":5.8},
+    {"text":"C","at":[14.85,91.64],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,94.03],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,97.7],"cap":2.05,"weight":650,"length":1.71},
+    {"text":"IN","at":[10.15,95.82],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,94.8],[14.08,92.66]],"weight":0.45},
+    {"text":"OUT","at":[27.13,101.88],"cap":1.62,"weight":850,"length":5.8},
+    {"text":"C","at":[14.85,101.45],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"V","at":[15.02,103.84],"cap":1.62,"weight":850,"length":1.54},
+    {"text":"VI","at":[15.02,107.17],"cap":2.05,"weight":650,"length":2.56},
+    {"text":"IN","at":[10.15,105.55],"cap":1.28,"rotate":-42,"weight":850,"length":2.05},
+    {"line":[[11.35,104.52],[14.08,102.47]],"weight":0.45},
+    {"box":[15.61,108.79,9.39,8.11],"radius":3.2,"weight":"rule"},
+    {"text":"SUM","at":[20.39,119.37],"cap":2.22,"weight":850,"length":8.53}
+  ],
+  "motifs": [
+    {"motif":"stars","color":"$ink","areas":[[1,6,39,48]],"count":46,"seed":4}
+  ],
+  "screwStyle": "hole",
+  "type": {"all":{"weight":800,"width":106},"maker":{"weight":800,"width":118}}
+}

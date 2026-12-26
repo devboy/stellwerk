@@ -1,0 +1,162 @@
+{
+  "id": "shakmat/geminis-path",
+  "manufacturer": "Shakmat",
+  "model": "Gemini's Path",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Stereo VCA pair with trigger detection and a built-in modulation source for envelope-style gating, accents, sidechain ducking and auto-panning.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/gp/GP-User-Manual.pdf",
+    "label": "Maker manual, power: Current Draw 50 mA @ +12V 30 mA @ -12V 0 mA @ +5V"
+  },
+  "ports": [
+    {
+      "id": "audioIn1",
+      "label": "IN1",
+      "xMm": 5.6,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "audioIn2",
+      "label": "IN2",
+      "xMm": 15.2,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "externalIn",
+      "label": "EXT",
+      "xMm": 25.1,
+      "yMm": 82.4,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "timeCvIn",
+      "label": "TIME CV",
+      "xMm": 24.771,
+      "yMm": 96.625,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "depthCvIn",
+      "label": "DPTH CV",
+      "xMm": 25.1,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "audioOut1",
+      "label": "OUT1",
+      "xMm": 5.312,
+      "yMm": 110.583,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "audioOut2",
+      "label": "OUT2",
+      "xMm": 15.25,
+      "yMm": 110.792,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 15.2,
+      "yMm": 21.9,
+      "kind": "knob",
+      "diameterMm": 14.16,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 15.2,
+      "yMm": 46.1,
+      "kind": "knob",
+      "diameterMm": 14.16,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "threshold",
+      "label": "THRSD",
+      "xMm": 24.5,
+      "yMm": 64.6,
+      "kind": "knob",
+      "diameterMm": 6.66,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 4.2,
+      "yMm": 68,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "assign",
+      "label": "ASSIGN",
+      "xMm": 4.2,
+      "yMm": 79.3,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "timePlus",
+      "label": "TIME+",
+      "xMm": 4.2,
+      "yMm": 32.6,
+      "kind": "button",
+      "diameterMm": 6.66,
+      "color": "#161618"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/doc/gp/GP-User-Manual.pdf",
+      "label": "Shakmat Gemini's Path official user manual; control/jack names, functions and signal categories"
+    },
+    {
+      "url": "https://shakmat.com/products/gemini-path/",
+      "label": "Maker page, width: Width: 6HP"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

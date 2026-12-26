@@ -1,0 +1,482 @@
+{
+  "id": "cosmotronic/cosmix",
+  "manufacturer": "Cosmotronic",
+  "model": "Cosmix",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Chainable stereo mixer with four mono and two stereo channels, mutes, aux send and a two-band stereo drive for enhancement or distortion.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://drive.google.com/file/d/17UtODY-LpZnFcFcTk4l0FTazSyH2PXG8/view",
+    "label": "Maker manual, power: +12V: 60mA -12V: 60mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 5.538,
+      "yMm": 98.952,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 18.246,
+      "yMm": 98.952,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 30.954,
+      "yMm": 98.952,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 43.661,
+      "yMm": 98.952,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in5",
+      "label": "Input 5 (normalled to 6)",
+      "xMm": 5.538,
+      "yMm": 112.948,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 18.246,
+      "yMm": 112.948,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in7",
+      "label": "Input 7 (normalled to 8)",
+      "xMm": 30.954,
+      "yMm": 112.948,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "in8",
+      "label": "Input 8",
+      "xMm": 43.661,
+      "yMm": 112.948,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "auxOut",
+      "label": "AUX out",
+      "xMm": 54.37,
+      "yMm": 112.948,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "outL",
+      "label": "Main out L",
+      "xMm": 65.078,
+      "yMm": 112.948,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "outR",
+      "label": "Main out R",
+      "xMm": 75.742,
+      "yMm": 112.948,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#d9d9d6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute1",
+      "label": "1 MUTE",
+      "xMm": 6.827,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "mute2",
+      "label": "2 MUTE",
+      "xMm": 20.778,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "mute3",
+      "label": "3 MUTE",
+      "xMm": 34.775,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "mute4",
+      "label": "4 MUTE",
+      "xMm": 48.771,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "mute56",
+      "label": "5-6 MUTE",
+      "xMm": 62.146,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "mute78",
+      "label": "7-8 MUTE",
+      "xMm": 75.475,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "level1",
+      "label": "1 level",
+      "xMm": 6.782,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "level2",
+      "label": "2 level",
+      "xMm": 20.734,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "level3",
+      "label": "3 level",
+      "xMm": 34.73,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "level4",
+      "label": "4 level",
+      "xMm": 48.682,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "level56",
+      "label": "5-6 level",
+      "xMm": 62.012,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "level78",
+      "label": "7-8 level",
+      "xMm": 75.342,
+      "yMm": 36.08,
+      "kind": "fader",
+      "default": 1.8,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "prePost1",
+      "label": "1 AUX PRE/POST",
+      "xMm": 6.96,
+      "yMm": 56.608,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 4.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "prePost2",
+      "label": "2 AUX PRE/POST",
+      "xMm": 20.912,
+      "yMm": 56.608,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 4.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "prePost3",
+      "label": "3 AUX PRE/POST",
+      "xMm": 34.908,
+      "yMm": 56.608,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 4.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "prePost4",
+      "label": "4 AUX PRE/POST",
+      "xMm": 48.905,
+      "yMm": 56.608,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 4.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan1",
+      "label": "1 PAN",
+      "xMm": 6.827,
+      "yMm": 65.272,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pan2",
+      "label": "2 PAN",
+      "xMm": 20.778,
+      "yMm": 65.272,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pan3",
+      "label": "3 PAN",
+      "xMm": 34.775,
+      "yMm": 65.272,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pan4",
+      "label": "4 PAN",
+      "xMm": 48.771,
+      "yMm": 65.272,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "aux1",
+      "label": "1 AUX send",
+      "xMm": 6.871,
+      "yMm": 83.667,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "aux2",
+      "label": "2 AUX send",
+      "xMm": 20.823,
+      "yMm": 83.667,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "aux3",
+      "label": "3 AUX send",
+      "xMm": 34.819,
+      "yMm": 83.667,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "aux4",
+      "label": "4 AUX send",
+      "xMm": 48.816,
+      "yMm": 83.667,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "markColor": "#ececea",
+      "faceShare": 0.82
+    },
+    {
+      "id": "driveLow",
+      "label": "DRIVE LOW",
+      "xMm": 62.057,
+      "yMm": 72.87,
+      "kind": "fader",
+      "default": 1.6,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "driveHigh",
+      "label": "DRIVE HIGH",
+      "xMm": 75.387,
+      "yMm": 72.87,
+      "kind": "fader",
+      "default": 1.6,
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#d9d9d6",
+      "markColor": "#d9d9d6"
+    },
+    {
+      "id": "driveBypass",
+      "label": "DRIVE / BYPASS",
+      "xMm": 56.014,
+      "yMm": 97.708,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BYPASS",
+        "DRIVE"
+      ],
+      "diameterMm": 5.4,
+      "color": "#d9d9d6"
+    },
+    {
+      "id": "main",
+      "label": "MAIN volume",
+      "xMm": 70.41,
+      "yMm": 97.175,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "markColor": "#ececea",
+      "faceShare": 0.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cosmotronic.nl/modules/cosmix/",
+      "label": "Cosmotronic product page (16 HP, 27 mm depth, panel image)"
+    },
+    {
+      "url": "https://drive.google.com/file/d/17UtODY-LpZnFcFcTk4l0FTazSyH2PXG8/view",
+      "label": "Cosmotronic Cosmix manual, linked from the product page (controls, inputs, outputs, normalling)"
+    }
+  ]
+}

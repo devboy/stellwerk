@@ -1,0 +1,365 @@
+{
+  "id": "weston-precision-audio/trivium",
+  "manufacturer": "Weston Precision Audio",
+  "model": "Trivium",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Voice companion for an external oscillator: state variable filter, VCA with overdrive, an ADSR and a second attack-decay envelope.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/triviummanual_r01.pdf",
+    "label": "Maker manual, power: Power consumption: +12V: 60mA -12V: 60mA"
+  },
+  "ports": [
+    {
+      "id": "adsrDecayIn",
+      "label": "ADSR Decay CV",
+      "xMm": 5.48,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "adsrReleaseIn",
+      "label": "ADSR Release CV",
+      "xMm": 15.47,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "adarAttackIn",
+      "label": "AD/AR Attack CV",
+      "xMm": 25.45,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "adarDecayIn",
+      "label": "AD/AR D/R CV",
+      "xMm": 35.43,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "cutoffIn",
+      "label": "Cutoff CV",
+      "xMm": 45.49,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "resIn",
+      "label": "Res CV",
+      "xMm": 55.48,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "audioIn",
+      "label": "In",
+      "xMm": 5.48,
+      "yMm": 111.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "gateIn",
+      "label": "Gate",
+      "xMm": 15.47,
+      "yMm": 111.21,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "vcaEnvIn",
+      "label": "VCA Env",
+      "xMm": 25.45,
+      "yMm": 111.21,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "adsrOut",
+      "label": "ADSR Env Out",
+      "xMm": 35.68,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "adarOut",
+      "label": "AD/AR Env Out",
+      "xMm": 45.58,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.99,
+      "color": ""
+    },
+    {
+      "id": "audioOut",
+      "label": "Out",
+      "xMm": 55.48,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 6.99,
+      "color": ""
+    }
+  ],
+  "controls": [
+    {
+      "id": "adsrAttack",
+      "label": "ADSR Attack",
+      "xMm": 10.15,
+      "yMm": 17.62,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "adarAttack",
+      "label": "AD/AR Attack",
+      "xMm": 28.23,
+      "yMm": 17.62,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff",
+      "xMm": 50.81,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 13.64,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "adarMode",
+      "label": "AD/AR Mode",
+      "xMm": 39.52,
+      "yMm": 30.73,
+      "kind": "button",
+      "diameterMm": 5.11,
+      "color": "#e8e5d8"
+    },
+    {
+      "id": "adsrDecay",
+      "label": "ADSR Decay",
+      "xMm": 10.15,
+      "yMm": 37.53,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "adarDecay",
+      "label": "AD/AR Decay / Release",
+      "xMm": 28.23,
+      "yMm": 37.53,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 50.81,
+      "yMm": 40.24,
+      "kind": "knob",
+      "diameterMm": 13.64,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "adsrSustain",
+      "label": "ADSR Sustain",
+      "xMm": 10.15,
+      "yMm": 57.37,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "vcaGain",
+      "label": "VCA Gain",
+      "xMm": 30.77,
+      "yMm": 63.27,
+      "kind": "knob",
+      "diameterMm": 12.96,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "filterEnv",
+      "label": "Filter Env",
+      "xMm": 50.81,
+      "yMm": 63.27,
+      "kind": "knob",
+      "diameterMm": 13.3,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "adsrRelease",
+      "label": "ADSR Release",
+      "xMm": 10.15,
+      "yMm": 77.28,
+      "kind": "knob",
+      "diameterMm": 11.76,
+      "color": "#4a4c50",
+      "bodyColor": "#a7aaad",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "prePost",
+      "label": "VCA Pre / Post",
+      "xMm": 25.61,
+      "yMm": 82.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Post",
+        "Pre"
+      ],
+      "default": "Pre",
+      "diameterMm": 3.92,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 35.51,
+      "yMm": 82.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "HOLD",
+        "AD/R",
+        "ADSR"
+      ],
+      "default": "AD/R",
+      "diameterMm": 3.92,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "filterCv",
+      "label": "Filter CV",
+      "xMm": 45.49,
+      "yMm": 82.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AD/R",
+        "ADSR"
+      ],
+      "default": "ADSR",
+      "diameterMm": 3.92,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "filterType",
+      "label": "Filter Type",
+      "xMm": 55.48,
+      "yMm": 82.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 3.92,
+      "color": "#c4c6c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/trivium.html",
+      "label": "Maker product page: description, 12 HP, depth 26 mm, front photo"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/triviummanual_r01.pdf",
+      "label": "Maker user manual Rev 01: jacks, controls, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,216 @@
+{
+  "id": "make-noise/optomix",
+  "manufacturer": "Make Noise",
+  "model": "Optomix",
+  "variant": "Rev2",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "Two low pass gates based on vactrols that shape loudness and brightness together, pinged by triggers or voltage-controlled, with a mixed output.",
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/optomix/optomix-manual.pdf",
+    "label": "Maker manual, power: requiring 25mA of +12VDC and 25mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Ch 1 Signal In",
+      "xMm": 6.82,
+      "yMm": 14.72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "damp1",
+      "label": "Damp 1",
+      "xMm": 20.03,
+      "yMm": 13.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ctrl1",
+      "label": "Ctrl 1",
+      "xMm": 33,
+      "yMm": 13.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 16.29,
+      "yMm": 51.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "strike1",
+      "label": "Strike 1",
+      "xMm": 33.38,
+      "yMm": 48.05,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "in2",
+      "label": "Ch 2 Signal In",
+      "xMm": 6.94,
+      "yMm": 66.64,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "damp2",
+      "label": "Damp 2",
+      "xMm": 19.95,
+      "yMm": 65.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ctrl2",
+      "label": "Ctrl 2",
+      "xMm": 33.19,
+      "yMm": 65.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 16.16,
+      "yMm": 102.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "strike2",
+      "label": "Strike 2",
+      "xMm": 33.19,
+      "yMm": 99.69,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "aux",
+      "label": "Aux",
+      "xMm": 6.13,
+      "yMm": 113.39,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sum",
+      "label": "Sum",
+      "xMm": 20.14,
+      "yMm": 114.12,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "dampKnob1",
+      "label": "Damp 1",
+      "xMm": 8.76,
+      "yMm": 30.68,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob1",
+      "label": "Ctrl 1",
+      "xMm": 31.12,
+      "yMm": 30.74,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "dampKnob2",
+      "label": "Damp 2",
+      "xMm": 9.38,
+      "yMm": 82.84,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob2",
+      "label": "Ctrl 2",
+      "xMm": 31.06,
+      "yMm": 83.03,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/optomix/",
+      "label": "Maker product page: identity, current generation, HP, depth"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/optomix/optomix-manual.pdf",
+      "label": "Maker manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.6
+    }
+  ]
+}

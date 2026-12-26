@@ -1,0 +1,41 @@
+{
+  "name": "stellwerk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plan and patch a eurorack case in 2D and 3D",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://devboy.github.io/stellwerk/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devboy/stellwerk.git",
+    "directory": "web"
+  },
+  "bugs": "https://github.com/devboy/stellwerk/issues",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && tsc -p smoke",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "fontkit": "^3.1.1",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

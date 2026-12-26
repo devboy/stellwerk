@@ -1,0 +1,421 @@
+{
+  "id": "forge-tme/vhikk-x",
+  "manufacturer": "Forge TME",
+  "model": "Vhikk X",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "depthMm": 15,
+  "description": "Stereo drone synth voice and effects processor with many switchable algorithms, macro-style controls, CV inputs and USB connectivity, for evolving textures and ambient sound.",
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.forge-tme.com/vhikk-x/",
+    "label": "Maker page, power: Current draw: +12V: 100mA, -12V: 10mA"
+  },
+  "ports": [
+    {
+      "id": "warpCv",
+      "label": "WARP CV",
+      "xMm": 5.501,
+      "yMm": 92.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "spanCv",
+      "label": "SPAN CV",
+      "xMm": 15.503,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "fuseCv",
+      "label": "FUSE CV",
+      "xMm": 25.604,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cellCv",
+      "label": "CELL CV",
+      "xMm": 96.016,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 106.217,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "feedCv",
+      "label": "FEED CV",
+      "xMm": 116.119,
+      "yMm": 92.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 5.501,
+      "yMm": 112.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 15.503,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA",
+      "xMm": 25.604,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 40.607,
+      "yMm": 113,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "basisCv",
+      "label": "BASIS CV (V/oct)",
+      "xMm": 50.708,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "fieldCv",
+      "label": "FIELD CV",
+      "xMm": 60.81,
+      "yMm": 112.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV",
+      "xMm": 70.812,
+      "yMm": 113,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "formCv",
+      "label": "FORM CV",
+      "xMm": 80.913,
+      "yMm": 113,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "scanCv",
+      "label": "SCAN CV",
+      "xMm": 96.116,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 106.117,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 116.219,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "warp",
+      "label": "WARP",
+      "xMm": 12.002,
+      "yMm": 14.7,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "span",
+      "label": "SPAN",
+      "xMm": 34.606,
+      "yMm": 14.8,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 87.314,
+      "yMm": 14.7,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "feed",
+      "label": "FEED",
+      "xMm": 109.818,
+      "yMm": 14.8,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 15.703,
+      "yMm": 41.7,
+      "kind": "knob",
+      "diameterMm": 19.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "form",
+      "label": "FORM",
+      "xMm": 106.117,
+      "yMm": 41.8,
+      "kind": "knob",
+      "diameterMm": 19.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "field",
+      "label": "FIELD",
+      "xMm": 60.91,
+      "yMm": 64.5,
+      "kind": "knob",
+      "diameterMm": 19.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "basisSeed",
+      "label": "BASIS / SEED (input volume in VOL mode)",
+      "xMm": 45.808,
+      "yMm": 39.2,
+      "kind": "encoder",
+      "diameterMm": 19.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "timeScan",
+      "label": "TIME / SCAN (output volume in VOL mode)",
+      "xMm": 76.012,
+      "yMm": 39.2,
+      "kind": "encoder",
+      "diameterMm": 19.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "fuse",
+      "label": "FUSE",
+      "xMm": 12.002,
+      "yMm": 70.5,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "cell",
+      "label": "CELL",
+      "xMm": 109.818,
+      "yMm": 70.6,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#1d1d22",
+      "bodyColor": "#111114",
+      "grip": "smooth",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "morphAttenuverter",
+      "label": "MORPH CV attenuverter",
+      "xMm": 34.306,
+      "yMm": 66.1,
+      "kind": "knob",
+      "diameterMm": 11.5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "formAttenuverter",
+      "label": "FORM CV attenuverter",
+      "xMm": 87.414,
+      "yMm": 66,
+      "kind": "knob",
+      "diameterMm": 11.5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "basisAttenuverter",
+      "label": "BASIS CV attenuverter",
+      "xMm": 43.307,
+      "yMm": 90.3,
+      "kind": "knob",
+      "diameterMm": 11.5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "fieldAttenuverter",
+      "label": "FIELD CV attenuverter",
+      "xMm": 60.81,
+      "yMm": 90.3,
+      "kind": "knob",
+      "diameterMm": 11.5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "timeAttenuverter",
+      "label": "TIME CV attenuverter",
+      "xMm": 78.413,
+      "yMm": 90.3,
+      "kind": "knob",
+      "diameterMm": 11.5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "markColor": "#e8d9e0"
+    },
+    {
+      "id": "algoLeft",
+      "label": "Algorithm select (left)",
+      "xMm": 53.909,
+      "yMm": 13.7,
+      "kind": "switch",
+      "options": [
+        "down",
+        "middle",
+        "up"
+      ],
+      "diameterMm": 7
+    },
+    {
+      "id": "algoRight",
+      "label": "Algorithm select (right)",
+      "xMm": 68.011,
+      "yMm": 13.7,
+      "kind": "switch",
+      "options": [
+        "down",
+        "middle",
+        "up"
+      ],
+      "diameterMm": 7
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 61.01,
+      "yMm": 26,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#1a1a1e"
+    },
+    {
+      "id": "bankVol",
+      "label": "BANK / VOL",
+      "xMm": 60.91,
+      "yMm": 44.8,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#1a1a1e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.forge-tme.com/vhikk-x/",
+      "label": "Forge TME product page and user guide: names, directions, normalling, 24 HP, 15 mm depth, current draw"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

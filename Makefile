@@ -1,0 +1,75 @@
+.PHONY: check check-content check-go check-types check-node check-format format build run site still smoke smoke-browser smoke-server
+
+# The app as plain files, without a server: build/site, to be served below BASE.
+#   PROJECT  the first rack with its modules; without one, the demonstration rack
+#   LIBRARY  a folder of module folders outside the repository, for photographs
+#   PUBLIC=1 only drawn faces and photographs that are cleared
+BASE ?= /stellwerk/
+PROJECT ?=
+
+# The code Prettier keeps in shape; what it leaves out is in .prettierignore.
+PRETTIER = web/node_modules/.bin/prettier --cache --cache-location web/node_modules/.cache/prettier "web/**/*.{ts,tsx,mjs}" "tools/**/*.mjs"
+
+web/node_modules: web/package-lock.json
+	npm --prefix web ci
+	touch web/node_modules
+
+# Everything. Each part also runs alone, and `make -j check` runs them side by side.
+check: check-content check-go check-types check-node check-format
+
+check-content:
+	node tools/content/check.mjs
+
+check-go:
+	@files=$$(gofmt -l cmd internal data); test -z "$$files" || { echo "not gofmt-formatted:" $$files; exit 1; }
+	go vet ./cmd/... ./data ./internal/...
+	go run ./cmd/contractgen -check
+	go test ./cmd/... ./data ./internal/...
+	# The browser mode must go on compiling, without server code.
+	GOOS=js GOARCH=wasm go vet ./cmd/stellwerk-wasm
+	! GOOS=js GOARCH=wasm go list -deps ./cmd/stellwerk-wasm | grep -qxE 'net/http|os/exec|github.com/devboy/stellwerk/internal/(filestore|durable|panelasset|httpapi|share|site)'
+
+check-types: web/node_modules
+	npm --prefix web run check
+
+check-node: web/node_modules
+	node --experimental-strip-types --test $$(find web/src tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
+
+check-format: web/node_modules
+	$(PRETTIER) --check
+
+format: web/node_modules
+	$(PRETTIER) --write
+
+build: web/node_modules
+	npm --prefix web run build
+	node tools/faceplates/build.mjs web/dist/faces data/library
+	go build -o build/stellwerk ./cmd/stellwerk
+
+site: web/node_modules
+	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
+	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
+	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
+	node tools/faceplates/build.mjs build/site/faces data/library $(LIBRARY)
+	go run ./cmd/site build -project "$(PROJECT)" -library "$(LIBRARY)" $(if $(PUBLIC),-public)
+
+# The picture the public page shows while it loads. Render it anew after the look has changed.
+still: web/node_modules
+	$(MAKE) site PUBLIC=1 BASE=/
+	node web/tools/still.mjs build/site web/tools/opening.webp
+
+# One run of each mode in the installed Chrome, not part of `check`. CHROME names another one.
+smoke:
+	$(MAKE) site PUBLIC=1 BASE=/stellwerk/
+	$(MAKE) build
+	$(MAKE) smoke-browser smoke-server
+
+# The scenarios alone, on what `site` and `build` have left.
+smoke-browser:
+	node --experimental-strip-types --test web/smoke/browserMode.smoke.ts
+
+smoke-server:
+	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts
+
+run: build
+	./build/stellwerk -addr 127.0.0.1:8123 -data .studio/project.json -web web/dist

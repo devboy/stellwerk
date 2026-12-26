@@ -1,0 +1,73 @@
+{
+  "variants": {
+    "make-noise/optomix": {"panel":"#19191c","ink":"#eeede8","gold":"#c3a362","finish":"satin"}
+  },
+  "maker": "Make Noise",
+  "screwStyle": "hole",
+  "title": {"at":[25.24,3.07],"cap":4.09,"length":17.05,"weight":450},
+  "parts": [
+    {"match":["jack:*","knob:*"],"unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "type": {"all":{"weight":500},"maker":{"weight":500}},
+  "print": [
+    {"ring":[7.5,3],"r":2.45,"fill":"$gold"},
+    {"ring":[7.5,125.5],"r":2.45,"fill":"$gold"},
+    {"line":[[1.36,5.37],[4.78,9.64]],"weight":0.5,"arrow":"end","head":2.4},
+    {"line":[[11.34,9.12],[39.74,9.12],[39.74,19.27],[11.34,19.27],[11.34,9.12]],"weight":0.42,"radius":0.3},
+    {"text":"DAMP","at":[13.64,14.07],"cap":2.56,"length":6.82,"color":"$gold","rotate":-90},
+    {"text":"CTRL","at":[27.12,14.07],"cap":2.39,"length":5.63,"color":"$gold","rotate":-90},
+    {"line":[[25.32,10.06],[25.32,18.25]],"color":"$gold","weight":0.35},
+    {"line":[[6.99,20.21],[8.61,23.02]],"weight":0.55},
+    {"line":[[19.01,19.44],[16.03,23.02]],"weight":0.55},
+    {"line":[[34.28,19.61],[31.46,25.58]],"weight":0.55},
+    {"line":[[14.15,30.27],[26.43,30.27]],"weight":0.55},
+    {"line":[[12.88,33.25],[29.5,45.36]],"weight":0.55},
+    {"text":"STRIKE","at":[27.12,39.99],"cap":2.3,"length":7.5,"weight":330,"rotate":39},
+    {"line":[[8.78,36.24],[8.78,43.49],[13.47,48.43]],"color":"$gold","weight":0.45,"radius":1},
+    {"ring":[16.63,51.08],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[33.34,48.18],"r":4.6,"color":"$gold","weight":0.35},
+    {"line":[[1.36,56.7],[4.78,60.97]],"weight":0.5,"arrow":"end","head":2.4},
+    {"line":[[11.34,60.46],[39.74,60.46],[39.74,70.6],[11.34,70.6],[11.34,60.46]],"weight":0.42,"radius":0.3},
+    {"text":"DAMP","at":[13.64,65.4],"cap":2.56,"length":6.82,"color":"$gold","rotate":-90},
+    {"text":"CTRL","at":[27.12,65.4],"cap":2.39,"length":5.63,"color":"$gold","rotate":-90},
+    {"line":[[25.32,61.39],[25.32,69.58]],"color":"$gold","weight":0.35},
+    {"line":[[6.99,71.54],[8.61,74.35]],"weight":0.55},
+    {"line":[[19.01,70.77],[16.03,74.35]],"weight":0.55},
+    {"line":[[34.28,70.94],[31.46,76.91]],"weight":0.55},
+    {"line":[[14.15,81.6],[26.43,81.6]],"weight":0.55},
+    {"line":[[12.88,84.59],[29.5,96.69]],"weight":0.55},
+    {"text":"STRIKE","at":[27.12,91.32],"cap":2.3,"length":7.5,"weight":330,"rotate":39},
+    {"line":[[8.78,87.57],[8.78,94.82],[13.47,99.76]],"color":"$gold","weight":0.45,"radius":1},
+    {"ring":[16.63,102.41],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[33.34,99.51],"r":4.6,"color":"$gold","weight":0.35},
+    {"line":[[21.15,54.15],[27.63,54.15]],"color":"$gold","weight":0.42,"arrow":"end"},
+    {"text":"OUT1","at":[6.99,48.26],"cap":2.73,"length":6.65,"weight":300},
+    {"text":"OUT2","at":[6.82,99.17],"cap":2.73,"length":6.82,"weight":300},
+    {"ring":[6.99,15.35],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[20.04,15.35],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[33.25,15.35],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[6.99,66.68],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[20.04,66.68],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[33.25,66.68],"r":4.6,"color":"$gold","weight":0.35},
+    {"text":"AUX","at":[3.24,107.1],"cap":2.56,"length":5.97,"weight":300,"rotate":-30},
+    {"ring":[6.65,113.58],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[20.29,113.58],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[16.63,102.24],"r":4.6,"color":"$gold","weight":0.35},
+    {"ring":[33.34,99.34],"r":4.6,"color":"$gold","weight":0.35},
+    {"text":"1","at":[26.43,105.65],"cap":2.73,"color":"$ink"},
+    {"curve":[[27.46,105.9],[29.16,106.42],[29.67,107.44],[29.84,108.29]],"color":"$gold","weight":0.42,"arrow":"end"},
+    {"line":[[8.87,109.14],[11.94,107.61],[27.71,109.83]],"color":"$gold","weight":0.42,"radius":1,"arrow":"end"},
+    {"line":[[20.29,109.14],[22.17,108.29],[27.71,111.7]],"color":"$gold","weight":0.42,"radius":1,"arrow":"end"},
+    {"line":[[19.78,105.05],[23.02,106.16],[28.31,108.29]],"color":"$gold","weight":0.42,"radius":1,"arrow":"end"},
+    {"ring":[32.66,113.15],"r":4.69,"color":"$gold","weight":0.35},
+    {"line":[[35.39,111.02],[30.44,110.51],[32.4,113.24],[30.44,115.97],[35.56,114.77]],"weight":0.7,"radius":0.2}
+  ],
+  "motifs": [
+    {"motif":"flint","pieces":[{"kind":"broken","points":[[1.36,23.02],[7.5,22],[12.45,24.05],[19.78,22.68]],"color":"$ink"},{"kind":"broken","points":[[1.88,24.56],[7.67,23.53],[12.45,25.58],[18.76,24.39]],"color":"$gold"},{"kind":"hatch","area":[14.5,25.58,4.26,3.07],"color":"$gold","angle":45},{"kind":"sparks","area":[18.42,34.11,7.16,4.26],"color":"$ink","count":4},{"kind":"grid","area":[0.85,37.52,5.12,5.97],"color":"$gold"},{"kind":"broken","points":[[1.36,74.35],[7.5,73.33],[12.45,75.38],[19.78,74.01]],"color":"$ink"},{"kind":"broken","points":[[1.88,75.89],[7.67,74.87],[12.45,76.91],[18.76,75.72]],"color":"$gold"},{"kind":"hatch","area":[14.5,76.91,4.26,3.07],"color":"$gold","angle":45},{"kind":"sparks","area":[18.42,85.44,7.16,4.26],"color":"$ink","count":4},{"kind":"grid","area":[0.85,88.85,5.12,5.97],"color":"$gold"}]}
+  ],
+  "name": "OPTOMIX",
+  "sign": {"at":[30.01,124.49],"cap":2,"length":12.5}
+}

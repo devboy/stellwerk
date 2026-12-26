@@ -1,0 +1,556 @@
+{
+  "id": "xor-electronics/nerdseq",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Tracker-style sequencer for CV, gates, modulation and sample or synth audio, programmed step by step on its own screen and extendable with expanders.",
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+    "label": "Maker manual, power: +12 V ~150 mA ... −12 V ~32 mA"
+  },
+  "ports": [
+    {
+      "id": "input1",
+      "label": "Input 1",
+      "xMm": 7.824,
+      "yMm": 15.338,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "input2",
+      "label": "Input 2",
+      "xMm": 7.928,
+      "yMm": 27.592,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "input3",
+      "label": "Input 3",
+      "xMm": 8.041,
+      "yMm": 39.779,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "input4",
+      "label": "Input 4",
+      "xMm": 7.891,
+      "yMm": 51.892,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track1Cv1",
+      "label": "CV 1",
+      "xMm": 124.749,
+      "yMm": 15.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track2Cv",
+      "label": "CV 2",
+      "xMm": 124.645,
+      "yMm": 27.433,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track3Cv",
+      "label": "CV 3",
+      "xMm": 124.699,
+      "yMm": 39.517,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track4Cv",
+      "label": "CV 4",
+      "xMm": 124.732,
+      "yMm": 51.633,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track5Cv",
+      "label": "CV 5",
+      "xMm": 124.599,
+      "yMm": 63.708,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track6Cv",
+      "label": "CV 6",
+      "xMm": 124.699,
+      "yMm": 75.933,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger1",
+      "label": "Trigger 1",
+      "xMm": 139.626,
+      "yMm": 15.112,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger2",
+      "label": "Trigger 2",
+      "xMm": 139.509,
+      "yMm": 27.229,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger3",
+      "label": "Trigger 3",
+      "xMm": 139.476,
+      "yMm": 39.458,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger4",
+      "label": "Trigger 4",
+      "xMm": 139.517,
+      "yMm": 51.692,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger5",
+      "label": "Trigger 5",
+      "xMm": 139.542,
+      "yMm": 63.737,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger6",
+      "label": "Trigger 6",
+      "xMm": 139.642,
+      "yMm": 75.871,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track1Mod1",
+      "label": "MOD 1",
+      "xMm": 154.524,
+      "yMm": 15.083,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track2Mod",
+      "label": "MOD 2",
+      "xMm": 154.307,
+      "yMm": 27.296,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track3Mod",
+      "label": "MOD 3",
+      "xMm": 154.399,
+      "yMm": 39.329,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track4Mod",
+      "label": "MOD 4",
+      "xMm": 154.378,
+      "yMm": 51.675,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track5Mod",
+      "label": "MOD 5",
+      "xMm": 154.328,
+      "yMm": 63.621,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "track6Mod",
+      "label": "MOD 6",
+      "xMm": 154.428,
+      "yMm": 75.833,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "sample7",
+      "label": "Sample 7",
+      "xMm": 124.961,
+      "yMm": 101.063,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "sample8",
+      "label": "Sample 8",
+      "xMm": 154.444,
+      "yMm": 101.162,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "Clock (input)",
+      "xMm": 7.97,
+      "yMm": 101.504,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset (input)",
+      "xMm": 7.961,
+      "yMm": 113.729,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "clock",
+      "label": "Clock (output)",
+      "xMm": 139.809,
+      "yMm": 113.242,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "Reset (output)",
+      "xMm": 154.607,
+      "yMm": 113.283,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "topMark",
+      "label": "MARK",
+      "xMm": 23.851,
+      "yMm": 76.354,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "topCopy",
+      "label": "COPY",
+      "xMm": 40.223,
+      "yMm": 76.125,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "topDelete",
+      "label": "DELETE",
+      "xMm": 56.304,
+      "yMm": 76.063,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "topRecord",
+      "label": "RECORD",
+      "xMm": 76.447,
+      "yMm": 75.917,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "topNerd",
+      "label": "NERD",
+      "xMm": 92.466,
+      "yMm": 76,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "topSetup",
+      "label": "SETUP",
+      "xMm": 108.568,
+      "yMm": 75.875,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 11.8,
+        "heightMm": 6.4
+      },
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navStart",
+      "label": "START",
+      "xMm": 23.938,
+      "yMm": 94.996,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navStop",
+      "label": "STOP",
+      "xMm": 40.265,
+      "yMm": 94.912,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navUp",
+      "label": "UP",
+      "xMm": 56.559,
+      "yMm": 94.813,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navShift",
+      "label": "SHIFT",
+      "xMm": 23.817,
+      "yMm": 111.254,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navOk",
+      "label": "OK",
+      "xMm": 40.273,
+      "yMm": 111.083,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "navDown",
+      "label": "DOWN",
+      "xMm": 56.442,
+      "yMm": 110.962,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "rightKey1",
+      "label": "Function key 1",
+      "xMm": 92.641,
+      "yMm": 94.629,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "rightKey2",
+      "label": "Function key 2",
+      "xMm": 76.622,
+      "yMm": 110.633,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "rightKey3",
+      "label": "Function key 3",
+      "xMm": 92.678,
+      "yMm": 110.892,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "rightKey4",
+      "label": "Function key 4",
+      "xMm": 108.884,
+      "yMm": 110.892,
+      "kind": "button",
+      "keycap": {
+        "widthMm": 14.86,
+        "heightMm": 14.86,
+        "dish": true
+      },
+      "diameterMm": 14.86,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "cvOffsetSwitch",
+      "label": "CV OFFSET",
+      "xMm": 125.15,
+      "yMm": 87.88,
+      "kind": "switch",
+      "diameterMm": 6.37,
+      "collar": "#060708",
+      "axis": "horizontal"
+    },
+    {
+      "id": "modOffsetSwitch",
+      "label": "MOD OFFSET",
+      "xMm": 154.82,
+      "yMm": 87.88,
+      "kind": "switch",
+      "diameterMm": 6.37,
+      "collar": "#060708",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/nerdseq/",
+      "label": "XOR Electronics NerdSEQ product page and front-panel image"
+    },
+    {
+      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+      "label": "Maker manual, power: +12 V ~150 mA ... −12 V ~32 mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 29.3,
+      "y": 15.9,
+      "width": 74.6,
+      "height": 50.4
+    }
+  ]
+}

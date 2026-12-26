@@ -1,0 +1,182 @@
+{
+  "id": "shakmat/dual-dagger",
+  "manufacturer": "Shakmat",
+  "model": "Dual Dagger",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Two-channel VCF whose lowpass and highpass corners are set independently, with one resonance knob and CV inputs; linking the two turns it into a steep band-pass.",
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/dd/DD-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 65 mA @ +12V 80 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "lpCv",
+      "label": "LPF CV",
+      "xMm": 4.9,
+      "yMm": 84.8,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panLp",
+      "label": "PANLP CV",
+      "xMm": 15.2,
+      "yMm": 84.8,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panHp",
+      "label": "PANHP CV",
+      "xMm": 25.2,
+      "yMm": 84.8,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 4.9,
+      "yMm": 96.7,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 15.2,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 25.2,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "hpCv",
+      "label": "HPF CV",
+      "xMm": 4.9,
+      "yMm": 110.9,
+      "direction": "in",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.2,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 25.2,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 15.2,
+      "yMm": 20.2,
+      "kind": "knob",
+      "diameterMm": 14.16,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 4.9,
+      "yMm": 31.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 6.1,
+      "axis": "horizontal"
+    },
+    {
+      "id": "resonance",
+      "label": "RES",
+      "xMm": 15.2,
+      "yMm": 44.7,
+      "kind": "knob",
+      "diameterMm": 14.16,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "resonanceAssignmentLeft",
+      "label": "RESONANCE ASSIGN (LEFT)",
+      "xMm": 4.9,
+      "yMm": 54.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 6.1,
+      "axis": "horizontal"
+    },
+    {
+      "id": "resonanceAssignmentRight",
+      "label": "RESONANCE ASSIGN (RIGHT)",
+      "xMm": 24.75,
+      "yMm": 54.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 3,
+      "travelMm": 6.1,
+      "axis": "horizontal"
+    },
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 15.2,
+      "yMm": 69.4,
+      "kind": "knob",
+      "diameterMm": 14.16,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/dual-dagger/",
+      "label": "Shakmat Dual Dagger product page and front panel"
+    },
+    {
+      "url": "https://shakmat.com/doc/dd/DD-User_Manual.pdf",
+      "label": "Shakmat Dual Dagger user manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "make-noise/sto": {"panel":"#19191c","ink":"#eeede8","gold":"#c3a362","patch":"#e4e6e3","dark":"#19191c","finish":"satin","blue":"#2b4bb0"}
+  },
+  "maker": "Make Noise",
+  "screwStyle": "hole",
+  "title": {"at":[20.29,4.43],"cap":6.48,"length":16.2,"weight":250},
+  "parts": [
+    {"match":["jack:*","knob:*"],"unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "type": {"all":{"weight":500},"maker":{"weight":500}},
+  "print": [
+    {"ring":[7.5,3],"r":2.45,"fill":"$gold"},
+    {"ring":[7.5,125.5],"r":2.45,"fill":"$gold"},
+    {"icon":"saw","at":[6.48,22.68],"size":4.09},
+    {"icon":"square","at":[10.23,22.68],"size":3.07},
+    {"text":"SUB","at":[20.04,23.28],"cap":3.24,"length":5.8,"weight":300},
+    {"line":[[16.97,25.5],[22.77,25.5]],"color":"$gold","weight":0.7},
+    {"icon":"sine","at":[31.98,22.85],"size":8.53},
+    {"text":"FREQ","at":[19.36,54.32],"cap":3.58,"length":9.21,"weight":320},
+    {"dot":[9.12,52.44],"r":1.79,"color":"$blue"},
+    {"dot":[8.61,52.44],"r":1.11,"color":"$gold"},
+    {"line":[[7.76,53.21],[9.46,51.67]],"color":"$dark","weight":0.4},
+    {"box":[26.69,72.22,11.94,9.98],"radius":0.3,"fill":"$patch"},
+    {"box":[26.69,95.67,11.94,10.83],"radius":0.3,"fill":"$patch"},
+    {"box":[2.05,106.07,10.15,13.47],"radius":0.3,"fill":"$patch"},
+    {"text":"LIN","at":[23.19,72.22],"cap":3.07,"length":5.63,"weight":320},
+    {"line":[[15.69,74.35],[26.69,74.35]],"weight":0.6},
+    {"text":"SYNC","at":[23.53,86.55],"cap":2.73,"length":5.97,"weight":320},
+    {"line":[[20.46,88.68],[27.12,88.68]],"weight":0.6},
+    {"line":[[19.01,89.79],[26.26,89.79]],"color":"$gold","weight":0.6},
+    {"text":"SHAPE","at":[22.34,95.25],"cap":3.07,"length":8.02,"weight":320},
+    {"line":[[10.91,97.72],[26.69,97.72]],"weight":0.6},
+    {"text":"EXPO","at":[7.42,104.11],"cap":3.07,"length":7.16,"weight":320},
+    {"text":"1V/OCT","at":[19.78,106.5],"cap":3.24,"length":9.38,"weight":320},
+    {"text":"S-GATE","at":[39.65,113.58],"cap":1.71,"length":7.67,"weight":320,"rotate":90},
+    {"ring":[7.67,15.35],"r":4.52,"color":"$gold","weight":0.35},
+    {"ring":[20.29,15.35],"r":4.52,"color":"$gold","weight":0.35},
+    {"ring":[32.57,15.35],"r":4.52,"color":"$gold","weight":0.35},
+    {"ring":[32.57,77.17],"r":4.43,"color":"$gold","weight":0.35},
+    {"ring":[32.57,89.11],"r":4.43,"color":"$gold","weight":0.35},
+    {"ring":[32.57,101.3],"r":4.43,"color":"$gold","weight":0.35},
+    {"ring":[7.84,113.58],"r":4.43,"color":"$gold","weight":0.35},
+    {"ring":[20.29,113.58],"r":4.43,"color":"$gold","weight":0.35},
+    {"ring":[32.57,113.58],"r":4.43,"color":"$gold","weight":0.35}
+  ],
+  "motifs": [
+    {"motif":"flint","pieces":[{"kind":"hatch","area":[0.85,27.29,5.12,8.53],"color":"$ink","angle":60},{"kind":"hatch","area":[30.53,47.58,7.67,6.14],"color":"$ink","angle":120},{"kind":"broken","points":[[0.85,45.19],[5.63,52.01],[3.41,57.13],[8.53,62.25],[23.02,60.71],[35.81,63.95]],"color":"$gold"},{"kind":"sparks","area":[12.79,65.66,12.79,4.26],"color":"$gold","count":6},{"kind":"grid","area":[19.78,76.74,4.95,5.97],"color":"$gold"},{"kind":"sparks","area":[1.71,79.3,12.79,4.26],"color":"$ink","count":5}]}
+  ],
+  "sign": {"at":[30.19,124.49],"cap":2,"length":12.5}
+}

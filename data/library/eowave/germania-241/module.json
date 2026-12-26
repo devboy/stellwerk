@@ -1,0 +1,113 @@
+{
+  "id": "eowave/germania-241",
+  "manufacturer": "Eowave",
+  "model": "Germania 241",
+  "variant": "4 HP",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Voltage-controlled amplifier built around germanium transistors that adds warmth and grit, usable as a VCA or for saturation and distortion.",
+  "power": {
+    "plus12Ma": 6,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/germania",
+    "label": "Maker page, power: 6 mA +12V, 6 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "mod1",
+      "label": "MOD 1",
+      "xMm": 5.2,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "mod2",
+      "label": "MOD 2",
+      "xMm": 15,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.2,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.1,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "signal",
+      "label": "Signal",
+      "xMm": 10.4,
+      "yMm": 24.3,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 10.4,
+      "yMm": 44.5,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    },
+    {
+      "id": "mod2-amt",
+      "label": "Mod2",
+      "xMm": 10,
+      "yMm": 64.3,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/germania",
+      "label": "Eowave product page: name, 4 HP, jack and knob functions"
+    },
+    {
+      "url": "https://www.eowave.com/modules/germania-mk1",
+      "label": "Eowave legacy page: the earlier version is 5 HP"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-germania-241-vca-mkii",
+      "label": "Dealer page, depth: Depth 25"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

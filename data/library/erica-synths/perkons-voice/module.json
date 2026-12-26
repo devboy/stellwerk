@@ -1,0 +1,253 @@
+{
+  "id": "erica-synths/perkons-voice",
+  "manufacturer": "Erica Synths",
+  "model": "Perkons Voice",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Digital percussion voice based on Erica Synths PERKONS HD-01, offering selectable synthesis algorithms and samples, an analogue multimode filter, overdrive, presets and tunable CV inputs.",
+  "power": {
+    "plus12Ma": 59,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1176/file_id/570/",
+    "label": "Maker manual, power: Power consumption +59mA, -30mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 10.874,
+      "yMm": 96.706,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tuneCv",
+      "label": "TUNE CV",
+      "xMm": 22.665,
+      "yMm": 96.206,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 34.602,
+      "yMm": 96.473,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE CV",
+      "xMm": 45.805,
+      "yMm": 96.256,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "patchCv",
+      "label": "PATCH CV",
+      "xMm": 57.908,
+      "yMm": 96.544,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "acc",
+      "label": "ACC",
+      "xMm": 10.978,
+      "yMm": 108.014,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "p1Cv",
+      "label": "P1 CV",
+      "xMm": 22.419,
+      "yMm": 108.443,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "p2Cv",
+      "label": "P2 CV",
+      "xMm": 34.385,
+      "yMm": 108.001,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cOffCv",
+      "label": "C-OFF CV",
+      "xMm": 45.643,
+      "yMm": 108.339,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 57.746,
+      "yMm": 108.143,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "algo",
+      "label": "ALGO",
+      "xMm": 13.09,
+      "yMm": 17.36,
+      "kind": "button",
+      "diameterMm": 6.2,
+      "color": "#cfccbf"
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 55.813,
+      "yMm": 23.607,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 12.845,
+      "yMm": 49.464,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 34.406,
+      "yMm": 49.464,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 55.859,
+      "yMm": 49.48,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "param1",
+      "label": "PARAM 1",
+      "xMm": 12.932,
+      "yMm": 74.978,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "param2",
+      "label": "PARAM 2",
+      "xMm": 34.431,
+      "yMm": 74.974,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 55.746,
+      "yMm": 74.983,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1c1d20",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "patchButton",
+      "label": "PATCH",
+      "xMm": 13.09,
+      "yMm": 30.46,
+      "kind": "button",
+      "diameterMm": 6.2,
+      "color": "#cfccbf"
+    },
+    {
+      "id": "vcfButton",
+      "label": "VCF",
+      "xMm": 45.163,
+      "yMm": 61.875,
+      "kind": "button",
+      "diameterMm": 6.2,
+      "color": "#cfccbf"
+    },
+    {
+      "id": "manualTrig",
+      "label": "MANUAL TRIG",
+      "xMm": 11.083,
+      "yMm": 86.748,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#cfccbf"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/perkons-voice-3246/",
+      "label": "Erica Synths Perkons Voice product page, manual link and product panel image"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1176/file_id/570/",
+      "label": "Erica Synths Perkons Voice user manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 24.3,
+      "y": 16.9,
+      "width": 19.7,
+      "height": 13.1
+    }
+  ]
+}

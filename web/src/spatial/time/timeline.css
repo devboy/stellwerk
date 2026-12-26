@@ -1,0 +1,15 @@
+.timeline { position: absolute; z-index: var(--over-labels); left: 50%; bottom: 18px; display: grid; justify-items: center; gap: var(--gap-3); width: min(860px, calc(100vw - 2 * var(--edge))); transform: translateX(-50%); animation: timeline-in var(--move) var(--settle) backwards; pointer-events: none; }
+.timeline > * { pointer-events: auto; }
+@keyframes timeline-in { from { opacity: 0; transform: translate(-50%, 18px); } }
+.timeline__words { display: flex; align-items: center; gap: var(--gap-3); min-height: 40px; white-space: nowrap; }
+.timeline__words strong { font-weight: 600; }
+.timeline__words > span { color: var(--light-2); }
+
+.timeline__track { position: relative; width: 100%; height: 34px; border-radius: var(--round); cursor: ew-resize; touch-action: none; }
+.timeline__line { position: absolute; top: 16px; right: 0; left: 0; height: 2px; background: var(--hairline); }
+.timeline__tick { position: absolute; top: 12px; width: 2px; height: 10px; margin-left: -1px; background: var(--light-3); }
+.timeline__tick[data-now] { top: 7px; height: 20px; background: var(--light); }
+.timeline__handle { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--light); box-shadow: 0 0 0 4px rgb(0 0 0 / .5), var(--shadow-near); transition: left var(--quick) var(--settle); }
+.timeline__track:active .timeline__handle { transition: none; transform: scale(1.18); }
+/* What just happened is told above the line, not over it. */
+.studio:has(.timeline) .notice-place { bottom: 176px; }

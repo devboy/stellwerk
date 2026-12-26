@@ -1,0 +1,172 @@
+{
+  "id": "bastl-instruments/grandpa",
+  "manufacturer": "Bastl Instruments",
+  "model": "grandPA",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two-voice granular sampler that plays WAV files from microSD, with gate triggering and CV control of grains. Needs +5 V. Discontinued.",
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/files/manual-grandpa-web.pdf",
+    "label": "Maker manual, power: power consumption: +12 <10mA, -12 <10mA"
+  },
+  "ports": [
+    {
+      "id": "trig-a",
+      "label": "TRIG A",
+      "xMm": 7.1,
+      "yMm": 99.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#ececea"
+    },
+    {
+      "id": "trig-b",
+      "label": "TRIG B",
+      "xMm": 18.9,
+      "yMm": 99.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#ececea"
+    },
+    {
+      "id": "cv-in",
+      "label": "CV IN",
+      "xMm": 7.1,
+      "yMm": 110.7,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-10V",
+      "diameterMm": 8.6,
+      "color": "#ececea"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 18.9,
+      "yMm": 110.7,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "0-5V",
+      "diameterMm": 8.6,
+      "color": "#ececea"
+    }
+  ],
+  "controls": [
+    {
+      "id": "knob-upper",
+      "label": "Upper knob (rate / grain / attack / start)",
+      "xMm": 12.5,
+      "yMm": 43.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#1b1b1e",
+      "bodyColor": "#131315",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "knob-lower",
+      "label": "Lower knob (crush / speed / release / end)",
+      "xMm": 12.5,
+      "yMm": 62.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#1b1b1e",
+      "bodyColor": "#131315",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "page",
+      "label": "PAGE / LOOP",
+      "xMm": 6.8,
+      "yMm": 73.2,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    },
+    {
+      "id": "up",
+      "label": "UP / SYNC",
+      "xMm": 18.6,
+      "yMm": 73.2,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    },
+    {
+      "id": "fn",
+      "label": "FN",
+      "xMm": 6.8,
+      "yMm": 80.9,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    },
+    {
+      "id": "down",
+      "label": "DOWN / SAVE",
+      "xMm": 18.6,
+      "yMm": 80.9,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    },
+    {
+      "id": "trigger-a",
+      "label": "Trigger A button",
+      "xMm": 6.8,
+      "yMm": 89.1,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    },
+    {
+      "id": "trigger-b",
+      "label": "Trigger B button",
+      "xMm": 18.6,
+      "yMm": 89.1,
+      "kind": "button",
+      "diameterMm": 3.4,
+      "color": "#232426"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/grandpa",
+      "label": "Bastl product page: name, functions, width, depth"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-grandpa-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 2.5,
+      "y": 10.5,
+      "width": 12.8,
+      "height": 17.7
+    }
+  ],
+  "variants": [
+    {
+      "id": "aluminium",
+      "name": "Aluminium"
+    }
+  ],
+  "defaultVariant": "aluminium"
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "shakmat/sumdif": {"panel":"#d0d0d1","ink":"#18191b","finish":"brushed","check":"#6b6e73"}
+  },
+  "maker": "Shakmat",
+  "name": "SumDif",
+  "title": {"text":"SUMDIF","at":[4.69,8.62],"cap":1.71,"length":7.85},
+  "screwStyle": "hole",
+  "sign": {"at":[5.12,121.25],"cap":1.88,"length":7.85},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"text":"AB","at":[4.95,23.55],"cap":1.79,"length":3.92},
+    {"text":"A+B","at":[4.95,48.21],"cap":1.79,"length":5.29},
+    {"text":"A−B","at":[4.95,60.41],"cap":1.79,"length":5.12},
+    {"text":"CD","at":[4.95,78.5],"cap":1.79,"length":4.1},
+    {"text":"C+D","at":[4.95,102.99],"cap":1.79,"length":5.63},
+    {"text":"C−D","at":[4.95,115.02],"cap":1.79,"length":5.63}
+  ],
+  "motifs": [
+    {"motif":"checker","color":"$check","areas":[[1.6,11,6.959999999999999,92]]}
+  ],
+  "type": {"all":{"weight":560,"width":100},"title":{"weight":500,"width":100,"track":0.05},"label":{"weight":580,"width":96}}
+}

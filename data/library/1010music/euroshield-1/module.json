@@ -1,0 +1,138 @@
+{
+  "id": "1010music/euroshield-1",
+  "manufacturer": "1010music",
+  "model": "euroshield 1",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "Programmable DIY carrier board for a Teensy 3.x (not included), making your own audio effect, sound source or CV and MIDI utility. Discontinued.",
+  "ports": [
+    {
+      "id": "midi-in",
+      "label": "MIDI IN",
+      "xMm": 5.65,
+      "yMm": 89.35,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    },
+    {
+      "id": "midi-out",
+      "label": "MIDI OUT",
+      "xMm": 34.5,
+      "yMm": 89.35,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.6,
+      "yMm": 104.4,
+      "direction": "in",
+      "signal": "audio / CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 34.5,
+      "yMm": 104.4,
+      "direction": "out",
+      "signal": "audio / CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.6,
+      "yMm": 114.15,
+      "direction": "in",
+      "signal": "audio / CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 34.5,
+      "yMm": 114.15,
+      "direction": "out",
+      "signal": "audio / CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 8.4,
+      "color": "#191a1d"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pot-upper",
+      "label": "Upper Pot",
+      "xMm": 10.25,
+      "yMm": 16.2,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#17181a",
+      "bodyColor": "#141416",
+      "mark": "none"
+    },
+    {
+      "id": "button",
+      "label": "Push Button",
+      "xMm": 10.2,
+      "yMm": 27.35,
+      "kind": "button",
+      "diameterMm": 4,
+      "color": "#c9c2ae",
+      "bezel": "#b9bebf"
+    },
+    {
+      "id": "pot-lower",
+      "label": "Lower Pot",
+      "xMm": 10.15,
+      "yMm": 38.95,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#17181a",
+      "bodyColor": "#141416",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/euroshield1",
+      "label": "1010music product page: 8 HP, jacks, two knobs, one push button, 4 LEDs"
+    },
+    {
+      "url": "https://1010music.com/euroshield-user-guide",
+      "label": "Euroshield User Guide: Teensy installation and MIDI compatibility"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 34.1,
+      "y": 3
+    },
+    {
+      "x": 33.6,
+      "y": 125.5
+    }
+  ]
+}

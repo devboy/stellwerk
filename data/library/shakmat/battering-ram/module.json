@@ -1,0 +1,259 @@
+{
+  "id": "shakmat/battering-ram",
+  "manufacturer": "Shakmat",
+  "model": "Battering Ram",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "Kick drum voice with pitch, decay and click controls, two drive modes, switchable high-pass filter, envelope output, velocity input and presets.",
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/ram/RAM-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 85 mA @ +12V 10 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "trigIn",
+      "label": "TRIG",
+      "xMm": 4.97,
+      "yMm": 99.14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE CV",
+      "xMm": 15.03,
+      "yMm": 99.14,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 25.16,
+      "yMm": 99.14,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "envOut",
+      "label": "ENVLP",
+      "xMm": 35.09,
+      "yMm": 99.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "velCv",
+      "label": "VELOCITY",
+      "xMm": 5.1,
+      "yMm": 111.28,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "clickCv",
+      "label": "CLICK CV",
+      "xMm": 15.16,
+      "yMm": 111.28,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH CV",
+      "xMm": 25.09,
+      "yMm": 111.28,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.22,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 10.77,
+      "yMm": 16.71,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 29.42,
+      "yMm": 36.82,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 10.97,
+      "yMm": 49.67,
+      "kind": "knob",
+      "diameterMm": 7.34,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "click",
+      "label": "CLICK",
+      "xMm": 29.54,
+      "yMm": 62.58,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 10.97,
+      "yMm": 81.85,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 24.51,
+      "yMm": 18.83,
+      "kind": "button",
+      "diameterMm": 5.46,
+      "color": "#161618"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG button",
+      "xMm": 34.25,
+      "yMm": 18.95,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "driveType",
+      "label": "DRIVE TYPE",
+      "xMm": 10.9,
+      "yMm": 34.18,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#9c9da0"
+    },
+    {
+      "id": "store",
+      "label": "STORE/RECALL",
+      "xMm": 10.9,
+      "yMm": 62.71,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#9c9da0"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 24.96,
+      "yMm": 77.49,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#9c9da0"
+    },
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 35.09,
+      "yMm": 77.42,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "lock",
+      "label": "LOCK",
+      "xMm": 24.9,
+      "yMm": 86.99,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#9c9da0"
+    },
+    {
+      "id": "inv",
+      "label": "INV",
+      "xMm": 35.29,
+      "yMm": 87.06,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/battering-ram/",
+      "label": "Shakmat product page: identity, HP, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/ram/RAM-User_Manual.pdf",
+      "label": "Shakmat user manual: jack and control names, directions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

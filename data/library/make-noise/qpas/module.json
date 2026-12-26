@@ -1,0 +1,322 @@
+{
+  "id": "make-noise/qpas",
+  "manufacturer": "Make Noise",
+  "model": "QPAS",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Stereo analog filter with four cores and a voltage-controlled input amplifier; separate outputs give lowpass, bandpass, highpass and an extra peaked response for vowel-like sweeps.",
+  "power": {
+    "plus12Ma": 166,
+    "minus12Ma": 190,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/qpas/qpas-manual.pdf",
+    "label": "Maker manual, power: requiring 166mA of +12VDC and 190mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L (Mono) In",
+      "xMm": 6.88,
+      "yMm": 16.58,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 20.42,
+      "yMm": 16.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "levelCv",
+      "label": "Level CV",
+      "xMm": 7.07,
+      "yMm": 37.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "lpL",
+      "label": "LP L Out",
+      "xMm": 70.43,
+      "yMm": 16.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bpL",
+      "label": "BP L Out",
+      "xMm": 70.38,
+      "yMm": 29.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "hpL",
+      "label": "HP L Out",
+      "xMm": 70.38,
+      "yMm": 42.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "spL",
+      "label": "SP L Out",
+      "xMm": 70.38,
+      "yMm": 55.22,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "lpR",
+      "label": "LP R Out",
+      "xMm": 83.97,
+      "yMm": 16.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bpR",
+      "label": "BP R Out",
+      "xMm": 83.88,
+      "yMm": 29.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "hpR",
+      "label": "HP R Out",
+      "xMm": 83.93,
+      "yMm": 42.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "spR",
+      "label": "SP R Out",
+      "xMm": 83.72,
+      "yMm": 55.22,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "freq1Cv",
+      "label": "FREQ 1 CV",
+      "xMm": 36.72,
+      "yMm": 100.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "freq2Cv",
+      "label": "FREQ 2 CV",
+      "xMm": 36.62,
+      "yMm": 113.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "radiateLCv",
+      "label": "Radiate-L CV",
+      "xMm": 8.12,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bangL",
+      "label": "!!¡¡ L",
+      "xMm": 21.33,
+      "yMm": 114.07,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "qCv",
+      "label": "Q CV",
+      "xMm": 53.72,
+      "yMm": 113.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bangR",
+      "label": "!!¡¡ R",
+      "xMm": 69.43,
+      "yMm": 113.57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "radiateRCv",
+      "label": "Radiate-R CV",
+      "xMm": 82.93,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 9.73,
+      "yMm": 55.22,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "freq",
+      "label": "Freq",
+      "xMm": 36.03,
+      "yMm": 44.22,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "freqAtt",
+      "label": "FREQ 1 CV Att.",
+      "xMm": 36.02,
+      "yMm": 83.71,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "radiateL",
+      "label": "Radiate-L",
+      "xMm": 9.57,
+      "yMm": 75.72,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "radiateLAtt",
+      "label": "Radiate-L CV Att.",
+      "xMm": 10.48,
+      "yMm": 98.32,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 57.08,
+      "yMm": 76.62,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "qAtt",
+      "label": "Q CV Att.",
+      "xMm": 56.82,
+      "yMm": 97.69,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "radiateR",
+      "label": "Radiate-R",
+      "xMm": 81.07,
+      "yMm": 77.07,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "radiateRAtt",
+      "label": "Radiate-R CV Att.",
+      "xMm": 82.28,
+      "yMm": 97.78,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/qpas/",
+      "label": "Make Noise product page: HP, depth, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/qpas/qpas-manual.pdf",
+      "label": "Make Noise manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

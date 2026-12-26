@@ -1,0 +1,338 @@
+{
+  "id": "intellijel/quadra",
+  "manufacturer": "Intellijel",
+  "model": "Quadra",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Four function generators for attack-decay or attack-hold-release envelopes and looping LFO shapes, with linear or exponential curves and an optional expander.",
+  "power": {
+    "plus12Ma": 52,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/quadra_manual_2018.09.13.pdf",
+    "label": "Maker manual, power: Current Draw 52 mA @ +12V, 5 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 9.26,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 23.41,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 37.63,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 51.78,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env1",
+      "label": "ENV 1",
+      "xMm": 9.26,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env2",
+      "label": "ENV 2",
+      "xMm": 23.41,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env3",
+      "label": "ENV 3",
+      "xMm": 37.63,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env4",
+      "label": "ENV 4",
+      "xMm": 51.78,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "ATTACK 1",
+      "xMm": 13.23,
+      "yMm": 17.87,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decay1",
+      "label": "DECAY 1",
+      "xMm": 47.73,
+      "yMm": 17.87,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "shape1",
+      "label": "EXP/LIN 1",
+      "xMm": 30.44,
+      "yMm": 12.21,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "EXP",
+      "diameterMm": 3.9,
+      "travelMm": 5.8,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "mode1",
+      "label": "MODE 1",
+      "xMm": 30.44,
+      "yMm": 24.26,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "AD",
+        "ASR",
+        "CYCLE"
+      ],
+      "default": "AD",
+      "diameterMm": 3.9,
+      "travelMm": 7.4,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "attack2",
+      "label": "ATTACK 2",
+      "xMm": 13.23,
+      "yMm": 39.99,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decay2",
+      "label": "DECAY 2",
+      "xMm": 47.73,
+      "yMm": 39.99,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "shape2",
+      "label": "EXP/LIN 2",
+      "xMm": 30.44,
+      "yMm": 34.26,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "EXP",
+      "diameterMm": 3.9,
+      "travelMm": 5.8,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "mode2",
+      "label": "MODE 2",
+      "xMm": 30.44,
+      "yMm": 46.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "AD",
+        "ASR",
+        "CYCLE"
+      ],
+      "default": "AD",
+      "diameterMm": 3.9,
+      "travelMm": 7.4,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "attack3",
+      "label": "ATTACK 3",
+      "xMm": 13.23,
+      "yMm": 62.04,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decay3",
+      "label": "DECAY 3",
+      "xMm": 47.73,
+      "yMm": 62.04,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "shape3",
+      "label": "EXP/LIN 3",
+      "xMm": 30.44,
+      "yMm": 56.22,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "EXP",
+      "diameterMm": 3.9,
+      "travelMm": 5.8,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "mode3",
+      "label": "MODE 3",
+      "xMm": 30.44,
+      "yMm": 68.18,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "AD",
+        "ASR",
+        "CYCLE"
+      ],
+      "default": "AD",
+      "diameterMm": 3.9,
+      "travelMm": 7.4,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "attack4",
+      "label": "ATTACK 4",
+      "xMm": 13.23,
+      "yMm": 84.08,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decay4",
+      "label": "DECAY 4",
+      "xMm": 47.73,
+      "yMm": 84.08,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "shape4",
+      "label": "EXP/LIN 4",
+      "xMm": 30.44,
+      "yMm": 78.26,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "EXP",
+      "diameterMm": 3.9,
+      "travelMm": 5.8,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    },
+    {
+      "id": "mode4",
+      "label": "MODE 4",
+      "xMm": 30.44,
+      "yMm": 90.23,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "AD",
+        "ASR",
+        "CYCLE"
+      ],
+      "default": "AD",
+      "diameterMm": 3.9,
+      "travelMm": 7.4,
+      "axis": "horizontal",
+      "capWidthMm": 3.9,
+      "capLengthMm": 2.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/legacy/quadra/",
+      "label": "Intellijel legacy page: product is discontinued"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/quadra_manual_2018.09.13.pdf",
+      "label": "Manual: names, directions, switch positions, depth (its 6 hp width figure is wrong)"
+    },
+    {
+      "url": "https://postmodular.co.uk/modules/quadra",
+      "label": "Dealer page, width: width: 12HP"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

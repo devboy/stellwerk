@@ -1,0 +1,129 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Workbench } from '../../workbench/api.ts';
+import { readAddress } from '../page/address.ts';
+import { publicPatch } from '../page/publicPatch.ts';
+import { descriptionOf } from '../page/SharePage.tsx';
+import { createPageCamera } from '../page/shootPage.ts';
+import { revealPage, writePage, type MadePage } from '../page/writePage.ts';
+import { download } from './save.ts';
+import { usePhotoStudio } from './usePhotoStudio.ts';
+
+export type PageSettings = {
+  title: string;
+  text: string;
+  address: string;
+  faceplates: boolean;
+  notes: boolean;
+  film: boolean;
+  turn: boolean;
+};
+export type PageWork = { label: string; part: number | null } | null;
+
+/** Makes a share page: what goes in, how its link will look, and the finished folder. */
+export function usePageDesk(workbench: Workbench) {
+  const project = useMemo(() => workbench.shown?.project ?? workbench.project, []),
+    { openSheet, notify } = workbench;
+  const studio = usePhotoStudio(workbench, project),
+    leaving = useRef(new AbortController()),
+    stop = useRef<AbortController | null>(null);
+  // Outside photos belong to their makers, so the page starts with the app's own drawings.
+  const [settings, setSettings] = useState<PageSettings>(() => ({
+    title: workbench.patchName,
+    text: '',
+    address: '',
+    faceplates: false,
+    notes: false,
+    film: false,
+    turn: true,
+  }));
+  const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null),
+    [fresh, setFresh] = useState(false),
+    [work, setWork] = useState<PageWork>(null),
+    [written, setWritten] = useState<MadePage | null>(null);
+  const address = readAddress(settings.address);
+  const patch = useMemo(() => publicPatch(project, settings).patch, [settings]),
+    text = descriptionOf(patch);
+
+  useEffect(() => {
+    if (!studio) return;
+    const outdated = new AbortController();
+    setFresh(false);
+    studio
+      .work(signal => createPageCamera(studio, settings.faceplates, signal).preview(), outdated.signal)
+      .then(blob => {
+        setPreview({ blob, url: URL.createObjectURL(blob) });
+        setFresh(true);
+      })
+      .catch(error => {
+        if (outdated.signal.aborted || leaving.current.signal.aborted) return;
+        console.error(error);
+        notify({ text: 'The preview picture could not be taken.', tone: 'problem' });
+      });
+    return () => outdated.abort();
+  }, [studio, settings.faceplates]);
+  useEffect(() => () => leaving.current.abort(), []);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview.url);
+    },
+    [preview],
+  );
+
+  const canWrite = !!studio && !!preview && fresh && !work && !!settings.title.trim() && !address.problem;
+  const change = (next: Partial<PageSettings>) => {
+    if (work) return;
+    setSettings(now => ({ ...now, ...next }));
+    setWritten(null);
+  };
+  const write = async () => {
+    if (!canWrite) return;
+    const stopping = (stop.current = new AbortController()),
+      gone = AbortSignal.any([stopping.signal, leaving.current.signal]);
+    setWork({ label: 'Drawing the rack', part: null });
+    try {
+      const made = await studio.work(
+        signal =>
+          writePage(
+            { ...settings, address: address.url },
+            project,
+            createPageCamera(studio, settings.faceplates, signal),
+            preview.blob,
+            (label, part) => {
+              if (!gone.aborted) setWork({ label, part });
+            },
+            signal,
+          ),
+        stopping.signal,
+      );
+      if (made.kind === 'download') download(made.name, made.content);
+      setWritten(made);
+    } catch (error) {
+      if (!gone.aborted) {
+        console.error(error);
+        notify({ text: error instanceof Error ? error.message : 'The page could not be made.', tone: 'problem' });
+      }
+    } finally {
+      stop.current = null;
+      if (!leaving.current.signal.aborted) setWork(null);
+    }
+  };
+  return {
+    settings,
+    change,
+    address,
+    patch,
+    text,
+    preview,
+    fresh,
+    work,
+    written,
+    canWrite,
+    write: () => void write(),
+    stop: () => stop.current?.abort(),
+    /** Ends whatever is being made, too. */ close: () => openSheet(null),
+    reveal: () => {
+      if (written?.kind === 'folder') void revealPage(written.folder);
+    },
+  };
+}
+export type PageDesk = ReturnType<typeof usePageDesk>;

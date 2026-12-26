@@ -1,0 +1,153 @@
+{
+  "id": "neuzeit-instruments/warpex",
+  "manufacturer": "Neuzeit Instruments",
+  "model": "WarpEx",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Expander for the Warp voice adding MIDI and MPE input with thru, and four-voice polyphony with separate trigger and pitch voltage inputs per voice.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.neuzeit-instruments.com/warpex",
+    "label": "Maker page, power: Current draw +12 V 60 mA Current draw −12 V 10 mA Current draw +5 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 4.95,
+      "yMm": 16.65,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "voct1",
+      "label": "V/OCT 1",
+      "xMm": 15.15,
+      "yMm": 16.65,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 4.95,
+      "yMm": 30.75,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "voct2",
+      "label": "V/OCT 2",
+      "xMm": 15.3,
+      "yMm": 30.75,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 5.1,
+      "yMm": 44.7,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "voct3",
+      "label": "V/OCT 3",
+      "xMm": 15.3,
+      "yMm": 44.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 4.95,
+      "yMm": 58.65,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "voct4",
+      "label": "V/OCT 4",
+      "xMm": 15.3,
+      "yMm": 58.65,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "±8 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI IN (3.5 mm, Type B)",
+      "xMm": 4.95,
+      "yMm": 111.3,
+      "direction": "in",
+      "signal": "MIDI",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI THRU (3.5 mm, Type B)",
+      "xMm": 15.15,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "MIDI",
+      "voltage": "5 V",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "voiceMode",
+      "label": "Voice mode (Mono/Poly/MPE)",
+      "xMm": 10.2,
+      "yMm": 101.7,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#2b35ff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.neuzeit-instruments.com/warpex",
+      "label": "Neuzeit WarpEx product page: name, 4 HP, 20 mm depth, functions"
+    },
+    {
+      "url": "https://www.neuzeit-instruments.com/mediafiles/Manuals/Warp/Warp_Manual_v2_00.pdf",
+      "label": "Neuzeit Warp manual v2.00: WarpEx jacks, button, MIDI type, voltages, connection"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.6
+    }
+  ]
+}

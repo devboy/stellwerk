@@ -1,0 +1,184 @@
+{
+  "id": "sylph-modular/uo-c",
+  "manufacturer": "Sylph Modular",
+  "model": "uO_c (micro Ornament & Crime)",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Compact Ornament and Crime multi-tool with display: quad quantizer, shift register, envelopes, LFOs and sequencer apps, using four trigger and four voltage inputs.",
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 6.096,
+      "yMm": 86.364,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 15.597,
+      "yMm": 86.364,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 25.097,
+      "yMm": 86.364,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 34.651,
+      "yMm": 86.364,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 6.096,
+      "yMm": 99.193,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 15.597,
+      "yMm": 99.193,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 25.097,
+      "yMm": 99.193,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 34.651,
+      "yMm": 99.193,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 6.096,
+      "yMm": 111.968,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 15.597,
+      "yMm": 111.968,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "outC",
+      "label": "Out C",
+      "xMm": 25.097,
+      "yMm": 111.968,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.67
+    },
+    {
+      "id": "outD",
+      "label": "Out D",
+      "xMm": 34.651,
+      "yMm": 111.968,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.67
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up button",
+      "xMm": 10.068,
+      "yMm": 46.054,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.94,
+      "color": "#101113"
+    },
+    {
+      "id": "down",
+      "label": "Down button",
+      "xMm": 30.518,
+      "yMm": 46.161,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.94,
+      "color": "#101113"
+    },
+    {
+      "id": "encoderLeft",
+      "label": "Left encoder (push)",
+      "xMm": 10.068,
+      "yMm": 63.499,
+      "kind": "encoder",
+      "diameterMm": 16.54,
+      "color": "#2a2d31",
+      "bodyColor": "#151619",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encoderRight",
+      "label": "Right encoder (push)",
+      "xMm": 30.304,
+      "yMm": 63.499,
+      "kind": "encoder",
+      "diameterMm": 16.54,
+      "color": "#2a2d31",
+      "bodyColor": "#151619",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://sylphmodular.top/product/uo_c/",
+      "label": "Sylph Modular product page (identity, 8 HP, 30 mm depth, panel photo; positions measured from photo)"
+    },
+    {
+      "url": "https://ornament-and-cri.me/user-manual-v1_3/",
+      "label": "Ornament & Crime v1.3 user manual (input/output names, encoders, Up/Down buttons)"
+    }
+  ],
+  "screens": [
+    {
+      "x": 3.9,
+      "y": 15,
+      "width": 32.7,
+      "height": 18.3
+    }
+  ]
+}

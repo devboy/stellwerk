@@ -1,0 +1,125 @@
+/* Everything drawn on the rack is in millimetres. --px is one screen pixel in that unit, for lines that keep their width. */
+.rack2d {
+  position: relative; min-width: 0; min-height: 0; height: 100%; overflow: clip;
+  background: var(--dusk); color: var(--light); font: 12px/1.35 var(--font);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.rack2d :is(img, image, svg) { -webkit-user-drag: none; }
+.rack2d-viewport { position: absolute; inset: 0; overflow: clip; outline: none; touch-action: none; overscroll-behavior: none; }
+.rack2d-viewport:focus-visible:not([data-focused-by-pointer]) { box-shadow: inset 0 0 0 2px rgb(from var(--light) r g b / 0.5); }
+.rack2d-scene { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; }
+/* The reduced-motion rule gives every property a brief transition, which would make zooming and panning lag. */
+.rack2d-scene, .rack2d-scene * { transition-property: none; }
+.rack2d-annotations { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.rack2d-viewport { cursor: default; }
+.rack2d-viewport[data-cursor="grab"] { cursor: grab; }
+.rack2d-viewport[data-cursor="crosshair"] { cursor: crosshair; }
+.rack2d-viewport[data-cursor="pointer"] { cursor: pointer; }
+.rack2d-viewport:is([data-cursor="grabbing"], [data-cursor="moving"]) { cursor: grabbing; }
+.rack2d[data-space] .rack2d-viewport { cursor: grab; }
+
+.rack2d-case-body { fill: #1b1c1f; stroke: #34353a; stroke-width: 1; }
+.rack2d-well { fill: #08090a; }
+.rack2d-rail-bar { fill: #4a4b4f; }
+.rack2d-rail-hole { fill: #08090a; }
+.rack2d-bench-zone rect { fill: #131416; stroke: #2a2b2f; stroke-width: 1; }
+.rack2d-bench-zone text { fill: var(--light-3); font-size: 6px; font-weight: 550; }
+.rack2d-bench-zone[data-state="valid"] rect { fill: #26272a; stroke: var(--light); stroke-width: calc(2 * var(--px)); }
+.rack2d-bench-zone[data-state="blocked"] rect { fill: #33211f; stroke: var(--refuse); stroke-width: calc(2 * var(--px)); }
+
+.rack2d-module, .rack2d-anchor { outline: none; }
+.rack2d-title-strip { fill: transparent; }
+.rack2d-panel { stroke: #0a0e10; stroke-width: .3; }
+.rack2d-module:is([data-pointed], :has([data-pointed])) > .rack2d-panel-instance > .rack2d-panel { stroke: var(--light-2); stroke-width: calc(2 * var(--px)); }
+.rack2d-module:focus-visible > .rack2d-panel-instance > .rack2d-panel { stroke: var(--light); stroke-width: calc(5 * var(--px)); }
+.rack2d-module[data-held] { filter: url(#rack2d-held); }
+.rack2d-frames { fill: none; pointer-events: none; }
+/* A bright line on a dark one, to be seen on white panels as well as on black ones. */
+.rack2d-frame-edge { stroke: var(--ink); stroke-width: calc(7 * var(--px)); }
+.rack2d-frame-line { stroke: var(--light); stroke-width: calc(3.5 * var(--px)); }
+.rack2d-frame[data-kind="landing"] .rack2d-frame-line { fill: rgb(from var(--light) r g b / 0.11); }
+.rack2d-frame[data-kind="fitting"] .rack2d-frame-edge { stroke: none; }
+.rack2d-frame[data-kind="fitting"] .rack2d-frame-line { stroke: var(--light); stroke-width: calc(1.5 * var(--px)); fill: rgb(from var(--light) r g b / 0.12); }
+.rack2d-frame[data-kind="shifting"] .rack2d-frame-line { stroke: var(--warn); }
+.rack2d-inviting { fill: none; stroke: var(--light); stroke-width: max(.6px, calc(1.1 * var(--px) * 1px)); pointer-events: none; filter: drop-shadow(0 0 .4px #000); }
+.rack2d-frame[data-kind="blocked"] .rack2d-frame-line { stroke: var(--refuse); fill: rgb(from var(--refuse) r g b / 0.2); }
+.rack2d-frame[data-kind="overlap"] .rack2d-frame-line { stroke: var(--refuse); stroke-dasharray: calc(7 * var(--px)) calc(4 * var(--px)); }
+
+/* The outline of a jack or control: its click area, and its highlight. */
+.rack2d-outline { fill: transparent; stroke: none; pointer-events: all; }
+.rack2d-anchor:is([data-pointed], :focus-visible, .chosen, .pending) .rack2d-outline { fill: rgb(from var(--light) r g b / 0.2); stroke: var(--light); stroke-width: calc(2 * var(--px)); filter: drop-shadow(0 0 .5px var(--ink)) drop-shadow(0 0 .4px var(--ink)); }
+.rack2d-anchor:is(:focus-visible, .chosen) .rack2d-outline { fill: rgb(from var(--light) r g b / 0.33); stroke-width: calc(3 * var(--px)); }
+.rack2d-control.chosen .rack2d-outline { fill: none; }
+.rack2d-cap { display: none; fill: rgb(from var(--light) r g b / 0.4); stroke: var(--light); stroke-width: calc(1.5 * var(--px)); pointer-events: none; }
+.rack2d-anchor:is([data-pointed], :focus-visible, .chosen) .rack2d-cap { display: inline; }
+.rack2d-anchor.pending .rack2d-outline { fill: rgb(from var(--warn) r g b / 0.33); stroke: var(--warn); stroke-width: calc(3 * var(--px)); }
+
+.rack2d-anchor-label { fill: #eef5f4; font-weight: 600; paint-order: stroke; stroke: #17272c; stroke-linejoin: round; pointer-events: none; }
+.rack2d-jack { fill: #bdcbd0; stroke: #f2f5f5; stroke-width: .8; }
+.rack2d-jack-hole { fill: #1c2b30; stroke: #839a9f; stroke-width: .6; }
+.rack2d-contact { fill: #b77a34; stroke: #f4d59c; stroke-width: .6; }
+.rack2d-jack-collar { stroke: #7d898c; stroke-width: .35; }
+.rack2d-knob { fill: #405c61; stroke: #a8c3c4; stroke-width: .8; }
+.rack2d-concentric-ring { fill: none; }
+.rack2d-knob-indicator { stroke: #e8f3ef; stroke-width: 1.2; }
+.rack2d-switch-lever { stroke: #e8f3ef; stroke-width: 1.8; stroke-linecap: round; }
+.rack2d-joystick-boot { fill: #2b3a3f; stroke: #a8c3c4; stroke-width: .4; }
+.rack2d-joystick-stick { stroke: #a8c3c4; stroke-width: .5; }
+.rack2d-slot-track { fill: #10191c; stroke: #9ab0b4; stroke-width: .4; }
+.rack2d-slot-cap { fill: #d0e0de; stroke: #718f91; stroke-width: .4; }
+.rack2d-button { fill: #b78357; stroke: #f1c695; stroke-width: .8; }
+.rack2d-touchpad-fill { fill: #b78357; fill-opacity: .18; stroke: none; }
+.rack2d-touchpad-outline { fill: none; stroke: #f1c695; stroke-width: .65; }
+.rack2d-rotary-detent { stroke: #e8f3ef; stroke-width: .65; stroke-linecap: round; }
+.rack2d-encoder { stroke-dasharray: 1 2; stroke-width: 1.4; }
+/* A drawing of the bare panel gets hardware that looks like the photographed parts next to it. */
+.on-drawing .rack2d-jack { fill: #aab1b3; stroke: #4e5759; stroke-width: .5; }
+.on-drawing .rack2d-jack-hole { fill: #0b0e0f; stroke: #6c7577; stroke-width: .5; }
+.on-drawing .rack2d-knob { fill: #1d2122; stroke: #4a5254; stroke-width: .5; }
+.on-drawing .rack2d-knob-indicator { stroke: #f4f6f3; stroke-width: 1; }
+.on-drawing .rack2d-switch-lever { stroke: #c9d0d1; }
+.on-drawing :is(.rack2d-slot-cap, .rack2d-button) { fill: #1d2122; stroke: #8b9496; }
+.rack2d-plain-face { fill: #eef5f4; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.rack2d-screw circle { fill: #c9c8c2; stroke: #33363a; stroke-width: .35; }
+.rack2d-screw path { stroke: #33363a; stroke-width: .6; fill: none; }
+.over-photo :is(.rack2d-jack, .rack2d-knob:not(.rack2d-concentric-ring), .rack2d-button, .rack2d-slot-cap) { fill: #f2f6f4; stroke: #14272b; }
+.over-photo :is(.rack2d-jack-hole, .rack2d-slot-track) { fill: #14272b; stroke: #f2f6f4; }
+.over-photo :is(.rack2d-knob-indicator, .rack2d-switch-lever, .rack2d-touchpad-outline, .rack2d-rotary-detent, .rack2d-concentric-ring) { stroke: #14272b; }
+
+/* The shadow is a second line instead of a filter: filters cost more than the rest of the scene together. */
+.rack2d-cables path, :is(.rack2d-held-cable, .rack2d-falling-cable) path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.rack2d-cable { stroke-width: 2.1; }
+.rack2d-cable-edge { stroke: #0b1214; stroke-width: 3.1; }
+.rack2d-cable-shadow { stroke: #000; stroke-opacity: .28; stroke-width: 4.2; }
+/* Cables are thin, so they are also taken from close by. */
+.rack2d-cable-reach { stroke: transparent; stroke-width: max(3.1px, calc(12 * var(--px) * 1px)); }
+.rack2d-cables :is(.rack2d-cable-reach, .rack2d-cable-edge) { pointer-events: stroke; }
+.rack2d-cable-wrap[data-pointed] .rack2d-cable-edge { stroke: var(--light); }
+.rack2d-cable-wrap.selected .rack2d-cable-edge { stroke: var(--light); stroke-width: 4; }
+.rack2d-cables :is(.rack2d-cable, .rack2d-plug-body) { transition: stroke var(--quick), fill var(--quick); }
+/* What matters less right now falls into dusk and stays solid. */
+.rack2d-cable { stroke: var(--cable); }
+.rack2d-plug-body { fill: var(--cable); }
+.rack2d-cables .faded { --cable: color-mix(in srgb, var(--own) 24%, #0b0c0e) !important; }
+.rack2d-cables .faded :is(.rack2d-plug-socket, .rack2d-plug-core) { fill-opacity: .4; }
+.rack2d-joined { fill: none; stroke: var(--warn); stroke-width: 1; pointer-events: none; }
+
+.rack2d-plug, :is(.rack2d-held-cable, .rack2d-falling-cable) { pointer-events: none; }
+.rack2d-cables .rack2d-plug { pointer-events: auto; }
+.rack2d-plug-body { stroke: #0b1214; stroke-width: .7; }
+.rack2d-plug[data-pointed] .rack2d-plug-body { stroke: var(--light); stroke-width: max(.7px, calc(2 * var(--px) * 1px)); }
+.rack2d-plug-shadow { fill: #000; fill-opacity: .45; }
+.rack2d-plug-socket { fill: #c9d2cf; stroke: #0b1214; stroke-width: .3; }
+.rack2d-plug-core { fill: #1b2629; }
+.rack2d-plug-count circle { fill: var(--light); stroke: #0b1214; stroke-width: .5; }
+.rack2d-plug-count text { fill: #111719; font-size: 3.2px; font-weight: 700; text-anchor: middle; }
+
+.rack2d-photo-arriving { animation: rack2d-photo-arrives var(--quick); }
+@keyframes rack2d-photo-arrives { from { opacity: 0; } }
+
+.rack2d-dusk { fill: var(--ink); pointer-events: none; transition: fill-opacity var(--quick, 170ms); }
+.rack2d-held-cable .rack2d-cable-edge { stroke: var(--light); stroke-width: 4.6; }
+.rack2d-held-cable .rack2d-cable { stroke-width: 3; }
+.rack2d-module[data-behind], .rack2d-module[data-behind] * { pointer-events: none; }
+.rack2d-module[data-behind]:focus-visible > .rack2d-panel-instance > .rack2d-panel { stroke: none; }

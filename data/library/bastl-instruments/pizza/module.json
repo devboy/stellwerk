@@ -1,0 +1,221 @@
+{
+  "id": "bastl-instruments/pizza",
+  "manufacturer": "Bastl Instruments",
+  "model": "Pizza",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Digital oscillator (VCO) combining FM through phase modulation, wavefolding and wave shaping, with a second oscillator at octave intervals and pulse output.",
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/pizza",
+    "label": "Maker page, power: current consumption: +12V: 90mA; -12V: 20mA"
+  },
+  "ports": [
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 4.84,
+      "yMm": 69.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 4.84,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "ctrlCv",
+      "label": "CTRL CV",
+      "xMm": 15.19,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "fmCv",
+      "label": "FM INDEX CV",
+      "xMm": 25.54,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "ext",
+      "label": "EXT",
+      "xMm": 35.38,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "voct",
+      "label": "V/OCT",
+      "xMm": 4.84,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 15.19,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "main",
+      "label": "MAIN",
+      "xMm": 25.37,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "octOsc",
+      "label": "OCT OSC",
+      "xMm": 35.3,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 19.78,
+      "yMm": 12.54,
+      "kind": "knob",
+      "diameterMm": 15.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "pitchBtn",
+      "label": "PITCH Button",
+      "xMm": 35.72,
+      "yMm": 20.16,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "fmIndex",
+      "label": "FM INDEX",
+      "xMm": 20.35,
+      "yMm": 33.25,
+      "kind": "fader",
+      "default": 1.4,
+      "diameterMm": 2,
+      "travelMm": 28.3,
+      "axis": "horizontal",
+      "capWidthMm": 5.2,
+      "capLengthMm": 6.4,
+      "color": "#17181a"
+    },
+    {
+      "id": "ratio",
+      "label": "RATIO OSC",
+      "xMm": 4.76,
+      "yMm": 49.58,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "indexMod",
+      "label": "INDEX MOD",
+      "xMm": 20.11,
+      "yMm": 49.66,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "octBtn",
+      "label": "OCT OSC Button",
+      "xMm": 35.8,
+      "yMm": 49.58,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 24.2,
+      "yMm": 69.6,
+      "kind": "fader",
+      "default": 7.4,
+      "diameterMm": 2,
+      "travelMm": 28,
+      "angleDeg": 50,
+      "capWidthMm": 5.2,
+      "capLengthMm": 6.4,
+      "color": "#17181a"
+    },
+    {
+      "id": "shapeBtn",
+      "label": "SHAPE Button",
+      "xMm": 5.01,
+      "yMm": 86.05,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "ctrl",
+      "label": "CTRL",
+      "xMm": 30.79,
+      "yMm": 86.79,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/pizza",
+      "label": "Maker product page: identity, HP, front photo"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-pizza-oscillator-web.pdf",
+      "label": "Maker manual: names, directions, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

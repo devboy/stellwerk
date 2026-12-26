@@ -1,0 +1,369 @@
+{
+  "id": "1010music/bitbox-mk2",
+  "manufacturer": "1010music",
+  "model": "Bitbox mk2",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 31.75,
+  "description": "Sampler with sixteen pads on a touch screen for recording, looping, slicing and granular playback, triggered by gates, CV or MIDI.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/wp-content/uploads/2023/03/bitbox-mk2-2.0-user-manual-2023-03-01-clean.pdf",
+    "label": "Maker manual, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 12.3,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.13,
+      "yMm": 91.13,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 12.3,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 12.3,
+      "yMm": 114.46,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-1",
+      "label": "Trigger row 1 column 1",
+      "xMm": 36.55,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-2",
+      "label": "Trigger row 1 column 2",
+      "xMm": 51.63,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-3",
+      "label": "Trigger row 1 column 3",
+      "xMm": 65.86,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-4-ext5",
+      "label": "Trigger row 1 column 4 / EXT5",
+      "xMm": 80.86,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1",
+      "label": "EXT1",
+      "xMm": 95.17,
+      "yMm": 79.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-1",
+      "label": "Trigger row 2 column 1",
+      "xMm": 36.89,
+      "yMm": 91.21,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-2",
+      "label": "Trigger row 2 column 2",
+      "xMm": 51.38,
+      "yMm": 91.21,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-3",
+      "label": "Trigger row 2 column 3",
+      "xMm": 66.12,
+      "yMm": 91.21,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-4-ext6",
+      "label": "Trigger row 2 column 4 / EXT6",
+      "xMm": 80.6,
+      "yMm": 91.21,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2",
+      "label": "EXT2",
+      "xMm": 95,
+      "yMm": 91.21,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-1",
+      "label": "Trigger row 3 column 1",
+      "xMm": 36.81,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-2",
+      "label": "Trigger row 3 column 2",
+      "xMm": 51.38,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-3",
+      "label": "Trigger row 3 column 3",
+      "xMm": 66.2,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-4-ext7",
+      "label": "Trigger row 3 column 4 / EXT7",
+      "xMm": 80.6,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3",
+      "label": "EXT3",
+      "xMm": 95,
+      "yMm": 102.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-1",
+      "label": "Trigger row 4 column 1",
+      "xMm": 36.89,
+      "yMm": 114.38,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-2",
+      "label": "Trigger row 4 column 2",
+      "xMm": 51.63,
+      "yMm": 114.38,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-3",
+      "label": "Trigger row 4 column 3",
+      "xMm": 65.95,
+      "yMm": 114.38,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-4-ext8",
+      "label": "Trigger row 4 column 4 / EXT8",
+      "xMm": 80.52,
+      "yMm": 114.38,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext4",
+      "label": "EXT4",
+      "xMm": 95.17,
+      "yMm": 114.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx1",
+      "label": "FX1",
+      "xMm": 119.68,
+      "yMm": 79.76,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx2",
+      "label": "FX2",
+      "xMm": 119.85,
+      "yMm": 91.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 119.6,
+      "yMm": 102.92,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 119.68,
+      "yMm": 114.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.3,
+      "yMm": 16.84,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#15151a",
+      "bezel": "#101114"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 119.85,
+      "yMm": 17.01,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#15151a",
+      "bezel": "#101114"
+    },
+    {
+      "id": "top-left-knob",
+      "label": "Top left knob",
+      "xMm": 12.47,
+      "yMm": 36.38,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#1c1d24",
+      "bodyColor": "#141419",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-left-knob",
+      "label": "Bottom left knob",
+      "xMm": 12.55,
+      "yMm": 59.63,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#1c1d24",
+      "bodyColor": "#141419",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "top-right-knob",
+      "label": "Top right knob",
+      "xMm": 119.85,
+      "yMm": 36.38,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#1c1d24",
+      "bodyColor": "#141419",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-right-knob",
+      "label": "Bottom right knob",
+      "xMm": 119.85,
+      "yMm": 59.71,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#1c1d24",
+      "bodyColor": "#141419",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/bitbox-mk2-black-edition-intuitive-sampling-module",
+      "label": "Product page: HP, depth, black panel front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2023/03/bitbox-mk2-2.0-user-manual-2023-03-01-clean.pdf",
+      "label": "User manual 2.1: jack names and functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 28.38,
+      "y": 10.78,
+      "width": 75.46,
+      "height": 58.54
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

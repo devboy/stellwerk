@@ -1,0 +1,500 @@
+{
+  "id": "verbos-electronics/multi-delay-processor",
+  "manufacturer": "Verbos Electronics",
+  "model": "Multi-Delay Processor",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Eight digital delays connected in series with individual taps, preset and manual mixes, a follower and voltage-controlled delay time, for echo, reverb and shimmer sounds.",
+  "power": {
+    "plus12Ma": 290,
+    "minus12Ma": 90,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/tech-cards/Multi-Delay+Processor+Tech+Card.pdf",
+    "label": "Maker manual, power: 28HP • 300g • +12v 290mA • -12v 90mA"
+  },
+  "ports": [
+    {
+      "id": "tap-dry",
+      "label": "Dry output",
+      "xMm": 7.9,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-1",
+      "label": "Delay tap 1",
+      "xMm": 19.8,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-2",
+      "label": "Delay tap 2",
+      "xMm": 31.9,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-3",
+      "label": "Delay tap 3",
+      "xMm": 44,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-4",
+      "label": "Delay tap 4",
+      "xMm": 56.1,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-5",
+      "label": "Delay tap 5",
+      "xMm": 68,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-6",
+      "label": "Delay tap 6",
+      "xMm": 80.2,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-7",
+      "label": "Delay tap 7",
+      "xMm": 92.3,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tap-8",
+      "label": "Delay tap 8",
+      "xMm": 104,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-dry",
+      "label": "Follower dry",
+      "xMm": 8,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-1",
+      "label": "Follower 1",
+      "xMm": 19.9,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-2",
+      "label": "Follower 2",
+      "xMm": 32,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-3",
+      "label": "Follower 3",
+      "xMm": 44,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-4",
+      "label": "Follower 4",
+      "xMm": 56.1,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-5",
+      "label": "Follower 5",
+      "xMm": 68,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-6",
+      "label": "Follower 6",
+      "xMm": 80.2,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-7",
+      "label": "Follower 7",
+      "xMm": 92.4,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-8",
+      "label": "Follower 8",
+      "xMm": 104.2,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "odd-taps",
+      "label": "odd taps",
+      "xMm": 118.5,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "even-taps",
+      "label": "even taps",
+      "xMm": 132.6,
+      "yMm": 14.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mix-rising",
+      "label": "preset mix (rising)",
+      "xMm": 118.9,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mix-falling",
+      "label": "preset mix (falling)",
+      "xMm": 132.8,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "manual-mix",
+      "label": "manual mix",
+      "xMm": 132.8,
+      "yMm": 49.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1",
+      "label": "INPUT MIX in 1",
+      "xMm": 9.8,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "in 2 (+1 oct.)",
+      "xMm": 29.9,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3",
+      "label": "in 3 (reverb)",
+      "xMm": 50,
+      "yMm": 113.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv1",
+      "label": "c.v. input 1",
+      "xMm": 82.2,
+      "yMm": 113.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv2",
+      "label": "c.v. input 2",
+      "xMm": 102.2,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "level-dry",
+      "label": "dry level",
+      "xMm": 7.81,
+      "yMm": 60.02,
+      "kind": "fader",
+      "default": 9.1,
+      "diameterMm": 3,
+      "travelMm": 39.31,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-1",
+      "label": "1 level",
+      "xMm": 19.85,
+      "yMm": 60.01,
+      "kind": "fader",
+      "default": 1.5,
+      "diameterMm": 3,
+      "travelMm": 39.32,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-2",
+      "label": "2 level",
+      "xMm": 31.91,
+      "yMm": 59.99,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 3,
+      "travelMm": 39.33,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-3",
+      "label": "3 level",
+      "xMm": 43.96,
+      "yMm": 59.97,
+      "kind": "fader",
+      "default": 6.2,
+      "diameterMm": 3,
+      "travelMm": 39.34,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-4",
+      "label": "4 level",
+      "xMm": 56.03,
+      "yMm": 59.96,
+      "kind": "fader",
+      "default": 3.7,
+      "diameterMm": 3,
+      "travelMm": 39.35,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-5",
+      "label": "5 level",
+      "xMm": 68.02,
+      "yMm": 59.94,
+      "kind": "fader",
+      "default": 4.5,
+      "diameterMm": 3,
+      "travelMm": 39.36,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-6",
+      "label": "6 level",
+      "xMm": 80.1,
+      "yMm": 59.92,
+      "kind": "fader",
+      "default": 4.7,
+      "diameterMm": 3,
+      "travelMm": 39.37,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-7",
+      "label": "7 level",
+      "xMm": 92.1,
+      "yMm": 59.91,
+      "kind": "fader",
+      "default": 5.2,
+      "diameterMm": 3,
+      "travelMm": 39.38,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "level-8",
+      "label": "8 level",
+      "xMm": 104.12,
+      "yMm": 59.89,
+      "kind": "fader",
+      "default": 6.5,
+      "diameterMm": 3,
+      "travelMm": 39.39,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "mix1",
+      "label": "Input 1 level",
+      "xMm": 8.8,
+      "yMm": 97.1,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "mix2",
+      "label": "Input 2 level",
+      "xMm": 29.2,
+      "yMm": 97.2,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "mix3",
+      "label": "Input 3 level",
+      "xMm": 50,
+      "yMm": 97.2,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cv1-amt",
+      "label": "c.v. 1 amount",
+      "xMm": 82.3,
+      "yMm": 97.3,
+      "kind": "knob",
+      "diameterMm": 13,
+      "bodyColor": "#df3f2b",
+      "color": "#d3d5d9",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cv2-amt",
+      "label": "c.v. 2 amount",
+      "xMm": 102.6,
+      "yMm": 97.5,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "time",
+      "label": "DELAY TIME",
+      "xMm": 126.7,
+      "yMm": 97.3,
+      "kind": "knob",
+      "diameterMm": 18.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/multi-delay-processor/",
+      "label": "Verbos Electronics product page: identity, HP, functions"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Multi-Delay+Processor+Tech+Card.pdf",
+      "label": "Verbos Electronics tech card: jacks, controls, signal directions"
+    },
+    {
+      "url": "https://en.clockfacemodular.com/products/verbos-electronics-multi-delay-processor",
+      "label": "Dealer page, depth: Width: 28HP Depth: 24mm Current: 290mA @ + 12V, 90mA @ -12V"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

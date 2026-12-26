@@ -1,0 +1,254 @@
+{
+  "id": "shakmat/archers-rig",
+  "manufacturer": "Shakmat",
+  "model": "Archer's Rig",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "Hi-hat and metallic percussion voice: digital noise algorithms and effects feeding an analog filter, VCA and distortion, with randomizer and presets.",
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/ar/AR-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 105 mA @ +12V 45 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "preset",
+      "label": "PRESET",
+      "xMm": 30.58,
+      "yMm": 87.7,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "chTrig",
+      "label": "CH TRIG",
+      "xMm": 4.9,
+      "yMm": 99.33,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "filterCv",
+      "label": "FILTER CV",
+      "xMm": 15.09,
+      "yMm": 99.33,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "effectCv",
+      "label": "EFFECT CV",
+      "xMm": 25.29,
+      "yMm": 99.39,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "tuneCv",
+      "label": "TUNE CV",
+      "xMm": 35.48,
+      "yMm": 99.59,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ohTrig",
+      "label": "OH TRIG",
+      "xMm": 4.9,
+      "yMm": 111.67,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "velCv",
+      "label": "VELOCITY",
+      "xMm": 15.09,
+      "yMm": 111.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 25.29,
+      "yMm": 111.6,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.48,
+      "yMm": 111.73,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "-8 to +8V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 11.42,
+      "yMm": 15.93,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 29.93,
+      "yMm": 36.62,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "effect",
+      "label": "EFFECT",
+      "xMm": 29.93,
+      "yMm": 62.58,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 11.29,
+      "yMm": 82.37,
+      "kind": "knob",
+      "diameterMm": 14.33,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "closed",
+      "label": "CLOSED",
+      "xMm": 24.64,
+      "yMm": 16.83,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 34.64,
+      "yMm": 16.77,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "select",
+      "label": "SELECT",
+      "xMm": 4.71,
+      "yMm": 31.55,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "plus",
+      "label": "+",
+      "xMm": 5.03,
+      "yMm": 59.75,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "minus",
+      "label": "-",
+      "xMm": 5.03,
+      "yMm": 67.78,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 25.74,
+      "yMm": 77.87,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 35.29,
+      "yMm": 77.87,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/archer-rig/",
+      "label": "Shakmat product page: identity, HP, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/ar/AR-User_Manual.pdf",
+      "label": "Shakmat user manual: jack and control names, directions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 10.77,
+      "y": 58.6,
+      "width": 6.97,
+      "height": 10.02
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

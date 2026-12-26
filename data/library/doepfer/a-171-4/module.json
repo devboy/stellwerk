@@ -1,0 +1,127 @@
+{
+  "id": "doepfer/a-171-4",
+  "manufacturer": "Doepfer",
+  "model": "A-171-4",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Four voltage-controlled slew limiters that smooth pitch or control voltages, giving polyphonic portamento or glide with LEDs showing the slew time.",
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1714.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40 mA (+12V) / -40 mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV",
+      "xMm": 10.2,
+      "yMm": 64.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.2,
+      "yMm": 78.5,
+      "direction": "in",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.2,
+      "yMm": 89.7,
+      "direction": "in",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 5.2,
+      "yMm": 101.3,
+      "direction": "in",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 5.2,
+      "yMm": 112.5,
+      "direction": "in",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 15.1,
+      "yMm": 78.5,
+      "direction": "out",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 15.1,
+      "yMm": 89.7,
+      "direction": "out",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 15.1,
+      "yMm": 101.3,
+      "direction": "out",
+      "diameterMm": 9.4
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 15.1,
+      "yMm": 112.5,
+      "direction": "out",
+      "diameterMm": 9.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "slewTime",
+      "label": "Man.",
+      "xMm": 10.2,
+      "yMm": 19.05,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV",
+      "xMm": 10.2,
+      "yMm": 36.4,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#cbced1",
+      "bodyColor": "#bcc0c3",
+      "grip": "scalloped",
+      "markColor": "#232426"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1714.htm",
+      "label": "Doepfer A-171-4 product page; labeled controls, jacks and approximate slew-time range"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

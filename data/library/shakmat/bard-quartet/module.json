@@ -1,0 +1,338 @@
+{
+  "id": "shakmat/bard-quartet",
+  "manufacturer": "Shakmat",
+  "model": "Bard Quartet",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Four-channel quantizer with a built-in keyboard, editable scales and microtuning, eight selectable chord progressions, arpeggiator and memory slots.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/bq/BQ-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 60 mA @ +12V 10 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "trigOut",
+      "label": "TRIG OUT",
+      "xMm": 35.52,
+      "yMm": 83.14,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gateIn",
+      "label": "GT IN",
+      "xMm": 45.64,
+      "yMm": 83.14,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "0 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 4.9,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 15.15,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 25.21,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 35.39,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trsp",
+      "label": "TRSP",
+      "xMm": 45.51,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 4.77,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.09,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 25.21,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 35.39,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "-3 to +7V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "hrmn",
+      "label": "HRMN",
+      "xMm": 45.58,
+      "yMm": 111.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "harmony",
+      "label": "HARMONY",
+      "xMm": 37.91,
+      "yMm": 23.64,
+      "kind": "knob",
+      "diameterMm": 16.04,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "keyC",
+      "label": "Key C (-3)",
+      "xMm": 6.38,
+      "yMm": 20.75,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyD",
+      "label": "Key D (-2)",
+      "xMm": 6.38,
+      "yMm": 31.48,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyE",
+      "label": "Key E (-1)",
+      "xMm": 6.38,
+      "yMm": 42.15,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyF",
+      "label": "Key F (0)",
+      "xMm": 6.38,
+      "yMm": 53.01,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyG",
+      "label": "Key G (+1)",
+      "xMm": 6.38,
+      "yMm": 63.61,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyA",
+      "label": "Key A (+2)",
+      "xMm": 6.38,
+      "yMm": 74.27,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyB",
+      "label": "Key B (+3)",
+      "xMm": 6.38,
+      "yMm": 84.94,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyCs",
+      "label": "Key C# (T OUT, up)",
+      "xMm": 15.47,
+      "yMm": 26.15,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyDs",
+      "label": "Key D# (GT IN, down)",
+      "xMm": 15.47,
+      "yMm": 36.94,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyFs",
+      "label": "Key F# (TRSP OCT)",
+      "xMm": 15.47,
+      "yMm": 58.27,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyGs",
+      "label": "Key G# (TRSP PRE)",
+      "xMm": 15.47,
+      "yMm": 68.88,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "keyAs",
+      "label": "Key A# (TRSP POST)",
+      "xMm": 15.47,
+      "yMm": 79.61,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "ch1",
+      "label": "Channel 1",
+      "xMm": 32.43,
+      "yMm": 41.51,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "ch2",
+      "label": "Channel 2",
+      "xMm": 40.87,
+      "yMm": 41.51,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "ch3",
+      "label": "Channel 3",
+      "xMm": 32.43,
+      "yMm": 49.86,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "ch4",
+      "label": "Channel 4",
+      "xMm": 40.74,
+      "yMm": 49.86,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 36.55,
+      "yMm": 58.53,
+      "kind": "button",
+      "diameterMm": 6.31,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "arpg",
+      "label": "ARPG / MEMORY",
+      "xMm": 28.88,
+      "yMm": 66.43,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "utune",
+      "label": "µTUNE / OPTION",
+      "xMm": 44.16,
+      "yMm": 66.43,
+      "kind": "button",
+      "diameterMm": 6.14,
+      "color": "#d6d7d9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/bard-quartet/",
+      "label": "Shakmat product page: identity, HP, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/bq/BQ-User_Manual.pdf",
+      "label": "Shakmat user manual: jack and control names, directions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

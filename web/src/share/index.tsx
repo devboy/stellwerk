@@ -1,0 +1,57 @@
+import { lazy, Suspense, useMemo, useRef } from 'react';
+import type { Feature, Workbench } from '../workbench/api.ts';
+import { PAGE, pageActions, PHOTO, photoActions } from './actions.ts';
+import type { PageDesk as PageDeskState } from './ui/usePageDesk.ts';
+import type { PhotoMode as PhotoModeState } from './ui/usePhotoMode.ts';
+
+const PhotoMode = lazy(() => import('./ui/PhotoMode.tsx')),
+  PageDesk = lazy(() => import('./ui/PageDesk.tsx'));
+
+/** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
+export function useShare(workbench: Workbench): Feature {
+  const { sheet, openSheet, setView } = workbench,
+    photo = useRef<PhotoModeState>(null),
+    page = useRef<PageDeskState>(null);
+  const now = useRef(workbench);
+  now.current = workbench;
+  const inside = useMemo(() => {
+    const leave = () => now.current.openSheet(null);
+    return [...photoActions(photo, leave), ...pageActions(page, leave)];
+  }, []);
+  return {
+    actions: [
+      {
+        id: 'share.photo',
+        title: 'Photo mode',
+        words: 'picture camera film video screenshot instagram export',
+        group: 'Share',
+        keys: ['h'],
+        run: () => {
+          setView('3D');
+          openSheet(PHOTO);
+        },
+      },
+      {
+        id: 'share.page',
+        title: 'Share a link or a page',
+        words: 'link website publish export preview send copy url',
+        group: 'Share',
+        keys: ['u'],
+        run: () => openSheet(PAGE),
+      },
+      ...inside.filter(({ during }) => during === sheet),
+    ],
+    exclusive: sheet === PHOTO || sheet === PAGE,
+    needs3D: sheet === PHOTO ? 'photo mode' : undefined,
+    layer:
+      sheet === PHOTO ? (
+        <Suspense>
+          <PhotoMode workbench={workbench} live={photo} />
+        </Suspense>
+      ) : sheet === PAGE ? (
+        <Suspense>
+          <PageDesk workbench={workbench} live={page} />
+        </Suspense>
+      ) : null,
+  };
+}

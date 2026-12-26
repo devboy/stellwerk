@@ -1,0 +1,198 @@
+/**
+ * The public side of the workbench. Everything that is added to the studio - planning, sharing, or a new command - needs
+ * only this file. A feature is a hook that gets the workbench and returns its actions and what it shows above the rack:
+ *
+ *   export function usePlanning(workbench: Workbench): Feature { ... }
+ *
+ * and is listed in `features.ts`. Keys, hints, search and the overview of keys all read the same actions.
+ */
+import type { ReactNode } from 'react';
+import type { IconName } from '../design';
+import type { StageLight } from '../design/scene.ts';
+import type { Endpoint, Project } from '../generated/contracts.ts';
+import type { CableInHand, CableSide } from '../model/cableInHand.ts';
+import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
+import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
+import type { RackMark, Shown } from '../model/marks.ts';
+import type { Document } from '../client/session.ts';
+import type { RackScene } from '../rack3d/rackScene.ts';
+import type { RowReport } from '../casing/places.ts';
+import type { Selection } from '../model/selection.ts';
+import type { TagFilter } from './useTagFilter.ts';
+import type { Tagging } from './useTagging.ts';
+
+export type View = '2D' | '3D';
+
+/** The sheet of case mode. Who opens it gets the case on the desk to work on. */
+export const CASE_MODE = 'casing';
+
+const DEFINITION = 'definition:';
+/** The library opened at one module type. */
+export const definitionSheet = (definitionId: string) => `${DEFINITION}${definitionId}`;
+export const definitionOfSheet = (sheet: string | null) =>
+  sheet?.startsWith(DEFINITION) ? sheet.slice(DEFINITION.length) : null;
+/** The rack in a case that is not saved yet. The views draw it and report where its upright rows are. */
+export type CasePreview = {
+  project: Project;
+  marks: readonly RackMark[];
+  report: RowReport;
+  /** The case is being pulled wider or narrower, so only the case itself has to keep up. */ resizing: boolean;
+};
+
+/** What the user carries. Nothing of it is in the project until it is put down. */
+export type Hand =
+  | { kind: 'empty' }
+  | { kind: 'cable'; cable: CableInHand }
+  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan };
+
+export type ActionGroup = 'Cables' | 'Modules' | 'Look around' | 'Find' | 'Plan' | 'Share' | 'Studio';
+
+export type Action = {
+  /** Unique and stable, for example `planning.open`. */
+  id: string;
+  /** What it does, as in "Take a cable". Shown in search, in the overview of keys and on labels. */
+  title: string;
+  group: ActionGroup;
+  /** Chords such as `c`, `shift+e`, `mod+k`, `arrowleft` or `delete`; `mod` is Cmd on a Mac and Ctrl elsewhere. */
+  keys?: readonly string[];
+  /** Other words someone might search for. */
+  words?: string;
+  /** Whether it can be done right now. Without it, always. The first possible action takes a key. */
+  when?(): boolean;
+  /** Possible only while this sheet is open. All others are possible only while none is, except Escape. */
+  during?: string;
+  /** Offers it in the hint line while possible. A shorter wording than the title; lower ranks come first, and only four fit. */
+  hint?: { label: string; rank: number };
+  /** Lets the key act again while it is held down. */
+  repeats?: boolean;
+  /** Acts when the key is let go; held down, it names the keys on the screen instead. */
+  labelsWhenHeld?: boolean;
+  run(): void;
+};
+
+/** What one feature adds to the studio. Called with every render, so keep identities stable where that matters. */
+export type Feature = {
+  actions: readonly Action[];
+  /** Lies above the rack and never resizes it. Give it `pointer-events: none` wherever it is empty. */
+  layer?: ReactNode;
+  /** While true, only this layer and the 3D picture are shown and only these actions take keys, Escape included. */
+  exclusive?: boolean;
+  /** What the rack in view is called, in place of the project's name. */
+  title?: {
+    /** Says in one word that this is not the rack itself, such as "Idea". */ mark?: string;
+    text: string;
+    locked?: boolean;
+  };
+  /** Offered in the sheet of the patch, beside its cables. */
+  forPatch?: { label: string; icon?: IconName; run(): void };
+  /** What the saved patch is called that is plugged in, if it is one. */
+  patchName?: string;
+  /** While set, only some changes are possible; trying another one says why, before it starts where that can be told. */
+  locked?: Locked | null;
+  /** What is open that only the 3D view can show, as in "photo mode". */
+  needs3D?: string;
+  /** What more there is to say about a cable that is pointed at. */
+  cableFact?: (cableId: string) => string | undefined;
+};
+export type Locked = {
+  text: string;
+  action?: { label: string; run(): void };
+  /** Whether this change is possible all the same, for example because it only touches cables. Modules can never be picked up. */
+  allows(before: Project, after: Project): boolean;
+};
+
+/** What a change was, as in "Opened patch Night Shift". */
+export type ChangeAbout = { title: string };
+
+export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
+
+export interface Workbench {
+  /** The saved project, without anything from the hand. */
+  project: Project;
+  /** Saves one change, which is also one undo. Resolves to false if nothing was saved. Changes run one after another. `about` names it where its effect alone wouldn't say what was done. */
+  change(change: (project: Project) => Project, lead?: ReadonlySet<string>, about?: ChangeAbout): Promise<boolean>;
+  /** False while a conflict has to be dealt with first. */
+  canChange: boolean;
+  /** Whether modules and case of the open rack are locked, as far as the workbench has heard. */
+  modulesLocked: boolean;
+  undo(): void;
+  redo(): void;
+  /** The saved states around the present one, oldest first; the last of `future` is the next redo. */
+  history: { past: readonly Project[]; future: readonly Project[] };
+  /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
+  reshape(preview: CasePreview | null): void;
+  /** Opens case mode with the case made this wide, as a travel case if need be. */
+  widenCase(hp: number): void;
+  /** The width asked for with `widenCase`, as long as case mode is open. */
+  wantedCaseHp: number | null;
+  /** Whether modules and case can't be changed right now; if so, it has just said why. */
+  refusesRebuild(): boolean;
+  /** Draws another project instead of the open one, only to look at. Escape ends it. */
+  show(shown: Shown | null): void;
+  shown: Shown | null;
+
+  /** Null for the live rack. Opening another one empties the hand and the selection. */
+  document: Document | null;
+  openDocument(document: Document | null): Promise<boolean>;
+  /** Loads the open document again after the server has changed it. */
+  reload(): Promise<unknown>;
+
+  /** What to call the patch in view: like the saved patch, or else like the version, or else like the project. */
+  patchName: string;
+
+  hand: Hand;
+  /** Takes a cable from the holder, or starts one in a jack. */
+  takeCable(from?: Endpoint): void;
+  pullPlug(cableId: string, side: CableSide): void;
+  takeModules(ids: readonly string[], leader: string, grip?: Point | null): void;
+  /** Takes modules into the hand and asks for the exact place to put them. */
+  placeExactly(ids: readonly string[], leader: string): void;
+  /** Takes a module from the library that is not in the project yet. */
+  takeNewModule(definitionId: string, variant?: string): void;
+  aim(aim: Aim): void;
+  /** Plugs in, or puts the modules down where they were last aimed. */
+  plugIn(jack: Endpoint, again?: boolean): void;
+  putDown(): void;
+  putBack(): void;
+
+  selection: Selection;
+  part: ModulePart | null;
+  select(selection: Selection, part?: ModulePart | null): void;
+  /** What the pointer is over right now. Read it when acting; it does not cause a render. */
+  pointed(): Pointed | null;
+  /** Brings these cables forward while something in a layer points at them. Null ends it. */
+  showCables(ids: ReadonlySet<string> | null): void;
+  cablesShown: CablesShown;
+  tags: Tagging;
+  tagFilter: TagFilter;
+  /** Puts these modules and jacks into the light. Null ends it, and so does closing the sheet. */
+  light(lit: StageLight | null): void;
+
+  view: View;
+  setView(view: View): void;
+  camera(request: Wanted): void;
+  /** The module the camera stays with, or null. */
+  focusedId: string | null;
+  focus(instanceId: string | null): void;
+  /** Looks closely at the jack at the other end of a cable. */
+  goTo(instanceId: string, portId: string, cableId: string): void;
+
+  /** The one sheet that is open, by the id its feature gave it. Opening one closes the others. */
+  sheet: string | null;
+  openSheet(id: string | null): void;
+  /** Says something for a few seconds. */
+  notify(notice: Notice): void;
+  animations: boolean;
+  /** The 3D scene once it is there. */
+  scene3D(): RackScene | null;
+}
+
+/** A camera request without its serial number. */
+export type Wanted = CameraRequest extends infer Request
+  ? Request extends { serial: number }
+    ? Omit<Request, 'serial'>
+    : never
+  : never;
+
+/** Something else than tags that only some cables have, asked for on top of them. */
+export type Narrowing = { id: string; label: string; cables: ReadonlySet<string> };

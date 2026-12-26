@@ -1,0 +1,285 @@
+{
+  "id": "weston-precision-audio/b2-kick-drum-bass-voice",
+  "manufacturer": "Weston Precision Audio",
+  "model": "B2 Kick Drum / Bass Voice",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Synth voice for bass lines and kicks with a 1 V/octave VCO, sub sine, two AD or AR envelopes, VCA and multimode filter.",
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/b2builddocs.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 110mA / 85mA"
+  },
+  "ports": [
+    {
+      "id": "gateIn",
+      "label": "Gate / Trigger",
+      "xMm": 8.05,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "gate"
+    },
+    {
+      "id": "voctIn",
+      "label": "1 V/OCT",
+      "xMm": 21.8,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "velocityIn",
+      "label": "Velocity CV",
+      "xMm": 35.24,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "cutoffIn",
+      "label": "Cutoff CV",
+      "xMm": 49.08,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio",
+      "xMm": 62.59,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tuning",
+      "label": "Tuning",
+      "xMm": 11.42,
+      "yMm": 15.65,
+      "kind": "knob",
+      "diameterMm": 13.39,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "subMix",
+      "label": "Sub Mix",
+      "xMm": 32.02,
+      "yMm": 19.01,
+      "kind": "knob",
+      "diameterMm": 13.39,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "waveMix",
+      "label": "Wave Mix",
+      "xMm": 59.05,
+      "yMm": 19.01,
+      "kind": "knob",
+      "diameterMm": 13.39,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "wave",
+      "label": "Waveform",
+      "xMm": 47.87,
+      "yMm": 29.99,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2x Saw",
+        "Saw",
+        "Square"
+      ],
+      "default": "Saw",
+      "diameterMm": 4.4,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "bendAmount",
+      "label": "Bend Amount",
+      "xMm": 11.34,
+      "yMm": 39.66,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "bendAttack",
+      "label": "Bend Attack",
+      "xMm": 35.64,
+      "yMm": 44.75,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "bendDecay",
+      "label": "Bend Decay / Release",
+      "xMm": 59.13,
+      "yMm": 44.83,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "envMode",
+      "label": "Env Mode (Bend + VCA)",
+      "xMm": 12.07,
+      "yMm": 63.84,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AD + AD",
+        "AD + AR",
+        "AR + AR"
+      ],
+      "default": "AD + AR",
+      "diameterMm": 3.63,
+      "axis": "horizontal",
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "vcfMode",
+      "label": "VCF Mode",
+      "xMm": 12.07,
+      "yMm": 73.26,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "BP",
+      "diameterMm": 3.63,
+      "axis": "horizontal",
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "vcaAttack",
+      "label": "VCA Attack",
+      "xMm": 35.56,
+      "yMm": 68.43,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "vcaDecay",
+      "label": "VCA Decay / Release",
+      "xMm": 59.13,
+      "yMm": 68.18,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "bendToFilter",
+      "label": "Bend Env > Filter",
+      "xMm": 11.34,
+      "yMm": 91.95,
+      "kind": "knob",
+      "diameterMm": 12.24,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff",
+      "xMm": 35.56,
+      "yMm": 92.11,
+      "kind": "knob",
+      "diameterMm": 12.24,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 59.13,
+      "yMm": 92.11,
+      "kind": "knob",
+      "diameterMm": 12.24,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/b2.html",
+      "label": "Maker product page: description, 14 HP, depth 25 mm (prebuilt), front photo"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/b2builddocs.pdf",
+      "label": "Maker build document: jacks, pots (Wave Mix, Sub Mix, envelopes), 3-way switches"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "2025",
+      "name": "2025 panel"
+    }
+  ],
+  "defaultVariant": "2025"
+}

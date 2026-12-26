@@ -1,0 +1,310 @@
+{
+  "id": "eowave/weather-drones-1-5",
+  "manufacturer": "Eowave",
+  "model": "Weather Drones 1.5",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Drone synth voice with eight digital triangle oscillators, wavefolder, analog low-pass filter, VCA, LFO, noise, sample and hold, slew and attack-decay envelope.",
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://moogaudio.com/products/eowave-weather-drones-module",
+    "label": "Dealer page, power: Power: 100mA @+12v / 10mA @-12v"
+  },
+  "ports": [
+    {
+      "id": "cv-in",
+      "label": "CV IN",
+      "xMm": 8.9,
+      "yMm": 35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fm-in",
+      "label": "FM IN",
+      "xMm": 25.2,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 11.95,
+      "yMm": 51.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vca-cv",
+      "label": "VCA",
+      "xMm": 43.5,
+      "yMm": 34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vca-in",
+      "label": "VCA IN",
+      "xMm": 42.25,
+      "yMm": 46.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "osc-out",
+      "label": "Oscillator OUT",
+      "xMm": 60.1,
+      "yMm": 29.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lfo-square",
+      "label": "LFO square",
+      "xMm": 95.25,
+      "yMm": 28.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lfo-tri",
+      "label": "LFO triangle",
+      "xMm": 108.2,
+      "yMm": 51.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lfo-mod",
+      "label": "MOD (filter, right)",
+      "xMm": 85.1,
+      "yMm": 64.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "slew-out",
+      "label": "Slew OUT",
+      "xMm": 34.9,
+      "yMm": 64.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "freq-mod",
+      "label": "MOD (filter, bottom)",
+      "xMm": 60.1,
+      "yMm": 89.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 8.6,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "env-out",
+      "label": "Envelope OUT",
+      "xMm": 17.75,
+      "yMm": 106.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-out",
+      "label": "Filter OUT",
+      "xMm": 95.5,
+      "yMm": 99.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "fold",
+      "label": "fold",
+      "xMm": 59.95,
+      "yMm": 13.6,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "spread",
+      "label": "spread",
+      "xMm": 47.1,
+      "yMm": 15.35,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "osc-freq",
+      "label": "freq (oscillator)",
+      "xMm": 35.4,
+      "yMm": 20.7,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "osc-mod",
+      "label": "mod (oscillator)",
+      "xMm": 24.35,
+      "yMm": 29.1,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "speed",
+      "label": "speed",
+      "xMm": 90.3,
+      "yMm": 46.35,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "slew",
+      "label": "slew",
+      "xMm": 19.45,
+      "yMm": 64,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "filter-freq",
+      "label": "freq (filter)",
+      "xMm": 59.95,
+      "yMm": 64.35,
+      "kind": "knob",
+      "diameterMm": 19.5,
+      "color": "#dfe0e1",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "markColor": "#17181a",
+      "skirt": {
+        "color": "#dfe0e1",
+        "ink": "#17181a",
+        "knob": 0.6
+      },
+      "faceShare": 0.86
+    },
+    {
+      "id": "filter-mod",
+      "label": "mod (filter)",
+      "xMm": 100.2,
+      "yMm": 64.35,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "attack",
+      "label": "attack",
+      "xMm": 20.1,
+      "yMm": 87.05,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "level",
+      "label": "level",
+      "xMm": 42.05,
+      "yMm": 83.1,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "feedback",
+      "label": "feedback",
+      "xMm": 78,
+      "yMm": 82.5,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "xMm": 36.9,
+      "yMm": 103.4,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "markColor": "#e8e9ea",
+      "faceShare": 0.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/weatherdrones",
+      "label": "Eowave product page: identity, HP, functions, front image"
+    },
+    {
+      "url": "https://moogaudio.com/products/eowave-weather-drones-module",
+      "label": "Dealer page, power: Power: 100mA @+12v / 10mA @-12v"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

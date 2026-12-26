@@ -1,0 +1,32 @@
+/*
+ * Plain form markup in the look of the kit, for sheets with many fields that don't use its components. Everything has
+ * no weight of its own here, so a component inside keeps its look.
+ */
+:where(.k-form) { font: 450 var(--text-m)/1.4 var(--font); font-variant-numeric: tabular-nums; color: var(--light); }
+:where(.k-form) :where(p, h1, h2, h3, h4, dl, dd, ul, ol) { margin: 0; }
+:where(.k-form) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.k-form) :where(small) { font-size: var(--text-s); color: var(--light-3); }
+:where(.k-form) :where(a) { color: var(--light); }
+
+:where(.k-form) :where(button) { min-height: 36px; padding: 7px 14px; border: 0; border-radius: var(--round-2); background: var(--lit); font-weight: 560; line-height: 1.2; cursor: pointer; transition: background var(--quick); }
+:where(.k-form) :where(button:hover:not(:disabled)) { background: var(--lit-more); }
+:where(.k-form) :where(button[aria-pressed='true']) { background: var(--light); color: var(--ink); }
+:where(.k-form) :where(:disabled) { opacity: .46; cursor: default; }
+:where(.k-form) :where(:focus-visible) { outline: 2px solid var(--light); outline-offset: 2px; }
+
+:where(.k-form) :where(label) { display: grid; gap: 5px; font-size: var(--text-s); color: var(--light-2); }
+:where(.k-form) :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea) {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 36px; padding: 7px 11px; border: 0; border-radius: var(--round); background: var(--dusk-2); box-shadow: inset 0 -1px var(--hairline); color: var(--light); font-size: var(--text-m); transition: background var(--quick);
+}
+:where(.k-form) :where(textarea) { resize: vertical; }
+:where(.k-form) :where(input, select, textarea):where(:hover:not(:disabled)) { background-color: var(--dusk-3); }
+:where(.k-form) :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea):where(:focus) { outline: none; background-color: var(--dusk-3); box-shadow: inset 0 -2px var(--light); }
+:where(.k-form) :where(input::placeholder, textarea::placeholder) { color: var(--light-3); }
+:where(.k-form) :where(input[type='checkbox'], input[type='radio'], input[type='range']) { accent-color: var(--light); }
+:where(.k-form) :where(input[type='checkbox'], input[type='radio']) { width: 17px; height: 17px; margin: 0; translate: 0 3px; }
+:where(.k-form) :where(input[type='file']) { font-size: var(--text-s); color: var(--light-2); }
+:where(.k-form) ::file-selector-button { min-height: 32px; margin: 0 10px 0 0; padding: 6px 12px; border: 0; border-radius: var(--round-2); background: var(--lit); color: var(--light); font: 560 var(--text-s)/1.2 var(--font); cursor: pointer; }
+:where(.k-form) :disabled::file-selector-button { opacity: .45; cursor: default; }
+:where(.k-form) :where(fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+:where(.k-form) :where(legend) { padding: 0; font-weight: 580; }
+:where(.k-form) :where(code) { font: inherit; color: var(--light); }

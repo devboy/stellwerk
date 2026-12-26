@@ -1,0 +1,340 @@
+{
+  "id": "make-noise/morphagene",
+  "manufacturer": "Make Noise",
+  "model": "Morphagene",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Stereo sampler and looper that records to memory card, cuts recordings into splices and replays tiny grains with variable speed, direction and time stretch.",
+  "power": {
+    "plus12Ma": 165,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/morphagene/morphagene-manual.pdf",
+    "label": "Maker manual, power: requiring 165mA of +12VDC and 20mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L (Mono) In",
+      "xMm": 6.97,
+      "yMm": 15.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 19.62,
+      "yMm": 15.27,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sosCv",
+      "label": "S.O.S. CV",
+      "xMm": 42.12,
+      "yMm": 16.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outL",
+      "label": "L (Mono) Out",
+      "xMm": 80.72,
+      "yMm": 15.02,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 94.38,
+      "yMm": 15.27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "geneSizeCv",
+      "label": "Gene-Size CV",
+      "xMm": 7.03,
+      "yMm": 44.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "slideCv",
+      "label": "Slide CV",
+      "xMm": 94.18,
+      "yMm": 43.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV",
+      "xMm": 7.32,
+      "yMm": 75.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "variSpeedCv",
+      "label": "Vari-Speed CV",
+      "xMm": 50.47,
+      "yMm": 85.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "organizeCv",
+      "label": "Organize CV",
+      "xMm": 94.38,
+      "yMm": 75.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 7.18,
+      "yMm": 91.93,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "shiftIn",
+      "label": "Shift",
+      "xMm": 94.43,
+      "yMm": 91.57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cvOut",
+      "label": "CV Out",
+      "xMm": 19.98,
+      "yMm": 99.38,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "eosg",
+      "label": "EOSG",
+      "xMm": 50.78,
+      "yMm": 99.47,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "playIn",
+      "label": "Play",
+      "xMm": 7.18,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "recIn",
+      "label": "REC In",
+      "xMm": 20.23,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "spliceIn",
+      "label": "Splice In",
+      "xMm": 66.43,
+      "yMm": 113.57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "sos",
+      "label": "S.O.S.",
+      "xMm": 59.92,
+      "yMm": 18.77,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "geneSizeAtt",
+      "label": "Gene-Size CV Att.",
+      "xMm": 22.98,
+      "yMm": 34.97,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "slideAtt",
+      "label": "Slide CV Att.",
+      "xMm": 77.78,
+      "yMm": 34.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "variSpeed",
+      "label": "Vari-Speed",
+      "xMm": 50.88,
+      "yMm": 45.38,
+      "kind": "knob",
+      "default": 8,
+      "diameterMm": 12.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "geneSize",
+      "label": "Gene-Size",
+      "xMm": 26.42,
+      "yMm": 57.47,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "slide",
+      "label": "Slide",
+      "xMm": 74.62,
+      "yMm": 57.72,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "variSpeedAtt",
+      "label": "Vari-Speed CV Att.",
+      "xMm": 50.78,
+      "yMm": 68.47,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 26.52,
+      "yMm": 82.07,
+      "kind": "knob",
+      "default": 1.7,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "organize",
+      "label": "Organize",
+      "xMm": 74.68,
+      "yMm": 82.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 35.28,
+      "yMm": 114.07,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#d9d9c4"
+    },
+    {
+      "id": "splice",
+      "label": "Splice",
+      "xMm": 51.88,
+      "yMm": 114.82,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#d9d9c4"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 79.88,
+      "yMm": 103.53,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#d9d9c4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/morphagene/",
+      "label": "Make Noise product page: HP, depth, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/morphagene/morphagene-manual.pdf",
+      "label": "Make Noise manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

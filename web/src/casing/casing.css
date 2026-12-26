@@ -1,0 +1,25 @@
+/* The bar stands where the hint line stands otherwise. */
+.case-bar-place { position: absolute; z-index: var(--over-labels); left: 50%; bottom: 18px; width: max-content; max-width: calc(100% - 32px); transform: translateX(-50%); }
+.case-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--gap-2) var(--gap-5); padding: 6px 8px; }
+.case-bar__group { display: flex; align-items: center; gap: var(--gap-2); }
+.case-bar__group > span { color: var(--light-2); }
+.case-bar__group > output { min-width: 1.4em; text-align: center; font-weight: 580; }
+.case-bar__width { display: flex; align-items: center; gap: 6px; margin: 0 var(--gap-2) 0 0; color: var(--light-2); }
+.case-bar__width input { box-sizing: border-box; width: 56px; min-height: 34px; padding: 4px 8px; border: 0; border-radius: var(--round); background: var(--dusk-3); text-align: right; font-weight: 580; }
+.case-bar__common { min-width: 40px; min-height: 34px; padding: 0 9px; border: 0; border-radius: var(--round); background: none; color: var(--light-3); font-weight: 540; cursor: pointer; }
+.case-bar__common:hover { background: var(--lit-more); color: var(--light); }
+.case-bar__common[aria-pressed='true'] { background: var(--lit); color: var(--light); }
+.case-bar__cost { color: var(--warn); font-weight: 580; }
+.case-bar__end { display: flex; gap: var(--gap-2); }
+
+/* Each handle is a point over the picture, as large on screen whatever the camera does. */
+.case-handles { position: fixed; z-index: var(--over-labels); left: 0; top: 0; }
+.case-handle { position: absolute; left: 0; top: 0; }
+.case-handle button { position: absolute; display: grid; place-items: center; margin: 0; padding: 0; border: 0; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink) !important; cursor: pointer; }
+.case-handle--side button { left: -15px; top: -40px; width: 30px; height: 80px; grid-auto-flow: column; justify-content: center; gap: 5px; border-radius: 15px; cursor: ew-resize; touch-action: none; }
+.case-handle--side i { width: 2px; height: 24px; border-radius: 1px; background: currentcolor; opacity: .6; }
+.case-handle__says { position: absolute; left: 0; top: -74px; padding: 4px 10px; border-radius: var(--round); background: var(--dusk); box-shadow: var(--shadow-near); color: var(--light); font-weight: 580; white-space: nowrap; transform: translateX(-50%); }
+.case-handle--add button { left: -28px; top: -17px; width: 56px; height: 34px; border-radius: 17px; }
+.case-handle--remove button { left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 17px; background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); color: var(--light) !important; opacity: 0; transition: opacity var(--quick); }
+.case-handle--remove i { width: 14px; height: 2px; background: currentcolor; }
+.case-handle--remove[data-near] button, .case-handle--remove button:is(:hover, :focus-visible) { opacity: 1; }

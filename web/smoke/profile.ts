@@ -1,0 +1,67 @@
+// A clean browser profile with one page, which notes everything that should not happen on it.
+import type { Browser, Page } from 'playwright-core';
+
+export type Profile = Awaited<ReturnType<typeof openProfile>>;
+
+/**
+ * The user's own switches under Display. A runner draws 3D without a graphics chip, where the room around the rack and
+ * a swaying cable cost more than half a minute of shaders and frames, so both are off.
+ */
+const PLAIN = { animations: false, studioEnvironment: false };
+
+/** While a runner's processor still draws 3D, the page can go more than half a minute without giving a new frame. */
+const PATIENCE_MS = 120_000;
+
+export async function openProfile(browser: Browser, origin: string, preferences: Record<string, unknown> = {}) {
+  const context = await browser.newContext({
+    viewport: { width: 900, height: 640 },
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  context.setDefaultTimeout(PATIENCE_MS);
+  await context.addInitScript(
+    chosen => {
+      for (const [name, value] of Object.entries(chosen))
+        if (localStorage.getItem(`stellwerk.${name}`) === null)
+          localStorage.setItem(`stellwerk.${name}`, JSON.stringify(value));
+    },
+    { ...PLAIN, ...preferences },
+  );
+  const page: Page = await context.newPage();
+  const console: string[] = [],
+    problems: string[] = [],
+    pending = new Set<unknown>();
+  page.on('console', message => {
+    console.push(`${message.type()}: ${message.text()}`);
+    if (message.type() === 'error') problems.push(`console error: ${message.text()}`);
+  });
+  page.on('pageerror', error => problems.push(`uncaught: ${error.message}`));
+  context.on('request', request => {
+    pending.add(request);
+    const { protocol, origin: asked } = new URL(request.url());
+    if (protocol !== 'data:' && protocol !== 'blob:' && asked !== origin)
+      problems.push(`request to another origin: ${request.url()}`);
+  });
+  context.on('requestfinished', request => pending.delete(request));
+  context.on('requestfailed', request => {
+    pending.delete(request);
+    problems.push(`request failed: ${request.url()} ${request.failure()?.errorText}`);
+  });
+  context.on('response', response => {
+    if (response.status() >= 400) problems.push(`${response.status()}: ${response.url()}`);
+  });
+
+  return {
+    page,
+    console,
+    problems,
+    /** A reload would break off what is still loading, and that would look like a failed request. */
+    async quiet() {
+      const until = Date.now() + 30_000;
+      while (pending.size) {
+        if (Date.now() > until) throw new Error(`${pending.size} requests are still not answered`);
+        await page.waitForTimeout(50);
+      }
+    },
+    close: () => context.close(),
+  };
+}

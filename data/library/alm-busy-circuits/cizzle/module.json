@@ -1,0 +1,286 @@
+{
+  "id": "alm-busy-circuits/cizzle",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Cizzle",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Two phase distortion VCOs inspired by Casio CZ synths, with morphing algorithms, resonant waveforms, ring modulation, noise, chord voicings and stereo widening.",
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm042-manual.pdf",
+    "label": "Maker manual, power: Supply: +12V 65mA / -12V 25mA"
+  },
+  "ports": [
+    {
+      "id": "osc-a-v-oct",
+      "label": "OSC A V/Oct",
+      "xMm": 5.478,
+      "yMm": 20.381,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-b-pitch",
+      "label": "OSC B Pitch",
+      "xMm": 35.828,
+      "yMm": 20.152,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "chord-cv",
+      "label": "Chord",
+      "xMm": 66.136,
+      "yMm": 20.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inversion-cv",
+      "label": "Inv",
+      "xMm": 75.302,
+      "yMm": 20.215,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b-mode-trigger",
+      "label": "B MODE TRIG",
+      "xMm": 70.532,
+      "yMm": 48.898,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-a-shape-cv",
+      "label": "Shape",
+      "xMm": 6.874,
+      "yMm": 106.911,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-a-pd-algo-cv",
+      "label": "PD/A",
+      "xMm": 17.747,
+      "yMm": 106.869,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-a-level-cv",
+      "label": "Level",
+      "xMm": 28.517,
+      "yMm": 107.015,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-b-shape-cv",
+      "label": "Shape",
+      "xMm": 41.057,
+      "yMm": 107.077,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "osc-b-level-cv",
+      "label": "Level",
+      "xMm": 51.951,
+      "yMm": 107.077,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out-a",
+      "label": "Out A",
+      "xMm": 66.053,
+      "yMm": 107.077,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out-b",
+      "label": "Out B",
+      "xMm": 75.239,
+      "yMm": 107.119,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "osc-a-pitch",
+      "label": "OSC A Pitch",
+      "xMm": 20.747,
+      "yMm": 23.985,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "osc-b-pitch",
+      "label": "OSC B Pitch",
+      "xMm": 51.5,
+      "yMm": 24.9,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-a-shape",
+      "label": "OSC A Shape",
+      "xMm": 6.853,
+      "yMm": 44.17,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-a-pd-algo",
+      "label": "OSC A PD Algo",
+      "xMm": 17.643,
+      "yMm": 61.355,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-a-level",
+      "label": "OSC A Level",
+      "xMm": 28.621,
+      "yMm": 77.831,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#a2a4a6",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-a-shape-cv-attenuverter",
+      "label": "OSC A Shape CV attenuverter",
+      "xMm": 6.749,
+      "yMm": 91.496,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f"
+    },
+    {
+      "id": "osc-b-shape",
+      "label": "OSC B Shape",
+      "xMm": 41.182,
+      "yMm": 61.625,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-b-level",
+      "label": "OSC B Level",
+      "xMm": 52.222,
+      "yMm": 77.727,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#a2a4a6",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "osc-b-shape-cv-attenuverter",
+      "label": "OSC B Shape CV attenuverter",
+      "xMm": 41.057,
+      "yMm": 91.163,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f"
+    },
+    {
+      "id": "chord",
+      "label": "Chord",
+      "xMm": 70.761,
+      "yMm": 35.858,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f6f5f1",
+      "bodyColor": "#1c1d1f",
+      "grip": "fluted",
+      "mark": "dot"
+    },
+    {
+      "id": "track",
+      "label": "Track",
+      "xMm": 50.993,
+      "yMm": 49.69,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#1b7fd6"
+    },
+    {
+      "id": "b-mode",
+      "label": "B Mode",
+      "xMm": 70.594,
+      "yMm": 77.831,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#1b7fd6"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 70.594,
+      "yMm": 93.683,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#1b7fd6"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm042",
+      "label": "ALM manufacturer product page and front-panel image"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm042-manual.pdf",
+      "label": "ALM042 Cizzle manufacturer manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

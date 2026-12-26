@@ -1,0 +1,268 @@
+{
+  "id": "noise-engineering/ruina-versio",
+  "manufacturer": "Noise Engineering",
+  "model": "Ruina Versio",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Stereo distortion effect combining wavefolding, octave effects, phase shifting, multiband saturation and notch filtering under voltage control.",
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/ruina-versio/",
+    "label": "Maker manual, power: it requires 125mA +12v and 10mA -12v . Versio does not use the +5v rail."
+  },
+  "ports": [
+    {
+      "id": "blendCv",
+      "label": "Blend CV",
+      "xMm": 4.9,
+      "yMm": 82.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "centerCv",
+      "label": "Center CV",
+      "xMm": 18.4,
+      "yMm": 82.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "phaseCv",
+      "label": "Phase CV",
+      "xMm": 31.7,
+      "yMm": 82.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "vizeCv",
+      "label": "8vize CV",
+      "xMm": 44.8,
+      "yMm": 82.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 4.9,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "doomCv",
+      "label": "DOOM CV",
+      "xMm": 18.2,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "driveCv",
+      "label": "Drive CV",
+      "xMm": 31.6,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "smooshGate",
+      "label": "Smoosh Gate",
+      "xMm": 44.6,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 4.8,
+      "yMm": 111.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 18.1,
+      "yMm": 111.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 31.6,
+      "yMm": 111.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 44.7,
+      "yMm": 111.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 7.3,
+      "yMm": 17,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "xMm": 44.3,
+      "yMm": 17.3,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "center",
+      "label": "Center",
+      "xMm": 25.4,
+      "yMm": 27.2,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 7.3,
+      "yMm": 38.3,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "xMm": 44,
+      "yMm": 38.5,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "doom",
+      "label": "DOOM",
+      "xMm": 25.4,
+      "yMm": 48.7,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "vize",
+      "label": "8vize",
+      "xMm": 44.1,
+      "yMm": 60,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "order",
+      "label": "UND/X/OVR",
+      "xMm": 7.9,
+      "yMm": 57.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UND",
+        "X",
+        "OVR"
+      ],
+      "default": "UND",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "notch",
+      "label": "OFF/ON/TRK",
+      "xMm": 7.9,
+      "yMm": 66.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON",
+        "TRK"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "smoosh",
+      "label": "Smoosh",
+      "xMm": 26,
+      "yMm": 68.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/ruina-versio/",
+      "label": "Noise Engineering product page: identity, width, black panel"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/ruina-versio/",
+      "label": "Noise Engineering manual: names, functions, signals, HP and depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

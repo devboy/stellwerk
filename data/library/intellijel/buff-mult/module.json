@@ -1,0 +1,107 @@
+{
+  "id": "intellijel/buff-mult",
+  "manufacturer": "Intellijel",
+  "model": "Buff Mult",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Two buffered multiples, each copying one signal to three outputs without pitch voltage loss; the first input also feeds the second when unpatched.",
+  "power": {
+    "plus12Ma": 4,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/buff-mult_manual_2018.09.13.pdf",
+    "label": "Maker manual, power: Current Draw 4 mA @ +12V, 17 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "inUpper",
+      "label": "Upper In",
+      "xMm": 5.2,
+      "yMm": 21.1,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outUpper1",
+      "label": "Upper Out 1",
+      "xMm": 5.2,
+      "yMm": 33.6,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outUpper2",
+      "label": "Upper Out 2",
+      "xMm": 5.2,
+      "yMm": 46,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outUpper3",
+      "label": "Upper Out 3",
+      "xMm": 5.2,
+      "yMm": 58.3,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inLower",
+      "label": "Lower In",
+      "xMm": 5.2,
+      "yMm": 71,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outLower1",
+      "label": "Lower Out 1",
+      "xMm": 5.2,
+      "yMm": 83.5,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outLower2",
+      "label": "Lower Out 2",
+      "xMm": 5.2,
+      "yMm": 96.1,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outLower3",
+      "label": "Lower Out 3",
+      "xMm": 5.2,
+      "yMm": 108.7,
+      "direction": "out",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/buff-mult/",
+      "label": "Intellijel product page: identity, HP, depth, front photo"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/buff-mult_manual_2018.09.13.pdf",
+      "label": "Intellijel manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 2.55,
+      "y": 3
+    },
+    {
+      "x": 2.5,
+      "y": 125.6
+    }
+  ]
+}

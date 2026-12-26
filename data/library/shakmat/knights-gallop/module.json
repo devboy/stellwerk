@@ -1,0 +1,166 @@
+{
+  "id": "shakmat/knights-gallop",
+  "manufacturer": "Shakmat",
+  "model": "Knight's Gallop",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Trigger sequencer with two outputs for Euclidean and related rhythms, with length and density CV, shifting, randomness and step recording.",
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/kg/KG-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw: 22 mA @ +12V / 0 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 6.45,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lengthCv",
+      "label": "LENGTH",
+      "xMm": 20.08,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 34.1,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.55,
+      "yMm": 30.33,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pulsesCv",
+      "label": "PULSES",
+      "xMm": 20.08,
+      "yMm": 30.33,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 34.1,
+      "yMm": 30.33,
+      "direction": "out",
+      "signal": "trigger",
+      "voltage": "0-5 V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 20.16,
+      "yMm": 52.13,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "bodyColor": "#3b3c40",
+      "color": "#161618",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "pulses",
+      "label": "PULSES",
+      "xMm": 20.16,
+      "yMm": 78.03,
+      "kind": "knob",
+      "diameterMm": 14.51,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 9.67,
+      "yMm": 98.11,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "table",
+      "label": "TABLE",
+      "xMm": 30.74,
+      "yMm": 98.11,
+      "kind": "button",
+      "diameterMm": 9.22,
+      "color": "#161618"
+    },
+    {
+      "id": "shiftDown",
+      "label": "Shift -",
+      "xMm": 12.13,
+      "yMm": 112.7,
+      "kind": "button",
+      "diameterMm": 9.56,
+      "color": "#161618"
+    },
+    {
+      "id": "shiftUp",
+      "label": "Shift +",
+      "xMm": 28.28,
+      "yMm": 112.7,
+      "kind": "button",
+      "diameterMm": 9.56,
+      "color": "#161618"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/knight-gallop/",
+      "label": "Shakmat product page: name, width, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/kg/KG-User_Manual.pdf",
+      "label": "Shakmat user manual: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.5
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

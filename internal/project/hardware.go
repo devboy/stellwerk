@@ -1,0 +1,140 @@
+package project
+
+import (
+	"fmt"
+	"regexp"
+	"slices"
+)
+
+// How hardware looks and moves: which of the optional fields a jack, control or module may carry.
+
+const (
+	maxScreens = 32
+	maxScrews  = 32
+)
+
+var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+
+// shapeOf is the hardware a control is built as: its physical type, or the one its kind stands for.
+func shapeOf(c Control) string {
+	if c.PhysicalType == "" && c.Kind == KindSwitch {
+		return string(TypeToggle)
+	}
+	if c.PhysicalType == "" {
+		return string(c.Kind)
+	}
+	return string(c.PhysicalType)
+}
+
+func validPortLook(p Port) bool {
+	shaped := p.Nut != "" || p.Socket != "" || p.TurnDeg != 0
+	return (p.Color == "" || p.PhysicalType != PortContact && hexColor.MatchString(p.Color)) &&
+		(!shaped || p.PhysicalType != PortContact) && (p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
+		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
+}
+
+var (
+	grips = []string{"", "knurled", "fluted", "scalloped", "smooth", "beak", "faceted", "ball"}
+	marks = []string{"", "line", "dot", "tab", "lug", "none"}
+)
+
+func optionalColor(color string) bool { return color == "" || hexColor.MatchString(color) }
+
+// validShape checks what only some sorts of control have to their outline.
+func validShape(c Control, shape string, round bool) bool {
+	slotted := shape == "slide" || shape == "fader"
+	if !slices.Contains(grips, c.Grip) || c.Grip == "ball" && !slotted || c.Grip != "" && c.Grip != "ball" && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+		return false
+	}
+	if !slices.Contains(marks, c.Mark) || (c.Mark != "" || c.MarkColor != "" || c.FaceShare != 0 || c.Skirt != nil) && !round && !slotted {
+		return false
+	}
+	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
+		return false
+	}
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !hexColor.MatchString(s.Ink) || !(s.Knob > 0 && s.Knob < 1)) {
+		return false
+	}
+	if k := c.Keycap; k != nil && (c.Kind != KindButton || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100)) {
+		return false
+	}
+	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle")
+}
+
+func validControlHardware(c Control) error {
+	shape := shapeOf(c)
+	levered := shape == "toggle" || shape == "slide" || shape == "fader"
+	round := shape == "knob" || shape == "encoder" || shape == "rotary-selector"
+	if !finite(c.TravelMM) || c.TravelMM < 0 || c.TravelMM > 200 || c.TravelMM != 0 && shape != "slide" && shape != "fader" || c.Axis != "" && (c.Axis != AxisHorizontal || !levered) {
+		return fmt.Errorf("invalid control slot geometry %s", c.ID)
+	}
+	if c.AngleDeg != 0 && (!levered || c.Axis != "" || !finite(c.AngleDeg) || c.AngleDeg < -180 || c.AngleDeg > 180) {
+		return fmt.Errorf("invalid control angle %s", c.ID)
+	}
+	slotted := shape == "slide" || shape == "fader"
+	for _, size := range []float64{c.CapWidthMM, c.CapLengthMM} {
+		if size != 0 && (!slotted || !finite(size) || size < 0 || size > 100) {
+			return fmt.Errorf("invalid cap size %s", c.ID)
+		}
+	}
+	capped := c.Kind == KindButton && (shape != "touchpad" || c.Keycap != nil)
+	if c.Color != "" && (!levered && !round && !capped || !hexColor.MatchString(c.Color)) {
+		return fmt.Errorf("invalid control color %s", c.ID)
+	}
+	if (c.CapFinish != "" || c.BodyColor != "" || c.BodyFinish != "") && (!round || !validFinish(c.CapFinish) || !validFinish(c.BodyFinish) || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
+		return fmt.Errorf("invalid knob look %s", c.ID)
+	}
+	if (c.StartDeg != nil || c.EndDeg != nil) && (shape != "rotary-selector" || !validSweep(c.StartDeg, c.EndDeg)) {
+		return fmt.Errorf("invalid control angles %s", c.ID)
+	}
+	if !validShape(c, shape, round) {
+		return fmt.Errorf("invalid control shape %s", c.ID)
+	}
+	if c.Kind == KindJoystick && (c.Min != nil || c.Max != nil || c.Step != nil || len(c.Options) != 0) {
+		return fmt.Errorf("a joystick has no range or options: %s", c.ID)
+	}
+	return nil
+}
+
+func validFinish(finish Finish) bool {
+	return finish == "" || slices.Contains(finish.Values(), finish)
+}
+
+// validDetents reports whether the positions of a rotary selector follow from its range and step; its values are numbers.
+func validDetents(c Control) bool {
+	if c.Min == nil || c.Max == nil || c.Step == nil || !finite(*c.Min) || !finite(*c.Max) || *c.Min > *c.Max || !finite(*c.Step) || *c.Step <= 0 {
+		return false
+	}
+	return !slices.ContainsFunc(c.Options, func(option string) bool { return option != "" })
+}
+
+// validSweep accepts a clockwise turn of less than a full circle, given by both its ends.
+func validSweep(start, end *float64) bool {
+	return start != nil && end != nil && finite(*start) && finite(*end) && *start >= -360 && *end <= 360 && *start < *end && *end-*start < 360
+}
+
+func validScreens(d Definition) bool {
+	if d.Screens == nil {
+		return true
+	}
+	const slack = 1e-9
+	width := d.HP * HPMillimetres
+	for _, r := range *d.Screens {
+		if !finite(r.X) || !finite(r.Y) || !finite(r.Width) || !finite(r.Height) || r.X < 0 || r.Y < 0 || r.Width <= 0 || r.Height <= 0 || r.X+r.Width > width+slack || r.Y+r.Height > d.PanelHeightMM+slack {
+			return false
+		}
+	}
+	return len(*d.Screens) <= maxScreens
+}
+
+func validScrews(d Definition) bool {
+	if d.Screws == nil {
+		return true
+	}
+	for _, at := range *d.Screws {
+		if !finite(at.X) || !finite(at.Y) || at.X < 0 || at.Y < 0 || at.X > d.HP*HPMillimetres || at.Y > d.PanelHeightMM {
+			return false
+		}
+	}
+	return len(*d.Screws) <= maxScrews
+}

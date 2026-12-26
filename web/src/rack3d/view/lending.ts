@@ -1,0 +1,140 @@
+import type * as THREE from 'three';
+import type { CableLayer } from '../cableLayer.ts';
+import type { CameraRig } from '../cameraRig.ts';
+import type { CableStand } from '../cableStand.ts';
+import { lendScene, type Costume, type LentScene, type LentSignals } from '../lentScene.ts';
+import type { Room } from '../room.ts';
+import type { Look } from './look.ts';
+import type { Pipeline } from './pipeline.ts';
+import type { RackModel } from './rackModel.ts';
+import type { SpecialViews } from './specialViews.ts';
+import type { Scene3DProps } from './updates.ts';
+
+const LOADING_UPLOAD_MS = 10;
+const LOOK_AGAIN_MS = 50;
+
+const NOTHING_GOING_ON = {
+  selectedInstanceId: null,
+  selectedIds: new Set<string>(),
+  part: null,
+  selectedCableId: null,
+  selectedCableIds: new Set<string>(),
+  menuCableId: null,
+  highlightedCables: null,
+  cableInHand: null,
+  modulesInHand: null,
+  drop: null,
+  fitting: [],
+  focusedId: null,
+  lit: null,
+} satisfies Partial<Scene3DProps>;
+
+/** How the rack is shown: as the user has it, or as whoever borrowed it wants it, with nothing selected or in hand. */
+export function createCostume<Props extends Scene3DProps>(own: () => Props) {
+  let costume: Costume | null = null;
+  return {
+    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : own()),
+    worn: () => costume !== null,
+    wear(next: Costume | null) {
+      costume = next;
+    },
+  };
+}
+
+export type LendingParts = {
+  costume: ReturnType<typeof createCostume>;
+  renderer: THREE.WebGLRenderer;
+  scene: THREE.Scene;
+  rack: THREE.Object3D;
+  rig: CameraRig;
+  room: Room;
+  cables: CableLayer;
+  stand: CableStand;
+  model: RackModel;
+  look: Look;
+  views: SpecialViews;
+  pipeline: Pipeline;
+  sharpen(cameras: readonly THREE.PerspectiveCamera[], heightPx: number): void;
+  /** Whether the first picture is there, and whether the rack is gone meanwhile. */
+  complete(): boolean;
+  disposed(): boolean;
+  /** Brings the rack in line with the props if it isn't. Returns whether it had to. */
+  sync(): void;
+  syncDue(): boolean;
+  /** The rack is to be shown another way; `back` once it is the user's own again. */
+  dressed(back: boolean): void;
+};
+
+/** Hands the scene to someone who takes pictures of it. */
+export function createLending(parts: LendingParts) {
+  const { costume, renderer, scene, rack, rig, room, cables, stand, model, look, views, pipeline } = parts,
+    { attention } = look;
+
+  /** Goes on loading while the scene is lent, when no frame does. Returns whether there is more to come. */
+  const loadMore = (): boolean => {
+    const more = pipeline.uploads.flush(LOADING_UPLOAD_MS);
+    parts.sync();
+    // With no frame to glide in, whatever the case has sent to another place is there at once.
+    stand.step(0, false);
+    room.step(0, false);
+    cables.hang(LOADING_UPLOAD_MS);
+    const { unread, undrawn, closeUps } = pipeline.faceplates.pending();
+    const waiting = more || parts.syncDue() || unread + undrawn + closeUps + room.pending() + cables.waiting() > 0;
+    if (!waiting) {
+      cables.animate(performance.now(), { sways: false, arrives: false });
+      attention.step(0, false);
+      room.updateReflections(rack);
+    }
+    return waiting;
+  };
+  /** The way into the signal world for a film, which sets the pace itself. */
+  const signals = (): LentSignals | null => {
+    cables.emphasise({ lit: null, shown: null });
+    const world = views.lendSignals();
+    if (!world) return null;
+    const show = (progress: number, seconds: number) => {
+      const { light, key } = world.show(progress, seconds);
+      attention.show(light);
+      attention.step(0, false);
+      room.lighting().lead(key);
+    };
+    return {
+      ...world,
+      show,
+      end() {
+        show(0, 0);
+        look.show();
+        attention.step(0, false);
+      },
+    };
+  };
+  return async function lend(own: () => Scene3DProps): Promise<LentScene | null> {
+    // Whatever is away from its place in the rack goes home first.
+    while ((!parts.complete() || views.takesOver()) && !parts.disposed())
+      await new Promise(resolve => setTimeout(resolve, LOOK_AGAIN_MS));
+    if (parts.disposed() || costume.worn()) return null;
+    const { presentation, studioEnvironment } = own();
+    look.arrival.end();
+    const wear = (next: Costume | null) => {
+      costume.wear(next);
+      look.forgetPointer();
+      parts.dressed(!next);
+    };
+    wear({ presentation, studioEnvironment });
+    return lendScene({
+      renderer,
+      scene,
+      cables,
+      wear,
+      load: loadMore,
+      sharpen: parts.sharpen,
+      pose: rig.pose,
+      layout: () => model.layout,
+      panels: () => model.panels,
+      lighting: room.lighting,
+      collectShadowCasters: room.collectShadowCasters,
+      follow: attention.follow,
+      signals,
+    });
+  };
+}

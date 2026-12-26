@@ -1,0 +1,334 @@
+{
+  "id": "weston-precision-audio/pa0-phase-animated-oscillator",
+  "manufacturer": "Weston Precision Audio",
+  "model": "PA0 Phase Animated Oscillator",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog VCO with a phase animator for chorus-like movement, through-zero phase and linear FM, exponential FM, sub output and sync.",
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 95,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/pa0manual.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 110mA / 95mA"
+  },
+  "ports": [
+    {
+      "id": "linFmIn",
+      "label": "Lin FM",
+      "xMm": 22.92,
+      "yMm": 41.89,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "syncIn",
+      "label": "Sync",
+      "xMm": 7.86,
+      "yMm": 59.24,
+      "direction": "in"
+    },
+    {
+      "id": "expFmIn",
+      "label": "Exp FM",
+      "xMm": 22.92,
+      "yMm": 59.24,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "voctIn",
+      "label": "1 V/OCT",
+      "xMm": 7.86,
+      "yMm": 76.33,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "linPmIn",
+      "label": "Lin PM",
+      "xMm": 22.92,
+      "yMm": 76.33,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "tri0",
+      "label": "Triangle 0°",
+      "xMm": 8.5,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "trap0",
+      "label": "Trapezoid 0°",
+      "xMm": 23.05,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sub0",
+      "label": "1/2f Square 0°",
+      "xMm": 37.74,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "saw0",
+      "label": "Saw 0°",
+      "xMm": 8.5,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sine0",
+      "label": "Sine 0°",
+      "xMm": 23.05,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "square0",
+      "label": "Square 0°",
+      "xMm": 37.74,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "triPhase",
+      "label": "Triangle Phased",
+      "xMm": 53.45,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "mwPhase",
+      "label": "MW Phased",
+      "xMm": 68.26,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "pwmPhase",
+      "label": "PWM 90°",
+      "xMm": 83.2,
+      "yMm": 96.38,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sawPhase",
+      "label": "Saw Phased",
+      "xMm": 53.45,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "sinePhase",
+      "label": "Sine Phased",
+      "xMm": 68.26,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "squarePhase",
+      "label": "Square Phased",
+      "xMm": 83.2,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "Octave",
+      "xMm": 12.3,
+      "yMm": 19.28,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 19.45,
+      "capFinish": "metal",
+      "startDeg": -157,
+      "endDeg": 157,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "grip": "fluted",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fmOffset",
+      "label": "FM Offset",
+      "xMm": 45.72,
+      "yMm": 20.17,
+      "kind": "knob",
+      "diameterMm": 13.61,
+      "bodyColor": "#e3c81f",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "lock",
+      "label": "Lock",
+      "xMm": 63.88,
+      "yMm": 20.05,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "+2",
+        "+4"
+      ],
+      "default": "+2",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "tuning",
+      "label": "Tuning",
+      "xMm": 79.08,
+      "yMm": 19.92,
+      "kind": "knob",
+      "diameterMm": 13.61,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "syncMode",
+      "label": "Sync Type",
+      "xMm": 7.86,
+      "yMm": 42.15,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Soft",
+        "Off",
+        "Hard"
+      ],
+      "default": "Off",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "linFmAmount",
+      "label": "Lin FM Amount",
+      "xMm": 45.98,
+      "yMm": 46.77,
+      "kind": "knob",
+      "diameterMm": 13.61,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "expFmAmount",
+      "label": "Exp FM Amount",
+      "xMm": 79.21,
+      "yMm": 46.39,
+      "kind": "knob",
+      "diameterMm": 13.61,
+      "bodyColor": "#e3c81f",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "linPmAmount",
+      "label": "Lin PM Amount",
+      "xMm": 45.85,
+      "yMm": 73.63,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "xMm": 79.46,
+      "yMm": 73.63,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "bodyColor": "#141517",
+      "color": "#c3c2c0",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "lock90",
+      "label": "Lock 90°",
+      "xMm": 61.56,
+      "yMm": 80.31,
+      "kind": "button",
+      "diameterMm": 6.08,
+      "color": "#e8e5d8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/pa0.html",
+      "label": "Maker product page: description, 18 HP, depth 25 mm, front photo"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/pa0manual.pdf",
+      "label": "Maker user manual Rev 03: jacks, controls, switch positions, waveforms"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 84.6,
+      "y": 3
+    },
+    {
+      "x": 84,
+      "y": 125.5
+    }
+  ]
+}

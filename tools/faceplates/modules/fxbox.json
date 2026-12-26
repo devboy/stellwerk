@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "1010music/fxbox": {"panel":"#d8d7da","ink":"#b8222c","finish":"brushed","trace":"#f6f5f6","titleInk":"#b8222c","scrInk":"#e6eaec","cyan":"#43b9d1","pink":"#d870bf","slot":"#17181b","slotIn":"#4a4d52"}
+  },
+  "screwStyle": "hole",
+  "title": {"text":"fxbox","at":[66,6],"cap":4.3,"length":18,"color":"$titleInk"},
+  "sign": {"at":[66,123.2],"cap":3.2},
+  "parts": [
+    {"match":["home","info"],"unnamed":true},
+    {"match":["top-left-knob","bottom-left-knob","top-right-knob","bottom-right-knob"],"unnamed":true},
+    {"match":"jack:*","unnamed":true},
+    {"match":"jack:midi","label":"MIDI","at":"above","gap":1.3,"labelCap":2.1,"labelLength":6.4},
+    {"match":"jack:clock","label":"CLOCK","at":"above","gap":1.3,"labelCap":2.1,"labelLength":10},
+    {"match":"jack:in1","label":"IN1","at":"above","gap":1.3,"labelCap":2.1,"labelLength":4.3},
+    {"match":"jack:in2","label":"IN2","at":"above","gap":1.3,"labelCap":2.1,"labelLength":4.3},
+    {"match":"jack:fx1","label":"FX1","at":"above","gap":1.3,"labelCap":2.1,"labelLength":4.9},
+    {"match":"jack:fx2","label":"FX2","at":"above","gap":1.3,"labelCap":2.1,"labelLength":4.9},
+    {"match":"jack:out1","label":"OUT1","at":"above","gap":1.3,"labelCap":2.1,"labelLength":7.4},
+    {"match":"jack:out2","label":"OUT2","at":"above","gap":1.3,"labelCap":2.1,"labelLength":7.4}
+  ],
+  "print": [
+    {"text":"HOME","at":[12.2,9.6],"cap":1.9,"length":8.6},
+    {"text":"INFO","at":[119.8,9.6],"cap":1.9,"length":6.8},
+    {"text":"MICRO","at":[24.4,73.5],"cap":2,"length":9.6},
+    {"text":"SD","at":[24.4,76.5],"cap":2,"length":3.8},
+    {"box":[23,79,2.8,12.8],"fill":"$slot","radius":0.5,"free":true},
+    {"box":[23.7,79.6,1.4,11.6],"fill":"$slotIn","radius":0.3,"free":true},
+    {"text":"SLOW SPACE","at":[66.2,17.71],"cap":3,"color":"$scrInk"},
+    {"line":[[35.48,31.71],[36.25,31.71],[37.02,31.71],[37.78,31.71],[38.55,31.71],[39.32,31.71],[40.09,31.71],[40.86,31.71],[41.62,31.71],[42.39,31.71],[43.16,31.71],[43.93,31.71],[44.7,31.71],[45.46,31.71],[46.23,31.71],[47,31.71],[47.77,31.71],[48.54,31.71],[49.3,31.71],[50.07,31.71],[50.84,31.71],[51.61,31.71],[52.38,31.71],[53.14,31.71],[53.91,31.71],[54.68,31.71],[55.45,31.71],[56.22,31.71],[56.98,31.71],[57.75,31.71],[58.52,31.71],[59.29,31.71],[60.06,31.71],[60.82,31.71],[61.59,31.71],[62.36,31.71],[63.13,31.37],[63.9,31.07],[64.66,30.58],[65.43,29.89],[66.2,29.01],[66.97,28.06],[67.74,27.17],[68.5,26.54],[69.27,26.31],[70.04,27.02],[70.81,28.13],[71.58,29.5],[72.34,30.93],[73.11,32.29],[73.88,33.46],[74.65,34.43],[75.42,35.21],[76.18,35.87],[76.95,36.44],[77.72,36.96],[78.49,37.46],[79.26,37.95],[80.02,38.43],[80.79,38.91],[81.56,39.39],[82.33,39.87],[83.1,40.35],[83.86,40.83],[84.63,41.31],[85.4,41.79],[86.17,42.27],[86.94,42.75],[87.7,43.23],[88.47,43.71],[89.24,44.19],[90.01,44.67],[90.78,45.15],[91.54,45.63],[92.31,46.11],[93.08,46.59],[93.85,47.07],[94.62,47.55],[95.38,48.03],[96.15,48.51],[96.92,48.99]],"color":"$pink","weight":"frame"},
+    {"text":"FILTER","at":[44.2,61.06],"cap":2.4,"color":"$scrInk"},
+    {"icon":"right","at":[55.2,61.06],"size":2,"color":"$cyan"},
+    {"text":"DELAY","at":[66.2,61.06],"cap":2.4,"color":"$scrInk"},
+    {"icon":"right","at":[77.2,61.06],"size":2,"color":"$cyan"},
+    {"text":"REVERB","at":[88.2,61.06],"cap":2.4,"color":"$scrInk"}
+  ],
+  "motifs": [
+    {"motif":"echoes","color":"$trace","centre":[132,128.5],"radius":55}
+  ],
+  "type": {"all":{"weight":750},"title":{"weight":250,"width":100}}
+}

@@ -1,0 +1,115 @@
+{
+  "id": "erica-synths/pico-drum2",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Drum2",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Compact digital drum voice with eight percussion synthesis algorithms, triggered from the rack and shaped by knobs and CV, for kicks, snares, hats and other hits.",
+  "power": {
+    "plus12Ma": 28,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1206/file_id/362/",
+    "label": "Maker manual, power: Power consumption +28mA, -5mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.55,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 7.55,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "trig",
+      "label": "TRIGG",
+      "xMm": 7.55,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.7,
+      "yMm": 109.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "PARAM1",
+      "xMm": 7.5,
+      "yMm": 19.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "param2",
+      "label": "PARAM2",
+      "xMm": 7.5,
+      "yMm": 34.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 7.5,
+      "yMm": 49.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 11,
+      "yMm": 62.5,
+      "kind": "button",
+      "diameterMm": 3.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-drum2-933/",
+      "label": "Erica Synths product page: name, width, depth, panel photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1206/file_id/362/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

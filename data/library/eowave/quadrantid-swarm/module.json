@@ -1,0 +1,650 @@
+{
+  "id": "eowave/quadrantid-swarm",
+  "manufacturer": "Eowave",
+  "model": "Quadrantid Swarm",
+  "variant": "",
+  "hp": 41,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Semi-modular polyphonic synth voice with eight oscillators, wavefolder, two filters, LFO, envelope, sequencer with touch pads and a physical spring reverb.",
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/swarm",
+    "label": "Maker page, power: 170 mA +12V, 70 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "vco-cv-in",
+      "label": "CV IN",
+      "xMm": 24.981,
+      "yMm": 15.163,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vco-mod-in",
+      "label": "MOD",
+      "xMm": 51.032,
+      "yMm": 15.198,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trigger",
+      "label": "TRIG",
+      "xMm": 7.933,
+      "yMm": 44.558,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "env-out",
+      "label": "ENV",
+      "xMm": 48.201,
+      "yMm": 64.265,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter1-mod",
+      "label": "MOD",
+      "xMm": 69.031,
+      "yMm": 42.189,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter2-mod",
+      "label": "MOD",
+      "xMm": 139.264,
+      "yMm": 42.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "external-audio-in",
+      "label": "IN",
+      "xMm": 123.069,
+      "yMm": 20.49,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lfo-in",
+      "label": "LFO Out",
+      "xMm": 146.152,
+      "yMm": 21.567,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "square-out",
+      "label": "Square Out",
+      "xMm": 155.215,
+      "yMm": 32.598,
+      "direction": "out",
+      "signal": "gate/clock",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "slew-in",
+      "label": "SLEW IN",
+      "xMm": 200.19,
+      "yMm": 34.514,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "slew-out",
+      "label": "SLEW OUT",
+      "xMm": 161.685,
+      "yMm": 46.622,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vca-cv",
+      "label": "VCA/CV",
+      "xMm": 135.131,
+      "yMm": 92.685,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vca-out",
+      "label": "VCA OUT",
+      "xMm": 146.335,
+      "yMm": 92.375,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reverb-in",
+      "label": "REV IN",
+      "xMm": 157.101,
+      "yMm": 92.466,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 200.373,
+      "yMm": 15.58,
+      "direction": "out",
+      "signal": "noise",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reverb-out",
+      "label": "OUT",
+      "xMm": 200.144,
+      "yMm": 92.659,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "midi-in",
+      "label": "MIDI",
+      "xMm": 8.1,
+      "yMm": 92.71,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clock-out",
+      "label": "CLK OUT",
+      "xMm": 19.039,
+      "yMm": 77.568,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clock-in",
+      "label": "CLK",
+      "xMm": 19.054,
+      "yMm": 92.639,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 30.024,
+      "yMm": 92.502,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reverb-mod",
+      "label": "MOD",
+      "xMm": 200.12,
+      "yMm": 64.38,
+      "direction": "in",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "freq",
+      "xMm": 37.811,
+      "yMm": 15.508,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "freq-mod",
+      "label": "freq mod",
+      "xMm": 32.469,
+      "yMm": 28.206,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "spread",
+      "label": "spread",
+      "xMm": 64.329,
+      "yMm": 15.285,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "character",
+      "label": "character",
+      "xMm": 79.141,
+      "yMm": 15.478,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "perc",
+      "label": "perc",
+      "xMm": 94.309,
+      "yMm": 15.29,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "voice-volume",
+      "label": "voice vol",
+      "xMm": 84.835,
+      "yMm": 34.595,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "perc-volume",
+      "label": "perc vol",
+      "xMm": 104.155,
+      "yMm": 29.111,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "filter1-cutoff",
+      "label": "Filter 1 cutoff",
+      "xMm": 68.655,
+      "yMm": 64.336,
+      "kind": "knob",
+      "diameterMm": 23,
+      "color": "#c9cbcd",
+      "bodyColor": "#0c0d0f",
+      "grip": "knurled",
+      "markColor": "#1a1b1d",
+      "skirt": {
+        "color": "#c9cbcd",
+        "ink": "#1a1b1d",
+        "knob": 0.61
+      }
+    },
+    {
+      "id": "filter1-resonance",
+      "label": "Filter 1 resonance",
+      "xMm": 82.817,
+      "yMm": 77.349,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "filter2-cutoff",
+      "label": "Filter 2 cutoff",
+      "xMm": 139.381,
+      "yMm": 64.753,
+      "kind": "knob",
+      "diameterMm": 23,
+      "color": "#c9cbcd",
+      "bodyColor": "#0c0d0f",
+      "grip": "knurled",
+      "markColor": "#1a1b1d",
+      "skirt": {
+        "color": "#c9cbcd",
+        "ink": "#1a1b1d",
+        "knob": 0.61
+      }
+    },
+    {
+      "id": "filter2-resonance",
+      "label": "Filter 2 resonance",
+      "xMm": 125.184,
+      "yMm": 77.588,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "envelope-attack",
+      "label": "attack",
+      "xMm": 24.681,
+      "yMm": 51.776,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "envelope-decay-release",
+      "label": "decay/release",
+      "xMm": 39.067,
+      "yMm": 77.191,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "lfo-speed",
+      "label": "speed",
+      "xMm": 168.019,
+      "yMm": 15.493,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "lfo-shape",
+      "label": "shape",
+      "xMm": 185.042,
+      "yMm": 26.412,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "diameterMm": 7.2,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "slew",
+      "label": "slew",
+      "xMm": 181.586,
+      "yMm": 41.315,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "reverb-input",
+      "label": "rev input",
+      "xMm": 162.504,
+      "yMm": 77.329,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "reverb-level",
+      "label": "rev level",
+      "xMm": 198.095,
+      "yMm": 77.349,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "filter1-mod-attenuator",
+      "label": "Filter 1 modulation amount",
+      "xMm": 82.791,
+      "yMm": 50.77,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "filter2-mod-attenuator",
+      "label": "Filter 2 modulation amount",
+      "xMm": 125.235,
+      "yMm": 50.627,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "filter-mode",
+      "label": "Filter 1 LP/HP",
+      "xMm": 86.639,
+      "yMm": 64.265,
+      "kind": "switch",
+      "options": [
+        "low-pass",
+        "high-pass"
+      ],
+      "diameterMm": 4.6
+    },
+    {
+      "id": "envelope-mode",
+      "label": "Envelope mode",
+      "xMm": 49.126,
+      "yMm": 77.385,
+      "kind": "switch",
+      "options": [
+        "AD",
+        "AR"
+      ],
+      "diameterMm": 4.6
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 10.027,
+      "yMm": 111.502,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "color": "#d9dbdc"
+    },
+    {
+      "id": "start",
+      "label": "start",
+      "xMm": 198.217,
+      "yMm": 111.553,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "color": "#ee7d89"
+    },
+    {
+      "id": "step1-pitch",
+      "label": "Step 1 pitch",
+      "xMm": 26.954,
+      "yMm": 106.506,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step2-pitch",
+      "label": "Step 2 pitch",
+      "xMm": 49.029,
+      "yMm": 106.419,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step3-pitch",
+      "label": "Step 3 pitch",
+      "xMm": 71.054,
+      "yMm": 106.399,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step4-pitch",
+      "label": "Step 4 pitch",
+      "xMm": 93.079,
+      "yMm": 106.343,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step5-pitch",
+      "label": "Step 5 pitch",
+      "xMm": 115.074,
+      "yMm": 106.368,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step6-pitch",
+      "label": "Step 6 pitch",
+      "xMm": 137.088,
+      "yMm": 106.389,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step7-pitch",
+      "label": "Step 7 pitch",
+      "xMm": 159.098,
+      "yMm": 106.445,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step8-pitch",
+      "label": "Step 8 pitch",
+      "xMm": 181.159,
+      "yMm": 106.495,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "step1-gate",
+      "label": "Step 1 gate touch key",
+      "xMm": 27.106,
+      "yMm": 115.843,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step2-gate",
+      "label": "Step 2 gate touch key",
+      "xMm": 49.014,
+      "yMm": 115.741,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step3-gate",
+      "label": "Step 3 gate touch key",
+      "xMm": 71.024,
+      "yMm": 115.741,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step4-gate",
+      "label": "Step 4 gate touch key",
+      "xMm": 93.008,
+      "yMm": 115.741,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step5-gate",
+      "label": "Step 5 gate touch key",
+      "xMm": 114.992,
+      "yMm": 115.741,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step6-gate",
+      "label": "Step 6 gate touch key",
+      "xMm": 137.002,
+      "yMm": 115.716,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step7-gate",
+      "label": "Step 7 gate touch key",
+      "xMm": 159.088,
+      "yMm": 115.767,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "step8-gate",
+      "label": "Step 8 gate touch key",
+      "xMm": 181.174,
+      "yMm": 115.894,
+      "kind": "button",
+      "physicalType": "touchpad"
+    },
+    {
+      "id": "sequencer-clock",
+      "label": "clock",
+      "xMm": 10.25,
+      "yMm": 63.88,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    },
+    {
+      "id": "in-level",
+      "label": "in",
+      "xMm": 123.12,
+      "yMm": 34.81,
+      "kind": "knob",
+      "diameterMm": 7.5,
+      "color": "#1f2124",
+      "bodyColor": "#0c0d0f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/swarm",
+      "label": "Eowave manufacturer page (41HP product variant)"
+    },
+    {
+      "url": "https://www.eowave.app/members/Quadrantid%20Swarm/swarm%20manual%20online%20v2.pdf",
+      "label": "Eowave Quadrantid Swarm manufacturer manual"
+    },
+    {
+      "url": "https://signalsounds.eu/eowave-quadrantid-swarm-eurorack-synth-voice-module",
+      "label": "Dealer page, depth: Width: 41HP Depth: 28mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

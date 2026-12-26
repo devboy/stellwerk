@@ -1,0 +1,293 @@
+{
+  "id": "intellijel/plonk",
+  "manufacturer": "Intellijel",
+  "model": "Plonk",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Digital percussion voice using physical modelling: an exciter drives a modelled resonating object to make drums, mallets, chimes and bass, with stored presets.",
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/plonk_manual_v1.16_2020.11.08.pdf",
+    "label": "Maker manual, power: Current Draw 170 mA @ +12V, 6 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "xCv",
+      "label": "X",
+      "xMm": 9.4,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "modCv",
+      "label": "MOD",
+      "xMm": 23.6,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 37.75,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "yCv",
+      "label": "Y",
+      "xMm": 51.8,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 9.4,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 23.6,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vel",
+      "label": "VEL",
+      "xMm": 37.95,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 51.75,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "ENCODER",
+      "xMm": 49.9,
+      "yMm": 15.65,
+      "kind": "encoder",
+      "diameterMm": 14.2,
+      "mark": "none"
+    },
+    {
+      "id": "pitchButton",
+      "label": "PITCH (button)",
+      "xMm": 19.45,
+      "yMm": 31.05,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#18191c"
+    },
+    {
+      "id": "triggerButton",
+      "label": "TRIGGER",
+      "xMm": 30.55,
+      "yMm": 31,
+      "kind": "button",
+      "diameterMm": 9.3,
+      "color": "#f2573a"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 11.5,
+      "yMm": 40.95,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 50,
+      "yMm": 40.75,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 24.5,
+      "yMm": 42.95,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#c81f35"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 36.6,
+      "yMm": 42.95,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#c81f35"
+    },
+    {
+      "id": "exciter",
+      "label": "EXCITER",
+      "xMm": 24.5,
+      "yMm": 53.05,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#f4f3ee"
+    },
+    {
+      "id": "object",
+      "label": "OBJECT",
+      "xMm": 36.6,
+      "yMm": 53.05,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#f4f3ee"
+    },
+    {
+      "id": "modButton",
+      "label": "MOD (button)",
+      "xMm": 24.5,
+      "yMm": 63.1,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#c9c6ba"
+    },
+    {
+      "id": "config",
+      "label": "CONFIG",
+      "xMm": 36.55,
+      "yMm": 63.1,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#c9c6ba"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 11.5,
+      "yMm": 66.05,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#5b93d6",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 49.85,
+      "yMm": 65.85,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#5b93d6",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "xButton",
+      "label": "X (button)",
+      "xMm": 24.5,
+      "yMm": 73.1,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#3f7cb5"
+    },
+    {
+      "id": "yButton",
+      "label": "Y (button)",
+      "xMm": 36.6,
+      "yMm": 73.1,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "color": "#3f7cb5"
+    },
+    {
+      "id": "xAtt",
+      "label": "X CV Attenuverter",
+      "xMm": 9.45,
+      "yMm": 84.2,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "modAtt",
+      "label": "MOD CV Attenuverter",
+      "xMm": 23.7,
+      "yMm": 84.2,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "decayAtt",
+      "label": "DECAY CV Attenuverter",
+      "xMm": 37.6,
+      "yMm": 84.2,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "yAtt",
+      "label": "Y CV Attenuverter",
+      "xMm": 52,
+      "yMm": 84.2,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/plonk/",
+      "label": "Intellijel product page: identity, HP, depth, front photo"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/plonk_manual_v1.16_2020.11.08.pdf",
+      "label": "Intellijel manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 11.55,
+      "y": 10,
+      "width": 24.7,
+      "height": 9
+    }
+  ]
+}

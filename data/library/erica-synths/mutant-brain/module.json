@@ -1,0 +1,221 @@
+{
+  "id": "erica-synths/mutant-brain",
+  "manufacturer": "Erica Synths",
+  "model": "Mutant Brain",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "MIDI to CV interface with four control voltage and twelve gate or trigger outputs, configurable for keyboard playing, drum triggers, clock divisions, LFOs and transport signals.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1019/file_id/475/",
+    "label": "Maker manual, power: Current draw: +50mA, -4mA @ 12V"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 20.2,
+      "yMm": 22.2,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 15.5,
+      "socket": "din",
+      "color": "#0c0c0e"
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 9.75,
+      "yMm": 39.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 30.45,
+      "yMm": 39.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cvC",
+      "label": "CV C",
+      "xMm": 5.85,
+      "yMm": 49.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "cvD",
+      "label": "CV D",
+      "xMm": 34.2,
+      "yMm": 49.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 9.55,
+      "yMm": 60.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 30.65,
+      "yMm": 60.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 6.15,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 34.2,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 9.6,
+      "yMm": 80.95,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 30.75,
+      "yMm": 80.95,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 5.9,
+      "yMm": 90.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 34.2,
+      "yMm": 90.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate9",
+      "label": "GATE 9",
+      "xMm": 9.7,
+      "yMm": 101.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate10",
+      "label": "GATE 10",
+      "xMm": 30.7,
+      "yMm": 101.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate11",
+      "label": "GATE 11",
+      "xMm": 6.1,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    },
+    {
+      "id": "gate12",
+      "label": "GATE 12",
+      "xMm": 34.2,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "color": "#f2f2ee"
+    }
+  ],
+  "controls": [
+    {
+      "id": "reset",
+      "label": "Reset / save button",
+      "xMm": 34.35,
+      "yMm": 27.4,
+      "kind": "button",
+      "diameterMm": 6,
+      "color": "#c9cbcd"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/hexinverter-mutant-brain-2515/",
+      "label": "Erica Synths product page: name, width, depth, panel photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1019/file_id/475/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "edition-noire",
+      "name": "Édition Noire"
+    }
+  ],
+  "defaultVariant": "edition-noire"
+}

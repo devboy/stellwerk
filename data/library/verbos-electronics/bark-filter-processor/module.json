@@ -1,0 +1,753 @@
+{
+  "id": "verbos-electronics/bark-filter-processor",
+  "manufacturer": "Verbos Electronics",
+  "model": "Bark Filter Processor",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Twelve fixed band filters spaced on the Bark scale, each with its own output and envelope follower, feeding a voltage-controlled mixer; useful for spectral shaping and vocoder patches.",
+  "power": {
+    "plus12Ma": 210,
+    "minus12Ma": 185,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/bark-filter-processor/",
+    "label": "Maker page, power: 34HP +12v 210mA -12v 185mA"
+  },
+  "ports": [
+    {
+      "id": "filter-1",
+      "label": "Filter 1 (<100)",
+      "xMm": 7.8,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-2",
+      "label": "Filter 2 (300)",
+      "xMm": 19.4,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-3",
+      "label": "Filter 3 (510)",
+      "xMm": 31,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-4",
+      "label": "Filter 4 (770)",
+      "xMm": 42.5,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-5",
+      "label": "Filter 5 (1.08k)",
+      "xMm": 54.1,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-6",
+      "label": "Filter 6 (1.48k)",
+      "xMm": 65.7,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-7",
+      "label": "Filter 7 (2k)",
+      "xMm": 77.1,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-8",
+      "label": "Filter 8 (2.7k)",
+      "xMm": 88.7,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-9",
+      "label": "Filter 9 (3.7k)",
+      "xMm": 100.3,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-10",
+      "label": "Filter 10 (5.3k)",
+      "xMm": 112,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-11",
+      "label": "Filter 11 (7.7k)",
+      "xMm": 123.4,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter-12",
+      "label": "Filter 12 (>10.5k)",
+      "xMm": 135,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-1",
+      "label": "Follower 1",
+      "xMm": 8,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-2",
+      "label": "Follower 2",
+      "xMm": 19.5,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-3",
+      "label": "Follower 3",
+      "xMm": 31,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-4",
+      "label": "Follower 4",
+      "xMm": 42.6,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-5",
+      "label": "Follower 5",
+      "xMm": 54.1,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-6",
+      "label": "Follower 6",
+      "xMm": 65.7,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-7",
+      "label": "Follower 7",
+      "xMm": 77.3,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-8",
+      "label": "Follower 8",
+      "xMm": 88.8,
+      "yMm": 27.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-9",
+      "label": "Follower 9",
+      "xMm": 100.3,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-10",
+      "label": "Follower 10",
+      "xMm": 111.9,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-11",
+      "label": "Follower 11",
+      "xMm": 123.5,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "follower-12",
+      "label": "Follower 12",
+      "xMm": 134.9,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "odd-filters",
+      "label": "odd filters",
+      "xMm": 149.6,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "even-filters",
+      "label": "even filters",
+      "xMm": 164.5,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "all-followers",
+      "label": "all followers",
+      "xMm": 149.6,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "all-filters",
+      "label": "all filters",
+      "xMm": 164.5,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-1",
+      "label": "Band 1 CV",
+      "xMm": 7.8,
+      "yMm": 92.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-2",
+      "label": "Band 2 CV",
+      "xMm": 19.3,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-3",
+      "label": "Band 3 CV",
+      "xMm": 30.9,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-4",
+      "label": "Band 4 CV",
+      "xMm": 42.5,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-5",
+      "label": "Band 5 CV",
+      "xMm": 54.1,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-6",
+      "label": "Band 6 CV",
+      "xMm": 65.6,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-7",
+      "label": "Band 7 CV",
+      "xMm": 77.3,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-8",
+      "label": "Band 8 CV",
+      "xMm": 88.8,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-9",
+      "label": "Band 9 CV",
+      "xMm": 100.3,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-10",
+      "label": "Band 10 CV",
+      "xMm": 111.9,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-11",
+      "label": "Band 11 CV",
+      "xMm": 123.4,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv-12",
+      "label": "Band 12 CV",
+      "xMm": 135,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "width-cv",
+      "label": "width CV",
+      "xMm": 7.7,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "center-cv",
+      "label": "center CV",
+      "xMm": 53.9,
+      "yMm": 113.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tilt-cv",
+      "label": "SPECTRAL TILT CV",
+      "xMm": 100.1,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "odds-in",
+      "label": "odds in",
+      "xMm": 149.5,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "evens-in",
+      "label": "evens in",
+      "xMm": 164.5,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "band-1",
+      "label": "1 (<100)",
+      "xMm": 7.93,
+      "yMm": 60.06,
+      "kind": "fader",
+      "default": 1,
+      "diameterMm": 3,
+      "travelMm": 38.99,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-2",
+      "label": "2 (300)",
+      "xMm": 19.54,
+      "yMm": 60.07,
+      "kind": "fader",
+      "default": 1,
+      "diameterMm": 3,
+      "travelMm": 38.99,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-3",
+      "label": "3 (510)",
+      "xMm": 31,
+      "yMm": 60.08,
+      "kind": "fader",
+      "default": 1,
+      "diameterMm": 3,
+      "travelMm": 38.99,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-4",
+      "label": "4 (770)",
+      "xMm": 42.62,
+      "yMm": 60.1,
+      "kind": "fader",
+      "default": 3.9,
+      "diameterMm": 3,
+      "travelMm": 39,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-5",
+      "label": "5 (1.08k)",
+      "xMm": 54.09,
+      "yMm": 60.11,
+      "kind": "fader",
+      "default": 5.1,
+      "diameterMm": 3,
+      "travelMm": 39,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-6",
+      "label": "6 (1.48k)",
+      "xMm": 65.57,
+      "yMm": 60.12,
+      "kind": "fader",
+      "default": 1.2,
+      "diameterMm": 3,
+      "travelMm": 39,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-7",
+      "label": "7 (2k)",
+      "xMm": 77.19,
+      "yMm": 60.13,
+      "kind": "fader",
+      "default": 0.9,
+      "diameterMm": 3,
+      "travelMm": 39.01,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-8",
+      "label": "8 (2.7k)",
+      "xMm": 88.67,
+      "yMm": 60.14,
+      "kind": "fader",
+      "default": 1,
+      "diameterMm": 3,
+      "travelMm": 39.01,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-9",
+      "label": "9 (3.7k)",
+      "xMm": 100.22,
+      "yMm": 60.15,
+      "kind": "fader",
+      "default": 1,
+      "diameterMm": 3,
+      "travelMm": 39.02,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-10",
+      "label": "10 (5.3k)",
+      "xMm": 111.78,
+      "yMm": 60.17,
+      "kind": "fader",
+      "default": 6.4,
+      "diameterMm": 3,
+      "travelMm": 39.02,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-11",
+      "label": "11 (7.7k)",
+      "xMm": 123.26,
+      "yMm": 60.18,
+      "kind": "fader",
+      "default": 4.5,
+      "diameterMm": 3,
+      "travelMm": 39.02,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "band-12",
+      "label": "12 (>10.5k)",
+      "xMm": 134.75,
+      "yMm": 60.19,
+      "kind": "fader",
+      "default": 7.3,
+      "diameterMm": 3,
+      "travelMm": 39.03,
+      "capWidthMm": 3.4,
+      "color": "#d3201f",
+      "grip": "ball",
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "width-amt",
+      "label": "width CV amount",
+      "xMm": 21.9,
+      "yMm": 107,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "width",
+      "label": "width",
+      "xMm": 38.5,
+      "yMm": 106.7,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "center-amt",
+      "label": "center CV amount",
+      "xMm": 68.8,
+      "yMm": 106.9,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "center",
+      "label": "center",
+      "xMm": 85.4,
+      "yMm": 106.8,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "tilt-amt",
+      "label": "tilt CV amount",
+      "xMm": 115.8,
+      "yMm": 107,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "tilt",
+      "label": "SPECTRAL TILT low/high",
+      "xMm": 132.3,
+      "yMm": 107,
+      "kind": "knob",
+      "diameterMm": 13,
+      "bodyColor": "#df3f2b",
+      "color": "#d3d5d9",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "decay",
+      "label": "followers decay",
+      "xMm": 158.4,
+      "yMm": 49.8,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "odd-to-even",
+      "label": "odd to even",
+      "xMm": 149.62,
+      "yMm": 72.75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "even-to-odd",
+      "label": "even to odd",
+      "xMm": 164.59,
+      "yMm": 72.76,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7.6,
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "odds-gain",
+      "label": "odds input gain",
+      "xMm": 149.1,
+      "yMm": 92.5,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "evens-gain",
+      "label": "evens input gain",
+      "xMm": 164.2,
+      "yMm": 92.5,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/bark-filter-processor/",
+      "label": "Verbos Electronics product page: identity, HP, functions"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Bark+Filter+Processor+Tech+card.pdf",
+      "label": "Verbos Electronics tech card: jacks, controls, signal directions"
+    },
+    {
+      "url": "https://www.thomannmusic.com/verbos_electronics_bark_filter_processor.htm",
+      "label": "Dealer page, depth: Current consumption: 210mA (+12V) / 185mA (-12V) Width: 34 HP Depth: 30 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

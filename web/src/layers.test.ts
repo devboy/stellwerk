@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { test } from 'node:test';
+
+const root = import.meta.dirname;
+
+/** From the bottom up. A layer imports from itself and from those below it; every folder not named here is a view. */
+const LAYERS: readonly (readonly string[])[] = [
+  ['generated'],
+  ['hardware'],
+  ['model', 'planning/model'],
+  ['backend', 'client'],
+];
+/** Within the views: the 3D engine knows nothing of the special views built on it or of the React view. */
+const BELOW: Record<string, readonly string[]> = { rack3d: ['spatial', 'view3d'], spatial: ['view3d'] };
+/** What the views share and the special views know the workbench by its contract alone. */
+const CONTRACT = [join('workbench', 'api'), join('workbench', 'keys')];
+
+const within = (path: string, folders: readonly string[]) =>
+  folders.some(folder => path === folder || path.startsWith(folder + sep));
+const layerOf = (path: string) => {
+  const at = LAYERS.findIndex(folders => within(path, folders));
+  return at < 0 ? LAYERS.length : at;
+};
+
+/** Every import from one file of the app to another, tests aside. */
+const imports = readdirSync(root, { recursive: true, encoding: 'utf8' })
+  .filter(name => /\.tsx?$/.test(name) && !/\.(test|d)\.tsx?$/.test(name))
+  .flatMap(file =>
+    [...readFileSync(join(root, file), 'utf8').matchAll(/(?:from|import\(|import)\s*'(\.[^']*)'/g)].map(([, path]) => ({
+      file,
+      target: relative(root, resolve(dirname(join(root, file)), path!)),
+    })),
+  );
+
+test('nothing imports from a layer above its own', () => {
+  assert.ok(imports.length);
+  // What is outside src, such as the data, is below everything.
+  assert.deepEqual(
+    imports.filter(({ file, target }) => !target.startsWith('..') && layerOf(target) > layerOf(file)),
+    [],
+  );
+});
+
+for (const [folder, above] of Object.entries(BELOW)) {
+  test(`${folder} imports nothing from ${above.join(' or ')}`, () => {
+    assert.deepEqual(
+      imports.filter(({ file, target }) => within(file, [folder]) && within(target, above)),
+      [],
+    );
+  });
+}
+
+for (const folder of ['views', 'spatial']) {
+  test(`${folder} takes nothing from the workbench but its contract`, () => {
+    assert.deepEqual(
+      imports.filter(
+        ({ file, target }) =>
+          within(file, [folder]) && within(target, ['workbench']) && !CONTRACT.includes(target.replace(/\.tsx?$/, '')),
+      ),
+      [],
+    );
+  });
+}

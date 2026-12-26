@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "erica-synths/pico-dsp": {"panel":"#0c0c0e","ink":"#eeeeea","lamp":"#e9ede8","finish":"satin","net":"#8d929a"}
+  },
+  "name": "Pico DSP",
+  "title": {"text":"DSP","at":[7.6,8.3],"cap":2.6,"length":6.2,"weight":700},
+  "sign": {"at":[7.6,12.2],"cap":1.15},
+  "parts": [
+    {"match":"jack:*","unnamed":true},
+    {"match":"knob:*","unnamed":true}
+  ],
+  "leds": [
+    {"x":4.3,"y":62.4,"d":5.8,"color":"$lamp"}
+  ],
+  "motifs": [
+    {"motif":"mesh","color":"$net","areas":[[0.5,9,14.24,110]],"seed":8,"cell":6}
+  ],
+  "print": [
+    {"arc":"par1","r":4.65,"from":-148,"to":-110,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":-101,"to":-63,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":-54,"to":-16,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":-7,"to":31,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":40,"to":78,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":87,"to":125,"weight":0.65},
+    {"arc":"par1","r":4.65,"from":134,"to":150,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":-148,"to":-110,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":-101,"to":-63,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":-54,"to":-16,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":-7,"to":31,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":40,"to":78,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":87,"to":125,"weight":0.65},
+    {"arc":"par2","r":4.65,"from":134,"to":150,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":-148,"to":-110,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":-101,"to":-63,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":-54,"to":-16,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":-7,"to":31,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":40,"to":78,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":87,"to":125,"weight":0.65},
+    {"arc":"dryWet","r":4.65,"from":134,"to":150,"weight":0.65},
+    {"text":"PAR1","at":[7.6,25.4],"cap":1.75,"length":6.2},
+    {"text":"PAR2","at":[7.6,40.4],"cap":1.75,"length":6.4},
+    {"text":"DRY/WET","at":[7.6,55],"cap":1.75,"length":11.4},
+    {"text":"CV","at":[7.6,77],"cap":1.75,"length":3.2},
+    {"text":"IN","at":[7.6,89.3],"cap":1.75,"length":2.4},
+    {"text":"OUT R","at":[7.6,103],"cap":1.75,"length":7.4},
+    {"text":"OUT L","at":[7.6,116.6],"cap":1.75,"length":7.2},
+    {"text":"pico","at":[7.6,121.2],"cap":3,"length":9.6,"weight":800}
+  ],
+  "type": {"all":{"weight":700}}
+}

@@ -1,0 +1,386 @@
+{
+  "id": "intellijel/quadrax",
+  "manufacturer": "Intellijel",
+  "model": "Quadrax",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Four function generators usable as envelope, LFO or burst generator, linkable to each other, with a matrix that routes incoming CV to their parameters.",
+  "power": {
+    "plus12Ma": 106,
+    "minus12Ma": 9,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/quadrax_manual_1.4.5_2026.09.11.pdf",
+    "label": "Maker manual, power: Current Draw 106 mA @ +12V, 9 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 6.479,
+      "yMm": 100.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 18.061,
+      "yMm": 100.143,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "ch1Trig",
+      "label": "TRIG 1",
+      "xMm": 29.519,
+      "yMm": 100.143,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 40.976,
+      "yMm": 100.227,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 52.559,
+      "yMm": 100.227,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 64.225,
+      "yMm": 100.143,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvC",
+      "label": "CV C",
+      "xMm": 6.479,
+      "yMm": 113.142,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvD",
+      "label": "CV D",
+      "xMm": 17.978,
+      "yMm": 113.142,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "ch1Out",
+      "label": "OUT 1",
+      "xMm": 29.352,
+      "yMm": 113.142,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 41.06,
+      "yMm": 113.059,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 52.475,
+      "yMm": 113.226,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 64.141,
+      "yMm": 113.226,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Rise",
+      "label": "RISE 1",
+      "xMm": 10.75,
+      "yMm": 15.2,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch1Fall",
+      "label": "FALL 1",
+      "xMm": 59.58,
+      "yMm": 15.2,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch1Response",
+      "label": "Channel 1 response",
+      "xMm": 35.73,
+      "yMm": 14.39,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch1CvAssignment",
+      "label": "CV A assignment selector",
+      "xMm": 24.436,
+      "yMm": 19.691,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch1ParameterAssignment",
+      "label": "RISE parameter CV assignment selector",
+      "xMm": 46.559,
+      "yMm": 19.774,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch2Rise",
+      "label": "RISE 2",
+      "xMm": 11.02,
+      "yMm": 36.2,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch2Fall",
+      "label": "FALL 2",
+      "xMm": 59.58,
+      "yMm": 36.23,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch2Response",
+      "label": "Channel 2 response",
+      "xMm": 35.268,
+      "yMm": 35.606,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch2CvAssignment",
+      "label": "CV B assignment selector",
+      "xMm": 24.519,
+      "yMm": 40.772,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch2ParameterAssignment",
+      "label": "FALL parameter CV assignment selector",
+      "xMm": 46.559,
+      "yMm": 40.772,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch3Rise",
+      "label": "RISE 3",
+      "xMm": 11.395,
+      "yMm": 57.271,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch3Fall",
+      "label": "FALL 3",
+      "xMm": 59.642,
+      "yMm": 57.271,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch3Response",
+      "label": "Channel 3 response",
+      "xMm": 35.477,
+      "yMm": 57.23,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch3CvAssignment",
+      "label": "CV C assignment selector",
+      "xMm": 24.352,
+      "yMm": 61.521,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch3ParameterAssignment",
+      "label": "SHAPE parameter CV assignment selector",
+      "xMm": 46.393,
+      "yMm": 61.854,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch4Rise",
+      "label": "RISE 4",
+      "xMm": 10.978,
+      "yMm": 78.27,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch4Fall",
+      "label": "FALL 4",
+      "xMm": 59.558,
+      "yMm": 78.27,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch4Response",
+      "label": "Channel 4 response",
+      "xMm": 35.518,
+      "yMm": 78.187,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "ch4CvAssignment",
+      "label": "CV D assignment selector",
+      "xMm": 24.519,
+      "yMm": 82.811,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch4ParameterAssignment",
+      "label": "LEVEL parameter CV assignment selector",
+      "xMm": 46.476,
+      "yMm": 82.728,
+      "kind": "button",
+      "diameterMm": 5.3,
+      "color": "#8d93a8",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch1Link",
+      "label": "Channel 1 LINK / CV",
+      "xMm": 35.44,
+      "yMm": 25.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#cfcbc0",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch2Link",
+      "label": "Channel 2 LINK / CV",
+      "xMm": 35.44,
+      "yMm": 46.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#cfcbc0",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch3Link",
+      "label": "Channel 3 LINK / CV",
+      "xMm": 35.44,
+      "yMm": 67.12,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#cfcbc0",
+      "bezel": "#777c8c"
+    },
+    {
+      "id": "ch4Link",
+      "label": "Channel 4 LINK / CV",
+      "xMm": 35.44,
+      "yMm": 88.12,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#cfcbc0",
+      "bezel": "#777c8c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/quadrax/",
+      "label": "Intellijel Quadrax manufacturer product page"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/quadrax_manual_1.4.5_2026.09.11.pdf",
+      "label": "Intellijel Quadrax Manual 1.4.5, front-panel controls, CV matrix and inputs/outputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

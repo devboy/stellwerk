@@ -1,0 +1,238 @@
+{
+  "id": "flame/uqmcv",
+  "manufacturer": "Flame",
+  "model": "µQMCV",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Compact interface converting MIDI into four voices of CV, with gate, pitch and velocity per voice, mod wheel and pitch bend CV, clock outputs and MIDI thru.",
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://flame-instruments.com/pdf/Manual_Flame_QMCV_module_v104_eng.pdf",
+    "label": "Maker manual, power: Current consumption: ca. + 70mA / - 20 mA"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "Gate 1",
+      "xMm": 7.43,
+      "yMm": 24.03,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0/+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "note1",
+      "label": "Note 1",
+      "xMm": 7.43,
+      "yMm": 34.77,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "vel1",
+      "label": "Velocity 1",
+      "xMm": 7.43,
+      "yMm": 45.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate 2",
+      "xMm": 7.43,
+      "yMm": 56.26,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0/+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "note2",
+      "label": "Note 2",
+      "xMm": 7.43,
+      "yMm": 67,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "vel2",
+      "label": "Velocity 2",
+      "xMm": 7.43,
+      "yMm": 77.66,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate 3",
+      "xMm": 17.89,
+      "yMm": 24.03,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0/+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "note3",
+      "label": "Note 3",
+      "xMm": 17.89,
+      "yMm": 34.77,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "vel3",
+      "label": "Velocity 3",
+      "xMm": 17.89,
+      "yMm": 45.43,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate 4",
+      "xMm": 17.89,
+      "yMm": 56.26,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "0/+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "note4",
+      "label": "Note 4",
+      "xMm": 17.89,
+      "yMm": 66.87,
+      "direction": "out",
+      "signal": "pitch CV",
+      "voltage": "0 to +8 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "vel4",
+      "label": "Velocity 4",
+      "xMm": 17.89,
+      "yMm": 77.78,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "mod",
+      "label": "Modulation",
+      "xMm": 7.43,
+      "yMm": 88.45,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "pitchbend",
+      "label": "Pitchbend",
+      "xMm": 17.89,
+      "yMm": 88.45,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to +2 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 7.43,
+      "yMm": 99.27,
+      "direction": "out",
+      "signal": "gate",
+      "voltage": "+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "clock16",
+      "label": "1/16th",
+      "xMm": 17.89,
+      "yMm": 99.15,
+      "direction": "out",
+      "signal": "clock",
+      "voltage": "+5 V",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 7.43,
+      "yMm": 109.72,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI Thru",
+      "xMm": 18.01,
+      "yMm": 109.72,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.85,
+      "color": "#111111"
+    }
+  ],
+  "controls": [
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 12.66,
+      "yMm": 12.94,
+      "kind": "button",
+      "diameterMm": 5.97,
+      "color": "#f1f0ea"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://flame-instruments.com/pdf/Manual_Flame_QMCV_module_v104_eng.pdf",
+      "label": "Manual 1.04: jack names, voltages, 40 mm depth (its 6HP figure disagrees with its own panel drawing)"
+    },
+    {
+      "url": "https://schneidersladen.de/en/flame-flame-uqmcv-4voice-midi-to-cv",
+      "label": "SchneidersLaden listing: 5 HP, 40 mm depth"
+    }
+  ]
+}

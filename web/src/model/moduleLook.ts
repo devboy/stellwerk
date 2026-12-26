@@ -1,0 +1,81 @@
+import type { Control, Definition, Port, Variant } from '../generated/contracts.ts';
+
+/** How a module looks with one of its faceplates. The counterpart of `Definition.Shown` in Go; views get it from `indexProject`. */
+
+/** The faceplate of this id, else the default one. */
+export function panelOf({ variants, defaultVariant }: Definition, variant: string | undefined): Variant | undefined {
+  return variants?.find(({ id }) => id === variant) ?? variants?.find(({ id }) => id === defaultVariant);
+}
+
+/** The faceplates there are to choose between; none where a module has only one look. */
+export function panelChoices({ variants }: Definition): readonly Variant[] {
+  return variants && variants.length > 1 ? variants : [];
+}
+
+export type PanelOption = {
+  id: string;
+  name: string;
+  /** The module with it on. */ look: Definition;
+  on: boolean;
+  /** What a module keeps for it. */ kept: string | undefined;
+};
+
+/** The faceplates of a module, given as the library has it, with the one it has marked. */
+export function panelOptions(definition: Definition, variant: string | undefined): PanelOption[] {
+  const on = panelOf(definition, variant)?.id;
+  return panelChoices(definition).map(({ id, name }) => ({
+    id,
+    name,
+    look: withPanel(definition, id),
+    on: id === on,
+    kept: panelKept(definition, id),
+  }));
+}
+
+/** What to keep on a module for this faceplate: nothing for the default one. */
+export function panelKept(definition: Definition, variant: string | undefined): string | undefined {
+  const chosen = panelOf(definition, variant)?.id;
+  return chosen === definition.defaultVariant ? undefined : chosen;
+}
+
+const looks = new WeakMap<Definition, Map<Variant, Definition>>();
+
+function lookAnchor<Anchor extends Port | Control>(anchor: Anchor, look: Partial<Anchor> | undefined): Anchor {
+  return look
+    ? {
+        ...anchor,
+        ...Object.fromEntries(Object.entries(look).filter(([, value]) => value !== undefined && value !== '')),
+      }
+    : anchor;
+}
+
+/**
+ * The module with this faceplate on it; its `variant` is the panel's name and its `defaultVariant` the panel's id. The
+ * same module and faceplate give the same object, so views may hold on to it.
+ */
+export function withPanel(definition: Definition, variant: string | undefined): Definition {
+  const chosen = panelOf(definition, variant);
+  if (!chosen) return definition;
+  let known = looks.get(definition);
+  if (!known) looks.set(definition, (known = new Map()));
+  let look = known.get(chosen);
+  if (!look) {
+    const artwork = chosen.panelAsset || chosen.drawing;
+    look = {
+      ...definition,
+      variant: chosen.name,
+      defaultVariant: chosen.id,
+      finish: chosen.finish || definition.finish,
+      ...(artwork ? { panelAsset: chosen.panelAsset, drawing: chosen.drawing } : {}),
+      screws: chosen.screws ?? definition.screws,
+      ports: chosen.ports ? definition.ports.map(port => lookAnchor(port, chosen.ports![port.id])) : definition.ports,
+      controls: chosen.controls
+        ? definition.controls.map(control =>
+            lookAnchor(control, chosen.controls![control.id] as Partial<Control> | undefined),
+          )
+        : definition.controls,
+    };
+    known.set(chosen, look);
+  }
+  return look;
+}

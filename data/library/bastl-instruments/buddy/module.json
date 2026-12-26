@@ -1,0 +1,200 @@
+{
+  "id": "bastl-instruments/buddy",
+  "manufacturer": "Bastl Instruments",
+  "model": "Buddy",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Four-channel stereo mixer with preamps that bring external instruments and line signals up to modular level.",
+  "power": {
+    "plus12Ma": 27,
+    "minus12Ma": 27,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/files/manual-buddy-web.pdf",
+    "label": "Maker manual, power: current consumption +12V: <27mA, -12V: <27mA"
+  },
+  "ports": [
+    {
+      "id": "a-left",
+      "label": "A LEFT",
+      "xMm": 6.4,
+      "yMm": 75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "b-left",
+      "label": "B LEFT",
+      "xMm": 6.4,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "c-left",
+      "label": "C LEFT (st)",
+      "xMm": 6.4,
+      "yMm": 95.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "d-left",
+      "label": "D LEFT (st)",
+      "xMm": 6.4,
+      "yMm": 106.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "a-right",
+      "label": "A RIGHT",
+      "xMm": 19,
+      "yMm": 72.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "b-right",
+      "label": "B RIGHT",
+      "xMm": 19,
+      "yMm": 83,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "c-right",
+      "label": "C RIGHT",
+      "xMm": 19,
+      "yMm": 93.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "d-right",
+      "label": "D RIGHT",
+      "xMm": 19,
+      "yMm": 103.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "left-out",
+      "label": "LEFT OUT",
+      "xMm": 6.4,
+      "yMm": 116,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "right-out",
+      "label": "RIGHT OUT",
+      "xMm": 19,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain-a",
+      "label": "A GAIN",
+      "xMm": 18.8,
+      "yMm": 13.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gain-b",
+      "label": "B GAIN",
+      "xMm": 6.7,
+      "yMm": 28.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gain-c",
+      "label": "C GAIN",
+      "xMm": 18.7,
+      "yMm": 43.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gain-d",
+      "label": "D GAIN",
+      "xMm": 6.7,
+      "yMm": 58.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 10.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/buddy",
+      "label": "Bastl product page: name, functions, width, depth"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-buddy-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 17.85,
+      "y": 2.75
+    },
+    {
+      "x": 18,
+      "y": 125.7
+    }
+  ]
+}

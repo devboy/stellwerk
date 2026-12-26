@@ -1,0 +1,6 @@
+.k-logo { display: flex; flex: none; align-items: center; gap: 7px; color: var(--light-2); }
+.k-mark { display: block; width: 24px; height: 24px; }
+.k-mark__lamp { fill: var(--lamp); }
+.k-wordmark { display: block; height: 12px; }
+/* In a small window the mark says it alone. */
+@media (max-width: 1279px) { .k-wordmark { display: none; } }

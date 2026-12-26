@@ -1,0 +1,121 @@
+{
+  "id": "2hp/mix",
+  "manufacturer": "2hp",
+  "model": "Mix",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Narrow four-channel DC-coupled mixer for audio or control voltages, with a level control for each input and one summed output.",
+  "power": {
+    "plus12Ma": 41,
+    "minus12Ma": 41,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/Mix_Manual_2023.pdf",
+    "label": "Maker manual, power: +12V=41mA, -12V=41mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Mixer output",
+      "xMm": 5.016,
+      "yMm": 15.241,
+      "direction": "out",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 5.087,
+      "yMm": 77.722,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 5.119,
+      "yMm": 89.631,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 4.992,
+      "yMm": 101.59,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 5.049,
+      "yMm": 113.582,
+      "direction": "in",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Input 1 level",
+      "xMm": 4.985,
+      "yMm": 26.992,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112"
+    },
+    {
+      "id": "level2",
+      "label": "Input 2 level",
+      "xMm": 4.985,
+      "yMm": 39.538,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112"
+    },
+    {
+      "id": "level3",
+      "label": "Input 3 level",
+      "xMm": 5.08,
+      "yMm": 51.6,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112"
+    },
+    {
+      "id": "level4",
+      "label": "Input 4 level",
+      "xMm": 5.27,
+      "yMm": 64.06,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/mix",
+      "label": "2hp official Mix product page and manual link; four-channel DC-coupled mixer"
+    },
+    {
+      "url": "https://www.twohp.com/s/Mix_Manual_2023.pdf",
+      "label": "Maker manual, power: +12V=41mA, -12V=41mA, +5V=0mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

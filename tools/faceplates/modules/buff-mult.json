@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "intellijel/buff-mult": {"panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334"}
+  },
+  "maker": "Intellijel",
+  "title": {"text":"","at":[5.1,9]},
+  "sign": {"text":"","at":[5.1,119]},
+  "parts": [
+    {"match":"jack:*","unnamed":true}
+  ],
+  "print": [
+    {"line":[[5.2,25],[5.2,62]],"weight":"rule","color":"$well"},
+    {"line":[[5.2,75],[5.2,112]],"color":"$well"},
+    {"icon":"down","at":[5.2,64.9],"size":1.7,"color":"$well"},
+    {"box":[0.75,29.200000000000003,8.9,8.8],"fill":"$well","radius":0.7},
+    {"box":[0.75,41.6,8.9,8.8],"fill":"$well","radius":0.7},
+    {"box":[0.75,53.9,8.9,8.8],"fill":"$well","radius":0.7},
+    {"box":[0.75,79.1,8.9,8.8],"fill":"$well","radius":0.7},
+    {"box":[0.75,91.69999999999999,8.9,8.8],"fill":"$well","radius":0.7},
+    {"box":[0.75,104.3,8.9,8.8],"fill":"$well","radius":0.7}
+  ]
+}

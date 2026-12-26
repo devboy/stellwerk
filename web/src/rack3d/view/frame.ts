@@ -1,0 +1,177 @@
+import type * as THREE from 'three';
+import { stageLight } from '../../views/stageLight.ts';
+import type { CableLayer } from '../cableLayer.ts';
+import type { CableStand } from '../cableStand.ts';
+import { areaLight } from '../areaLighting.ts';
+import type { CameraRig } from '../cameraRig.ts';
+import type { CarriedModules } from '../carriedModules.ts';
+import type { HandShadow } from '../hand/shadow.ts';
+import type { HeldCable } from '../heldCable.ts';
+import type { createHighlightFrames } from '../highlightFrames.ts';
+import type { PictureRenderer } from '../pictureRenderer.ts';
+import type { PointerInput } from '../pointerInput.ts';
+import type { Room } from '../room.ts';
+import type { CameraDirector } from './cameraDirector.ts';
+import type { Look } from './look.ts';
+import type { createModulePositions } from './modulePositions.ts';
+import type { Pipeline } from './pipeline.ts';
+import type { SpecialViews } from './specialViews.ts';
+import type { Scene3DProps } from './updates.ts';
+
+/** What is out of date, for the next frame to make good. */
+export type Due = {
+  /** The rack is not what the project says. */
+  rack: boolean;
+  /** Something is in the hand or stands elsewhere now. */
+  hand: boolean;
+  /** Other things are highlighted or lit, and nothing moved. */
+  look: boolean;
+  shadows: boolean;
+};
+
+export type FrameParts = {
+  renderer: THREE.WebGLRenderer;
+  picture: PictureRenderer;
+  scene: THREE.Scene;
+  rack: THREE.Object3D;
+  rig: CameraRig;
+  room: Room;
+  host: HTMLElement;
+  cables: CableLayer;
+  held: HeldCable;
+  stand: CableStand;
+  frames: ReturnType<typeof createHighlightFrames>;
+  carried: CarriedModules;
+  handShadow: HandShadow;
+  positions: ReturnType<typeof createModulePositions>;
+  look: Look;
+  views: SpecialViews;
+  director: CameraDirector;
+  pointer: PointerInput;
+  pipeline: Pipeline;
+  reporting: { report(): void };
+  sharpen(): void;
+  props(): Scene3DProps;
+  /** Brings the rack in line with the props if it isn't. */
+  sync(): void;
+  invalidate(): void;
+};
+
+const CABLE_MS_PER_FRAME = 1.5;
+
+/** What happens in each frame: `prepare` moves everything on, `draw` follows if the picture is out of date. */
+export function createFrame(parts: FrameParts, due: Due) {
+  const {
+    renderer,
+    picture,
+    scene,
+    rack,
+    rig,
+    room,
+    host,
+    cables,
+    held,
+    stand,
+    frames,
+    carried,
+    handShadow,
+    positions,
+    look,
+    views,
+    director,
+    pointer,
+    pipeline,
+    reporting,
+    sharpen,
+    props,
+    sync,
+    invalidate,
+  } = parts;
+  let drawnAt = 0,
+    steppedAt = 0;
+  const changed = () => {
+    due.shadows = true;
+    invalidate();
+  };
+
+  const stepViews = (seconds: number, animated: boolean, hung: boolean) => {
+    const step = views.step(seconds, animated, hung);
+    if (step.searched) {
+      positions.update();
+      if (!look.arrival.running() && !views.ownLight()) look.light(stageLight(props(), null));
+      changed();
+    }
+    if (step.keyLight !== undefined) room.lighting().lead(step.keyLight);
+    if (step.redraw) invalidate();
+    // On the way only the picture follows; jacks, plugs and frames do once everything has arrived, or something is in the hand.
+    if (step.moved) {
+      due.shadows = true;
+      if (!views.travelling() || props().cableInHand) due.hand = true;
+    }
+  };
+  const updateShadows = () => {
+    // While the side is dragged the case changes with every step; its shadows follow once it is let go.
+    if (due.shadows && !props().resizingCase) {
+      if (room.collectShadowCasters()) room.lighting().markStale();
+      due.shadows = false;
+    }
+    return room.lighting().update();
+  };
+
+  return {
+    updateShadows,
+    prepare(now: number) {
+      pipeline.pump(now, drawnAt, director.flying() || views.travelling());
+      const animated = props().animations;
+      if (due.rack) {
+        due.hand = false;
+        sync();
+      }
+      if (director.step(now)) invalidate();
+      pointer.flush();
+      // After a rest, the time that passed is no part of any movement.
+      const seconds = Math.min((now - steppedAt) / 1000, 0.05);
+      steppedAt = now;
+      if (!views.focusing() && carried.step(seconds, animated)) due.hand = true;
+      const hung = cables.hang(animated ? CABLE_MS_PER_FRAME : Infinity);
+      stepViews(seconds, animated, hung);
+      if (due.hand) {
+        due.hand = due.look = false;
+        positions.show();
+        look.show();
+      }
+      // What the page writes beside things follows the picture, so there is one even where the rack looks the same.
+      if (due.look) {
+        due.look = false;
+        look.show();
+        invalidate();
+      }
+      if (hung || cables.animate(now, { sways: animated, arrives: animated })) changed();
+      if (look.step(seconds, animated)) invalidate();
+      if (frames.animate(now, animated)) invalidate();
+      const handMoves = held.step(seconds, animated),
+        standMoves = stand.step(seconds, animated),
+        roomMoves = room.step(seconds, animated);
+      if (handMoves || standMoves || roomMoves) changed();
+    },
+    draw() {
+      drawnAt = performance.now();
+      renderer.info.reset();
+      sharpen();
+      frames.follow();
+      if (!props().resizingCase) room.updateReflections(rack);
+      // Everything is where it belongs now, for all that is drawn from here on.
+      scene.updateMatrixWorld();
+      scene.matrixWorldAutoUpdate = false;
+      if (updateShadows()) invalidate();
+      handShadow.draw(scene, areaLight.key[0]!);
+      look.attention.follow(rig.camera);
+      room.showRoom(look.attention.roomSeen());
+      reporting.report();
+      views.tellPlaces(rig.camera, host.clientWidth, host.clientHeight);
+      picture.draw(scene, rig.camera);
+      scene.matrixWorldAutoUpdate = true;
+      pipeline.drew();
+    },
+  };
+}

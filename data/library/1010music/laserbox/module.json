@@ -1,0 +1,388 @@
+{
+  "id": "1010music/laserbox",
+  "manufacturer": "1010music",
+  "model": "Laserbox",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Pattern generator for laser shows that sends X, Y and colour signals to an ILDA interface, synced and modulated by CV. Discontinued.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/wp-content/uploads/2021/05/toolbox-by-1010-music-user-manual-v2-1-2.pdf",
+    "label": "Maker manual, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 12.5,
+      "yMm": 79.6,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.5,
+      "yMm": 91.2,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1 (X in)",
+      "xMm": 12.55,
+      "yMm": 102.8,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2 (Y in)",
+      "xMm": 12.5,
+      "yMm": 114.45,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod1",
+      "label": "CV MOD IN 1",
+      "xMm": 36.9,
+      "yMm": 79.45,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod2",
+      "label": "CV MOD IN 2",
+      "xMm": 36.9,
+      "yMm": 91.2,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod3",
+      "label": "CV MOD IN 3",
+      "xMm": 36.9,
+      "yMm": 102.85,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mod4",
+      "label": "CV MOD IN 4",
+      "xMm": 36.9,
+      "yMm": 114.45,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate1",
+      "label": "GATE OUTPUT 1",
+      "xMm": 51.5,
+      "yMm": 79.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate2",
+      "label": "GATE OUTPUT 2",
+      "xMm": 51.5,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate3",
+      "label": "GATE OUTPUT 3",
+      "xMm": 51.5,
+      "yMm": 102.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate4",
+      "label": "GATE OUTPUT 4",
+      "xMm": 51.5,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate5",
+      "label": "GATE OUTPUT 5",
+      "xMm": 66.2,
+      "yMm": 79.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate6",
+      "label": "GATE OUTPUT 6",
+      "xMm": 66.2,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate7",
+      "label": "GATE OUTPUT 7",
+      "xMm": 66.2,
+      "yMm": 102.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate8",
+      "label": "GATE OUTPUT 8",
+      "xMm": 66.2,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout1",
+      "label": "CV OUTPUT 1",
+      "xMm": 80.9,
+      "yMm": 79.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout2",
+      "label": "CV OUTPUT 2",
+      "xMm": 80.9,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout3",
+      "label": "CV OUTPUT 3 (X)",
+      "xMm": 80.9,
+      "yMm": 102.85,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout4",
+      "label": "CV OUTPUT 4 (Y)",
+      "xMm": 80.9,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout5",
+      "label": "CV OUTPUT 5",
+      "xMm": 95.35,
+      "yMm": 79.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout6",
+      "label": "CV OUTPUT 6 (R)",
+      "xMm": 95.35,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout7",
+      "label": "CV OUTPUT 7 (G)",
+      "xMm": 95.35,
+      "yMm": 102.85,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvout8",
+      "label": "CV OUTPUT 8 (B)",
+      "xMm": 95.35,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midiout1",
+      "label": "MIDI OUTPUT 1",
+      "xMm": 119.7,
+      "yMm": 79.45,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midiout2",
+      "label": "MIDI OUTPUT 2",
+      "xMm": 119.7,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midiout3",
+      "label": "MIDI OUTPUT 3",
+      "xMm": 119.7,
+      "yMm": 102.85,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "midiout4",
+      "label": "MIDI OUTPUT 4",
+      "xMm": 119.7,
+      "yMm": 114.45,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.55,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#161516",
+      "bezel": "#101114"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 119.7,
+      "yMm": 17.15,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#161516",
+      "bezel": "#101114"
+    },
+    {
+      "id": "knob1",
+      "label": "Control Knob 1",
+      "xMm": 12.8,
+      "yMm": 36.75,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob2",
+      "label": "Control Knob 2",
+      "xMm": 119.95,
+      "yMm": 36.85,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob3",
+      "label": "Control Knob 3",
+      "xMm": 12.95,
+      "yMm": 60.05,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knob4",
+      "label": "Control Knob 4",
+      "xMm": 119.6,
+      "yMm": 60.1,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#bcc0ca",
+      "bodyColor": "#a4a9b6",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/laserbox-pattern-generator-for-lasers",
+      "label": "1010music product page: Toolbox faceplate and hardware, function"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2018/12/Laserbox-User-Guide.pdf",
+      "label": "Laserbox User Guide: X, Y, R, G, B outputs, CV 1 and CV 2 live inputs, CV MOD IN"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2021/05/toolbox-by-1010-music-user-manual-v2-1-2.pdf",
+      "label": "Toolbox User Manual: front panel hardware, 26 HP"
+    },
+    {
+      "url": "https://schneidersladen.de/en/1010-music-toolbox",
+      "label": "SchneidersLaden dealer page for the Toolbox hardware: depth 25 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 28.6,
+      "y": 11,
+      "width": 74.7,
+      "height": 58.3
+    }
+  ],
+  "variants": [
+    {
+      "id": "toolbox",
+      "name": "Toolbox faceplate"
+    }
+  ],
+  "defaultVariant": "toolbox"
+}

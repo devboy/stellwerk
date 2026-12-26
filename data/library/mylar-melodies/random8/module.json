@@ -1,0 +1,370 @@
+{
+  "id": "mylar-melodies/random8",
+  "manufacturer": "mylar melodies",
+  "model": "RANDOM8",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Eight random voltage channels triggered by a clock, each with loop, quantizer, slide and attenuator, usable for melodies, modulation or LFO-like movement.",
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/random8/",
+    "label": "Maker page, power: Current draw: +12V: 60mA, -12: 12mA, 5v:0"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5,
+      "yMm": 14.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.038,
+      "yMm": 28.274,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.038,
+      "yMm": 41.952,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.038,
+      "yMm": 55.922,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 5.038,
+      "yMm": 69.85,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 5.038,
+      "yMm": 83.696,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 5.163,
+      "yMm": 97.728,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 5,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#d3222b"
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1 input",
+      "xMm": 15.094,
+      "yMm": 14.491,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2 input",
+      "xMm": 15.1,
+      "yMm": 28,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3 input",
+      "xMm": 15.198,
+      "yMm": 42.181,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4 input",
+      "xMm": 15.136,
+      "yMm": 56.047,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig5",
+      "label": "TRIG 5 input",
+      "xMm": 15.094,
+      "yMm": 69.788,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig6",
+      "label": "TRIG 6 input",
+      "xMm": 15.136,
+      "yMm": 83.82,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig7",
+      "label": "TRIG 7 input",
+      "xMm": 15.136,
+      "yMm": 97.666,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    },
+    {
+      "id": "trig8",
+      "label": "TRIG 8 input",
+      "xMm": 15.094,
+      "yMm": 111.76,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#111113"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "1 LEVEL attenuator",
+      "xMm": 26.1,
+      "yMm": 14.6,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop1",
+      "label": "1 LOOP",
+      "xMm": 36,
+      "yMm": 17.8,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level2",
+      "label": "2 LEVEL attenuator",
+      "xMm": 26.1,
+      "yMm": 28.6,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop2",
+      "label": "2 LOOP",
+      "xMm": 36.25,
+      "yMm": 31.75,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level3",
+      "label": "3 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 42.31,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop3",
+      "label": "3 LOOP",
+      "xMm": 36.25,
+      "yMm": 45.62,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level4",
+      "label": "4 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 56.19,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop4",
+      "label": "4 LOOP",
+      "xMm": 36.31,
+      "yMm": 59.5,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level5",
+      "label": "5 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 70.06,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop5",
+      "label": "5 LOOP",
+      "xMm": 36.31,
+      "yMm": 73.44,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level6",
+      "label": "6 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 83.94,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop6",
+      "label": "6 LOOP",
+      "xMm": 36.31,
+      "yMm": 87.31,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level7",
+      "label": "7 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 97.81,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop7",
+      "label": "7 LOOP",
+      "xMm": 36.31,
+      "yMm": 101.25,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    },
+    {
+      "id": "level8",
+      "label": "8 LEVEL attenuator",
+      "xMm": 26.38,
+      "yMm": 111.88,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "loop8",
+      "label": "8 LOOP",
+      "xMm": 36.38,
+      "yMm": 115.12,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#eebc2a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/random8/",
+      "label": "Manufacturer specifications and panel photograph; eight trigger inputs and channel controls"
+    },
+    {
+      "url": "https://docs.google.com/document/d/10kXcpsrE7tqnLdals4e8XwLQhLTdWMOxWJQBa9jnmPM/edit?usp=sharing",
+      "label": "Manufacturer-linked user manual; channel trigger inputs and functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

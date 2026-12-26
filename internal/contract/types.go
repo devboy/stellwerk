@@ -1,0 +1,209 @@
+package contract
+
+import (
+	"io"
+
+	"github.com/devboy/stellwerk/internal/modulargridcsv"
+	"github.com/devboy/stellwerk/internal/planning"
+	"github.com/devboy/stellwerk/internal/project"
+)
+
+// The `wire` tag says where a field travels over HTTP. A field without one is part of the JSON body.
+//
+//	rack      the path: /api/… for the current rack, /api/planning/versions/{rack}/… for a version
+//	revision  If-Match in a request, where it is required, and ETag in a response
+//	made-in   the X-Stellwerk-Version header
+//	body      the field alone is the JSON body
+//	raw,type  the field alone is the body, of this media type
+//	part,name a part of a multipart form
+//	parts     all further parts of a multipart form
+
+// None is a request or response with nothing in it.
+type None struct{}
+
+// File is a file to be saved by the user.
+type File struct {
+	Name      string `json:"name"`
+	MediaType string `json:"mediaType"`
+	Content   []byte `json:"content"`
+}
+
+type RackQuery struct {
+	Rack string `json:"rack,omitempty" wire:"rack"`
+}
+
+// RackState is a rack as it is stored, with the revision the next save has to name.
+type RackState struct {
+	Project  project.Project `json:"project"`
+	Warnings []string        `json:"warnings"`
+	Revision string          `json:"-" wire:"revision"`
+}
+
+type RackSave struct {
+	Rack     string `json:"rack,omitempty" wire:"rack"`
+	Revision string `json:"revision" wire:"revision"`
+	// MadeIn is the rack the edit was made in. A save for another one is refused.
+	MadeIn  string          `json:"madeIn,omitempty" wire:"made-in"`
+	Project project.Project `json:"project" wire:"body"`
+}
+
+type RackImport struct {
+	Rack     string `json:"rack,omitempty" wire:"rack"`
+	Revision string `json:"revision" wire:"revision"`
+	MadeIn   string `json:"madeIn,omitempty" wire:"made-in"`
+	YAML     []byte `json:"yaml" wire:"raw,application/yaml"`
+}
+
+type CSVUpload struct {
+	CSV []byte `json:"csv" wire:"part,file"`
+}
+
+type ModuleDrafts struct {
+	Modules []modulargridcsv.ModuleDraft `json:"modules"`
+}
+
+type ModuleExport struct {
+	Rack string `json:"rack,omitempty" wire:"rack"`
+	// DefinitionIDs picks modules; none means all.
+	DefinitionIDs []string `json:"definitionIds,omitempty"`
+}
+
+type BundleUpload struct {
+	Bundle []byte `json:"bundle" wire:"part,bundle"`
+}
+
+// ChoiceMode says whether a module from a file is new here or takes the place of one.
+type ChoiceMode string
+
+const (
+	ChoiceCreate ChoiceMode = "create"
+	ChoiceUpdate ChoiceMode = "update"
+)
+
+func (ChoiceMode) Values() []ChoiceMode { return []ChoiceMode{ChoiceCreate, ChoiceUpdate} }
+
+// ModuleChoice says what an imported module becomes.
+type ModuleChoice struct {
+	DefinitionID string     `json:"definitionId"`
+	Mode         ChoiceMode `json:"mode"`
+	TargetID     string     `json:"targetId,omitempty"`
+}
+
+type ModuleImport struct {
+	Rack     string         `json:"rack,omitempty" wire:"rack"`
+	Revision string         `json:"revision" wire:"revision"`
+	MadeIn   string         `json:"madeIn,omitempty" wire:"made-in"`
+	Bundle   []byte         `json:"bundle" wire:"part,bundle"`
+	Choices  []ModuleChoice `json:"choices" wire:"part,choices"`
+}
+
+type ImportedModules struct {
+	Project  project.Project `json:"project" wire:"body"`
+	Revision string          `json:"-" wire:"revision"`
+}
+
+// PictureUpload is a PNG or JPEG as the user has it.
+type PictureUpload struct {
+	Image []byte `json:"image" wire:"part,image"`
+}
+
+// PreparedPicture is a PNG the app has straightened and cropped itself.
+type PreparedPicture struct {
+	PNG []byte `json:"png" wire:"raw,image/png"`
+}
+
+// Picture names a stored picture the way a module refers to it.
+type Picture struct {
+	Path string `json:"path"`
+}
+
+type PlanningState struct {
+	Workspace planning.PlanningWorkspace `json:"workspace" wire:"body"`
+	Revision  string                     `json:"-" wire:"revision"`
+}
+
+type PlanningSave struct {
+	Revision  string                     `json:"revision" wire:"revision"`
+	Workspace planning.PlanningWorkspace `json:"workspace" wire:"body"`
+}
+
+type VersionCopy struct {
+	Revision string `json:"revision" wire:"revision"`
+	FromID   string `json:"fromId"`
+	Name     string `json:"name"`
+	// Empty leaves out all modules and cables: a new rack.
+	Empty bool `json:"empty,omitempty"`
+	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
+	Link string `json:"link,omitempty"`
+}
+
+// LinkOrder asks for a link to a rack.
+type LinkOrder struct {
+	Rack string `json:"rack,omitempty" wire:"rack"`
+	// Notes on modules, cables and tags travel only if asked for.
+	Notes bool `json:"notes"`
+}
+
+// Link is a rack as the part of an address behind "#r=".
+type Link struct {
+	Code string `json:"code"`
+	// StandIns are the modules that the public page does not have. They travel as blanks of their width with the jacks
+	// that have a cable.
+	StandIns []string `json:"standIns"`
+}
+
+type LinkCode struct {
+	Code string `json:"code"`
+}
+
+// LinkedRack is the rack of a link, to look at. It is not stored.
+type LinkedRack struct {
+	Project project.Project `json:"project"`
+	// StandIns are the modules of the link that are not at hand here.
+	StandIns []string `json:"standIns"`
+}
+
+// ArchiveUpload is a file with everything, as SaveEverything gives it.
+type ArchiveUpload struct {
+	Archive []byte `json:"archive" wire:"part,archive"`
+}
+
+// PageOrder is what the user decided about a share page.
+type PageOrder struct {
+	Title   string `json:"title"`
+	Text    string `json:"text"`
+	Address string `json:"address"`
+	Notes   bool   `json:"notes"`
+	// Private is what the app itself knows must not get out, from the version it shows.
+	Private []string `json:"private"`
+}
+
+// Parts hands out the files of an upload one after another, ending with io.EOF.
+type Parts interface {
+	Next() (name string, content io.Reader, err error)
+}
+
+type PageRequest struct {
+	Order PageOrder `json:"order" wire:"part,order"`
+	Files Parts     `json:"files" wire:"parts"`
+}
+
+type Page struct {
+	Folder string `json:"folder"`
+	Path   string `json:"path"`
+	View   string `json:"view"`
+}
+
+type PageFolder struct {
+	Folder string `json:"folder"`
+}
+
+// PictureAddress is where the app gets a panel picture from. It is no operation: views need it at once.
+type PictureAddress struct {
+	// Full is the picture as it was stored; it is read for close views.
+	Full string `json:"full"`
+	// Display is sharp enough for a whole panel on screen.
+	Display string `json:"display"`
+	// Bare is the same face without the hardware that stands on it, for views that build their own. Only drawn faces have one.
+	Bare *PictureAddress `json:"bare,omitempty"`
+}

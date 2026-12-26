@@ -1,0 +1,115 @@
+{
+  "id": "shakmat/hipass",
+  "manufacturer": "Shakmat",
+  "model": "HiPass",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four fixed high-pass filters, a pair at 30 Hz and a pair at 100 Hz, for removing DC offset, rumble and excess bass from audio.",
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/hp/HP-User_Manual.pdf",
+    "label": "Maker manual, power: Current Draw 15 mA @ 12V 15 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1 (30Hz)",
+      "xMm": 4.88,
+      "yMm": 17.73,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1 (30Hz)",
+      "xMm": 4.88,
+      "yMm": 29.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2 (30Hz)",
+      "xMm": 4.88,
+      "yMm": 42.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2 (30Hz)",
+      "xMm": 4.88,
+      "yMm": 54.74,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in3",
+      "label": "IN 3 (100Hz)",
+      "xMm": 4.88,
+      "yMm": 73.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3 (100Hz)",
+      "xMm": 4.88,
+      "yMm": 85.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in4",
+      "label": "IN 4 (100Hz)",
+      "xMm": 4.88,
+      "yMm": 98.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4 (100Hz)",
+      "xMm": 4.88,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/hipass/",
+      "label": "Shakmat product page: identity, HP, depth, features"
+    },
+    {
+      "url": "https://shakmat.com/doc/hp/HP-User_Manual.pdf",
+      "label": "Shakmat user manual: jack and control names, directions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 2.4,
+      "y": 3
+    },
+    {
+      "x": 2.4,
+      "y": 125.5
+    }
+  ]
+}

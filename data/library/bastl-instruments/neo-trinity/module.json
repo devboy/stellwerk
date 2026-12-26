@@ -1,0 +1,274 @@
+{
+  "id": "bastl-instruments/neo-trinity",
+  "manufacturer": "Bastl Instruments",
+  "model": "Neo Trinity",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Six-channel modulation source that outputs LFOs, envelopes or recorded CV automation, clocked and organised in saveable banks.",
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/content/files/manual-neo-trinity-web-v2.pdf",
+    "label": "Maker manual, power: Current consumption: +12 V: <100 mA; -12 V: <35 mA"
+  },
+  "ports": [
+    {
+      "id": "outA",
+      "label": "A",
+      "xMm": 5.15,
+      "yMm": 19.04,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "outB",
+      "label": "B",
+      "xMm": 15.34,
+      "yMm": 19.04,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "outC",
+      "label": "C",
+      "xMm": 25.65,
+      "yMm": 19.04,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "outD",
+      "label": "D",
+      "xMm": 35.96,
+      "yMm": 19.04,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 5.15,
+      "yMm": 32.12,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 15.34,
+      "yMm": 32.12,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "inE",
+      "label": "IN E",
+      "xMm": 25.65,
+      "yMm": 32.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "outE",
+      "label": "E",
+      "xMm": 35.96,
+      "yMm": 32.12,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 5.15,
+      "yMm": 45.09,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "metaIn",
+      "label": "META IN",
+      "xMm": 15.34,
+      "yMm": 45.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "inF",
+      "label": "IN F",
+      "xMm": 25.65,
+      "yMm": 45.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "outF",
+      "label": "F",
+      "xMm": 35.96,
+      "yMm": 45.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "chA",
+      "label": "Channel A",
+      "xMm": 5.04,
+      "yMm": 58.78,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "chB",
+      "label": "Channel B",
+      "xMm": 15.23,
+      "yMm": 58.78,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "chC",
+      "label": "Channel C",
+      "xMm": 25.41,
+      "yMm": 58.78,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "chD",
+      "label": "Channel D",
+      "xMm": 35.72,
+      "yMm": 58.78,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 15.23,
+      "yMm": 70.32,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "chE",
+      "label": "Channel E",
+      "xMm": 35.72,
+      "yMm": 70.44,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 5.04,
+      "yMm": 81.86,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "chF",
+      "label": "Channel F",
+      "xMm": 35.72,
+      "yMm": 81.86,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 20.38,
+      "yMm": 90.31,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "metal",
+      "grip": "knurled"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 5.04,
+      "yMm": 97.33,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "bank",
+      "label": "BANK",
+      "xMm": 35.72,
+      "yMm": 97.45,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 10.19,
+      "yMm": 112.68,
+      "kind": "button",
+      "diameterMm": 11.5,
+      "color": "#17181a"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 30.57,
+      "yMm": 112.68,
+      "kind": "button",
+      "diameterMm": 11.5,
+      "color": "#17181a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/neo-trinity",
+      "label": "Maker product page: identity, HP, front photo"
+    },
+    {
+      "url": "https://bastl-instruments.com/content/files/manual-neo-trinity-web-v2.pdf",
+      "label": "Maker manual: names, directions, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

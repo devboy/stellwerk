@@ -1,0 +1,59 @@
+{
+  "variants": {
+    "schlappi-engineering/100-grit/black": {"panel":"#27272c","ink":"#eeede8","faint":"#94979b","grit":"#d7d9dc","socket":"#050506","well":"#c9d0d8","lamp":"#cfe2ff","finish":"anodised"}
+  },
+  "maker": "Schlappi Engineering",
+  "sheen": 0.1,
+  "title": {"text":"100 GRIT","at":[35.56,4],"cap":5.7,"length":18.6},
+  "sign": {"at":[35.56,124.8],"cap":2.2},
+  "parts": [
+    {"match":"jack:resCv","label":"RES","gap":1.5,"at":"above","labelCap":1.65,"labelLength":3.65},
+    {"match":"jack:vcaOut","label":"OUT","gap":2.2,"at":"above","labelCap":1.65,"labelLength":4.45},
+    {"match":"jack:distOut","label":"DIST","gap":2.2,"at":"above","labelCap":1.65,"labelLength":4.6},
+    {"match":"jack:in1","label":"IN 1","gap":1.5,"at":"above","labelCap":1.65,"labelLength":3.65},
+    {"match":"jack:in2","label":"IN 2","gap":1.5,"at":"above","labelCap":1.65,"labelLength":3.9},
+    {"match":"jack:fm1","label":"FM 1","gap":1.5,"at":"above","labelCap":1.65,"labelLength":4.55},
+    {"match":"jack:fm2","label":"FM 2","gap":1.5,"at":"above","labelCap":1.65,"labelLength":4.75},
+    {"match":"jack:gainCv","label":"GAIN","gap":1.5,"at":"above","labelCap":1.65,"labelLength":5.2},
+    {"match":["contact:*","frequency","gainSwitch"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":25.7,"y":13.9,"d":6.6,"color":"$lamp","lit":true},
+    {"x":45.5,"y":13.9,"d":6.6,"color":"$lamp","lit":true}
+  ],
+  "motifs": [
+    {"motif":"chips","color":"$grit","areas":[[17,70,11,34],[43,66,10,36],[2,99,68,5]],"count":260,"seed":41}
+  ],
+  "print": [
+    {"ring":"touchDist2Out","r":4,"fill":"$socket"},
+    {"ring":"touchGainCvLeft","r":4,"fill":"$socket"},
+    {"ring":"touchResCv","r":4,"fill":"$socket"},
+    {"ring":"touchDist2AmpPin","r":4,"fill":"$socket"},
+    {"ring":"touchDist1AmpPin","r":4,"fill":"$socket"},
+    {"ring":"touchFreqCv","r":4,"fill":"$socket"},
+    {"ring":"touchGainCvRight","r":4,"fill":"$socket"},
+    {"ring":"touchDistOut","r":4,"fill":"$socket"},
+    {"ring":"in1Level","r":7.3,"dash":"dotted"},
+    {"ring":"in2Level","r":7.3,"dash":"dotted"},
+    {"text":"IN 1","at":[10.2,34],"cap":2,"length":4.65},
+    {"text":"(DIST 2)","at":[10.2,36.45],"cap":1.3,"length":5.5},
+    {"text":"IN 2","at":[10.2,58.1],"cap":2,"length":4.9},
+    {"text":"(DIST FB)","at":[10.2,60.55],"cap":1.3,"length":6.4},
+    {"text":"FM 1","at":[10.2,82.8],"cap":2,"length":6},
+    {"text":"(DIST FB)","at":[10.2,84.85],"cap":1.3,"length":6.4},
+    {"text":"CV","at":[35.4,76.1],"cap":2,"length":3.7},
+    {"text":"(DIST 2)","at":[35.4,78.65],"cap":1.3,"length":5.5},
+    {"text":"CV","at":[60.8,70.3],"cap":2,"length":3.7},
+    {"text":"(POLE 2)","at":[60.8,72.85],"cap":1.3,"length":6.1},
+    {"text":"RES","at":[35.4,51.9],"cap":2.2,"length":4.7},
+    {"text":"GAIN","at":[60.8,46.2],"cap":2.2,"length":6.7},
+    {"text":"× 100","at":[60.8,30],"cap":1.65,"length":5.3},
+    {"text":"OFF","at":["gainSwitch",0,-5.6],"cap":1.4,"length":2.85},
+    {"text":"ON","at":["gainSwitch",-6.6,0],"cap":1.4,"color":"$faint","length":2.2},
+    {"text":"(ON)","at":["gainSwitch",7,0],"cap":1.4,"length":3.3},
+    {"box":[57.9,93.4,9.8,9.8],"fill":"$well","radius":0.6},
+    {"box":[57.9,106.9,9.8,9.8],"fill":"$well","radius":0.6}
+  ],
+  "name": "100 Grit",
+  "type": {"all":{"weight":500},"title":{"weight":280},"label":{"weight":440},"heading":{"weight":440}}
+}

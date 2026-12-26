@@ -1,0 +1,32 @@
+import { cableIds, moduleIds } from '../../model/selection.ts';
+import { indexProject } from '../../model/projectIndex.ts';
+import type { Project } from '../../generated/contracts.ts';
+import type { WorkbenchInside } from '../coreActions.ts';
+
+/** What the hand holds and what is chosen, as the actions ask about it. */
+export function chosenOf(w: WorkbenchInside) {
+  const { project, hand, selection, part } = w,
+    ids = moduleIds(selection),
+    { instances, placements } = indexProject(project);
+  const empty = hand.kind === 'empty';
+  const primary = selection.kind === 'modules' ? selection.primary : null;
+  /** The selected cables while their menu is up. Most that can be done to a cable is done to one only. */
+  const cables = empty && w.menuCableId ? cableIds(selection) : [];
+  return {
+    ids,
+    instances,
+    placements,
+    empty,
+    primary,
+    cables,
+    carriesCable: hand.kind === 'cable',
+    carriesModules: hand.kind === 'modules',
+    oneOrMore: empty && ids.length > 0,
+    jack: part?.kind === 'port' ? { instanceId: part.instanceId, portId: part.id } : null,
+    cable: cables.length === 1 ? project.patch.connections.find(({ id }) => id === cables[0]) : undefined,
+    change: (work: (project: Project) => Project) => {
+      void w.change(work, new Set(ids));
+    },
+  };
+}
+export type Chosen = ReturnType<typeof chosenOf>;

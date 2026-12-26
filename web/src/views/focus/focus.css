@@ -1,0 +1,45 @@
+.focus-sheet { --aside: clamp(210px, 19vw, 300px); position: absolute; inset: 0; z-index: var(--over-labels); visibility: hidden; pointer-events: none; animation: focus-comes var(--move) ease-out; }
+@keyframes focus-comes { from { opacity: 0; } }
+
+.focus-sheet__words { position: absolute; inset: 76px auto 84px 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap-4); width: var(--aside); }
+.focus-sheet__words > header h2 { margin-bottom: var(--gap-2); font-size: clamp(28px, 2.5vw, 42px); font-weight: 560; font-stretch: 110%; line-height: 1; letter-spacing: -.028em; overflow-wrap: anywhere; text-wrap: balance; }
+.focus-sheet__words > header p { color: var(--light-2); font-size: var(--text-s); line-height: 1.45; }
+.focus-sheet__words > header .focus-sheet__about { display: -webkit-box; margin-top: var(--gap-2); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+
+/* The modules beside it, named where they stand. */
+/* They move with the picture. In a layer of their own they are moved as they are, instead of being drawn again in every frame. */
+.focus-neighbour { will-change: transform; position: absolute; top: 0; left: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; width: max-content; max-width: 240px; pointer-events: auto; }
+.focus-neighbour h3 { max-width: 100%; margin-bottom: 1px; overflow: hidden; font-size: var(--text-m); font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.focus-neighbour button { display: flex; align-items: center; gap: 7px; max-width: 100%; min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--light-2); font-size: var(--text-s); cursor: pointer; }
+.focus-neighbour button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.focus-neighbour button:is(:hover, :focus-visible) { color: var(--light); }
+
+.focus-sheet__foot { display: grid; gap: var(--gap-3); justify-items: start; pointer-events: auto; }
+.focus-sheet__foot > :is(.k-field, .settings) { width: 100%; }
+.focus-sheet__foot .k-field textarea { min-height: 38px; background: none; padding-inline: 0; }
+.focus-sheet__foot .k-field textarea:is(:hover, :focus) { padding-inline: 11px; background: var(--dusk-2); }
+.focus-sheet__foot > .k-button { min-height: 32px; padding-inline: 0 10px; background: none; }
+
+.settings > header { display: flex; align-items: center; justify-content: space-between; }
+.settings__list { display: grid; gap: 3px; max-height: 176px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+.settings .k-search { max-height: 260px; }
+.settings .k-search__line input { height: 44px; font-size: var(--text-l); }
+.setting { display: grid; grid-template-columns: minmax(0, 1fr) 92px auto; align-items: center; gap: var(--gap-2); font-size: var(--text-s); }
+.setting label { overflow: hidden; color: var(--light-2); text-overflow: ellipsis; white-space: nowrap; }
+.setting[data-picked] label { color: var(--light); }
+.setting :is(input, select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 30px; padding: 4px 8px; border: 0; border-radius: var(--round); background: var(--dusk-2); box-shadow: inset 0 -1px var(--hairline); color: var(--light); }
+.setting :is(input, select):focus { outline: none; box-shadow: inset 0 -2px var(--light); }
+.setting p { grid-column: 1 / -1; color: var(--light-2); }
+.setting p[role='alert'] { color: var(--refuse); }
+.focus-sheet__place { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; pointer-events: auto; cursor: pointer; }
+.focus-sheet__place:disabled { text-decoration: none; cursor: default; }
+.focus-sheet__place:is(:hover, :focus-visible):not(:disabled) { text-decoration-style: solid; outline: none; }
+
+.panel-choice { display: flex; flex-wrap: wrap; gap: var(--gap-2); margin: 0; padding: 0; border: 0; }
+.panel-choice legend { padding: 0; margin-bottom: 6px; float: left; width: 100%; }
+.panel-choice__one { display: grid; justify-items: center; gap: 4px; min-width: 56px; padding: 6px; border: 1px solid transparent; border-radius: var(--round); background: none; color: var(--light-2); font: inherit; cursor: pointer; pointer-events: auto; }
+.panel-choice__one[aria-pressed='true'] { border-color: var(--light); color: var(--light); }
+.panel-choice__one:hover { background: var(--dusk-3); }
+.panel-choice .thumbnail { height: 92px; max-width: 160px; }
+.missing-module { display: flex; flex-wrap: wrap; gap: var(--gap-2); font-size: var(--text-s); color: var(--light-2); }
+.missing-module p { flex: 1 0 100%; margin: 0; }

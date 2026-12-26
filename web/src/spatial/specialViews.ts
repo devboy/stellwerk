@@ -1,0 +1,213 @@
+import { LIGHT } from '../design/scene.ts';
+import { roomForWords } from '../views/focus/roomForWords.ts';
+import { roomForList } from '../views/searchPlace.ts';
+import type { CameraPose } from '../rack3d/cameraRig.ts';
+import { UNFOLDED_MM } from '../rack3d/hardwareParts.ts';
+import type { SpecialViews, ViewsHost } from '../rack3d/view/specialViews.ts';
+import { createFocusView } from './focus/focusView.ts';
+import { createSearchInput } from './search/searchInput.ts';
+import { createSearchView } from './search/searchView.ts';
+import { createStandIns } from './search/standIns.ts';
+import { createTakeoverViews } from './takeoverViews.ts';
+
+/**
+ * Decides which of the special views has the rack. Those that take it over come first; a module in focus and the row of a
+ * search follow the props, and whichever comes up sends the other away.
+ */
+export function createSpecialViews(host: ViewsHost): SpecialViews {
+  const { modules, props, rig } = host;
+  const takeovers = createTakeoverViews({ ...host, makeRoom: () => makeRoom() });
+  const { rack, cables, director } = takeovers;
+  const focus = createFocusView({
+    rack,
+    cables,
+    director,
+    unfold: host.unfold,
+    jackForwardMm: UNFOLDED_MM.jack,
+    updateMatrices: host.updateMatrices,
+  });
+  const search = createSearchView({
+    standIns: createStandIns(host.kit, host.shapes),
+    cables,
+    readRack: () => rack.settle(),
+  });
+  const input = createSearchInput({
+    canvas: host.canvas,
+    camera: rig.camera,
+    search,
+    found: () => (host.pointerIsFree() ? props().found : null),
+    wake: host.wake,
+  });
+  /** Where to look from at what the search found. */
+  let foundFrom: CameraPose | null = null;
+
+  /** Takes the search down without a movement, for another view that needs the space. */
+  const closeSearch = () => {
+    if (!search.active()) return;
+    search.close();
+    modules.withhold(search.borrowed());
+  };
+  const makeRoom = () => {
+    // From focus, modules set off from where they stand.
+    focus.show(null, props().animations);
+    closeSearch();
+    if (!focus.active()) host.arrive();
+    host.cables.emphasise({ lit: null, shown: null });
+  };
+  /** Brings a module in focus to the front. While a view has the rack over, it stays where it is. */
+  const closeUp = (id: string, animated: boolean): CameraPose | null => {
+    if (takeovers.active()) return null;
+    closeSearch();
+    if (!focus.active()) host.arrive();
+    return focus.show(
+      {
+        id,
+        project: props().project,
+        caseBounds: host.caseBounds(),
+        aspect: rig.camera.aspect,
+        words: roomForWords(host.viewport().width),
+      },
+      animated,
+    );
+  };
+  const showFound = () => {
+    const { project, found, presentation } = props();
+    foundFrom =
+      takeovers.active() || !found
+        ? null
+        : search.show({
+            project,
+            instances: found.instances,
+            chosen: found.chosen,
+            faceplateOpacity: presentation?.faceplateOpacity ?? 1,
+            aspect: rig.camera.aspect,
+            words: roomForList(host.viewport().width),
+            desk: host.desk(),
+          });
+    host.wake();
+  };
+  /** Puts the module in focus where the props say, and ends a search that they no longer list. */
+  const followProps = (animated: boolean) => {
+    const { found, focusedId, modulesInHand } = props(),
+      wanted = found || modulesInHand ? null : focusedId;
+    // What was picked up is needed in the hand at once.
+    if (!takeovers.active() && wanted !== focus.focused() && !(wanted && closeUp(wanted, animated)))
+      focus.show(null, animated && !modulesInHand);
+    if (!found) search.show(null);
+  };
+
+  return {
+    objects: { world: takeovers.object, rack: search.object },
+    camera: {
+      folded: takeovers.folded,
+      travelling: takeovers.travelling,
+      release: takeovers.releaseCamera,
+      home: takeovers.cameraHome,
+      overview: animated => takeovers.look(null, animated),
+      bounds: () => (takeovers.active() ? takeovers.signalWorld.bounds() : null),
+      closeUp,
+      found: () => foundFrom,
+    },
+    signal: {
+      enter: takeovers.enterSignal,
+      look: (ids, animated) => {
+        takeovers.look(ids, animated);
+      },
+      followNames: takeovers.followNames,
+    },
+    fold: takeovers.fold,
+    stand: takeovers.stand,
+    remember: takeovers.remember,
+    handOver() {
+      const { modulesInHand } = props();
+      if (!modulesInHand) {
+        search.emptyHand();
+        return;
+      }
+      const leader = modules.get(modulesInHand.leader);
+      if (leader && search.active())
+        search.give(leader.instance.definitionId, { id: leader.instance.id, object: leader.object.group });
+      modules.withhold(search.borrowed());
+    },
+    refresh() {
+      const { project, animations, modulesInHand, found } = props();
+      // What the hand or a search holds is where they want it.
+      takeovers.refresh(project, host.caseBounds(), animations && !modulesInHand && !found);
+      focus.refresh(project, host.caseBounds(), animations);
+      if (found) showFound();
+    },
+    showFound,
+    step(seconds, animated, hung) {
+      if (hung) takeovers.rehang();
+      const progress = takeovers.step(seconds, animated),
+        taken = takeovers.active();
+      if (!taken) host.cameraReturns();
+      followProps(animated);
+      if (hung) focus.rehang();
+      const unfolds = focus.step(seconds, animated, !takeovers.active());
+      // The search's row stands apart from the rack, so nothing of the rack has to follow it.
+      const searched = search.step(seconds, animated);
+      if (searched) modules.withhold(search.borrowed());
+      return {
+        moved: progress.moved || unfolds,
+        redraw: progress.redraw || unfolds,
+        searched,
+        keyLight: progress.redraw
+          ? takeovers.keyLight()
+          : unfolds && !takeovers.active()
+            ? focus.keyLight()
+            : undefined,
+      };
+    },
+    takesOver: takeovers.active,
+    focusing: focus.active,
+    away: () => takeovers.active() || focus.active(),
+    inDark: instanceId => takeovers.signalOpen() && !takeovers.signalWorld.graph().moduleIds.includes(instanceId),
+    occupied: () => takeovers.active() || focus.active() || search.active(),
+    travelling: () => takeovers.travelling() || focus.travelling(),
+    closeUp: () => (focus.focused() ? { modules: focus.modules(), cables: focus.cableIds() } : null),
+    focusBounds: () => (focus.focused() ? focus.bounds() : null),
+    besideFocus: () => (!focus.active() ? null : focus.travelling() ? 'travelling' : focus.neighbours()),
+    ownLight: takeovers.light,
+    relight(lit) {
+      // While a search shows its row, the rest stays as dark as the search has it, so that the row goes into the dark
+      // and not out in front of a room that is lit again already.
+      if (!search.active()) return lit;
+      const { room, rack: rackLight } = LIGHT.search;
+      return {
+        room,
+        places: [
+          ...lit.places.flatMap(place => (place.module ? [] : [{ ...place, light: rackLight }])),
+          ...search.places(),
+        ],
+      };
+    },
+    bringForward: takeovers.bringForward,
+    tellPlaces: takeovers.tellPlaces,
+    lendSignals() {
+      const world = takeovers.signalWorld;
+      rack.settle();
+      world.read(props().project, host.caseBounds());
+      if (world.empty()) return null;
+      // Whatever the user last picked out, a film shows all cables alike.
+      world.bringForward(null);
+      world.step(0, false);
+      return {
+        show(progress, seconds) {
+          world.show(progress, seconds);
+          return { light: world.light(), key: progress > 0 ? world.keyLight() : null };
+        },
+        corners: ids => world.corners(ids),
+        path: world.path,
+        moduleIds: () => world.graph().moduleIds,
+        nameplate: world.nameplate,
+      };
+    },
+    samples: takeovers.samples,
+    dispose() {
+      input.dispose();
+      search.dispose();
+      takeovers.dispose();
+    },
+  };
+}

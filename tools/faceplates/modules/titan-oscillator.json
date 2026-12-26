@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "eowave/titan-oscillator/black": {"panel":"#101012","ink":"#f1f1ec","finish":"anodised"}
+  },
+  "maker": "Eowave",
+  "sheen": 0,
+  "title": {"text":"TITAN","at":[12.55,7],"cap":2.73,"length":10.25},
+  "sign": {"text":"eowave","at":[18.19,125.7],"cap":1.79,"length":10.25},
+  "leds": [
+
+  ],
+  "print": [
+    {"text":"Discrete oscillator","at":[12.64,10.16],"cap":2.05,"length":21.35,"weight":600},
+    {"shape":[[0,36.21],[5.64,34.93],[2.65,38.17]],"fill":"$ink"},
+    {"text":"density","at":[7.43,37.75],"cap":2.05,"length":8.03},
+    {"dial":[12.55,44.75],"r":3.5,"count":9,"length":1.45,"every":null,"from":-140,"to":140},
+    {"text":"-","at":[8.8,48.85],"cap":1.54},
+    {"text":"+","at":[16.4,48.85],"cap":1.54},
+    {"text":"fine","at":[12.55,50.21],"cap":1.96,"length":4.1},
+    {"dial":[11.96,64.56],"r":7.69,"count":21,"length":1.45,"every":5,"from":-150,"to":150},
+    {"text":"0","at":[5.81,73.1],"cap":1.96},
+    {"text":"10","at":[20.24,73.1],"cap":1.96},
+    {"text":"mod2","at":[12.55,74.55],"cap":2.31,"length":8.03},
+    {"text":"SYNC","at":[6.32,95.82],"cap":1.45,"length":4.95},
+    {"text":"PWM","at":[18.7,95.82],"cap":1.45,"length":4.78},
+    {"text":"CV IN","at":[6.32,107.86],"cap":1.45,"length":4.95},
+    {"text":"MOD 2","at":[18.7,107.86],"cap":1.45,"length":6.32},
+    {"text":"SAW","at":[6.32,120.84],"cap":1.45,"length":4.1},
+    {"text":"SQUARE","at":[18.7,120.84],"cap":1.45,"length":7.69}
+  ],
+  "type": {"all":{"weight":700}}
+}

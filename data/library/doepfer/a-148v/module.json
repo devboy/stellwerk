@@ -1,0 +1,84 @@
+{
+  "id": "doepfer/a-148v",
+  "manufacturer": "Doepfer",
+  "model": "A-148v",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two sample and hold circuits that capture an input voltage on each trigger, switchable to track and hold, with LEDs showing output polarity.",
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a148.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "upperTrigIn",
+      "label": "Upper Trig. In",
+      "xMm": 11.354,
+      "yMm": 16.333,
+      "direction": "in",
+      "diameterMm": 9.6
+    },
+    {
+      "id": "upperSampleIn",
+      "label": "Upper Smp. In",
+      "xMm": 11.375,
+      "yMm": 29.792,
+      "direction": "in",
+      "diameterMm": 9.6
+    },
+    {
+      "id": "upperSampleHoldOut",
+      "label": "Upper S&H Out",
+      "xMm": 11.417,
+      "yMm": 43.354,
+      "direction": "out",
+      "diameterMm": 9.6
+    },
+    {
+      "id": "lowerTrigIn",
+      "label": "Lower Trig. In",
+      "xMm": 11.417,
+      "yMm": 70.521,
+      "direction": "in",
+      "diameterMm": 9.6
+    },
+    {
+      "id": "lowerSampleIn",
+      "label": "Lower Smp. In",
+      "xMm": 11.438,
+      "yMm": 84.104,
+      "direction": "in",
+      "diameterMm": 9.6
+    },
+    {
+      "id": "lowerSampleHoldOut",
+      "label": "Lower S&H Out",
+      "xMm": 11.354,
+      "yMm": 97.896,
+      "direction": "out",
+      "diameterMm": 9.6
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a148.htm",
+      "label": "Doepfer A-148 product description; S&H sections and bipolar indicator LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "vintage"
+}

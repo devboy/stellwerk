@@ -1,0 +1,486 @@
+import { indexProject } from '../model/projectIndex.ts';
+import { onInterfaceScale } from '../design/scale.ts';
+import { skipArrival } from './arrival.ts';
+import { createBreather, runAtOnce } from './backgroundWork.ts';
+import { createCarriedModules } from './carriedModules.ts';
+import { planDesk } from './deskGear.ts';
+import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
+import { gpuCaughtUp } from './gpuFence.ts';
+import type { LentScene } from './lentScene.ts';
+import { createPointerInput, type HoverTarget } from './pointerInput.ts';
+import { rememberShaders } from './shaderMemory.ts';
+import { assembleRack } from './view/assembly.ts';
+import { createCameraDirector } from './view/cameraDirector.ts';
+import { createDeskReveal } from './view/deskReveal.ts';
+import { createFrame, type Due } from './view/frame.ts';
+import { inspectRack, type RackFacts } from './view/inspect.ts';
+import { createCostume, createLending } from './view/lending.ts';
+import { compileLater, followRoom, loadRack, type Loading } from './view/loading.ts';
+import { createLook } from './view/look.ts';
+import { createModulePositions } from './view/modulePositions.ts';
+import { createPatching } from './view/patching.ts';
+import { createDetail } from './view/pipeline.ts';
+import { createPointerWorld } from './view/pointerWorld.ts';
+import { createReporting, type Reports } from './view/reporting.ts';
+import type { SpecialViews, ViewsHost } from './view/specialViews.ts';
+import { createUpdates, type RackSceneProps } from './view/updates.ts';
+
+export type RackSceneEvents = Reports & {
+  onHover(target: HoverTarget | null): void;
+  /** How far the first picture is, from 0 to 1. At 1 it is on the canvas. */
+  onProgress(fraction: number): void;
+  /** Part of the app could not be loaded because the server has moved on to another build. */
+  onOutdated(): void;
+  /** The first picture could not be prepared. */
+  onFailure(): void;
+};
+
+export type RackScene = {
+  /** Brings the picture in line with the props as they are now. */
+  update(): void;
+  /** Goes on with a press that began on a grip over the picture. */
+  followPress(pointerId: number, start: { x: number; y: number }, time: number): boolean;
+  /** What features ask of the special views of the rack. */
+  views: Pick<SpecialViews, 'signal' | 'fold' | 'stand'>;
+  /** Lets one observer follow which frames are due and drawn. */
+  watchFrames(observer: FrameObserver | null): void;
+  /** Hands the scene to someone who takes pictures of it, once it is complete. Null if it has gone or is lent already. */
+  lend(): Promise<LentScene | null>;
+  pictureFacts(): { pixelRatio: number; drawCalls: number; gpuMs: number | null };
+  /** Whether the picture is complete and nothing moves. */
+  atRest(): boolean;
+  /** Only in a build for browser tests. */
+  inspect?: RackFacts;
+  dispose(): void;
+};
+
+/**
+ * Connects project state, the rack's parts, its surroundings, the pointer and the special views, and runs them in each
+ * frame. Throws if WebGL is unavailable.
+ */
+export function createRackScene(
+  host: HTMLElement,
+  ownProps: () => RackSceneProps,
+  events: RackSceneEvents,
+  createViews: (host: ViewsHost) => SpecialViews,
+): RackScene {
+  const costume = createCostume(ownProps),
+    { props } = costume;
+  const due: Due = { rack: true, hand: false, look: false, shadows: true };
+  let sized = false,
+    loaded = false,
+    complete = false,
+    disposed = false,
+    active = props().active;
+  const breather = createBreather(() => active);
+  /** Frames run once the first picture is there, while the view is used and nobody else has the scene. */
+  const running = () => loaded && active && !costume.worn();
+  const loop = createFrameLoop({
+    prepare: now => {
+      if (running()) frame.prepare(now);
+    },
+    draw: () => {
+      if (sized && running()) frame.draw();
+    },
+  });
+  const requestSync = () => {
+    due.rack = true;
+    loop.schedule();
+  };
+  const requestHand = () => {
+    due.hand = true;
+    loop.schedule();
+  };
+  /** The picture is out of date, and unless said otherwise its shadows are too. */
+  const changed = (shadows = true) => {
+    due.shadows ||= shadows;
+    loop.invalidate();
+  };
+
+  const assembly = assembleRack(host, {
+    props,
+    changed: () => changed(),
+    moved: () => loop.invalidate(),
+    onOutdated: events.onOutdated,
+    onPrints: requestSync,
+    onSharpened: () => loop.invalidate(),
+    wake: () => loop.schedule(),
+  });
+  const {
+      renderer,
+      picture,
+      scene,
+      rack,
+      pipeline,
+      hardware,
+      cables,
+      counts,
+      held,
+      frames,
+      stand,
+      lights,
+      room,
+      handShadow,
+      picker,
+      rig,
+      model,
+    } = assembly,
+    { batches, modules, external } = hardware;
+  const carried = createCarriedModules({
+    modules,
+    picker,
+    rig,
+    props,
+    cabinet: () => model.cabinet,
+    dropArea: () => ({ ...model.layout.dropArea, topY: model.layout.desk.topY }),
+    deskSlots: alsoParked =>
+      alsoParked ? planDesk(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
+  });
+
+  const views = createViews({
+    modules,
+    external,
+    cables,
+    rig,
+    canvas: renderer.domElement,
+    kit: hardware.kit,
+    shapes: hardware.shapes,
+    unfold: batches.unfold,
+    props,
+    caseBounds: () => model.cabinet.bounds,
+    desk: () => {
+      const { min, max } = model.cabinet.bounds;
+      return { topY: model.layout.desk.topY, caseFrontZ: max.z, centerX: (min.x + max.x) / 2 };
+    },
+    viewport: () => ({ width: Math.max(1, host.clientWidth), height: Math.max(1, host.clientHeight) }),
+    updateMatrices: () => positions.update(),
+    arrive: () => positions.arrive(),
+    wake: loop.schedule,
+    takeCamera: () => director.viewTakes(),
+    cameraIsAway: () => director.flying(),
+    cameraReturns: () => director.viewsReturned(),
+    pointerIsFree: () => active && !costume.worn(),
+  });
+  scene.add(views.objects.world);
+  rack.add(views.objects.rack);
+
+  const patching = createPatching({
+    cables,
+    held,
+    counts,
+    stand,
+    picker,
+    modules,
+    external,
+    model,
+    props,
+    moving: carried.moving,
+  });
+  const positions = createModulePositions({
+    rack,
+    batches,
+    modules,
+    external,
+    carried,
+    handShadow,
+    model,
+    patching,
+    picker,
+    views,
+    props,
+    refreshPointer: () => pointer.refresh(),
+    changed,
+    placed: () => revealDesk(),
+  });
+  const look = createLook({
+    scene,
+    rack,
+    rig,
+    model,
+    patching,
+    views,
+    cables,
+    held,
+    stand,
+    frames,
+    lights,
+    props,
+    landingOnDesk: carried.landingOnDesk,
+    land: pose => director.land(pose),
+    onHover: events.onHover,
+    onRest: () => sharpen(),
+    changed,
+    wake: loop.schedule,
+  });
+  const sharpen = createDetail({
+    renderer,
+    host,
+    camera: rig.camera,
+    modules,
+    faceplates: pipeline.faceplates,
+    props,
+    pointed: look.rested,
+    lent: costume.worn,
+  });
+  const director = createCameraDirector({
+    host,
+    rig,
+    stand,
+    model,
+    rack,
+    views: views.camera,
+    arrival: look.arrival,
+    props,
+    loaded: () => loaded,
+    sync,
+    wake: loop.schedule,
+    invalidate: () => loop.invalidate(),
+  });
+  const revealDesk = createDeskReveal({ modules, model, director, props });
+  // What the search listens for comes first; it was set up with the views.
+  const pointer = createPointerInput(
+    createPointerWorld({
+      host,
+      canvas: renderer.domElement,
+      rig,
+      picker,
+      cables,
+      stand,
+      carried,
+      model,
+      patching,
+      look,
+      views,
+      director,
+      props,
+      active: () => active && !costume.worn(),
+      handChanged: requestHand,
+      schedule: loop.schedule,
+    }),
+  );
+  const reporting = createReporting(
+    {
+      host,
+      camera: rig.camera,
+      picker,
+      cables,
+      stand,
+      rows: model.rowSurface,
+      props,
+      panel: id => model.panels.get(id),
+      patching,
+      cabinet: () => (model.isBuilt ? model.cabinet : undefined),
+      hovered: look.hovered,
+      besideFocus: views.besideFocus,
+      elsewhere: views.occupied,
+    },
+    events,
+  );
+  const lend = createLending({
+    costume,
+    renderer,
+    scene,
+    rack,
+    rig,
+    room,
+    cables,
+    stand,
+    model,
+    look,
+    views,
+    pipeline,
+    sharpen,
+    complete: () => complete,
+    disposed: () => disposed,
+    sync,
+    syncDue: () => due.rack,
+    dressed(back) {
+      due.rack = due.shadows = true;
+      if (back) loop.invalidate();
+    },
+  });
+
+  /** Brings everything in line with the props. It can pause wherever it yields, as long as nothing is drawn meanwhile. */
+  function* applyProps(): Generator<void, void> {
+    due.rack = false;
+    yield* model.arrangeSurroundings();
+    yield* applyRack();
+  }
+  function* applyRack(): Generator<void, void> {
+    views.remember();
+    yield* model.syncModules(false);
+    model.adoptPanels();
+    yield;
+    views.handOver();
+    positions.show(true);
+    views.refresh();
+    if (views.away()) due.hand = true;
+    else look.show();
+  }
+  function sync() {
+    if (due.rack) runAtOnce(applyProps());
+  }
+
+  const frame = createFrame(
+    {
+      renderer,
+      picture,
+      scene,
+      rack,
+      rig,
+      room,
+      host,
+      cables,
+      held,
+      stand,
+      frames,
+      carried,
+      handShadow,
+      positions,
+      look,
+      views,
+      director,
+      pointer,
+      pipeline,
+      reporting,
+      sharpen,
+      props,
+      sync,
+      invalidate: () => loop.invalidate(),
+    },
+    due,
+  );
+  const loading: Loading = {
+    breather,
+    stopped: () => disposed,
+    renderer,
+    picture,
+    scene,
+    camera: rig.camera,
+    rack,
+    room,
+    model,
+    cables,
+    pipeline,
+    props,
+    applyRack: () => {
+      due.rack = false;
+      return applyRack();
+    },
+    progress: events.onProgress,
+  };
+  /** Shows the first picture only once it is complete. */
+  async function load() {
+    await loadRack(loading);
+    if (disposed) return;
+    loaded = true;
+    director.refit();
+    if (active && props().animations) look.arrival.begin(rig.pose());
+    else skipArrival();
+    room.updateReflections(rack);
+    do await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
+    while (!disposed && frame.updateShadows());
+    if (disposed) return;
+    look.attention.follow(rig.camera);
+    if (sized) picture.draw(scene, rig.camera);
+    events.onProgress(1);
+    loop.invalidate();
+    await followRoom(loading);
+    if (disposed) return;
+    look.revealRoom();
+    changed();
+    rememberShaders();
+    complete = true;
+    await compileLater(loading, views.samples());
+    await handShadow.warmUp();
+  }
+
+  const resize = () => {
+    const width = host.clientWidth,
+      height = host.clientHeight;
+    sized = width > 0 && height > 0;
+    if (!sized) return;
+    assembly.resize(width, height, props().sharpness);
+    director.refit();
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  const stopScale = onInterfaceScale(resize);
+  resize();
+  load().catch(error => {
+    if (!disposed) {
+      console.error(error);
+      events.onFailure();
+    }
+  });
+
+  const follow = createUpdates({
+    rack: requestSync,
+    search() {
+      // Before the first picture, the rack is brought in line with everything anyway.
+      if (!loaded || due.rack) requestSync();
+      else if (props().found) {
+        views.showFound();
+        look.show();
+      }
+      loop.schedule();
+    },
+    hand: requestHand,
+    look() {
+      due.look = true;
+      loop.schedule();
+    },
+    setActive(next) {
+      if (next === active) return;
+      active = next;
+      if (active) loop.invalidate();
+    },
+    resize,
+    nudge() {
+      held.nudge();
+      loop.schedule();
+    },
+    visit(what) {
+      // The panels of a module looked at closely are fetched ahead, so that choosing another shows it at once.
+      const { project, focusedId, presentation } = props();
+      if (focusedId)
+        for (const { look } of indexProject(project).panelsOf(focusedId))
+          pipeline.faceplates.awaits(look, presentation.faceplateOpacity);
+      director.visit(what);
+    },
+    request: director.request,
+  });
+
+  return {
+    update: () => follow(ownProps()),
+    followPress: pointer.followPress,
+    views,
+    watchFrames: loop.observe,
+    lend: () => lend(ownProps),
+    atRest: () => loaded && loop.atRest(),
+    pictureFacts: () => ({ ...picture.stats(), drawCalls: renderer.info.render.calls }),
+    // A build for browser tests can ask where things are; the app itself can't.
+    ...(import.meta.env.VITE_TEST_HOOKS && {
+      inspect: inspectRack({
+        host,
+        camera: rig.camera,
+        cables,
+        stand,
+        panels: () => model.panels,
+        seats: patching.seats,
+      }),
+    }),
+    dispose() {
+      disposed = true;
+      look.dispose();
+      breather.stop();
+      observer.disconnect();
+      stopScale();
+      loop.dispose();
+      reporting.dispose();
+      pointer.dispose();
+      views.dispose();
+      assembly.dispose();
+    },
+  };
+}

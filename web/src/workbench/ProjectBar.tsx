@@ -1,0 +1,59 @@
+import { useRef } from 'react';
+import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
+import { patchName } from '../model/patchName';
+import type { Action, Feature, Workbench } from './api';
+import { menuEntries, RACK_MENU, STUDIO_MENU } from './projectMenus';
+
+/** What there is to say about saving. */
+export type SaveState = { text: string; problem?: boolean };
+
+/** Who this is, which rack is open and in which state, and the two menus. */
+export function ProjectBar({
+  workbench: { document, project },
+  title,
+  state,
+  actions,
+}: {
+  workbench: Workbench;
+  title: Feature['title'];
+  state: SaveState | null;
+  actions: readonly Action[];
+}) {
+  return (
+    <header className="top-left k-bar k-ui" data-covers="top">
+      <Logo />
+      <i />
+      <RackMenu
+        {...(title ?? { text: document?.name ?? patchName(project.name) })}
+        entries={menuEntries(RACK_MENU, actions)}
+      />
+      {state && (
+        <span className="rack-state" role="status" data-problem={state.problem || undefined}>
+          {state.text}
+        </span>
+      )}
+      <i />
+      <span data-testid="project-menu">
+        <MenuButton label="Menu" icon="menu" align="start" entries={menuEntries(STUDIO_MENU, actions)} />
+      </span>
+    </header>
+  );
+}
+
+/** The name of the rack in view, which opens what can be done with it. */
+function RackMenu({ mark, text, locked, entries }: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
+  const words = useRef<HTMLSpanElement>(null),
+    cut = useIsCut(words);
+  const spoken = `${mark ? `${mark} ` : ''}${text}${locked ? ', locked' : ''}, rack menu`;
+  return (
+    <h1 data-testid="rack-menu">
+      <MenuButton label="Rack" name={spoken} align="start" tip={cut ? text : undefined} entries={entries}>
+        {mark && <span className="rack-mark">{mark}</span>}
+        {locked && <Icon name="lock" size={18} />}
+        <span ref={words} className="rack-name">
+          {text}
+        </span>
+      </MenuButton>
+    </h1>
+  );
+}

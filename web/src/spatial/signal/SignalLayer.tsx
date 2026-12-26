@@ -1,0 +1,186 @@
+import { useEffect, useRef } from 'react';
+import { HintLine, Keys, ObjectLabel, Swatch } from '../../design';
+import type { Project } from '../../generated/contracts';
+import { cablesWithAll } from '../../model/tags';
+import { createNames } from '../../model/names';
+import type { Narrowing } from '../../workbench/api';
+import type { SignalPort } from '../../rack3d/view/specialViews';
+import { cablesOfKind, legendKinds } from './kindCables';
+import { KindSample } from './KindSample';
+import { shortName } from './shortName';
+import type { SignalGraph } from './signalGraph';
+import { KINDS, type SignalKind } from './signalKinds';
+import type { StreamTag } from './streamTags';
+import './signal.css';
+
+export type SignalLayerProps = {
+  project: Project;
+  graph: SignalGraph;
+  tags: readonly StreamTag[];
+  /** The tags whose cables are shown. */
+  chosen: readonly string[];
+  /** The kind of signal whose cables are shown. */
+  kind: Narrowing | null;
+  animated: boolean;
+  /** The cable that is being followed. */
+  followed: string | null;
+  /** The cables that stand out, or null for all. */
+  forward: ReadonlySet<string> | null;
+  signal: SignalPort | null;
+  hints: readonly { id: string; keys: readonly string[]; label: string; run(): void }[];
+  onToggle(tagId: string): void;
+  onToggleKind(kind: SignalKind): void;
+  onClose(): void;
+};
+
+/** Names hang centred under their modules; where two would lie on each other, the lower one hangs below the other. */
+function standApart(names: readonly { element: HTMLElement; x: number; y: number }[]) {
+  const taken: { left: number; right: number; top: number; bottom: number }[] = [];
+  for (const { element, x, y } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const label = element.firstElementChild as HTMLElement,
+      { offsetWidth: width, offsetHeight: height } = label,
+      left = x - width / 2;
+    let top = y;
+    for (
+      let other;
+      (other = taken.find(
+        box => left < box.right && left + width > box.left && top < box.bottom && top + height > box.top,
+      ));
+    )
+      top = other.bottom + 2;
+    taken.push({ left, right: left + width, top, bottom: top + height });
+    element.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`;
+  }
+}
+
+/** The words of the signal world: names under the modules, the kinds of signal, the tags, and what can be done. */
+export function SignalLayer({
+  project,
+  graph,
+  tags,
+  chosen,
+  kind,
+  animated,
+  followed,
+  forward,
+  signal,
+  hints,
+  onToggle,
+  onToggleKind,
+  onClose,
+}: SignalLayerProps) {
+  const labels = useRef(new Map<string, HTMLDivElement>()),
+    names = createNames(project);
+  useEffect(
+    () =>
+      signal?.followNames(at => {
+        const shown: { element: HTMLElement; x: number; y: number }[] = [];
+        for (const [id, element] of labels.current) {
+          const place = at(id);
+          element.style.visibility = place ? 'visible' : 'hidden';
+          if (place) shown.push({ element, ...place });
+        }
+        standApart(shown);
+      }),
+    [signal],
+  );
+  const reached =
+    forward &&
+    new Set(
+      graph.streams
+        .filter(({ cableId }) => forward.has(cableId))
+        .flatMap(({ source, destination }) => [source.instanceId, destination.instanceId]),
+    );
+  const stream = graph.streams.find(({ cableId }) => cableId === followed);
+  const lead = stream && (
+    <span className="signal-followed" role="status">
+      <KindSample
+        kind={stream.kind}
+        color={project.patch.connections.find(({ id }) => id === followed)?.color}
+        moving={animated}
+      />
+      <strong>{names.module(stream.source.instanceId)}</strong> {names.jack(stream.source)}{' '}
+      <i aria-label={stream.certain ? 'to' : 'and'}>{stream.certain ? '→' : '–'}</i>{' '}
+      <strong>{names.module(stream.destination.instanceId)}</strong> {names.jack(stream.destination)}
+    </span>
+  );
+
+  /** Whether any cable is left with these tags and of this kind. */
+  const leaves = (tagIds: readonly string[], cables: ReadonlySet<string> | undefined) => {
+    const tagged = cablesWithAll(project, tagIds);
+    return !tagged || !cables ? !!(tagged ?? cables)?.size : [...tagged].some(id => cables.has(id));
+  };
+
+  return (
+    <div className="signal-layer">
+      {graph.moduleIds.map(id => (
+        <div
+          key={id}
+          className="signal-name"
+          data-faint={(reached && !reached.has(id)) || undefined}
+          ref={element => {
+            if (element) labels.current.set(id, element);
+            else labels.current.delete(id);
+          }}
+        >
+          <ObjectLabel title={shortName(names.module(id))} />
+        </div>
+      ))}
+      <div className="signal-choices k-bar k-ui">
+        <p className="signal-heading" aria-hidden="true">
+          Signal
+        </p>
+        <ul className="signal-kinds" aria-label="Kinds of signal">
+          {legendKinds(graph).map(group => (
+            <li key={group}>
+              <button
+                type="button"
+                aria-pressed={kind?.id === group}
+                disabled={kind?.id !== group && !leaves(chosen, cablesOfKind(graph, group))}
+                data-faint={(kind && kind.id !== group) || undefined}
+                onClick={() => onToggleKind(group)}
+              >
+                <KindSample kind={group} width={44} moving={animated} />
+                <span>{KINDS[group].name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {tags.length > 0 && (
+          <>
+            <p className="signal-heading" aria-hidden="true">
+              Tags
+            </p>
+            {/* A mouse wheel turns up and down only, and the tags run sideways. */}
+            <ul
+              className="signal-tags"
+              aria-label="Tags"
+              onWheel={event => {
+                event.currentTarget.scrollLeft += event.deltaY;
+              }}
+            >
+              {tags.map(({ id, label, color }, index) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    aria-pressed={chosen.includes(id)}
+                    disabled={!chosen.includes(id) && !leaves([...chosen, id], kind?.cables)}
+                    data-faint={(chosen.length > 0 && !chosen.includes(id)) || undefined}
+                    onClick={() => onToggle(id)}
+                  >
+                    <Swatch color={color} name="" />
+                    <span>{label}</span>
+                    {index < 9 && <Keys names={[String(index + 1)]} />}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <div className="hint-place" onMouseDown={event => event.preventDefault()}>
+        <HintLine onBack={onClose} lead={lead} hints={hints} />
+      </div>
+    </div>
+  );
+}

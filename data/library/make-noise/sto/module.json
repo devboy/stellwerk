@@ -1,0 +1,186 @@
+{
+  "id": "make-noise/sto",
+  "manufacturer": "Make Noise",
+  "model": "STO",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Compact analog VCO with sine, a shapeable waveform and a sub-octave square output, offering linear and exponential FM and oscillator sync.",
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/sto/sto-manual.pdf",
+    "label": "Maker manual, power: requiring 40mA of +12VDC and 30mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "shapeOut",
+      "label": "Shape Out",
+      "xMm": 7.98,
+      "yMm": 14.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "subOut",
+      "label": "Sub Out",
+      "xMm": 20.53,
+      "yMm": 14.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sineOut",
+      "label": "Sine Out",
+      "xMm": 32.86,
+      "yMm": 14.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "lin",
+      "label": "Lin FM",
+      "xMm": 32.9,
+      "yMm": 77.04,
+      "direction": "in",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 32.84,
+      "yMm": 89.01,
+      "direction": "in",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "shapeCv",
+      "label": "Shape CV",
+      "xMm": 32.71,
+      "yMm": 101.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "expo",
+      "label": "Expo",
+      "xMm": 7.79,
+      "yMm": 113.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "voct",
+      "label": "1V/Oct",
+      "xMm": 20.68,
+      "yMm": 113.74,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sgate",
+      "label": "S-Gate",
+      "xMm": 32.86,
+      "yMm": 113.47,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "Freq",
+      "xMm": 18.05,
+      "yMm": 39.23,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 22.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fine",
+      "label": "Fine",
+      "xMm": 27.35,
+      "yMm": 59.55,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "linLevel",
+      "label": "Lin FM Level",
+      "xMm": 10.82,
+      "yMm": 71.23,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 11,
+      "yMm": 91.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/sto/",
+      "label": "Maker product page: identity, current generation, HP, depth"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/sto/sto-manual.pdf",
+      "label": "Maker manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.95
+    },
+    {
+      "x": 7.2,
+      "y": 125.6
+    }
+  ]
+}

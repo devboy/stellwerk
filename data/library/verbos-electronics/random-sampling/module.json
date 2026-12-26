@@ -1,0 +1,369 @@
+{
+  "id": "verbos-electronics/random-sampling",
+  "manufacturer": "Verbos Electronics",
+  "model": "Random Sampling",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Source of random voltages with fluctuating and quantized outputs, an analog shift register built from sample and holds, and white, pink and metallic noise.",
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/random-sampling/",
+    "label": "Maker page, power: 18HP +12v 120mA -12v 80mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "c.v. 1",
+      "xMm": 83.3,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate1",
+      "label": "gate 1",
+      "xMm": 83.2,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv2",
+      "label": "c.v. 2",
+      "xMm": 83.2,
+      "yMm": 37.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate2",
+      "label": "gate 2",
+      "xMm": 83.3,
+      "yMm": 49.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "two-n",
+      "label": "2^n",
+      "xMm": 83.3,
+      "yMm": 61,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "n-plus-1",
+      "label": "n+1",
+      "xMm": 83.3,
+      "yMm": 72.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "white",
+      "label": "white",
+      "xMm": 83.4,
+      "yMm": 89.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "pink",
+      "label": "pink",
+      "xMm": 83.2,
+      "yMm": 101.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "metallic",
+      "label": "metallic",
+      "xMm": 83.2,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fluct1-cv",
+      "label": "c.v. input (fluctuating 1)",
+      "xMm": 7.7,
+      "yMm": 20.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fluct2-cv",
+      "label": "c.v. input (fluctuating 2)",
+      "xMm": 7.8,
+      "yMm": 43.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "quant-trig",
+      "label": "trigger (quantized)",
+      "xMm": 7.8,
+      "yMm": 61,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "quant-cv",
+      "label": "quantization CV",
+      "xMm": 7.9,
+      "yMm": 72.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-out-1",
+      "label": "Shift register out 1",
+      "xMm": 19.8,
+      "yMm": 89.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-out-2",
+      "label": "Shift register out 2",
+      "xMm": 31.8,
+      "yMm": 89.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-out-3",
+      "label": "Shift register out 3",
+      "xMm": 43.8,
+      "yMm": 89.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-out-4",
+      "label": "Shift register out 4",
+      "xMm": 56.1,
+      "yMm": 89.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-trig",
+      "label": "trigger (shift register)",
+      "xMm": 7.7,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-trig-1",
+      "label": "Stage 1 trigger",
+      "xMm": 19.5,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-trig-2",
+      "label": "Stage 2 trigger",
+      "xMm": 31.7,
+      "yMm": 101.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-trig-3",
+      "label": "Stage 3 trigger",
+      "xMm": 43.9,
+      "yMm": 101.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-trig-4",
+      "label": "Stage 4 trigger",
+      "xMm": 56,
+      "yMm": 101.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-in-1",
+      "label": "c.v. input (shift register 1)",
+      "xMm": 19.9,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-in-2",
+      "label": "Stage 2 c.v. input",
+      "xMm": 31.7,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-in-3",
+      "label": "Stage 3 c.v. input",
+      "xMm": 43.9,
+      "yMm": 113.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "asr-in-4",
+      "label": "Stage 4 c.v. input",
+      "xMm": 56.1,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "fluct1-amt",
+      "label": "c.v. amount (fluctuating 1)",
+      "xMm": 25.9,
+      "yMm": 19.6,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "fluct1-rate",
+      "label": "fluctuation rate 1",
+      "xMm": 48.3,
+      "yMm": 19.6,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "fluct2-amt",
+      "label": "c.v. amount (fluctuating 2)",
+      "xMm": 25.8,
+      "yMm": 43,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "fluct2-rate",
+      "label": "fluctuation rate 2",
+      "xMm": 48.2,
+      "yMm": 42.7,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "quant",
+      "label": "quantization",
+      "xMm": 25.4,
+      "yMm": 66.5,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "asr-button",
+      "label": "Manual trigger (shift register)",
+      "xMm": 7.9,
+      "yMm": 113.5,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#3b3f48"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/random-sampling/",
+      "label": "Verbos Electronics product page: identity, HP, functions"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Random+Sampling+Tech+Card.pdf",
+      "label": "Verbos Electronics tech card: jacks, controls, signal directions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-random-sampling",
+      "label": "Dealer page, depth: HP 18 Depth 26 +12V 120 –12V 80"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 85.6,
+      "y": 3
+    },
+    {
+      "x": 85.6,
+      "y": 125.5
+    }
+  ]
+}

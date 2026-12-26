@@ -1,0 +1,230 @@
+# How Stellwerk is used
+
+The same rules hold in 2D and 3D. Code: `web/src/workbench` (state, actions, keys, sheets), `web/src/views/rackGesture.ts` (the pointer), `web/src/model/cableInHand.ts` and `moduleInHand.ts` (the hand).
+
+## State
+
+There are no modes. What a click does follows from what is in the hand.
+
+| Hand | Click | Drag |
+|---|---|---|
+| empty | selects (module, jack, control, cable); on nothing it deselects; on the cable holder it takes a cable | moves the camera |
+| cable | on a jack it plugs in the free end; on the holder it puts back; elsewhere nothing happens and the plug shakes | moves the camera, cable stays in hand |
+| modules | puts them down where the frame shows; if they don't fit, nothing happens | moves the camera, modules stay in hand |
+
+- Shift-click adds a module or a cable to the selection or takes it out. Shift-drag draws a box around modules; it does not collect cables. While cables are selected, Shift is for cables: one close by wins over what is behind it, and a Shift-click that only hits a module or nothing changes nothing. Right-drag or Space-drag pans. In 2D the rack stays in the picture and below the bars at the top: while it fits into the window it can't leave it, and once it is larger its edge comes in by 12 % of the window at most, slowing down before it ends there.
+- Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
+
+## The first steps
+
+A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
+
+## Names, grips and the cable menu
+
+Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.
+
+## Keyboard and screen readers
+
+Enter with nothing selected selects the first module, the arrows go on from there, J goes through its jacks and Escape leaves; only with nothing selected do the arrows move the camera. A screen reader is told what the rack holds, what is selected, what is in the hand and where it would land.
+
+## Phones
+
+A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at and turn: no bars, no selecting, and one card that says to open it on a computer.
+
+## The bar at the top left
+
+- The logo says who this is and does nothing.
+- The name of the rack in view opens what belongs to this rack: case, versions, ideas, comparing, space and power, changes. Before the name stands "Idea" if it is not the rack itself, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
+- Behind the name stands a word only when there is something to say: Saving, Not saved, Unsaved change, Reload needed.
+- The menu sign holds the rest: patch, show and share, studio. What each of the two menus lists is data in `web/src/workbench/projectMenus.ts`.
+- By keyboard: Tab to a button, Enter, Space or the down arrow opens its menu, the arrows move in it, Escape or Tab leaves.
+
+In a window narrower than 1280 px the logo is its mark alone.
+
+## Tags
+
+A tag is any word. A cable can have any number of them, and there is nothing else: no groups, no types, no list to choose from. Tagging never changes the colour of a cable; a tag has a colour and a note of its own, a new one the palette colour the fewest tags have. The project stores a tag as a patch path, so what was called a signal before is a tag.
+
+- **S** or "Tag" in the cable menu opens the field. Typing offers the tags there are, Enter or a comma adds and the field stays, Backspace in the empty field takes the last one away, Escape closes. Upper and lower case make no difference.
+- The tags of the cable tagged before are offered first, and Enter in the empty field takes all of them over. Nothing is tagged by itself. A copied cable gets the tags of the original.
+- With several cables selected the menu shows their tags; a dashed one is only on some of them, and a click on its word puts it on all. The colour row and keys colour all of them, Remove and Delete remove all of them. Every step is one undo.
+- The patch overview (P) lists all tags with their number of cables. A click shows only the cables with this tag, a click on another one only those with both; a tag that would leave none is quiet. The others step back in 2D, 3D and the signal world, a line at the top says what is shown, and its button or Escape shows all again. Search finds a tag and shows its cables. This only looks and saves nothing.
+- A tag is renamed, coloured, noted and deleted in the overview. Taking the name of another tag joins the two, after asking. Deleting a tag leaves its cables.
+
+## The signal world
+
+The light runs as long as the world is open. A hidden tab gets no frames; with animations off it stands still. The flow is a quiet second to the modules: a cable keeps its thickness, and only the light inside it moves, in its own colour, so that rhythm, edges and fineness tell the kinds apart without colour:
+
+- Audio: an evenly lit cable with a finer line trembling inside.
+- CV: slow, soft changes between darker and lighter.
+- Gate: calm light that is on or off, with a dim cable between; a trigger is a short one.
+- Clock: small sparks, equally far apart, all clocks in step.
+- Unknown: a faint glow that moves.
+
+There is one tempo: blocks start on the clock's grid. The jack a signal runs into lifts a little with what arrives. Cables asked for show a little more light than the whole patch does. One bar holds the kinds in the patch and then the tags, which scroll if they don't fit. A click on a kind shows only its cables, together with the tags asked for, and the line at the top says so. It holds until the world is closed. A cable pointed at says its kind. A kind is what the cable's two jacks agree on; a multiple copies what is fed into it.
+
+## Panels
+
+A module that comes with several faceplates, black and silver for one, is one module. Its details have "Panel" with a small picture of each; a module with one look has no such choice. Another panel keeps the place, cables, settings, tags and note, is one change and one undo, and counts as a change of the build, so a locked rack refuses it. With several modules of the same kind selected, search offers "Panel of 3 modules: Black".
+
+Adding a module lists it once. Its panels stand in its row; Tab and Shift+Tab, or a click on a name, go through them, and the chosen one stands in the row in front of the rack. A word such as "black" or "silver" picks the panel. Without one, the panel taken last for this module comes first. One that lies on the desk has the panel it has.
+
+The module editor lists the panels, adds and names them, and takes a picture for each. The default panel is the module itself: what is edited below it is that panel.
+
+## A module that is not in the library
+
+It stands as a grey blank panel of its width with its screws, says which module it is, and keeps its jacks, cables and settings, in both views, in the guide and on a share page. It is not offered for adding, and the library does not list it. Its details say what can be done: import it, look in the library, or replace it with a module of the same width that has all its jacks and every control that was written down. Once it is imported, it stands there as before.
+
+## The case
+
+"Case…" (rack menu, search) or a double-click on the body of the case opens case mode, in 2D and 3D. A bar takes the place of the hint line: the cases of the library by name (and the rack's own case where the library has none like it), width in HP (42 to 208, with 84, 104, 126 and 168 at hand), upright rows (1 to 6), base on or off. A case such as the Case From Lake 15U portable is a real one and has one size; it offers the travel case in the same size.
+
+- On a travel case there is a handle at the right side for the width, a plus above the top row and a minus beside the row the pointer is on. Dragging the handle sizes in steps of 1 HP and settles on the common widths; its label says the size and how many modules would not fit, and those are marked. The camera stays still during a drag and frames the new size afterwards. With the handle focused the arrows change the width by 1 HP, with Shift from one common width to the next.
+- "Done" (Enter) saves it as one change, one undo. "Back" (Esc), another sheet or leaving the page keeps the rack as it was. Meanwhile the rack itself can't be worked on; V, 0, + and - still work.
+- Nothing is lost. What no longer fits goes to the desk and keeps its settings and cables; what fits does not move. A new row is added on top. A locked module that would have to leave has to be unlocked first, and a locked rack refuses changes of its case.
+- "New rack…" (rack menu, versions) names an empty rack with the same module library and opens case mode on it. It is a rack of its own, not marked as an idea. Racks that exist are not touched.
+
+## Power and depth
+
+W, "Space and power", says what the rack takes from each rail and, where Case settings give the supplies, how much of them that is. A sum with a module of unknown draw in it reads "at least", and the modules are named. Modules on the desk and planned ones are not counted; a line says what they would add, and pointing at one shows its draw beside each rail. A rail is coloured only when it is over its supply; from 80 percent it says "nearly full". Depth is checked against the room given in Case settings, only where both numbers are known. Current is given in whole mA, rounded up, and long lists of names fold after five. Each kind of case keeps its own supplies and depths, so changing to a travel case and back loses nothing. A module's own numbers stand beside its name in focus, and are edited with the module type.
+
+## Picking up takes two steps
+
+1. A click selects. A module then shows a grip at its top edge, a cable shows one beside each plug.
+2. The grip, or **G**, takes it into the hand. After the grip, a click only puts it down once the pointer has moved 8 px away, so a double-click on a grip never plugs in or moves anything. The first click of a double-click may show a grip right under the pointer; the second one then still opens the module and takes nothing. No button has to be held. Dragging the grip works too: letting go over a place puts it down.
+
+A new cable starts only from the holder or with **C**. Taken from the holder, or with C over nothing, both its ends are free: the first jack takes one end and saves nothing, the second jack finishes the cable and saves once. With C over a jack one end is in that jack already, and a click right there doesn't take it out again before the pointer has moved 8 px. **Q** or **Cmd+D** (Ctrl+D) copies into the hand, or empties the hand. With modules selected it copies those, as one block that keeps their distances and which of them are turned, without cables. Without a selection it copies what is under the pointer. **A** finds a module and puts it into the hand.
+
+Notes and names save when their field is left, with a message and Undo.
+
+Escape puts everything back. Putting something back where it was saves nothing. Every placement is one save and one undo.
+
+## Modules in the hand
+
+They snap to HP. Free stretches they fit into are framed all the time. When no row of the case has room for them, even with everything slid together, the bar says so once and offers the desk and a wider case. A module that has no place yet is offered the first free one; the pointer takes over as soon as it moves. At the pointer there are three cases, shown and written before the click: free; fits if neighbours slide into free space (they show it, and slide back when the pointer leaves); doesn't fit, with the reason, and a click does nothing. Several modules from the desk, or some from the desk and some from the rack, stand side by side in the hand. Locked modules never slide. Neighbours never change their order and are never swapped.
+
+## What happens to the hand when something interrupts
+
+Nothing in the hand is ever saved by an interruption.
+
+| Interruption | Hand |
+|---|---|
+| 2D/3D, focus, whole rack, search, overview of keys | keeps it |
+| case mode | empty, nothing is saved |
+| window loses focus, pointer leaves, a drag of the grip is broken off | keeps it, nothing is put down |
+| letting go of a dragged grip where it doesn't fit | keeps it, nothing is put down |
+| letting go of it where it came from | empty, nothing is saved |
+| Escape, Q, Undo or Redo (these first empty the hand and do nothing else) | empty |
+| Escape while search or keys are open | closes them first, the hand stays full |
+| library, case settings, import, versions, photo mode and every other sheet | empty |
+| another version is opened | empty, selection cleared |
+| reload of the page | empty, the project is as last saved |
+| another window of this browser saved | the rack follows it; keeps it, or is empty if the cable, jack or module is gone |
+| something else saved, such as another program: the click is refused with a message | keeps it until the project is loaded again; then empty if the cable, jack or module is gone |
+| a save is still running | further placing clicks are ignored |
+
+## Your data
+
+With the server, racks live in its data folder. The page without a server keeps them in the browser: the same versions, saved patches, locked rack, own modules and pictures. A window follows what another window of the same browser saves; if both change the same thing at once, the second one is refused and keeps its copy.
+
+- "Save everything to a file" (menu) gives one file with all racks, versions, saved patches, own modules and pictures. "Open a file with everything…" asks first, offers to save what is there, and then replaces all of it. "Undo" brings back what was there, until something is changed.
+- The page without a server says so calmly when it matters, once after some real work: that the work is only in this browser, and that the browser has not promised to keep it, if it has not. It says it each time the browser is nearly full. A save that does not fit is refused with the reason and the unsaved copy is kept.
+- A module's picture: say whose it is (your own, open licence, the maker's with permission, may not be passed on) and where it is from, on one line, then choose the file. Straightening and cropping are as before.
+
+## Sharing
+
+U, "Share a link or a page".
+
+- The link carries the rack itself behind the `#`: modules and variants, places, cables, colours, tags, knob positions, the case, and notes only if asked. Nothing is uploaded. Modules the public library does not have travel as blank stand-ins of their width with the jacks that have a cable; the sheet names them before. A link over 8000 characters is too long for many apps, and the sheet offers the rack as a file instead.
+- Opening a link shows the rack to look at, like a comparison, with "Link" before its name in the bar. "Make it mine" keeps it as a version of your own; "Close" or Escape goes back to your rack. A broken link, or one of a newer Stellwerk, says so.
+- A page of its own is a folder of plain files; with the server it is written to your computer, without it you download it as one zip file.
+
+## Photo mode
+
+H opens it. The rack stands in a frame, with the photo or film and the format below; M shows everything else, H leaves only the picture. In a photo, dragging turns the camera, the wheel goes closer and a click focuses there.
+
+A film runs at once, live and in a loop, as it will be saved. It has its own camera: a click in the picture or Space plays and pauses, dragging does nothing. On the bar below, the handle shows any moment while it is dragged, and the two markers cut the film: the loop runs between them and only that part is saved, at least one second of it; a double click sets a marker back. Length makes the film slower or faster. With animations off it does not start by itself.
+
+Faceplates, cables and names that a film or a prepared shot is about are always sharp. Blur, in a film, is "Soft background" or "Everything sharp".
+
+| Key | In photo mode |
+|---|---|
+| Esc | back, or stop the film being saved |
+| V | photo or film |
+| Enter | save |
+| F, L, G | next format, light, tag |
+| B | photo: more blur; film: soft background or everything sharp |
+| M, H | more settings, only the picture |
+| 1-8 | photo: prepared shots |
+| arrows, + and - | photo: camera |
+| Space | film: play, pause |
+| left, right (with Shift) | film: 0.1 s (1 s) back or on |
+
+## What stands in the light
+
+One rule for 2D and 3D: `views/stageLight.ts`. At rest, and with something selected, the picture stays as bright as it is.
+
+- Cable in the hand: the rack sinks into dusk, other cables step back, free jacks that make sense get rings, the module it starts from and the one under the pointer are lit.
+- Focus: the module comes to the front, what feeds it stands on its left, what it feeds on its right, joined by their cables. In 2D the same, laid flat. Only what stands there can be patched; F steps back with the cable still in hand.
+- Adding a module: what is found stands on the desk in front of the rack, in one row in the order of the list, the chosen one in the middle. Pointing at the list, the arrow keys, the wheel and dragging move the row; it never changes its order. A click on a module brings it to the middle, a double click or Enter takes it in hand, a click beside the row or Escape leaves.
+- Words are found in names first, then in makers, then in descriptions, where only the beginning of a word counts and VCF, VCO and VCA also stand for filter, oscillator and amplifier; with several words, each may be found in another of these. A module listed for its description shows that part of it. Notes about how an entry was imported are not descriptions. Labels of jacks only count while nothing else fits.
+
+Everything that lies over the picture and covers part of it carries `data-covers`, and the camera leaves that part free.
+
+The switch "Animations" under Display alone decides what moves, including the sway of the cables. It is on by default whatever the system says, on purpose. Whoever has "Reduce motion" set is offered the calmer way once, in the first step. Switched off, everything arrives at once in the same end state.
+
+A drag that begins exactly on a visible plug, with nothing in front of it, takes that plug along while the button is held. Let go inside the ring of a jack, or beside all rings exactly on a plug that is in it already (a click reaches 20 px around it), it goes in once the plug was pulled 16 px away, except right where the drag began. In 3D the jack whose ring is under the pointer always wins, whatever plug stands in front of it; it gets a larger, brighter ring and its name, and no jack is named that wouldn't be taken. It goes in with one save, one undo. Anywhere else it goes back and nothing is saved, and so do Escape, another window and a lost pointer. A cable dragged off the holder does the same: let go on a jack it is in there with one end and the other stays in the hand, anywhere else it goes back; a slip of less than 16 px that stays on the holder counts as a click. The holder takes back whatever cable is in the hand, by a click or by letting go on it, and nothing dragged ever goes through what lies over the picture. Every other drag turns the view and never moves anything that isn't in the hand. The first three times someone drags at a module, a line at the pointer says how it is moved.
+
+A cable that was just plugged in stays selected, with its menu. The notice after undo and redo says what was taken back or made again. Only its button takes clicks; what lies under it can still be reached.
+
+Every view that has the picture to itself begins its bar with "Esc Back"; sheets have a close button. A button pressed with the mouse gives the keyboard back.
+
+The camera turns by share of the window height, so it feels the same on every screen, and stays in front of the rack and above the desk. When the rack is as good as out of the picture, the hint line begins with "0 Whole rack", and Escape with nothing left to close goes there too.
+
+Knobs, faders and switches stand where their written value says, in 3D and 2D alike. Without a known range a knob or fader counts as a dial from 0 to 10 (7 to 5 o'clock, or bottom to top), and the field says "0 to 10, as drawn". A value that can't be shown is still saved and says "Written down only". Without a written value nothing changes in the picture. The rule is in `hardware/controlPose.ts`.
+
+## Keys
+
+One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and the overview of keys read the same list. The first action that is possible right now takes the key; two actions with one key are never possible at the same time (checked in `workbench/coreActions.test.ts`). While a sheet is open only its own actions (`during`) and Escape take keys. Nothing fires while typing, while an input method is composing, or when the key operates the focused button.
+
+| Key | Does |
+|---|---|
+| C | take a cable; over a jack it starts there |
+| 1-7 | colour of the cable in hand, or of the selected ones |
+| G | pick up what is selected (over a cable: the nearer plug); with nothing selected the plug under the pointer |
+| Shift+G | move to an exact place, typed |
+| Q, Cmd+D (Ctrl+D) | copy the selected modules, else what is under the pointer, into the hand; empty a full hand |
+| A | add a module |
+| Tab, Shift+Tab | while adding a module: its next, previous panel |
+| F, double-click | focus on the selected module, and back |
+| E | go to the other end of the cable |
+| J, Shift+J | next, previous jack of the module |
+| Enter | plug in at the chosen jack, put modules down; with nothing selected, select the first module |
+| arrows | next module; with modules in hand 1 HP or one row; with nothing selected the camera |
+| Shift+left, right | with modules in hand: next place they fit |
+| R, L, D | turn, lock, put on the desk |
+| S, N | tags of the selected cables, note of the cable |
+| Delete, Backspace | remove the selected cables, or modules on the desk; for modules in the rack it says that they have to go on the desk first |
+| K | cables: all, only of what is selected (with nothing selected, of what is pointed at), none |
+| P | the whole patch |
+| V | 2D or 3D |
+| B, I, M, O, T, W | versions, idea, compare, saved patches, guide, space and power |
+| X, Z | signal world, go through what changed |
+| H, U | photo mode, share a link or a page |
+| 0, + and - | whole rack, closer, further |
+| 9 | 100% (2D) |
+| Shift+1 to 4 | front, angled, side, studio |
+| Cmd+K, Cmd+F or / | search modules, jacks, cables and commands |
+| Cmd+Z, Shift+Cmd+Z | undo, redo |
+| ? | all keys; held down it labels what is on the screen |
+
+Left to the browser: Cmd+0, Cmd+1.
+
+## Where ideas come from
+
+- Click to take, click to place, no button held: Blender, SketchUp, VCV Clarity. Changed: the first click only selects, because two stray clicks must not change anything.
+- Q as a pipette that also empties the hand: Factorio.
+- Free, makes room, doesn't fit with a reason: Satisfactory; neighbours computed from their original places on every step: VCV Rack.
+- Only sensible jacks lit, snapping in screen pixels, name at the pointer: VCV, Voltage, Unreal.
+- Shift on the placing click keeps a cable in hand: Max.
+- One hint line with a few entries, four or for selected modules six, of which a narrow window drops the last; keys beside every command: Bitwig, Blender, Linear.

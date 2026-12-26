@@ -1,0 +1,20 @@
+name: Module
+description: A module or case is missing or wrong
+labels: [module]
+body:
+  - type: markdown
+    attributes:
+      value: Pull requests are closed for now, as it is early days; tell us which module and where its facts are, and we add it.
+  - type: input
+    attributes:
+      label: Maker and model
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: The maker's page or manual
+      description: Please no ModularGrid addresses; they are not a source for the library.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: What is missing or wrong
+    validations: { required: true }

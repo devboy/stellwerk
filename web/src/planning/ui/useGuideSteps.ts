@@ -1,0 +1,82 @@
+import { useMemo } from 'react';
+import type { Workbench } from '../../workbench/api';
+import type { RackMark, Shown } from '../../model/marks';
+import { indexProject } from '../../model/projectIndex';
+import type { Project } from '../../generated/contracts';
+import { rackDuring, unpatched } from '../model/rackDuring';
+import { patchSteps, rebuildSteps, type Step } from '../model/steps';
+import { useVersionProject } from '../store/useVersionProject';
+import type { Planner } from '../usePlanner';
+import type { Pair } from './useCompareSheet';
+
+const MARKS: Record<Step['kind'], RackMark['kind']> = {
+  unplug: 'removed',
+  'take-out': 'removed',
+  'put-in': 'added',
+  turn: 'moved',
+  reface: 'moved',
+  plug: 'added',
+  set: 'moved',
+};
+
+/** The rack as it is at this step. When rebuilding, the place where it happens is marked. */
+function stepPicture({ kind, cableId, instanceIds, title }: Step, project: Project, marked: boolean): Shown {
+  if (!marked) return { project, name: title, marks: [] };
+
+  const mark = MARKS[kind],
+    { definitionOf } = indexProject(project),
+    hpOf = (id: string) => definitionOf(id)?.hp ?? 1;
+  const places = project.case.placements.filter(({ instanceId }) => instanceIds.includes(instanceId));
+  return {
+    project,
+    name: title,
+    marks: cableId
+      ? [{ kind: mark, cableId }]
+      : places.map(({ instanceId, rowId, xHp }) => ({ kind: mark, rowId, xHp, hp: hpOf(instanceId), label: '' })),
+  };
+}
+
+/**
+ * The steps of a patch, or of the way from one version to another, where one is in them, and the rack as it is at that
+ * step. `at` is the step gone to; without it, the first that is not done.
+ */
+export function useGuideSteps(
+  workbench: Workbench,
+  planner: Planner | null,
+  isOpen: boolean,
+  pair: Pair | null,
+  at: string | null,
+) {
+  const open = planner && { id: planner.open.id, project: workbench.project };
+  const before = useVersionProject(isOpen && pair ? pair.before : null, open),
+    after = useVersionProject(isOpen && pair ? pair.after : null, open);
+  const project = isOpen ? workbench.project : null;
+  const steps = useMemo(
+    () =>
+      pair
+        ? before.project && after.project
+          ? rebuildSteps(before.project, after.project)
+          : null
+        : project
+          ? patchSteps(project)
+          : null,
+    [pair, before.project, after.project, project],
+  );
+  const subject = pair?.after ?? planner?.open.id ?? '',
+    done = useMemo(
+      () => new Set(planner?.workspace.versions.find(({ id }) => id === subject)?.guideDone),
+      [planner?.workspace, subject],
+    );
+  const step = steps?.find(({ key }) => key === at) ?? steps?.find(({ key }) => !done.has(key)) ?? steps?.[0],
+    index = step ? steps!.indexOf(step) : -1;
+
+  const start = useMemo(() => (pair ? before.project : project && unpatched(project)), [pair, before.project, project]),
+    goal = pair ? after.project : project;
+  const shown = useMemo(
+    () =>
+      steps && step && start && goal ? stepPicture(step, rackDuring(start, goal, steps, done, step), !!pair) : null,
+    [pair, steps, step, done, start, goal],
+  );
+  return { steps, step, index, done, subject, shown, problem: before.problem ?? after.problem };
+}
+export type GuideSteps = ReturnType<typeof useGuideSteps>;

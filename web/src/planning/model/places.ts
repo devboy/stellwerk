@@ -1,0 +1,45 @@
+import type { Endpoint, Placement, Project } from '../../generated/contracts.ts';
+import { createNames, type Names } from '../../model/names.ts';
+import { indexProject } from '../../model/projectIndex.ts';
+import { isReal } from '../../model/placement.ts';
+import { spotName } from '../../model/place.ts';
+
+/** Says in words what and where things are in one state of the rack. */
+export type Places = Names & {
+  /** As in "Top 1, HP 42". */
+  of(instanceId: string): string;
+  at(placement: Placement): string;
+  hp(instanceId: string): number;
+  jackExists(jack: Endpoint): boolean;
+  role(jack: Endpoint): 'output' | 'input' | null;
+};
+
+const ELSEWHERE = {
+  owned: 'on the desk',
+  'off-rack': 'on the desk',
+  planned: 'not there yet',
+  external: 'outside the rack',
+  'source-only': 'not a real module',
+} as const;
+
+export function createPlaces(project: Project): Places {
+  const { instances, definitionOf, placements, rows } = indexProject(project),
+    names = createNames(project);
+  const at = (placement: Placement) => spotName(rows.get(placement.rowId), placement);
+  const ROLES = { out: 'output', in: 'input', both: null, unknown: null } as const;
+  return {
+    ...names,
+    at,
+    role: ({ instanceId, portId }) =>
+      ROLES[definitionOf(instanceId)?.ports.find(({ id }) => id === portId)?.direction ?? 'unknown'],
+    of(id) {
+      const placement = placements.get(id),
+        instance = instances.get(id);
+      return placement ? at(placement) : instance ? ELSEWHERE[instance.status] : 'not in this rack';
+    },
+    hp: id => definitionOf(id)?.hp ?? 0,
+    jackExists: ({ instanceId, portId }) =>
+      isReal(instances.get(instanceId) ?? { status: 'owned' }) &&
+      !!definitionOf(instanceId)?.ports.some(({ id }) => id === portId),
+  };
+}

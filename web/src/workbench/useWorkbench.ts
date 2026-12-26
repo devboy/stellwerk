@@ -1,0 +1,240 @@
+import { useEffect, useMemo, useState } from 'react';
+import { lockModules } from '../model/commands';
+import type { SceneProps } from '../views/scene';
+import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
+import { patchName } from '../model/patchName';
+import { useProject } from '../client/useProject';
+import { CASE_MODE, type Locked, type Workbench } from './api';
+import type { WorkbenchInside } from './coreActions';
+import { useDisplay } from './useDisplay';
+import { useSelection } from './useSelection';
+import { useSheets } from './useSheets';
+import { useShowing } from './useShowing';
+import { useViewReports } from './useViewReports';
+import { sceneState } from './sceneState';
+import { useEditing } from './useEditing';
+import { useHand } from './useHand';
+import { useNotices } from './useNotices';
+import { useTagFilter } from './useTagFilter';
+import { useTagging } from './useTagging';
+import { stepBack } from './back';
+import { handMoves } from './handSteps';
+import { useLit } from './useLit';
+
+/** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
+export function useWorkbench(store: ReturnType<typeof useProject>) {
+  const { load, document } = store;
+  const saved = store.project;
+  const { notice, notify, dismiss } = useNotices();
+  // What was said before an undo or redo no longer holds after it.
+  const { lastChange } = store;
+  useEffect(() => {
+    if (lastChange && lastChange.how !== 'done') dismiss();
+  }, [lastChange?.serial]);
+  const [locked, setLocked] = useState<Locked | null>(null);
+  const [pluggedIn, setPluggedIn] = useState<string | null>(null);
+  const showing = useShowing(),
+    { shown, casing, camera } = showing,
+    reports = useViewReports();
+  const display = useDisplay(),
+    { view, cablesShown, animations } = display;
+  const selected = useSelection(saved),
+    { selection, part, select, box, menuField, editMenu } = selected;
+  const [followed, setFollowed] = useState<string | null>(null);
+  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify }),
+    { canChange, change, refuse, refuseLocked } = editing;
+  const hand = useHand({
+    project: saved,
+    canChange,
+    change,
+    notify,
+    refuse,
+    keepsModules: refuseLocked,
+    unlock: id => void change(current => lockModules(current, [id], false)),
+    onPlugged(cableId) {
+      dismiss();
+      select(oneCable(cableId));
+    },
+    onPlaced: (ids, leader) => select({ kind: 'modules', ids, primary: leader }),
+  });
+  const project = shown?.project ?? casing?.project ?? hand.shown;
+  const { sheet, openSheet, focusedId, focus, setFocused } = useSheets({
+    project,
+    carriesModules: hand.hand.kind === 'modules',
+    putBack: hand.putBack,
+    select,
+    onChange: showing.clear,
+  });
+  const lost = view === '3D' && !reports.rackInView;
+  const tagging = useTagging(project, change),
+    tagFilter = useTagFilter(project);
+  // The menu stands at the cable chosen last.
+  const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);
+
+  const takeCable: Workbench['takeCable'] = from => {
+    // A module stays selected, so that the keyboard goes on from there.
+    if (selection.kind !== 'modules') select(NOTHING);
+    hand.takeCable({ color: hand.color }, from);
+  };
+  const fromHand = (work: () => void) => {
+    if (hand.hand.kind === 'empty') work();
+    else hand.putBack();
+  };
+  const back = () =>
+    stepBack({ sheet, hand, showing, focusedId, selection, tagFilter, lost, openSheet, focus, select, camera });
+  const { aimAt, nudge, nextFit } = handMoves(hand, project, camera, notify);
+
+  const workbench: WorkbenchInside | null = saved
+    ? {
+        project: saved,
+        change,
+        canChange,
+        modulesLocked: !!locked,
+        history: { past: store.past, future: store.future },
+        shown,
+        reshape: showing.reshape,
+        widenCase(hp) {
+          openSheet(CASE_MODE);
+          showing.wantCaseHp(hp);
+        },
+        wantedCaseHp: showing.wantedCaseHp,
+        refusesRebuild() {
+          if (!canChange) refuse();
+          else if (refuseLocked) refuseLocked();
+          else return false;
+          return true;
+        },
+        show(next) {
+          hand.putBack();
+          showing.show(next);
+        },
+        undo: () => fromHand(editing.undo),
+        redo: () => fromHand(editing.redo),
+        document,
+        reload: load,
+        patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
+        openDocument(next) {
+          hand.putBack();
+          select(NOTHING);
+          setFocused(null);
+          showing.show(null);
+          return editing.open(next);
+        },
+        hand: hand.hand,
+        takeCable,
+        pullPlug: hand.pullPlug,
+        takeModules: hand.takeModules,
+        takeNewModule: (id, variant) => {
+          select(NOTHING);
+          hand.takeNew(id, variant);
+        },
+        aim: hand.aim,
+        plugIn: (jack, again = false) => void hand.plugIn(jack, again),
+        putDown: () => void hand.putDown(),
+        putBack: hand.putBack,
+        takeCopy: like => hand.takeCable(like),
+        copyModules: hand.takeCopies,
+        turnHand: hand.turn,
+        nudge,
+        nextFit,
+        aimAt,
+        placeExactly(ids, leader) {
+          hand.takeModules(ids, leader);
+          openSheet('place');
+        },
+        selection,
+        part,
+        select,
+        pointed: reports.pointed,
+        showCables: showing.showCables,
+        light: showing.light,
+        cablesShown,
+        setCablesShown: display.setCablesShown,
+        tags: tagging,
+        tagFilter,
+        view,
+        setView: display.setView,
+        camera,
+        focusedId,
+        focus,
+        sheet,
+        openSheet,
+        notify,
+        animations,
+        scene3D: reports.scene3D,
+        menuCableId,
+        followed,
+        back,
+        lost,
+        showFound: next => showing.showFound(next, project),
+        editMenu,
+        color(next) {
+          hand.chooseColor(next);
+        },
+        goTo(instanceId, portId, cableId) {
+          setFollowed(cableId);
+          setFocused(instanceId);
+          select(oneModule(instanceId), { instanceId, kind: 'port', id: portId });
+        },
+      }
+    : null;
+
+  // A search says once more that it lists nothing when it goes, so what it shows only counts while it is open.
+  const found = sheet === 'modules' ? (showing.found ?? NOTHING_FOUND) : null;
+  const { lit, highlighted } = useLit({
+    saved,
+    hand: hand.hand.kind,
+    showing,
+    sheet,
+    selection,
+    part,
+    focused: !!focusedId,
+    cablesShown,
+    tagged: tagFilter.cables,
+  });
+  const { faceplateOpacity, showRulers, studioEnvironment } = display;
+  const presentation = useMemo(() => ({ faceplateOpacity, cables: cablesShown }), [faceplateOpacity, cablesShown]);
+
+  const scene =
+    workbench && project
+      ? sceneState({
+          project,
+          shown,
+          casing,
+          hand,
+          selected,
+          reports,
+          takeCable,
+          openSheet,
+          focus,
+          sheet,
+          focusedId,
+          menuCableId,
+          lookOnly: display.lookOnly,
+          highlightedCables: highlighted,
+          lit,
+          found,
+          cameraRequest: showing.cameraRequest,
+          presentation,
+          studioEnvironment,
+          showRulers,
+          animations,
+        })
+      : null;
+
+  return {
+    workbench,
+    scene,
+    box,
+    notice,
+    dismissNotice: dismiss,
+    menuField,
+    color: hand.color,
+    holderSeen: view === '3D' && reports.holderSeen,
+    setLocked,
+    setPluggedIn,
+    display,
+  };
+}
+
+const NOTHING_FOUND: SceneProps['found'] = { instances: [], chosen: -1, choose() {}, take() {}, close() {} };

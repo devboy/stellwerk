@@ -1,0 +1,22 @@
+# Build output
+/build/
+/web/dist/
+node_modules/
+*.tsbuildinfo
+
+# Data of a running app, and test runs
+/.studio/
+/.run/
+/.run-test/
+/stellwerk-project.json
+/panel-assets/
+/planning/
+/shared/
+
+# Local files
+.DS_Store
+._*
+*.log
+*.swp
+.env
+.env.*

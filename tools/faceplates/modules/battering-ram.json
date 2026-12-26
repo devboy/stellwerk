@@ -1,0 +1,59 @@
+{
+  "variants": {
+    "shakmat/battering-ram": {"panel":"#d0d0d1","ink":"#18191b","white":"#fbfbf9","dark":"#47484b","lamp":"#c7cbc8","finish":"brushed","check":"#6b6e73"}
+  },
+  "maker": "Shakmat",
+  "name": "Battering Ram",
+  "title": {"text":"BATTERING","at":[20.65,2.3],"cap":1.96,"length":17.83,"align":"start"},
+  "screwStyle": "hole",
+  "sign": {"at":[24.83,122.44],"cap":3.41,"length":24.91},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":24.49,"y":11.95,"d":2.9,"color":"$lamp"},
+    {"x":29.27,"y":11.95,"d":2.9,"color":"$lamp"},
+    {"x":34.13,"y":11.95,"d":2.9,"color":"$lamp"}
+  ],
+  "print": [
+    {"text":"RAM","at":[20.65,4.86],"cap":1.96,"length":6.91,"align":"start","style":"title"},
+    {"text":"BASSDRUM SYNTH","at":[29.27,7.42],"cap":1.45,"length":16.89,"weight":440},
+    {"dial":[10.75,16.47],"r":7.85,"count":57,"length":1.19,"color":"$dark","from":-140,"to":140},
+    {"dial":[29.35,36.77],"r":7.85,"count":57,"length":1.19,"color":"$dark","from":-140,"to":140},
+    {"dial":[29.35,62.63],"r":7.85,"count":57,"length":1.19,"color":"$dark","from":-140,"to":140},
+    {"dial":[10.75,81.66],"r":7.85,"count":57,"length":1.19,"color":"$dark","from":-140,"to":140},
+    {"dial":[10.84,49.57],"r":4.44,"count":37,"length":0.94,"color":"$dark","from":-140,"to":140},
+    {"line":[[18.26,16.47],[20.22,16.47],[21.93,17.83]],"weight":0.3},
+    {"line":[[24.49,13.74],[24.49,15.96]],"weight":0.3},
+    {"text":"DRIVE","at":[10.84,26.45],"cap":1.54,"length":6.83,"color":"$white","badge":{"fill":"$ink","shape":"box","width":8.79,"height":2.56,"radius":0.5}},
+    {"text":"DECAY","at":[29.35,46.67],"cap":1.54,"length":7.51,"color":"$white","badge":{"fill":"$ink","shape":"box","width":9.39,"height":2.56,"radius":0.5}},
+    {"text":"CLICK","at":[29.35,72.35],"cap":1.54,"length":6.31,"color":"$white","badge":{"fill":"$ink","shape":"box","width":8.19,"height":2.56,"radius":0.5}},
+    {"text":"PITCH","at":[10.92,91.38],"cap":1.54,"length":6.48,"color":"$white","badge":{"fill":"$ink","shape":"box","width":8.53,"height":2.56,"radius":0.5}},
+    {"text":"LEVEL","at":[24.57,23.46],"cap":1.54,"length":6.83},
+    {"text":"TRIG","at":[34.22,23.46],"cap":1.54,"length":4.78},
+    {"text":"DRIVE","at":[10.84,38.82],"cap":1.54,"length":6.66},
+    {"text":"TYPE","at":[10.84,40.87],"cap":1.54,"length":5.63},
+    {"text":"DEPTH","at":[10.84,55.89],"cap":1.54,"length":7.34},
+    {"text":"STORE/","at":[10.92,67.75],"cap":1.54,"length":8.36},
+    {"text":"RECALL","at":[11.01,69.62],"cap":1.54,"length":8.53},
+    {"text":"GATE","at":[25.09,82.25],"cap":1.54,"length":5.63},
+    {"text":"HPF","at":[35.15,82.25],"cap":1.54,"length":4.27},
+    {"text":"LOCK","at":[25.09,91.3],"cap":1.54,"length":5.8},
+    {"text":"INV","at":[35.15,91.3],"cap":1.54,"length":3.58},
+    {"line":[[15.36,91.38],[21.33,91.38]],"weight":0.3},
+    {"line":[[35.07,92.83],[35.07,95.14]],"weight":0.3},
+    {"text":"TRIG","at":[4.95,104.78],"cap":1.54,"length":4.95},
+    {"text":"DRIVE","at":[15.02,104.78],"cap":1.54,"length":6.66},
+    {"text":"DECAY","at":[25.09,104.78],"cap":1.54,"length":7.34},
+    {"text":"ENVLP","at":[35.15,104.78],"cap":1.54,"length":7.17},
+    {"text":"VELOCITY","at":[5.55,116.72],"cap":1.54,"length":10.07},
+    {"text":"CLICK","at":[15.02,116.72],"cap":1.54,"length":6.14},
+    {"text":"PITCH","at":[25,116.72],"cap":1.54,"length":6.14},
+    {"text":"OUT","at":[35.15,116.72],"cap":1.54,"length":4.44},
+    {"text":"+ MARC NOSTROMO","at":[24.66,125.77],"cap":1.45,"length":24.74,"weight":560}
+  ],
+  "motifs": [
+    {"motif":"checker","color":"$check","areas":[[1.6,11,37.440000000000005,92]]}
+  ],
+  "type": {"all":{"weight":560,"width":100},"title":{"weight":500,"width":100,"track":0.05},"label":{"weight":580,"width":96}}
+}

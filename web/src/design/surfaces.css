@@ -1,0 +1,30 @@
+/*
+ * Words over the picture stand on a plain dark ground with a crisp edge. Nothing here may be blurred, neither a shadow nor
+ * a filter: words that move with the picture are drawn again in every frame, and a blur then costs as much as the rack.
+ */
+.k-shade { padding: 3px 9px; border-radius: var(--round); background: rgb(14 15 17 / .84); color: var(--light); }
+
+/* Controls that are always there, whatever is behind them, up to a white panel that fills the picture. */
+.k-bar { padding: 4px 6px; border-radius: var(--round-2); background: var(--dusk); box-shadow: var(--shadow-near); color: var(--light); }
+
+/* Something solid that lies in front of the scene, for work that needs room and calm. */
+.k-solid { background: var(--dusk); color: var(--light); border-radius: var(--round-2); box-shadow: var(--shadow-far); }
+
+.k-ui { font: 450 var(--text-m)/1.4 var(--font); font-stretch: 100%; font-variant-numeric: tabular-nums; color: var(--light); -webkit-font-smoothing: antialiased; }
+.k-ui :is(button, input, textarea, select) { font: inherit; font-stretch: inherit; color: inherit; letter-spacing: inherit; }
+.k-ui :is(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
+.k-title { font-size: var(--text-xl); font-weight: 560; font-stretch: 112%; line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
+.k-heading { font-size: var(--text-l); font-weight: 580; font-stretch: 106%; line-height: 1.2; letter-spacing: -.012em; }
+.k-small { font-size: var(--text-s); line-height: 1.35; color: var(--light-2); }
+
+/* Two rings, dark and light, so that the keyboard is visible on white panels and on black ones. */
+.k-ui :focus-visible { outline: 2px solid var(--light); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); border-radius: var(--round); }
+.k-icon { display: block; flex: none; }
+
+/* How far something has got: a thin line of light, the same everywhere. */
+progress { display: block; width: 220px; height: 3px; border: 0; appearance: none; background: var(--hairline); }
+progress::-webkit-progress-bar { background: var(--hairline); }
+progress::-webkit-progress-value { background: var(--light); transition: inline-size var(--move) var(--settle); }
+progress::-moz-progress-bar { background: var(--light); }
+/* For screen readers only. */
+.k-unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,45 @@
+{
+  "variants": {
+    "intellijel/mixup": {"panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334","onWell":"#f4f3ee","red":"#c22b3c","dim":"#7c1a20"}
+  },
+  "maker": "Intellijel",
+  "title": {"text":"Mixup","at":[20.7,3.05],"cap":3.6,"length":13,"weight":730},
+  "sign": {"at":[20.4,125.3],"cap":2.6},
+  "parts": [
+    {"match":"level*","label":"LEVEL *","gap":1.55,"labelCap":2.05,"labelLength":10.6},
+    {"match":"mute*","unnamed":true},
+    {"match":"jack:in1","label":"IN 1","gap":1,"labelCap":1.95,"labelLength":4.7},
+    {"match":"jack:in2","label":"IN 2","gap":1,"labelCap":1.95,"labelLength":5},
+    {"match":"jack:in3L","label":"IN 3L","gap":1,"labelCap":1.95,"labelLength":6.8},
+    {"match":"jack:in3R","label":"IN 3R","gap":1,"labelCap":1.95,"labelLength":7},
+    {"match":"jack:in4L","label":"IN 4L","gap":1,"labelCap":1.95,"labelLength":7},
+    {"match":"jack:in4R","label":"IN 4R","gap":1,"labelCap":1.95,"labelLength":7.2},
+    {"match":"jack:mixL","label":"MIX L","gap":0.8,"labelCap":2.1,"labelLength":7.4,"labelColor":"$onWell"},
+    {"match":"jack:mixR","label":"MIX R","gap":0.8,"labelCap":2.1,"labelLength":8,"labelColor":"$onWell"}
+  ],
+  "leds": [
+    {"x":14.9,"y":113.2,"d":2.7,"color":"$dim"}
+  ],
+  "print": [
+    {"line":[[7.6,15.1],[12.8,15.1]],"weight":0.6},
+    {"box":[3.6,7.6,3.6,3.6],"fill":"$well","radius":0.5},
+    {"line":[[5.4,8.399999999999999],[5.4,10.399999999999999]],"color":"$onWell","weight":0.45},
+    {"box":[3.6,19.3,3.6,3.6],"fill":"$well","radius":0.5},
+    {"ring":[5.4,21.1],"r":0.85,"color":"$onWell","weight":0.45},
+    {"line":[[7.6,36.15],[12.8,36.15]],"weight":0.6},
+    {"box":[3.6,28.65,3.6,3.6],"fill":"$well","radius":0.5},
+    {"line":[[5.4,29.45],[5.4,31.45]],"color":"$onWell","weight":0.45},
+    {"box":[3.6,40.35,3.6,3.6],"fill":"$well","radius":0.5},
+    {"ring":[5.4,42.15],"r":0.85,"color":"$onWell","weight":0.45},
+    {"line":[[7.6,57.05],[12.8,57.05]],"weight":0.6},
+    {"box":[3.6,49.55,3.6,3.6],"fill":"$well","radius":0.5},
+    {"line":[[5.4,50.349999999999994],[5.4,52.349999999999994]],"color":"$onWell","weight":0.45},
+    {"box":[3.6,61.25,3.6,3.6],"fill":"$well","radius":0.5},
+    {"ring":[5.4,63.05],"r":0.85,"color":"$onWell","weight":0.45},
+    {"line":[[11.6,87.1],[17.9,87.1]],"arrow":"end","head":1.7},
+    {"line":[[11.6,100.15],[17.9,100.15]],"arrow":"end","head":1.7},
+    {"box":[2.8,108.9,10,11.8],"fill":"$red","radius":0.6},
+    {"box":[17,108.9,10,11.8],"fill":"$red","radius":0.6}
+  ],
+  "type": {"all":{"weight":700}}
+}

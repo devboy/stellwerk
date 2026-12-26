@@ -1,0 +1,32 @@
+{
+  "id": "generic/stereo-monitor",
+  "manufacturer": "Generic",
+  "model": "External stereo monitor",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 80,
+  "description": "Stands for the monitors outside the rack, so that a patch can say where its sound goes; it takes no room in the case.",
+  "ports": [
+    {
+      "id": "inputL",
+      "label": "Monitor input L",
+      "xMm": 10,
+      "yMm": 48,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 6.5
+    },
+    {
+      "id": "inputR",
+      "label": "Monitor input R",
+      "xMm": 30,
+      "yMm": 48,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 6.5
+    }
+  ],
+  "controls": [],
+  "sources": [],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

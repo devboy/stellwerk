@@ -1,0 +1,172 @@
+{
+  "id": "happy-nerding/dual-xfade",
+  "manufacturer": "Happy Nerding",
+  "model": "Dual XFade",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two voltage-controlled crossfaders for audio or CV, usable as VCAs, panner or stereo dry/wet control, with CV attenuverters and optional input boost.",
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/happy-nerding-dual-xfade",
+    "label": "Dealer page, power: U 3 HP 4 Depth 35 +12V 55 –12V 55"
+  },
+  "ports": [
+    {
+      "id": "a1In",
+      "label": "Section 1 A input",
+      "xMm": 5.038,
+      "yMm": 61.793,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b1In",
+      "label": "Section 1 B input",
+      "xMm": 15.24,
+      "yMm": 61.877,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1In",
+      "label": "Section 1 CV input",
+      "xMm": 5.163,
+      "yMm": 74.035,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "Section 1 output",
+      "xMm": 15.282,
+      "yMm": 73.952,
+      "direction": "out",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "a2In",
+      "label": "Section 2 A input",
+      "xMm": 5.038,
+      "yMm": 98.269,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "b2In",
+      "label": "Section 2 B input",
+      "xMm": 15.282,
+      "yMm": 98.394,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2In",
+      "label": "Section 2 CV input",
+      "xMm": 5.205,
+      "yMm": 110.428,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "Section 2 output",
+      "xMm": 15.282,
+      "yMm": 110.428,
+      "direction": "out",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "manual1",
+      "label": "Section 1 A/B crossfade (inner ring)",
+      "xMm": 10.2,
+      "yMm": 18.7,
+      "kind": "knob",
+      "diameterMm": 10.07,
+      "color": "#141216",
+      "bodyColor": "#141216",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "manual2",
+      "label": "Section 2 A/B crossfade (inner ring)",
+      "xMm": 10.2,
+      "yMm": 42.2,
+      "kind": "knob",
+      "diameterMm": 10.07,
+      "color": "#141216",
+      "bodyColor": "#141216",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "link",
+      "label": "Control link",
+      "xMm": 10.077,
+      "yMm": 84.945,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Independent",
+        "Linked"
+      ],
+      "diameterMm": 3.8,
+      "travelMm": 8.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "cv1Amount",
+      "label": "Section 1 outer CV attenuverter",
+      "xMm": 10.2,
+      "yMm": 18.7,
+      "kind": "knob",
+      "diameterMm": 15.78,
+      "color": "#141216",
+      "bodyColor": "#141216",
+      "grip": "fluted",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2Amount",
+      "label": "Section 2 outer CV attenuverter",
+      "xMm": 10.2,
+      "yMm": 42.2,
+      "kind": "knob",
+      "diameterMm": 15.78,
+      "color": "#141216",
+      "bodyColor": "#141216",
+      "grip": "fluted",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/dual-xfade/",
+      "label": "Happy Nerding manufacturer description and signal normalizations"
+    },
+    {
+      "url": "https://schneidersladen.de/en/happy-nerding-dual-xfade",
+      "label": "Dealer page, power: U 3 HP 4 Depth 35 +12V 55 –12V 55"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

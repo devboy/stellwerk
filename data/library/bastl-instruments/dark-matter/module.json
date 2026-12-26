@@ -1,0 +1,368 @@
+{
+  "id": "bastl-instruments/dark-matter",
+  "manufacturer": "Bastl Instruments",
+  "model": "Dark Matter",
+  "variant": "",
+  "hp": 13,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Feedback processor with a preamp VCA, envelope follower, bass and treble tone control and a voltage-controlled feedback path for distortion.",
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/dark-matter",
+    "label": "Maker page, power: current consumption +12V: < 75mA; -12V: <75 mA"
+  },
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 7,
+      "yMm": 14.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "dynamics",
+      "label": "DYNAMICS",
+      "xMm": 19.93,
+      "yMm": 14.01,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "xfade",
+      "label": "X-FADE",
+      "xMm": 32.86,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "fbkOut",
+      "label": "FBK OUT",
+      "xMm": 45.7,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "fbkIn",
+      "label": "FBK IN",
+      "xMm": 58.63,
+      "yMm": 14.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE CV",
+      "xMm": 7,
+      "yMm": 25.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "bassCv",
+      "label": "BASS BOOST CV",
+      "xMm": 19.93,
+      "yMm": 25.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "xfadeCv",
+      "label": "X-FADE CV",
+      "xMm": 32.86,
+      "yMm": 25.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "trebCv",
+      "label": "TREB BOOST CV",
+      "xMm": 45.7,
+      "yMm": 25.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "fbkCv",
+      "label": "FBK CV",
+      "xMm": 58.88,
+      "yMm": 25.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "bassBoost",
+      "label": "BASS Boost",
+      "xMm": 21,
+      "yMm": 39.58,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "trebBoost",
+      "label": "TREB Boost",
+      "xMm": 44.71,
+      "yMm": 39.58,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "dynSource",
+      "label": "DRY / DRIVE",
+      "xMm": 7.49,
+      "yMm": 38.52,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LOW PASS",
+        "ALL"
+      ],
+      "default": "ALL",
+      "diameterMm": 2.6,
+      "travelMm": 6,
+      "axis": "horizontal",
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 7.49,
+      "yMm": 44.99,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "SNAPPY",
+        "SLUGGISH"
+      ],
+      "default": "SLUGGISH",
+      "diameterMm": 2.6,
+      "travelMm": 6,
+      "axis": "horizontal",
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "polarity",
+      "label": "OUT POLARITY",
+      "xMm": 58.38,
+      "yMm": 38.52,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "travelMm": 6,
+      "axis": "horizontal",
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "cvControl",
+      "label": "CV CONTROL",
+      "xMm": 58.38,
+      "yMm": 44.99,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OUT",
+        "IN"
+      ],
+      "default": "OUT",
+      "diameterMm": 2.6,
+      "travelMm": 6,
+      "axis": "horizontal",
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "driveCvAmt",
+      "label": "DRIVE CV Amount",
+      "xMm": 9.06,
+      "yMm": 56.87,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "xfadeCvAmt",
+      "label": "X-FADE CV Amount",
+      "xMm": 32.77,
+      "yMm": 56.63,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "fbkCvAmt",
+      "label": "FBK CV Amount",
+      "xMm": 56.57,
+      "yMm": 56.46,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 9.88,
+      "yMm": 87.85,
+      "kind": "fader",
+      "default": 7.3,
+      "diameterMm": 2,
+      "travelMm": 36,
+      "capWidthMm": 8.6,
+      "capLengthMm": 6,
+      "color": "#17181a"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "xMm": 25.36,
+      "yMm": 87.85,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 2,
+      "travelMm": 36,
+      "capWidthMm": 8.6,
+      "capLengthMm": 6,
+      "color": "#17181a"
+    },
+    {
+      "id": "treb",
+      "label": "TREB",
+      "xMm": 40.68,
+      "yMm": 87.85,
+      "kind": "fader",
+      "default": 9.8,
+      "diameterMm": 2,
+      "travelMm": 36,
+      "capWidthMm": 8.6,
+      "capLengthMm": 6,
+      "color": "#17181a"
+    },
+    {
+      "id": "fbk",
+      "label": "FBK",
+      "xMm": 56.16,
+      "yMm": 87.85,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2,
+      "travelMm": 36,
+      "capWidthMm": 8.6,
+      "capLengthMm": 6,
+      "color": "#17181a"
+    },
+    {
+      "id": "xfader",
+      "label": "X-FADE",
+      "xMm": 33.1,
+      "yMm": 115.72,
+      "kind": "fader",
+      "default": 3,
+      "diameterMm": 2,
+      "travelMm": 36,
+      "axis": "horizontal",
+      "capWidthMm": 5.4,
+      "capLengthMm": 9,
+      "color": "#17181a"
+    },
+    {
+      "id": "source",
+      "label": "DRIVE / INPUT / DRY",
+      "xMm": 6.26,
+      "yMm": 115.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "DRY",
+        "INPUT",
+        "DRIVE"
+      ],
+      "default": "DRIVE",
+      "diameterMm": 2.8,
+      "travelMm": 6.5,
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "hyper",
+      "label": "HYPER DRIVE / TONE",
+      "xMm": 59.78,
+      "yMm": 115.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "TONE",
+        "HYPER DRIVE"
+      ],
+      "default": "TONE",
+      "diameterMm": 2.8,
+      "travelMm": 6.5,
+      "color": "#17181a",
+      "capWidthMm": 3,
+      "capLengthMm": 3.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/dark-matter",
+      "label": "Maker product page: identity, HP, front photo"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-dark-matter.pdf",
+      "label": "Maker manual: names, directions, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

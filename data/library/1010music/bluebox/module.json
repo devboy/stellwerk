@@ -1,0 +1,509 @@
+{
+  "id": "1010music/bluebox",
+  "manufacturer": "1010music",
+  "model": "bluebox Eurorack Edition",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 25.4,
+  "description": "Digital mixer and multitrack recorder with twelve mono inputs, effects and a touch screen, saving tracks to microSD. Needs a +5 V supply.",
+  "power": {
+    "plus12Ma": 320,
+    "minus12Ma": 82,
+    "plus5Ma": 850
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/bluebox-eurorack",
+    "label": "Maker page, power: Uses 500-850mA at +5V (depending on screen brightness), 320 mA at +12V, and 82mA at -12V"
+  },
+  "ports": [
+    {
+      "id": "input-1",
+      "label": "Input 1",
+      "xMm": 8.65,
+      "yMm": 17.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-2",
+      "label": "Input 2",
+      "xMm": 21.38,
+      "yMm": 17.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-3",
+      "label": "Input 3",
+      "xMm": 8.55,
+      "yMm": 28.47,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-4",
+      "label": "Input 4",
+      "xMm": 21.48,
+      "yMm": 28.47,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-5",
+      "label": "Input 5",
+      "xMm": 8.55,
+      "yMm": 39.94,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-6",
+      "label": "Input 6",
+      "xMm": 21.48,
+      "yMm": 39.94,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-7",
+      "label": "Input 7",
+      "xMm": 8.65,
+      "yMm": 51.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-8",
+      "label": "Input 8",
+      "xMm": 21.57,
+      "yMm": 51.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-9",
+      "label": "Input 9",
+      "xMm": 8.45,
+      "yMm": 62.97,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-10",
+      "label": "Input 10",
+      "xMm": 21.38,
+      "yMm": 62.97,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-11",
+      "label": "Input 11",
+      "xMm": 8.36,
+      "yMm": 74.44,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input-12",
+      "label": "Input 12",
+      "xMm": 21.38,
+      "yMm": 74.53,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-1",
+      "label": "Out 1",
+      "xMm": 8.36,
+      "yMm": 90.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-2",
+      "label": "Out 2",
+      "xMm": 21.67,
+      "yMm": 90.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-3",
+      "label": "Out 3",
+      "xMm": 8.26,
+      "yMm": 102.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-4",
+      "label": "Out 4",
+      "xMm": 21.38,
+      "yMm": 101.94,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "phones",
+      "label": "Phones",
+      "xMm": 8.16,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 21.28,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-1",
+      "label": "CV In 1",
+      "xMm": 37.22,
+      "yMm": 90.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-2",
+      "label": "CV In 2",
+      "xMm": 50.05,
+      "yMm": 90.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-3",
+      "label": "CV In 3",
+      "xMm": 36.93,
+      "yMm": 102.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-4",
+      "label": "CV In 4",
+      "xMm": 50.05,
+      "yMm": 102.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-5",
+      "label": "CV In 5",
+      "xMm": 36.93,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv-in-6",
+      "label": "CV In 6",
+      "xMm": 49.95,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midi-in",
+      "label": "MIDI In",
+      "xMm": 131.38,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midi-out",
+      "label": "MIDI Out",
+      "xMm": 144.6,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 38,
+      "yMm": 16.71,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "color": "#22232f",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 142.36,
+      "yMm": 16.71,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "color": "#22232f",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "top-left-knob",
+      "label": "Top left knob",
+      "xMm": 38.48,
+      "yMm": 36.54,
+      "kind": "knob",
+      "diameterMm": 17,
+      "color": "#2e3040",
+      "bodyColor": "#22232f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-left-knob",
+      "label": "Bottom left knob",
+      "xMm": 38.09,
+      "yMm": 59.76,
+      "kind": "knob",
+      "diameterMm": 17,
+      "color": "#2e3040",
+      "bodyColor": "#22232f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "top-right-knob",
+      "label": "Top right knob",
+      "xMm": 142.85,
+      "yMm": 36.64,
+      "kind": "knob",
+      "diameterMm": 17,
+      "color": "#2e3040",
+      "bodyColor": "#22232f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-right-knob",
+      "label": "Bottom right knob",
+      "xMm": 142.85,
+      "yMm": 59.38,
+      "kind": "knob",
+      "diameterMm": 17,
+      "color": "#2e3040",
+      "bodyColor": "#22232f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "mixer",
+      "label": "MIXER",
+      "xMm": 66.76,
+      "yMm": 82.21,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "track",
+      "label": "TRACK",
+      "xMm": 82.21,
+      "yMm": 82.21,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "main",
+      "label": "MAIN",
+      "xMm": 97.66,
+      "yMm": 82.21,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "eq",
+      "label": "EQ",
+      "xMm": 113.11,
+      "yMm": 82.21,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 66.76,
+      "yMm": 94.75,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 82.21,
+      "yMm": 94.75,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "proj",
+      "label": "PROJ",
+      "xMm": 97.66,
+      "yMm": 94.75,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "tools",
+      "label": "TOOLS",
+      "xMm": 113.11,
+      "yMm": 94.75,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.2,
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 10.2
+      },
+      "color": "#eeecf0",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 69.29,
+      "yMm": 109.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 12.8,
+      "keycap": {
+        "widthMm": 18.3,
+        "heightMm": 12.8
+      },
+      "color": "#17171c",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "stop",
+      "label": "STOP",
+      "xMm": 89.79,
+      "yMm": 109.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 12.8,
+      "keycap": {
+        "widthMm": 18.3,
+        "heightMm": 12.8
+      },
+      "color": "#17171c",
+      "bezel": "#17171c"
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 110.49,
+      "yMm": 109.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 12.8,
+      "keycap": {
+        "widthMm": 18.3,
+        "heightMm": 12.8
+      },
+      "color": "#17171c",
+      "bezel": "#17171c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/bluebox-eurorack",
+      "label": "Product page: HP, depth, inputs and outputs, front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2023/10/bluebox-eurorack-edition-user-manual-2023-10-05.pdf",
+      "label": "User manual: connections and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 53.25,
+      "y": 11.66,
+      "width": 73.08,
+      "height": 55.59
+    }
+  ]
+}

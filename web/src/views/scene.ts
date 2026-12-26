@@ -1,0 +1,136 @@
+import type { ReactNode, Ref } from 'react';
+import type { CableInHand, CableSide } from '../model/cableInHand.ts';
+import type { RackMark } from '../model/marks.ts';
+import type { StageLight } from '../design/scene.ts';
+import type { FollowsModule } from './focus/followModule.ts';
+import type { Aim, DropPlan, ModulesInHand, Point, RowStretch } from '../model/moduleInHand.ts';
+import type { RackHandlers, RackTarget } from './rackGesture.ts';
+import type { Endpoint, Instance, Project } from '../generated/contracts';
+import type { RowReport } from '../casing/places.ts';
+
+export type ScenePresentation = {
+  faceplateOpacity: number;
+  /** Which cables are drawn: all of them, those of what is selected, or none. */
+  cables: CablesShown;
+};
+export type CablesShown = 'all' | 'selected' | 'none';
+
+/** A jack or a control that is selected on its module. */
+export type ModulePart = { instanceId: string; kind: 'port' | 'control'; id: string };
+
+/** Asks a view to move its camera. A new serial asks again. */
+export type CameraRequest = { serial: number } & (
+  | {
+      to:
+        | 'rack'
+        | 'front'
+        | 'side'
+        | 'studio'
+        | 'closer'
+        | 'further'
+        | 'left'
+        | 'right'
+        | 'up'
+        | 'down'
+        | 'holder'
+        | 'actual';
+    }
+  | { to: 'modules'; instanceIds: readonly string[] }
+  /** Makes sure that this stretch of a row can be seen; does nothing if it can already. */
+  | { to: 'stretch'; rowId: string; xHp: number; hp: number }
+);
+
+/** What is under the pointer, and where on the module that is. */
+export type Pointed = {
+  target: RackTarget;
+  /** Where the pointer would hold this module, whatever hangs in front of it, or null beside it. */ gripOn(
+    instanceId: string,
+  ): Point | null;
+};
+
+/** A box being drawn around modules, in client pixels, and the modules in it. */
+export type SelectionBox = {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  ids: readonly string[];
+  done: boolean;
+};
+
+/** What a search lists, best first, which of it is chosen, and what the picture can ask of it. Modules from the library are in no project. */
+export type FoundModules = {
+  instances: readonly Instance[];
+  chosen: number;
+  /** Marks another one, by its place in the list. */
+  choose(index: number): void;
+  /** Puts one into the hand. */
+  take(index: number): void;
+  close(): void;
+};
+
+/** What both views show. */
+export type SceneState = {
+  /** With whatever is in the user's hand already in it. */
+  project: Project;
+  selectedInstanceId: string | null;
+  selectedIds: ReadonlySet<string>;
+  part: ModulePart | null;
+  selectedCableId: string | null;
+  /** All selected cables; `selectedCableId` is set only while there is one. */
+  selectedCableIds: ReadonlySet<string>;
+  /** The cable the small menu belongs to: the selected one, or the one just plugged in. */
+  menuCableId: string | null;
+  /** The cables that stand out while the others are dimmed; null while none are dimmed. */
+  highlightedCables: ReadonlySet<string> | null;
+  /** What more there is to say about a cable that is pointed at. */
+  cableFact?: (cableId: string) => string | undefined;
+  cableInHand: CableInHand | null;
+  /** Set in case mode: the views say with it where the upright rows are, for the handles on the case. */
+  reportCase: RowReport | null;
+  /** Counts the clicks with this cable that hit no jack. */
+  missedJack: number;
+  modulesInHand: ModulesInHand | null;
+  drop: DropPlan | null;
+  /** What stands out in a project that is only being looked at. */
+  marks: readonly RackMark[];
+  /** The modules and jacks in the light; null while everything is. */
+  lit: StageLight | null;
+  /** What a search has found, to stand in front of the rack. */
+  found: FoundModules | null;
+  /** Free stretches the modules in hand would fit into. */
+  fitting: readonly RowStretch[];
+  presentation: ScenePresentation;
+  /** Lets things swing, slide and light up. The user's own choice, whatever the system prefers. */
+  animations: boolean;
+  /** The module the camera stays with while everything else steps back. */
+  focusedId: string | null;
+  cameraRequest?: CameraRequest;
+  /** Whether a plug comes out when it is dragged. */
+  pullsPlugs: boolean;
+};
+
+/** What both views ask for. */
+export interface SceneActions extends RackHandlers {
+  /** A double-click on the body of the case. */
+  onOpenCase(): void;
+  onAim(aim: Aim): void;
+  onPoint(pointed: Pointed | null): void;
+  onBox(box: SelectionBox | null): void;
+  onFocus(instanceId: string): void;
+  /** A drag that began on a module or plug moves the camera and not the thing. */
+  onDragInstead(at: { x: number; y: number }): void;
+  onTakeModules(leader: string, grip: Point | null): void;
+  /** Plugs a new cable in here and takes its other end in hand. */
+  onTakeCable(from: Endpoint): void;
+  /** Pulls out one end of a cable; the other end stays. */
+  onPullPlug(cableId: string, side: CableSide): void;
+}
+
+/** What belongs beside a cable or around a module; the views only keep it in its place. */
+export type SceneSlots = {
+  cableMenu: ReactNode;
+  focusSheet: ((place: Ref<FollowsModule>) => ReactNode) | null;
+};
+
+export type SceneProps = SceneState & SceneActions & SceneSlots;

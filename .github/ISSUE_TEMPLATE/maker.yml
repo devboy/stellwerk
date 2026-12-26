@@ -1,0 +1,23 @@
+name: For makers
+description: You make a module shown here and want it changed, removed or shown with your picture
+labels: [maker]
+body:
+  - type: input
+    attributes:
+      label: Maker and models
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Request
+      options: [Use our own picture, Correct something, Remove something]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Details
+      description: For a picture, say where it can be downloaded and that it may be shown and redistributed with Stellwerk, or under which licence.
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: How we can see that you speak for the maker
+      placeholder: A page on your own site, or an address there
+    validations: { required: true }

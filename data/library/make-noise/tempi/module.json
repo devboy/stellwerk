@@ -1,0 +1,212 @@
+{
+  "id": "make-noise/tempi",
+  "manufacturer": "Make Noise",
+  "model": "Tempi",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Six-channel master clock that divides and multiplies a tapped or external tempo, shifts each output in time and stores the settings.",
+  "power": {
+    "plus12Ma": 46,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/tempi/tempi-manual.pdf",
+    "label": "Maker manual, power: requiring 46mA of +12VDC and 0mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "ch1",
+      "label": "Ch 1 Out",
+      "xMm": 6.82,
+      "yMm": 14.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch2",
+      "label": "Ch 2 Out",
+      "xMm": 25.4,
+      "yMm": 14.31,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch3",
+      "label": "Ch 3 Out",
+      "xMm": 43.17,
+      "yMm": 14.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch4",
+      "label": "Ch 4 Out",
+      "xMm": 6.76,
+      "yMm": 26.96,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch5",
+      "label": "Ch 5 Out",
+      "xMm": 25.02,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "ch6",
+      "label": "Ch 6 Out",
+      "xMm": 43.1,
+      "yMm": 27.15,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "selectGate",
+      "label": "Select Gate",
+      "xMm": 6.49,
+      "yMm": 48.29,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "selectCv",
+      "label": "Select CV",
+      "xMm": 6.49,
+      "yMm": 59.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "xMm": 43.75,
+      "yMm": 51.56,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "tempo",
+      "label": "Tempo",
+      "xMm": 6.47,
+      "yMm": 70.69,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "state",
+      "label": "State Select CV",
+      "xMm": 25.25,
+      "yMm": 59.43,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 10,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "pgmA",
+      "label": "PGM A",
+      "xMm": 16.64,
+      "yMm": 83.17,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#f4f5ff"
+    },
+    {
+      "id": "pgmB",
+      "label": "PGM B",
+      "xMm": 33.91,
+      "yMm": 83.17,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#8a8250"
+    },
+    {
+      "id": "chButton1",
+      "label": "Ch 1",
+      "xMm": 8.98,
+      "yMm": 95.71,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#d8e4ff"
+    },
+    {
+      "id": "chButton2",
+      "label": "Ch 2",
+      "xMm": 25.25,
+      "yMm": 95.71,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#ffc4dc"
+    },
+    {
+      "id": "chButton3",
+      "label": "Ch 3",
+      "xMm": 41.53,
+      "yMm": 95.71,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#d8e4ff"
+    },
+    {
+      "id": "chButton4",
+      "label": "Ch 4",
+      "xMm": 8.98,
+      "yMm": 111.3,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#ffc4dc"
+    },
+    {
+      "id": "chButton5",
+      "label": "Ch 5",
+      "xMm": 25.25,
+      "yMm": 111.3,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#d8e4ff"
+    },
+    {
+      "id": "chButton6",
+      "label": "Ch 6",
+      "xMm": 41.46,
+      "yMm": 111.24,
+      "kind": "button",
+      "diameterMm": 9.8,
+      "color": "#ffc4dc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/tempi/",
+      "label": "Maker product page: identity, current generation, HP, depth"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/tempi/tempi-manual.pdf",
+      "label": "Maker manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

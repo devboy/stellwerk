@@ -1,0 +1,242 @@
+{
+  "id": "erica-synths/sample-drum",
+  "manufacturer": "Erica Synths",
+  "model": "Sample Drum",
+  "variant": "OLED screen",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two-channel sampler that records, slices and plays sounds from an SD card, with 1V/octave pitch tracking, envelopes, effects, CV inputs and a screen.",
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1399/file_id/289/",
+    "label": "Maker manual, power: Power consumption 65mA@+12V, 2mA@-12V"
+  },
+  "ports": [
+    {
+      "id": "trigA",
+      "label": "TRIG A",
+      "xMm": 8.8,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv1A",
+      "label": "CV1 A",
+      "xMm": 22.1,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv2A",
+      "label": "CV2 A",
+      "xMm": 35.25,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv3A",
+      "label": "CV3 A",
+      "xMm": 48.7,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 62,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "trigB",
+      "label": "TRIG B",
+      "xMm": 8.9,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv1B",
+      "label": "CV1 B",
+      "xMm": 21.9,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv2B",
+      "label": "CV2 B",
+      "xMm": 35.5,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cv3B",
+      "label": "CV3 B",
+      "xMm": 48.2,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 61.7,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "trg1",
+      "label": "TRG1 PLAY",
+      "xMm": 6.97,
+      "yMm": 23.2,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#cfccbf"
+    },
+    {
+      "id": "trg2",
+      "label": "TRG2 SHIFT",
+      "xMm": 6.97,
+      "yMm": 37.7,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "color": "#cfccbf"
+    },
+    {
+      "id": "ab",
+      "label": "A/B",
+      "xMm": 65.6,
+      "yMm": 37.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DOWN",
+        "UP"
+      ],
+      "default": "UP",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "encA",
+      "label": "A/DATA",
+      "xMm": 12.05,
+      "yMm": 52.45,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encB",
+      "label": "B",
+      "xMm": 35.5,
+      "yMm": 52.25,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encC",
+      "label": "C",
+      "xMm": 59.2,
+      "yMm": 52.45,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encD",
+      "label": "D/BACK",
+      "xMm": 12,
+      "yMm": 75.4,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encE",
+      "label": "E",
+      "xMm": 35.55,
+      "yMm": 75.55,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encF",
+      "label": "F",
+      "xMm": 59.35,
+      "yMm": 75.55,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#989a9e",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/sample-drum-427/",
+      "label": "Erica Synths product page: name, width, depth, panel photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1399/file_id/289/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 16.4,
+      "y": 17,
+      "width": 37.9,
+      "height": 19.4
+    }
+  ]
+}

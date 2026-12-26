@@ -1,0 +1,7 @@
+# Written by cmd/contractgen
+web/src/generated/
+
+# Build output and what comes from elsewhere
+build/
+web/dist/
+web/public/

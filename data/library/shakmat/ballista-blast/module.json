@@ -1,0 +1,376 @@
+{
+  "id": "shakmat/ballista-blast",
+  "manufacturer": "Shakmat",
+  "model": "Ballista Blast",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Synth voice with digital subtractive, wavetable and FM oscillator engines, analog filters, VCA, envelope, random modulation and storable presets.",
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/bb/Ballista_Blast-User_Manual_1.0.pdf",
+    "label": "Maker manual, power: Current draw 135 mA @ +12v 45 mA @ -12v"
+  },
+  "ports": [
+    {
+      "id": "fm-am",
+      "label": "FM/AM",
+      "xMm": 5.38,
+      "yMm": 97.44,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "velocity-cv",
+      "label": "VLCT",
+      "xMm": 15.31,
+      "yMm": 97.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "harmonics-cv",
+      "label": "HRMNCS",
+      "xMm": 25.31,
+      "yMm": 97.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "emphasis-cv",
+      "label": "EMPHAS",
+      "xMm": 35.38,
+      "yMm": 97.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "attack-cv",
+      "label": "ATTACK",
+      "xMm": 45.44,
+      "yMm": 97.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "preset-cv",
+      "label": "PRESET",
+      "xMm": 55.38,
+      "yMm": 97.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "v-oct",
+      "label": "V/OCT",
+      "xMm": 5.31,
+      "yMm": 109.62,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 15.38,
+      "yMm": 109.69,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "param-cv",
+      "label": "PARAM",
+      "xMm": 25.44,
+      "yMm": 109.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "depth-cv",
+      "label": "DEPTH",
+      "xMm": 35.38,
+      "yMm": 109.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "decay-cv",
+      "label": "DECAY",
+      "xMm": 45.5,
+      "yMm": 109.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 55.44,
+      "yMm": 109.56,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "harmonics",
+      "label": "HARMONICS",
+      "xMm": 11,
+      "yMm": 15.5,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 49.9,
+      "yMm": 15.5,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "emphasis",
+      "label": "EMPHASIS",
+      "xMm": 30.5,
+      "yMm": 36.4,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "parameter",
+      "label": "PARAMETER",
+      "xMm": 30.5,
+      "yMm": 62,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 11,
+      "yMm": 81.7,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 49.9,
+      "yMm": 81.7,
+      "kind": "knob",
+      "diameterMm": 13.48,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 49.9,
+      "yMm": 50.4,
+      "kind": "knob",
+      "diameterMm": 6.14,
+      "color": "#161618",
+      "bodyColor": "#3b3c40",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#fbfbf9"
+    },
+    {
+      "id": "lock",
+      "label": "LOCK",
+      "xMm": 25.5,
+      "yMm": 76.81,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "alt",
+      "label": "ALT",
+      "xMm": 35.19,
+      "yMm": 76.81,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 25.12,
+      "yMm": 86.06,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 35.31,
+      "yMm": 86.12,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIG",
+      "xMm": 30.12,
+      "yMm": 13.06,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "randomizer",
+      "label": "RNDM",
+      "xMm": 25.12,
+      "yMm": 21.12,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "velocity-menu",
+      "label": "VLCT",
+      "xMm": 35.25,
+      "yMm": 21.12,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "osc-menu",
+      "label": "OSC",
+      "xMm": 10.94,
+      "yMm": 58.62,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "analog-menu",
+      "label": "ANLG",
+      "xMm": 5.88,
+      "yMm": 66.12,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "mod-menu",
+      "label": "MOD",
+      "xMm": 16.19,
+      "yMm": 66.12,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#d6d7d9"
+    },
+    {
+      "id": "left-upper",
+      "label": "Menu left",
+      "xMm": 6.8,
+      "yMm": 31.5,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "right-upper",
+      "label": "Menu right",
+      "xMm": 15.6,
+      "yMm": 31.5,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "left-lower",
+      "label": "Value left",
+      "xMm": 6.94,
+      "yMm": 52.31,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "right-lower",
+      "label": "Value right",
+      "xMm": 15.44,
+      "yMm": 52.25,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    },
+    {
+      "id": "envelopeDestination",
+      "label": "Envelope destination",
+      "xMm": 55.44,
+      "yMm": 35.94,
+      "kind": "button",
+      "diameterMm": 5.29,
+      "color": "#161618"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/ballista-blast/",
+      "label": "Shakmat manufacturer product page and front-panel image"
+    },
+    {
+      "url": "https://shakmat.com/doc/bb/Ballista_Blast-User_Manual_1.0.pdf",
+      "label": "Shakmat Ballista Blast manufacturer manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 4.4,
+      "y": 37.8,
+      "width": 13.1,
+      "height": 7.5
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"io/fs"
+	"maps"
+	"slices"
+	"time"
+
+	"github.com/devboy/stellwerk/internal/archive"
+	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/planning"
+	"github.com/devboy/stellwerk/internal/project"
+)
+
+func (a App) SaveEverything(context.Context, contract.None) (contract.File, error) {
+	if a.ports.Versions == nil || a.ports.Pictures == nil {
+		return contract.File{}, unsupported(noVersions)
+	}
+	all, err := a.ports.Versions.Everything()
+	if err != nil {
+		return contract.File{}, classifyPlanning(err)
+	}
+	pictures := map[string][]byte{}
+	for _, p := range racksOf(&all) {
+		for _, path := range picturesOf(p.Definitions) {
+			if _, have := pictures[path]; have {
+				continue
+			}
+			data, err := a.ports.Pictures.Read(path)
+			// A picture that comes with the app, or is lost already, is not the user's to carry.
+			if errors.Is(err, fs.ErrNotExist) {
+				continue
+			}
+			if err != nil {
+				return contract.File{}, classify(err)
+			}
+			pictures[path] = data
+		}
+	}
+	now := time.Now()
+	data, err := archive.Write(archive.Archive{Everything: all, Pictures: pictures}, now)
+	if err != nil {
+		return contract.File{}, classify(err)
+	}
+	return contract.File{Name: "stellwerk-" + now.Format("2006-01-02") + ".zip", MediaType: "application/zip", Content: data}, nil
+}
+
+func (a App) OpenEverything(_ context.Context, q contract.ArchiveUpload) (contract.None, error) {
+	if a.ports.Versions == nil || a.ports.Pictures == nil {
+		return contract.None{}, unsupported(noVersions)
+	}
+	in, err := archive.Read(q.Archive)
+	if err != nil {
+		return contract.None{}, contract.Because(contract.Invalid, err)
+	}
+	moved := map[string]string{}
+	for _, path := range slices.Sorted(maps.Keys(in.Pictures)) {
+		// Pictures that are kept in another form than the uploads stay where the app has them.
+		kept, err := a.ports.Pictures.Restore(in.Pictures[path])
+		if err == nil {
+			moved[path] = kept
+		}
+	}
+	for id, p := range in.Racks {
+		p.Definitions = repictured(p.Definitions, moved)
+		in.Racks[id] = p
+	}
+	if in.Locked != nil {
+		in.Locked.Definitions = repictured(in.Locked.Definitions, moved)
+	}
+	if err := a.ports.Versions.ReplaceAll(in.Everything); err != nil {
+		return contract.None{}, classifyPlanning(err)
+	}
+	return contract.None{}, nil
+}
+
+func (a App) UndoOpening(context.Context, contract.None) (contract.None, error) {
+	if a.ports.Versions == nil {
+		return contract.None{}, unsupported(noVersions)
+	}
+	if err := a.ports.Versions.PutBack(); err != nil {
+		return contract.None{}, classifyPlanning(err)
+	}
+	return contract.None{}, nil
+}
+
+func racksOf(all *planning.Everything) []project.Project {
+	racks := slices.Collect(maps.Values(all.Racks))
+	if all.Locked != nil {
+		racks = append(racks, *all.Locked)
+	}
+	return racks
+}
+
+func faces(d project.Definition) []*project.Asset {
+	assets := []*project.Asset{d.PanelAsset}
+	for _, v := range d.Variants {
+		assets = append(assets, v.PanelAsset)
+	}
+	return slices.DeleteFunc(assets, func(a *project.Asset) bool { return a == nil || a.Path == "" })
+}
+
+func picturesOf(definitions []project.Definition) []string {
+	paths := []string{}
+	for _, d := range definitions {
+		for _, asset := range faces(d) {
+			paths = append(paths, asset.Path)
+		}
+	}
+	return paths
+}
+
+// repictured are the modules with their pictures under the names they are kept by now.
+func repictured(definitions []project.Definition, moved map[string]string) []project.Definition {
+	renamed := func(asset *project.Asset) *project.Asset {
+		if asset == nil || moved[asset.Path] == "" || moved[asset.Path] == asset.Path {
+			return asset
+		}
+		changed := *asset
+		changed.Path = moved[asset.Path]
+		return &changed
+	}
+	out := slices.Clone(definitions)
+	for i := range out {
+		out[i].PanelAsset = renamed(out[i].PanelAsset)
+		if len(out[i].Variants) > 0 {
+			out[i].Variants = slices.Clone(out[i].Variants)
+			for j := range out[i].Variants {
+				out[i].Variants[j].PanelAsset = renamed(out[i].Variants[j].PanelAsset)
+			}
+		}
+	}
+	return out
+}

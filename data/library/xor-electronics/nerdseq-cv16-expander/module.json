@@ -1,0 +1,363 @@
+{
+  "id": "xor-electronics/nerdseq-cv16-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ CV16 Expander",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "NerdSEQ expander giving sixteen further CV outputs plus routable envelope and LFO modulators; useless without that sequencer.",
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+    "label": "Maker manual, power: Power: ~75mA (+12V) ~35mA (-12V) 0mA (5V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 8.7,
+      "yMm": 15.65,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 8.7,
+      "yMm": 29.85,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 8.7,
+      "yMm": 43.8,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 8.7,
+      "yMm": 57.7,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 8.7,
+      "yMm": 71.7,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 8.7,
+      "yMm": 85.75,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 8.7,
+      "yMm": 99.75,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "xMm": 8.7,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv9",
+      "label": "CV 9",
+      "xMm": 22.2,
+      "yMm": 15.65,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv10",
+      "label": "CV 10",
+      "xMm": 22.2,
+      "yMm": 29.85,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv11",
+      "label": "CV 11",
+      "xMm": 22.2,
+      "yMm": 43.8,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv12",
+      "label": "CV 12",
+      "xMm": 22.2,
+      "yMm": 57.7,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv13",
+      "label": "CV 13",
+      "xMm": 22.2,
+      "yMm": 71.7,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv14",
+      "label": "CV 14",
+      "xMm": 22.2,
+      "yMm": 85.75,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv15",
+      "label": "CV 15",
+      "xMm": 22.2,
+      "yMm": 99.75,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    },
+    {
+      "id": "cv16",
+      "label": "CV 16",
+      "xMm": 22.2,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0-10 V or -5/+5 V",
+      "diameterMm": 8.87,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range1",
+      "label": "Range 1/9",
+      "xMm": 33.65,
+      "yMm": 15.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range2",
+      "label": "Range 2/10",
+      "xMm": 33.65,
+      "yMm": 30.05,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range3",
+      "label": "Range 3/11",
+      "xMm": 33.65,
+      "yMm": 44,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range4",
+      "label": "Range 4/12",
+      "xMm": 33.65,
+      "yMm": 57.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range5",
+      "label": "Range 5/13",
+      "xMm": 33.65,
+      "yMm": 71.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range6",
+      "label": "Range 6/14",
+      "xMm": 33.65,
+      "yMm": 85.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range7",
+      "label": "Range 7/15",
+      "xMm": 33.65,
+      "yMm": 99.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range8",
+      "label": "Range 8/16",
+      "xMm": 33.65,
+      "yMm": 114.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-5/+5 V",
+        "0-10 V"
+      ],
+      "default": "0-10 V",
+      "diameterMm": 4.26,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/cv16-expander/",
+      "label": "XOR product page: 8 HP, black/grey/mix panels, 16 CV outputs, ranges in pairs"
+    },
+    {
+      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+      "label": "NerdSEQ manual V3.03: CV16 outputs, offset selectors in pairs of 2, NSA ribbon connection"
+    },
+    {
+      "url": "https://shop.xor.eu/product/cv16-expander/",
+      "label": "XOR shop: Black, Grey and Grey/Black versions"
+    },
+    {
+      "url": "https://signalsounds.eu/xor-electronics-cv16-eurorack-expander-module-nerdseq-black",
+      "label": "Dealer page, depth: Depth: 24mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 3.2
+    },
+    {
+      "x": 33.05,
+      "y": 3.2
+    },
+    {
+      "x": 7.65,
+      "y": 125.3
+    },
+    {
+      "x": 33.05,
+      "y": 125.3
+    }
+  ],
+  "variants": [
+    {
+      "id": "grey-black",
+      "name": "Grey/Black"
+    }
+  ],
+  "defaultVariant": "grey-black"
+}

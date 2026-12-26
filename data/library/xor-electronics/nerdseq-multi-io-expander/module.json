@@ -1,0 +1,124 @@
+{
+  "id": "xor-electronics/nerdseq-multi-io-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ Multi-IO Expander",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "NerdSEQ expander adding TRS-A and USB MIDI, two I2C ports, an encoder and three extra buttons for entering notes and values.",
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+    "label": "Maker manual, power: Power: ~20mA (+12V) 0mA (-12V) 0mA (5V)"
+  },
+  "ports": [
+    {
+      "id": "trsMidiIn",
+      "label": "TRS-A MIDI IN",
+      "xMm": 8.1,
+      "yMm": 52.35,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.04,
+      "nut": "hex"
+    },
+    {
+      "id": "trsMidiOut",
+      "label": "TRS-A MIDI OUT",
+      "xMm": 22.35,
+      "yMm": 52.35,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.04,
+      "nut": "hex"
+    },
+    {
+      "id": "i2c",
+      "label": "I2C (port A, TRS)",
+      "xMm": 8.1,
+      "yMm": 69.3,
+      "direction": "both",
+      "signal": "I2C",
+      "diameterMm": 9.04,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 15.2,
+      "yMm": 86.3,
+      "kind": "encoder",
+      "diameterMm": 12.79,
+      "color": "#1b1c1f",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 5.15,
+      "yMm": 102.85,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#66686a"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 15.15,
+      "yMm": 102.85,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#66686a"
+    },
+    {
+      "id": "z",
+      "label": "Z",
+      "xMm": 25.3,
+      "yMm": 102.85,
+      "kind": "button",
+      "diameterMm": 5.63,
+      "color": "#66686a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/multi-io-expander/",
+      "label": "XOR product page: 6 HP, black/grey/mix panels, MIDI and I2C connections, buttons and encoder knob"
+    },
+    {
+      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
+      "label": "NerdSEQ manual V3.03: Multi-IO ports, TRS-A in and out, I2C front jack wiring, Edit knob, X/Y/Z buttons, 40 mm depth, rear connection"
+    },
+    {
+      "url": "https://shop.xor.eu/product/multi-io-expander/",
+      "label": "XOR shop: Black, Grey and Grey/Black versions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "grey-black",
+      "name": "Grey/Black"
+    }
+  ],
+  "defaultVariant": "grey-black"
+}

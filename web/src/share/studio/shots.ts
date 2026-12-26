@@ -1,0 +1,205 @@
+import * as THREE from 'three';
+import type { Project } from '../../generated/contracts.ts';
+import type { LentScene } from '../../rack3d/lentScene.ts';
+import { studioPose } from '../../rack3d/views.ts';
+import { focusFor, rangeSeen } from '../darkroom/depthOfField.ts';
+import { verticalFov, type Lens, type Stand } from '../darkroom/lens.ts';
+import type { ShotId } from './shotList.ts';
+import {
+  bundleSubject,
+  busiestModule,
+  cableLines,
+  facesOf,
+  moduleSubject,
+  rackFaces,
+  rackSubject,
+  type Subject,
+} from './subjects.ts';
+
+/** Where the camera stands and which lens is on it. The light and the finish belong to the mood. */
+export type View = { stand: Stand; lens: Lens };
+type Setup = (scene: LentScene, project: Project, aspect: number, selectedId: string | null) => View | null;
+
+/** From which side something is looked at: angles in radians, seen from the subject. */
+export type Side = { yaw: number; pitch: number };
+export const direction = ({ yaw, pitch }: Side) =>
+  new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const sideOf = (towards: THREE.Vector3): Side => ({
+  yaw: Math.atan2(towards.x, towards.z),
+  pitch: Math.asin(THREE.MathUtils.clamp(towards.y, -1, 1)),
+});
+
+type Composition = {
+  focalMm: number;
+  stop: number | null;
+  /** How much of the picture the subject may take up. */
+  fill: number;
+  /** Where the middle of the subject lies, as a share of half the picture from its centre. */
+  offset?: readonly [number, number];
+};
+
+/** Backs off from a subject until all of it fits, and places it in the picture. */
+export function compose(
+  { points }: Pick<Subject, 'points'>,
+  side: Side,
+  aspect: number,
+  { focalMm, stop, fill, offset = [0, 0] }: Composition,
+): View {
+  const towards = direction(side),
+    forward = towards.clone().negate();
+  const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize(),
+    up = new THREE.Vector3().crossVectors(right, forward);
+  const middle = new THREE.Box3().setFromPoints([...points]).getCenter(new THREE.Vector3());
+  const tanUp = Math.tan(THREE.MathUtils.degToRad(verticalFov(focalMm, aspect)) / 2),
+    tanSide = tanUp * aspect;
+  const target = middle.clone(),
+    relative = new THREE.Vector3();
+  let distance = 100;
+  // Near things move more than far ones when the camera steps aside, so the middle is found in a few rounds.
+  for (let round = 0; round < 12; round += 1) {
+    const seen = points.map(point => {
+      relative.copy(point).sub(target);
+      return { x: relative.dot(right), y: relative.dot(up), depth: relative.dot(towards) };
+    });
+    distance = Math.max(
+      120,
+      ...seen.map(({ x, y, depth }) => depth + Math.max(Math.abs(x) / tanSide, Math.abs(y) / tanUp) / fill),
+    );
+    const at = (axis: 'x' | 'y', tan: number) => {
+      const shown = seen.map(point => point[axis] / (tan * (distance - point.depth)));
+      return ((Math.min(...shown) + Math.max(...shown)) / 2) * tan * distance;
+    };
+    target.addScaledVector(right, at('x', tanSide)).addScaledVector(up, at('y', tanUp));
+  }
+  target.addScaledVector(right, -offset[0] * tanSide * distance).addScaledVector(up, -offset[1] * tanUp * distance);
+  const eye = target.clone().addScaledVector(towards, distance);
+  return { stand: { eye, target, rollRad: 0 }, lens: { focalMm, stop, focusMm: middle.distanceTo(eye) } };
+}
+
+const tall = (aspect: number) => aspect < 0.9;
+
+/** Focuses and closes the lens as far as it takes to keep these points sharp. Its own opening is the widest. */
+function keepSharp(view: View, points: readonly THREE.Vector3[], aspect: number): View {
+  const { stand, lens } = view,
+    range = rangeSeen(points, stand, lens.focalMm, aspect);
+  return range && lens.stop !== null ? { stand, lens: focusFor(range, lens.focalMm, lens.stop, aspect) } : view;
+}
+const middleOf = ({ points }: Subject) => new THREE.Box3().setFromPoints([...points]).getCenter(new THREE.Vector3());
+
+/** The whole case with its cables. */
+const wholeRack = (scene: LentScene, project: Project) => [...rackFaces(scene, project), ...cableLines(scene)];
+
+/** The cables of a bundle and the modules they are plugged into. */
+function bundled(scene: LentScene, project: Project, { points }: Subject): THREE.Vector3[] {
+  const ids = [...scene.cables()]
+    .filter(
+      ([
+        ,
+        {
+          plugs: { from, to },
+        },
+      ]) => points.some(point => point.equals(from.position) || point.equals(to.position)),
+    )
+    .map(([id]) => id);
+  const ends = project.patch.connections
+    .filter(({ id }) => ids.includes(id))
+    .flatMap(({ from, to }) => [from.instanceId, to.instanceId]);
+  return [...facesOf(scene, ends), ...cableLines(scene, ids)];
+}
+
+const SETUPS: Record<ShotId, Setup> = {
+  hero: (scene, project, aspect) => {
+    const rack = rackSubject(scene, project, !tall(aspect)),
+      frame = (side: Side, focalMm: number, fill: number, offset: [number, number]) =>
+        keepSharp(compose(rack, side, aspect, { focalMm, stop: 2, fill, offset }), wholeRack(scene, project), aspect);
+    // A story is so narrow that the rack only fills it when seen from further above.
+    if (aspect < 0.7) return frame({ yaw: -0.34, pitch: 0.56 }, 50, 1.06, [0.02, -0.04]);
+    if (tall(aspect)) return frame({ yaw: -0.42, pitch: 0.3 }, 50, 0.9, [-0.06, -0.12]);
+    return frame({ yaw: 0.3, pitch: 0.3 }, 40, 0.9, [0, -0.03]);
+  },
+  front: (scene, project, aspect) =>
+    keepSharp(
+      compose(rackSubject(scene, project, false), { yaw: 0, pitch: 0.42 }, aspect, { focalMm: 85, stop: 4, fill: 0.9 }),
+      wholeRack(scene, project),
+      aspect,
+    ),
+  cables: (scene, project, aspect) => {
+    const bundle = bundleSubject(scene);
+    if (!bundle) return null;
+    const middle = middleOf(bundle),
+      around = [-1, 1].flatMap(x => [-1, 1].map(y => middle.clone().add(new THREE.Vector3(x * 105, y * 70 + 20, 0))));
+    return keepSharp(
+      compose({ points: around }, { yaw: 0.62, pitch: 0.36 }, aspect, { focalMm: 85, stop: 2.8, fill: 0.95 }),
+      bundled(scene, project, bundle),
+      aspect,
+    );
+  },
+  low: (scene, project, aspect) =>
+    keepSharp(
+      compose(rackSubject(scene, project, true), { yaw: -0.62, pitch: 0.1 }, aspect, {
+        focalMm: 35,
+        stop: 2,
+        fill: tall(aspect) ? 1.12 : 0.9,
+        offset: [0, -0.1],
+      }),
+      wholeRack(scene, project),
+      aspect,
+    ),
+  along: (scene, project, aspect) => {
+    const bundle = bundleSubject(scene),
+      focus = bundle ? middleOf(bundle) : middleOf(rackSubject(scene, project, false));
+    const near = [-1, 1].flatMap(z => [-1, 1].map(y => focus.clone().add(new THREE.Vector3(0, y * 70 + 25, z * 110))));
+    return keepSharp(
+      compose({ points: near }, { yaw: 1.18, pitch: 0.24 }, aspect, {
+        focalMm: 85,
+        stop: 2,
+        fill: 0.9,
+        offset: [0, -0.1],
+      }),
+      bundle ? bundled(scene, project, bundle) : wholeRack(scene, project),
+      aspect,
+    );
+  },
+  module: (scene, project, aspect, selectedId) => {
+    const id = selectedId ?? busiestModule(project) ?? project.case.placements[0]?.instanceId ?? '',
+      subject = moduleSubject(scene, id);
+    if (!subject) return null;
+    const { yaw, pitch } = sideOf(subject.facing);
+    return keepSharp(
+      compose(subject, { yaw: yaw + 0.3, pitch: Math.min(1.25, pitch * 0.82 + 0.1) }, aspect, {
+        focalMm: 85,
+        stop: 4,
+        fill: 0.86,
+      }),
+      facesOf(scene, [id]),
+      aspect,
+    );
+  },
+  above: (scene, project, aspect) =>
+    compose(rackSubject(scene, project, !tall(aspect)), { yaw: 0, pitch: 1.02 }, aspect, {
+      focalMm: 50,
+      stop: null,
+      fill: 0.92,
+    }),
+  studio: (scene, _, aspect) => {
+    const { target, yaw, pitch, distance } = studioPose(scene.layout, aspect),
+      towards = direction({ yaw, pitch });
+    const eye = target.clone().addScaledVector(towards, tall(aspect) ? distance * 1.35 : distance * 1.1);
+    return {
+      stand: { eye, target, rollRad: 0 },
+      lens: { focalMm: tall(aspect) ? 28 : 24, stop: null, focusMm: distance },
+    };
+  },
+};
+
+/** Sets up a prepared shot. Null if there is nothing of its kind to photograph. */
+export const setUp = (
+  id: ShotId,
+  scene: LentScene,
+  project: Project,
+  aspect: number,
+  selectedId: string | null = null,
+): View | null => SETUPS[id](scene, project, aspect, selectedId);
+/** The one that always works. */
+export const heroShot = (scene: LentScene, project: Project, aspect: number): View =>
+  setUp('hero', scene, project, aspect)!;

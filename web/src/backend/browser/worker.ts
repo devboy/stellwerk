@@ -1,0 +1,67 @@
+/** Runs the browser mode away from the page. */
+import type { ContractError, OperationName } from '../../generated/contracts.ts';
+import { BackendError } from '../errors.ts';
+import { loadCore } from './core.ts';
+import { browserServer, type Core, type Kept } from './server.ts';
+import { indexedStorage } from './storage.ts';
+
+export type ToWorker = { base: string } | { warm: true } | { id: number; operation: OperationName; request: object };
+export type FromWorker = { id: number } & ({ answer: unknown } | { error: ContractError });
+
+let base = '';
+let core: Promise<Core> | null = null;
+
+async function get(name: string) {
+  const response = await fetch(new URL(name, base));
+  if (!response.ok)
+    throw new BackendError({ kind: 'storage', error: `${name} could not be loaded. Reload to try again.` });
+  return response;
+}
+const json = async <Content>(name: string) => (await (await get(name)).json()) as Content;
+
+function started(): Promise<Core> {
+  core ??= loadCore(base, get).catch(cause => {
+    // Asked again, it tries again.
+    core = null;
+    throw new BackendError({
+      kind: 'storage',
+      error: `The part that checks and saves could not run. Reload to try again. (${String(cause)})`,
+    });
+  });
+  return core;
+}
+
+let library: Promise<string> | null = null;
+const serve = browserServer({
+  storage: indexedStorage,
+  core: started,
+  site: {
+    library: () =>
+      (library ??= json<{ library: string }>('data/site.json')
+        .then(site => site.library)
+        .catch(cause => {
+          library = null;
+          throw cause;
+        })),
+    fresh: key => json<Kept>(key === 'rack' ? 'data/state.json' : 'data/planning.json'),
+  },
+  exclusive: <Result>(work: () => Promise<Result>) => navigator.locks.request('stellwerk', work) as Promise<Result>,
+});
+
+self.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
+  if ('base' in data) {
+    base = data.base;
+    return;
+  }
+  if ('warm' in data) {
+    started().catch(() => undefined);
+    return;
+  }
+  const { id, operation, request } = data;
+  try {
+    self.postMessage({ id, answer: await serve(operation, request) } satisfies FromWorker);
+  } catch (cause) {
+    const { kind, message, conflicts } = cause as BackendError;
+    self.postMessage({ id, error: { kind, error: message, conflicts: [...conflicts] } } satisfies FromWorker);
+  }
+};

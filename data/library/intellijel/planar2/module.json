@@ -1,0 +1,312 @@
+{
+  "id": "intellijel/planar2",
+  "manufacturer": "Intellijel",
+  "model": "Planar2",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Joystick controller that records and plays back gestures, sends X and Y voltages, and mixes or pans four signals in vector fashion.",
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/planar-2_manual_v1.3_2024.04.16.pdf",
+    "label": "Maker manual, power: Current Draw 85 mA @ +12V, 32 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "mixOut",
+      "label": "MIX",
+      "xMm": 8.17,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "A OUT",
+      "xMm": 22.03,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "B OUT",
+      "xMm": 35.73,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outC",
+      "label": "C OUT",
+      "xMm": 49.17,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outD",
+      "label": "D OUT",
+      "xMm": 62.7,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trigIn",
+      "label": "TRIGGER",
+      "xMm": 8.5,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inA",
+      "label": "A IN",
+      "xMm": 22.03,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inB",
+      "label": "B IN",
+      "xMm": 35.73,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inC",
+      "label": "C IN",
+      "xMm": 49.34,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inD",
+      "label": "D IN",
+      "xMm": 62.79,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gateOut",
+      "label": "GATE",
+      "xMm": 8.58,
+      "yMm": 40.65,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1In",
+      "label": "CV 1",
+      "xMm": 22.03,
+      "yMm": 40.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2In",
+      "label": "CV 2",
+      "xMm": 35.73,
+      "yMm": 40.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xOut",
+      "label": "X",
+      "xMm": 49.17,
+      "yMm": 40.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "yOut",
+      "label": "Y",
+      "xMm": 62.62,
+      "yMm": 40.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "sense",
+      "label": "SENSE",
+      "xMm": 8.33,
+      "yMm": 59.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "cv1Att",
+      "label": "CV 1 ATTENUVERTER",
+      "xMm": 21.86,
+      "yMm": 59.25,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "cv2Att",
+      "label": "CV 2 ATTENUVERTER",
+      "xMm": 35.64,
+      "yMm": 59.25,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "xPolarity",
+      "label": "X POLARITY",
+      "xMm": 49.17,
+      "yMm": 59.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "+/-"
+      ],
+      "default": "+/-",
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "yPolarity",
+      "label": "Y POLARITY",
+      "xMm": 62.87,
+      "yMm": 59.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "+/-"
+      ],
+      "default": "+/-",
+      "diameterMm": 4,
+      "collar": "#de9a86"
+    },
+    {
+      "id": "loop",
+      "label": "LOOP",
+      "xMm": 16.42,
+      "yMm": 71.63,
+      "kind": "button",
+      "diameterMm": 5.1,
+      "color": "#b4b9c4",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 42.33,
+      "yMm": 71.63,
+      "kind": "button",
+      "diameterMm": 5.1,
+      "color": "#f4f3ee",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "abcd",
+      "label": "ABCD",
+      "xMm": 51.57,
+      "yMm": 71.63,
+      "kind": "button",
+      "diameterMm": 5.1,
+      "color": "#b4b9c4",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "xy",
+      "label": "XY",
+      "xMm": 60.23,
+      "yMm": 71.63,
+      "kind": "button",
+      "diameterMm": 5.1,
+      "color": "#b4b9c4",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "manualGate",
+      "label": "MANUAL GATE",
+      "xMm": 8.33,
+      "yMm": 80.97,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "color": "#f4f3ee",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 8.33,
+      "yMm": 97.03,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "color": "#f4f3ee",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "record",
+      "label": "RECORD",
+      "xMm": 8.33,
+      "yMm": 112.93,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "color": "#f4f3ee",
+      "bezel": "#c3c5ca"
+    },
+    {
+      "id": "joystick",
+      "label": "JOYSTICK",
+      "xMm": 42.39,
+      "yMm": 97.15,
+      "kind": "joystick",
+      "diameterMm": 14.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/planar-2/",
+      "label": "Intellijel product page: width, depth, front photo"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/planar-2_manual_v1.3_2024.04.16.pdf",
+      "label": "Manual: jack and control names, directions, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

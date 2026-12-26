@@ -1,0 +1,237 @@
+{
+  "id": "xaoc-devices/zadar",
+  "manufacturer": "Xaoc Devices",
+  "model": "Zadar",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "Digital four-channel envelope generator with many stored shapes that can be stretched, warped, looped and chained, also usable as LFO or transient source.",
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xaocdevices.com/manuals/xaoc_zadar_nin_manual_A4.pdf",
+    "label": "Maker manual, power: +50mA ... 31mm (including cable 10hp protected bracket) -15mA"
+  },
+  "ports": [
+    {
+      "id": "trig-a",
+      "label": "Trig A",
+      "xMm": 6,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "1 V threshold",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig-b",
+      "label": "Trig B",
+      "xMm": 19.1,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "1 V threshold",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig-c",
+      "label": "Trig C",
+      "xMm": 32.25,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "1 V threshold",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig-d",
+      "label": "Trig D",
+      "xMm": 45.35,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "1 V threshold",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgn-a",
+      "label": "Asgn A",
+      "xMm": 6,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgn-b",
+      "label": "Asgn B",
+      "xMm": 19.1,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgn-c",
+      "label": "Asgn C",
+      "xMm": 32.25,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgn-d",
+      "label": "Asgn D",
+      "xMm": 45.35,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "-10 to +10 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out-a",
+      "label": "Out A",
+      "xMm": 6,
+      "yMm": 111.56,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 10,
+      "color": "#1a1920"
+    },
+    {
+      "id": "out-b",
+      "label": "Out B",
+      "xMm": 19.1,
+      "yMm": 111.56,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 10,
+      "color": "#1a1920"
+    },
+    {
+      "id": "out-c",
+      "label": "Out C",
+      "xMm": 32.25,
+      "yMm": 111.56,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 10,
+      "color": "#1a1920"
+    },
+    {
+      "id": "out-d",
+      "label": "Out D",
+      "xMm": 45.35,
+      "yMm": 111.56,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 10,
+      "color": "#1a1920"
+    }
+  ],
+  "controls": [
+    {
+      "id": "channel",
+      "label": "Channel",
+      "xMm": 42.85,
+      "yMm": 23.15,
+      "kind": "button",
+      "diameterMm": 8,
+      "color": "#d6d7da",
+      "bezel": "#d6d7da"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "xMm": 25.62,
+      "yMm": 56.2,
+      "kind": "button",
+      "diameterMm": 8,
+      "color": "#d6d7da",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "encoder-a",
+      "label": "A Shape / Rev",
+      "xMm": 11.2,
+      "yMm": 45.35,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#e02a22",
+      "bodyColor": "#e02a22",
+      "grip": "fluted",
+      "mark": "none"
+    },
+    {
+      "id": "encoder-b",
+      "label": "B Rtg / Time",
+      "xMm": 39.9,
+      "yMm": 45.4,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#16171c",
+      "bodyColor": "#16171c",
+      "grip": "fluted",
+      "mark": "none"
+    },
+    {
+      "id": "encoder-c",
+      "label": "C Warp / Rsp",
+      "xMm": 11,
+      "yMm": 66.75,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#16171c",
+      "bodyColor": "#16171c",
+      "grip": "fluted",
+      "mark": "none"
+    },
+    {
+      "id": "encoder-d",
+      "label": "D Sus / Level",
+      "xMm": 40.2,
+      "yMm": 66.8,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#16171c",
+      "bodyColor": "#16171c",
+      "grip": "fluted",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xaocdevices.com/manuals/xaoc_zadar_nin_manual_A4.pdf",
+      "label": "Xaoc Devices Zadar and Nin operator's manual rev. 1973/2.4 (names, directions, voltages, controls, HP, depth)"
+    },
+    {
+      "url": "https://xaocdevices.com/main/zadar/",
+      "label": "Xaoc Devices Zadar product page"
+    },
+    {
+      "url": "https://www.thomann.de/de/xaoc_devices_zadar.htm",
+      "label": "Thomann listing (front panel photo)"
+    }
+  ],
+  "screens": [
+    {
+      "x": 4,
+      "y": 15.2,
+      "width": 31.6,
+      "height": 16
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "xaoc-devices/belgrad",
+  "manufacturer": "Xaoc Devices",
+  "model": "Belgrad",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "Analog state-variable filter with two resonant peaks and several filter modes, with voltage control over cutoff, resonance and the balance between the peaks.",
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 42,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://xaocdevices.com/manuals/xaoc_belgrad_manual_A4.pdf",
+    "label": "Maker manual, power: +45mA 31mm (including cable 14hp protected bracket) -42mA"
+  },
+  "ports": [
+    {
+      "id": "resoCv",
+      "label": "RESO",
+      "xMm": 22.56,
+      "yMm": 97.44,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "balanceCv",
+      "label": "BALANCE",
+      "xMm": 48.5,
+      "yMm": 97.5,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V-OCT",
+      "xMm": 35.5,
+      "yMm": 104.44,
+      "direction": "in",
+      "voltage": "1V/oct",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 9.56,
+      "yMm": 111.44,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 22.5,
+      "yMm": 111.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 48.5,
+      "yMm": 111.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "spanCv",
+      "label": "SPAN",
+      "xMm": 61.5,
+      "yMm": 111.44,
+      "direction": "in",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 11.69,
+      "yMm": 21.9,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#35373a",
+      "bodyColor": "#1f2022",
+      "grip": "scalloped",
+      "flutes": 8,
+      "markColor": "#f6f5f1"
+    },
+    {
+      "id": "span",
+      "label": "SPAN",
+      "xMm": 59.6,
+      "yMm": 21.9,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#35373a",
+      "bodyColor": "#1f2022",
+      "grip": "scalloped",
+      "flutes": 8,
+      "markColor": "#f6f5f1"
+    },
+    {
+      "id": "tito",
+      "label": "TITO SM/XM",
+      "xMm": 7.69,
+      "yMm": 40.56,
+      "kind": "switch",
+      "options": [
+        "SM",
+        "neutral",
+        "XM"
+      ],
+      "diameterMm": 6.6
+    },
+    {
+      "id": "reso",
+      "label": "RESO",
+      "xMm": 11.69,
+      "yMm": 60.02,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d8261f",
+      "bodyColor": "#d8261f",
+      "grip": "scalloped",
+      "flutes": 8,
+      "markColor": "#f6f5f1"
+    },
+    {
+      "id": "balance",
+      "label": "BALANCE",
+      "xMm": 59.6,
+      "yMm": 60.02,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d8261f",
+      "bodyColor": "#d8261f",
+      "grip": "scalloped",
+      "flutes": 8,
+      "markColor": "#f6f5f1"
+    },
+    {
+      "id": "fmAttenuator",
+      "label": "FM ATTENUATOR",
+      "xMm": 9.98,
+      "yMm": 87.1,
+      "kind": "fader",
+      "diameterMm": 4,
+      "travelMm": 26.9,
+      "color": "#d8261f"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 35.68,
+      "yMm": 77.1,
+      "kind": "encoder",
+      "options": [
+        "LL",
+        "LB",
+        "NL",
+        "NN",
+        "LH",
+        "BB",
+        "HL",
+        "HN",
+        "BH",
+        "HH"
+      ],
+      "diameterMm": 16.5,
+      "color": "#1f2022",
+      "bodyColor": "#1f2022",
+      "grip": "beak",
+      "markColor": "#f6f5f1"
+    },
+    {
+      "id": "spanAttenuator",
+      "label": "SPAN ATTENUATOR",
+      "xMm": 62.1,
+      "yMm": 87.1,
+      "kind": "fader",
+      "diameterMm": 4,
+      "travelMm": 26.9,
+      "color": "#d8261f"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 35.68,
+      "yMm": 41.9,
+      "kind": "knob",
+      "diameterMm": 24,
+      "color": "#35373a",
+      "bodyColor": "#1f2022",
+      "grip": "scalloped",
+      "flutes": 8,
+      "markColor": "#f6f5f1"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://xaocdevices.com/manuals/xaoc_belgrad_manual_A4.pdf",
+      "label": "Xaoc Devices Belgrad operator manual rev. 1976/1.5"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

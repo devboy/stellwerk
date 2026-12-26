@@ -1,0 +1,216 @@
+import { useState, type MouseEvent } from 'react';
+import { Rack2D } from '../rack2d/Rack2D';
+import { Rack3DLayer } from '../view3d/Rack3DLayer';
+import { ErrorBoundary } from '../views/ErrorBoundary';
+import { focusOf, FocusSheet } from '../views/focus/FocusSheet';
+import type { SceneSlots } from '../views/scene';
+import { useDefinitionEditor } from '../catalog/useDefinitionEditor';
+import type { useProject } from '../client/useProject';
+import { gather } from './actions';
+import { CableMenu } from './CableMenu';
+import { coreActions } from './coreActions';
+import { EdgeHolder } from './EdgeHolder';
+import { useFeatures } from './useFeatures';
+import { OpenSheet } from './OpenSheet';
+import { fileActions } from './fileActions';
+import { FirstSteps } from './FirstSteps';
+import { Hints } from './Hints';
+import { useTestHook } from './testHook';
+import { sheetRules } from './sheets';
+import { ProjectBar, type SaveState } from './ProjectBar';
+import { useKeys } from './useKeys';
+import { LargeSheets } from './LargeSheets';
+import { NoticePlace } from './NoticePlace';
+import { useProjectImport } from './useProjectImport';
+import { useDragTip } from './DragTip';
+import { TagLine } from './TagLine';
+import { useWorkbench } from './useWorkbench';
+import { ViewBar } from './ViewBar';
+import './workbench.css';
+import { LookCard } from './LookCard';
+import { rackSummary, spokenState } from './spoken';
+import { useFirstSteps } from './useFirstSteps';
+
+/** A button pressed with the mouse gives the keyboard back, so that Enter and the arrows go on meaning what they meant. */
+function giveKeyboardBack(event: MouseEvent) {
+  const button = event.target instanceof Element && event.target.closest('button');
+  if (event.detail > 0 && button && button === window.document.activeElement && !button.closest('.large-sheets'))
+    button.blur();
+}
+
+/** The rack with everything around it. It fills the window; whatever else there is lies over it and never resizes it. */
+export function Room({ store }: { store: ReturnType<typeof useProject> }) {
+  const { busy, needsReload, hasRecovery, saveState } = store;
+  const view = useWorkbench(store),
+    workbench = view.workbench!,
+    scene = view.scene!;
+  const { sheet, openSheet, notify, hand } = workbench;
+  const editor = useDefinitionEditor();
+  const [importDraft, setImportDraft] = useState(false),
+    [caseDirty, setCaseDirty] = useState(false),
+    [contextVersion, setContextVersion] = useState(0);
+  const importing = useProjectImport(store.importFile, () => {
+    editor.close();
+    setContextVersion(version => version + 1);
+    workbench.select({ kind: 'nothing' });
+    notify({ text: 'Project imported' });
+  });
+
+  const features = useFeatures(workbench, view),
+    alone = features.find(({ exclusive }) => exclusive);
+  const files = fileActions(workbench, () => {
+      importing.ask();
+      workbench.putBack();
+    }),
+    actions = gather([...coreActions(workbench), ...files], features, sheet);
+  const { display } = view,
+    { lookOnly } = display;
+  const steps = useFirstSteps(workbench, display.sounds);
+  const guide = steps.lesson && !workbench.focusedId && !workbench.shown && (
+    <FirstSteps
+      lesson={steps.lesson}
+      did={steps.did}
+      calmer={display.movesAgainstWish ? () => display.setAnimations(false) : null}
+      turnSoundOn={() => display.setSounds(true)}
+    />
+  );
+  const labels = useKeys(actions);
+  useTestHook(workbench, scene, actions, busy);
+
+  const focused = focusOf(workbench),
+    { menuCableId } = scene;
+  const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
+  const slots: SceneSlots = {
+    cableMenu: menuCableId ? (
+      <CableMenu
+        key={[...scene.selectedCableIds].join()}
+        workbench={workbench}
+        cableIds={[...scene.selectedCableIds]}
+        field={view.menuField}
+      />
+    ) : null,
+    focusSheet:
+      focused && hand.kind !== 'modules'
+        ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
+        : null,
+  };
+  const parts = {
+    ...scene,
+    ...slots,
+    onDragInstead,
+    cableFact: features.find(({ cableFact }) => cableFact)?.cableFact,
+  };
+  const { box } = view;
+  const taken = hand.kind === 'cable' ? (hand.cable.kind === 'replug' ? '' : hand.cable.color) : null;
+  const state: SaveState | null = needsReload
+    ? { text: 'Reload needed', problem: true }
+    : hasRecovery
+      ? { text: 'Unsaved change', problem: true }
+      : saveState === 'saving'
+        ? { text: 'Saving' }
+        : saveState === 'rejected'
+          ? { text: 'Not saved', problem: true }
+          : null;
+
+  const unavailable = () => {
+    const needs = features.find(({ needs3D }) => needs3D)?.needs3D;
+    if (needs) openSheet(null);
+    workbench.setView('2D');
+    notify({
+      text: needs
+        ? `This browser can't show 3D, so there is no ${needs}`
+        : "This browser can't show 3D, so here is the flat view",
+    });
+  };
+
+  return (
+    <div
+      className="studio"
+      onClick={giveKeyboardBack}
+      data-key-labels={labels || undefined}
+      data-exclusive={alone ? '' : undefined}
+      data-sheet={sheet ?? undefined}
+      data-covered={sheetRules(sheet).covers ? '' : undefined}
+      data-look-only={lookOnly ? '' : undefined}
+    >
+      <main className="rack-surface" aria-label="Rack" aria-describedby="rack-summary">
+        <ErrorBoundary subject={workbench.view}>
+          <Rack3DLayer
+            {...parts}
+            visible={workbench.view === '3D'}
+            sharpness={view.display.sharpness}
+            performanceMeter={view.display.meter}
+            onUnavailable={unavailable}
+          >
+            {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
+            <Rack2D {...parts} reportCase={workbench.view === '2D' ? parts.reportCase : null} />
+          </Rack3DLayer>
+        </ErrorBoundary>
+        <p id="rack-summary" className="k-unseen">
+          {rackSummary(scene.project)}
+        </p>
+        <p className="k-unseen" role="status">
+          {spokenState(scene.project, workbench)}
+        </p>
+      </main>
+      {lookOnly ? (
+        <LookCard />
+      ) : (
+        !alone && (
+          <>
+            <ProjectBar
+              workbench={workbench}
+              title={features.find(({ title }) => title)?.title}
+              state={state}
+              actions={[...features.flatMap(feature => feature.actions), ...files]}
+            />
+            <ViewBar workbench={workbench} />
+            {!workbench.shown && !view.holderSeen && !workbench.focusedId && !sheet && (
+              <EdgeHolder color={view.color} taken={taken} onTake={parts.onTakeLoose} onPutBack={workbench.putBack} />
+            )}
+            {(sheet === null || hand.kind !== 'empty') && (
+              <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} />
+            )}
+            {tip}
+            {workbench.tagFilter.cables && <TagLine workbench={workbench} />}
+            {box && (
+              <div
+                className="selection-box"
+                style={{ left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top }}
+              />
+            )}
+            <OpenSheet workbench={workbench} view={view} shown={scene.project} features={features} files={files} />
+          </>
+        )
+      )}
+      {features.map(
+        (feature, index) =>
+          (!alone || feature === alone) && feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
+      )}
+
+      <input
+        ref={importing.input}
+        type="file"
+        accept=".yaml,.yml,.json,application/yaml,text/yaml"
+        aria-label="Choose a project file"
+        hidden
+        onChange={event => {
+          importing.choose(event.target.files?.[0] ?? null);
+          event.target.value = '';
+        }}
+      />
+      <LargeSheets
+        workbench={workbench}
+        store={store}
+        editor={editor}
+        contextVersion={contextVersion}
+        onImportDraft={setImportDraft}
+        onCaseDirty={setCaseDirty}
+      />
+      <NoticePlace store={store} view={view} workbench={workbench} importing={importing} />
+      {(importDraft || caseDirty || editor.dirty) && sheet === null && (
+        <p className="drafts k-ui k-small">Unsaved work in the {caseDirty ? 'case settings' : 'library'}</p>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,127 @@
+import * as THREE from 'three';
+import type { Project } from '../../generated/contracts.ts';
+import type { LentScene, LentSignals } from '../../rack3d/lentScene.ts';
+import { createLamps, type Mood } from './moods.ts';
+
+/** How the rack is shown to the camera. */
+export type Arrangement = {
+  mood: Mood;
+  /** The makers' faceplates, or the panels this app draws itself. */
+  faceplates: boolean;
+  /** The cables that stand out while the others step back; null for all alike. */
+  highlighted: ReadonlySet<string> | null;
+};
+
+/**
+ * One film or picture on the stage. It may move and hide whatever the scene lends, and adds its own things to `props`.
+ * All of that is gone once it leaves, however it ends.
+ */
+export type Visit = {
+  scene: LentScene;
+  project: Project;
+  props: THREE.Group;
+  readonly over: boolean;
+  leave(): void;
+};
+
+/** The place pictures are taken at: the borrowed rack, its light, and which cables matter. */
+export type PhotoSet = {
+  scene: LentScene;
+  project: Project;
+  arrange(arrangement: Arrangement): Promise<void>;
+  /** Clears the stage for someone new; whoever was on it has to leave. */
+  enter(): Visit;
+  giveBack(): void;
+};
+
+/** Belongs to the interface, not to the rack: nobody photographs their cable holder. */
+const BEHIND_THE_SCENES = ['cable-stand', 'jack-lights'];
+
+export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
+  const lamps = createLamps(scene),
+    hidden = BEHIND_THE_SCENES.flatMap(name => scene.scene.getObjectByName(name) ?? []),
+    wereVisible = hidden.map(({ visible }) => visible);
+  let current: Arrangement | undefined,
+    visit: Visit | null = null;
+  const styleCables = ({ mood, highlighted }: Arrangement) => {
+    for (const [id, cable] of scene.cables()) {
+      const matters = !highlighted || highlighted.has(id);
+      cable.emphasis(matters ? 1 : 0);
+      cable.glow(matters ? mood.cables : 0);
+    }
+  };
+  const dress = () => {
+    if (!current) return;
+    lamps.set(current.mood);
+    styleCables(current);
+    for (const object of hidden) object.visible = false;
+    scene.castShadows();
+  };
+  const enter = (): Visit => {
+    visit?.leave();
+    const props = new THREE.Group();
+    props.name = 'props';
+    scene.scene.add(props);
+    let signals: LentSignals | null = null,
+      over = false;
+    const own: Visit = (visit = {
+      scene: { ...scene, signals: () => (signals = scene.signals()) },
+      project,
+      props,
+      get over() {
+        return over;
+      },
+      leave() {
+        if (over) return;
+        over = true;
+        if (visit === own) visit = null;
+        signals?.end();
+        scene.scene.remove(props);
+        dispose(props);
+        for (const cable of scene.cables().values()) cable.rest();
+        dress();
+      },
+    });
+    return own;
+  };
+  return {
+    scene,
+    project,
+    enter,
+    async arrange(next) {
+      const before = current;
+      current = next;
+      if (before?.faceplates !== next.faceplates || before.mood.room !== next.mood.room) {
+        lamps.restore();
+        await scene.dress({
+          presentation: { faceplateOpacity: next.faceplates ? 1 : 0, cables: 'all' },
+          studioEnvironment: next.mood.room,
+        });
+        // Another arrangement may have been asked for meanwhile, and it does the rest.
+        if (current !== next) return;
+      }
+      dress();
+    },
+    giveBack() {
+      visit?.leave();
+      current = undefined;
+      lamps.restore();
+      hidden.forEach((object, index) => {
+        object.visible = wereVisible[index]!;
+      });
+      scene.giveBack();
+    },
+  };
+}
+
+/** Frees what a visit has brought along. */
+function dispose(props: THREE.Object3D): void {
+  props.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return;
+    object.geometry.dispose();
+    for (const material of [object.material].flat() as (THREE.Material & { map?: THREE.Texture | null })[]) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  });
+}

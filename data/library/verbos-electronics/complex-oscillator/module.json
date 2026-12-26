@@ -1,0 +1,461 @@
+{
+  "id": "verbos-electronics/complex-oscillator",
+  "manufacturer": "Verbos Electronics",
+  "model": "Complex Oscillator",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Pair of analog VCOs in the west coast style: one modulates the other by FM or AM, and the main one adds voltage-controlled waveshaping and wavefolding.",
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/complex-oscillator/",
+    "label": "Maker page, power: 32HP +12v 70mA -12v 50mA"
+  },
+  "ports": [
+    {
+      "id": "modTri",
+      "label": "Mod triangle",
+      "xMm": 18.25,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modSquare",
+      "label": "Mod square",
+      "xMm": 30.07,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modSaw",
+      "label": "Mod saw",
+      "xMm": 42.09,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tri",
+      "label": "Triangle",
+      "xMm": 76.2,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "xMm": 88.12,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 100.04,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "xMm": 111.97,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modFm",
+      "label": "Mod f.m. input",
+      "xMm": 9.12,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modCv",
+      "label": "Mod c.v. input",
+      "xMm": 30.27,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modVoct",
+      "label": "Mod v/oct",
+      "xMm": 42.2,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "indexCv",
+      "label": "Mod. index CV",
+      "xMm": 59.2,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fmIn",
+      "label": "f.m. input",
+      "xMm": 79.31,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvIn",
+      "label": "c.v. input",
+      "xMm": 100.36,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "voct",
+      "label": "v/oct",
+      "xMm": 112.38,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "symmetryCv",
+      "label": "Even / odd CV",
+      "xMm": 149.29,
+      "yMm": 46.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "orderCv",
+      "label": "Low / high CV",
+      "xMm": 149.29,
+      "yMm": 80.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "timbreCv",
+      "label": "Timbre CV",
+      "xMm": 149.29,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 58.37,
+      "yMm": 15.14,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SYNC",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.4,
+      "axis": "horizontal",
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "modType",
+      "label": "a.m. / f.m.",
+      "xMm": 58.37,
+      "yMm": 26.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "a.m.",
+        "off",
+        "f.m."
+      ],
+      "default": "f.m.",
+      "diameterMm": 7.4,
+      "axis": "horizontal",
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "modWave",
+      "label": "Modulation wave",
+      "xMm": 58.37,
+      "yMm": 38.58,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Triangle",
+        "Square",
+        "Saw"
+      ],
+      "default": "Saw",
+      "diameterMm": 7.4,
+      "axis": "horizontal",
+      "color": "#e4e4e0"
+    },
+    {
+      "id": "index",
+      "label": "Mod. index",
+      "xMm": 58.99,
+      "yMm": 64.3,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "indexCvAmount",
+      "label": "Mod. index CV amount",
+      "xMm": 58.99,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "modFreq",
+      "label": "Mod frequency",
+      "xMm": 24.05,
+      "yMm": 56.42,
+      "kind": "knob",
+      "diameterMm": 29.3,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.56
+    },
+    {
+      "id": "modFine",
+      "label": "Mod fine frequency",
+      "xMm": 41.68,
+      "yMm": 38.27,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "freq",
+      "label": "Frequency",
+      "xMm": 94.14,
+      "yMm": 56.42,
+      "kind": "knob",
+      "diameterMm": 29.3,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.56
+    },
+    {
+      "id": "fine",
+      "label": "Fine frequency",
+      "xMm": 112.28,
+      "yMm": 38.27,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1c1d21",
+      "bodyColor": "#1c1d21",
+      "markColor": "#e8e8ee",
+      "faceShare": 0.78
+    },
+    {
+      "id": "modFmAmount",
+      "label": "Mod f.m. amount",
+      "xMm": 8.29,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "modCvAmount",
+      "label": "Mod c.v. amount",
+      "xMm": 29.34,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "fmAmount",
+      "label": "f.m. amount",
+      "xMm": 79.1,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cvAmount",
+      "label": "c.v. amount",
+      "xMm": 100.15,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "symmetry",
+      "label": "Even / odd",
+      "xMm": 130.84,
+      "yMm": 30.28,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "symmetryCvAmount",
+      "label": "Even / odd CV amount",
+      "xMm": 149.7,
+      "yMm": 30.28,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "order",
+      "label": "Low / high",
+      "xMm": 130.84,
+      "yMm": 63.99,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "orderCvAmount",
+      "label": "Low / high CV amount",
+      "xMm": 149.7,
+      "yMm": 63.78,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "timbre",
+      "label": "Timbre",
+      "xMm": 130.73,
+      "yMm": 97.7,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "timbreCvAmount",
+      "label": "Timbre CV amount",
+      "xMm": 149.7,
+      "yMm": 97.49,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "bodyColor": "#df3f2b",
+      "color": "#d3d5d9",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/complex-oscillator/",
+      "label": "Verbos product page: name, HP, power"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Complex+Oscillator+Tech+card.pdf",
+      "label": "Verbos tech card: function, names and directions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-complex-oscillator",
+      "label": "Dealer page, depth: HP 32 Depth 26 +12V 70 –12V 50"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

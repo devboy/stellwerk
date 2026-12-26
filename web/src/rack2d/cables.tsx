@@ -1,0 +1,152 @@
+import { memo, useMemo, type CSSProperties } from 'react';
+import type { Project } from '../generated/contracts';
+import type { CableEmphasis } from '../views/cableEmphasis';
+import type { CableInHand } from '../model/cableInHand';
+import { joinedOutputs } from '../model/stacks';
+import type { Bounds } from './camera';
+import { indexProject } from '../model/projectIndex';
+import { hangingPath, pluggedCables, type PluggedCable, type PlugPlace } from './plugs';
+
+const DEFAULT_COLOUR = '#e3a85c';
+/** From this many plugs on, a number says more than the layers. */
+const COUNTED_FROM = 3;
+
+/** `--own` is the colour of the cable, `--cable` the one it is seen in. */
+const own = (colour: string | undefined) =>
+  ({ '--own': colour || DEFAULT_COLOUR, '--cable': 'var(--own)' }) as CSSProperties;
+
+function CableLine({ cable, from, to, faded, selected }: PluggedCable & { faded: boolean; selected: boolean }) {
+  const path = hangingPath(from, to);
+  return (
+    <g
+      className={`rack2d-cable-wrap${faded ? ' faded' : ''}${selected ? ' selected' : ''}`}
+      style={own(cable.color)}
+      data-testid={`rack-cable-${cable.id}`}
+      data-connection-id={cable.id}
+      data-highlighted={!faded}
+      data-from-instance={cable.from.instanceId}
+      data-from-port={cable.from.portId}
+      data-to-instance={cable.to.instanceId}
+      data-to-port={cable.to.portId}
+    >
+      <path d={path} className="rack2d-cable-reach" />
+      <path d={path} className="rack2d-cable-shadow" transform="translate(.7 1.3)" />
+      <path d={path} className="rack2d-cable-edge" />
+      <path d={path} className="rack2d-cable" />
+    </g>
+  );
+}
+
+/** A plug from above. One with another plug on it shows the socket on its back that the other sits in. */
+export function Plug({
+  at,
+  radius,
+  level,
+  count,
+  colour,
+  faded = false,
+  plug,
+}: Pick<PlugPlace, 'at' | 'radius' | 'level' | 'count'> & {
+  colour: string;
+  faded?: boolean;
+  /** What a click on it means; a plug in the user's hand has none. */ plug?: PlugPlace;
+}) {
+  const identity = plug && {
+    'data-plug': '',
+    'data-cable-id': plug.cable.id,
+    'data-side': plug.side,
+    'data-jack-instance': plug.endpoint.instanceId,
+    'data-jack-port': plug.endpoint.portId,
+  };
+  const top = level === count - 1;
+  return (
+    <g
+      {...identity}
+      className={`rack2d-plug${top ? '' : ' stackable'}${faded ? ' faded' : ''}`}
+      style={own(colour)}
+      transform={`translate(${at.x} ${at.y})`}
+    >
+      {level > 0 && <circle r={radius} cx="-.5" cy=".8" className="rack2d-plug-shadow" />}
+      <circle r={radius} className="rack2d-plug-body" />
+      {top ? (
+        <circle r={radius * 0.36} className="rack2d-plug-core" />
+      ) : (
+        <>
+          <circle r={radius * 0.55} className="rack2d-plug-socket" />
+          <circle r={radius * 0.3} className="rack2d-plug-core" />
+        </>
+      )}
+      {top && count >= COUNTED_FROM && (
+        <g className="rack2d-plug-count" transform={`translate(${radius * 1.15} ${-radius * 1.15})`}>
+          <circle r="2.3" />
+          <text dy="1.1">{count}</text>
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** The bottom plugs of those input stacks through which two outputs are joined. */
+function joinedInputs(project: Project, cables: readonly PluggedCable[]): PlugPlace[] {
+  const joined = joinedOutputs(project),
+    { definitionOf } = indexProject(project);
+  const isInput = ({ instanceId, portId }: PlugPlace['endpoint']) =>
+    definitionOf(instanceId)?.ports.find(port => port.id === portId)?.direction !== 'out';
+  return cables
+    .flatMap(({ from, to }) => [from, to])
+    .filter(plug => plug.level === 0 && plug.count > 1 && isInput(plug.endpoint) && joined(plug.endpoint));
+}
+
+type Props = {
+  project: Project;
+  modules: ReadonlyMap<string, Bounds>;
+  emphasis: CableEmphasis;
+  selected: ReadonlySet<string>;
+  marked: readonly string[];
+  hand: CableInHand | null;
+};
+
+/** The lines first and all plugs above them, so that no cable hides a stack. */
+export const RackCables = memo(function RackCables({
+  project,
+  modules,
+  emphasis: { lit: highlighted, shown },
+  selected,
+  marked,
+  hand,
+}: Props) {
+  const cables = useMemo(
+    () => pluggedCables(project, modules, hand).filter(({ cable }) => !shown || shown.has(cable.id)),
+    [project, modules, hand, shown],
+  );
+  const joined = useMemo(() => joinedInputs(project, cables), [project, cables]);
+  const plugs = useMemo(() => cables.flatMap(({ from, to }) => [from, to]).sort((a, b) => a.level - b.level), [cables]);
+  const faded = (id: string) => highlighted !== null && !highlighted.has(id);
+  const lines = highlighted
+    ? [...cables].sort((a, b) => Number(faded(b.cable.id)) - Number(faded(a.cable.id)))
+    : cables;
+  return (
+    <g className="rack2d-cables" role="group" aria-label="Patch cables">
+      {lines.map(line => (
+        <CableLine
+          key={line.cable.id}
+          {...line}
+          faded={faded(line.cable.id)}
+          selected={selected.has(line.cable.id) || marked.includes(line.cable.id)}
+        />
+      ))}
+      {joined.map(({ at, radius, cable }) => (
+        <circle key={cable.id} cx={at.x} cy={at.y} r={radius + 1.1} className="rack2d-joined" />
+      ))}
+      {plugs.map(plug => (
+        <Plug
+          key={`${plug.cable.id}-${plug.side}`}
+          {...plug}
+          plug={plug}
+          colour={plug.cable.color || DEFAULT_COLOUR}
+          faded={faded(plug.cable.id)}
+        />
+      ))}
+    </g>
+  );
+});

@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "eowave/germania-241": {"panel":"#101012","ink":"#f1f1ec","finish":"anodised"}
+  },
+  "maker": "Eowave",
+  "sheen": 0,
+  "title": {"text":"GERMANIA","at":[10.08,7],"cap":2.56,"length":18.36},
+  "sign": {"text":"eowave","at":[15.46,125.7],"cap":1.79,"length":5.64},
+  "leds": [
+
+  ],
+  "print": [
+    {"text":"241","at":[9.99,10.85],"cap":2.56,"length":5.29,"weight":750},
+    {"dial":[10.16,24.51],"r":7.43,"count":21,"length":1.45,"every":5,"from":-138,"to":138},
+    {"dial":[10.16,44.66],"r":7.43,"count":21,"length":1.45,"every":5,"from":-138,"to":138},
+    {"dial":[10.08,64.73],"r":7.43,"count":21,"length":1.45,"every":5,"from":-138,"to":138},
+    {"text":"0","at":[3.93,33.22],"cap":1.96},
+    {"text":"10","at":[16.82,33.22],"cap":1.96},
+    {"text":"0","at":[3.93,53.54],"cap":1.96},
+    {"text":"10","at":[16.82,53.54],"cap":1.96},
+    {"text":"0","at":[3.93,73.19],"cap":1.96},
+    {"text":"10","at":[16.82,73.19],"cap":1.96},
+    {"text":"signal","at":[10.16,33.48],"cap":2.13,"length":7.86},
+    {"text":"gain","at":[10.16,53.37],"cap":1.96,"length":5.29},
+    {"text":"mod2","at":[10.16,73.61],"cap":2.13,"length":7.34},
+    {"text":"MOD 1","at":[4.87,107.09],"cap":1.45,"length":5.98},
+    {"text":"MOD 2","at":[15.29,107.09],"cap":1.45,"length":6.15},
+    {"text":"IN","at":[5.12,120.67],"cap":1.45,"length":1.88},
+    {"text":"OUT","at":[15.29,120.67],"cap":1.45,"length":3.93}
+  ],
+  "type": {"all":{"weight":700}}
+}

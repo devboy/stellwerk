@@ -1,0 +1,177 @@
+{
+  "id": "rides-in-the-storm/qpm",
+  "manufacturer": "Rides in the Storm",
+  "model": "QPM",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 14,
+  "description": "Passive multiple with four channels that each split one signal to three jacks; two of the channels are fed from their neighbours when unpatched.",
+  "passive": true,
+  "powerSource": {
+    "url": "https://rides-in-the-storm.de/modules/qpm",
+    "label": "Maker page, power: Power consumption: 0mA (passive module)"
+  },
+  "ports": [
+    {
+      "id": "aIn1",
+      "label": "A IN/OUT 1",
+      "xMm": 5.38,
+      "yMm": 16.06,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aIn2",
+      "label": "A IN/OUT 2",
+      "xMm": 5.76,
+      "yMm": 28.26,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aIn3",
+      "label": "A IN/OUT 3",
+      "xMm": 5.31,
+      "yMm": 39.69,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "aIn4",
+      "label": "A IN/OUT 4 (normalized to B IN)",
+      "xMm": 4.94,
+      "yMm": 53.44,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn1",
+      "label": "B IN/OUT 1",
+      "xMm": 4.94,
+      "yMm": 73.75,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn2",
+      "label": "B IN/OUT 2",
+      "xMm": 4.94,
+      "yMm": 87.44,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn3",
+      "label": "B IN/OUT 3",
+      "xMm": 4.75,
+      "yMm": 99.12,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn4",
+      "label": "B IN/OUT 4",
+      "xMm": 4.75,
+      "yMm": 111.62,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn1",
+      "label": "C IN/OUT 1",
+      "xMm": 15.19,
+      "yMm": 16.12,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn2",
+      "label": "C IN/OUT 2",
+      "xMm": 15.12,
+      "yMm": 28.38,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn3",
+      "label": "C IN/OUT 3",
+      "xMm": 15.06,
+      "yMm": 39.94,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn4",
+      "label": "C IN/OUT 4 (normalized to D IN)",
+      "xMm": 14.81,
+      "yMm": 53.44,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn1",
+      "label": "D IN/OUT 1",
+      "xMm": 14.75,
+      "yMm": 73.94,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn2",
+      "label": "D IN/OUT 2",
+      "xMm": 14.69,
+      "yMm": 87.38,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn3",
+      "label": "D IN/OUT 3",
+      "xMm": 14.69,
+      "yMm": 99.38,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn4",
+      "label": "D IN/OUT 4",
+      "xMm": 14.75,
+      "yMm": 111.69,
+      "direction": "both",
+      "diameterMm": 8.36,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://rides-in-the-storm.de/modules/qpm",
+      "label": "Rides in the Storm QPM product page; 1-to-3 topology, A/C normalized to B/D"
+    },
+    {
+      "url": "https://framerusercontent.com/assets/yoZHzyqCWKuf2D1dobz7pxlN8.pdf",
+      "label": "Rides in the Storm QPM user manual; socket labels and A/C fourth-socket normalizations to B/D"
+    },
+    {
+      "url": "https://www.thomannmusic.com/rides_in_the_storm_qpm.htm",
+      "label": "Dealer page, depth: Depth: 14 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,181 @@
+{
+  "id": "doepfer/a-182-2",
+  "manufacturer": "Doepfer",
+  "model": "A-182-2",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four passive three-position switches in a narrow panel for manually routing or selecting audio and control voltages between jacks.",
+  "passive": true,
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1822.htm",
+    "label": "Maker page, power: Strombedarf/Current: +0mA (+12V) / -0mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "switch1Upper",
+      "label": "1 upper",
+      "xMm": 4.9,
+      "yMm": 55.1,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch1Common",
+      "label": "1 common",
+      "xMm": 4.9,
+      "yMm": 66.5,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch1Lower",
+      "label": "1 lower",
+      "xMm": 5.438,
+      "yMm": 78.396,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch2Upper",
+      "label": "2 upper",
+      "xMm": 15.521,
+      "yMm": 55.312,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch2Common",
+      "label": "2 common",
+      "xMm": 15,
+      "yMm": 66.5,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch2Lower",
+      "label": "2 lower",
+      "xMm": 15,
+      "yMm": 78,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch3Upper",
+      "label": "3 upper",
+      "xMm": 4.9,
+      "yMm": 89.3,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch3Common",
+      "label": "3 common",
+      "xMm": 5.438,
+      "yMm": 101.188,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch3Lower",
+      "label": "3 lower",
+      "xMm": 4.9,
+      "yMm": 112.1,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch4Upper",
+      "label": "4 upper",
+      "xMm": 15,
+      "yMm": 89.3,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch4Common",
+      "label": "4 common",
+      "xMm": 15,
+      "yMm": 100.8,
+      "direction": "both",
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch4Lower",
+      "label": "4 lower",
+      "xMm": 15,
+      "yMm": 112.1,
+      "direction": "both",
+      "diameterMm": 4.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "switch1",
+      "label": "Switch 1",
+      "xMm": 4.9,
+      "yMm": 18.6,
+      "kind": "switch",
+      "options": [
+        "upper",
+        "off",
+        "lower"
+      ],
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch2",
+      "label": "Switch 2",
+      "xMm": 15,
+      "yMm": 18.6,
+      "kind": "switch",
+      "options": [
+        "upper",
+        "off",
+        "lower"
+      ],
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch3",
+      "label": "Switch 3",
+      "xMm": 4.9,
+      "yMm": 33.8,
+      "kind": "switch",
+      "options": [
+        "upper",
+        "off",
+        "lower"
+      ],
+      "diameterMm": 4.7
+    },
+    {
+      "id": "switch4",
+      "label": "Switch 4",
+      "xMm": 15,
+      "yMm": 33.8,
+      "kind": "switch",
+      "options": [
+        "upper",
+        "off",
+        "lower"
+      ],
+      "diameterMm": 4.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1822.htm",
+      "label": "Doepfer A-182-2 documentation; four passive three-way switches and socket connectivity"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "slim-line",
+      "name": "Slim Line"
+    }
+  ],
+  "defaultVariant": "slim-line"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "intellijel/uvca-ii",
+  "manufacturer": "Intellijel",
+  "model": "uVCA II",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two voltage-controlled amplifiers for audio or CV, where the first output can feed into the second to act as a small mixer.",
+  "power": {
+    "plus12Ma": 36,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/uvca-2_manual_2021.08.03.pdf",
+    "label": "Maker manual, power: Current Draw 36 mA @ +12V, 35 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 8.18,
+      "yMm": 87.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 22.71,
+      "yMm": 87.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 8.18,
+      "yMm": 99.98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 22.63,
+      "yMm": 99.98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 8.27,
+      "yMm": 113.26,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 22.55,
+      "yMm": 113.26,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvAmountA",
+      "label": "CV A",
+      "xMm": 7.18,
+      "yMm": 14.59,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "levelA",
+      "label": "LEVEL A",
+      "xMm": 21.54,
+      "yMm": 26.22,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "curveA",
+      "label": "EXP-LIN A",
+      "xMm": 7.27,
+      "yMm": 36.88,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "cvAmountB",
+      "label": "CV B",
+      "xMm": 7.18,
+      "yMm": 51.96,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "levelB",
+      "label": "LEVEL B",
+      "xMm": 21.46,
+      "yMm": 63.1,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#18191c"
+    },
+    {
+      "id": "curveB",
+      "label": "EXP-LIN B",
+      "xMm": 7.18,
+      "yMm": 74.25,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#18191c",
+      "bodyColor": "#18191c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/uvca-ii/",
+      "label": "Intellijel product page: width, depth, front photo"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/uvca-2_manual_2021.08.03.pdf",
+      "label": "Manual: controls, jacks, OUT A normalled into OUT B"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

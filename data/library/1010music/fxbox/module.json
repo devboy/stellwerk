@@ -1,0 +1,366 @@
+{
+  "id": "1010music/fxbox",
+  "manufacturer": "1010music",
+  "model": "Fxbox",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Stereo multi-effects processor with delay, reverb and filter effects, a touch screen XY pad, a step sequencer and CV control. Discontinued.",
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/fxbox-performance-effects-module",
+    "label": "Maker page, power: +12V: 350mA -12V: 0mA 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 12.3,
+      "yMm": 79.34,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.21,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 12.21,
+      "yMm": 102.58,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 12.3,
+      "yMm": 114.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-1",
+      "label": "Trigger row 1 column 1",
+      "xMm": 37.06,
+      "yMm": 79.42,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-2",
+      "label": "Trigger row 1 column 2",
+      "xMm": 51.71,
+      "yMm": 79.42,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-3",
+      "label": "Trigger row 1 column 3",
+      "xMm": 66.12,
+      "yMm": 79.42,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-1-column-4-ext5",
+      "label": "Trigger row 1 column 4 / EXT5",
+      "xMm": 80.69,
+      "yMm": 79.42,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext1",
+      "label": "EXT1",
+      "xMm": 95.17,
+      "yMm": 79.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-1",
+      "label": "Trigger row 2 column 1",
+      "xMm": 37.06,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-2",
+      "label": "Trigger row 2 column 2",
+      "xMm": 51.71,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-3",
+      "label": "Trigger row 2 column 3",
+      "xMm": 66.12,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-2-column-4-ext6",
+      "label": "Trigger row 2 column 4 / EXT6",
+      "xMm": 80.69,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext2",
+      "label": "EXT2",
+      "xMm": 95.17,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-1",
+      "label": "Trigger row 3 column 1",
+      "xMm": 37.06,
+      "yMm": 102.67,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-2",
+      "label": "Trigger row 3 column 2",
+      "xMm": 51.71,
+      "yMm": 102.67,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-3",
+      "label": "Trigger row 3 column 3",
+      "xMm": 66.12,
+      "yMm": 102.67,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-3-column-4-ext7",
+      "label": "Trigger row 3 column 4 / EXT7",
+      "xMm": 80.69,
+      "yMm": 102.67,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext3",
+      "label": "EXT3",
+      "xMm": 95.17,
+      "yMm": 102.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-1",
+      "label": "Trigger row 4 column 1",
+      "xMm": 37.06,
+      "yMm": 114.29,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-2",
+      "label": "Trigger row 4 column 2",
+      "xMm": 51.71,
+      "yMm": 114.29,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-3",
+      "label": "Trigger row 4 column 3",
+      "xMm": 66.12,
+      "yMm": 114.29,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "trigger-row-4-column-4-ext8",
+      "label": "Trigger row 4 column 4 / EXT8",
+      "xMm": 80.69,
+      "yMm": 114.29,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ext4",
+      "label": "EXT4",
+      "xMm": 95.17,
+      "yMm": 114.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx1",
+      "label": "FX1",
+      "xMm": 119.68,
+      "yMm": 79.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fx2",
+      "label": "FX2",
+      "xMm": 119.68,
+      "yMm": 91.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 119.77,
+      "yMm": 102.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 119.85,
+      "yMm": 114.12,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.47,
+      "yMm": 16.84,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#1a1a1d",
+      "bezel": "#101114"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 119.6,
+      "yMm": 17.01,
+      "kind": "button",
+      "diameterMm": 10,
+      "color": "#1a1a1d",
+      "bezel": "#101114"
+    },
+    {
+      "id": "top-left-knob",
+      "label": "Top left knob",
+      "xMm": 12.3,
+      "yMm": 36.47,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-left-knob",
+      "label": "Bottom left knob",
+      "xMm": 12.3,
+      "yMm": 59.88,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "top-right-knob",
+      "label": "Top right knob",
+      "xMm": 119.93,
+      "yMm": 36.55,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "bottom-right-knob",
+      "label": "Bottom right knob",
+      "xMm": 120.02,
+      "yMm": 59.97,
+      "kind": "knob",
+      "diameterMm": 17.6,
+      "color": "#232328",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/fxbox-performance-effects-module",
+      "label": "Product page: HP, inputs and outputs, front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2019/01/FXBox2.0-by-1010-Music-User-Guide.pdf",
+      "label": "Fxbox 2.0 user manual: front panel overview, jack functions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/1010-music-fxbox",
+      "label": "Dealer page, depth: Depth | 25"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 29.48,
+      "y": 11.71,
+      "width": 73.44,
+      "height": 56.35
+    }
+  ]
+}

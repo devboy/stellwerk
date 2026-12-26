@@ -1,0 +1,191 @@
+import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
+import type { Connection, Endpoint, Project } from '../generated/contracts';
+import { heldCable, type CableInHand, type CableSide } from '../model/cableInHand';
+import type { Rope } from '../hardware/rope';
+import { equalEndpoints } from '../model/projectIndex';
+import { jackStack } from '../model/stacks';
+import { landCable } from './cableLanding';
+import { Plug } from './cables';
+import { toWorld, type Bounds, type Point } from './camera';
+import type { CameraStore } from './cameraStore';
+import { dropRope, holdRope, ropePoints, type HeldRope } from './heldRope';
+import { jackFinder, onStack, stationaryPlug } from './plugs';
+
+type Props = {
+  project: Project;
+  modules: ReadonlyMap<string, Bounds>;
+  /** Where the pointer is on the canvas. */
+  pointer: RefObject<Point>;
+  /** The jack under the pointer. The plug in hand snaps to it. */
+  over: Endpoint | null;
+  store: CameraStore;
+  animated: boolean;
+  /** Goes up with every click that missed a jack. */
+  missedJack: number;
+};
+
+/** What is left of a cable at the moment it leaves the hand. */
+type Released = { rope: Rope; cable: SVGGElement };
+
+const LOOSE_PLUG_MM = 3.1;
+const HELD_SHADOW = { x: 1.2, y: 2.4 };
+
+/** The place a plug takes in this jack: its own if it was pulled out of there, otherwise on top. */
+function levelIn(project: Project, jack: Endpoint, hand: CableInHand) {
+  const stack = jackStack(project, jack),
+    own = hand.kind === 'replug' ? stack.findIndex(({ id }) => id === hand.cableId) : -1;
+  return own < 0 ? stack.length : own;
+}
+
+/** The cable the user is handling: one plug in its jack, the other at the pointer, and the cable swinging between them. */
+function HeldCable({
+  project,
+  modules,
+  hand,
+  pointer,
+  over,
+  store,
+  animated,
+  missedJack,
+  released,
+}: Props & { hand: CableInHand; released: RefObject<Released | null> }) {
+  const whole = useRef<SVGGElement>(null),
+    group = useRef<SVGGElement>(null),
+    loosePlug = useRef<SVGGElement>(null),
+    hangingPlug = useRef<SVGGElement>(null);
+  const plug = useMemo(() => stationaryPlug(project, modules, hand), [project, modules, hand]);
+  const colour = heldCable(project, hand)?.color || '#e3a85c';
+  const overId = over && `${over.instanceId} ${over.portId}`;
+  const socket = useRef<Point | null>(null);
+  socket.current = useMemo(() => {
+    const jack = over && jackFinder(project, modules)(over);
+    return jack && onStack(jack.at, levelIn(project, over, hand));
+  }, [project, modules, hand, overId]);
+
+  const held = useRef<HeldRope | null>(null);
+  // Layout effects, so that the last frame is cancelled before the lines it draws are gone.
+  useLayoutEffect(() => {
+    if (!plug && hand.kind !== 'loose') return;
+    const rope = (held.current = holdRope({
+      from: plug?.at ?? null,
+      hanging: hangingPlug.current,
+      swings: animated,
+      looseEnd: () => socket.current ?? toWorld(store.camera, pointer.current),
+      drawing: { lines: group.current!.querySelectorAll('path'), loosePlug: loosePlug.current! },
+    }));
+    const stopFollowing = store.onFrame(rope.wake);
+    window.addEventListener('pointermove', rope.wake, { passive: true });
+    return () => {
+      rope.stop();
+      stopFollowing();
+      window.removeEventListener('pointermove', rope.wake);
+    };
+  }, [plug, hand.kind, store, pointer, animated]);
+  useLayoutEffect(() => held.current?.wake(), [overId]);
+  const missedBefore = useRef(missedJack);
+  useLayoutEffect(() => {
+    if (missedJack > missedBefore.current) held.current?.nudge();
+    missedBefore.current = missedJack;
+  }, [missedJack]);
+
+  useLayoutEffect(() => {
+    const cable = whole.current;
+    return () => {
+      released.current = cable && held.current && { rope: held.current.rope, cable };
+    };
+  }, [released]);
+
+  if (!plug && hand.kind !== 'loose') return null;
+  const radius = plug?.radius ?? LOOSE_PLUG_MM;
+  return (
+    <g ref={whole} className="rack2d-held-cable" aria-hidden="true">
+      <g ref={group} className="rack2d-rope">
+        <path className="rack2d-cable-shadow" transform={`translate(${HELD_SHADOW.x} ${HELD_SHADOW.y})`} />
+        <path className="rack2d-cable-edge" />
+        <path className="rack2d-cable" style={{ stroke: colour }} />
+      </g>
+      {plug ? (
+        <Plug {...plug} colour={colour} />
+      ) : (
+        <g ref={hangingPlug}>
+          <Plug at={{ x: 0, y: 0 }} radius={radius} level={0} count={1} colour={colour} />
+        </g>
+      )}
+      <g ref={loosePlug}>
+        <Plug at={{ x: 0, y: 0 }} radius={radius} level={0} count={1} colour={colour} />
+      </g>
+    </g>
+  );
+}
+
+/** The cable in hand once it is part of the project, or a pulled one once its loose end is somewhere else. */
+function pluggedIn(before: Project, now: Project, hand: CableInHand): Connection | null {
+  const known = new Map(before.patch.connections.map(cable => [cable.id, cable]));
+  if (hand.kind === 'loose') return null;
+  if (hand.kind === 'new')
+    return (
+      now.patch.connections.find(
+        ({ id, from, to }) => !known.has(id) && (equalEndpoints(from, hand.from) || equalEndpoints(to, hand.from)),
+      ) ?? null
+    );
+  const cable = now.patch.connections.find(({ id }) => id === hand.cableId),
+    old = known.get(hand.cableId);
+  return cable && old && !equalEndpoints(cable[hand.side], old[hand.side]) ? cable : null;
+}
+
+/** Hands the released shape over to the cable that is drawn in the rack from now on. */
+function land({ rope }: Released, cable: Connection, plugged: Endpoint, scene: Element) {
+  const id = CSS.escape(cable.id),
+    line = scene.querySelector(`[data-connection-id="${id}"]`);
+  const plug = (side: CableSide) => scene.querySelector(`[data-plug][data-cable-id="${id}"][data-side="${side}"]`);
+  const shadow = line?.querySelector<SVGPathElement>('.rack2d-cable-shadow'),
+    from = plug('from'),
+    to = plug('to');
+  if (!line || !shadow || !from || !to) return;
+  const points = ropePoints(rope);
+  landCable({
+    hung: equalEndpoints(cable.from, plugged) ? points : points.reverse(),
+    shadow: HELD_SHADOW,
+    lines: {
+      all: [...line.querySelectorAll<SVGPathElement>('.rack2d-cable-shadow, .rack2d-cable-edge, .rack2d-cable')],
+      shadow,
+    },
+    plugs: { from, to },
+  });
+}
+
+/** Shows the cable in hand, and what becomes of it: it sinks into place, goes back to its jack, or falls. */
+export function CableHandling({ hand, ...props }: Props & { hand: CableInHand | null }) {
+  const { project, animated } = props;
+  const floor = useRef<SVGGElement>(null),
+    released = useRef<Released | null>(null);
+  const taken = useRef<{ hand: CableInHand; project: Project } | null>(null);
+  // The project may already have the cable while the hand still holds it.
+  const holds =
+    hand && !(taken.current?.hand === hand && pluggedIn(taken.current.project, project, hand)) ? hand : null;
+  useLayoutEffect(() => {
+    if (hand && taken.current?.hand !== hand) taken.current = { hand, project };
+  }, [hand]);
+  useLayoutEffect(() => {
+    const cable = released.current,
+      ground = floor.current;
+    released.current = null;
+    if (holds || !cable || !ground || !animated || !taken.current) return;
+    const { hand: last, project: before } = taken.current,
+      plugged = heldCable(before, last)?.plugged;
+    const placed =
+      last.kind === 'new'
+        ? pluggedIn(before, project, last)
+        : last.kind === 'replug'
+          ? project.patch.connections.find(({ id }) => id === last.cableId)
+          : null;
+    if (placed && plugged) land(cable, placed, plugged, ground.ownerSVGElement!);
+    else dropRope(cable.rope, cable.cable, ground);
+  }, [holds]);
+  return (
+    <>
+      {holds && <HeldCable {...props} hand={holds} released={released} />}
+      <g ref={floor} aria-hidden="true" />
+    </>
+  );
+}

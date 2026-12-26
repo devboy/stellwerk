@@ -1,0 +1,131 @@
+import { useRef, useState } from 'react';
+import type { Connection } from '../generated/contracts';
+import { Button, Empty, IconButton, ListRow, Sheet, Swatch, TextField } from '../design';
+import { createNames, freeName } from '../model/names';
+import { oneCable } from '../model/selection';
+import { addTag, findTag, namesOnCable, newTagColor } from '../model/tags';
+import type { Feature, Workbench } from './api';
+import { TagList } from './TagList';
+
+/** The whole patch: its tags, and the cables they leave. Pointing at a line lights up its cables in the rack; choosing a cable goes there. */
+export function PatchSheet({
+  workbench,
+  keep,
+}: {
+  workbench: Workbench;
+  /** Where the patch is kept. */ keep?: Feature['forPatch'];
+}) {
+  const { project, change, showCables, select, camera, openSheet, tagFilter } = workbench,
+    { connections, paths: tags } = project.patch,
+    names = createNames(project);
+  const [filter, setFilter] = useState(''),
+    [editing, setEditing] = useState<string | null>(null),
+    list = useRef<HTMLDivElement>(null);
+  const words = filter.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const wanted = (cable: Connection) => {
+    const text =
+      `${cable.annotation ?? ''} ${names.inFull(cable.from)} ${names.inFull(cable.to)} ${namesOnCable(project, cable.id).join(' ')}`.toLocaleLowerCase();
+    return words.every(word => text.includes(word));
+  };
+  const listed = connections.filter(cable => (!tagFilter.cables || tagFilter.cables.has(cable.id)) && wanted(cable));
+  const row = (cable: Connection) => (
+    <ListRow
+      key={cable.id}
+      title={`${names.module(cable.from.instanceId)} → ${names.module(cable.to.instanceId)}`}
+      detail={[
+        namesOnCable(project, cable.id).join(', '),
+        `${names.jack(cable.from)} → ${names.jack(cable.to)}`,
+        cable.annotation,
+      ]
+        .filter(Boolean)
+        .join(' · ')}
+      picture={<Swatch color={cable.color ?? ''} name="" />}
+      onPoint={pointed => showCables(pointed ? new Set([cable.id]) : null)}
+      onClick={() => {
+        openSheet(null);
+        select(oneCable(cable.id));
+        camera({ to: 'modules', instanceIds: [cable.from.instanceId, cable.to.instanceId] });
+      }}
+    />
+  );
+  const step = (by: number) => {
+    const all = [...list.current!.querySelectorAll<HTMLElement>('input[type=text], .tag-list__tag:enabled, .k-row')],
+      at = all.indexOf(document.activeElement as HTMLElement);
+    all[Math.max(0, Math.min(all.length - 1, at + by))]?.focus();
+  };
+  const create = () => {
+    const id = `path-${crypto.randomUUID()}`;
+    void change(current =>
+      addTag(current, {
+        id,
+        label: freeName('New tag', name => !!findTag(current, name)),
+        annotation: '',
+        color: newTagColor(current),
+        connectionIds: [],
+      }),
+    ).then(done => {
+      if (done) setEditing(id);
+    });
+  };
+  return (
+    <Sheet
+      title="Patch"
+      detail={`${connections.length} cables, ${tags.length} tags`}
+      onClose={() => openSheet(null)}
+      actions={
+        <>
+          {keep && (
+            <Button icon={keep.icon} onClick={keep.run}>
+              {keep.label}
+            </Button>
+          )}
+          <IconButton icon="plus" label="New tag" side="left" onClick={create} />
+        </>
+      }
+    >
+      <div
+        ref={list}
+        className="patch-sheet"
+        data-testid="patch-sheet"
+        onKeyDown={event => {
+          if (event.key === 'Escape' && !event.defaultPrevented) openSheet(null);
+          else if (
+            (event.key === 'ArrowDown' || event.key === 'ArrowUp') &&
+            !(event.target instanceof HTMLTextAreaElement)
+          )
+            step(event.key === 'ArrowDown' ? 1 : -1);
+          else return;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+      >
+        <TextField
+          label="Show only"
+          placeholder="Module, jack, tag or note"
+          type="text"
+          autoFocus
+          value={filter}
+          onChange={setFilter}
+        />
+        {!connections.length && <Empty title="Nothing patched yet" text="Take a cable from the holder, or press C." />}
+        {tags.length > 0 && (
+          <section aria-label="Tags">
+            <header>
+              <h3 className="k-heading">Tags</h3>
+            </header>
+            <TagList workbench={workbench} editing={editing} onEdit={setEditing} />
+          </section>
+        )}
+        {listed.length > 0 && (
+          <section aria-label="Cables">
+            <header>
+              <h3 className="k-heading">Cables</h3>
+              <small>{listed.length}</small>
+            </header>
+            {listed.map(row)}
+          </section>
+        )}
+      </div>
+    </Sheet>
+  );
+}

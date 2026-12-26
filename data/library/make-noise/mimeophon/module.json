@@ -1,0 +1,322 @@
+{
+  "id": "make-noise/mimeophon",
+  "manufacturer": "Make Noise",
+  "model": "Mimeophon",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Stereo delay with several time ranges, clock sync, feedback colouring and hold, covering flanging, chorus, echo, looping and reverb-like smearing.",
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/mimeophon/mimeophon-manual.pdf",
+    "label": "Maker manual, power: requiring 100mA of +12VDC and 10mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L (Mono) In",
+      "xMm": 6.97,
+      "yMm": 15.12,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 20.17,
+      "yMm": 15.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 61.28,
+      "yMm": 15.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 74.32,
+      "yMm": 15.43,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "mixCv",
+      "label": "Mix CV",
+      "xMm": 60.97,
+      "yMm": 28.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "repeatsCv",
+      "label": "Repeats CV",
+      "xMm": 7.03,
+      "yMm": 32.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "haloCv",
+      "label": "Halo CV",
+      "xMm": 74.28,
+      "yMm": 32.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "zoneCv",
+      "label": "Zone CV",
+      "xMm": 7.38,
+      "yMm": 80.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "rateCv",
+      "label": "Rate CV",
+      "xMm": 44.78,
+      "yMm": 86.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "tempoIn",
+      "label": "Tempo",
+      "xMm": 7.32,
+      "yMm": 99.32,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "flipIn",
+      "label": "Flip In",
+      "xMm": 19.38,
+      "yMm": 99.32,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "holdIn",
+      "label": "Hold In",
+      "xMm": 32.42,
+      "yMm": 99.28,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "uRateIn",
+      "label": "µRate",
+      "xMm": 45.47,
+      "yMm": 99.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "rateOut",
+      "label": "Rate Out",
+      "xMm": 7.32,
+      "yMm": 113.28,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "colorCv",
+      "label": "Color CV",
+      "xMm": 74.82,
+      "yMm": 113.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 45.17,
+      "yMm": 18.98,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "repeats",
+      "label": "Repeats",
+      "xMm": 23.67,
+      "yMm": 33.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 45.47,
+      "yMm": 47.88,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "halo",
+      "label": "Halo",
+      "xMm": 70.18,
+      "yMm": 51.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "zone",
+      "label": "Zone",
+      "xMm": 23.77,
+      "yMm": 58.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "zoneAtt",
+      "label": "Zone CV Att.",
+      "xMm": 23.27,
+      "yMm": 79.72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rateAtt",
+      "label": "Rate CV Att.",
+      "xMm": 44.78,
+      "yMm": 69.72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "xMm": 70.32,
+      "yMm": 75.43,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "colorAtt",
+      "label": "Color CV Att.",
+      "xMm": 70.73,
+      "yMm": 98.01,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "flip",
+      "label": "Flip",
+      "xMm": 22.98,
+      "yMm": 113.28,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#fbf7d0"
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "xMm": 36.03,
+      "yMm": 113.28,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#fbf7d0"
+    },
+    {
+      "id": "skew",
+      "label": "Skew",
+      "xMm": 54.97,
+      "yMm": 113.12,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "color": "#fbf7d0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/mimeophon/",
+      "label": "Make Noise product page: HP, depth, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/mimeophon/mimeophon-manual.pdf",
+      "label": "Make Noise manual: jack and control names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

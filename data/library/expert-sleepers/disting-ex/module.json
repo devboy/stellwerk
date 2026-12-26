@@ -1,0 +1,188 @@
+{
+  "id": "expert-sleepers/disting-ex",
+  "manufacturer": "Expert Sleepers",
+  "model": "disting EX",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Multi-function digital module with many selectable algorithms such as delay, reverb, sample playback, oscillators, filters and quantizer, with screen, presets and microSD card.",
+  "power": {
+    "plus12Ma": 229,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.expert-sleepers.co.uk/downloads/manuals/disting_EX_user_manual_1.26.pdf",
+    "label": "Maker manual, power: draws up to 229mA on the +12V rail, and 50mA on the -12V rail. It does not use the 5V rail."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 10.4,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 10.4,
+      "yMm": 83.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 30.44,
+      "yMm": 70.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 30.44,
+      "yMm": 83.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 10.4,
+      "yMm": 57.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 30.2,
+      "yMm": 57.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10.4,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10.4,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 30.2,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 30.2,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 10.4,
+      "yMm": 16.5,
+      "kind": "encoder",
+      "diameterMm": 11.77,
+      "color": "#232127",
+      "bodyColor": "#232127",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#eef0fa"
+    },
+    {
+      "id": "encoder2",
+      "label": "Encoder 2",
+      "xMm": 31.9,
+      "yMm": 16.5,
+      "kind": "encoder",
+      "diameterMm": 11.77,
+      "color": "#232127",
+      "bodyColor": "#232127",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#eef0fa"
+    },
+    {
+      "id": "pot1",
+      "label": "Pot 1",
+      "xMm": 10.4,
+      "yMm": 43.9,
+      "kind": "knob",
+      "diameterMm": 11.77,
+      "color": "#232127",
+      "bodyColor": "#232127",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#eef0fa"
+    },
+    {
+      "id": "pot2",
+      "label": "Pot 2",
+      "xMm": 31.9,
+      "yMm": 43.9,
+      "kind": "knob",
+      "diameterMm": 11.77,
+      "color": "#232127",
+      "bodyColor": "#232127",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#eef0fa"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.expert-sleepers.co.uk/distingEX.html",
+      "label": "Manufacturer specifications and feature description"
+    },
+    {
+      "url": "https://www.expert-sleepers.co.uk/downloads/manuals/disting_EX_user_manual_1.26.pdf",
+      "label": "Manufacturer manual, Inputs and Outputs section and control inventory"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 10.4,
+      "y": 26.4,
+      "width": 24.1,
+      "height": 7.2
+    }
+  ]
+}

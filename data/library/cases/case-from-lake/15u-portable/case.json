@@ -1,0 +1,109 @@
+{
+  "name": "Case From Lake 15U portable",
+  "specification": {
+    "manufacturer": "Case From Lake",
+    "model": "15U portable 126 HP",
+    "openMm": {
+      "widthMm": 690,
+      "heightMm": 570,
+      "depthMm": 570
+    },
+    "closedMm": {
+      "widthMm": 690,
+      "heightMm": 450,
+      "depthMm": 450
+    },
+    "powerSupplyCount": 3,
+    "powerSupplyLabel": "Mean Well",
+    "busBoardCount": 5
+  },
+  "limits": {
+    "supplyMa": {
+      "plus12Ma": 6000,
+      "minus12Ma": 2400
+    },
+    "supplySource": {
+      "url": "https://www.casefromlake.com/product-page/15u-126-hp-84-104-or-other-eurorack-portable-case-powered-patched-resealable",
+      "label": "Maker page, this model: 3x MW PSU (You can use till 6000/2400mA without overstress them)"
+    },
+    "moduleDepthMm": 80,
+    "depthAboveSupplyMm": 40
+  },
+  "banks": [
+    {
+      "id": "bank-top",
+      "label": "Upright",
+      "tiltDeg": 0,
+      "xMm": 0,
+      "yMm": 400.05,
+      "zMm": 0,
+      "wallDepthMm": 55
+    },
+    {
+      "id": "bank-middle",
+      "label": "Angled",
+      "tiltDeg": 45,
+      "xMm": 0,
+      "yMm": 133.35,
+      "zMm": 0,
+      "wallDepthMm": 80
+    },
+    {
+      "id": "bank-bottom",
+      "label": "Flat",
+      "tiltDeg": 90,
+      "xMm": 0,
+      "yMm": 39.06,
+      "zMm": 94.29,
+      "wallDepthMm": 80
+    }
+  ],
+  "rows": [
+    {
+      "id": "row-1",
+      "bankId": "bank-top",
+      "label": "Top 1",
+      "capacityHp": 126,
+      "pitchMm": 133.35,
+      "offsetMm": 0
+    },
+    {
+      "id": "row-2",
+      "bankId": "bank-top",
+      "label": "Top 2",
+      "capacityHp": 126,
+      "pitchMm": 133.35,
+      "offsetMm": 133.35
+    },
+    {
+      "id": "row-3",
+      "bankId": "bank-middle",
+      "label": "Middle",
+      "capacityHp": 126,
+      "pitchMm": 133.35,
+      "offsetMm": 0
+    },
+    {
+      "id": "row-4",
+      "bankId": "bank-bottom",
+      "label": "Bottom 1",
+      "capacityHp": 126,
+      "pitchMm": 133.35,
+      "offsetMm": 0
+    },
+    {
+      "id": "row-5",
+      "bankId": "bank-bottom",
+      "label": "Bottom 2",
+      "capacityHp": 126,
+      "pitchMm": 133.35,
+      "offsetMm": 133.35
+    }
+  ],
+  "placements": [],
+  "sourceNotes": [
+    "Maker page: https://www.casefromlake.com/product-page/15u-126-hp-84-104-or-other-eurorack-portable-case-powered-patched-resealable. Open 690 x 570 x 570 mm, closed 690 x 450 x 450 mm, three Mean Well supplies, five bus boards, 80 mm for modules and 40 mm above the supplies.",
+    "The maker builds to order, so a case can differ: https://www.casefromlake.com/custom-modifications"
+  ],
+  "geometryConfidence": "Five rows of 126 HP and the outer sizes are the maker's. The upright, angled and flat planes are drawn by eye, not measured."
+}

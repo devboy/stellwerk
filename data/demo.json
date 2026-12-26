@@ -1,0 +1,861 @@
+{
+  "format": 1,
+  "name": "Night Shift: bass & pluck",
+  "modules": [],
+  "instances": [
+    {
+      "id": "pam",
+      "definitionId": "alm-busy-circuits/pamelas-new-workout",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "metro",
+      "definitionId": "intellijel/metropolix",
+      "status": "owned",
+      "values": {
+        "ctrl1": 4,
+        "ctrl2": 6.5,
+        "pitch1": 3,
+        "pitch2": 3,
+        "pitch3": 6,
+        "pitch4": 3,
+        "pitch5": 7.5,
+        "pitch6": 4,
+        "pitch7": 2,
+        "pitch8": 5.5
+      }
+    },
+    {
+      "id": "steppy",
+      "definitionId": "intellijel/steppy",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "cosmix",
+      "definitionId": "cosmotronic/cosmix",
+      "status": "owned",
+      "values": {
+        "level1": 8,
+        "level3": 7,
+        "level56": 6,
+        "level78": 5,
+        "level2": 6.5,
+        "level4": 0,
+        "pan1": 5,
+        "pan3": 5,
+        "pan2": 6.5,
+        "pan4": 5,
+        "aux1": 0,
+        "aux2": 3,
+        "aux3": 0,
+        "aux4": 0,
+        "main": 7,
+        "driveLow": 5,
+        "driveHigh": 4,
+        "driveBypass": "DRIVE"
+      }
+    },
+    {
+      "id": "press",
+      "definitionId": "make-noise/pressure-points",
+      "status": "owned",
+      "values": {
+        "x1": 2,
+        "x2": 4,
+        "x3": 6.5,
+        "x4": 8,
+        "y1": 7,
+        "y2": 3,
+        "y3": 5,
+        "y4": 2,
+        "z1": 4,
+        "z2": 7.5,
+        "z3": 3,
+        "z4": 6,
+        "sens": 5
+      }
+    },
+    {
+      "id": "maths",
+      "definitionId": "make-noise/maths",
+      "status": "owned",
+      "values": {
+        "ch1Att": 5,
+        "ch4Att": 6.5,
+        "ch4Rise": 7,
+        "ch4Fall": 7.5,
+        "ch4Response": 5,
+        "ch4Cycle": true
+      }
+    },
+    {
+      "id": "vca",
+      "definitionId": "intellijel/quad-vca",
+      "status": "owned",
+      "values": {
+        "vca1Level": 0,
+        "vca2Level": 0,
+        "vca3Level": 0,
+        "vca4Level": 0,
+        "vca1CvAttenuator": 5,
+        "vca2CvAttenuator": 5
+      }
+    },
+    {
+      "id": "woggle",
+      "definitionId": "make-noise/wogglebug",
+      "status": "owned",
+      "values": {
+        "speed": 2.5,
+        "woggle": 6,
+        "speedAtt": 5,
+        "egoId": 5
+      }
+    },
+    {
+      "id": "zadar",
+      "definitionId": "xaoc-devices/zadar",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "optomix",
+      "definitionId": "make-noise/optomix",
+      "status": "owned",
+      "values": {
+        "ctrlKnob1": 1.5,
+        "dampKnob1": 6.5,
+        "ctrlKnob2": 0,
+        "dampKnob2": 0
+      }
+    },
+    {
+      "id": "atlantix",
+      "definitionId": "intellijel/atlantix",
+      "status": "owned",
+      "values": {
+        "octaveA": 2,
+        "octaveB": 2,
+        "pitchA": 5,
+        "pitchB": 5.2,
+        "saw": 8,
+        "pulse": 3,
+        "sub": 6.5,
+        "noise": 0,
+        "aux1": 0,
+        "aux2": 0,
+        "freq": 3,
+        "q": 5.5,
+        "fm1Vcf": 4,
+        "fm2Vcf": 0,
+        "envAmount": 6,
+        "attack": 0.5,
+        "decay": 4,
+        "sustain": 2,
+        "release": 2.5,
+        "index": 0,
+        "im": 0,
+        "fm2A": 0,
+        "pwm": 2,
+        "pw": 5
+      }
+    },
+    {
+      "id": "grit",
+      "definitionId": "schlappi-engineering/100-grit",
+      "status": "owned",
+      "values": {
+        "frequency": 6.5,
+        "in1Level": 6,
+        "in2Level": 0,
+        "resonance": 3.5,
+        "gain": 4
+      }
+    },
+    {
+      "id": "ad110",
+      "definitionId": "weston-precision-audio/ad110-analog-drums",
+      "status": "owned",
+      "values": {
+        "kickPitch": 3.5,
+        "snarePitch": 5,
+        "kickResonance": 6,
+        "snareDecay": 4,
+        "cymbalDecay": 3.5,
+        "mixBalance": 5,
+        "accentAmount": 6
+      }
+    },
+    {
+      "id": "bia",
+      "definitionId": "noise-engineering/basimilus-iteritas-alter",
+      "status": "owned",
+      "values": {
+        "pitch": 6,
+        "attack": 0,
+        "decay": 3,
+        "morph": 4,
+        "spread": 6,
+        "fold": 3,
+        "harmonic": 5,
+        "mode": "Metal",
+        "range": "Treble"
+      }
+    },
+    {
+      "id": "vector",
+      "definitionId": "ryk-modular/vector-wave",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "drones",
+      "definitionId": "eowave/weather-drones-1-5",
+      "status": "owned",
+      "values": {
+        "fold": 3.5,
+        "spread": 6.5,
+        "osc-freq": 3,
+        "speed": 2,
+        "slew": 7,
+        "filter-freq": 5.5,
+        "filter-mod": 4,
+        "attack": 7,
+        "decay": 8,
+        "level": 7,
+        "feedback": 3.5
+      }
+    },
+    {
+      "id": "buchla",
+      "definitionId": "tiptop-audio/buchla-259t",
+      "status": "owned",
+      "values": {
+        "principal-pitch": 4.5,
+        "mod-frequency": 6,
+        "mod-index": 3.5,
+        "timbre": 6,
+        "symmetry": 4,
+        "order": 6.5,
+        "mod-fine": 5,
+        "principal-fine": 5
+      }
+    },
+    {
+      "id": "mimeo",
+      "definitionId": "make-noise/mimeophon",
+      "status": "owned",
+      "values": {
+        "mix": 4.5,
+        "repeats": 5.5,
+        "rate": 5,
+        "halo": 3.5,
+        "zone": 4,
+        "color": 6
+      }
+    },
+    {
+      "id": "hole",
+      "definitionId": "erica-synths/black-hole-dsp2",
+      "status": "owned",
+      "values": {
+        "p1": 7,
+        "p2": 5,
+        "p3": 4,
+        "inlevel": 6.5,
+        "drywet": 7.5,
+        "crush": 0.5
+      }
+    },
+    {
+      "id": "morph",
+      "definitionId": "make-noise/morphagene",
+      "status": "owned",
+      "values": {
+        "sos": 5,
+        "geneSize": 3,
+        "slide": 2.5,
+        "morph": 6,
+        "variSpeed": 6.5,
+        "organize": 4
+      }
+    },
+    {
+      "id": "bluebox",
+      "definitionId": "1010music/bluebox",
+      "status": "owned",
+      "values": {}
+    }
+  ],
+  "case": {
+    "body": "travel",
+    "name": "Travel case",
+    "banks": [
+      {
+        "id": "bank-upright",
+        "label": "Upright",
+        "tiltDeg": 0,
+        "xMm": 0,
+        "yMm": 520.99,
+        "zMm": 0,
+        "wallDepthMm": 140
+      },
+      {
+        "id": "bank-angled",
+        "label": "Angled",
+        "tiltDeg": 45,
+        "xMm": 0,
+        "yMm": 214.29,
+        "zMm": 0,
+        "wallDepthMm": 90
+      },
+      {
+        "id": "bank-flat",
+        "label": "Flat",
+        "tiltDeg": 90,
+        "xMm": 0,
+        "yMm": 120,
+        "zMm": 94.29,
+        "wallDepthMm": 90
+      }
+    ],
+    "rows": [
+      {
+        "id": "row-top",
+        "bankId": "bank-upright",
+        "label": "Row 1",
+        "capacityHp": 104,
+        "pitchMm": 133.35,
+        "offsetMm": 0
+      },
+      {
+        "id": "row-bottom",
+        "bankId": "bank-upright",
+        "label": "Row 2",
+        "capacityHp": 104,
+        "pitchMm": 133.35,
+        "offsetMm": 133.35
+      },
+      {
+        "id": "row-angled",
+        "bankId": "bank-angled",
+        "label": "Angled",
+        "capacityHp": 104,
+        "pitchMm": 133.35,
+        "offsetMm": 0
+      },
+      {
+        "id": "row-flat",
+        "bankId": "bank-flat",
+        "label": "Flat",
+        "capacityHp": 104,
+        "pitchMm": 133.35,
+        "offsetMm": 0
+      }
+    ],
+    "placements": [
+      {
+        "instanceId": "drones",
+        "rowId": "row-top",
+        "xHp": 0
+      },
+      {
+        "instanceId": "hole",
+        "rowId": "row-top",
+        "xHp": 24
+      },
+      {
+        "instanceId": "buchla",
+        "rowId": "row-top",
+        "xHp": 40
+      },
+      {
+        "instanceId": "mimeo",
+        "rowId": "row-top",
+        "xHp": 74
+      },
+      {
+        "instanceId": "zadar",
+        "rowId": "row-top",
+        "xHp": 90
+      },
+      {
+        "instanceId": "atlantix",
+        "rowId": "row-bottom",
+        "xHp": 0
+      },
+      {
+        "instanceId": "grit",
+        "rowId": "row-bottom",
+        "xHp": 42
+      },
+      {
+        "instanceId": "bia",
+        "rowId": "row-bottom",
+        "xHp": 56
+      },
+      {
+        "instanceId": "ad110",
+        "rowId": "row-bottom",
+        "xHp": 66
+      },
+      {
+        "instanceId": "morph",
+        "rowId": "row-bottom",
+        "xHp": 82
+      },
+      {
+        "instanceId": "maths",
+        "rowId": "row-angled",
+        "xHp": 0
+      },
+      {
+        "instanceId": "woggle",
+        "rowId": "row-angled",
+        "xHp": 20
+      },
+      {
+        "instanceId": "metro",
+        "rowId": "row-angled",
+        "xHp": 30
+      },
+      {
+        "instanceId": "pam",
+        "rowId": "row-angled",
+        "xHp": 64
+      },
+      {
+        "instanceId": "steppy",
+        "rowId": "row-angled",
+        "xHp": 72
+      },
+      {
+        "instanceId": "optomix",
+        "rowId": "row-angled",
+        "xHp": 80
+      },
+      {
+        "instanceId": "vca",
+        "rowId": "row-angled",
+        "xHp": 88
+      },
+      {
+        "instanceId": "press",
+        "rowId": "row-flat",
+        "xHp": 0
+      },
+      {
+        "instanceId": "vector",
+        "rowId": "row-flat",
+        "xHp": 20
+      },
+      {
+        "instanceId": "cosmix",
+        "rowId": "row-flat",
+        "xHp": 37
+      },
+      {
+        "instanceId": "bluebox",
+        "rowId": "row-flat",
+        "xHp": 53
+      }
+    ],
+    "sourceNotes": [],
+    "geometryConfidence": "A generic travel case with the proportions of common ones.",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 3000,
+        "minus12Ma": 2000,
+        "plus5Ma": 1500
+      },
+      "moduleDepthMm": 65
+    }
+  },
+  "patch": {
+    "connections": [
+      {
+        "id": "c1",
+        "from": {
+          "instanceId": "pam",
+          "portId": "out1"
+        },
+        "to": {
+          "instanceId": "metro",
+          "portId": "clockIn"
+        },
+        "color": "#e7bb68"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "instanceId": "pam",
+          "portId": "out2"
+        },
+        "to": {
+          "instanceId": "steppy",
+          "portId": "clk"
+        },
+        "color": "#e7bb68"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "instanceId": "pam",
+          "portId": "out3"
+        },
+        "to": {
+          "instanceId": "mimeo",
+          "portId": "tempoIn"
+        },
+        "color": "#e7bb68"
+      },
+      {
+        "id": "c4",
+        "from": {
+          "instanceId": "steppy",
+          "portId": "outA"
+        },
+        "to": {
+          "instanceId": "ad110",
+          "portId": "kickIn"
+        },
+        "color": "#fd985f"
+      },
+      {
+        "id": "c5",
+        "from": {
+          "instanceId": "steppy",
+          "portId": "outB"
+        },
+        "to": {
+          "instanceId": "ad110",
+          "portId": "chIn"
+        },
+        "color": "#fd985f"
+      },
+      {
+        "id": "c6",
+        "from": {
+          "instanceId": "steppy",
+          "portId": "outC"
+        },
+        "to": {
+          "instanceId": "bia",
+          "portId": "trig-in"
+        },
+        "color": "#fd985f"
+      },
+      {
+        "id": "c7",
+        "from": {
+          "instanceId": "ad110",
+          "portId": "mixOut"
+        },
+        "to": {
+          "instanceId": "cosmix",
+          "portId": "in1"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c8",
+        "from": {
+          "instanceId": "bia",
+          "portId": "out"
+        },
+        "to": {
+          "instanceId": "cosmix",
+          "portId": "in2"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c9",
+        "from": {
+          "instanceId": "metro",
+          "portId": "pitch1"
+        },
+        "to": {
+          "instanceId": "atlantix",
+          "portId": "pitchAIn"
+        },
+        "color": "#75e1ba"
+      },
+      {
+        "id": "c10",
+        "from": {
+          "instanceId": "metro",
+          "portId": "gate1"
+        },
+        "to": {
+          "instanceId": "atlantix",
+          "portId": "gateIn"
+        },
+        "color": "#fd985f"
+      },
+      {
+        "id": "c11",
+        "from": {
+          "instanceId": "atlantix",
+          "portId": "out"
+        },
+        "to": {
+          "instanceId": "grit",
+          "portId": "in1"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c12",
+        "from": {
+          "instanceId": "grit",
+          "portId": "distOut"
+        },
+        "to": {
+          "instanceId": "cosmix",
+          "portId": "in3"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c13",
+        "from": {
+          "instanceId": "metro",
+          "portId": "pitch2"
+        },
+        "to": {
+          "instanceId": "buchla",
+          "portId": "principal-keyboard-art-in"
+        },
+        "color": "#75e1ba"
+      },
+      {
+        "id": "c14",
+        "from": {
+          "instanceId": "metro",
+          "portId": "gate2"
+        },
+        "to": {
+          "instanceId": "optomix",
+          "portId": "strike1"
+        },
+        "color": "#fd985f",
+        "annotation": "A low pass gate: the trigger alone makes the pluck, no envelope needed."
+      },
+      {
+        "id": "c15",
+        "from": {
+          "instanceId": "buchla",
+          "portId": "principal-final-out"
+        },
+        "to": {
+          "instanceId": "optomix",
+          "portId": "in1"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c16",
+        "from": {
+          "instanceId": "optomix",
+          "portId": "out1"
+        },
+        "to": {
+          "instanceId": "mimeo",
+          "portId": "inL"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c17",
+        "from": {
+          "instanceId": "mimeo",
+          "portId": "outL"
+        },
+        "to": {
+          "instanceId": "cosmix",
+          "portId": "in5"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c18",
+        "from": {
+          "instanceId": "maths",
+          "portId": "ch4Unity"
+        },
+        "to": {
+          "instanceId": "atlantix",
+          "portId": "fm1VcfIn"
+        },
+        "color": "#c6a3fb",
+        "annotation": "Maths cycling as a very slow LFO: it opens and closes the bass filter over many bars."
+      },
+      {
+        "id": "c19",
+        "from": {
+          "instanceId": "woggle",
+          "portId": "smoothCv"
+        },
+        "to": {
+          "instanceId": "drones",
+          "portId": "cv-in"
+        },
+        "color": "#c6a3fb",
+        "annotation": "Smooth random voltage into the pitch input: the drone wanders on its own."
+      },
+      {
+        "id": "c20",
+        "from": {
+          "instanceId": "drones",
+          "portId": "filter-out"
+        },
+        "to": {
+          "instanceId": "hole",
+          "portId": "inl"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c21",
+        "from": {
+          "instanceId": "hole",
+          "portId": "outl"
+        },
+        "to": {
+          "instanceId": "morph",
+          "portId": "inL"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c22",
+        "from": {
+          "instanceId": "morph",
+          "portId": "outL"
+        },
+        "to": {
+          "instanceId": "cosmix",
+          "portId": "in7"
+        },
+        "color": "#83bbff"
+      },
+      {
+        "id": "c23",
+        "from": {
+          "instanceId": "cosmix",
+          "portId": "outL"
+        },
+        "to": {
+          "instanceId": "bluebox",
+          "portId": "input-1"
+        },
+        "color": "#7fd8e8"
+      },
+      {
+        "id": "c24",
+        "from": {
+          "instanceId": "cosmix",
+          "portId": "outR"
+        },
+        "to": {
+          "instanceId": "bluebox",
+          "portId": "input-2"
+        },
+        "color": "#7fd8e8"
+      }
+    ],
+    "paths": [
+      {
+        "id": "tag-clock",
+        "label": "Clock",
+        "annotation": "",
+        "color": "#e7bb68",
+        "connectionIds": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      },
+      {
+        "id": "tag-drums",
+        "label": "Drums",
+        "annotation": "",
+        "color": "#fd985f",
+        "connectionIds": [
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "id": "tag-bass",
+        "label": "Bass",
+        "annotation": "",
+        "color": "#75e1ba",
+        "connectionIds": [
+          "c9",
+          "c10",
+          "c11",
+          "c12",
+          "c18"
+        ]
+      },
+      {
+        "id": "tag-lead",
+        "label": "Lead",
+        "annotation": "",
+        "color": "#fa82a2",
+        "connectionIds": [
+          "c3",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "id": "tag-drone",
+        "label": "Drone",
+        "annotation": "",
+        "color": "#7fd8e8",
+        "connectionIds": [
+          "c19",
+          "c20",
+          "c21",
+          "c22"
+        ]
+      },
+      {
+        "id": "tag-modulation",
+        "label": "Modulation",
+        "annotation": "",
+        "color": "#c6a3fb",
+        "connectionIds": [
+          "c18",
+          "c19"
+        ]
+      },
+      {
+        "id": "tag-mix",
+        "label": "Mix",
+        "annotation": "",
+        "color": "#83bbff",
+        "connectionIds": [
+          "c7",
+          "c8",
+          "c12",
+          "c17",
+          "c22",
+          "c23",
+          "c24"
+        ]
+      }
+    ]
+  }
+}

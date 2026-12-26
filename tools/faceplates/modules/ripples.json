@@ -1,0 +1,47 @@
+{
+  "variants": {
+    "mutable-instruments/ripples": {"panel":"#f1f1ef","ink":"#1d1d1f","grey":"#6c6d6f","well":"#707173","pale":"#b9babc","faint":"#cdcecf","rose":"#c2415f","lamp":"#d8dbd2","finish":"satin"}
+  },
+  "maker": "Mutable Instruments",
+  "name": "Ripples",
+  "type": {"all":{"weight":750}},
+  "title": {"at":[20.05,4.35],"cap":2.56,"length":14.51},
+  "sign": {"at":[20.05,125.77],"cap":1.45,"length":17.06},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":4.61,"y":75.51,"d":3,"color":"$lamp"},
+    {"x":4.61,"y":90.1,"d":3,"color":"$lamp"}
+  ],
+  "print": [
+    {"text":"FREQUENCY","at":[13.23,38.48],"cap":2.22,"length":15.87},
+    {"text":"RESO","at":[30.38,57.85],"cap":2.22,"length":6.91},
+    {"curve":[[12.88,40.53],[13.23,49.4],[20.05,52.82],[20.05,60.49]],"color":"$ink","dash":"dotted","weight":0.5},
+    {"line":[[20.05,61.35],[20.05,63.4]],"weight":0.55},
+    {"text":"−","at":[17.06,61.18],"cap":1.71,"length":1.37,"color":"$grey"},
+    {"text":"+","at":[23.04,61.18],"cap":1.71,"length":1.37,"color":"$grey"},
+    {"curve":[[20.05,65.96],[20.05,70.73],[20.05,77.56],[20.05,82.34]],"color":"$ink","dash":"dotted","weight":0.5},
+    {"curve":[[31.06,59.98],[32.59,65.61],[32.17,75.85],[32.08,82.34]],"color":"$ink","dash":"dotted","weight":0.5},
+    {"curve":[[8.02,66.04],[8.02,68.17],[8.02,70.73],[8.02,73.46]],"color":"$ink","dash":"dotted","weight":0.5},
+    {"dial":"input1Level","r":4.4,"count":9,"from":-135,"to":-20,"length":0.5,"color":"$grey","weight":0.4},
+    {"dial":"input1Level","r":4.3,"count":13,"from":-5,"to":135,"length":0.95,"color":"$rose","weight":0.45},
+    {"text":"IN 1","at":[9.39,75.43],"cap":2.22,"length":4.78},
+    {"text":"IN 2","at":[9.39,89.93],"cap":2.22,"length":4.95},
+    {"text":"V/OCT","at":[20.05,89.93],"cap":2.22,"length":7.76},
+    {"text":"LEVEL","at":[32.25,89.93],"cap":2.22,"length":8.11},
+    {"box":[1.88,102.47,36.43,14.77],"fill":"$well","radius":1},
+    {"line":[[6.91,105.46],[7.25,104.1],[9.22,104.1]],"color":"$panel","weight":0.5,"radius":0.9},
+    {"line":[[18.69,105.38],[19.54,105.38],[20.05,104.01],[20.56,105.38],[21.5,105.38]],"color":"$panel","weight":0.5,"radius":0.9},
+    {"line":[[30.97,104.1],[32.94,104.1],[33.36,105.46]],"color":"$panel","weight":0.5,"radius":0.9},
+    {"line":[[31.23,18.6],[33.36,18.6],[33.7,19.8]],"color":"$grey","weight":0.5,"radius":0.9},
+    {"line":[[31.23,31.23],[32.51,31.23],[33.7,32.42]],"color":"$grey","weight":0.5,"radius":0.9},
+    {"curve":[[32.34,96.5],[30.03,98.89],[28.58,102.3],[29.35,106.57]],"color":"$grey","dash":"dotted","weight":0.5},
+    {"icon":"down","at":[29.35,106.23],"size":1.2,"color":"$panel"},
+    {"line":[[1.88,119.2],[38.31,119.2]],"color":"$pale","weight":0.7,"radius":0}
+  ],
+  "motifs": [
+    {"motif":"waves","color":"$pale","areas":[[1,7.6,38.2,4.2]],"pitch":1.1,"length":6,"swell":0.45},
+    {"motif":"waves","color":"$faint","areas":[[1,43,21,20]],"pitch":2.1,"length":11,"swell":0.9}
+  ]
+}

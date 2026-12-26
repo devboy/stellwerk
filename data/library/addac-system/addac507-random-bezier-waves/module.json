@@ -1,0 +1,294 @@
+{
+  "id": "addac-system/addac507-random-bezier-waves",
+  "manufacturer": "ADDAC System",
+  "model": "ADDAC507 Random Bezier Waves",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two random voltage generators that glide between random points with adjustable curve, like wandering LFOs, with level, offset, inverted, average and gate outputs.",
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.addacsystem.com/en/products/modules/addac500-series/addac507",
+    "label": "Maker page, power: 70mA +12V 40mA -12V"
+  },
+  "ports": [
+    {
+      "id": "freqCvA",
+      "label": "A FREQ CV",
+      "xMm": 7.412,
+      "yMm": 89.921,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "levelCvA",
+      "label": "A LEVEL CV",
+      "xMm": 19.362,
+      "yMm": 89.921,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "levelCvB",
+      "label": "B LEVEL CV",
+      "xMm": 31.521,
+      "yMm": 89.796,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "freqCvB",
+      "label": "B FREQ CV",
+      "xMm": 43.471,
+      "yMm": 89.733,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "gateA",
+      "label": "A GATE",
+      "xMm": 7.349,
+      "yMm": 102.496,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "average",
+      "label": "AB AVERAGE",
+      "xMm": 19.425,
+      "yMm": 102.496,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "invertedAverage",
+      "label": "INVERTED AVG.",
+      "xMm": 31.396,
+      "yMm": 102.496,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "gateB",
+      "label": "B GATE",
+      "xMm": 43.513,
+      "yMm": 102.496,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "waveA",
+      "label": "A WAVE",
+      "xMm": 7.308,
+      "yMm": 114.967,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "invertedWaveA",
+      "label": "A INV. WAVE",
+      "xMm": 19.196,
+      "yMm": 115.029,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "invertedWaveB",
+      "label": "B INV. WAVE",
+      "xMm": 31.479,
+      "yMm": 115.029,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "waveB",
+      "label": "B WAVE",
+      "xMm": 43.451,
+      "yMm": 115.196,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequencyA",
+      "label": "A FREQUENCY",
+      "xMm": 9.5,
+      "yMm": 20,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2ecd8",
+      "bodyColor": "#f2ecd8",
+      "grip": "fluted",
+      "markColor": "#141519"
+    },
+    {
+      "id": "frequencyB",
+      "label": "B FREQUENCY",
+      "xMm": 42.1,
+      "yMm": 20,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2ecd8",
+      "bodyColor": "#f2ecd8",
+      "grip": "fluted",
+      "markColor": "#141519"
+    },
+    {
+      "id": "levelA",
+      "label": "A LEVEL",
+      "xMm": 9.5,
+      "yMm": 39.4,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2ecd8",
+      "bodyColor": "#f2ecd8",
+      "grip": "fluted",
+      "markColor": "#141519"
+    },
+    {
+      "id": "limitA",
+      "label": "A LIMIT / FOLD / THRU",
+      "xMm": 20.7,
+      "yMm": 33.9,
+      "kind": "switch",
+      "diameterMm": 4.8
+    },
+    {
+      "id": "limitB",
+      "label": "B LIMIT / FOLD / THRU",
+      "xMm": 30.9,
+      "yMm": 33.9,
+      "kind": "switch",
+      "diameterMm": 4.8
+    },
+    {
+      "id": "levelB",
+      "label": "B LEVEL",
+      "xMm": 42.1,
+      "yMm": 39.4,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2ecd8",
+      "bodyColor": "#f2ecd8",
+      "grip": "fluted",
+      "markColor": "#141519"
+    },
+    {
+      "id": "offsetA",
+      "label": "A OFFSET",
+      "xMm": 7.1,
+      "yMm": 59.2,
+      "kind": "knob",
+      "diameterMm": 7.8,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "curveA",
+      "label": "A CURVE",
+      "xMm": 19.9,
+      "yMm": 59.2,
+      "kind": "knob",
+      "diameterMm": 7.8,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "curveB",
+      "label": "B CURVE",
+      "xMm": 32.3,
+      "yMm": 59.2,
+      "kind": "knob",
+      "diameterMm": 7.8,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "offsetB",
+      "label": "B OFFSET",
+      "xMm": 44.6,
+      "yMm": 59.2,
+      "kind": "knob",
+      "diameterMm": 7.8,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "frequencyAttenA",
+      "label": "A FREQ CV attenuator",
+      "xMm": 7.2,
+      "yMm": 74.1,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "levelAttenA",
+      "label": "A LEVEL CV attenuator",
+      "xMm": 19.5,
+      "yMm": 74.1,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "levelAttenB",
+      "label": "B LEVEL CV attenuator",
+      "xMm": 32,
+      "yMm": 74.1,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    },
+    {
+      "id": "frequencyAttenB",
+      "label": "B FREQ CV attenuator",
+      "xMm": 44.2,
+      "yMm": 74.1,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#141519",
+      "bodyColor": "#141519",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.addacsystem.com/en/products/modules/addac500-series/addac507",
+      "label": "Manufacturer description, panel image and feature documentation"
+    },
+    {
+      "url": "https://www.addacsystem.com/contents/productdownload/ADDAC507_BezierWaves_A_2.pdf",
+      "label": "Manufacturer user guide; panel labels and functionality"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

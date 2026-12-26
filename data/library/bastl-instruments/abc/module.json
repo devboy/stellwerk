@@ -1,0 +1,221 @@
+{
+  "id": "bastl-instruments/abc",
+  "manufacturer": "Bastl Instruments",
+  "model": "ABC",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Six-input signal mixer arranged as two groups of three with their own outputs, usable for audio or CV. Discontinued.",
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/files/manual-abc-web.pdf",
+    "label": "Maker manual, power: power consumption: +12 <10mA, -12 <10mA"
+  },
+  "ports": [
+    {
+      "id": "in-a",
+      "label": "A",
+      "xMm": 6.8,
+      "yMm": 77.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-b",
+      "label": "B",
+      "xMm": 6.8,
+      "yMm": 89.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-c",
+      "label": "C",
+      "xMm": 6.8,
+      "yMm": 101.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-d",
+      "label": "D",
+      "xMm": 18.6,
+      "yMm": 72.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-e",
+      "label": "E",
+      "xMm": 18.6,
+      "yMm": 84.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "in-f",
+      "label": "F",
+      "xMm": 18.8,
+      "yMm": 95.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-abc",
+      "label": "A+B+C",
+      "xMm": 6.6,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    },
+    {
+      "id": "out-def",
+      "label": "D+E+F",
+      "xMm": 18.8,
+      "yMm": 107.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#e8e8e3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level-a",
+      "label": "A",
+      "xMm": 6.7,
+      "yMm": 24.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "level-b",
+      "label": "B",
+      "xMm": 6.7,
+      "yMm": 43.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "level-c",
+      "label": "C",
+      "xMm": 6.7,
+      "yMm": 63,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "level-d",
+      "label": "D",
+      "xMm": 18.9,
+      "yMm": 14.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "level-e",
+      "label": "E",
+      "xMm": 19,
+      "yMm": 34,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    },
+    {
+      "id": "level-f",
+      "label": "F",
+      "xMm": 18.8,
+      "yMm": 53.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "knurled"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/abc",
+      "label": "Bastl product page: name, functions, width, depth"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-abc-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 18,
+      "y": 2.5
+    },
+    {
+      "x": 18,
+      "y": 125.6
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

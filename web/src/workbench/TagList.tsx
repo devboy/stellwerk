@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { Button, IconButton, Swatch, TextArea, TextField } from '../design';
+import { createNames } from '../model/names';
+import { changeTag, findTag, joinTags, leavesCables, NAME_LENGTH, removeTag, type Tag } from '../model/tags';
+import type { Workbench } from './api';
+import { ColorRow } from './ColorRow';
+import { useSavedText } from '../views/useSavedText';
+
+function TagEditor({ workbench: { change, project, tags, tagFilter }, tag }: { workbench: Workbench; tag: Tag }) {
+  const [into, setInto] = useState<Tag | null>(null);
+  // Taking a name another tag has would join the two, so that is asked first.
+  const name = useSavedText(
+    tag.label,
+    label => {
+      const other = findTag(project, label, tag.id);
+      setInto(other ?? null);
+      return other ? Promise.resolve(true) : change(current => changeTag(current, tag.id, { label }));
+    },
+    { required: true },
+  );
+  const note = useSavedText(tag.annotation, annotation =>
+    change(current => changeTag(current, tag.id, { annotation })),
+  );
+  const names = createNames(project);
+  const join = (other: Tag) => {
+    const shown = tagFilter.ids.includes(tag.id);
+    void change(current => joinTags(current, tag.id, other.id), undefined, {
+      title: `Joined tag ${tag.label} into ${other.label}`,
+    }).then(done => {
+      if (done && shown) tagFilter.show(other.id);
+    });
+  };
+  return (
+    <div className="tag-editor">
+      <TextField label="Name" {...name} maxLength={NAME_LENGTH} />
+      {into && (
+        <div className="tag-editor__join" role="alert">
+          <span>
+            There is a tag “{into.label}” already. Join “{tag.label}” into it?
+          </span>
+          <Button look="main" onClick={() => join(into)}>
+            Join
+          </Button>
+          <Button onClick={() => setInto(null)}>Cancel</Button>
+        </div>
+      )}
+      <ColorRow value={tag.color} onPick={color => void change(current => changeTag(current, tag.id, { color }))} />
+      <TextArea label="Note" {...note} rows={2} maxLength={2000} />
+      <details>
+        <summary>Choose cables</summary>
+        {project.patch.connections.map(cable => (
+          <label key={cable.id} className="tag-choice">
+            <input
+              type="checkbox"
+              checked={tag.connectionIds.includes(cable.id)}
+              onChange={event => {
+                if (event.target.checked) tags.add([cable.id], [tag.label]);
+                else tags.remove(tag.id, [cable.id]);
+              }}
+            />
+            <Swatch color={cable.color ?? ''} name="" />
+            {names.place(cable.from)} → {names.place(cable.to)}
+          </label>
+        ))}
+      </details>
+      <Button look="remove" icon="remove" onClick={() => void change(current => removeTag(current, tag.id))}>
+        Delete the tag
+      </Button>
+    </div>
+  );
+}
+
+/** All tags with their number of cables. A click shows only theirs; each further one narrows that down. */
+export function TagList({
+  workbench,
+  editing,
+  onEdit,
+}: {
+  workbench: Workbench;
+  editing: string | null;
+  onEdit(id: string | null): void;
+}) {
+  const { project, showCables, tagFilter } = workbench;
+  return (
+    <ul className="tag-list" aria-label="Tags">
+      {project.patch.paths.map(tag => {
+        const chosen = tagFilter.ids.includes(tag.id);
+        return (
+          <li
+            key={tag.id}
+            onPointerEnter={() => showCables(new Set(tag.connectionIds))}
+            onPointerLeave={() => showCables(null)}
+          >
+            <div className="tag-list__row">
+              <button
+                type="button"
+                className="tag-list__tag"
+                aria-pressed={chosen}
+                disabled={!chosen && !leavesCables(project, tagFilter.ids, tag.id)}
+                title={tag.annotation || undefined}
+                onClick={() => {
+                  showCables(null);
+                  tagFilter.toggle(tag.id);
+                }}
+              >
+                <Swatch color={tag.color} name="" />
+                <span>{tag.label}</span>
+                <small>{tag.connectionIds.length}</small>
+              </button>
+              <IconButton
+                icon="edit"
+                label={`Change ${tag.label}`}
+                side="left"
+                on={editing === tag.id}
+                onClick={() => onEdit(editing === tag.id ? null : tag.id)}
+              />
+            </div>
+            {editing === tag.id ? (
+              <TagEditor workbench={workbench} tag={tag} />
+            ) : (
+              chosen && tag.annotation && <p className="k-small">{tag.annotation}</p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

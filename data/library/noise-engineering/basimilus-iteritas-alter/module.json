@@ -1,0 +1,291 @@
+{
+  "id": "noise-engineering/basimilus-iteritas-alter",
+  "manufacturer": "Noise Engineering",
+  "model": "Basimilus Iteritas Alter",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Digital drum synthesizer voice: a small bank of oscillators plus noise, with wavefolding and decay control for kicks, percussion, metallic hits and bass.",
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/products/basimilus-iteritas-alter/",
+    "label": "Maker page, power: Current draw: +12v:150mA/80mA(if +5v on) / -12v: 5mA/5mA / +5v:0ma/90ma (if +5v on)"
+  },
+  "ports": [
+    {
+      "id": "pitch-in",
+      "label": "Pitch",
+      "xMm": 6.31,
+      "yMm": 81.38,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 8 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "attack-in",
+      "label": "Attack",
+      "xMm": 29.25,
+      "yMm": 81.38,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "slm-in",
+      "label": "S/L/M",
+      "xMm": 44.9,
+      "yMm": 80.85,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "spread-in",
+      "label": "Spread",
+      "xMm": 6.23,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "morph-in",
+      "label": "Morph",
+      "xMm": 17.86,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "decay-in",
+      "label": "Decay",
+      "xMm": 29.41,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "bat-in",
+      "label": "B/A/T",
+      "xMm": 44.82,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "harm-in",
+      "label": "Harm",
+      "xMm": 6.39,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "fold-in",
+      "label": "Fold",
+      "xMm": 17.86,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "trig-in",
+      "label": "Trig",
+      "xMm": 29.25,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.9,
+      "yMm": 110.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 8.85,
+      "yMm": 16.96,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 42.69,
+      "yMm": 16.8,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 25.4,
+      "yMm": 28.36,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 9.18,
+      "yMm": 38.93,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 42.36,
+      "yMm": 38.93,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 25.56,
+      "yMm": 49.83,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "harmonic",
+      "label": "Harmonic",
+      "xMm": 8.85,
+      "yMm": 61.46,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "mode",
+      "label": "Skin/Liquid/Metal",
+      "xMm": 42.52,
+      "yMm": 56.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Metal",
+        "Liquid",
+        "Skin"
+      ],
+      "default": "Liquid",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "range",
+      "label": "Bass/Alto/Treble",
+      "xMm": 42.52,
+      "yMm": 65.32,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Treble",
+        "Alto",
+        "Bass"
+      ],
+      "default": "Alto",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "hit",
+      "label": "HIT",
+      "xMm": 24.33,
+      "yMm": 68.1,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/basimilus-iteritas-alter",
+      "label": "Noise Engineering product page: identity, 10 HP, discontinued"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/basimilus-iteritas-alter/",
+      "label": "Noise Engineering manual: controls, jacks, voltages"
+    },
+    {
+      "url": "https://schneidersladen.de/en/noise-engineering-basimilus-iteritas-alter-silver",
+      "label": "SchneidersLaden listing (silver version): depth 38 mm"
+    },
+    {
+      "url": "https://noiseengineering.us/products/basimilus-iteritas-alter/",
+      "label": "Maker page, power: Current draw: +12v:150mA/80mA(if +5v on) / -12v: 5mA/5mA / +5v:0ma/90ma (if +5v on)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 43.5,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    },
+    {
+      "x": 43.5,
+      "y": 125.6
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

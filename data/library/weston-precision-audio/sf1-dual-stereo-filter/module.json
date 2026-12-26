@@ -1,0 +1,381 @@
+{
+  "id": "weston-precision-audio/sf1-dual-stereo-filter",
+  "manufacturer": "Weston Precision Audio",
+  "model": "SF1 Dual / Stereo Filter",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two voltage controlled filters, usable separately or linked as a stereo filter, with several response types and a CV panner or crossfader.",
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 135,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/sf1manual.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 135mA / 135mA"
+  },
+  "ports": [
+    {
+      "id": "cutoffCvL",
+      "label": "Cutoff (L)",
+      "xMm": 9.7,
+      "yMm": 60.9,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "cutoffCvR",
+      "label": "Cutoff (R)",
+      "xMm": 81.5,
+      "yMm": 60.9,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "resCvL",
+      "label": "Resonance (L)",
+      "xMm": 9.7,
+      "yMm": 76.95,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "resCvR",
+      "label": "Resonance (R)",
+      "xMm": 81.5,
+      "yMm": 76.95,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "panCvIn",
+      "label": "Pan CV",
+      "xMm": 45.7,
+      "yMm": 81.1,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "voctL",
+      "label": "1 V/OCT (L)",
+      "xMm": 38.5,
+      "yMm": 96,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "voctR",
+      "label": "1 V/OCT (R)",
+      "xMm": 52.85,
+      "yMm": 95.95,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "inL",
+      "label": "L In",
+      "xMm": 38.5,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 52.85,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "outL1",
+      "label": "L1 Out",
+      "xMm": 7.7,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "outL2",
+      "label": "L2 Out",
+      "xMm": 21.8,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "outR1",
+      "label": "R1 Out",
+      "xMm": 69.5,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "audio"
+    },
+    {
+      "id": "outR2",
+      "label": "R2 Out",
+      "xMm": 83.6,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoffL",
+      "label": "Cutoff (L)",
+      "xMm": 8.85,
+      "yMm": 18,
+      "kind": "knob",
+      "diameterMm": 13.86,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "resL",
+      "label": "Resonance (L)",
+      "xMm": 32.8,
+      "yMm": 18,
+      "kind": "knob",
+      "diameterMm": 13.86,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "resR",
+      "label": "Resonance (R)",
+      "xMm": 58.8,
+      "yMm": 18,
+      "kind": "knob",
+      "diameterMm": 13.86,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "cutoffR",
+      "label": "Cutoff (R)",
+      "xMm": 82.75,
+      "yMm": 18,
+      "kind": "knob",
+      "diameterMm": 13.86,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "cutoffAttL",
+      "label": "Cutoff CV -/+ (L)",
+      "xMm": 8.85,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "levelL",
+      "label": "In Level (L)",
+      "xMm": 32.75,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "levelR",
+      "label": "In Level (R)",
+      "xMm": 58.75,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "cutoffAttR",
+      "label": "Cutoff CV -/+ (R)",
+      "xMm": 82.9,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "xMm": 45.7,
+      "yMm": 28.1,
+      "kind": "button",
+      "diameterMm": 6.32,
+      "color": "#e8e5d8"
+    },
+    {
+      "id": "pan",
+      "label": "Pan",
+      "xMm": 32.9,
+      "yMm": 69.8,
+      "kind": "knob",
+      "diameterMm": 12.88,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "panCv",
+      "label": "Pan CV",
+      "xMm": 58.8,
+      "yMm": 69.8,
+      "kind": "knob",
+      "diameterMm": 12.88,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.86
+    },
+    {
+      "id": "slopeL1",
+      "label": "L1 Slope",
+      "xMm": 6.4,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "24 dB",
+        "12 dB"
+      ],
+      "default": "24 dB",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "modeL1",
+      "label": "L1",
+      "xMm": 17.05,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BP",
+        "HP",
+        "LP"
+      ],
+      "default": "BP",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "modeL2",
+      "label": "L2",
+      "xMm": 27.7,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Phaser",
+        "All-Pass",
+        "Notch"
+      ],
+      "default": "Phaser",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "slopeR1",
+      "label": "R1 Slope",
+      "xMm": 62.45,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "24 dB",
+        "12 dB"
+      ],
+      "default": "24 dB",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "modeR1",
+      "label": "R1",
+      "xMm": 73.1,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BP",
+        "HP",
+        "LP"
+      ],
+      "default": "BP",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    },
+    {
+      "id": "modeR2",
+      "label": "R2",
+      "xMm": 83.75,
+      "yMm": 94.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Phaser",
+        "All-Pass",
+        "Notch"
+      ],
+      "default": "Phaser",
+      "diameterMm": 4.62,
+      "color": "#c4c6c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/sf1.html",
+      "label": "Weston Precision Audio product page: name, HP, depth, features"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/sf1manual.pdf",
+      "label": "SF1 user manual rev 01: controls, switch positions, jacks, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

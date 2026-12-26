@@ -1,0 +1,191 @@
+{
+  "id": "verbos-electronics/amp-tone",
+  "manufacturer": "Verbos Electronics",
+  "model": "Amp & Tone",
+  "variant": "2020 version",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Discrete transistor Sallen-Key low-pass filter feeding a VCA that takes exponential and linear CV, able to add distortion at the input or filter stage.",
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 83,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/tech-cards/AMP+&+TONE+Tech+Card.pdf",
+    "label": "Maker manual, power: 10HP • 180g • +12v 85mA • -12v 83mA"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Output",
+      "xMm": 44.74,
+      "yMm": 15.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "in",
+      "label": "Input",
+      "xMm": 5.57,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "freqCv",
+      "label": "Freq. cv",
+      "xMm": 16.47,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "expCv",
+      "label": "Exp. cv",
+      "xMm": 31.3,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    },
+    {
+      "id": "linCv",
+      "label": "Lin. cv",
+      "xMm": 44.41,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.5
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Input gain",
+      "xMm": 11.23,
+      "yMm": 19.01,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff",
+      "xMm": 11.14,
+      "yMm": 44.83,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 11.14,
+      "yMm": 71.22,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "freqCvAmount",
+      "label": "Freq. cv amount",
+      "xMm": 11.14,
+      "yMm": 97.52,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "amplitude",
+      "label": "Amplitude",
+      "xMm": 36.54,
+      "yMm": 41.22,
+      "kind": "knob",
+      "diameterMm": 18.4,
+      "bodyColor": "#df3f2b",
+      "color": "#d3d5d9",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "linCvAmount",
+      "label": "Lin. cv amount",
+      "xMm": 36.38,
+      "yMm": 71.22,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "expCvAmount",
+      "label": "Exp. cv amount",
+      "xMm": 36.22,
+      "yMm": 97.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/amp-tone-2020-version/",
+      "label": "Verbos product page: name, HP, power"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/AMP+&+TONE+Tech+Card.pdf",
+      "label": "Verbos tech card: function, names and directions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-amp-tone-2020-version",
+      "label": "Dealer page, depth: HP 10 Depth 26 +12V 85 –12V 83"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

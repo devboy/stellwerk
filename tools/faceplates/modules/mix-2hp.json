@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "2hp/mix/black": {"panel":"#1c1b1a","ink":"#f4f4f0","finish":"anodised"}
+  },
+  "maker": "2hp",
+  "name": "Mix",
+  "sheen": 0,
+  "screwStyle": "hole",
+  "title": {"text":"Mix","at":[5.29,8.11],"cap":3.07,"length":7.17},
+  "sign": {"text":"2hp","at":[5.98,121.35],"cap":2.39,"length":5.64},
+  "parts": [
+    {"match":["knob:*","jack:in*"],"unnamed":true}
+  ],
+  "print": [
+    {"text":"OUT","at":[5.12,21.26],"cap":1.79,"length":4.78},
+    {"text":"INPUTS","at":[5.21,70.79],"cap":1.79,"length":8.2}
+  ],
+  "type": {"all":{"weight":700}}
+}

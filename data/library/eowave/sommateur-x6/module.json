@@ -1,0 +1,164 @@
+{
+  "id": "eowave/sommateur-x6",
+  "manufacturer": "Eowave",
+  "model": "Sommateur X6",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Compact mixer that sums six inputs into one output, with a linear level knob for each channel, for audio signals in a small rack space.",
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/sommateur",
+    "label": "Maker page, power: 22 mA +12V, 5 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.15,
+      "yMm": 19.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.25,
+      "yMm": 34.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 6.05,
+      "yMm": 49.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 6.15,
+      "yMm": 64.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 6.3,
+      "yMm": 79.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 6.35,
+      "yMm": 94.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 18.3,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 18.1,
+      "yMm": 19.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 18.1,
+      "yMm": 34.2,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 18.1,
+      "yMm": 49.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 18.1,
+      "yMm": 64.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "xMm": 18.1,
+      "yMm": 79.4,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "xMm": 18.1,
+      "yMm": 94.2,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#141517",
+      "bodyColor": "#141517"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/sommateur",
+      "label": "Eowave product page: identity, HP, functions, current draw, front image"
+    },
+    {
+      "url": "https://schneidersladen.de/en/eowave-sommateur-x6",
+      "label": "Dealer page, depth: Depth 25"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

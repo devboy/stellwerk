@@ -1,0 +1,94 @@
+.photo { position: absolute; inset: 0; z-index: var(--over-sheet); }
+.photo--opening { display: grid; place-items: center; }
+/* The rack stays in sight until the first picture is there. Only when that takes long, words say why. */
+.photo--opening p { padding: 10px 16px; border-radius: var(--round-2); background: var(--night); animation: photo-words-appear var(--move) .7s backwards; }
+.photo:not([data-ready]) :is(.photo-foot, .photo-settings) { visibility: hidden; }
+@keyframes photo-words-appear { from { opacity: 0; } }
+.photo-frame { position: absolute; cursor: grab; touch-action: none; }
+.photo-frame:active { cursor: grabbing; }
+.photo-frame[data-still] { cursor: pointer; }
+.photo-frame[data-busy] { cursor: default; }
+
+/* A passing notice keeps above the controls under the picture. */
+.studio:has(.photo-foot) .notice-place { bottom: 150px; }
+.photo-foot { position: absolute; bottom: 0; left: 50%; translate: -50%; display: grid; justify-items: center; width: max-content; max-width: 100%; }
+.photo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; box-sizing: border-box; width: max-content; max-width: 100%; min-height: 76px; padding: 14px 20px; }
+
+.time-bar { display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: min(760px, 100vw); height: 48px; padding: 8px 20px 0; }
+.time-bar__time, .time-bar__kept-length { color: var(--light-2); font-size: var(--text-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time-bar__time { min-width: 108px; }
+.time-bar__kept-length { min-width: 78px; text-align: right; }
+.time-bar__track { position: relative; flex: 1; height: 36px; cursor: pointer; touch-action: none; }
+.time-bar__rail, .time-bar__kept { position: absolute; top: 16px; height: 4px; border-radius: 2px; pointer-events: none; }
+.time-bar__rail { inset-inline: 0; background: var(--lit-more); }
+.time-bar__kept { background: var(--light-2); }
+.time-bar__head { position: absolute; top: 2px; width: 14px; height: 18px; translate: -50%; }
+.time-bar__head::before { content: ''; position: absolute; left: 1px; bottom: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--light); box-shadow: var(--shadow-near); }
+.time-bar__marker { position: absolute; top: 20px; width: 14px; height: 16px; cursor: ew-resize; }
+.time-bar__marker::before { content: ''; position: absolute; top: -8px; width: 2px; height: 20px; background: var(--light); }
+.time-bar__marker::after { content: ''; position: absolute; top: 6px; width: 8px; height: 6px; background: var(--light); }
+.time-bar__marker--start { translate: -100%; }
+.time-bar__marker--start::before, .time-bar__marker--start::after { right: 0; }
+.time-bar__marker--end::before, .time-bar__marker--end::after { left: 0; }
+.photo-bar > .photo-words { flex-wrap: nowrap; min-width: 0; margin: 0; }
+.photo-bar__end { display: flex; align-items: center; gap: 8px; }
+.photo-bar--working { justify-content: center; }
+.photo-bar--working strong { font-weight: 600; }
+.photo-bar--working > span { min-width: 170px; color: var(--light-2); }
+.photo-bar progress { width: min(420px, 40vw); }
+
+.photo-settings { position: absolute; top: 0; bottom: var(--foot, 76px); left: var(--frame-right); display: grid; align-content: center; gap: 20px; box-sizing: border-box; width: 356px; padding: 24px 12px 8px 28px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; animation: k-from-side var(--move) var(--settle) backwards; }
+.photo-settings section { display: grid; gap: 6px; }
+.photo-settings h3 { display: flex; align-items: center; gap: 8px; font-size: var(--text-m); font-weight: 600; }
+.photo-settings h3 small { margin-left: auto; color: var(--light-3); font-size: var(--text-s); font-weight: 450; }
+.photo-types { display: flex; gap: 8px; }
+.photo-types > * { flex: 1; }
+
+.photo-words { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -10px; }
+.photo-words button { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 2px 10px; border: 0; border-radius: var(--round-2); background: none; color: var(--light-2); font-weight: 520; white-space: nowrap; cursor: pointer; transition: color var(--quick), background var(--quick); }
+.photo-words button:hover { background: var(--lit); color: var(--light); }
+.photo-words button[aria-pressed='true'] { background: var(--light); color: var(--ink); }
+
+.photo-work { display: grid; justify-items: start; gap: 14px; margin-block: auto; }
+.photo-work progress { width: 100%; }
+.photo-bare { position: absolute; left: 50%; bottom: 18px; translate: -50%; opacity: 0; transition: opacity var(--quick); }
+.photo:hover .photo-bare:hover, .photo-bare:focus-within { opacity: 1; }
+
+.page-desk { position: absolute; inset: 0; z-index: var(--over-sheet); display: grid; grid-template-columns: minmax(300px, 460px) minmax(320px, 620px); grid-auto-rows: max-content; align-content: start; justify-content: center; gap: 0 clamp(32px, 6vw, 96px); padding: 0 var(--edge); overflow: auto; background: var(--night); }
+.page-desk > header { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 34px 0 28px; }
+.page-desk > header .k-small { margin-top: 6px; }
+.link-share, .page-desk__part { grid-column: 1 / -1; }
+.link-share { display: grid; justify-items: start; gap: 10px; padding-bottom: 36px; margin-bottom: 28px; border-bottom: 1px solid var(--hairline-faint); }
+.link-share__row { display: flex; gap: 8px; justify-self: stretch; }
+.link-share__address { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--hairline-faint); border-radius: var(--round-2); background: var(--dusk); color: var(--light-2); font: inherit; font-size: var(--text-s); }
+.link-share__warning { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--warn); }
+.link-share__standins summary { cursor: pointer; color: var(--light-2); }
+.link-share__standins p { margin-top: 6px; user-select: text; }
+.link-share > .k-toggle { justify-self: stretch; max-width: 460px; }
+.page-desk__part { margin: 0 0 16px; }
+.page-desk > fieldset { display: grid; align-content: start; gap: 16px; min-width: 0; margin: 0; padding: 0 0 40px; border: 0; transition: opacity var(--quick); }
+.page-desk > fieldset:disabled { opacity: .5; }
+.page-side { display: grid; align-content: start; gap: 28px; padding-bottom: 40px; }
+.page-side section { display: grid; gap: 10px; }
+.page-fields { display: grid; gap: 5px; list-style: none; }
+.page-fields li { padding-left: 18px; background: linear-gradient(var(--light-3), var(--light-3)) 0 .68em / 9px 1px no-repeat; }
+.page-fields small { display: block; color: var(--light-3); font-size: var(--text-s); }
+.page-buttons { display: flex; gap: 8px; }
+.page-path { overflow-wrap: anywhere; user-select: text; color: var(--light-3); }
+.link-card { max-width: 520px; margin: 0; overflow: hidden; border-radius: var(--round-2); background: var(--dusk-2); box-shadow: var(--shadow-near); }
+.link-card__picture { position: relative; display: grid; aspect-ratio: 1200 / 630; background: var(--dusk); }
+.link-card__picture > * { grid-area: 1 / 1; }
+.link-card__picture img { display: block; width: 100%; transition: opacity var(--quick); }
+.link-card__picture:not([data-fresh]) img { opacity: .4; }
+.link-card__picture p { place-self: center; color: var(--light-2); }
+.link-card figcaption { display: grid; gap: 2px; padding: 12px 16px 15px; }
+.link-card small { color: var(--light-3); font-size: var(--text-s); }
+.link-card strong { font-weight: 600; }
+.link-card span { display: -webkit-box; overflow: hidden; color: var(--light-2); font-size: var(--text-s); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+@media (max-width: 820px) { .page-desk { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1280px) {
+  .time-bar { gap: 8px; padding-inline: 10px; }
+  .photo-bar { gap: 6px; padding: 0 10px; }
+  .photo-bar > .photo-words { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .photo-bar > .photo-words button { padding: 2px 4px; }
+}

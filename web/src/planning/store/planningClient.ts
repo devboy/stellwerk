@@ -1,0 +1,38 @@
+import { backend } from '../../backend';
+import type { PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
+import { RACK_ID } from '../model/workspace';
+
+export type Revised = { workspace: PlanningWorkspace; etag: string };
+
+/** Stands for the real rack as it was when it was locked. It can only be looked at. */
+export const AS_LOCKED = 'locked';
+
+/** The rack a version is, as operations name it. Undefined stands for the current rack itself, as in the workbench. */
+export const rackOfVersion = (id: string): string | undefined => (id === RACK_ID ? undefined : id);
+
+const revised = ({ workspace, revision }: PlanningState): Revised => ({ workspace, etag: revision });
+
+export const loadWorkspace = async () => revised(await backend().loadPlanning());
+export const saveWorkspace = async (workspace: PlanningWorkspace, etag: string) =>
+  revised(await backend().savePlanning({ workspace, revision: etag }));
+/** Brings back the last good list when the present one is lost or damaged. */
+export const restoreWorkspace = async () => revised(await backend().restorePlanning());
+/** Saves an exact copy of a version under a new name. It becomes the last in the list. */
+export const copyVersion = async (fromId: string, name: string, etag: string) =>
+  revised(await backend().addVersion({ fromId, name, revision: etag }));
+/** Saves a new rack without modules and cables, in the case and with the module library of a version. */
+export const emptyVersion = async (fromId: string, name: string, etag: string) =>
+  revised(await backend().addVersion({ fromId, name, empty: true, revision: etag }));
+
+/** Saves the rack of a share link as a version of its own. */
+export const linkedVersion = async (link: string, name: string, etag: string) =>
+  revised(await backend().addVersion({ fromId: '', link, name, revision: etag }));
+
+/** The content of a version with its revision, without opening it. */
+export async function loadVersionState(id: string): Promise<{ project: Project; etag: string }> {
+  const { project, revision } = await (id === AS_LOCKED
+    ? backend().loadLockedRack()
+    : backend().loadRack({ rack: rackOfVersion(id) }));
+  return { project, etag: revision };
+}
+export const loadVersion = async (id: string): Promise<Project> => (await loadVersionState(id)).project;

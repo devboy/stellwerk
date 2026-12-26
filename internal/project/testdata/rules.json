@@ -1,0 +1,33 @@
+{
+  "urls": [
+    { "url": "https://maker.example/manual.pdf?page=2", "safe": true },
+    { "url": "http://maker.example", "safe": true },
+    { "url": "https://maker.example/a b", "safe": true },
+    { "url": "ftp://maker.example/a", "safe": false },
+    { "url": "https:maker.example", "safe": false },
+    { "url": "https:/maker.example", "safe": false },
+    { "url": " https://maker.example", "safe": false },
+    { "url": "https://user@maker", "safe": false },
+    { "url": "https://@maker.example", "safe": false },
+    { "url": "https://maker.example/#part", "safe": false },
+    { "url": "https://maker.example/?Token=1", "safe": false },
+    { "url": "https://maker.example/?api_key=1", "safe": false },
+    { "url": "https://maker.example/a\nb", "safe": false },
+    { "url": "maker.example", "safe": false }
+  ],
+  "values": [
+    { "control": { "kind": "knob", "min": 0, "max": 10 }, "value": 10, "valid": true },
+    { "control": { "kind": "knob", "min": 0, "max": 10 }, "value": 10.5, "valid": false },
+    { "control": { "kind": "knob" }, "value": -3, "valid": true },
+    { "control": { "kind": "knob" }, "value": true, "valid": false },
+    { "control": { "kind": "switch", "options": ["low", "high"] }, "value": "high", "valid": true },
+    { "control": { "kind": "switch", "options": ["low", "high"] }, "value": "mid", "valid": false },
+    { "control": { "kind": "switch" }, "value": false, "valid": true },
+    { "control": { "kind": "button" }, "value": true, "valid": true },
+    { "control": { "kind": "switch", "physicalType": "rotary-selector", "min": 1, "max": 5, "step": 2 }, "value": 3, "valid": true },
+    { "control": { "kind": "switch", "physicalType": "rotary-selector", "min": 1, "max": 5, "step": 2 }, "value": 4, "valid": false },
+    { "control": { "kind": "switch", "physicalType": "rotary-selector", "min": 1, "max": 5, "step": 2 }, "value": 7, "valid": false },
+    { "control": { "kind": "switch", "physicalType": "rotary-selector", "min": 1, "max": 5, "step": 2 }, "value": "3", "valid": false },
+    { "control": { "kind": "switch", "physicalType": "rotary-selector", "min": 0, "max": 1 }, "value": 0, "valid": false }
+  ]
+}

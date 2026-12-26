@@ -1,0 +1,203 @@
+{
+  "id": "weston-precision-audio/tz0-thru-zero-vco",
+  "manufacturer": "Weston Precision Audio",
+  "model": "TZ0 Thru-Zero VCO",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog thru-zero VCO with a triangle core, linear FM with its own VCA, hard sync and five waveform outputs.",
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.westonaudio.com/assets/files/tz0manual.pdf",
+    "label": "Maker manual, power: Power consumption (+12V / -12V): Max: 85mA / 70mA"
+  },
+  "ports": [
+    {
+      "id": "voct",
+      "label": "1 V/OCT",
+      "xMm": 6.6,
+      "yMm": 38.55,
+      "direction": "in",
+      "signal": "pitch CV"
+    },
+    {
+      "id": "sync",
+      "label": "Sync In",
+      "xMm": 18.8,
+      "yMm": 38.55,
+      "direction": "in",
+      "signal": "sync"
+    },
+    {
+      "id": "linFm",
+      "label": "Lin FM",
+      "xMm": 6.75,
+      "yMm": 54.65,
+      "direction": "in",
+      "signal": "audio"
+    },
+    {
+      "id": "envIn",
+      "label": "Env In",
+      "xMm": 6.75,
+      "yMm": 69.45,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "nominal 0-5 V"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 6.75,
+      "yMm": 88.45,
+      "direction": "in",
+      "signal": "CV"
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 6.6,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp nominal"
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "xMm": 18.8,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp nominal"
+    },
+    {
+      "id": "saw",
+      "label": "Sawtooth",
+      "xMm": 30.85,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp nominal"
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "xMm": 42.55,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp nominal"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "xMm": 54.8,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp nominal"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fine",
+      "label": "Fine",
+      "xMm": 12.35,
+      "yMm": 17.05,
+      "kind": "knob",
+      "diameterMm": 13.47,
+      "color": "#c3c2c0",
+      "bodyColor": "#dededa",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.74
+    },
+    {
+      "id": "coarse",
+      "label": "Coarse",
+      "xMm": 43.45,
+      "yMm": 25.45,
+      "kind": "knob",
+      "diameterMm": 25.57,
+      "color": "#a9abad",
+      "bodyColor": "#96989a",
+      "grip": "fluted",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.84
+    },
+    {
+      "id": "modDepth",
+      "label": "Mod Depth",
+      "xMm": 29.65,
+      "yMm": 58.95,
+      "kind": "knob",
+      "diameterMm": 13.3,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "tzOffset",
+      "label": "TZ Offset",
+      "xMm": 52.7,
+      "yMm": 59.1,
+      "kind": "knob",
+      "diameterMm": 13.3,
+      "color": "#c3c2c0",
+      "bodyColor": "#e3c81f",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#e3c81f",
+      "faceShare": 0.74
+    },
+    {
+      "id": "pwmDepth",
+      "label": "PWM Depth",
+      "xMm": 29.7,
+      "yMm": 90.6,
+      "kind": "knob",
+      "diameterMm": 12.62,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 52.65,
+      "yMm": 90.6,
+      "kind": "knob",
+      "diameterMm": 12.62,
+      "color": "#c3c2c0",
+      "bodyColor": "#141517",
+      "capFinish": "metal",
+      "mark": "lug",
+      "markColor": "#dededa",
+      "faceShare": 0.84
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.westonaudio.com/tz0.html",
+      "label": "Weston Precision Audio product page: name, HP, depth, features"
+    },
+    {
+      "url": "https://www.westonaudio.com/assets/files/tz0manual.pdf",
+      "label": "TZ0 user manual rev 01: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
