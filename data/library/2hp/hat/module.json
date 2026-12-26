@@ -1,0 +1,155 @@
+{
+  "id": "2hp/hat",
+  "manufacturer": "2hp",
+  "model": "Hat",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A hi-hat voice with separate triggers for closed and open hits. It blends ring modulation, filtered noise and a cymbal model, with knobs and voltage inputs for decay and tone.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 83,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/hat",
+    "label": "2hp product page: +12V: 83mA, -12V: 2mA"
+  },
+  "ports": [
+    {
+      "id": "closed",
+      "label": "CLOSED",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "open",
+      "label": "OPEN",
+      "xMm": 5.1,
+      "yMm": 29.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 5.1,
+      "yMm": 57.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "sizzleCv",
+      "label": "SIZZLE CV",
+      "xMm": 5.1,
+      "yMm": 84.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 4
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 5.1,
+      "yMm": 43.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "sizzle",
+      "label": "SIZZLE",
+      "xMm": 5.1,
+      "yMm": 70.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "blend",
+      "label": "BLEND",
+      "xMm": 5.1,
+      "yMm": 97.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/hat",
+      "label": "2hp product page: depth 45 mm, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_Hat.pdf",
+      "label": "2hp Hat manual: width, depth (42 mm), current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

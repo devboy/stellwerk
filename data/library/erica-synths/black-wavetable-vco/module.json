@@ -74,10 +74,12 @@
       "yMm": 23.6,
       "kind": "knob",
       "diameterMm": 27,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "bank",
@@ -109,10 +111,12 @@
       "yMm": 60.6,
       "kind": "knob",
       "diameterMm": 19,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "bitcrush",
@@ -121,10 +125,12 @@
       "yMm": 60.6,
       "kind": "knob",
       "diameterMm": 19,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "wavecvlevel",
@@ -133,10 +139,12 @@
       "yMm": 86.9,
       "kind": "knob",
       "diameterMm": 19,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "cvlevel",
@@ -145,10 +153,12 @@
       "yMm": 86.9,
       "kind": "knob",
       "diameterMm": 19,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "sub",

@@ -1,0 +1,708 @@
+{
+  "id": "frap-tools/falistri",
+  "manufacturer": "Frap Tools",
+  "model": "Falistri",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two analogue function generators with rise, fall and shape controls, which can be chained into quadrature shapes, plus a frequency divider, a four-quadrant multiplier and a slew limiter. It covers envelopes, LFOs, oscillators and patch utilities in one panel.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 170,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), Falistri specifications: current draw 170 mA on +12 V and 170 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "yVoct",
+      "label": "Yellow V/oct",
+      "xMm": 7.22,
+      "yMm": 13.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yFallCv",
+      "label": "Yellow fall CV",
+      "xMm": 20.99,
+      "yMm": 13.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yRiseCv",
+      "label": "Yellow rise CV",
+      "xMm": 13.78,
+      "yMm": 22.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yTrig",
+      "label": "Yellow trigger/gate",
+      "xMm": 7.22,
+      "yMm": 33.04,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "yLoop",
+      "label": "Yellow force loop",
+      "xMm": 20.99,
+      "yMm": 33.04,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "yEor",
+      "label": "Yellow EOR",
+      "xMm": 70.6,
+      "yMm": 13.36,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "yEof",
+      "label": "Yellow EOF",
+      "xMm": 84.54,
+      "yMm": 13.36,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "yBi",
+      "label": "Yellow bipolar out",
+      "xMm": 70.6,
+      "yMm": 26.24,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yUni",
+      "label": "Yellow unipolar out",
+      "xMm": 84.54,
+      "yMm": 26.24,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yAtt",
+      "label": "Yellow attenuverted out",
+      "xMm": 84.54,
+      "yMm": 38.29,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gVoct",
+      "label": "Green V/oct",
+      "xMm": 7.22,
+      "yMm": 81.58,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gFallCv",
+      "label": "Green fall CV",
+      "xMm": 20.99,
+      "yMm": 81.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gRiseCv",
+      "label": "Green rise CV",
+      "xMm": 13.78,
+      "yMm": 71.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gTrig",
+      "label": "Green trigger/gate",
+      "xMm": 20.99,
+      "yMm": 61.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "gLoop",
+      "label": "Green force loop",
+      "xMm": 6.65,
+      "yMm": 61.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gEor",
+      "label": "Green EOR",
+      "xMm": 70.6,
+      "yMm": 81.99,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gEof",
+      "label": "Green EOF",
+      "xMm": 84.54,
+      "yMm": 81.99,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gBi",
+      "label": "Green bipolar out",
+      "xMm": 70.6,
+      "yMm": 69.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gUni",
+      "label": "Green unipolar out",
+      "xMm": 84.54,
+      "yMm": 69.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gAtt",
+      "label": "Green attenuverted out",
+      "xMm": 84.54,
+      "yMm": 57.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "xMm": 74.45,
+      "yMm": 47.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "mulIn1",
+      "label": "Multiplier input 1",
+      "xMm": 36.74,
+      "yMm": 91.99,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "mulIn2",
+      "label": "Multiplier input 2",
+      "xMm": 36.74,
+      "yMm": 103.47,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "mulOut",
+      "label": "Multiplier output",
+      "xMm": 84.54,
+      "yMm": 95.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "slewIn",
+      "label": "Slew input",
+      "xMm": 36.74,
+      "yMm": 114.79,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "slewOut",
+      "label": "Slew output",
+      "xMm": 84.54,
+      "yMm": 114.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "divIn1",
+      "label": "Divider input 1",
+      "xMm": 7.22,
+      "yMm": 94.86,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "divIn2",
+      "label": "Divider input 2",
+      "xMm": 7.22,
+      "yMm": 109.21,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "divOut1",
+      "label": "Divider output 1",
+      "xMm": 19.52,
+      "yMm": 100.68,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "divOut2",
+      "label": "Divider output 2",
+      "xMm": 19.52,
+      "yMm": 114.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "yRise",
+      "label": "Yellow rise",
+      "xMm": 36.57,
+      "yMm": 16.97,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yFall",
+      "label": "Yellow fall",
+      "xMm": 54.77,
+      "yMm": 16.97,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yRiseShape",
+      "label": "Yellow rise shape",
+      "xMm": 36.74,
+      "yMm": 37.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yFallShape",
+      "label": "Yellow fall shape",
+      "xMm": 49.03,
+      "yMm": 37.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yAttv",
+      "label": "Yellow attenuverter",
+      "xMm": 61.74,
+      "yMm": 37.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gRise",
+      "label": "Green rise",
+      "xMm": 36.57,
+      "yMm": 74.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gFall",
+      "label": "Green fall",
+      "xMm": 54.77,
+      "yMm": 74.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gRiseShape",
+      "label": "Green rise shape",
+      "xMm": 36.74,
+      "yMm": 54.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gFallShape",
+      "label": "Green fall shape",
+      "xMm": 49.03,
+      "yMm": 54.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gAttv",
+      "label": "Green attenuverter",
+      "xMm": 61.74,
+      "yMm": 54.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mulLevel",
+      "label": "Multiplier level",
+      "xMm": 67.07,
+      "yMm": 95.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "slewRise",
+      "label": "Slew rise",
+      "xMm": 54.36,
+      "yMm": 111.18,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "slewFall",
+      "label": "Slew fall",
+      "xMm": 66.91,
+      "yMm": 111.18,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yButton",
+      "label": "Yellow trigger",
+      "xMm": 7.22,
+      "yMm": 43.62,
+      "kind": "button",
+      "color": "#ffe23a",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "capFinish": "plastic",
+      "bezel": "#e6bd1c"
+    },
+    {
+      "id": "gButton",
+      "label": "Green trigger",
+      "xMm": 24.85,
+      "yMm": 51.41,
+      "kind": "button",
+      "color": "#24e89a",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "capFinish": "plastic",
+      "bezel": "#14b874"
+    },
+    {
+      "id": "yScale",
+      "label": "Yellow time scale",
+      "xMm": 3.53,
+      "yMm": 23.37,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "fast",
+        "slow"
+      ],
+      "default": "slow",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    },
+    {
+      "id": "gScale",
+      "label": "Green time scale",
+      "xMm": 3.53,
+      "yMm": 71.91,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "fast",
+        "slow"
+      ],
+      "default": "slow",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    },
+    {
+      "id": "yMode",
+      "label": "Yellow play mode",
+      "xMm": 22.22,
+      "yMm": 41.73,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "loop",
+        "transient",
+        "hold"
+      ],
+      "default": "transient",
+      "diameterMm": 2.8,
+      "axis": "horizontal",
+      "travelMm": 6.8,
+      "capWidthMm": 3,
+      "capLengthMm": 2.2,
+      "color": "#141415"
+    },
+    {
+      "id": "gMode",
+      "label": "Green play mode",
+      "xMm": 10.25,
+      "yMm": 53.54,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "loop",
+        "transient",
+        "hold"
+      ],
+      "default": "transient",
+      "diameterMm": 2.8,
+      "axis": "horizontal",
+      "travelMm": 6.8,
+      "capWidthMm": 3,
+      "capLengthMm": 2.2,
+      "color": "#141415"
+    },
+    {
+      "id": "quad",
+      "label": "Quadrature",
+      "xMm": 84.54,
+      "yMm": 47.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 2.8,
+      "axis": "horizontal",
+      "travelMm": 6,
+      "capWidthMm": 3,
+      "capLengthMm": 2.2,
+      "color": "#141415"
+    },
+    {
+      "id": "div1Range",
+      "label": "Divider 1 range",
+      "xMm": 27.96,
+      "yMm": 101.59,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "bipolar",
+        "unipolar"
+      ],
+      "default": "unipolar",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    },
+    {
+      "id": "div2Range",
+      "label": "Divider 2 range",
+      "xMm": 27.96,
+      "yMm": 112.57,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "bipolar",
+        "unipolar"
+      ],
+      "default": "unipolar",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/falistri/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), Falistri chapter: jacks, controls, switch positions, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.63,
+      "y": 3
+    },
+    {
+      "x": 83.72,
+      "y": 3
+    },
+    {
+      "x": 7.63,
+      "y": 125.5
+    },
+    {
+      "x": 83.72,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 28.37,
+      "y": 28.29,
+      "diameterMm": 2.4,
+      "color": "#d0a24a"
+    },
+    {
+      "x": 35.34,
+      "y": 28.29,
+      "diameterMm": 2.4,
+      "color": "#d0a24a"
+    },
+    {
+      "x": 30.75,
+      "y": 65.18,
+      "diameterMm": 2.4,
+      "color": "#d0a24a"
+    },
+    {
+      "x": 34.28,
+      "y": 65.18,
+      "diameterMm": 2.4,
+      "color": "#d0a24a"
+    },
+    {
+      "x": 45.59,
+      "y": 87.32,
+      "diameterMm": 2.4,
+      "color": "#d0a24a"
+    }
+  ]
+}

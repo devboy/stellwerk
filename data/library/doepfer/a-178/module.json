@@ -1,0 +1,172 @@
+{
+  "id": "doepfer/a-178",
+  "manufacturer": "Doepfer",
+  "model": "A-178",
+  "aliases": [
+    "A-178 THER",
+    "A-178 V2",
+    "A-178 Theremin Voltage Source"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Theremin controller that turns the distance of a hand from an antenna into a control voltage and a gate. The antenna screws or plugs onto the socket on the panel.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a178.htm",
+    "label": "Maker page, power: Strombedarf/Current: +60mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvOut",
+      "label": "CV Out",
+      "xMm": 6.8,
+      "yMm": 63.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 5,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV Out 2",
+      "xMm": 6.8,
+      "yMm": 84.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 5,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate Out",
+      "xMm": 6.8,
+      "yMm": 104.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 5,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "offset",
+      "label": "Offset",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 63.9
+    },
+    {
+      "id": "threshold",
+      "label": "Threshold",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 104.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a178.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A178_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "offset": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "threshold": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

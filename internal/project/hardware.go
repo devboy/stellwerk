@@ -27,14 +27,17 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || p.Socket != "din") &&
-		(p.Nut == "" || p.Nut == "hex" || p.Nut == "slotted") && (p.Socket == "" || p.Socket == "din" || p.Socket == "6.35") &&
+	din := p.Socket == "din" || p.Socket == "din-ring"
+	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !din) &&
+		slices.Contains(portNuts, p.Nut) && (din || p.Socket == "" || p.Socket == "6.35") &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
-	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded"}
-	marks = []string{"", "line", "dot", "pip", "tab", "bar", "lug", "triangle", "none"}
+	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "stick"}
+	marks    = []string{"", "line", "dot", "pip", "tab", "bar", "ridge", "lug", "triangle", "none"}
+	portNuts = []string{"", "hex", "slotted", "round"}
+	drives   = []string{"", "slot", "hex"}
 )
 
 var points = []string{"", "left", "right"}
@@ -45,7 +48,14 @@ func optionalColor(color string) bool { return color == "" || hexColor.MatchStri
 func validShape(c Control, shape string, round bool) bool {
 	slotted := shape == "slide" || shape == "fader"
 	capGrip := c.Grip == "ball" || c.Grip == "lit" || c.Grip == "rounded"
-	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || c.Grip != "" && !capGrip && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+	stick := c.Grip == "stick"
+	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || stick && shape != "joystick" || c.Grip != "" && !capGrip && !stick && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+		return false
+	}
+	if !slices.Contains(drives, c.Drive) || c.Drive != "" && (!round || c.Grip != "" || c.Mark != "" || c.Skirt != nil) {
+		return false
+	}
+	if c.Nut != "" && (c.Nut != "round" || shape != "toggle" || c.Keycap != nil) {
 		return false
 	}
 	if !slices.Contains(marks, c.Mark) || (c.Mark != "" || c.MarkColor != "" || c.FaceShare != 0 || c.Skirt != nil) && !round && !slotted {
@@ -54,7 +64,11 @@ func validShape(c Control, shape string, round bool) bool {
 	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
 		return false
 	}
-	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || s.Ink != "" && (s.Dot != "" || s.Ribs != 0) || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || !validFinish(s.Finish) || s.Ink != "" && (s.Dot != "" || s.Ribs != 0 || s.Finish != "") || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
+		return false
+	}
+	// A ridge is moulded on a skirt that turns.
+	if c.Mark == "ridge" && (c.Skirt == nil || c.Skirt.Ink != "") {
 		return false
 	}
 	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton) || k.Flat && (shape != "touchpad" || k.Point != "" || k.Dish)) {
@@ -137,7 +151,7 @@ func validScreens(d Definition) bool {
 
 func validScrewHeads(d Definition) bool {
 	for _, head := range d.ScrewHeads {
-		if !finite(head.X) || !finite(head.Y) || head.X < 0 || head.Y < 0 || head.X > d.HP*HPMillimetres || head.Y > d.PanelHeightMM || !(head.DiameterMM > 0 && head.DiameterMM <= 20) || !optionalColor(head.Color) {
+		if !finite(head.X) || !finite(head.Y) || head.X < 0 || head.Y < 0 || head.X > d.HP*HPMillimetres || head.Y > d.PanelHeightMM || !(head.DiameterMM > 0 && head.DiameterMM <= 20) || !optionalColor(head.Color) || !slices.Contains(drives, head.Drive) {
 			return false
 		}
 	}

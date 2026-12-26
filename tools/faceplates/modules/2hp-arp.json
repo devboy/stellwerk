@@ -1,0 +1,162 @@
+{
+ "variants": {
+  "2hp/arp/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/arp/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Arp",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Arp",
+  "at": [
+   5.1,
+   7.7
+  ],
+  "cap": 3.5,
+  "length": 7.6,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.5
+  ],
+  "cap": 3.2,
+  "length": 6.8
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    20.7
+   ],
+   "cap": 1.8,
+   "length": 4.7
+  },
+  {
+   "text": "RESET",
+   "at": [
+    5.1,
+    32.4
+   ],
+   "cap": 1.8,
+   "length": 6.3
+  },
+  {
+   "text": "ROOT",
+   "at": [
+    5.1,
+    44.2
+   ],
+   "cap": 2.3,
+   "length": 6.6
+  },
+  {
+   "text": "M/m",
+   "at": [
+    2.6,
+    56.7
+   ],
+   "cap": 1.6,
+   "length": 3.8
+  },
+  {
+   "text": "7th",
+   "at": [
+    2.6,
+    60.5
+   ],
+   "cap": 1.6,
+   "length": 2.8
+  },
+  {
+   "text": "*",
+   "at": [
+    2.6,
+    64.8
+   ],
+   "cap": 3.2,
+   "length": 1.7
+  },
+  {
+   "text": "CHORD",
+   "at": [
+    5.1,
+    78.4
+   ],
+   "cap": 2.3,
+   "length": 8.7
+  },
+  {
+   "text": "MODE",
+   "at": [
+    5.1,
+    92.2
+   ],
+   "cap": 2.3,
+   "length": 7.4
+  },
+  {
+   "text": "ROOT",
+   "at": [
+    5.1,
+    105.1
+   ],
+   "cap": 2.3,
+   "length": 6.5
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    107.5
+   ],
+   "cap": 1.9,
+   "length": 4.6
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 6.7,
+   "y": 56.8,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 6.7,
+   "y": 60.6,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 6.7,
+   "y": 64.4,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "frap-tools/333",
+  "manufacturer": "Frap Tools",
+  "model": "333",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Three identical sections that each sum up to three signals and send the result to three buffered outputs, with a switch to halve the level. Unused sections chain into each other, so it works as a small mixer or as a large buffered multiple.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 48,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), 333 specifications: current draw 48 mA on +12 V and 48 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "redIn1",
+      "label": "Red input 1",
+      "xMm": 7.4,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "redOut1",
+      "label": "Red output 1",
+      "xMm": 22.6,
+      "yMm": 13.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "redIn2",
+      "label": "Red input 2",
+      "xMm": 7.4,
+      "yMm": 26.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "redOut2",
+      "label": "Red output 2",
+      "xMm": 22.6,
+      "yMm": 26.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "redIn3",
+      "label": "Red input 3",
+      "xMm": 7.4,
+      "yMm": 38.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "redOut3",
+      "label": "Red output 3",
+      "xMm": 22.6,
+      "yMm": 38.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowIn1",
+      "label": "Yellow input 1",
+      "xMm": 7.4,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowOut1",
+      "label": "Yellow output 1",
+      "xMm": 22.6,
+      "yMm": 51.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowIn2",
+      "label": "Yellow input 2",
+      "xMm": 7.4,
+      "yMm": 64.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowOut2",
+      "label": "Yellow output 2",
+      "xMm": 22.6,
+      "yMm": 64.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowIn3",
+      "label": "Yellow input 3",
+      "xMm": 7.4,
+      "yMm": 76.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yellowOut3",
+      "label": "Yellow output 3",
+      "xMm": 22.6,
+      "yMm": 76.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenIn1",
+      "label": "Green input 1",
+      "xMm": 7.4,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenOut1",
+      "label": "Green output 1",
+      "xMm": 22.6,
+      "yMm": 89.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenIn2",
+      "label": "Green input 2",
+      "xMm": 7.4,
+      "yMm": 101.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenOut2",
+      "label": "Green output 2",
+      "xMm": 22.6,
+      "yMm": 101.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenIn3",
+      "label": "Green input 3",
+      "xMm": 7.4,
+      "yMm": 114.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "greenOut3",
+      "label": "Green output 3",
+      "xMm": 22.6,
+      "yMm": 114.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "redAtt",
+      "label": "Red -6 dB",
+      "xMm": 15.2,
+      "yMm": 33.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-6 dB",
+        "0 dB"
+      ],
+      "default": "0 dB",
+      "diameterMm": 2.4,
+      "travelMm": 4,
+      "capWidthMm": 1.8,
+      "capLengthMm": 2,
+      "color": "#141415"
+    },
+    {
+      "id": "yellowAtt",
+      "label": "Yellow -6 dB",
+      "xMm": 15.2,
+      "yMm": 70.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-6 dB",
+        "0 dB"
+      ],
+      "default": "0 dB",
+      "diameterMm": 2.4,
+      "travelMm": 4,
+      "capWidthMm": 1.8,
+      "capLengthMm": 2,
+      "color": "#141415"
+    },
+    {
+      "id": "greenAtt",
+      "label": "Green -6 dB",
+      "xMm": 15.2,
+      "yMm": 108.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-6 dB",
+        "0 dB"
+      ],
+      "default": "0 dB",
+      "diameterMm": 2.4,
+      "travelMm": 4,
+      "capWidthMm": 1.8,
+      "capLengthMm": 2,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/333/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), 333 chapter: jacks, switches, normalling, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 22.7,
+      "y": 125.5
+    }
+  ]
+}

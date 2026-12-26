@@ -1,0 +1,220 @@
+{
+ "variants": {
+  "malekko-heavy-industry/mix-4": {
+   "panel": "#dcdde0",
+   "ink": "#151518",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "title": {
+  "text": "MIX 4",
+  "at": [
+   7.6,
+   9.2
+  ],
+  "cap": 3,
+  "length": 12,
+  "weight": 800
+ },
+ "sign": {
+  "text": "",
+  "at": [
+   3,
+   121
+  ],
+  "cap": 1,
+  "length": 1
+ },
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 800
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  },
+  {
+   "match": [
+    "level1",
+    "level2",
+    "level3",
+    "level4"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     0,
+     11.4
+    ],
+    [
+     15.24,
+     11.4
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "line": [
+    [
+     0,
+     62.6
+    ],
+    [
+     15.24,
+     62.6
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "text": "1",
+   "at": [
+    13.2,
+    18.400000000000002
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    13.2,
+    31.900000000000002
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "text": "3",
+   "at": [
+    13.2,
+    45.4
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "text": "4",
+   "at": [
+    13.2,
+    59.1
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "box": [
+    3,
+    64.80000000000001,
+    9,
+    9.0
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "text": "1",
+   "at": [
+    13.3,
+    73.0
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "box": [
+    3,
+    75.10000000000001,
+    9,
+    9.0
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "text": "2",
+   "at": [
+    13.3,
+    83.3
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "box": [
+    3,
+    85.5,
+    9,
+    9.0
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "text": "3",
+   "at": [
+    13.3,
+    93.69999999999999
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "box": [
+    3,
+    96.10000000000001,
+    9,
+    9.0
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "text": "4",
+   "at": [
+    13.3,
+    104.3
+   ],
+   "cap": 1.8,
+   "length": 1.1,
+   "weight": 800
+  },
+  {
+   "box": [
+    3,
+    106.8,
+    9,
+    9.0
+   ],
+   "radius": 0.6,
+   "fill": "$ink"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    7.6,
+    118.5
+   ],
+   "cap": 1.8,
+   "length": 5.2,
+   "weight": 800
+  }
+ ]
+}

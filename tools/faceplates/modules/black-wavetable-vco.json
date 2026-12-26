@@ -94,9 +94,6 @@
     {"text":"2","at":[30.7,94.35],"cap":1.2,"color":"$panel"},
     {"text":"3","at":[30.7,96.1],"cap":1.2,"color":"$panel"}
   ],
-  "motifs": [
-    {"motif":"mesh","color":"$net","areas":[[0.5,9,59.959999999999994,110]],"seed":19,"cell":8.5}
-  ],
   "type": {"all":{"weight":620}},
   "title": {"text":"BLACK WAVETABLE VCO","at":[30.5,119.9],"cap":2.8,"length":39.4,"weight":470}
 }

@@ -1,0 +1,162 @@
+{
+ "variants": {
+  "2hp/lfo/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/lfo/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "LFO",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "LFO",
+  "at": [
+   5.1,
+   7.9
+  ],
+  "cap": 3.4,
+  "length": 8,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.5
+  ],
+  "cap": 3.1,
+  "length": 6.6
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "RANGE",
+   "at": [
+    5.1,
+    17.7
+   ],
+   "cap": 2.3,
+   "length": 8.4
+  },
+  {
+   "text": "RESET",
+   "at": [
+    5.1,
+    30.8
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "RATE",
+   "at": [
+    5.1,
+    44.8
+   ],
+   "cap": 2.3,
+   "length": 6.5
+  },
+  {
+   "text": "WAVE",
+   "at": [
+    5.1,
+    58.2
+   ],
+   "cap": 2.3,
+   "length": 7.8
+  },
+  {
+   "text": "RATE",
+   "at": [
+    5.1,
+    73.4
+   ],
+   "cap": 2.3,
+   "length": 6.5
+  },
+  {
+   "text": "WAVE",
+   "at": [
+    5.1,
+    89
+   ],
+   "cap": 2.3,
+   "length": 7.8
+  },
+  {
+   "line": [
+    [
+     4.1,
+     100.8
+    ],
+    [
+     4.1,
+     102
+    ],
+    [
+     2.7,
+     102
+    ],
+    [
+     2.7,
+     103.4
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     7,
+     106.9
+    ],
+    [
+     7,
+     108.3
+    ],
+    [
+     5.1,
+     108.3
+    ],
+    [
+     5.1,
+     109.3
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 2.6,
+   "y": 105.2,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7,
+   "y": 105.2,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

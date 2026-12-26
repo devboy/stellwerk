@@ -1,0 +1,322 @@
+{
+  "id": "random-source/serge-resonant-equalizer",
+  "manufacturer": "Random*Source",
+  "model": "Serge Resonant Equalizer",
+  "aliases": ["ResEQ", "Serge Resonant EQ", "Serge Resonant Equalizer (ResEQ)"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A ten-band filter whose bands turn resonant past three o'clock, for formant-like peaks and deep cuts. Two comb outputs split alternate bands, and an input mixer with switchable-phase feedback drives it.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://serge-modular.com/serge_eurorack?mod=RS_REQ_E",
+    "label": "Maker page, assembled module: 55mA @ +12V, 55mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 3
+    },
+    {
+      "x": 83.76,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.4
+    },
+    {
+      "x": 84.05,
+      "y": 125.4
+    }
+  ],
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT",
+      "xMm": 55.9,
+      "yMm": 18.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT (second)",
+      "xMm": 76.35,
+      "yMm": 18.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "comb1",
+      "label": "COMB 1",
+      "xMm": 55.9,
+      "yMm": 41.19,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "comb2",
+      "label": "COMB 2",
+      "xMm": 76.35,
+      "yMm": 41.19,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 56.1,
+      "yMm": 86.82,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 76.35,
+      "yMm": 86.82,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "f5k2",
+      "label": "5.2K Hz",
+      "xMm": 15.11,
+      "yMm": 17.68,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f11k",
+      "label": "11K Hz",
+      "xMm": 35.66,
+      "yMm": 17.68,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f1k5",
+      "label": "1.5K Hz",
+      "xMm": 15.11,
+      "yMm": 41.19,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f2k8",
+      "label": "2.8K Hz",
+      "xMm": 35.66,
+      "yMm": 41.19,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f411",
+      "label": "411 Hz",
+      "xMm": 15.11,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f777",
+      "label": "777 Hz",
+      "xMm": 35.66,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f115",
+      "label": "115 Hz",
+      "xMm": 15.11,
+      "yMm": 87.12,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f218",
+      "label": "218 Hz",
+      "xMm": 35.66,
+      "yMm": 87.12,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f29",
+      "label": "29 Hz",
+      "xMm": 15.11,
+      "yMm": 110.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "f61",
+      "label": "61 Hz",
+      "xMm": 35.66,
+      "yMm": 110.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "in1Level",
+      "label": "IN 1 level",
+      "xMm": 56.2,
+      "yMm": 110.52,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "in2Level",
+      "label": "IN 2 level",
+      "xMm": 76.94,
+      "yMm": 110.52,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 76.74,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "phase",
+      "label": "Ø (feedback phase)",
+      "xMm": 56.2,
+      "yMm": 64.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Ø",
+        "normal"
+      ],
+      "default": "normal",
+      "diameterMm": 6.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_REQ_E",
+      "label": "Maker page: inputs, feedback, 18 HP, depth, current"
+    },
+    {
+      "url": "https://serge-modular.com/docs/RandomSource_Serge_ResEQ_Euro.pdf",
+      "label": "Maker build document: bands, outputs, knob behaviour"
+    },
+    {
+      "url": "https://serge-modular.com/img/euro/Serge_ResEQ_module_510.jpg",
+      "label": "Maker front picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

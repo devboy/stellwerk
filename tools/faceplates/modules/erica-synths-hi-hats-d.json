@@ -1,0 +1,643 @@
+{
+ "variants": {
+  "erica-synths/hi-hats-d": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "HI-HATS D",
+  "at": [
+   25.5,
+   120.2
+  ],
+  "cap": 3.6,
+  "length": 24.6,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   25.5,
+   124.8
+  ],
+  "cap": 2.3
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 12.4,
+   "y": 90.9,
+   "d": 1.8,
+   "color": "$redOff"
+  },
+  {
+   "x": 36.3,
+   "y": 90.9,
+   "d": 1.8,
+   "color": "$redOff"
+  }
+ ],
+ "print": [
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tune",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "tuneCvAmount",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "chDecay",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "ohDecay",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "decayCvAmount",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": -146.4,
+   "to": -123.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": -116.4,
+   "to": -93.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": -86.4,
+   "to": -63.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": -56.4,
+   "to": -33.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": -26.4,
+   "to": -3.6,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": 3.6,
+   "to": 26.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": 33.6,
+   "to": 56.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": 63.6,
+   "to": 86.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": 93.6,
+   "to": 116.4,
+   "weight": 0.75
+  },
+  {
+   "arc": "vcaShape",
+   "r": 8.9,
+   "from": 123.6,
+   "to": 146.4,
+   "weight": 0.75
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    13.2,
+    12.4
+   ],
+   "cap": 1.9,
+   "length": 6.2
+  },
+  {
+   "text": "TUNE CV",
+   "at": [
+    37.4,
+    12.4
+   ],
+   "cap": 1.9,
+   "length": 10
+  },
+  {
+   "text": "CH DECAY",
+   "at": [
+    13.2,
+    38.5
+   ],
+   "cap": 1.9,
+   "length": 12
+  },
+  {
+   "text": "OH DECAY",
+   "at": [
+    37.4,
+    38.5
+   ],
+   "cap": 1.9,
+   "length": 11.4
+  },
+  {
+   "text": "DECAY CV",
+   "at": [
+    13.2,
+    64.6
+   ],
+   "cap": 1.9,
+   "length": 11.6
+  },
+  {
+   "text": "VCA SHAPE",
+   "at": [
+    37.4,
+    64.6
+   ],
+   "cap": 1.9,
+   "length": 13.4
+  },
+  {
+   "text": "OH",
+   "at": [
+    25.4,
+    27
+   ],
+   "cap": 1.6,
+   "length": 2.8
+  },
+  {
+   "text": "LOOP",
+   "at": [
+    25.4,
+    29.6
+   ],
+   "cap": 1.6,
+   "length": 5
+  },
+  {
+   "text": "ON",
+   "at": [
+    32.4,
+    35.8
+   ],
+   "cap": 1.6,
+   "length": 2.6
+  },
+  {
+   "text": "LOG",
+   "at": [
+    29.1,
+    83.9
+   ],
+   "cap": 1.6,
+   "length": 4
+  },
+  {
+   "text": "LIN",
+   "at": [
+    45.8,
+    83.9
+   ],
+   "cap": 1.6,
+   "length": 3.8
+  },
+  {
+   "text": "CH TRIG",
+   "at": [
+    6.3,
+    92
+   ],
+   "cap": 1.9,
+   "length": 8.8
+  },
+  {
+   "text": "TUNE CV",
+   "at": [
+    19.7,
+    92
+   ],
+   "cap": 1.9,
+   "length": 9
+  },
+  {
+   "text": "DEC CV",
+   "at": [
+    30.7,
+    92
+   ],
+   "cap": 1.9,
+   "length": 7
+  },
+  {
+   "text": "OH TRIG",
+   "at": [
+    7.4,
+    103.8
+   ],
+   "cap": 1.9,
+   "length": 9.8
+  },
+  {
+   "text": "ACC",
+   "at": [
+    19.3,
+    103.8
+   ],
+   "cap": 1.9,
+   "length": 4.6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    43.6,
+    103.8
+   ],
+   "cap": 1.9,
+   "length": 4.2
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ }
+}

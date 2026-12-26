@@ -1,0 +1,881 @@
+{
+  "id": "doepfer/a-111-4",
+  "manufacturer": "Doepfer",
+  "model": "A-111-4",
+  "aliases": [
+    "A-111-4 Quad VCO",
+    "A-111-4 Quad Precision VCO"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four analogue oscillators with common inputs and mixed outputs, made for polyphonic patches. Each has an octave switch, tuning and a choice of exponential or linear modulation.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1114.htm",
+    "label": "Maker page, power: Strombedarf/Current: +120mA (+12V) / -100mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "VCO 1 CV In",
+      "xMm": 4.8,
+      "yMm": 18.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod1",
+      "label": "VCO 1 Mod.",
+      "xMm": 4.8,
+      "yMm": 28.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri1",
+      "label": "VCO 1 Triangle",
+      "xMm": 72.5,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 70,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square1",
+      "label": "VCO 1 Square",
+      "xMm": 85.3,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw1",
+      "label": "VCO 1 Saw",
+      "xMm": 72.5,
+      "yMm": 28.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 190,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sync1",
+      "label": "VCO 1 SNC",
+      "xMm": 85.3,
+      "yMm": 28.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 250,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "VCO 2 CV In",
+      "xMm": 4.8,
+      "yMm": 38.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 60,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod2",
+      "label": "VCO 2 Mod.",
+      "xMm": 4.8,
+      "yMm": 48.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 150,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri2",
+      "label": "VCO 2 Triangle",
+      "xMm": 72.5,
+      "yMm": 38.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square2",
+      "label": "VCO 2 Square",
+      "xMm": 85.3,
+      "yMm": 38.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 160,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw2",
+      "label": "VCO 2 Saw",
+      "xMm": 72.5,
+      "yMm": 48.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 220,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sync2",
+      "label": "VCO 2 SNC",
+      "xMm": 85.3,
+      "yMm": 48.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 280,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv3",
+      "label": "VCO 3 CV In",
+      "xMm": 4.8,
+      "yMm": 59,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod3",
+      "label": "VCO 3 Mod.",
+      "xMm": 4.8,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 170,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri3",
+      "label": "VCO 3 Triangle",
+      "xMm": 72.5,
+      "yMm": 59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square3",
+      "label": "VCO 3 Square",
+      "xMm": 85.3,
+      "yMm": 59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 190,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw3",
+      "label": "VCO 3 Saw",
+      "xMm": 72.5,
+      "yMm": 69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 250,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sync3",
+      "label": "VCO 3 SNC",
+      "xMm": 85.3,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 310,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv4",
+      "label": "VCO 4 CV In",
+      "xMm": 4.8,
+      "yMm": 79.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod4",
+      "label": "VCO 4 Mod.",
+      "xMm": 4.8,
+      "yMm": 89.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 190,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri4",
+      "label": "VCO 4 Triangle",
+      "xMm": 72.5,
+      "yMm": 79.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 160,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square4",
+      "label": "VCO 4 Square",
+      "xMm": 85.3,
+      "yMm": 79.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 220,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw4",
+      "label": "VCO 4 Saw",
+      "xMm": 72.5,
+      "yMm": 89.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 280,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sync4",
+      "label": "VCO 4 SNC",
+      "xMm": 85.3,
+      "yMm": 89.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 340,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvm",
+      "label": "Master CV In",
+      "xMm": 4.8,
+      "yMm": 99.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 120,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "modm",
+      "label": "Master XM",
+      "xMm": 4.8,
+      "yMm": 109.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 210,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trim",
+      "label": "Master Triangle",
+      "xMm": 72.5,
+      "yMm": 99.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 190,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "squarem",
+      "label": "Master Square",
+      "xMm": 85.3,
+      "yMm": 99.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 250,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sawm",
+      "label": "Master Saw",
+      "xMm": 72.5,
+      "yMm": 109.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 310,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvOut",
+      "label": "CV Out",
+      "xMm": 85.3,
+      "yMm": 109.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave1",
+      "label": "VCO 1 Octave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "1V",
+        "+1"
+      ],
+      "default": "1V",
+      "xMm": 17.9,
+      "yMm": 17.2,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "tune1",
+      "label": "VCO 1 Tune",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.5,
+      "yMm": 23.3,
+      "default": 0
+    },
+    {
+      "id": "level1",
+      "label": "VCO 1 Mod. Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 55.8,
+      "yMm": 23.3
+    },
+    {
+      "id": "dest1",
+      "label": "VCO 1 Modulation Destination",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LM/PM",
+        "off",
+        "XM"
+      ],
+      "default": "off",
+      "xMm": 43.5,
+      "yMm": 29.5,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "octave2",
+      "label": "VCO 2 Octave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "1V",
+        "+1"
+      ],
+      "default": "1V",
+      "xMm": 17.9,
+      "yMm": 37.4,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "tune2",
+      "label": "VCO 2 Tune",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.5,
+      "yMm": 43.5,
+      "default": 0
+    },
+    {
+      "id": "level2",
+      "label": "VCO 2 Mod. Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 55.8,
+      "yMm": 43.5
+    },
+    {
+      "id": "dest2",
+      "label": "VCO 2 Modulation Destination",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LM/PM",
+        "off",
+        "XM"
+      ],
+      "default": "off",
+      "xMm": 43.5,
+      "yMm": 49.7,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "octave3",
+      "label": "VCO 3 Octave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "1V",
+        "+1"
+      ],
+      "default": "1V",
+      "xMm": 17.9,
+      "yMm": 57.7,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "tune3",
+      "label": "VCO 3 Tune",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.5,
+      "yMm": 63.9,
+      "default": 0
+    },
+    {
+      "id": "level3",
+      "label": "VCO 3 Mod. Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 55.8,
+      "yMm": 63.9
+    },
+    {
+      "id": "dest3",
+      "label": "VCO 3 Modulation Destination",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LM/PM",
+        "off",
+        "XM"
+      ],
+      "default": "off",
+      "xMm": 43.5,
+      "yMm": 70,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "octave4",
+      "label": "VCO 4 Octave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "1V",
+        "+1"
+      ],
+      "default": "1V",
+      "xMm": 17.9,
+      "yMm": 78.1,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "tune4",
+      "label": "VCO 4 Tune",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.5,
+      "yMm": 84.2,
+      "default": 0
+    },
+    {
+      "id": "level4",
+      "label": "VCO 4 Mod. Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 55.8,
+      "yMm": 84.2
+    },
+    {
+      "id": "dest4",
+      "label": "VCO 4 Modulation Destination",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LM/PM",
+        "off",
+        "XM"
+      ],
+      "default": "off",
+      "xMm": 43.5,
+      "yMm": 90.4,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "octavem",
+      "label": "Master Octave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "1V",
+        "+1"
+      ],
+      "default": "1V",
+      "xMm": 17.9,
+      "yMm": 98.4,
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "tunem",
+      "label": "Master Tune",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.5,
+      "yMm": 104.5,
+      "default": 0
+    },
+    {
+      "id": "levelm",
+      "label": "Master Mod. Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 10.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 55.8,
+      "yMm": 104.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1114.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a111_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "tune1": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "level1": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "tune2": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "level2": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "tune3": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "level3": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "tune4": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "level4": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "tunem": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "levelm": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 83.7,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 83.7,
+      "y": 125.5
+    }
+  ]
+}

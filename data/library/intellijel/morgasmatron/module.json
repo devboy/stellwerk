@@ -1,0 +1,498 @@
+{
+  "id": "intellijel/morgasmatron",
+  "manufacturer": "Intellijel",
+  "model": "Morgasmatron",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two multimode filters that can run in series or side by side, with a voltage controlled crossfade between them and switchable drive. It covers stereo filtering, vowel-like sweeps and sine oscillation.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 113,
+    "minus12Ma": 102,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/morgasmatron_manual_2021.08.03.pdf",
+    "label": "Maker manual, specifications: 113 mA @ +12V, 102 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 50.84,
+      "yMm": 87.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 26.58,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "qA",
+      "label": "Q A",
+      "xMm": 38.71,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xfadeCv",
+      "label": "XFADE",
+      "xMm": 50.76,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "qB",
+      "label": "Q B",
+      "xMm": 62.81,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 74.69,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 8.64,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOctA",
+      "label": "1V/OCT A",
+      "xMm": 20.68,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1A",
+      "label": "FM1 A",
+      "xMm": 32.65,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2A",
+      "label": "FM2 A",
+      "xMm": 44.69,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2B",
+      "label": "FM2 B",
+      "xMm": 56.91,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1B",
+      "label": "FM1 B",
+      "xMm": 68.79,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOctB",
+      "label": "1V/OCT B",
+      "xMm": 80.84,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 92.88,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoffA",
+      "label": "CUTOFF A",
+      "xMm": 14.13,
+      "yMm": 14.42,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "resonanceA",
+      "label": "Q A",
+      "xMm": 34.04,
+      "yMm": 29.26,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm1AmountA",
+      "label": "FM1 A",
+      "xMm": 14.21,
+      "yMm": 38.03,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "qDriveA",
+      "label": "Q-DRIVE A",
+      "xMm": 34.12,
+      "yMm": 52.69,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm2AmountA",
+      "label": "FM2 A",
+      "xMm": 14.13,
+      "yMm": 61.71,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "default": 5
+    },
+    {
+      "id": "driveA",
+      "label": "IN A",
+      "xMm": 34.2,
+      "yMm": 76.21,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "modeA",
+      "label": "MODE A",
+      "xMm": 13.88,
+      "yMm": 85.48,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "startDeg": -78,
+      "endDeg": 78
+    },
+    {
+      "id": "cutoffB",
+      "label": "CUTOFF B",
+      "xMm": 87.15,
+      "yMm": 14.42,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "resonanceB",
+      "label": "Q B",
+      "xMm": 67.31,
+      "yMm": 29.26,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm1AmountB",
+      "label": "FM1 B",
+      "xMm": 87.15,
+      "yMm": 38.03,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "qDriveB",
+      "label": "Q-DRIVE B",
+      "xMm": 67.31,
+      "yMm": 52.69,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm2AmountB",
+      "label": "FM2 B",
+      "xMm": 87.23,
+      "yMm": 61.71,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "default": 5
+    },
+    {
+      "id": "driveB",
+      "label": "IN B",
+      "xMm": 67.15,
+      "yMm": 76.21,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "modeB",
+      "label": "MODE B",
+      "xMm": 87.31,
+      "yMm": 85.48,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "startDeg": -78,
+      "endDeg": 78
+    },
+    {
+      "id": "xfade",
+      "label": "XFADE",
+      "xMm": 50.92,
+      "yMm": 17.05,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#3a9ce0",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "xfadeAtt",
+      "label": "XFADE CV amount",
+      "xMm": 50.84,
+      "yMm": 40.89,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "overdrive",
+      "label": "Overdrive A",
+      "xMm": 30.68,
+      "yMm": 15.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "dryA",
+      "label": "DRY A",
+      "xMm": 37.73,
+      "yMm": 15.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "dryB",
+      "label": "DRY B",
+      "xMm": 63.79,
+      "yMm": 15.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "phase",
+      "label": "Phase invert B",
+      "xMm": 70.84,
+      "yMm": 15.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "routing",
+      "label": "Series / parallel",
+      "xMm": 50.92,
+      "yMm": 64.74,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "parallel",
+        "series"
+      ],
+      "default": "parallel",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/morgasmatron/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/morgasmatron_manual_2021.08.03.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.57,
+      "y": 3.03
+    },
+    {
+      "x": 94.03,
+      "y": 3.03
+    },
+    {
+      "x": 7.57,
+      "y": 125.47
+    },
+    {
+      "x": 94.03,
+      "y": 125.47
+    }
+  ]
+}

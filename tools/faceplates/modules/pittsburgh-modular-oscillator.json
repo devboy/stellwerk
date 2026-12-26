@@ -1,0 +1,220 @@
+{
+  "variants": {
+    "pittsburgh-modular/oscillator": {
+      "panel": "#c3c3bd",
+      "ink": "#141517",
+      "tag": "#16171a",
+      "onTag": "#f2f2ee",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "text": "OSCILLATOR",
+    "at": [
+      26.3,
+      3.6
+    ],
+    "cap": 2.4,
+    "length": 24.8,
+    "color": "$onTag",
+    "weight": 600,
+    "badge": {
+      "fill": "$tag",
+      "shape": "box",
+      "width": 26.8,
+      "height": 3.2,
+      "radius": 0
+    }
+  },
+  "sign": {
+    "text": "PITTSBURGH",
+    "at": [
+      26.1,
+      124.5
+    ],
+    "cap": 2.3,
+    "length": 23.4,
+    "color": "$onTag",
+    "weight": 600,
+    "badge": {
+      "fill": "$tag",
+      "shape": "box",
+      "width": 25.4,
+      "height": 3.0999999999999996,
+      "radius": 0
+    }
+  },
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "1V",
+      "at": [
+        14.9,
+        46.6
+      ],
+      "cap": 2.1,
+      "length": 3.6,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 5.2,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "RT",
+      "at": [
+        14.9,
+        57.7
+      ],
+      "cap": 2.1,
+      "length": 3.6,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 5.2,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "FINE",
+      "at": [
+        28.6,
+        44.1
+      ],
+      "cap": 2.1,
+      "length": 9,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 10.6,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "FM",
+      "at": [
+        26.2,
+        76.2
+      ],
+      "cap": 2.1,
+      "length": 3.6,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 5.2,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "PW",
+      "at": [
+        14.9,
+        97
+      ],
+      "cap": 2.1,
+      "length": 3.6,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 5.2,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "SIN",
+      "at": [
+        6.1,
+        106.8
+      ],
+      "cap": 2.1,
+      "length": 6.2,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 7.8,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "TRI",
+      "at": [
+        15.6,
+        106.8
+      ],
+      "cap": 2.1,
+      "length": 6.2,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 7.8,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "SAW",
+      "at": [
+        25.4,
+        107.1
+      ],
+      "cap": 2.1,
+      "length": 6.2,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 7.8,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    },
+    {
+      "text": "SQR",
+      "at": [
+        34.8,
+        107.1
+      ],
+      "cap": 2.1,
+      "length": 6.2,
+      "color": "$onTag",
+      "weight": 600,
+      "badge": {
+        "fill": "$tag",
+        "shape": "box",
+        "width": 7.8,
+        "height": 2.9000000000000004,
+        "radius": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+ "variants": {
+  "soundmachines/ls1lightstrip": {
+   "panel": "#1a1d24",
+   "ink": "#c8d3e0",
+   "pad": "#bcc9d8",
+   "finish": "satin"
+  }
+ },
+ "maker": "sm",
+ "name": "LS1lightstrip",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   18.52,
+   9.67
+  ],
+  "cap": 1.5,
+  "length": 12.8,
+  "rotate": -90,
+  "weight": 600
+ },
+ "sign": {
+  "at": [
+   16.96,
+   125.96
+  ],
+  "cap": 1.8,
+  "length": 3.6,
+  "weight": 600
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 4.67,
+   "y": 12.87,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 28.27,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 35.81,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 43.19,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 50.48,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 57.86,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 65.31,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 72.69,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 80.07,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 87.69,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  },
+  {
+   "x": 4.67,
+   "y": 95.06,
+   "d": 2.5,
+   "color": "#3d424c",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    2.7,
+    10.08,
+    13.93,
+    10.41
+   ],
+   "radius": 1.2,
+   "fill": "$pad"
+  },
+  {
+   "text": "rec/mode",
+   "at": [
+    10.0,
+    8.2
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 12.8,
+   "rotate": 180
+  },
+  {
+   "text": "rec/mode",
+   "at": [
+    10.0,
+    22.13
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 13.1
+  },
+  {
+   "text": "sm",
+   "at": [
+    14.1,
+    1.23
+   ],
+   "cap": 1.6,
+   "weight": 600,
+   "length": 3.9,
+   "rotate": 180
+  },
+  {
+   "text": "gate",
+   "at": [
+    4.92,
+    108.58
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 5.9,
+   "rotate": 180
+  },
+  {
+   "text": "cv",
+   "at": [
+    14.91,
+    108.58
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 2.8,
+   "rotate": 180
+  },
+  {
+   "text": "gate",
+   "at": [
+    4.92,
+    121.37
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 5.9
+  },
+  {
+   "text": "cv",
+   "at": [
+    15.0,
+    121.37
+   ],
+   "cap": 1.9,
+   "weight": 600,
+   "length": 2.8
+  },
+  {
+   "line": [
+    [
+     5.0,
+     31.96
+    ],
+    [
+     15.08,
+     31.96
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     39.34
+    ],
+    [
+     15.08,
+     39.34
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     46.71
+    ],
+    [
+     15.08,
+     46.71
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     54.09
+    ],
+    [
+     15.08,
+     54.09
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     61.46
+    ],
+    [
+     15.08,
+     61.46
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     69.0
+    ],
+    [
+     15.08,
+     69.0
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     76.46
+    ],
+    [
+     15.08,
+     76.46
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     84.0
+    ],
+    [
+     15.08,
+     84.0
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     5.0,
+     91.46
+    ],
+    [
+     15.08,
+     91.46
+    ]
+   ],
+   "color": "$panel",
+   "weight": 1.1,
+   "over": true
+  }
+ ]
+}

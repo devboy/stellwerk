@@ -1,0 +1,254 @@
+{
+  "id": "intellijel/amps",
+  "manufacturer": "Intellijel",
+  "model": "Amps",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Dual linear VCA with level sliders, bipolar CV control and a gain boost per channel, and phase inversion on the second. It works as two VCAs, a small mixer, a ring modulator or a voltage-controlled crossfader.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 46,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/amps_manual_2026.02.09.pdf",
+    "label": "Maker manual, specifications: Current Draw 40 mA @ +12V, 46 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 7.7,
+      "yMm": 83.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 7.7,
+      "yMm": 96.46,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 7.7,
+      "yMm": 112.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 22.69,
+      "yMm": 83.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 22.69,
+      "yMm": 96.46,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 22.69,
+      "yMm": 112.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "LEVEL A",
+      "xMm": 7.19,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 26.8
+    },
+    {
+      "id": "boostA",
+      "label": "BOOST A",
+      "xMm": 7.7,
+      "yMm": 46.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "+6",
+        "0",
+        "+20"
+      ],
+      "default": "+6",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "polarityA",
+      "label": "CV POLARITY A",
+      "xMm": 7.7,
+      "yMm": 52.94,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "+"
+      ],
+      "default": "-",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "cvAAmount",
+      "label": "CV A amount",
+      "xMm": 7.7,
+      "yMm": 71.45,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "levelB",
+      "label": "LEVEL B",
+      "xMm": 22.44,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 26.8
+    },
+    {
+      "id": "boostB",
+      "label": "BOOST B",
+      "xMm": 22.69,
+      "yMm": 46.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "+6",
+        "0",
+        "+20"
+      ],
+      "default": "+6",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "polarityB",
+      "label": "CV POLARITY B",
+      "xMm": 22.69,
+      "yMm": 52.94,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "+"
+      ],
+      "default": "-",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "cvBAmount",
+      "label": "CV B amount",
+      "xMm": 22.69,
+      "yMm": 71.45,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "phaseB",
+      "label": "ØB phase",
+      "xMm": 15.15,
+      "yMm": 61.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/amps/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/amps_manual_2026.02.09.pdf",
+      "label": "Maker manual: jacks and controls, normals, 6 HP, 36 mm (42 mm with the link cable), current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2023/03/Amps-3U.png",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 15.15,
+      "y": 13.45,
+      "diameterMm": 5.2
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+ "variants": {
+  "erica-synths/pico-quant": {
+   "panel": "#111113",
+   "ink": "#eeeeea",
+   "finish": "satin",
+   "lamp": "#e3e6e2",
+   "off": "#2f7a52"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "QUANT",
+  "at": [
+   7.6,
+   8.0
+  ],
+  "cap": 2.7,
+  "length": 11.6,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 4.3,
+   "y": 54.2,
+   "d": 5.4,
+   "color": "$lamp"
+  },
+  {
+   "x": 12.1,
+   "y": 71.2,
+   "d": 2,
+   "color": "$off"
+  }
+ ],
+ "print": [
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tolerance",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "glide",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "text": "TOLERANCE",
+   "at": [
+    7.6,
+    24.9
+   ],
+   "cap": 1.7,
+   "length": 13.8
+  },
+  {
+   "text": "GLIDE",
+   "at": [
+    7.6,
+    46.2
+   ],
+   "cap": 1.8,
+   "length": 7.6
+  },
+  {
+   "text": "SCALE",
+   "at": [
+    10.4,
+    51.1
+   ],
+   "cap": 1.4,
+   "length": 6.6
+  },
+  {
+   "text": "CLK IN",
+   "at": [
+    6.9,
+    70.6
+   ],
+   "cap": 1.8,
+   "length": 7.6
+  },
+  {
+   "text": "CLK OUT",
+   "at": [
+    7.6,
+    86.4
+   ],
+   "cap": 1.8,
+   "length": 10.6
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    7.6,
+    100.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "CV OUT",
+   "at": [
+    7.6,
+    116.4
+   ],
+   "cap": 1.8,
+   "length": 9.8
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "erica-synths/pico-quant",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Quant",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Narrow voltage quantiser with eight stored scales including quarter tones, adjustable tolerance and glide, working freely or from a clock. Your own scales can be loaded from a web page.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1271/file_id/428/",
+    "label": "Maker manual and product page: Power consumption +25mA, -6mA"
+  },
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 7.6,
+      "yMm": 63.85,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 7.6,
+      "yMm": 79.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "cvIn",
+      "label": "CV IN",
+      "xMm": 7.6,
+      "yMm": 94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvOut",
+      "label": "CV OUT",
+      "xMm": 7.6,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tolerance",
+      "label": "TOLERANCE",
+      "xMm": 7.6,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "glide",
+      "label": "GLIDE",
+      "xMm": 7.6,
+      "yMm": 39.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 10.9,
+      "yMm": 54.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.3,
+      "color": "#151517"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-quant-3/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1271/file_id/428/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

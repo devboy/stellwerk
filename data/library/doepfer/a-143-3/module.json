@@ -1,0 +1,346 @@
+{
+  "id": "doepfer/a-143-3",
+  "manufacturer": "Doepfer",
+  "model": "A-143-3",
+  "aliases": [
+    "A-143-3 Quad LFO"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four plain low frequency oscillators, each with a frequency knob, a three-way range switch and triangle, square and rising saw outputs. The saw runs at twice the speed of the other two.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1433.htm",
+    "label": "Maker page, power: Strombedarf/Current: +70mA (+12V) / -60mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "tri1",
+      "label": "1 Triangle",
+      "xMm": 37.8,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square1",
+      "label": "1 Square",
+      "xMm": 50.6,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw1",
+      "label": "1 Saw",
+      "xMm": 63.1,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri2",
+      "label": "2 Triangle",
+      "xMm": 37.8,
+      "yMm": 57.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square2",
+      "label": "2 Square",
+      "xMm": 50.6,
+      "yMm": 57.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw2",
+      "label": "2 Saw",
+      "xMm": 63.1,
+      "yMm": 57.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri3",
+      "label": "3 Triangle",
+      "xMm": 37.8,
+      "yMm": 84.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square3",
+      "label": "3 Square",
+      "xMm": 50.6,
+      "yMm": 84.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw3",
+      "label": "3 Saw",
+      "xMm": 63.1,
+      "yMm": 84.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri4",
+      "label": "4 Triangle",
+      "xMm": 37.8,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square4",
+      "label": "4 Square",
+      "xMm": 50.6,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw4",
+      "label": "4 Saw",
+      "xMm": 63.1,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq1",
+      "label": "Frequency 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 10.6,
+      "yMm": 23.8
+    },
+    {
+      "id": "range1",
+      "label": "Range 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mid",
+        "hi",
+        "low"
+      ],
+      "default": "hi",
+      "xMm": 26,
+      "yMm": 30.2,
+      "diameterMm": 6.6
+    },
+    {
+      "id": "freq2",
+      "label": "Frequency 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 10.6,
+      "yMm": 50.7
+    },
+    {
+      "id": "range2",
+      "label": "Range 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mid",
+        "hi",
+        "low"
+      ],
+      "default": "hi",
+      "xMm": 26,
+      "yMm": 57,
+      "diameterMm": 6.6
+    },
+    {
+      "id": "freq3",
+      "label": "Frequency 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 10.6,
+      "yMm": 77.5
+    },
+    {
+      "id": "range3",
+      "label": "Range 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mid",
+        "hi",
+        "low"
+      ],
+      "default": "hi",
+      "xMm": 26,
+      "yMm": 83.8,
+      "diameterMm": 6.6
+    },
+    {
+      "id": "freq4",
+      "label": "Frequency 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 10.6,
+      "yMm": 104.3
+    },
+    {
+      "id": "range4",
+      "label": "Range 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mid",
+        "hi",
+        "low"
+      ],
+      "default": "hi",
+      "xMm": 26,
+      "yMm": 110.6,
+      "diameterMm": 6.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1433.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A1433_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 63.4,
+      "y": 125.5
+    }
+  ]
+}

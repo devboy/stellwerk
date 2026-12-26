@@ -1,0 +1,905 @@
+{
+  "id": "malekko-heavy-industry/varigate-8-plus",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Varigate 8+",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Eight-channel gate sequencer of up to sixteen steps with two quantised CV tracks, preset banks and song mode, played from sliders and keys. It is meant as the control centre that runs the rhythm and pitch parts of a whole system.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 180,
+    "minus12Ma": 39,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20190917110545/https://malekkoheavyindustry.com/content/uploads/2019/01/malekko-varigate8-manualv.2.0.pdf",
+    "label": "Maker manual v2 (web archive): MAX CURRENT +12V 180mA, -12V 39mA, +5V n/a"
+  },
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 8.78,
+      "yMm": 17.16,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 8.78,
+      "yMm": 29.89,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 8.78,
+      "yMm": 42.86,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "rnd",
+      "label": "RND",
+      "xMm": 97.94,
+      "yMm": 83.47,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 110.92,
+      "yMm": 83.47,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "end",
+      "label": "END",
+      "xMm": 123.65,
+      "yMm": 83.47,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 8.4,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 21.2,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 34.0,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 46.8,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 59.6,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 72.4,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 85.2,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 98.0,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 110.8,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 123.6,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "divide",
+      "label": "DIVIDE/MULTIPLY",
+      "xMm": 36.16,
+      "yMm": 16.58,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "seqLength",
+      "label": "SEQ LENGTH",
+      "xMm": 36.16,
+      "yMm": 26.96,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "seqMode",
+      "label": "SEQ MODE",
+      "xMm": 36.16,
+      "yMm": 37.17,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "key",
+      "label": "KEY",
+      "xMm": 36.16,
+      "yMm": 47.3,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "xMm": 36.16,
+      "yMm": 57.52,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root1",
+      "label": "ROOT + 1",
+      "xMm": 36.16,
+      "yMm": 67.65,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root2",
+      "label": "ROOT + 2",
+      "xMm": 36.16,
+      "yMm": 77.86,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root3",
+      "label": "ROOT + 3",
+      "xMm": 36.16,
+      "yMm": 88.07,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root4",
+      "label": "ROOT + 4",
+      "xMm": 72.49,
+      "yMm": 16.58,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root5",
+      "label": "ROOT + 5",
+      "xMm": 72.49,
+      "yMm": 26.96,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root6",
+      "label": "ROOT + 6",
+      "xMm": 72.49,
+      "yMm": 37.17,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root7",
+      "label": "ROOT + 7",
+      "xMm": 72.49,
+      "yMm": 47.3,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root8",
+      "label": "ROOT + 8",
+      "xMm": 72.49,
+      "yMm": 57.52,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root9",
+      "label": "ROOT + 9",
+      "xMm": 72.49,
+      "yMm": 67.65,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root10",
+      "label": "ROOT + 10",
+      "xMm": 72.49,
+      "yMm": 77.86,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "root11",
+      "label": "ROOT + 11",
+      "xMm": 72.49,
+      "yMm": 88.07,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 27,
+      "capWidthMm": 3,
+      "capLengthMm": 5.6,
+      "color": "#151517",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "prob",
+      "label": "PROB",
+      "xMm": 98.53,
+      "yMm": 16.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "rpt",
+      "label": "RPT",
+      "xMm": 111.34,
+      "yMm": 16.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "dly",
+      "label": "DLY",
+      "xMm": 124.15,
+      "yMm": 16.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 98.53,
+      "yMm": 29.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "note",
+      "label": "NOTE",
+      "xMm": 111.34,
+      "yMm": 29.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "glide",
+      "label": "GLIDE",
+      "xMm": 124.15,
+      "yMm": 29.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "track",
+      "label": "TRACK",
+      "xMm": 98.53,
+      "yMm": 42.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 111.34,
+      "yMm": 42.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 124.15,
+      "yMm": 42.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "song",
+      "label": "SONG",
+      "xMm": 98.53,
+      "yMm": 55.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "play",
+      "label": "PLAY/STOP",
+      "xMm": 124.15,
+      "yMm": 55.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "bank",
+      "label": "BANK/ALL",
+      "xMm": 98.53,
+      "yMm": 70.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 111.34,
+      "yMm": 70.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "recall",
+      "label": "RECALL",
+      "xMm": 124.15,
+      "yMm": 70.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey1",
+      "label": "GATE 1",
+      "xMm": 8.36,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey2",
+      "label": "GATE 2",
+      "xMm": 21.17,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey3",
+      "label": "GATE 3",
+      "xMm": 34.15,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey4",
+      "label": "GATE 4",
+      "xMm": 46.87,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey5",
+      "label": "GATE 5",
+      "xMm": 59.52,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey6",
+      "label": "GATE 6",
+      "xMm": 72.41,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey7",
+      "label": "GATE 7",
+      "xMm": 85.13,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gateKey8",
+      "label": "GATE 8",
+      "xMm": 98.11,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "cvKey1",
+      "label": "CV 1",
+      "xMm": 110.92,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "cvKey2",
+      "label": "CV 2",
+      "xMm": 123.48,
+      "yMm": 113.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f1f1ee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "xMm": 111.34,
+      "yMm": 55.26,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.6,
+      "color": "#17171a",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190426000100/https://malekkoheavyindustry.com/content/uploads/2016/05/malekko-varigate8-550.png",
+      "label": "Malekko picture (web archive): silver front"
+    },
+    {
+      "url": "https://web.archive.org/web/20230415094137/https://malekkoheavyindustry.com/content/uploads/2021/05/varigate-8-1.png",
+      "label": "Malekko picture (web archive): black front"
+    },
+    {
+      "url": "https://web.archive.org/web/20190917110545/https://malekkoheavyindustry.com/content/uploads/2019/01/malekko-varigate8-manualv.2.0.pdf",
+      "label": "Malekko manual v2 (web archive): jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.4,
+      "y": 2.8
+    },
+    {
+      "x": 126.2,
+      "y": 2.8
+    },
+    {
+      "x": 6.4,
+      "y": 125.3
+    },
+    {
+      "x": 126.2,
+      "y": 125.3
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 117.45,
+      "y": 23.53,
+      "diameterMm": 3,
+      "color": "#b9bbbe"
+    }
+  ],
+  "defaultVariant": "silver",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "prob": {
+          "bezel": "#b9bbbe"
+        },
+        "rpt": {
+          "bezel": "#b9bbbe"
+        },
+        "dly": {
+          "bezel": "#b9bbbe"
+        },
+        "pw": {
+          "bezel": "#b9bbbe"
+        },
+        "note": {
+          "bezel": "#b9bbbe"
+        },
+        "glide": {
+          "bezel": "#b9bbbe"
+        },
+        "track": {
+          "bezel": "#b9bbbe"
+        },
+        "mute": {
+          "bezel": "#b9bbbe"
+        },
+        "clear": {
+          "bezel": "#b9bbbe"
+        },
+        "song": {
+          "bezel": "#b9bbbe"
+        },
+        "play": {
+          "bezel": "#b9bbbe"
+        },
+        "bank": {
+          "bezel": "#b9bbbe"
+        },
+        "save": {
+          "bezel": "#b9bbbe"
+        },
+        "recall": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey1": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey2": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey3": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey4": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey5": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey6": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey7": {
+          "bezel": "#b9bbbe"
+        },
+        "gateKey8": {
+          "bezel": "#b9bbbe"
+        },
+        "cvKey1": {
+          "bezel": "#b9bbbe"
+        },
+        "cvKey2": {
+          "bezel": "#b9bbbe"
+        }
+      }
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "prob": {
+          "color": "#bfc1c4"
+        },
+        "rpt": {
+          "color": "#bfc1c4"
+        },
+        "dly": {
+          "color": "#bfc1c4"
+        },
+        "pw": {
+          "color": "#bfc1c4"
+        },
+        "note": {
+          "color": "#bfc1c4"
+        },
+        "glide": {
+          "color": "#bfc1c4"
+        },
+        "track": {
+          "color": "#bfc1c4"
+        },
+        "mute": {
+          "color": "#bfc1c4"
+        },
+        "clear": {
+          "color": "#bfc1c4"
+        },
+        "song": {
+          "color": "#bfc1c4"
+        },
+        "play": {
+          "color": "#bfc1c4"
+        },
+        "bank": {
+          "color": "#bfc1c4"
+        },
+        "save": {
+          "color": "#bfc1c4"
+        },
+        "recall": {
+          "color": "#bfc1c4"
+        },
+        "gateKey1": {
+          "color": "#bfc1c4"
+        },
+        "gateKey2": {
+          "color": "#bfc1c4"
+        },
+        "gateKey3": {
+          "color": "#bfc1c4"
+        },
+        "gateKey4": {
+          "color": "#bfc1c4"
+        },
+        "gateKey5": {
+          "color": "#bfc1c4"
+        },
+        "gateKey6": {
+          "color": "#bfc1c4"
+        },
+        "gateKey7": {
+          "color": "#bfc1c4"
+        },
+        "gateKey8": {
+          "color": "#bfc1c4"
+        },
+        "cvKey1": {
+          "color": "#bfc1c4"
+        },
+        "cvKey2": {
+          "color": "#bfc1c4"
+        }
+      }
+    }
+  ]
+}

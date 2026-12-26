@@ -1,0 +1,395 @@
+{
+  "id": "doepfer/a-106-6",
+  "manufacturer": "Doepfer",
+  "model": "A-106-6",
+  "aliases": [
+    "A-106-6 XP VCF",
+    "A-106-6 XP Filter",
+    "A-106-6 XPander Filter"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Multimode filter after the circuit of the Oberheim Xpander, with eight of 15 filter responses at separate outputs and a switch between two groups. Cut-off and resonance are voltage-controlled.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1066.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50mA (+12V) / -50mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "xMm": 6.7,
+      "yMm": 23.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "fcv1",
+      "label": "FCV1",
+      "xMm": 6.7,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "fcv2",
+      "label": "FCV2",
+      "xMm": 6.7,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "qcv",
+      "label": "QCV",
+      "xMm": 6.7,
+      "yMm": 84.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3a",
+      "label": "3A / 3A1L",
+      "xMm": 49,
+      "yMm": 16.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2n",
+      "label": "2N / 2N1L",
+      "xMm": 49,
+      "yMm": 30.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2h1l",
+      "label": "2H1L / 4B",
+      "xMm": 49,
+      "yMm": 43.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3h",
+      "label": "3H / 3H1L",
+      "xMm": 49,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2h",
+      "label": "2H / 2H1L",
+      "xMm": 49,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1h",
+      "label": "1H / 2B",
+      "xMm": 49,
+      "yMm": 84.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3l",
+      "label": "3L / 4L",
+      "xMm": 49,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1l",
+      "label": "1L / 2L",
+      "xMm": 49,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 23.6
+    },
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 43.9
+    },
+    {
+      "id": "fcvAmount",
+      "label": "FCV",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 64.3
+    },
+    {
+      "id": "qcvAmount",
+      "label": "QCV",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 84.9
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 105.6
+    },
+    {
+      "id": "group",
+      "label": "Filter Group",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "xMm": 6.7,
+      "yMm": 105.4,
+      "diameterMm": 6.8,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1066.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "level": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "frq": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "fcvAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "qcvAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "q": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

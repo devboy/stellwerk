@@ -1,0 +1,167 @@
+{
+  "id": "befaco/cv-thing",
+  "manufacturer": "Befaco",
+  "model": "CV Thing",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "CV to MIDI converter with eight inputs that can each be mapped to notes, controllers, program changes or clock. It sends over USB and a TRS MIDI output, to play outside gear from the rack.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://befaco.org/docs/CV_Thing/CV_Thing_V1.4.1_User_Manual.pdf",
+    "label": "Larger figure of each rail: user manual v1.4.1 +12V: 50mA, -12V: 8mA (product page says -12V: 4mA)"
+  },
+  "ports": [
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 7.09,
+      "yMm": 14.99,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in1",
+      "label": "1",
+      "xMm": 7.39,
+      "yMm": 74.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "2",
+      "xMm": 22.85,
+      "yMm": 74.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "3",
+      "xMm": 7.39,
+      "yMm": 88.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "4",
+      "xMm": 22.85,
+      "yMm": 88.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in5",
+      "label": "5",
+      "xMm": 7.39,
+      "yMm": 101.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in6",
+      "label": "6",
+      "xMm": 22.85,
+      "yMm": 101.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in7",
+      "label": "7",
+      "xMm": 7.39,
+      "yMm": 115.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in8",
+      "label": "8",
+      "xMm": 22.85,
+      "yMm": 115.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 15.24,
+      "yMm": 56.16,
+      "kind": "encoder",
+      "diameterMm": 12.5,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.74,
+      "y": 2.62
+    },
+    {
+      "x": 7.63,
+      "y": 125.64
+    }
+  ],
+  "screens": [
+    {
+      "x": 3.82,
+      "y": 28.32,
+      "width": 22.73,
+      "height": 13.44
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/cv_thing/",
+      "label": "Befaco product page: 6 HP, depth 25 mm (32 mm DIY), current, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/CV_Thing/CV_Thing_V1.4.1_User_Manual.pdf",
+      "label": "Befaco user manual v1.4.1: jacks, USB, screen, encoder, -12 V current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

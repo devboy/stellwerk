@@ -1,0 +1,434 @@
+{
+  "id": "qu-bit-electronix/nebulae-v2",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Nebulae v2",
+  "aliases": ["Nebulae"],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Granular sampler that plays files or a live stereo recording, with speed and pitch set separately and grain controls over start, size, density and overlap. It is useful for time stretching, frozen textures and mangling loops.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 318,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/nebulae",
+    "label": "Qu-Bit product page: 318 mA +12V, 7 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "startCv",
+      "label": "start",
+      "xMm": 6.72,
+      "yMm": 69.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "sizeCv",
+      "label": "size",
+      "xMm": 94.72,
+      "yMm": 69.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "densityCv",
+      "label": "density",
+      "xMm": 6.72,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "overlapCv",
+      "label": "overlap",
+      "xMm": 94.72,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "pulse",
+      "label": "pulse",
+      "xMm": 50.88,
+      "yMm": 69.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "blendCv",
+      "label": "blend",
+      "xMm": 21.63,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "speedCv",
+      "label": "speed",
+      "xMm": 36.22,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "vOct",
+      "label": "v/oct",
+      "xMm": 65.47,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "windowCv",
+      "label": "window",
+      "xMm": 80.05,
+      "yMm": 84.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "inL",
+      "label": "in L",
+      "xMm": 6.72,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 43
+    },
+    {
+      "id": "recordGate",
+      "label": "record",
+      "xMm": 21.63,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "fileGate",
+      "label": "file",
+      "xMm": 36.22,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "sourceGate",
+      "label": "source",
+      "xMm": 50.8,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "resetGate",
+      "label": "reset",
+      "xMm": 65.47,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "freezeGate",
+      "label": "freeze",
+      "xMm": 80.05,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "outL",
+      "label": "out L",
+      "xMm": 94.72,
+      "yMm": 99.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "inR",
+      "label": "in R",
+      "xMm": 6.72,
+      "yMm": 114.71,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "outR",
+      "label": "out R",
+      "xMm": 94.72,
+      "yMm": 114.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 57
+    }
+  ],
+  "controls": [
+    {
+      "id": "speed",
+      "label": "speed",
+      "xMm": 50.72,
+      "yMm": 19.01,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pitch",
+      "label": "pitch",
+      "xMm": 50.72,
+      "yMm": 46.87,
+      "kind": "encoder",
+      "diameterMm": 17.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.68
+    },
+    {
+      "id": "start",
+      "label": "start",
+      "xMm": 14.09,
+      "yMm": 19.01,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "size",
+      "label": "size",
+      "xMm": 87.83,
+      "yMm": 19.01,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "density",
+      "label": "density",
+      "xMm": 14.09,
+      "yMm": 44.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "overlap",
+      "label": "overlap",
+      "xMm": 87.83,
+      "yMm": 44.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "blend",
+      "label": "blend",
+      "xMm": 28.43,
+      "yMm": 64.48,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "window",
+      "label": "window",
+      "xMm": 73.25,
+      "yMm": 64.48,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "recordButton",
+      "label": "record",
+      "xMm": 21.63,
+      "yMm": 114.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#a9aaac",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "fileButton",
+      "label": "file",
+      "xMm": 36.22,
+      "yMm": 114.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#a9aaac",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "sourceButton",
+      "label": "source",
+      "xMm": 50.8,
+      "yMm": 114.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#f6f6f3",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "resetButton",
+      "label": "reset",
+      "xMm": 65.47,
+      "yMm": 114.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#a9aaac",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 80.05,
+      "yMm": 114.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#a9aaac",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/nebulae",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/Nebulae_v2-1-2-1.pdf",
+      "label": "Qu-Bit manual: depth 36 mm (product page says 30 mm), jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 2.87
+    },
+    {
+      "x": 93.98,
+      "y": 2.87
+    },
+    {
+      "x": 7.62,
+      "y": 125.52
+    },
+    {
+      "x": 93.98,
+      "y": 125.52
+    }
+  ]
+}

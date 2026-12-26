@@ -1,0 +1,344 @@
+{
+  "id": "behringer/921",
+  "manufacturer": "Behringer",
+  "model": "921 Voltage Controlled Oscillator",
+  "aliases": [
+    "921"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A self-contained analog oscillator with sine, triangle, sawtooth and rectangular outputs, adjustable pulse width and a clamping input that restarts the wave. An extra output pair plays one chosen waveform at its own level, normal and inverted.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/158ac4dbf3904c50a39cca08568be3d4/QSG_BE_0720-AAP_921%20VOLTAGE%20CONTROLLED%20OSCILLATOR_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 50 mA (+12 V), 50 mA (-12 V)\""
+  },
+  "ports": [
+    {
+      "id": "ctrlIn1",
+      "label": "CTRL IN (upper)",
+      "xMm": 8.95,
+      "yMm": 48.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ctrlIn2",
+      "label": "CTRL IN (lower)",
+      "xMm": 8.95,
+      "yMm": 61.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trigV",
+      "label": "TRIG V",
+      "xMm": 8.95,
+      "yMm": 75.74,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trigS",
+      "label": "TRIG S",
+      "xMm": 8.95,
+      "yMm": 88.38,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqIn1",
+      "label": "FREQUENCY CONTROL INPUT 1",
+      "xMm": 8.95,
+      "yMm": 102.76,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqIn2",
+      "label": "FREQUENCY CONTROL INPUT 2",
+      "xMm": 21.59,
+      "yMm": 102.76,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqIn3",
+      "label": "FREQUENCY CONTROL INPUT 3",
+      "xMm": 34.32,
+      "yMm": 102.76,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "auxOutMinus",
+      "label": "AUXILIARY OUTPUT -",
+      "xMm": 49.56,
+      "yMm": 102.76,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "auxOutPlus",
+      "label": "AUXILIARY OUTPUT +",
+      "xMm": 62.29,
+      "yMm": 102.76,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sineOut",
+      "label": "sine output",
+      "xMm": 8.95,
+      "yMm": 113.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triangleOut",
+      "label": "triangle output",
+      "xMm": 26.7,
+      "yMm": 113.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sawOut",
+      "label": "sawtooth output",
+      "xMm": 44.45,
+      "yMm": 113.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "rectangularOut",
+      "label": "rectangular output",
+      "xMm": 62.29,
+      "yMm": 113.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 29.56,
+      "yMm": 24.9,
+      "kind": "knob",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "range",
+      "label": "RANGE (32', 16', 8', 4', 2', 1')",
+      "xMm": 55.97,
+      "yMm": 24.9,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "diameterMm": 16.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "ridge",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.9,
+      "skirt": {"color": "#2c2d31", "knob": 0.42},
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 8.95,
+      "yMm": 21.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "±12 SEMI",
+        "±6 OCT"
+      ],
+      "default": "±6 OCT",
+      "diameterMm": 6.4, "nut": "round",
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "coarseRange",
+      "label": "COARSE RNG",
+      "xMm": 8.95,
+      "yMm": 34.43,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUB",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "diameterMm": 6.4, "nut": "round",
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "rectangularWidth",
+      "label": "RECTANGULAR WIDTH",
+      "xMm": 29.56,
+      "yMm": 55.13,
+      "kind": "knob",
+      "min": 10,
+      "max": 90,
+      "default": 50,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "auxWaveform",
+      "label": "AUX OUT WAVEFORM (sine, triangle, saw, inverted saw, square, inverted square)",
+      "xMm": 55.97,
+      "yMm": 55.13,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "diameterMm": 16.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "ridge",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.9,
+      "skirt": {"color": "#2c2d31", "knob": 0.42},
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "clampingPoint",
+      "label": "CLAMPING POINT",
+      "xMm": 29.56,
+      "yMm": 82.15,
+      "kind": "knob",
+      "min": 10,
+      "max": 90,
+      "default": 50,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "auxLevel",
+      "label": "AUX OUT LEVEL",
+      "xMm": 55.97,
+      "yMm": 82.15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAP",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/158ac4dbf3904c50a39cca08568be3d4/QSG_BE_0720-AAP_921%20VOLTAGE%20CONTROLLED%20OSCILLATOR_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.73,
+      "y": 3.0
+    },
+    {
+      "x": 63.59,
+      "y": 3.0
+    },
+    {
+      "x": 7.73,
+      "y": 125.45
+    },
+    {
+      "x": 63.59,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

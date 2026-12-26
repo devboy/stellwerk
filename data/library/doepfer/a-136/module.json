@@ -1,0 +1,206 @@
+{
+  "id": "doepfer/a-136",
+  "manufacturer": "Doepfer",
+  "model": "A-136",
+  "aliases": [
+    "A-136 DIS",
+    "A-136 Distortion / Waveshaper"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Distortion and waveshaper that amplifies or inverts the positive part, the negative part and the whole signal separately before mixing them. Both clipping levels can also be set from outside, for anything from soft clipping to a new waveform.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a136.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "input",
+      "label": "Input",
+      "xMm": 6.8,
+      "yMm": 23.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "extPlus",
+      "label": "Ext.Level +L",
+      "xMm": 6.9,
+      "yMm": 44.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "extMinus",
+      "label": "Ext.Level -L",
+      "xMm": 6.9,
+      "yMm": 84.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "output",
+      "label": "Output",
+      "xMm": 6.8,
+      "yMm": 105.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "plusA",
+      "label": "+A",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 23.2,
+      "default": 0
+    },
+    {
+      "id": "plusL",
+      "label": "+L",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 44.1
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 64.4
+    },
+    {
+      "id": "minusL",
+      "label": "-L",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 84.9
+    },
+    {
+      "id": "minusA",
+      "label": "-A",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 105.4,
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a136.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A136_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

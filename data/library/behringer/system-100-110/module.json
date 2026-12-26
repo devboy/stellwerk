@@ -22,6 +22,7 @@
     "url": "https://cdn-media.empowertribe.com/30f05ef02a854cb59c8f2bdbc5a22424/QSG_BE_0720-AAC_110-VCO-VCF-VCA_WW.pdf",
     "label": "Behringer quick start guide, specifications: \"80 mA (+12 V), 50 mA (-12 V)\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "pwModIn",
@@ -30,7 +31,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -40,7 +41,7 @@
       "yMm": 14.67,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -50,7 +51,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -60,7 +61,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -70,7 +71,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -80,7 +81,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -90,7 +91,7 @@
       "yMm": 47.77,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -100,7 +101,7 @@
       "yMm": 47.77,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -110,7 +111,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -120,7 +121,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -130,7 +131,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -140,7 +141,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -150,7 +151,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -160,7 +161,7 @@
       "yMm": 113.73,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     }
   ],

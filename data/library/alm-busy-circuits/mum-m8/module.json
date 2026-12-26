@@ -1,0 +1,205 @@
+{
+  "id": "alm-busy-circuits/mum-m8",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "MUM M8",
+  "aliases": ["ALM018"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Low pass filter after the one in a classic 12 bit sampler, with resonance, clipping saturation and its own VCA on one input. Smooth on rich sources and aggressive when pushed into self oscillation.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm018-manual.pdf",
+    "label": "Maker manual: Current Draw +12v 40ma / -12v 40ma"
+  },
+  "ports": [
+    {
+      "id": "freqDirect",
+      "label": "Freq (direct)",
+      "xMm": 35.8,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA",
+      "xMm": 5.4,
+      "yMm": 62.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "vcaIn",
+      "label": "In (VCA)",
+      "xMm": 5.4,
+      "yMm": 92.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 5.6,
+      "yMm": 108.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "freqCv",
+      "label": "Freq",
+      "xMm": 15.8,
+      "yMm": 108.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "resCv",
+      "label": "Res",
+      "xMm": 25.9,
+      "yMm": 108.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 36.1,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 54
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "Cut off",
+      "xMm": 21.4,
+      "yMm": 23,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 21.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.86
+    },
+    {
+      "id": "freqAtten",
+      "label": "Freq CV amount",
+      "xMm": 13,
+      "yMm": 43.6,
+      "kind": "knob",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 25.9,
+      "yMm": 60.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "vcaLevel",
+      "label": "VCA level",
+      "xMm": 6.9,
+      "yMm": 76.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "resAtten",
+      "label": "Res CV amount",
+      "xMm": 25.6,
+      "yMm": 91.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8,
+      "y": 2.9
+    },
+    {
+      "x": 8,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm018",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm018-manual.pdf",
+      "label": "ALM manual: jacks, controls, clip light, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

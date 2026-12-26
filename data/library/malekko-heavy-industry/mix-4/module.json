@@ -1,0 +1,151 @@
+{
+  "id": "malekko-heavy-industry/mix-4",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Mix 4",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 15,
+  "description": "A narrow four-input mixer with a level knob for each channel and one output, DC coupled so it mixes control voltages as well as audio. It fills an odd gap in a case.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "1",
+      "xMm": 7.9,
+      "yMm": 69.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "in2",
+      "label": "2",
+      "xMm": 7.9,
+      "yMm": 79.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "in3",
+      "label": "3",
+      "xMm": 7.9,
+      "yMm": 90.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "in4",
+      "label": "4",
+      "xMm": 7.9,
+      "yMm": 100.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.9,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.5
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 7.5,
+      "yMm": 16.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#8c8e92",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 7.5,
+      "yMm": 29.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#8c8e92",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 7.5,
+      "yMm": 43.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#8c8e92",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 7.5,
+      "yMm": 57,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#8c8e92",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191113115902/https://malekkoheavyindustry.com/product/mix-4/",
+      "label": "Malekko product page (web archive): functions, width, depth"
+    },
+    {
+      "url": "https://web.archive.org/web/20190504110604/https://malekkoheavyindustry.com/content/uploads/2014/12/MIX4_FRONT_SM.png",
+      "label": "Malekko picture (web archive): front"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.8
+    },
+    {
+      "x": 7.7,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 1.9,
+      "y": 35.8,
+      "diameterMm": 3,
+      "color": "#c4c6c8"
+    }
+  ]
+}

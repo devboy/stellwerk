@@ -1,0 +1,178 @@
+{
+  "id": "doepfer/a-184-1",
+  "manufacturer": "Doepfer",
+  "model": "A-184-1",
+  "aliases": [
+    "A-184-1 Ring Modulator / S&H/T&H / Slew Limiter"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Narrow combination of a ring modulator for audio signals and a sample and hold or track and hold unit that feeds a slew limiter. It suits small systems that need one of each instead of the larger separate modules.",
+  "does": [
+    "utility",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1841.htm",
+    "label": "Maker page: Strombedarf/Current +40mA (+12V) / -30mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "xIn",
+      "label": "X In",
+      "xMm": 10.3,
+      "yMm": 16.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "yIn",
+      "label": "Y In",
+      "xMm": 10.3,
+      "yMm": 29.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 32,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ringOut",
+      "label": "X*Y Out",
+      "xMm": 10.3,
+      "yMm": 43,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 50,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "shIn",
+      "label": "SH TH In",
+      "xMm": 10.4,
+      "yMm": 56.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 54,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trigIn",
+      "label": "Trig In",
+      "xMm": 10.4,
+      "yMm": 69.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 9,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "slewOut",
+      "label": "Out",
+      "xMm": 10.4,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "SH / TH",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SH",
+        "TH"
+      ],
+      "default": "TH",
+      "xMm": 10.2,
+      "yMm": 80.4,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "slew",
+      "label": "Slew Time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#3a3b3e",
+      "bodyColor": "#303134",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#e9eaec",
+      "skirt": {
+        "color": "#a9abb0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10.2,
+      "yMm": 93.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1841.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "slew": {
+          "color": "#232427",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#2e2f33",
+            "knob": 0.82,
+            "ribs": 12
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "2hp/div",
+  "manufacturer": "2hp",
+  "model": "Div",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 46,
+  "description": "A two-channel clock divider and multiplier that works from one incoming clock. Each channel picks its own ratio between a sixteenth and sixteen times, by knob or voltage.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/div",
+    "label": "2hp product page: 30 mA = +12V, 3 mA = -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "rate1Cv",
+      "label": "RATE 1 CV",
+      "xMm": 5.1,
+      "yMm": 44.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.1,
+      "yMm": 64.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "rate2Cv",
+      "label": "RATE 2 CV",
+      "xMm": 5.1,
+      "yMm": 93.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.1,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 34
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate1",
+      "label": "RATE 1",
+      "xMm": 5.1,
+      "yMm": 30.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "rate2",
+      "label": "RATE 2",
+      "xMm": 5.1,
+      "yMm": 76.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/div",
+      "label": "2hp product page: depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/Div_Manual-hmyd.pdf",
+      "label": "2hp Div manual: width, depth, current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

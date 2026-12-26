@@ -1,0 +1,273 @@
+{
+  "id": "intellijel/springray-ii",
+  "manufacturer": "Intellijel",
+  "model": "Springray II",
+  "aliases": ["Springray²", "Springray 2"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Voltage-controlled spring reverb for external or internal tanks, with a parametric equaliser, a feedback path with limiter and input drive. It gives anything from subtle spring ambience to self-oscillating dub effects.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 44,
+    "minus12Ma": 34,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/springray-2_manual_2021.08.01.pdf",
+    "label": "Maker manual, specifications: Current Draw 44 mA @ +12V, 34 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "freqIn",
+      "label": "FREQ",
+      "xMm": 6.64,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gainIn",
+      "label": "GAIN",
+      "xMm": 44.59,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6.64,
+      "yMm": 113.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "return",
+      "label": "RETURN",
+      "xMm": 19.06,
+      "yMm": 113.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "send",
+      "label": "SEND",
+      "xMm": 32.08,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX",
+      "xMm": 44.76,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tankSend",
+      "label": "TANK C SEND",
+      "xMm": 18.89,
+      "yMm": 100.49,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nut": "round",
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "tankReturn",
+      "label": "TANK C RETURN",
+      "xMm": 31.82,
+      "yMm": 100.49,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nut": "round",
+      "color": "#d8453f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 11.35,
+      "yMm": 15.85,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.4,
+      "default": 5
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 40.05,
+      "yMm": 15.85,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.4,
+      "default": 5
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 25.57,
+      "yMm": 27.84,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 11.35,
+      "yMm": 40.01,
+      "kind": "knob",
+      "color": "#4a97d2",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 14.4
+    },
+    {
+      "id": "limiter",
+      "label": "LIMITER",
+      "xMm": 40.05,
+      "yMm": 40.01,
+      "kind": "knob",
+      "color": "#4a97d2",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 14.4
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 11.35,
+      "yMm": 64.08,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.4
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 39.79,
+      "yMm": 64.08,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.4
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV amount",
+      "xMm": 11.35,
+      "yMm": 83.35,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.6
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN CV amount",
+      "xMm": 39.62,
+      "yMm": 83.35,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.6
+    },
+    {
+      "id": "tank",
+      "label": "TANK",
+      "xMm": 25.4,
+      "yMm": 13.19,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/springray-2/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/springray-2_manual_2021.08.01.pdf",
+      "label": "Maker manual: jacks and controls, tank connections, 10 HP, 42 mm, current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Springray-II-2018.jpg",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 25.4,
+      "y": 52.26,
+      "diameterMm": 5.4
+    }
+  ]
+}

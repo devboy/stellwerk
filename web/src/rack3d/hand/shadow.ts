@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { shaderBuilt } from '../gpuFence.ts';
 import { createShadowCasters } from '../shadowCasters.ts';
 import { shareWithMaterials } from '../sharedValues.ts';
 
@@ -156,6 +157,7 @@ export function createHandShadow(renderer: THREE.WebGLRenderer): HandShadow {
       const compiled = renderer.compileAsync(casters.scene, camera);
       renderer.setRenderTarget(null);
       await compiled;
+      await shaderBuilt(renderer.getContext() as WebGL2RenderingContext);
       render(samples);
       casters.collect(new THREE.Group());
       shape.dispose();

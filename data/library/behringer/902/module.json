@@ -20,6 +20,7 @@
     "url": "https://www.behringer.com/en/products/0720-AAR",
     "label": "Behringer product page: \"8 HP, 50 mA +12 V, 45 mA -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "sigInPlus",
@@ -28,7 +29,7 @@
       "yMm": 77.53,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +39,7 @@
       "yMm": 89.66,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +49,7 @@
       "yMm": 77.53,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +59,7 @@
       "yMm": 89.66,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -68,7 +69,7 @@
       "yMm": 102.65,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -78,7 +79,7 @@
       "yMm": 102.65,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -88,7 +89,7 @@
       "yMm": 113.48,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],
@@ -128,8 +129,8 @@
       "bodyColor": "#17181a",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.66,
-      "mark": "dot",
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
       "markColor": "#f4f4f4"
     }
   ],

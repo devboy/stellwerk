@@ -1,0 +1,50 @@
+{
+  "variants": {"intellijel/triplatt": {"panel": "#dfe0e3", "ink": "#1d1e2b", "finish": "brushed", "well": "#18191c", "red": "#d9363a", "white": "#f6f6f2", "lens": "#c9c5be"}},
+  "maker": "Intellijel",
+  "title": {"text": "Triplatt", "at": [20.05, 2.95], "cap": 3.61, "length": 15.0, "weight": 730},
+  "sign": {"at": [19.8, 125.3], "cap": 3.1, "length": 16},
+  "type": {"all": {"weight": 700}},
+  "parts": [
+    {"match": "*", "unnamed": true}
+  ],
+  "leds": [
+    {"x": 15.22, "y": 87.69, "d": 3.03, "color": "#cbc7c0"},
+    {"x": 15.22, "y": 100.14, "d": 3.03, "color": "#cbc7c0"},
+    {"x": 15.22, "y": 112.77, "d": 3.03, "color": "#cbc7c0"}
+  ],
+  "print": [
+    {"text": "A×2", "at": [4.64, 9.26], "cap": 1.8, "length": 5.41},
+    {"text": "A", "at": [4.73, 19.34], "cap": 1.8, "length": 1.56},
+    {"line": [[7.51, 14.26], [10.46, 14.26]], "dash": "dotted", "weight": "rule"},
+    {"line": [[17.76, 21.64], [17.76, 25.24]], "weight": 0.45},
+    {"box": [7.35, 25.24, 5.57, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "UNI", "at": [10.13, 26.8], "cap": 1.39, "length": 3.61, "color": "$white"},
+    {"box": [22.75, 25.24, 5.49, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "−/+", "at": [25.54, 26.8], "cap": 1.39, "length": 3.77, "color": "$white"},
+    {"text": "B+5", "at": [4.64, 34.34], "cap": 1.8, "length": 5.41},
+    {"text": "B", "at": [4.73, 44.25], "cap": 1.8, "length": 1.56},
+    {"line": [[7.51, 39.34], [10.46, 39.34]], "dash": "dotted", "weight": "rule"},
+    {"line": [[17.76, 46.71], [17.76, 50.32]], "weight": 0.45},
+    {"box": [7.35, 50.32, 5.57, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "UNI", "at": [10.13, 51.88], "cap": 1.39, "length": 3.61, "color": "$white"},
+    {"box": [22.75, 50.32, 5.49, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "−/+", "at": [25.54, 51.88], "cap": 1.39, "length": 3.77, "color": "$white"},
+    {"text": "C=0", "at": [4.64, 59.33], "cap": 1.8, "length": 5.57},
+    {"text": "C", "at": [4.73, 69.25], "cap": 1.8, "length": 1.56},
+    {"line": [[7.51, 64.33], [10.46, 64.33]], "dash": "dotted", "weight": "rule"},
+    {"line": [[17.76, 71.87], [17.76, 75.31]], "weight": 0.45},
+    {"box": [7.35, 75.31, 5.57, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "UNI", "at": [10.13, 76.87], "cap": 1.39, "length": 3.61, "color": "$white"},
+    {"box": [22.75, 75.31, 5.49, 3.11], "fill": "$well", "radius": 0.5},
+    {"text": "−/+", "at": [25.54, 76.87], "cap": 1.39, "length": 3.77, "color": "$white"},
+    {"text": "A", "at": [7.18, 93.34], "cap": 1.8, "length": 1.64},
+    {"text": "B", "at": [7.18, 105.72], "cap": 1.8, "length": 1.64},
+    {"text": "C", "at": [7.18, 118.17], "cap": 1.8, "length": 1.64},
+    {"box": [18.25, 82.93, 10.0, 9.51], "fill": "$well", "radius": 0.7},
+    {"box": [18.25, 95.47, 10.0, 9.51], "fill": "$well", "radius": 0.7},
+    {"box": [18.25, 107.93, 10.0, 11.8], "fill": "$red", "radius": 0.7},
+    {"shape": [[22.43, 93.18], [24.23, 93.18], [23.33, 94.65]], "fill": "$ink"},
+    {"shape": [[22.43, 105.64], [24.23, 105.64], [23.33, 107.11]], "fill": "$ink"},
+    {"text": "MIX", "at": [23.25, 118.26], "cap": 1.8, "length": 4.75, "color": "$white"}
+  ]
+}

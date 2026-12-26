@@ -80,15 +80,15 @@
       "min": 0,
       "max": 10,
       "diameterMm": 15.8,
-      "color": "#a3a9b2",
-      "bodyColor": "#959ba4",
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
       "grip": "fluted",
       "flutes": 16,
       "faceShare": 0.78,
       "mark": "line",
       "markColor": "#161618",
       "skirt": {
-        "color": "#868b93",
+        "color": "#a6a8ae",
         "knob": 0.82
       }
     },
@@ -101,15 +101,15 @@
       "min": 0,
       "max": 10,
       "diameterMm": 15.8,
-      "color": "#a3a9b2",
-      "bodyColor": "#959ba4",
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
       "grip": "fluted",
       "flutes": 16,
       "faceShare": 0.78,
       "mark": "line",
       "markColor": "#161618",
       "skirt": {
-        "color": "#868b93",
+        "color": "#a6a8ae",
         "knob": 0.82
       }
     },
@@ -122,15 +122,15 @@
       "min": 0,
       "max": 10,
       "diameterMm": 15.8,
-      "color": "#a3a9b2",
-      "bodyColor": "#959ba4",
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
       "grip": "fluted",
       "flutes": 16,
       "faceShare": 0.78,
       "mark": "line",
       "markColor": "#161618",
       "skirt": {
-        "color": "#868b93",
+        "color": "#a6a8ae",
         "knob": 0.82
       }
     },
@@ -144,15 +144,15 @@
       "max": 10,
       "diameterMm": 15.8,
       "default": 5,
-      "color": "#a3a9b2",
-      "bodyColor": "#959ba4",
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
       "grip": "fluted",
       "flutes": 16,
       "faceShare": 0.78,
       "mark": "line",
       "markColor": "#161618",
       "skirt": {
-        "color": "#868b93",
+        "color": "#a6a8ae",
         "knob": 0.82
       }
     }

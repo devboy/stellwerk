@@ -1,0 +1,353 @@
+{
+ "variants": {
+  "erica-synths/fusion-delay-flanger-vintage-ensemble": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin",
+   "tube": "#5d7066"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "FUSION DELAY",
+  "at": [
+   50.8,
+   4.1
+  ],
+  "cap": 2.9,
+  "length": 25,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   50.8,
+   120.8
+  ],
+  "cap": 3
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 30.2,
+   "y": 16.9,
+   "d": 3,
+   "color": "$greenOff"
+  }
+ ],
+ "print": [
+  {
+   "text": "FLANGER",
+   "at": [
+    50.8,
+    8.2
+   ],
+   "cap": 2.9,
+   "length": 15.8,
+   "weight": 700
+  },
+  {
+   "text": "VINTAGE ENSEMBLE",
+   "at": [
+    50.8,
+    12.5
+   ],
+   "cap": 2.9,
+   "length": 34,
+   "weight": 700
+  },
+  {
+   "dial": "modFreq",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "overdrive",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "inLevel",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "delayTime",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "feedback",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "colour",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "cvLevel",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "dryWet",
+   "r": 9.7,
+   "count": 11,
+   "length": 1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "MOD. FREQ",
+   "at": [
+    17.1,
+    11.9
+   ],
+   "cap": 1.9,
+   "length": 13.4
+  },
+  {
+   "text": "DELAY TIME",
+   "at": [
+    84.5,
+    11.9
+   ],
+   "cap": 1.9,
+   "length": 14
+  },
+  {
+   "text": "OVERDRIVE",
+   "at": [
+    17.1,
+    37.15
+   ],
+   "cap": 1.9,
+   "length": 13.8
+  },
+  {
+   "text": "FEEDBACK",
+   "at": [
+    84.5,
+    37.15
+   ],
+   "cap": 1.9,
+   "length": 12.4
+  },
+  {
+   "text": "IN LEVEL",
+   "at": [
+    17.1,
+    62.2
+   ],
+   "cap": 1.9,
+   "length": 10.8
+  },
+  {
+   "text": "COLOUR",
+   "at": [
+    84.5,
+    62.2
+   ],
+   "cap": 1.9,
+   "length": 10.4
+  },
+  {
+   "text": "CV LEVEL",
+   "at": [
+    35.4,
+    81.8
+   ],
+   "cap": 1.9,
+   "length": 11
+  },
+  {
+   "text": "DRY/WET",
+   "at": [
+    66.5,
+    81.8
+   ],
+   "cap": 1.9,
+   "length": 11.2
+  },
+  {
+   "text": "LONG",
+   "at": [
+    72.2,
+    30.5
+   ],
+   "cap": 1.8,
+   "length": 7
+  },
+  {
+   "text": "SHORT",
+   "at": [
+    70.6,
+    43
+   ],
+   "cap": 1.8,
+   "length": 8
+  },
+  {
+   "dot": [
+    78,
+    83.9
+   ],
+   "r": 0.7
+  },
+  {
+   "dot": [
+    91.7,
+    83.9
+   ],
+   "r": 0.7
+  },
+  {
+   "curve": [
+    [
+     57.6,
+     102.5
+    ],
+    [
+     58.2,
+     101.6
+    ],
+    [
+     59,
+     103.4
+    ],
+    [
+     59.6,
+     102.5
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "curve": [
+    [
+     57.6,
+     103.8
+    ],
+    [
+     58.2,
+     102.9
+    ],
+    [
+     59,
+     104.7
+    ],
+    [
+     59.6,
+     103.8
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "dot": [
+    74.3,
+    103
+   ],
+   "r": 0.8
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    11.2,
+    106.2
+   ],
+   "cap": 1.9,
+   "length": 7.6
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    25.4,
+    106.2
+   ],
+   "cap": 1.9,
+   "length": 6.8
+  },
+  {
+   "text": "L OUT",
+   "at": [
+    76.8,
+    106.2
+   ],
+   "cap": 1.9,
+   "length": 7.2
+  },
+  {
+   "text": "R OUT",
+   "at": [
+    90.8,
+    106.2
+   ],
+   "cap": 1.9,
+   "length": 7.6
+  },
+  {
+   "text": "FUSION",
+   "at": [
+    50.8,
+    125.3
+   ],
+   "cap": 2.2,
+   "length": 11
+  },
+  {
+   "box": [
+    44.3,
+    27,
+    13.2,
+    37
+   ],
+   "fill": "$tube",
+   "radius": 6.6
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ }
+}

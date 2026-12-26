@@ -1,0 +1,70 @@
+{
+ "variants": {
+  "expert-sleepers/tiny-midi-breakout": {
+   "panel": "#17191c",
+   "ink": "#ecedf0",
+   "screw": "#3a3c40",
+   "metal": "#a9adb3",
+   "hole": "#07080a",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert",
+  "at": [
+   5.08,
+   116.6
+  ],
+  "cap": 1.8,
+  "length": 6.4,
+  "weight": 500
+ },
+ "sign": {
+  "text": "",
+  "at": [
+   1,
+   60
+  ],
+  "cap": 1,
+  "length": 1
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "sleepers",
+   "at": [
+    5.08,
+    119.3
+   ],
+   "cap": 1.8,
+   "length": 8.4,
+   "weight": 500
+  },
+  {
+   "text": "TMB",
+   "at": [
+    5.08,
+    122.2
+   ],
+   "cap": 1.8,
+   "length": 5,
+   "weight": 500
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "random-source/serge-variable-q-vcf",
+  "manufacturer": "Random*Source",
+  "model": "Serge Variable Q VCF",
+  "aliases": ["VCFQ", "VCFX", "Serge Variable Resonance Filter", "Serge Variable Q VCF (VCFQ)"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A multimode filter with simultaneous low-pass, high-pass, band-pass and notch outputs and voltage control of both frequency and resonance. It can be rung by triggers, self-oscillate and reach down to control voltage rates.",
+  "does": [
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://serge-modular.com/serge_eurorack?mod=RS_VCFQ_E",
+    "label": "Maker page, assembled module: 50mA @ +12V, 50mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.1
+    },
+    {
+      "x": 63.4,
+      "y": 3.1
+    },
+    {
+      "x": 7.7,
+      "y": 125.3
+    },
+    {
+      "x": 63.4,
+      "y": 125.3
+    }
+  ],
+  "ports": [
+    {
+      "id": "agcIn",
+      "label": "AGC IN",
+      "xMm": 15.3,
+      "yMm": 18.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "high",
+      "label": "HIGH",
+      "xMm": 35.5,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "band",
+      "label": "BAND",
+      "xMm": 55.9,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 15.3,
+      "yMm": 41.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "low",
+      "label": "LOW",
+      "xMm": 35.5,
+      "yMm": 41.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "notch",
+      "label": "NOTCH",
+      "xMm": 55.9,
+      "yMm": 41.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trigIn",
+      "label": "TRIG IN",
+      "xMm": 15.3,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcqCv",
+      "label": "VC Q input",
+      "xMm": 35.5,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcfCv",
+      "label": "VC F input",
+      "xMm": 55.9,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 15.3,
+      "yMm": 87.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "vcq",
+      "label": "VC Q",
+      "xMm": 35.1,
+      "yMm": 87.6,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "vcf",
+      "label": "VC F",
+      "xMm": 56.4,
+      "yMm": 87.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 35.1,
+      "yMm": 110.5,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 56,
+      "yMm": 110.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "range",
+      "label": "HI / LO",
+      "xMm": 15.3,
+      "yMm": 109.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LO",
+        "HI"
+      ],
+      "default": "HI",
+      "diameterMm": 6.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_VCFQ_E",
+      "label": "Maker page: outputs, 14 HP, 26 mm depth, current"
+    },
+    {
+      "url": "https://serge-modular.com/docs/RandomSource_Serge_VCFQ.pdf",
+      "label": "Maker build document: trigger input, LOW range switch, jacks"
+    },
+    {
+      "url": "https://serge-modular.com/img/VCFQ-Euro_front_600.jpg",
+      "label": "Maker front picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

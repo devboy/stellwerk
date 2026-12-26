@@ -20,6 +20,7 @@
     "url": "https://www.behringer.com/en/products/0720-ABP",
     "label": "Behringer product page: \"draws 130 mA at +12 V and 10 mA at -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "timbreCv",
@@ -28,7 +29,7 @@
       "yMm": 85.8,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +39,7 @@
       "yMm": 99.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +49,7 @@
       "yMm": 99.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +59,7 @@
       "yMm": 85.8,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -68,7 +69,7 @@
       "yMm": 99.13,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -78,7 +79,7 @@
       "yMm": 99.13,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -88,7 +89,7 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -98,7 +99,7 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -108,7 +109,7 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     },
     {
@@ -118,7 +119,7 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.4,
+      "diameterMm": 8.4, "nut": "round",
       "color": "#141416"
     }
   ],

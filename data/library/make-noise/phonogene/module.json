@@ -1,0 +1,342 @@
+{
+  "id": "make-noise/phonogene",
+  "manufacturer": "Make Noise",
+  "model": "Phonogene",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A sampling looper that treats recorded audio like tape, with voltage control of speed and direction, splices and small grains. It is made for live recording, overdubbing and mangling loops from within a patch.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/phonogene/",
+    "label": "Maker product page and manual, power: 70mA +12V, 40mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.1,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "sosCv",
+      "label": "S.O.S. CV In",
+      "xMm": 47.6,
+      "yMm": 17.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 92.8,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "variCv",
+      "label": "Vari-Speed CV In",
+      "xMm": 6.85,
+      "yMm": 42.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "slideCv",
+      "label": "Slide CV In",
+      "xMm": 93,
+      "yMm": 42.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "organizeCv",
+      "label": "Organize CV In",
+      "xMm": 6.85,
+      "yMm": 65.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "geneSizeCv",
+      "label": "Gene-Size CV In",
+      "xMm": 92.8,
+      "yMm": 65.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "geneShift",
+      "label": "Gene Shift In",
+      "xMm": 92.8,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "play",
+      "label": "Play In",
+      "xMm": 34.1,
+      "yMm": 90.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "rec",
+      "label": "Rec In",
+      "xMm": 45.15,
+      "yMm": 90.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 43
+    },
+    {
+      "id": "splice",
+      "label": "Splice In",
+      "xMm": 56.2,
+      "yMm": 90.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "eos",
+      "label": "EOS Out",
+      "xMm": 66.5,
+      "yMm": 90.45,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 48
+    }
+  ],
+  "controls": [
+    {
+      "id": "inLevel",
+      "label": "Input Level",
+      "xMm": 25.3,
+      "yMm": 21.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "sos",
+      "label": "S.O.S.",
+      "xMm": 69.5,
+      "yMm": 21.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "variSpeed",
+      "label": "Vari-Speed",
+      "xMm": 49.6,
+      "yMm": 48.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "variAtt",
+      "label": "Vari-Speed CV Att.",
+      "xMm": 23.2,
+      "yMm": 55.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "slideAtt",
+      "label": "Slide CV Att.",
+      "xMm": 74.7,
+      "yMm": 55.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "slide",
+      "label": "Slide",
+      "xMm": 49.3,
+      "yMm": 73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "organizeAtt",
+      "label": "Organize CV Att.",
+      "xMm": 22.8,
+      "yMm": 77,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "geneSizeAtt",
+      "label": "Gene-Size CV Att.",
+      "xMm": 74.9,
+      "yMm": 77,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "organize",
+      "label": "Organize",
+      "xMm": 14.5,
+      "yMm": 103.8,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "geneSize",
+      "label": "Gene-Size",
+      "xMm": 85.2,
+      "yMm": 103.8,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "recButton",
+      "label": "Rec",
+      "xMm": 42.3,
+      "yMm": 111,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#e8434a"
+    },
+    {
+      "id": "spliceButton",
+      "label": "Splice",
+      "xMm": 59,
+      "yMm": 111,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#16161a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 93.9,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 125.5
+    },
+    {
+      "x": 93.9,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/phonogene/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/phonogene/phonogene-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

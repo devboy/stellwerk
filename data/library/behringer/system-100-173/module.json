@@ -21,6 +21,7 @@
     "url": "https://www.behringer.com/en/products/0720-AAL",
     "label": "Maker page, power: Eurorack specs : 16 HP, 40 mA +12 V, 40 mA -12 V"
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "ch1GateIn",
@@ -29,7 +30,7 @@
       "yMm": 14,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -39,7 +40,7 @@
       "yMm": 14,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -49,7 +50,7 @@
       "yMm": 24.8,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -59,7 +60,7 @@
       "yMm": 24.8,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -69,7 +70,7 @@
       "yMm": 14,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -79,7 +80,7 @@
       "yMm": 14,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -89,7 +90,7 @@
       "yMm": 24.8,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -99,7 +100,7 @@
       "yMm": 24.8,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -109,7 +110,7 @@
       "yMm": 36.9,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -119,7 +120,7 @@
       "yMm": 36.9,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -129,7 +130,7 @@
       "yMm": 47.7,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -139,7 +140,7 @@
       "yMm": 47.7,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -149,7 +150,7 @@
       "yMm": 36.9,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -159,7 +160,7 @@
       "yMm": 36.9,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -169,7 +170,7 @@
       "yMm": 47.7,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -179,7 +180,7 @@
       "yMm": 47.7,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -188,7 +189,7 @@
       "xMm": 10.1,
       "yMm": 59.8,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -197,7 +198,7 @@
       "xMm": 30.4,
       "yMm": 59.8,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -206,7 +207,7 @@
       "xMm": 50.8,
       "yMm": 59.8,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -215,7 +216,7 @@
       "xMm": 71.1,
       "yMm": 59.8,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -224,7 +225,7 @@
       "xMm": 10.1,
       "yMm": 70.6,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -233,7 +234,7 @@
       "xMm": 30.4,
       "yMm": 70.6,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -242,7 +243,7 @@
       "xMm": 50.8,
       "yMm": 70.6,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -251,7 +252,7 @@
       "xMm": 71.1,
       "yMm": 70.6,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -260,7 +261,7 @@
       "xMm": 10.1,
       "yMm": 81.4,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -269,7 +270,7 @@
       "xMm": 30.4,
       "yMm": 81.4,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -278,7 +279,7 @@
       "xMm": 50.8,
       "yMm": 81.4,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -287,7 +288,7 @@
       "xMm": 71.1,
       "yMm": 81.4,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -296,7 +297,7 @@
       "xMm": 10.1,
       "yMm": 92.1,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -305,7 +306,7 @@
       "xMm": 30.4,
       "yMm": 92.1,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -314,7 +315,7 @@
       "xMm": 50.8,
       "yMm": 92.1,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -323,7 +324,7 @@
       "xMm": 71.1,
       "yMm": 92.1,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -332,7 +333,7 @@
       "xMm": 10.1,
       "yMm": 102.9,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -341,7 +342,7 @@
       "xMm": 30.4,
       "yMm": 102.9,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -350,7 +351,7 @@
       "xMm": 50.8,
       "yMm": 102.9,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -359,7 +360,7 @@
       "xMm": 71.1,
       "yMm": 102.9,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -368,7 +369,7 @@
       "xMm": 10.1,
       "yMm": 113.7,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -377,7 +378,7 @@
       "xMm": 30.4,
       "yMm": 113.7,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -386,7 +387,7 @@
       "xMm": 50.8,
       "yMm": 113.7,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     },
     {
@@ -395,7 +396,7 @@
       "xMm": 71.1,
       "yMm": 113.7,
       "direction": "both",
-      "diameterMm": 8.69,
+      "diameterMm": 8.69, "nut": "round",
       "color": "#121314"
     }
   ],

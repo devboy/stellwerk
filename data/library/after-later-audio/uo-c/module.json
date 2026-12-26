@@ -1,0 +1,259 @@
+{
+  "id": "after-later-audio/uo-c",
+  "manufacturer": "After Later Audio",
+  "model": "uO_C",
+  "aliases": ["Ornament & Crime", "Micro Ornament and Crime", "Ornament and Crime", "Micro Ornament & Crime", "uO_C Black & Gold Panel"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A small build of the open Ornament and Crime design: a screen-based module whose apps cover quantising, sequencing, envelopes and LFOs on four CV outputs. It turns eight HP into many kinds of CV source.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://eu.elevatorsound.com/product/after-later-audio-ornament-and-crime-eurorack-multi-function-module-uo_c-black",
+    "label": "Dealer Elevator Sound, quoting the maker's specifications: 85 mA +12V / 10 mA -12V"
+  },
+  "screens": [
+    {
+      "x": 4.3,
+      "y": 15.6,
+      "width": 32.1,
+      "height": 18.4,
+      "color": "#0a0b10"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.1
+    },
+    {
+      "x": 33.6,
+      "y": 3.1
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 33.6,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.37,
+      "y": 12.29,
+      "diameterMm": 2.6,
+      "color": "#26272c"
+    },
+    {
+      "x": 36.68,
+      "y": 12.29,
+      "diameterMm": 2.6,
+      "color": "#26272c"
+    }
+  ],
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TRIG1",
+      "xMm": 5.95,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -25
+    },
+    {
+      "id": "tr2",
+      "label": "TRIG2",
+      "xMm": 15.21,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "tr3",
+      "label": "TRIG3",
+      "xMm": 25.04,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -75
+    },
+    {
+      "id": "tr4",
+      "label": "TRIG4",
+      "xMm": 34.22,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -90
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 5.95,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -8
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 15.21,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -60
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 25.04,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 34.22,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -55
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 5.95,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -80
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 15.21,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -80
+    },
+    {
+      "id": "outC",
+      "label": "OUT C",
+      "xMm": 25.04,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -80
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "xMm": 34.22,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -60
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up button",
+      "xMm": 9.8,
+      "yMm": 46.88,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1b1e"
+    },
+    {
+      "id": "down",
+      "label": "Down button",
+      "xMm": 30.53,
+      "yMm": 46.88,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1b1e"
+    },
+    {
+      "id": "encoderLeft",
+      "label": "Left encoder (push)",
+      "xMm": 10.04,
+      "yMm": 65.97,
+      "kind": "encoder",
+      "diameterMm": 12.3,
+      "color": "#121214",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "encoderRight",
+      "label": "Right encoder (push)",
+      "xMm": 30.53,
+      "yMm": 65.97,
+      "kind": "encoder",
+      "diameterMm": 12.3,
+      "color": "#121214",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-ornament-and-crime-eurorack-multi-function-module-uo_c-black",
+      "label": "Dealer Elevator Sound, quoting the maker's specifications: 8 HP, 20 mm depth, current; product photo of the black and gold panel"
+    },
+    {
+      "url": "https://ornament-and-cri.me/user-manual-v1_3/",
+      "label": "Ornament and Crime user manual: inputs, outputs, encoders and buttons of this open design"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

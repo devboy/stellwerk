@@ -119,10 +119,12 @@
       "yMm": 23.4,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "patch",
@@ -131,10 +133,12 @@
       "yMm": 23.4,
       "kind": "encoder",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "p1",
@@ -143,10 +147,12 @@
       "yMm": 48.15,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "p2",
@@ -155,10 +161,12 @@
       "yMm": 48.15,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "p3",
@@ -167,10 +175,12 @@
       "yMm": 48.15,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "inlevel",
@@ -179,10 +189,12 @@
       "yMm": 72.9,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "drywet",
@@ -191,10 +203,12 @@
       "yMm": 72.85,
       "kind": "knob",
       "diameterMm": 23,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "crushcvlvl",
@@ -203,10 +217,12 @@
       "yMm": 72.9,
       "kind": "knob",
       "diameterMm": 18.6,
-      "color": "#1d1e22",
-      "bodyColor": "#1d1e22",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "faceted"
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     }
   ],
   "sources": [

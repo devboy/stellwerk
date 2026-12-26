@@ -1,0 +1,173 @@
+{
+  "id": "befaco/mixer",
+  "manufacturer": "Befaco",
+  "model": "Mixer",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four-channel DC-coupled mixer for audio and voltages with a level knob per channel. It works as one mix or, with both outputs patched, as two separate pairs.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/mixer-v2/",
+    "label": "Befaco product page: Current needs: +12V: 35mA, -12: 25mA, 5v:0"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.52,
+      "yMm": 89.24,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 15.4,
+      "yMm": 89.24,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.4,
+      "yMm": 101.02,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 15.28,
+      "yMm": 101.02,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out12",
+      "label": "1+2",
+      "xMm": 5.52,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "out34",
+      "label": "3+4 MASTER",
+      "xMm": 15.4,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "1",
+      "xMm": 10.28,
+      "yMm": 14.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "level2",
+      "label": "2",
+      "xMm": 10.4,
+      "yMm": 33.55,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#dfe2e6",
+      "bodyColor": "#dfe2e6",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "level3",
+      "label": "3",
+      "xMm": 10.28,
+      "yMm": 53.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level4",
+      "label": "4",
+      "xMm": 10.16,
+      "yMm": 73.29,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#26272b",
+      "bodyColor": "#26272b",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3.09
+    },
+    {
+      "x": 7.19,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/mixer-v2/",
+      "label": "Befaco product page: 4 HP, depth, current, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Mixer/Mixer_V3_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, knobs, normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,240 @@
+{
+  "id": "erica-synths/hi-hats-d",
+  "manufacturer": "Erica Synths",
+  "model": "Hi-Hats D",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Sample-based closed and open hi-hat voice with separate decay times, a variable VCA curve, accent and voltage control of tune and decay. An open hat loop mode turns it into a continuous texture.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 56,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1041/file_id/252/",
+    "label": "Maker manual and product page: 56mA @ +12V, 35mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "chTrig",
+      "label": "CH TRIG",
+      "xMm": 7.4,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tuneCv",
+      "label": "TUNE CV",
+      "xMm": 19.3,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "decayCv",
+      "label": "DEC CV",
+      "xMm": 31.3,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "ohTrig",
+      "label": "OH TRIG",
+      "xMm": 7.4,
+      "yMm": 109.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "accent",
+      "label": "ACC",
+      "xMm": 19.3,
+      "yMm": 109.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 43.4,
+      "yMm": 109.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 13.2,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "tuneCvAmount",
+      "label": "TUNE CV",
+      "xMm": 37.4,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "chDecay",
+      "label": "CH DECAY",
+      "xMm": 13.2,
+      "yMm": 49.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "ohDecay",
+      "label": "OH DECAY",
+      "xMm": 37.4,
+      "yMm": 49.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "decayCvAmount",
+      "label": "DECAY CV",
+      "xMm": 13.2,
+      "yMm": 75.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "vcaShape",
+      "label": "VCA SHAPE",
+      "xMm": 37.4,
+      "yMm": 75.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "ohLoop",
+      "label": "OH LOOP",
+      "xMm": 25.3,
+      "yMm": 36.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 7.8,
+      "axis": "horizontal"
+    },
+    {
+      "id": "chButton",
+      "label": "CH TRIG button",
+      "xMm": 5.9,
+      "yMm": 87.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    },
+    {
+      "id": "ohButton",
+      "label": "OH TRIG button",
+      "xMm": 29.8,
+      "yMm": 87.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/hi-hats-d-pins-362/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1041/file_id/252/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

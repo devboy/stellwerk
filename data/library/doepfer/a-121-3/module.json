@@ -1,0 +1,228 @@
+{
+  "id": "doepfer/a-121-3",
+  "manufacturer": "Doepfer",
+  "model": "A-121-3",
+  "aliases": [
+    "A121-3 VCF",
+    "A-121-3 12dB Multimode Filter",
+    "A-121-3 12dB Multimode Filter (slim version)"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Slim 12 dB multimode filter with low pass, high pass, band pass and notch outputs at the same time. Cut-off and resonance are voltage-controlled, and it can oscillate as a sine source.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1213.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -30mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 4.9,
+      "yMm": 78.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 15.2,
+      "yMm": 78.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 120,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cq",
+      "label": "CQ",
+      "xMm": 4.9,
+      "yMm": 90,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 15.2,
+      "yMm": 90,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 120,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 4.9,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 15.2,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 4.9,
+      "yMm": 112.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "notch",
+      "label": "N",
+      "xMm": 15.2,
+      "yMm": 112.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 200,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "Frequ",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.5,
+      "yMm": 17.9
+    },
+    {
+      "id": "fcv2",
+      "label": "FCV2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.5,
+      "yMm": 33.3
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.5,
+      "yMm": 48.8
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.5,
+      "yMm": 64.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1213.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,1161 @@
+{
+  "id": "behringer/model-d",
+  "manufacturer": "Behringer",
+  "model": "MODEL D",
+  "variant": "",
+  "hp": 70,
+  "panelHeightMm": 128.5,
+  "description": "A monophonic analog synthesizer voice with three oscillators, a mixer with noise and external input, a ladder filter and two contour generators. It plays from MIDI or control voltages and can leave its desktop case for a rack.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 31.64,
+      "yMm": 18.21,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "color": "#141416",
+      "socket": "din"
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI THRU",
+      "xMm": 52.65,
+      "yMm": 18.21,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "color": "#141416",
+      "socket": "din"
+    },
+    {
+      "id": "modSource",
+      "label": "MOD SOURCE",
+      "xMm": 87.21,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "osc1VOct",
+      "label": "OSC 1 V/OCT",
+      "xMm": 111.95,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lfoCv",
+      "label": "LFO CV",
+      "xMm": 136.69,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lfoTriangle",
+      "label": "LFO triangle",
+      "xMm": 158.07,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lfoSquare",
+      "label": "LFO square",
+      "xMm": 171.38,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ext",
+      "label": "EXT AUDIO",
+      "xMm": 203.45,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "mix",
+      "label": "MIX AUDIO",
+      "xMm": 216.75,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cutCv",
+      "label": "CUT CV",
+      "xMm": 250.44,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fcGate",
+      "label": "FC GATE",
+      "xMm": 263.74,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "filtCont",
+      "label": "FILT CONT",
+      "xMm": 277.05,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lcGate",
+      "label": "LC GATE",
+      "xMm": 290.47,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "loudCont",
+      "label": "LOUD CONT",
+      "xMm": 303.78,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "loudCv",
+      "label": "LOUD CV",
+      "xMm": 322.8,
+      "yMm": 14.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "main",
+      "label": "MAIN AUDIO",
+      "xMm": 343.19,
+      "yMm": 14.98,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "xMm": 343.19,
+      "yMm": 99.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 31.27,
+      "yMm": 45.94,
+      "kind": "knob",
+      "min": -2.5,
+      "max": 2.5,
+      "default": 0,
+      "diameterMm": 17.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "glide",
+      "label": "GLIDE",
+      "xMm": 15.73,
+      "yMm": 69.18,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "modMix",
+      "label": "MOD MIX",
+      "xMm": 47.06,
+      "yMm": 69.18,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "modSource3",
+      "label": "OSC 3 / FILTER EG",
+      "xMm": 16.1,
+      "yMm": 85.97,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OSC 3",
+        "FILTER EG"
+      ],
+      "default": "OSC 3",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2b2c2f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "modNoise",
+      "label": "NOISE (MOD SRC) / LFO",
+      "xMm": 47.18,
+      "yMm": 85.97,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "NOISE",
+        "LFO"
+      ],
+      "default": "LFO",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2b2c2f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "modDepth",
+      "label": "MOD DEPTH",
+      "xMm": 15.73,
+      "yMm": 108.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "lfoShape",
+      "label": "LFO waveform",
+      "xMm": 31.64,
+      "yMm": 107.97,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "triangle",
+        "square"
+      ],
+      "default": "triangle",
+      "keycap": {
+        "widthMm": 7.6,
+        "heightMm": 14.2
+      },
+      "color": "#2b2c2f"
+    },
+    {
+      "id": "lfoRate",
+      "label": "LFO RATE",
+      "xMm": 47.06,
+      "yMm": 108.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 2,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "oscModulation",
+      "label": "OSCILLATOR MODULATION",
+      "xMm": 62.97,
+      "yMm": 45.94,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2464e8",
+      "axis": "horizontal"
+    },
+    {
+      "id": "osc3Control",
+      "label": "OSC 3 CONTROL",
+      "xMm": 69.43,
+      "yMm": 99.64,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "ON",
+      "keycap": {
+        "widthMm": 7.6,
+        "heightMm": 14.2
+      },
+      "color": "#2464e8"
+    },
+    {
+      "id": "osc1Range",
+      "label": "OSCILLATOR-1 RANGE (LO, 32', 16', 8', 4', 2')",
+      "xMm": 86.96,
+      "yMm": 38.73,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc2Range",
+      "label": "OSCILLATOR-2 RANGE (LO, 32', 16', 8', 4', 2')",
+      "xMm": 86.96,
+      "yMm": 69.18,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc3Range",
+      "label": "OSCILLATOR-3 RANGE (LO, 32', 16', 8', 4', 2')",
+      "xMm": 86.96,
+      "yMm": 99.64,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc2Freq",
+      "label": "OSCILLATOR-2 frequency",
+      "xMm": 111.83,
+      "yMm": 69.18,
+      "kind": "knob",
+      "min": -7.5,
+      "max": 7.5,
+      "default": 0,
+      "diameterMm": 16.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "osc3Freq",
+      "label": "OSCILLATOR-3 frequency",
+      "xMm": 111.83,
+      "yMm": 99.64,
+      "kind": "knob",
+      "min": -7.5,
+      "max": 7.5,
+      "default": 0,
+      "diameterMm": 16.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "osc1Waveform",
+      "label": "OSCILLATOR-1 WAVEFORM",
+      "xMm": 136.69,
+      "yMm": 38.73,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc2Waveform",
+      "label": "OSCILLATOR-2 WAVEFORM",
+      "xMm": 136.69,
+      "yMm": 69.18,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc3Waveform",
+      "label": "OSCILLATOR-3 WAVEFORM",
+      "xMm": 136.69,
+      "yMm": 99.64,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.42,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "osc1Volume",
+      "label": "OSC 1 VOLUME",
+      "xMm": 161.8,
+      "yMm": 38.73,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 7,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "osc2Volume",
+      "label": "OSC 2 VOLUME",
+      "xMm": 161.8,
+      "yMm": 69.18,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 7,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "osc3Volume",
+      "label": "OSC 3 VOLUME",
+      "xMm": 161.8,
+      "yMm": 99.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 7,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "osc1On",
+      "label": "OSC 1 on",
+      "xMm": 182.94,
+      "yMm": 38.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "ON",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "extOn",
+      "label": "EXT IN on",
+      "xMm": 182.94,
+      "yMm": 53.89,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "osc2On",
+      "label": "OSC 2 on",
+      "xMm": 182.94,
+      "yMm": 69.18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "ON",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "noiseOn",
+      "label": "NOISE on",
+      "xMm": 182.94,
+      "yMm": 84.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "osc3On",
+      "label": "OSC 3 on",
+      "xMm": 182.94,
+      "yMm": 99.64,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "ON",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "extVolume",
+      "label": "EXT IN VOLUME",
+      "xMm": 202.46,
+      "yMm": 53.89,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "noiseVolume",
+      "label": "NOISE VOLUME",
+      "xMm": 202.46,
+      "yMm": 84.35,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "noiseColor",
+      "label": "WHITE / PINK noise",
+      "xMm": 218.12,
+      "yMm": 84.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PINK",
+        "WHITE"
+      ],
+      "default": "WHITE",
+      "keycap": {
+        "widthMm": 7.6,
+        "heightMm": 14.2
+      },
+      "color": "#d8222c"
+    },
+    {
+      "id": "filterMode",
+      "label": "FILTER MODE",
+      "xMm": 233.54,
+      "yMm": 23.56,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LO",
+        "HI"
+      ],
+      "default": "LO",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2464e8",
+      "axis": "horizontal"
+    },
+    {
+      "id": "filterModulation",
+      "label": "FILTER MODULATION",
+      "xMm": 233.54,
+      "yMm": 38.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2464e8",
+      "axis": "horizontal"
+    },
+    {
+      "id": "keyboardControl1",
+      "label": "KEYBOARD CONTROL 1",
+      "xMm": 233.54,
+      "yMm": 53.89,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2464e8",
+      "axis": "horizontal"
+    },
+    {
+      "id": "keyboardControl2",
+      "label": "KEYBOARD CONTROL 2",
+      "xMm": 233.54,
+      "yMm": 69.18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#2464e8",
+      "axis": "horizontal"
+    },
+    {
+      "id": "filterDecaySwitch",
+      "label": "FILTER DECAY switch",
+      "xMm": 233.54,
+      "yMm": 84.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#ececee",
+      "axis": "horizontal"
+    },
+    {
+      "id": "loudDecaySwitch",
+      "label": "LOUD DECAY switch",
+      "xMm": 233.54,
+      "yMm": 99.64,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "off",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#ececee",
+      "axis": "horizontal"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF FREQUENCY",
+      "xMm": 254.55,
+      "yMm": 38.6,
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "emphasis",
+      "label": "FILTER EMPHASIS",
+      "xMm": 277.17,
+      "yMm": 38.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "contourAmount",
+      "label": "AMOUNT OF CONTOUR",
+      "xMm": 300.42,
+      "yMm": 38.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "filterAttack",
+      "label": "FILTER CONTOUR ATTACK",
+      "xMm": 254.42,
+      "yMm": 69.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "filterDecay",
+      "label": "FILTER CONTOUR DECAY",
+      "xMm": 277.54,
+      "yMm": 69.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "filterSustain",
+      "label": "FILTER CONTOUR SUSTAIN",
+      "xMm": 300.17,
+      "yMm": 69.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "loudAttack",
+      "label": "LOUDNESS CONTOUR ATTACK",
+      "xMm": 254.42,
+      "yMm": 99.52,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "loudDecay",
+      "label": "LOUDNESS CONTOUR DECAY",
+      "xMm": 277.54,
+      "yMm": 99.52,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "loudSustain",
+      "label": "LOUDNESS CONTOUR SUSTAIN",
+      "xMm": 300.17,
+      "yMm": 99.52,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "mainVolume",
+      "label": "VOLUME (main)",
+      "xMm": 323.29,
+      "yMm": 38.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "mainOut",
+      "label": "MAIN OUT",
+      "xMm": 342.81,
+      "yMm": 38.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "ON"
+      ],
+      "default": "ON",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "a440",
+      "label": "A-440",
+      "xMm": 322.55,
+      "yMm": 69.06,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "(VOICE)",
+        "ON"
+      ],
+      "default": "(VOICE)",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.6
+      },
+      "color": "#d8222c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "phonesVolume",
+      "label": "VOLUME (phones)",
+      "xMm": 323.29,
+      "yMm": 99.52,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.72,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0718-AAC",
+      "label": "Behringer product page: straight top picture, 70 HP"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/8c8a01b4c7ad4ef5972fdbe9a0e841de/M_BE_0718-AAC_MODEL-D_EN.pdf",
+      "label": "Behringer user manual: jacks, controls, Eurorack installation: \"can be removed from its factory chassis and installed into a standard Eurorack chassis (not supplied). The module width is 70HP.\" It takes +12 V from the rack (a supply able to give 1 A); no current draw or depth for the rack is stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.0
+    },
+    {
+      "x": 129.48,
+      "y": 3.0
+    },
+    {
+      "x": 225.95,
+      "y": 3.0
+    },
+    {
+      "x": 347.79,
+      "y": 3.0
+    },
+    {
+      "x": 7.4,
+      "y": 125.45
+    },
+    {
+      "x": 129.48,
+      "y": 125.45
+    },
+    {
+      "x": 225.95,
+      "y": 125.45
+    },
+    {
+      "x": 347.79,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

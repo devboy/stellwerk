@@ -1,0 +1,451 @@
+{
+  "id": "endorphin-es/ghost",
+  "manufacturer": "Endorphin.es",
+  "model": "Ghost",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo effects processor with delay, reverb, multimode filter and distortion whose order can be changed with one button, plus input and output VCAs, a compressor and a ducking envelope. It suits textures, rumbles and plucked-string patches.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/ghost",
+    "label": "Endorphin.es product page, power consumption: 135 mA +12V, 35 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.65,
+      "yMm": 15.84,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.65,
+      "yMm": 28.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "preVcaCv",
+      "label": "PRE VCA CV",
+      "xMm": 25.12,
+      "yMm": 29.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "envelopeOut",
+      "label": "ENVELOPE OUT",
+      "xMm": 40.57,
+      "yMm": 15.84,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "postVcaCv",
+      "label": "POST VCA CV",
+      "xMm": 56.3,
+      "yMm": 29.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 74.98,
+      "yMm": 15.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 74.98,
+      "yMm": 28.74,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "distortionCv",
+      "label": "DIST CV",
+      "xMm": 6.55,
+      "yMm": 42.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "compressorCv",
+      "label": "COMP CV",
+      "xMm": 40.37,
+      "yMm": 43.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "triggerIn",
+      "label": "TRIG IN",
+      "xMm": 74.78,
+      "yMm": 42.23,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vcfCv",
+      "label": "VCF CV",
+      "xMm": 6.55,
+      "yMm": 56.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "resonanceCv",
+      "label": "RESO CV",
+      "xMm": 74.78,
+      "yMm": 56.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "delayMixCv",
+      "label": "DELAY DRY/WET CV",
+      "xMm": 6.55,
+      "yMm": 84.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV 1V/OCT",
+      "xMm": 40.76,
+      "yMm": 87.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reverbMixCv",
+      "label": "REVERB DRY/WET CV",
+      "xMm": 74.78,
+      "yMm": 84.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "repeatsCv",
+      "label": "REPEATS CV",
+      "xMm": 23.95,
+      "yMm": 100.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tailCv",
+      "label": "TAIL CV",
+      "xMm": 56.99,
+      "yMm": 100.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 33.53,
+      "yMm": 114.96,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "freezeIn",
+      "label": "FREEZE",
+      "xMm": 47.21,
+      "yMm": 114.96,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "tone",
+      "label": "TONE /GAIN",
+      "kind": "knob",
+      "xMm": 23.17,
+      "yMm": 14.17,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME /DRIVE",
+      "kind": "knob",
+      "xMm": 58.36,
+      "yMm": 14.17,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "compressor",
+      "label": "COMPRESSOR",
+      "kind": "knob",
+      "xMm": 39.59,
+      "yMm": 29.13,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "distortion",
+      "label": "DISTORTION",
+      "kind": "knob",
+      "xMm": 22.87,
+      "yMm": 43.21,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "sidechain",
+      "label": "SIDECHAIN /ENV DEPTH",
+      "kind": "knob",
+      "xMm": 58.16,
+      "yMm": 43.21,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 40.76,
+      "yMm": 64.13,
+      "diameterMm": 26,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "cutoffCv",
+      "label": "CUTOFF CV",
+      "kind": "knob",
+      "xMm": 7.04,
+      "yMm": 68.82,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 74.1,
+      "yMm": 68.72,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "delay",
+      "label": "DELAY",
+      "kind": "knob",
+      "xMm": 22.19,
+      "yMm": 84.46,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "reverb",
+      "label": "REVERB",
+      "kind": "knob",
+      "xMm": 58.46,
+      "yMm": 84.46,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "repeats",
+      "label": "REPEATS /TONE",
+      "kind": "knob",
+      "xMm": 6.74,
+      "yMm": 99.8,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "timeDiv",
+      "label": "TIME/DIV",
+      "kind": "knob",
+      "xMm": 40.37,
+      "yMm": 100.68,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "tail",
+      "label": "TAIL /PREDELAY",
+      "kind": "knob",
+      "xMm": 74.0,
+      "yMm": 100.0,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5
+    },
+    {
+      "id": "routing",
+      "label": "ROUTING",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.62,
+      "yMm": 113.98,
+      "diameterMm": 9.6,
+      "color": "#d4d4d0",
+      "bezel": "#bdbdb8"
+    },
+    {
+      "id": "tap",
+      "label": "TAP /TAPS",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 21.11,
+      "yMm": 113.98,
+      "diameterMm": 9.6,
+      "color": "#d4d4d0",
+      "bezel": "#bdbdb8"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE /REVERSE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 59.92,
+      "yMm": 113.98,
+      "diameterMm": 9.6,
+      "color": "#d4d4d0",
+      "bezel": "#bdbdb8"
+    },
+    {
+      "id": "bpf",
+      "label": "BPF /COMB",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 73.22,
+      "yMm": 113.98,
+      "diameterMm": 9.6,
+      "color": "#d4d4d0",
+      "bezel": "#bdbdb8"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 74.2,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 74.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/ghost",
+      "label": "Endorphin.es product page: HP, depth, current, faceplate colours and pictures"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Endorphines_x_Andrew_Huang_Ghost_manual_final.pdf",
+      "label": "Endorphin.es manual: jacks, controls, LEDs, CV ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

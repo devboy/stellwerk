@@ -1,0 +1,169 @@
+{
+  "id": "alm-busy-circuits/sbg",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "S.B.G",
+  "aliases": ["SBG", "ALM006"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Adapter for using guitar effect pedals in the modular: lowers the send, raises the return with a clip light and crossfades dry and wet. It also turns a control voltage into safe levels for a pedal's expression input.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm006",
+    "label": "Maker page, power: Supply: +12V 30mA / -12V 30mA"
+  },
+  "ports": [
+    {
+      "id": "dryIn",
+      "label": "Send In",
+      "xMm": 5.1,
+      "yMm": 72.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "returnIn",
+      "label": "Return In",
+      "xMm": 15.7,
+      "yMm": 72.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "sendOut",
+      "label": "Send Out",
+      "xMm": 5.1,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 15.7,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "expIn",
+      "label": "EXP",
+      "xMm": 10.3,
+      "yMm": 96.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "exp3v",
+      "label": "3V",
+      "xMm": 5.1,
+      "yMm": 108.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "exp5v",
+      "label": "5V",
+      "xMm": 15.7,
+      "yMm": 108.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 54
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "Dry / Wet",
+      "xMm": 10.1,
+      "yMm": 19,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82
+    },
+    {
+      "id": "send",
+      "label": "Send",
+      "xMm": 6.4,
+      "yMm": 41.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "xMm": 13.7,
+      "yMm": 57.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm006",
+      "label": "ALM product page: features, size, depth (32 mm; the manual says 22 mm), current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm006-manual.pdf",
+      "label": "ALM manual: jacks, knobs, clip light, size, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

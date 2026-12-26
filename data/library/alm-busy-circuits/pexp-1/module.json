@@ -30,8 +30,8 @@
       "direction": "out",
       "signal": "clock",
       "diameterMm": 18,
-      "socket": "din",
-      "color": "#17171a",
+      "socket": "din-ring",
+      "color": "#17181a",
       "turnDeg": 180
     },
     {
@@ -42,8 +42,8 @@
       "direction": "out",
       "signal": "MIDI",
       "diameterMm": 18,
-      "socket": "din",
-      "color": "#17171a",
+      "socket": "din-ring",
+      "color": "#17181a",
       "turnDeg": 180
     },
     {
@@ -53,7 +53,7 @@
       "yMm": 91.2,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 55
     },
     {
       "id": "x2",
@@ -62,7 +62,7 @@
       "yMm": 91.2,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 4
     },
     {
       "id": "x1",
@@ -71,7 +71,7 @@
       "yMm": 108.3,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 6
     },
     {
       "id": "div4",
@@ -80,7 +80,7 @@
       "yMm": 108.3,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 6
     }
   ],
   "controls": [],

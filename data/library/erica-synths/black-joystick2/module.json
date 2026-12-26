@@ -230,7 +230,8 @@
       "xMm": 30.45,
       "yMm": 97.6,
       "kind": "joystick",
-      "diameterMm": 14.5
+      "diameterMm": 26,
+      "grip": "stick"
     }
   ],
   "sources": [

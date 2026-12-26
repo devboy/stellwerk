@@ -1,0 +1,332 @@
+{
+  "id": "behringer/halos",
+  "manufacturer": "Behringer",
+  "model": "Halos",
+  "aliases": [
+    "HALOS"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 56,
+  "description": "A resonator that is struck or fed with audio and answers like strings, bars or plates. It makes plucked and percussive voices from triggers and pitch voltages.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/f124edb8593f409d9ab61d6110b76229/QSG_BE_0720-ADN_HALOS_WW.pdf",
+    "label": "Larger figure of each rail: +12 V 120 mA from the Behringer quick start guide, -12 V 20 mA from the product page (\"14 HP, +12 V: 50 mA, -12 V: 20 mA\")"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADN",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/f124edb8593f409d9ab61d6110b76229/QSG_BE_0720-ADN_HALOS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.98
+    },
+    {
+      "x": 7.46,
+      "y": 125.53
+    },
+    {
+      "x": 63.65,
+      "y": 2.98
+    },
+    {
+      "x": 63.65,
+      "y": 125.53
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "brightnessCv",
+      "label": "BRIGHTNESS CV",
+      "xMm": 7.55,
+      "yMm": 95.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQUENCY CV",
+      "xMm": 21.53,
+      "yMm": 95.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "dampingCv",
+      "label": "DAMPING CV",
+      "xMm": 35.51,
+      "yMm": 95.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "structureCv",
+      "label": "STRUCTURE CV",
+      "xMm": 49.49,
+      "yMm": 95.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "positionCv",
+      "label": "POSITION CV",
+      "xMm": 63.47,
+      "yMm": 95.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "strum",
+      "label": "STRUM",
+      "xMm": 7.55,
+      "yMm": 113.78,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 21.53,
+      "yMm": 113.78,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 35.51,
+      "yMm": 113.78,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "odd",
+      "label": "ODD",
+      "xMm": 49.49,
+      "yMm": 113.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 63.47,
+      "yMm": 113.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "polyphony",
+      "label": "polyphony",
+      "xMm": 13.98,
+      "yMm": 17.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#2a3a2a",
+      "bezel": "#7fe02c"
+    },
+    {
+      "id": "model",
+      "label": "resonator model",
+      "xMm": 57.04,
+      "yMm": 17.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#3a352a",
+      "bezel": "#f7b02c"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 24.89,
+      "yMm": 36.62,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "structure",
+      "label": "STRUCTURE",
+      "xMm": 46.51,
+      "yMm": 36.62,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "brightness",
+      "label": "BRIGHTNESS",
+      "xMm": 14.08,
+      "yMm": 58.9,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "damping",
+      "label": "DAMPING",
+      "xMm": 35.7,
+      "yMm": 58.9,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "xMm": 57.32,
+      "yMm": 58.9,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "brightnessAmount",
+      "label": "BRIGHTNESS CV attenuverter",
+      "xMm": 7.55,
+      "yMm": 80.14,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "freqAmount",
+      "label": "FREQUENCY CV attenuverter",
+      "xMm": 21.53,
+      "yMm": 80.14,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "dampingAmount",
+      "label": "DAMPING CV attenuverter",
+      "xMm": 35.51,
+      "yMm": 80.14,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "structureAmount",
+      "label": "STRUCTURE CV attenuverter",
+      "xMm": 49.49,
+      "yMm": 80.14,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "positionAmount",
+      "label": "POSITION CV attenuverter",
+      "xMm": 63.47,
+      "yMm": 80.14,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    }
+  ]
+}

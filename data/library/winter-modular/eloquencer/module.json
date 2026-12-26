@@ -1,0 +1,648 @@
+{
+  "id": "winter-modular/eloquencer",
+  "manufacturer": "Winter Modular",
+  "model": "Eloquencer",
+  "variant": "",
+  "hp": 38,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "An eight-track sequencer with pitch, gate and probability settings for every step, built for controlled chance while performing. It drives eight voices with quantised CV and gates and stores projects on a memory card.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://winter-modular.com/oldhome/",
+    "label": "Winter Modular's older home page: Power 170mA @+12V / 60mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 42.69,
+      "yMm": 16.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 60.02,
+      "yMm": 16.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 77.36,
+      "yMm": 16.46,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK",
+      "xMm": 94.7,
+      "yMm": 16.46,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 112.03,
+      "yMm": 16.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 129.37,
+      "yMm": 16.46,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateA",
+      "label": "GATE A",
+      "xMm": 175.26,
+      "yMm": 16.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA",
+      "label": "CV/AC A",
+      "xMm": 186.77,
+      "yMm": 16.46,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateB",
+      "label": "GATE B",
+      "xMm": 175.26,
+      "yMm": 30.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB",
+      "label": "CV/AC B",
+      "xMm": 186.77,
+      "yMm": 30.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateC",
+      "label": "GATE C",
+      "xMm": 175.26,
+      "yMm": 44.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC",
+      "label": "CV/AC C",
+      "xMm": 186.77,
+      "yMm": 44.0,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateD",
+      "label": "GATE D",
+      "xMm": 175.26,
+      "yMm": 57.84,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvD",
+      "label": "CV/AC D",
+      "xMm": 186.77,
+      "yMm": 57.84,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateE",
+      "label": "GATE E",
+      "xMm": 175.26,
+      "yMm": 71.68,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvE",
+      "label": "CV/AC E",
+      "xMm": 186.77,
+      "yMm": 71.68,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateF",
+      "label": "GATE F",
+      "xMm": 175.26,
+      "yMm": 85.52,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvF",
+      "label": "CV/AC F",
+      "xMm": 186.77,
+      "yMm": 85.52,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateG",
+      "label": "GATE G",
+      "xMm": 175.26,
+      "yMm": 99.36,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvG",
+      "label": "CV/AC G",
+      "xMm": 186.77,
+      "yMm": 99.36,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "gateH",
+      "label": "GATE H",
+      "xMm": 175.26,
+      "yMm": 113.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvH",
+      "label": "CV/AC H",
+      "xMm": 186.77,
+      "yMm": 113.05,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "data",
+      "label": "DATA",
+      "kind": "encoder",
+      "xMm": 20.69,
+      "yMm": 17.77,
+      "diameterMm": 12,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "playStop",
+      "label": "PLAY/STOP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 42.69,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "cvEdit",
+      "label": "CV",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 60.02,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "gateEdit",
+      "label": "GATE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 77.36,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "gateLen",
+      "label": "GATE LEN",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 94.7,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "ratchet",
+      "label": "RATCHET",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 112.03,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "func",
+      "label": "FUNC",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 129.37,
+      "yMm": 30.3,
+      "diameterMm": 8.6,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackA",
+      "label": "TRACK A",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 16.46,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackB",
+      "label": "TRACK B",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 30.3,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackC",
+      "label": "TRACK C",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 44.0,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackD",
+      "label": "TRACK D",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 57.84,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackE",
+      "label": "TRACK E",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 71.68,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackF",
+      "label": "TRACK F",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 85.52,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackG",
+      "label": "TRACK G",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 99.36,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trackH",
+      "label": "TRACK H",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 156.76,
+      "yMm": 113.05,
+      "diameterMm": 9.4,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 8.01,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "shuffle",
+      "label": "SHUFFLE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.35,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 42.69,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "stepMode",
+      "label": "STEP MODE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 60.02,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trkShift",
+      "label": "TRK SHIFT",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 77.36,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "trkLen",
+      "label": "TRK LEN",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 94.7,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "rand",
+      "label": "RAND",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 112.03,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "fill",
+      "label": "FILL",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 129.37,
+      "yMm": 93.24,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "liveRec",
+      "label": "LIVE REC",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 8.01,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.35,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 42.69,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 60.02,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "auxStep",
+      "label": "AUX",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 77.36,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "clockStep",
+      "label": "CLOCK",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 94.7,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 112.03,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    },
+    {
+      "id": "revert",
+      "label": "REVERT",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 129.37,
+      "yMm": 113.05,
+      "diameterMm": 9.3,
+      "color": "#c4c6c9",
+      "bezel": "#a9abae"
+    }
+  ],
+  "screens": [
+    {
+      "x": 4.81,
+      "y": 41.81,
+      "width": 31.76,
+      "height": 16.9,
+      "color": "#141317"
+    },
+    {
+      "x": 59.88,
+      "y": 42.25,
+      "width": 64.1,
+      "height": 32.05,
+      "color": "#141317"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 185.3,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 185.3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://winter-modular.com/product/winter-modular-eloquencer/",
+      "label": "Winter Modular product page: functions, inputs and outputs, black and silver panel pictures"
+    },
+    {
+      "url": "https://winter-modular.com/wp-content/uploads/2025/04/Eloquencer_Manual_V1.4.0.pdf",
+      "label": "Winter Modular manual v1.4.0: panel drawing, jacks, controls, signal ranges"
+    },
+    {
+      "url": "https://winter-modular.com/oldhome/",
+      "label": "Winter Modular's older home page: width 38 HP, max depth 3 cm with connector, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

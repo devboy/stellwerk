@@ -1,133 +1,133 @@
 {
- "variants": {
-  "2hp/vca/silver": {
-   "panel": "#d8d8d5",
-   "ink": "#1d1c1b",
-   "led": "#4fae7c",
-   "finish": "brushed"
+  "variants": {
+    "2hp/vca/silver": {
+      "panel": "#d8d8d5",
+      "ink": "#1d1c1b",
+      "led": "#1fb57f",
+      "finish": "brushed"
+    },
+    "2hp/vca/black": {
+      "panel": "#1c1b1a",
+      "ink": "#f4f4f0",
+      "led": "#1fb57f",
+      "finish": "anodised"
+    }
   },
-  "2hp/vca/black": {
-   "panel": "#1c1b1a",
-   "ink": "#f4f4f0",
-   "led": "#4fae7c",
-   "finish": "anodised"
-  }
- },
- "maker": "2hp",
- "name": "VCA",
- "sheen": 0,
- "screwStyle": "hole",
- "title": {
-  "text": "VCA",
-  "at": [
-   5.25,
-   8.2
-  ],
-  "cap": 3.07,
-  "length": 8.1,
-  "weight": 500
- },
- "sign": {
-  "text": "2hp",
-  "at": [
-   5.98,
-   121.35
-  ],
-  "cap": 2.39,
-  "length": 5.64
- },
- "parts": [
-  {
-   "match": "*",
-   "unnamed": true
-  }
- ],
- "print": [
-  {
-   "text": "IN",
-   "at": [
-    5.2,
-    21.5
-   ],
-   "cap": 1.9,
-   "length": 2.5
-  },
-  {
-   "text": "CV",
-   "at": [
-    5.2,
-    33.6
-   ],
-   "cap": 1.9,
-   "length": 3.3
-  },
-  {
-   "text": "OUT",
-   "at": [
-    5.2,
-    52.4
-   ],
-   "cap": 1.9,
-   "length": 5.2
-  },
-  {
-   "text": "IN",
-   "at": [
-    5.2,
-    77.0
-   ],
-   "cap": 1.9,
-   "length": 2.5
-  },
-  {
-   "text": "CV",
-   "at": [
-    5.2,
-    89.5
-   ],
-   "cap": 1.9,
-   "length": 3.3
-  },
-  {
-   "text": "OUT",
-   "at": [
-    5.2,
-    107.6
-   ],
-   "cap": 1.9,
-   "length": 5.2
-  },
-  {
-   "line": [
-    [
-     0.3,
-     64.6
+  "maker": "2hp",
+  "name": "VCA",
+  "sheen": 0,
+  "screwStyle": "hole",
+  "title": {
+    "text": "VCA",
+    "at": [
+      5.25,
+      8.2
     ],
-    [
-     9.85,
-     64.6
-    ]
-   ],
-   "weight": "heavy"
-  }
- ],
- "type": {
-  "all": {
-   "weight": 500
-  }
- },
- "leds": [
-  {
-   "x": 5.3,
-   "y": 38.0,
-   "d": 2.8,
-   "color": "$led"
+    "cap": 3.07,
+    "length": 8.1,
+    "weight": 500
   },
-  {
-   "x": 5.3,
-   "y": 93.2,
-   "d": 2.8,
-   "color": "$led"
-  }
- ]
+  "sign": {
+    "text": "2hp",
+    "at": [
+      5.98,
+      121.35
+    ],
+    "cap": 2.39,
+    "length": 5.64
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "IN",
+      "at": [
+        5.2,
+        21.5
+      ],
+      "cap": 1.9,
+      "length": 2.5
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.2,
+        33.6
+      ],
+      "cap": 1.9,
+      "length": 3.3
+    },
+    {
+      "text": "OUT",
+      "at": [
+        5.2,
+        52.4
+      ],
+      "cap": 1.9,
+      "length": 5.2
+    },
+    {
+      "text": "IN",
+      "at": [
+        5.2,
+        77
+      ],
+      "cap": 1.9,
+      "length": 2.5
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.2,
+        89.5
+      ],
+      "cap": 1.9,
+      "length": 3.3
+    },
+    {
+      "text": "OUT",
+      "at": [
+        5.2,
+        107.6
+      ],
+      "cap": 1.9,
+      "length": 5.2
+    },
+    {
+      "line": [
+        [
+          0.3,
+          64.6
+        ],
+        [
+          9.85,
+          64.6
+        ]
+      ],
+      "weight": "heavy"
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "leds": [
+    {
+      "x": 5.3,
+      "y": 38,
+      "d": 2.6,
+      "color": "$led"
+    },
+    {
+      "x": 5.3,
+      "y": 93.2,
+      "d": 2.6,
+      "color": "$led"
+    }
+  ]
 }

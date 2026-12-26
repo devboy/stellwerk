@@ -1,0 +1,371 @@
+{
+  "id": "behringer/four-lfo",
+  "manufacturer": "Behringer",
+  "model": "FOUR LFO",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 32.6,
+  "description": "Four low-frequency oscillators with sine, square and one selectable waveform each, set by four faders. They run independently or follow the first one in quadrature, at set phase offsets or at divisions of its speed.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 95,
+    "minus12Ma": 69,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/54e464007cf5403caec5a9daf8f3f01f/QSG_BE_0720-ACN_FOUR%20LFO_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 95 mA (+12 V) and 69 mA (-12 V)\""
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "FREQ",
+      "xMm": 6.81,
+      "yMm": 60.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "frqPhDiv2",
+      "label": "FRQ-PH-DIV 2",
+      "xMm": 25.91,
+      "yMm": 60.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "frqPhDiv3",
+      "label": "FRQ-PH-DIV 3",
+      "xMm": 45.01,
+      "yMm": 60.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "frqPhDiv4",
+      "label": "FRQ-PH-DIV 4",
+      "xMm": 64.11,
+      "yMm": 60.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "resetSync1",
+      "label": "RESET/SYNC 1",
+      "xMm": 9.82,
+      "yMm": 74.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sine1",
+      "label": "SINE 1",
+      "xMm": 9.82,
+      "yMm": 87.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "assign1",
+      "label": "ASSIGN 1",
+      "xMm": 9.82,
+      "yMm": 100.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "square1",
+      "label": "SQUARE 1",
+      "xMm": 9.82,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "resetSync2",
+      "label": "RESET/SYNC 2",
+      "xMm": 26.79,
+      "yMm": 74.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sine2",
+      "label": "SINE 2",
+      "xMm": 26.79,
+      "yMm": 87.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "assign2",
+      "label": "ASSIGN 2",
+      "xMm": 26.79,
+      "yMm": 100.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "square2",
+      "label": "SQUARE 2",
+      "xMm": 26.79,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "resetSync3",
+      "label": "RESET/SYNC 3",
+      "xMm": 44.13,
+      "yMm": 74.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sine3",
+      "label": "SINE 3",
+      "xMm": 44.13,
+      "yMm": 87.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "assign3",
+      "label": "ASSIGN 3",
+      "xMm": 44.13,
+      "yMm": 100.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "square3",
+      "label": "SQUARE 3",
+      "xMm": 44.13,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "resetSync4",
+      "label": "RESET/SYNC 4",
+      "xMm": 61.19,
+      "yMm": 74.72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sine4",
+      "label": "SINE 4",
+      "xMm": 61.19,
+      "yMm": 87.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "assign4",
+      "label": "ASSIGN 4",
+      "xMm": 61.19,
+      "yMm": 100.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "square4",
+      "label": "SQUARE 4",
+      "xMm": 61.19,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fader1",
+      "label": "FADER 1",
+      "xMm": 6.81,
+      "yMm": 27.41,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27.2,
+      "capWidthMm": 2.3,
+      "capLengthMm": 5.9,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "fader2",
+      "label": "FADER 2",
+      "xMm": 25.91,
+      "yMm": 27.41,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27.2,
+      "capWidthMm": 2.3,
+      "capLengthMm": 5.9,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "fader3",
+      "label": "FADER 3",
+      "xMm": 45.01,
+      "yMm": 27.41,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27.2,
+      "capWidthMm": 2.3,
+      "capLengthMm": 5.9,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "fader4",
+      "label": "FADER 4",
+      "xMm": 64.11,
+      "yMm": 27.41,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27.2,
+      "capWidthMm": 2.3,
+      "capLengthMm": 5.9,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 16.45,
+      "yMm": 50.76,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RESET",
+        "SYNC"
+      ],
+      "default": "RESET",
+      "diameterMm": 4.4,
+      "travelMm": 8.4,
+      "capWidthMm": 4,
+      "capLengthMm": 3.8,
+      "axis": "horizontal",
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "toggle",
+      "label": "mode button (free, quad, phase, divide)",
+      "xMm": 35.46,
+      "yMm": 50.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#c4262c",
+      "bezel": "#1b1b1d"
+    },
+    {
+      "id": "assign",
+      "label": "ASSIGN (sawtooth, ramp, triangle, trapezoid)",
+      "xMm": 54.65,
+      "yMm": 50.76,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "sawtooth",
+        "ramp",
+        "triangle",
+        "trapezoid"
+      ],
+      "default": "sawtooth",
+      "diameterMm": 4.4,
+      "travelMm": 14.6,
+      "capWidthMm": 4,
+      "capLengthMm": 5.4,
+      "axis": "horizontal",
+      "color": "#2b2b2e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACN",
+      "label": "Behringer product page: current, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/54e464007cf5403caec5a9daf8f3f01f/QSG_BE_0720-ACN_FOUR%20LFO_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, modes, depth, width 71.12 mm (14 HP; the product page's specification line says 12 HP)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 3.0
+    },
+    {
+      "x": 63.49,
+      "y": 3.0
+    },
+    {
+      "x": 7.52,
+      "y": 125.45
+    },
+    {
+      "x": 63.49,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

@@ -1,0 +1,219 @@
+{
+  "id": "doepfer/a-189-1",
+  "manufacturer": "Doepfer",
+  "model": "A-189-1",
+  "aliases": [
+    "A-189-1 VBM",
+    "A-189-1 Voltage Controlled Bit Modifier"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 60,
+  "description": "Bit crusher and sample rate reducer with sixteen modes, both amounts under voltage control. It roughs up audio for lo-fi and digital distortion sounds.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1891.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "signalIn",
+      "label": "Signal In",
+      "xMm": 7.3,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "signalOut",
+      "label": "Signal Out",
+      "xMm": 7.1,
+      "yMm": 43.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bcCv",
+      "label": "BC CV",
+      "xMm": 7.2,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "srCv",
+      "label": "SR CV",
+      "xMm": 7.6,
+      "yMm": 104.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 23.4
+    },
+    {
+      "id": "bc",
+      "label": "BC",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 43.9
+    },
+    {
+      "id": "bcAmount",
+      "label": "BC CV amount",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 64.3
+    },
+    {
+      "id": "sr",
+      "label": "SR",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 84.7
+    },
+    {
+      "id": "srAmount",
+      "label": "SR CV amount",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 105
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "default": 1,
+      "xMm": 7.1,
+      "yMm": 85.1,
+      "diameterMm": 11.6,
+      "color": "#3a3b3e",
+      "bodyColor": "#2c2d30",
+      "grip": "fluted",
+      "flutes": 20,
+      "startDeg": 0,
+      "endDeg": 337.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1891.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

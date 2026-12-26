@@ -1,0 +1,28 @@
+{
+  "variants": {"behringer/962": {"panel": "#161618", "ink": "#f4f4f4", "rail": "#c6c8ca", "finish": "satin"}},
+  "maker": "behringer",
+  "sign": {"at": [20.3, 125.43], "cap": 2.7, "length": 14.9, "weight": 500},
+  "title": {"text": "962", "at": [20.3, 120.75], "cap": 2.69, "length": 4.25, "weight": 600},
+  "parts": [{"match": "*", "unnamed": true}],
+  "leds": [{"x": 7.29, "y": 37.71, "d": 3.0, "color": "#e0392c", "lit": false}, {"x": 20.3, "y": 37.71, "d": 3.0, "color": "#e0392c", "lit": false}, {"x": 33.3, "y": 37.71, "d": 3.0, "color": "#e0392c", "lit": false}],
+  "print": [
+    {"shape": [[0, 0], [1.3, 0], [1.3, 128.5], [0, 128.5]], "fill": "$rail", "color": "$rail"},
+    {"shape": [[39.34, 0], [40.64, 0], [40.64, 128.5], [39.34, 128.5]], "fill": "$rail", "color": "$rail"},
+    {"text": "SEQUENTIAL SWITCH", "at": [20.38, 8.32], "cap": 3.12, "length": 27.48, "weight": 600},
+    {"text": "TRIGGER OUTPUTS", "at": [20.3, 18.98], "cap": 1.91, "length": 20.63, "weight": 600},
+    {"text": "TRIGGER INPUTS", "at": [20.3, 54.26], "cap": 1.91, "length": 18.29, "weight": 600},
+    {"text": "SHIFT", "at": [20.3, 69.86], "cap": 1.91, "length": 6.33, "weight": 600},
+    {"text": "SIG IN", "at": [7.29, 82.95], "cap": 1.91, "length": 6.33, "weight": 600},
+    {"text": "OUTPUT", "at": [33.3, 89.19], "cap": 1.91, "length": 9.01, "weight": 600},
+    {"text": "1", "at": [7.29, 34.5], "cap": 1.91, "length": 0.78, "weight": 600},
+    {"text": "2", "at": [20.3, 34.5], "cap": 1.91, "length": 1.13, "weight": 600},
+    {"text": "3", "at": [33.3, 34.5], "cap": 1.91, "length": 1.21, "weight": 600},
+    {"text": "1", "at": [12.93, 89.19], "cap": 1.91, "length": 0.78, "weight": 600},
+    {"text": "2", "at": [12.93, 101.68], "cap": 1.91, "length": 1.21, "weight": 600},
+    {"text": "3", "at": [12.93, 113.98], "cap": 1.91, "length": 1.21, "weight": 600},
+    {"line": [[1.57, 66.66], [39.19, 66.66]], "weight": "frame"},
+    {"line": [[1.57, 80.44], [15.44, 80.44], [15.44, 119.36], [1.57, 119.36]], "weight": "frame"},
+    {"line": [[1.57, 107.83], [15.44, 107.83]], "weight": "frame"},
+    {"line": [[33.3, 99.68], [33.3, 103.67]], "weight": "frame"}
+  ]
+}

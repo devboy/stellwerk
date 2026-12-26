@@ -19,6 +19,7 @@
     "url": "https://www.behringer.com/en/products/0720-ACI",
     "label": "Behringer product page: \"12 HP, 100 mA +12V, 100 mA -12V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "cv1In",
@@ -27,7 +28,7 @@
       "yMm": 26.49,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -37,7 +38,7 @@
       "yMm": 48.1,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -47,7 +48,7 @@
       "yMm": 69.71,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -57,7 +58,7 @@
       "yMm": 91.32,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -67,7 +68,7 @@
       "yMm": 102.97,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -77,7 +78,7 @@
       "yMm": 102.97,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -87,7 +88,7 @@
       "yMm": 102.97,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -97,7 +98,7 @@
       "yMm": 102.97,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -107,7 +108,7 @@
       "yMm": 113.83,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -117,7 +118,7 @@
       "yMm": 113.83,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -127,7 +128,7 @@
       "yMm": 113.83,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -137,7 +138,7 @@
       "yMm": 113.83,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     }
   ],

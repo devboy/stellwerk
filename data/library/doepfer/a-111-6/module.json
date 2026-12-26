@@ -1,0 +1,557 @@
+{
+  "id": "doepfer/a-111-6",
+  "manufacturer": "Doepfer",
+  "model": "A-111-6",
+  "aliases": ["A-111-6 Miniature Synthesizer Voice", "A-111-6 Mini Synth", "A-111-6V"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "A whole synthesizer voice in one module: an oscillator, a filter, an amplifier and an envelope with their usual connections made inside. Patch points let other modules take over pitch, gate and modulation.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1116.htm",
+    "label": "Maker page, power: Strombedarf/Current: +60mA (+12V) / -60mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/Oct",
+      "xMm": 4.7,
+      "yMm": 101.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 14.8,
+      "yMm": 101.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 90,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "envelope",
+      "label": "Envelope",
+      "xMm": 25.1,
+      "yMm": 101.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 150,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvBal",
+      "label": "CV Bal.",
+      "xMm": 35.4,
+      "yMm": 101.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 210,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "extIn",
+      "label": "Ext.In",
+      "xMm": 45.6,
+      "yMm": 101.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 270,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "modIn",
+      "label": "Mod.",
+      "xMm": 4.7,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvT",
+      "label": "CVT",
+      "xMm": 14.8,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 150,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcfFm1",
+      "label": "VCF FM 1",
+      "xMm": 25.1,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 200,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcfFm2",
+      "label": "VCF FM2",
+      "xMm": 35.4,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 250,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 45.6,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 300,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "Tune",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.7,
+      "yMm": 22.1
+    },
+    {
+      "id": "mod",
+      "label": "Mod.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.7,
+      "yMm": 37.5
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.7,
+      "yMm": 52.9
+    },
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 40.3,
+      "yMm": 22.1
+    },
+    {
+      "id": "fm1",
+      "label": "FM1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 40.3,
+      "yMm": 37.5
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 40.3,
+      "yMm": 52.9
+    },
+    {
+      "id": "balance",
+      "label": "Bal.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.7,
+      "yMm": 68.2
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 40.3,
+      "yMm": 68.2
+    },
+    {
+      "id": "attack",
+      "label": "Att.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.7,
+      "yMm": 83.4
+    },
+    {
+      "id": "decay",
+      "label": "D/R",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 40.3,
+      "yMm": 83.4
+    },
+    {
+      "id": "octave",
+      "label": "Oct.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1",
+        "0",
+        "+1"
+      ],
+      "default": "0",
+      "xMm": 24.9,
+      "yMm": 22.1,
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "destination",
+      "label": "Dest.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FM",
+        "off",
+        "PWM"
+      ],
+      "default": "off",
+      "xMm": 24.9,
+      "yMm": 37.5,
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "wave",
+      "label": "Wave",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "triangle",
+        "off",
+        "saw"
+      ],
+      "default": "saw",
+      "xMm": 24.9,
+      "yMm": 52.9,
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "vcaMode",
+      "label": "VCA",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Envel."
+      ],
+      "default": "Envel.",
+      "xMm": 24.9,
+      "yMm": 68.2,
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "envMode",
+      "label": "Env.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AR",
+        "ADSR",
+        "AD"
+      ],
+      "default": "ADSR",
+      "xMm": 24.9,
+      "yMm": 83.4,
+      "diameterMm": 5.6,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1116.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "tune": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "mod": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "pw": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "frq": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "fm1": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "res": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "balance": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "gain": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "attack": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "decay": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

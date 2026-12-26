@@ -1,0 +1,151 @@
+{
+  "id": "expert-sleepers/es-3-mk4",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-3 mk4",
+  "aliases": ["ES-3"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "An ADAT optical input turned into eight DC-coupled outputs, so a computer audio interface can drive the rack with audio or control voltages. Each socket lights to show the voltage on it.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 148,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/es3.html",
+    "label": "Maker product page: current draw 148mA on the +12V rail, 18mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 31.9,
+      "yMm": 17.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 22
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 31.9,
+      "yMm": 30.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 2
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 31.9,
+      "yMm": 43.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 32
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 31.9,
+      "yMm": 56.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 18
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 31.9,
+      "yMm": 70,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 34
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 31.9,
+      "yMm": 83.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 31.9,
+      "yMm": 96.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 28
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 31.9,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es3.html",
+      "label": "Maker product page: front picture, width, depth, current, outputs"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/es3usermanual.html",
+      "label": "Maker manual: connections"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 5.9,
+      "y": 3
+    },
+    {
+      "x": 33.9,
+      "y": 3
+    },
+    {
+      "x": 5.9,
+      "y": 125.3
+    },
+    {
+      "x": 33.9,
+      "y": 125.3
+    }
+  ]
+}

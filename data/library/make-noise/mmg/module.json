@@ -1,0 +1,247 @@
+{
+  "id": "make-noise/mmg",
+  "manufacturer": "Make Noise",
+  "model": "MMG",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "A vactrol filter that sweeps smoothly between low pass and high pass, with voltage control of cutoff, mode and resonance. Strike and accent inputs let it pluck and punch a sound like a low pass gate.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/mmg/",
+    "label": "Maker product page and manual, power: 45mA +12V, 40mA -12V"
+  },
+  "ports": [
+    {
+      "id": "acIn",
+      "label": "AC In",
+      "xMm": 6.79,
+      "yMm": 15.53,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "dcIn",
+      "label": "DC In",
+      "xMm": 7.13,
+      "yMm": 29.81,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 55.22,
+      "yMm": 15.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "modeCv",
+      "label": "Mode CV In",
+      "xMm": 6.45,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "strike",
+      "label": "Strike",
+      "xMm": 19.1,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "freq2",
+      "label": "Freq CV In 2",
+      "xMm": 30.8,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "freq1",
+      "label": "Freq CV In 1",
+      "xMm": 30.9,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "xMm": 43.6,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "qCv",
+      "label": "Q CV In",
+      "xMm": 55.05,
+      "yMm": 113.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 51
+    }
+  ],
+  "controls": [
+    {
+      "id": "acDrive",
+      "label": "AC In Drive",
+      "xMm": 31,
+      "yMm": 21.6,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "freq",
+      "label": "Freq",
+      "xMm": 30.6,
+      "yMm": 48.3,
+      "kind": "knob",
+      "diameterMm": 20.5,
+      "color": "#232327",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#232327"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 10.1,
+      "yMm": 73.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 52,
+      "yMm": 73.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "freqAtt",
+      "label": "Freq CV Att.",
+      "xMm": 31,
+      "yMm": 78.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "modeAtt",
+      "label": "Mode CV Att.",
+      "xMm": 10.3,
+      "yMm": 95.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "qAtt",
+      "label": "Q CV Att.",
+      "xMm": 52,
+      "yMm": 95.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 54.1,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 125.5
+    },
+    {
+      "x": 54.1,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/mmg/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/mmg/mmg-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

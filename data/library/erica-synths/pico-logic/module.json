@@ -1,0 +1,126 @@
+{
+  "id": "erica-synths/pico-logic",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Logic",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two logic sections with two inputs and one output each, offering seven Boolean operations and clock division per section. It builds new gate and trigger rhythms from existing ones and can also be fed audio.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1235/file_id/15/",
+    "label": "Maker product page: Power consumption +22mA, -5mA (the manual says -0mA)"
+  },
+  "ports": [
+    {
+      "id": "in1a",
+      "label": "IN1A",
+      "xMm": 7.6,
+      "yMm": 26.55,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1b",
+      "label": "IN1B",
+      "xMm": 7.6,
+      "yMm": 41.55,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 7.6,
+      "yMm": 56.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "in2a",
+      "label": "IN2A",
+      "xMm": 7.6,
+      "yMm": 79.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2b",
+      "label": "IN2B",
+      "xMm": 7.6,
+      "yMm": 94.35,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 7.6,
+      "yMm": 109.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "select1",
+      "label": "Algorithm 1",
+      "xMm": 10.6,
+      "yMm": 15.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 2.9,
+      "color": "#26272b"
+    },
+    {
+      "id": "select2",
+      "label": "Algorithm 2",
+      "xMm": 10.6,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 2.9,
+      "color": "#26272b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-logic-17/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1235/file_id/15/",
+      "label": "Erica Synths user manual: jacks, buttons, lamps, signal directions, width and depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,140 @@
+{
+ "variants": {
+  "2hp/hat/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/hat/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Hat",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Hat",
+  "at": [
+   5.1,
+   7.9
+  ],
+  "cap": 3.4,
+  "length": 7.2,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   7.2,
+   122.6
+  ],
+  "cap": 1.9,
+  "length": 4.1
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "CLOSED",
+   "at": [
+    5.1,
+    22.3
+   ],
+   "cap": 2.3,
+   "length": 8.9
+  },
+  {
+   "text": "OPEN",
+   "at": [
+    5.1,
+    36.8
+   ],
+   "cap": 2.3,
+   "length": 6.6
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    5.1,
+    64.3
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "SIZZLE",
+   "at": [
+    5.1,
+    91.4
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "BLEND",
+   "at": [
+    5.1,
+    102.6
+   ],
+   "cap": 2.3,
+   "length": 7.8
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    119.6
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "line": [
+    [
+     5.1,
+     46.5
+    ],
+    [
+     5.1,
+     54.3
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     74
+    ],
+    [
+     5.1,
+     81.3
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 106.4,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

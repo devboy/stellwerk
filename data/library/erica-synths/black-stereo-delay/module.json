@@ -1,0 +1,302 @@
+{
+  "id": "erica-synths/black-stereo-delay",
+  "manufacturer": "Erica Synths",
+  "model": "Black Stereo Delay",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 37,
+  "description": "Stereo digital delay from 3 ms to 3 s with tape, digital and ping-pong modes, tap and clock sync, reverse and a hold mode that loops and overdubs. It works as an effect and as a looper to play.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 162,
+    "minus12Ma": 62,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/421/file_id/304/",
+    "label": "Maker manual and product page: Power consumption +162mA, -62mA"
+  },
+  "ports": [
+    {
+      "id": "holdTrig",
+      "label": "HOLD TRIG",
+      "xMm": 16.5,
+      "yMm": 94.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "addTrig",
+      "label": "ADD TRIG",
+      "xMm": 32.6,
+      "yMm": 94.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "reverseTrig",
+      "label": "REVERSE TRIG",
+      "xMm": 48.7,
+      "yMm": 94.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tapTrig",
+      "label": "TAP TRIG",
+      "xMm": 64.8,
+      "yMm": 94.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 7.3,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 18.4,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV",
+      "xMm": 29.5,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 40.6,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fbkCv",
+      "label": "FBK CV",
+      "xMm": 51.7,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 62.8,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 73.9,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 40.6,
+      "yMm": 22.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "pingPong",
+      "label": "PING PONG",
+      "xMm": 7.2,
+      "yMm": 23.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 74.1,
+      "yMm": 23.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DIGITAL",
+        "TAPE"
+      ],
+      "default": "TAPE",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "inLevel",
+      "label": "IN LVL",
+      "xMm": 16.4,
+      "yMm": 45.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 64.9,
+      "yMm": 45.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 40.6,
+      "yMm": 60.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "xMm": 16.5,
+      "yMm": 79.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#dadcdd"
+    },
+    {
+      "id": "add",
+      "label": "ADD",
+      "xMm": 32.6,
+      "yMm": 79.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#dadcdd"
+    },
+    {
+      "id": "reverse",
+      "label": "REVERSE",
+      "xMm": 48.7,
+      "yMm": 79.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#dadcdd"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 64.8,
+      "yMm": 79.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#dadcdd"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-stereo-delay-461/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/421/file_id/304/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

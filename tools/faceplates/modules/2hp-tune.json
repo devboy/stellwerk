@@ -1,0 +1,180 @@
+{
+ "variants": {
+  "2hp/tune/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/tune/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Tune",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Tune",
+  "at": [
+   5.1,
+   8.2
+  ],
+  "cap": 3.1,
+  "length": 8.6,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.6
+  ],
+  "cap": 3.2,
+  "length": 7
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.1,
+    21.2
+   ],
+   "cap": 2.3,
+   "length": 2.3
+  },
+  {
+   "text": "MAJ",
+   "at": [
+    2.6,
+    25.8
+   ],
+   "cap": 1.9,
+   "length": 4.4
+  },
+  {
+   "text": "MIN",
+   "at": [
+    2.6,
+    32.3
+   ],
+   "cap": 1.9,
+   "length": 4
+  },
+  {
+   "text": "HRM",
+   "at": [
+    2.6,
+    38.6
+   ],
+   "cap": 1.9,
+   "length": 4.7
+  },
+  {
+   "text": "WHL",
+   "at": [
+    2.6,
+    45
+   ],
+   "cap": 1.9,
+   "length": 4.7
+  },
+  {
+   "text": "DIM",
+   "at": [
+    2.6,
+    51.3
+   ],
+   "cap": 1.9,
+   "length": 4
+  },
+  {
+   "text": "*",
+   "at": [
+    2.6,
+    59.3
+   ],
+   "cap": 7.5,
+   "length": 3.8
+  },
+  {
+   "text": "SCALE",
+   "at": [
+    5.1,
+    74.1
+   ],
+   "cap": 2.3,
+   "length": 7.6
+  },
+  {
+   "text": "BIAS",
+   "at": [
+    5.1,
+    90.2
+   ],
+   "cap": 2.3,
+   "length": 5.9
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    107
+   ],
+   "cap": 2.3,
+   "length": 5.1
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 7.3,
+   "y": 26.3,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7.3,
+   "y": 32.6,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7.3,
+   "y": 39,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7.3,
+   "y": 45.4,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7.3,
+   "y": 51.7,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 7.3,
+   "y": 58.1,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

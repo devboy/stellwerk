@@ -1,0 +1,216 @@
+{
+  "id": "doepfer/a-103",
+  "manufacturer": "Doepfer",
+  "model": "A-103",
+  "aliases": [
+    "A-103 VCF6",
+    "A-103 18dB Low Pass"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Low pass filter with an 18 dB slope in the style of the diode ladder of a well-known bass line synthesizer. It has three cut-off control inputs, an input level and resonance up to self-oscillation.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a103.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 7,
+      "yMm": 23.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 7,
+      "yMm": 44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 7,
+      "yMm": 64.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "xMm": 7,
+      "yMm": 84.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio Out",
+      "xMm": 7,
+      "yMm": 104.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 23.7
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 44.2
+    },
+    {
+      "id": "cv3Amount",
+      "label": "CV3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 64.4
+    },
+    {
+      "id": "level",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 84.7
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 105
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a103.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a103_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

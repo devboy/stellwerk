@@ -28,7 +28,9 @@
       "yMm": 15.43,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 9
     },
     {
       "id": "inR",
@@ -37,7 +39,9 @@
       "yMm": 15.27,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 24
     },
     {
       "id": "sosCv",
@@ -46,7 +50,9 @@
       "yMm": 16.92,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 31
     },
     {
       "id": "outL",
@@ -55,7 +61,9 @@
       "yMm": 15.02,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 13
     },
     {
       "id": "outR",
@@ -64,7 +72,9 @@
       "yMm": 15.27,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 49
     },
     {
       "id": "geneSizeCv",
@@ -73,7 +83,9 @@
       "yMm": 44.03,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 29
     },
     {
       "id": "slideCv",
@@ -82,7 +94,9 @@
       "yMm": 43.83,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 27
     },
     {
       "id": "morphCv",
@@ -91,7 +105,9 @@
       "yMm": 75.62,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
     },
     {
       "id": "variSpeedCv",
@@ -100,7 +116,9 @@
       "yMm": 85.78,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 4
     },
     {
       "id": "organizeCv",
@@ -109,7 +127,9 @@
       "yMm": 75.97,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 52
     },
     {
       "id": "clk",
@@ -118,7 +138,9 @@
       "yMm": 91.93,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 11
     },
     {
       "id": "shiftIn",
@@ -127,7 +149,9 @@
       "yMm": 91.57,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
     },
     {
       "id": "cvOut",
@@ -136,7 +160,9 @@
       "yMm": 99.38,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
     },
     {
       "id": "eosg",
@@ -145,7 +171,9 @@
       "yMm": 99.47,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 56
     },
     {
       "id": "playIn",
@@ -154,7 +182,9 @@
       "yMm": 113.68,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 54
     },
     {
       "id": "recIn",
@@ -163,7 +193,9 @@
       "yMm": 113.68,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 54
     },
     {
       "id": "spliceIn",
@@ -172,7 +204,9 @@
       "yMm": 113.57,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 42
     }
   ],
   "controls": [

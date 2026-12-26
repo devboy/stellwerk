@@ -1,0 +1,898 @@
+{
+ "variants": {
+  "nano-modules/ona": {
+   "panel": "#141416",
+   "ink": "#f2f2ee",
+   "gold": "#efbf45",
+   "white": "#f1f1ee",
+   "dark": "#141416",
+   "finish": "satin"
+  }
+ },
+ "title": {
+  "text": "ONA",
+  "at": [
+   30.6,
+   3.3
+  ],
+  "cap": 2.6,
+  "length": 6.8,
+  "weight": 800
+ },
+ "sign": {
+  "text": "NANO",
+  "at": [
+   20.2,
+   125
+  ],
+  "cap": 2.4,
+  "length": 9,
+  "color": "$dark",
+  "over": true
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "octave",
+    "fmMode",
+    "mode"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 20.4,
+   "y": 68.9,
+   "d": 4,
+   "color": "$gold"
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    0,
+    121.3,
+    40.3,
+    7.2
+   ],
+   "fill": "$white",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "box": [
+    1.1,
+    104.6,
+    38.3,
+    8.3
+   ],
+   "fill": "$gold",
+   "radius": 4.1,
+   "free": true
+  },
+  {
+   "box": [
+    1,
+    91.5,
+    38.5,
+    8.6
+   ],
+   "radius": 4.3,
+   "color": "$gold",
+   "free": true
+  },
+  {
+   "box": [
+    3.6999999999999997,
+    1,
+    7.2,
+    4.4
+   ],
+   "radius": 2.2,
+   "color": "$gold",
+   "free": true
+  },
+  {
+   "box": [
+    29.4,
+    123.2,
+    7.2,
+    4.4
+   ],
+   "radius": 2.2,
+   "color": "$gold",
+   "free": true
+  },
+  {
+   "dot": [
+    37.7,
+    3.3
+   ],
+   "r": 1.5,
+   "color": "$gold"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": -133,
+   "to": -119,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": -103,
+   "to": -89,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": -71,
+   "to": -57,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": -39,
+   "to": -25,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": -8,
+   "to": 8,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": 25,
+   "to": 39,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": 57,
+   "to": 71,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": 89,
+   "to": 103,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.6,
+    17.9
+   ],
+   "r": 11.3,
+   "from": 119,
+   "to": 133,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "text": "0",
+   "at": [
+    10.12,
+    22.13
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "1",
+   "at": [
+    9.47,
+    15.94
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    12.2,
+    10.34
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "3",
+   "at": [
+    17.49,
+    7.04
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "4",
+   "at": [
+    23.71,
+    7.04
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "5",
+   "at": [
+    29,
+    10.34
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "6",
+   "at": [
+    31.73,
+    15.94
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "text": "7",
+   "at": [
+    31.08,
+    22.13
+   ],
+   "cap": 1.7,
+   "length": 1,
+   "color": "$gold",
+   "weight": 800
+  },
+  {
+   "dot": [
+    20.9,
+    9
+   ],
+   "r": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    7.9,
+    37
+   ],
+   "r": 3.9,
+   "from": -55,
+   "to": 55,
+   "color": "$gold"
+  },
+  {
+   "arc": [
+    7.9,
+    37
+   ],
+   "r": 3.9,
+   "from": 125,
+   "to": 235,
+   "color": "$gold"
+  },
+  {
+   "line": [
+    [
+     7.9,
+     33.1
+    ],
+    [
+     7.9,
+     32.4
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "line": [
+    [
+     7.9,
+     40.9
+    ],
+    [
+     7.9,
+     41.7
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "text": "LIN",
+   "at": [
+    7.9,
+    31.3
+   ],
+   "cap": 1.45,
+   "length": 3.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "EXP",
+   "at": [
+    7.9,
+    44.4
+   ],
+   "cap": 1.45,
+   "length": 3.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "FM",
+   "at": [
+    3.6000000000000005,
+    37
+   ],
+   "cap": 1.5,
+   "length": 3,
+   "color": "$gold",
+   "weight": 800,
+   "rotate": -90
+  },
+  {
+   "arc": [
+    32.7,
+    37
+   ],
+   "r": 3.9,
+   "from": -55,
+   "to": 55,
+   "color": "$gold"
+  },
+  {
+   "arc": [
+    32.7,
+    37
+   ],
+   "r": 3.9,
+   "from": 125,
+   "to": 235,
+   "color": "$gold"
+  },
+  {
+   "line": [
+    [
+     32.7,
+     33.1
+    ],
+    [
+     32.7,
+     32.4
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "line": [
+    [
+     32.7,
+     40.9
+    ],
+    [
+     32.7,
+     41.7
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "text": "VCO",
+   "at": [
+    32.7,
+    31.3
+   ],
+   "cap": 1.45,
+   "length": 3.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "LFO",
+   "at": [
+    32.7,
+    44.4
+   ],
+   "cap": 1.45,
+   "length": 3.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "MODE",
+   "at": [
+    37,
+    37
+   ],
+   "cap": 1.5,
+   "length": 5.2,
+   "color": "$gold",
+   "weight": 800,
+   "rotate": 72
+  },
+  {
+   "text": "OCT",
+   "at": [
+    20.2,
+    31
+   ],
+   "cap": 2,
+   "length": 5.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "dial": [
+    19.9,
+    49.7
+   ],
+   "r": 7.2,
+   "count": 25,
+   "length": 0.8,
+   "from": -137,
+   "to": 137,
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "text": "FINE",
+   "at": [
+    20.2,
+    59.3
+   ],
+   "cap": 2,
+   "length": 6.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "dial": [
+    7.7,
+    67.9
+   ],
+   "r": 3.8,
+   "count": 17,
+   "length": 0.6,
+   "from": -127,
+   "to": 127,
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "dot": [
+    5.41,
+    70.93
+   ],
+   "r": 0.45,
+   "color": "$gold"
+  },
+  {
+   "dot": [
+    9.99,
+    70.93
+   ],
+   "r": 0.45,
+   "color": "$gold"
+  },
+  {
+   "dial": [
+    32.9,
+    67.9
+   ],
+   "r": 3.8,
+   "count": 17,
+   "length": 0.6,
+   "from": -127,
+   "to": 127,
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "dot": [
+    30.61,
+    70.93
+   ],
+   "r": 0.45,
+   "color": "$gold"
+  },
+  {
+   "dot": [
+    35.19,
+    70.93
+   ],
+   "r": 0.45,
+   "color": "$gold"
+  },
+  {
+   "text": "FM",
+   "at": [
+    7.7,
+    73.8
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "PW",
+   "at": [
+    32.9,
+    73.8
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "FM",
+   "at": [
+    5.6,
+    89
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "OCT",
+   "at": [
+    15.3,
+    89
+   ],
+   "cap": 1.8,
+   "length": 3.9,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "SYNC",
+   "at": [
+    25.5,
+    89
+   ],
+   "cap": 1.8,
+   "length": 5.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "PW",
+   "at": [
+    35.1,
+    89
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     4.3,
+     102.6
+    ],
+    [
+     5.7,
+     101
+    ],
+    [
+     6.4,
+     102.6
+    ],
+    [
+     7.1,
+     102.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "line": [
+    [
+     13.9,
+     102.6
+    ],
+    [
+     15.4,
+     101
+    ],
+    [
+     15.7,
+     101.8
+    ],
+    [
+     16.6,
+     101.8
+    ],
+    [
+     16.6,
+     102.7
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "text": "1",
+   "at": [
+    23.7,
+    101.8
+   ],
+   "cap": 1.9,
+   "length": 0.7,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    27.3,
+    101.8
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     24.9,
+     102.75
+    ],
+    [
+     24.9,
+     100.85
+    ],
+    [
+     25.8,
+     100.85
+    ],
+    [
+     25.8,
+     102.75
+    ],
+    [
+     26.3,
+     102.75
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "text": "1",
+   "at": [
+    33.300000000000004,
+    101.8
+   ],
+   "cap": 1.9,
+   "length": 0.7,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "4",
+   "at": [
+    36.9,
+    101.8
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     34.5,
+     102.75
+    ],
+    [
+     34.5,
+     100.85
+    ],
+    [
+     35.4,
+     100.85
+    ],
+    [
+     35.4,
+     102.75
+    ],
+    [
+     35.9,
+     102.75
+    ]
+   ],
+   "color": "$gold",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "curve": [
+    [
+     3.9,
+     115.9
+    ],
+    [
+     4.8,
+     115.9
+    ],
+    [
+     4.9,
+     114.2
+    ],
+    [
+     5.6,
+     114.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "curve": [
+    [
+     5.6,
+     114.2
+    ],
+    [
+     6.3,
+     114.2
+    ],
+    [
+     6.4,
+     115.9
+    ],
+    [
+     7.3,
+     115.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     13.8,
+     115.8
+    ],
+    [
+     15.3,
+     114.2
+    ],
+    [
+     16.8,
+     115.8
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "line": [
+    [
+     24,
+     115.9
+    ],
+    [
+     26.4,
+     114.1
+    ],
+    [
+     26.4,
+     115.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame",
+   "radius": 0.15
+  },
+  {
+   "line": [
+    [
+     34.3,
+     115.9
+    ],
+    [
+     34.3,
+     114.1
+    ],
+    [
+     35.5,
+     114.1
+    ],
+    [
+     35.5,
+     115.9
+    ],
+    [
+     36.5,
+     115.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": "frame",
+   "radius": 0.15
+  }
+ ]
+}

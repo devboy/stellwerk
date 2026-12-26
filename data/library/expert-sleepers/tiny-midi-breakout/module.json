@@ -1,0 +1,107 @@
+{
+  "id": "expert-sleepers/tiny-midi-breakout",
+  "manufacturer": "Expert Sleepers",
+  "model": "Tiny MIDI breakout",
+  "aliases": ["TMB", "Tiny MIDI breakout TMB"],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A passive panel of six 3.5 mm sockets that brings out the MIDI headers of compatible modules. The sockets can be shared among several modules and wired for Type A or Type B cables.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "midi1",
+      "label": "MIDI 1",
+      "xMm": 5.2,
+      "yMm": 21,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 32
+    },
+    {
+      "id": "midi2",
+      "label": "MIDI 2",
+      "xMm": 5.2,
+      "yMm": 38.1,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 0
+    },
+    {
+      "id": "midi3",
+      "label": "MIDI 3",
+      "xMm": 5.2,
+      "yMm": 55.2,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 45
+    },
+    {
+      "id": "midi4",
+      "label": "MIDI 4",
+      "xMm": 5.2,
+      "yMm": 72.3,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 30
+    },
+    {
+      "id": "midi5",
+      "label": "MIDI 5",
+      "xMm": 5.2,
+      "yMm": 89.4,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 32
+    },
+    {
+      "id": "midi6",
+      "label": "MIDI 6",
+      "xMm": 5.2,
+      "yMm": 106.5,
+      "direction": "both",
+      "signal": "MIDI",
+      "diameterMm": 9,
+      "nut": "hex",
+      "sleeveColor": "#1f6b3a",
+      "turnDeg": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/tinymidibreakout.html",
+      "label": "Maker product page: front picture, width, depth, passive, six sockets"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.4,
+      "y": 3
+    },
+    {
+      "x": 6.4,
+      "y": 125.3
+    }
+  ],
+  "passive": true
+}

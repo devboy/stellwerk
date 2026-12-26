@@ -1,0 +1,595 @@
+{
+  "variants": {
+    "ohmforce/bohm-groove": {
+      "panel": "#37383b",
+      "ink": "#f1f1ee",
+      "silver": "#d3d4d7",
+      "dark": "#3a3b3e",
+      "olive": "#b7bd3c",
+      "grey": "#7d8490",
+      "sink": "#232427",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "title": {
+    "text": "bohm",
+    "at": [
+      17.2,
+      3.65
+    ],
+    "cap": 2.9,
+    "length": 10,
+    "color": "$olive",
+    "weight": 800
+  },
+  "sign": {
+    "text": "ohmforce",
+    "at": [
+      25.2,
+      121.7
+    ],
+    "cap": 3.6,
+    "length": 27.5,
+    "color": "$dark",
+    "over": true
+  },
+  "screwStyle": "hole",
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*",
+        "vol",
+        "fader:*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 19.29,
+      "y": 84.97,
+      "d": 2.8,
+      "color": "$grey"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        0,
+        87.3,
+        50.8,
+        41.2
+      ],
+      "fill": "$silver",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "box": [
+        40.1,
+        101.3,
+        8.6,
+        13.6
+      ],
+      "fill": "$dark",
+      "radius": 4.2,
+      "free": true
+    },
+    {
+      "arc": [
+        8.47,
+        17.07
+      ],
+      "r": 6.7,
+      "from": 75,
+      "to": 150,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        8.47,
+        17.07
+      ],
+      "r": 6.7,
+      "from": -140,
+      "to": -60,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "arc": [
+        25.28,
+        17.07
+      ],
+      "r": 6.7,
+      "from": 75,
+      "to": 150,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        25.28,
+        17.07
+      ],
+      "r": 6.7,
+      "from": -140,
+      "to": -60,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "arc": [
+        42.23,
+        17.07
+      ],
+      "r": 6.7,
+      "from": 75,
+      "to": 150,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        42.23,
+        17.07
+      ],
+      "r": 6.7,
+      "from": -140,
+      "to": -60,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "arc": [
+        9.77,
+        38.05
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        9.77,
+        38.05
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "dot": [
+        9.77,
+        29.75
+      ],
+      "r": 0.5,
+      "color": "$silver"
+    },
+    {
+      "arc": [
+        29.71,
+        38.05
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        29.71,
+        38.05
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "dot": [
+        29.71,
+        29.75
+      ],
+      "r": 0.5,
+      "color": "$silver"
+    },
+    {
+      "arc": [
+        9.77,
+        61.12
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        9.77,
+        61.12
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "arc": [
+        29.19,
+        61.12
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        29.19,
+        61.12
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "text": "2",
+      "at": [
+        14.34,
+        24.11
+      ],
+      "cap": 2.3,
+      "length": 1.5,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "3",
+      "at": [
+        31.41,
+        24.11
+      ],
+      "cap": 2.3,
+      "length": 1.5,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "4",
+      "at": [
+        48.48,
+        24.11
+      ],
+      "cap": 2.3,
+      "length": 1.5,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "TAPS",
+      "at": [
+        45.48,
+        27.89
+      ],
+      "cap": 2.4,
+      "length": 7.6,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "LENGTH",
+      "at": [
+        9.77,
+        48.74
+      ],
+      "cap": 2.5,
+      "length": 11.8,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        29.45,
+        48.74
+      ],
+      "cap": 2.5,
+      "length": 8.4,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "FX",
+      "at": [
+        9.77,
+        71.94
+      ],
+      "cap": 2.5,
+      "length": 3.6,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "COLOR",
+      "at": [
+        29.19,
+        71.94
+      ],
+      "cap": 2.5,
+      "length": 10,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "VOL",
+      "at": [
+        44.45,
+        82.9
+      ],
+      "cap": 2.5,
+      "length": 5.8,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "shape": [
+        [
+          40.05,
+          33.9
+        ],
+        [
+          41.0,
+          33.9
+        ],
+        [
+          40.95,
+          75.2
+        ]
+      ],
+      "fill": "$silver",
+      "color": "$silver",
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          46.95,
+          33.9
+        ],
+        [
+          47.9,
+          33.9
+        ],
+        [
+          46.95,
+          75.2
+        ]
+      ],
+      "fill": "$silver",
+      "color": "$silver",
+      "radius": 0
+    },
+    {
+      "text": "-",
+      "at": [
+        7.17,
+        84.71
+      ],
+      "cap": 1.8,
+      "length": 1,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "+",
+      "at": [
+        11.99,
+        85.23
+      ],
+      "cap": 1.8,
+      "length": 1.5,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "-",
+      "at": [
+        26.72,
+        84.71
+      ],
+      "cap": 1.8,
+      "length": 1,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "+",
+      "at": [
+        31.54,
+        85.23
+      ],
+      "cap": 1.8,
+      "length": 1.5,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "FX",
+      "at": [
+        6.5,
+        90.1
+      ],
+      "cap": 2.0,
+      "length": 3,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        19.1,
+        90.1
+      ],
+      "cap": 2.0,
+      "length": 7.8,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "COLOR",
+      "at": [
+        31.6,
+        90.1
+      ],
+      "cap": 2.0,
+      "length": 8.4,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "VOL",
+      "at": [
+        44.3,
+        90.1
+      ],
+      "cap": 2.0,
+      "length": 4.8,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "LENGTH",
+      "at": [
+        6.5,
+        104.2
+      ],
+      "cap": 2.0,
+      "length": 9.6,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        19.1,
+        104.2
+      ],
+      "cap": 2.0,
+      "length": 7,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "TAPS",
+      "at": [
+        31.6,
+        104.2
+      ],
+      "cap": 2.0,
+      "length": 6,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "TAPS",
+      "at": [
+        44.3,
+        103.9
+      ],
+      "cap": 1.9,
+      "length": 6,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "groove",
+      "at": [
+        19.16,
+        7.82
+      ],
+      "cap": 2.8,
+      "length": 12.8,
+      "color": "$grey",
+      "weight": 700
+    },
+    {
+      "dot": [
+        9.65,
+        76.4
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        29.2,
+        76.4
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        9.65,
+        84.7
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        9.35,
+        86.05
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        9.05,
+        87.4
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        29.2,
+        84.7
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        29.45,
+        86.05
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        29.7,
+        87.3
+      ],
+      "r": 0.28,
+      "color": "$ink"
+    }
+  ]
+}

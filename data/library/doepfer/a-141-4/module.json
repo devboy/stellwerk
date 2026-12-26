@@ -1,0 +1,362 @@
+{
+  "id": "doepfer/a-141-4",
+  "manufacturer": "Doepfer",
+  "model": "A-141-4",
+  "aliases": [
+    "A-141-4 Quad Poly VCADSR"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Four voltage-controlled ADSR envelopes set by one common group of controls, made for polyphonic patches. Each voice has its own gate input and envelope output.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1414.htm",
+    "label": "Maker page, power: Strombedarf/Current: +70mA (+12V) / -60mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvAIn",
+      "label": "CVA",
+      "xMm": 5,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvDIn",
+      "label": "CVD",
+      "xMm": 15.4,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 110,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvSIn",
+      "label": "CVS",
+      "xMm": 25.5,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 180,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvRIn",
+      "label": "CVR",
+      "xMm": 35.6,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 250,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate1",
+      "label": "G1",
+      "xMm": 5,
+      "yMm": 95.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 90,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate2",
+      "label": "G2",
+      "xMm": 15.4,
+      "yMm": 95.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 140,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate3",
+      "label": "G3",
+      "xMm": 25.5,
+      "yMm": 95.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 190,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate4",
+      "label": "G4",
+      "xMm": 35.6,
+      "yMm": 95.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 240,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out1",
+      "xMm": 5,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out2",
+      "xMm": 15.4,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "Out3",
+      "xMm": 25.5,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 180,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out4",
+      "label": "Out4",
+      "xMm": 35.6,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 260,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "A",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10.2,
+      "yMm": 20.1
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.8,
+      "yMm": 20.1
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10.2,
+      "yMm": 37.9
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 30.8,
+      "yMm": 37.9
+    },
+    {
+      "id": "cvA",
+      "label": "CVA amount",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 8.4,
+      "color": "#161718",
+      "bodyColor": "#1c1d1f",
+      "grip": "knurled",
+      "flutes": 20,
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "skirt": {
+        "color": "#151617",
+        "knob": 0.9
+      },
+      "xMm": 10.1,
+      "yMm": 55.6,
+      "default": 0
+    },
+    {
+      "id": "cvD",
+      "label": "CVD amount",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 8.4,
+      "color": "#161718",
+      "bodyColor": "#1c1d1f",
+      "grip": "knurled",
+      "flutes": 20,
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "skirt": {
+        "color": "#151617",
+        "knob": 0.9
+      },
+      "xMm": 30.8,
+      "yMm": 55.6,
+      "default": 0
+    },
+    {
+      "id": "cvS",
+      "label": "CVS amount",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 8.4,
+      "color": "#161718",
+      "bodyColor": "#1c1d1f",
+      "grip": "knurled",
+      "flutes": 20,
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "skirt": {
+        "color": "#151617",
+        "knob": 0.9
+      },
+      "xMm": 10.1,
+      "yMm": 69.5,
+      "default": 0
+    },
+    {
+      "id": "cvR",
+      "label": "CVR amount",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 8.4,
+      "color": "#161718",
+      "bodyColor": "#1c1d1f",
+      "grip": "knurled",
+      "flutes": 20,
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "skirt": {
+        "color": "#151617",
+        "knob": 0.9
+      },
+      "xMm": 30.8,
+      "yMm": 69.5,
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1414.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

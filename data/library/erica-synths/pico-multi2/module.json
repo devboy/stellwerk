@@ -1,0 +1,118 @@
+{
+  "id": "erica-synths/pico-multi2",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Multi2",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Active buffered multiple with two inputs, so it copies one signal to five outputs or two signals to three and two outputs. The copies are accurate enough to drive several oscillators from one pitch source.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 14,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1259/file_id/308/",
+    "label": "Maker manual and product page: Power consumption +20mA, -14mA"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 7.6,
+      "yMm": 19.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outA1",
+      "label": "OUT A1",
+      "xMm": 7.6,
+      "yMm": 34.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "outA2",
+      "label": "OUT A2",
+      "xMm": 7.6,
+      "yMm": 49.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "outA3",
+      "label": "OUT A3",
+      "xMm": 7.6,
+      "yMm": 64.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 7.6,
+      "yMm": 80.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outB1",
+      "label": "OUT B1",
+      "xMm": 7.6,
+      "yMm": 95,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "outB2",
+      "label": "OUT B2",
+      "xMm": 7.6,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-multi2-462/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1259/file_id/308/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

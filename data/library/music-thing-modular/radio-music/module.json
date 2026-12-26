@@ -1,0 +1,142 @@
+{
+  "id": "music-thing-modular/radio-music",
+  "manufacturer": "Music Thing Modular",
+  "model": "Radio Music",
+  "aliases": ["Radio Music mk2"],
+  "variant": "black",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A sample player that behaves like a radio: it plays audio files from a microSD card, with knobs and CV for picking the station and the point where it starts. Good for found sound, loops and odd material in a patch.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://www.musicthing.co.uk/Radio-Music",
+    "label": "Maker page: 60mA +12V current draw, 85mA with Remote"
+  },
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ],
+  "ports": [
+    {
+      "id": "stationCv",
+      "label": "STATION",
+      "xMm": 5.33,
+      "yMm": 96.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "startCv",
+      "label": "START",
+      "xMm": 15.68,
+      "yMm": 96.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET",
+      "xMm": 5.33,
+      "yMm": 111.73,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.45,
+      "yMm": 111.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "station",
+      "label": "STATION (push for bank)",
+      "xMm": 10.05,
+      "yMm": 21.72,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "start",
+      "label": "START (tap for pitch)",
+      "xMm": 10.05,
+      "yMm": 50.52,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 13.2,
+      "yMm": 73.48,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#e9e6dc",
+      "bezel": "#b8b6ae"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://www.musicthing.co.uk/Radio-Music",
+      "label": "Maker page: 4 HP, 25 mm depth, current, black and aluminium panels"
+    },
+    {
+      "url": "https://www.musicthing.co.uk/Radio_Music_Reference/",
+      "label": "Maker reference guide: controls and jacks"
+    },
+    {
+      "url": "http://www.musicthing.co.uk/images/MTM_Radio_Music_Front.png",
+      "label": "Maker front picture: panel layout (black)"
+    },
+    {
+      "url": "https://www.thonk.co.uk/shop/radio-music-alu-kit",
+      "label": "Thonk, the dealer the maker links to: aluminium panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "aluminium",
+      "name": "Aluminium"
+    }
+  ],
+  "defaultVariant": "black"
+}

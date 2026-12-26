@@ -1,0 +1,162 @@
+{
+  "id": "behringer/904a",
+  "manufacturer": "Behringer",
+  "model": "904A Voltage Controlled Low Pass Filter",
+  "aliases": [
+    "904A"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A voltage-controlled low-pass ladder filter with three frequency ranges and a regeneration control that reaches self-oscillation. Three summed inputs move the cutoff, for filter sweeps or for using the filter as a sine source.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/8aae26d504a24366ac7b47cab1a64402/QSG_BE_0720-AAO_904A%20VOLTAGE%20CONTROLLED%20LOW%20PASS%20FILTER_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 65 mA (+12 V), 50 mA (-12 V)\""
+  },
+  "ports": [
+    {
+      "id": "sigIn",
+      "label": "SIG IN",
+      "xMm": 7.29,
+      "yMm": 101.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sigOut",
+      "label": "SIG OUT",
+      "xMm": 33.3,
+      "yMm": 101.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "controlIn1",
+      "label": "CONTROL INPUT 1",
+      "xMm": 7.29,
+      "yMm": 113.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "controlIn2",
+      "label": "CONTROL INPUT 2",
+      "xMm": 20.3,
+      "yMm": 113.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "controlIn3",
+      "label": "CONTROL INPUT 3",
+      "xMm": 33.3,
+      "yMm": 113.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fixedControlVoltage",
+      "label": "FIXED CONTROL VOLTAGE",
+      "xMm": 20.3,
+      "yMm": 28.08,
+      "kind": "knob",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "frequencyRange",
+      "label": "FREQUENCY RANGE",
+      "xMm": 20.21,
+      "yMm": 55.22,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "diameterMm": 16.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "ridge",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.9,
+      "skirt": {"color": "#2c2d31", "knob": 0.42},
+      "startDeg": -30,
+      "endDeg": 30
+    },
+    {
+      "id": "regeneration",
+      "label": "REGENERATION",
+      "xMm": 20.3,
+      "yMm": 82.26,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAO",
+      "label": "Behringer product page: width, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/8aae26d504a24366ac7b47cab1a64402/QSG_BE_0720-AAO_904A%20VOLTAGE%20CONTROLLED%20LOW%20PASS%20FILTER_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.0
+    },
+    {
+      "x": 7.64,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

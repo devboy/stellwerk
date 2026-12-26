@@ -1,0 +1,130 @@
+{
+  "id": "after-later-audio/mult",
+  "manufacturer": "After Later Audio",
+  "model": "Mult",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "A buffered multiple with two sections that each copy one signal to three outputs, with a lamp per section. The first input feeds the second when it is left empty, giving six copies of one signal.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/after-later-audio-mult",
+    "label": "Dealer's figures (SchneidersLaden specification table): 20 mA +12V / 20 mA -12V"
+  },
+  "screws": [
+    {
+      "x": 4.8,
+      "y": 3
+    },
+    {
+      "x": 4.8,
+      "y": 125.7
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 4.9,
+      "yMm": 29.67,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out11",
+      "label": "OUT 1.1",
+      "xMm": 4.9,
+      "yMm": 41.79,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out12",
+      "label": "OUT 1.2",
+      "xMm": 4.9,
+      "yMm": 53.43,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out13",
+      "label": "OUT 1.3",
+      "xMm": 4.9,
+      "yMm": 65.56,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 4.9,
+      "yMm": 77.28,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out21",
+      "label": "OUT 2.1",
+      "xMm": 4.9,
+      "yMm": 89.33,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out22",
+      "label": "OUT 2.2",
+      "xMm": 4.9,
+      "yMm": 100.96,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out23",
+      "label": "OUT 2.3",
+      "xMm": 4.9,
+      "yMm": 112.93,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://schneidersladen.de/en/after-later-audio-mult",
+      "label": "Dealer SchneidersLaden: its own specification figures (2 HP, 29 mm depth, 20 mA on +12 V and -12 V), the maker's description of the routing, product photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

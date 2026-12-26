@@ -1,0 +1,231 @@
+{
+  "id": "doepfer/a-149-1",
+  "manufacturer": "Doepfer",
+  "model": "A-149-1",
+  "aliases": [
+    "A-149-1 RCV",
+    "A-149-1 Quantized/Stored Random Voltages"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 60,
+  "description": "Two random voltage sources after a classic West Coast design: one steps through a chosen number of levels, the other draws voltages with an adjustable spread. Each takes its own clock.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1491.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvN",
+      "label": "CV N In",
+      "xMm": 6.7,
+      "yMm": 33.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "clkN",
+      "label": "Clk In N",
+      "xMm": 6.7,
+      "yMm": 53.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "nPlus1",
+      "label": "n+1 Out",
+      "xMm": 47.7,
+      "yMm": 33.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "twoN",
+      "label": "2^n Out",
+      "xMm": 47.7,
+      "yMm": 53.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvD",
+      "label": "CV D In",
+      "xMm": 6.5,
+      "yMm": 84.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "clkD",
+      "label": "Clk In D",
+      "xMm": 6.5,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "flat",
+      "label": "SRV Out 1",
+      "xMm": 47.7,
+      "yMm": 84.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bell",
+      "label": "SRV Out 2",
+      "xMm": 47.7,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvNAmount",
+      "label": "CV N",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27,
+      "yMm": 33.1
+    },
+    {
+      "id": "manN",
+      "label": "Man N",
+      "kind": "knob",
+      "min": 1,
+      "max": 6,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27,
+      "yMm": 53.7
+    },
+    {
+      "id": "cvDAmount",
+      "label": "CV D",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27,
+      "yMm": 84.3
+    },
+    {
+      "id": "manD",
+      "label": "Man D",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27,
+      "yMm": 104.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1491.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a1491_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

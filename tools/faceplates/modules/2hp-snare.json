@@ -1,0 +1,140 @@
+{
+ "variants": {
+  "2hp/snare/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/snare/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Snare",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Snare",
+  "at": [
+   5.1,
+   8.3
+  ],
+  "cap": 3.1,
+  "length": 9.2,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   7.1,
+   122.6
+  ],
+  "cap": 2.2,
+  "length": 4.7
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    21.9
+   ],
+   "cap": 2.3,
+   "length": 5.3
+  },
+  {
+   "text": "SNAP",
+   "at": [
+    5.1,
+    50.8
+   ],
+   "cap": 2.3,
+   "length": 6.4
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    5.1,
+    78.4
+   ],
+   "cap": 2.3,
+   "length": 7.9
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    5.1,
+    90.9
+   ],
+   "cap": 2.3,
+   "length": 7.6
+  },
+  {
+   "text": "PITCH",
+   "at": [
+    5.1,
+    103.3
+   ],
+   "cap": 2.3,
+   "length": 7
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    119.5
+   ],
+   "cap": 2.2,
+   "length": 5.1
+  },
+  {
+   "line": [
+    [
+     5.1,
+     32.1
+    ],
+    [
+     5.1,
+     39.9
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     60.9
+    ],
+    [
+     5.1,
+     68.5
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 106.4,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

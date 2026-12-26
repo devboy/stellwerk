@@ -1,0 +1,151 @@
+{
+  "id": "befaco/dual-atenuverter",
+  "manufacturer": "Befaco",
+  "model": "Dual Atenuverter",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Two channels that attenuate or invert a signal and add a DC offset, each with a two-colour level light. The first input is passed on to the second, and with nothing patched a channel gives a manual voltage.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/dual-atenuverter/",
+    "label": "Befaco product page: Current needs: +12V: 21mA, -12V: 10mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.75,
+      "yMm": 56.09,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 18.89,
+      "yMm": 56.09,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.75,
+      "yMm": 112.54,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 18.89,
+      "yMm": 112.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "atten1",
+      "label": "ATENUVERTER 1",
+      "xMm": 12.76,
+      "yMm": 17.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "offset1",
+      "label": "OFFSET 1",
+      "xMm": 12.76,
+      "yMm": 36.68,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "atten2",
+      "label": "ATENUVERTER 2",
+      "xMm": 12.76,
+      "yMm": 74.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "offset2",
+      "label": "OFFSET 2",
+      "xMm": 12.76,
+      "yMm": 94.44,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.98
+    },
+    {
+      "x": 7.7,
+      "y": 125.64
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/dual-atenuverter/",
+      "label": "Befaco product page: 5 HP, depth, current, controls, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Dual_Attenuverter/Dual_Attenuverter_V2_Assembly_Manual.pdf",
+      "label": "Befaco V2 assembly manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

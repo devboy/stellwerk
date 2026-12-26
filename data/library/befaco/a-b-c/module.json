@@ -1,0 +1,284 @@
+{
+  "id": "befaco/a-b-c",
+  "manufacturer": "Befaco",
+  "model": "A*B+C",
+  "aliases": ["AxB+C"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two channels that each multiply two signals and add a third, with switchable gain on the B and C inputs. It serves as a VCA, ring modulator, attenuverter, offset source or small mixer.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/axbc/",
+    "label": "Befaco product page: Current Draw: +12V: 50mA, -12V: 50mA +5v : 0mA"
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "label": "A1",
+      "xMm": 5.19,
+      "yMm": 84.36,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "bIn1",
+      "label": "B1",
+      "xMm": 15.3,
+      "yMm": 84.36,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cIn1",
+      "label": "C1",
+      "xMm": 25.29,
+      "yMm": 84.36,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "a2",
+      "label": "A2",
+      "xMm": 5.19,
+      "yMm": 98.16,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "bIn2",
+      "label": "B2",
+      "xMm": 15.3,
+      "yMm": 98.16,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cIn2",
+      "label": "C2",
+      "xMm": 25.29,
+      "yMm": 98.16,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.24,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT2 (MIX)",
+      "xMm": 25.17,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "b1",
+      "label": "B1",
+      "xMm": 19.58,
+      "yMm": 15.11,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "c1",
+      "label": "C1",
+      "xMm": 10.06,
+      "yMm": 31.77,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.0,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "gainB1",
+      "label": "B1 GAIN",
+      "xMm": 7.15,
+      "yMm": 15.35,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "color": "#ecebe4",
+      "travelMm": 7.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 3.0
+    },
+    {
+      "id": "gainC1",
+      "label": "C1 GAIN",
+      "xMm": 22.38,
+      "yMm": 31.89,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "color": "#ecebe4",
+      "travelMm": 7.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 3.0
+    },
+    {
+      "id": "b2",
+      "label": "B2",
+      "xMm": 19.58,
+      "yMm": 49.14,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "c2",
+      "label": "C2",
+      "xMm": 10.06,
+      "yMm": 66.03,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.0,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "gainB2",
+      "label": "B2 GAIN",
+      "xMm": 7.15,
+      "yMm": 48.54,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "color": "#ecebe4",
+      "travelMm": 7.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 3.0
+    },
+    {
+      "id": "gainC2",
+      "label": "C2 GAIN",
+      "xMm": 22.38,
+      "yMm": 67.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "color": "#ecebe4",
+      "travelMm": 7.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 3.0
+    },
+    {
+      "id": "mode",
+      "label": "MULT / MIX",
+      "xMm": 5.13,
+      "yMm": 113.98,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "MIX",
+        "MULT"
+      ],
+      "default": "MULT",
+      "color": "#232326",
+      "travelMm": 6.3,
+      "capWidthMm": 2.6,
+      "capLengthMm": 3.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.15,
+      "y": 2.38
+    },
+    {
+      "x": 7.15,
+      "y": 125.64
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/axbc/",
+      "label": "Befaco product page: 6 HP, depth, current, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/AB+C/A_B+C_V4_User_Manual.pdf",
+      "label": "Befaco V4 user manual: controls, jacks, gain and mode switches"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

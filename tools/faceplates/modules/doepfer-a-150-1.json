@@ -1,0 +1,181 @@
+{
+ "variants": {
+  "doepfer/a-150-1/silver": {
+   "panel": "#e2e3e5",
+   "ink": "#1a1b1d",
+   "finish": "brushed",
+   "led": "#c4201a"
+  },
+  "doepfer/a-150-1/vintage": {
+   "panel": "#17181a",
+   "ink": "#f2f2ef",
+   "finish": "brushed",
+   "led": "#c4201a"
+  }
+ },
+ "maker": "Doepfer",
+ "screwStyle": "hole",
+ "name": "A150",
+ "title": {
+  "at": [
+   19.8,
+   2.6
+  ],
+  "cap": 3,
+  "length": 8.6,
+  "weight": 500,
+  "align": "end"
+ },
+ "sign": {
+  "at": [
+   10.2,
+   120.8
+  ],
+  "cap": 2.5,
+  "length": 15
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "DUAL VCS",
+   "at": [
+    10.2,
+    7.9
+   ],
+   "cap": 2.6,
+   "weight": 450,
+   "length": 15.6
+  },
+  {
+   "line": [
+    [
+     0,
+     64.2
+    ],
+    [
+     20.32,
+     64.2
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "text": "CV",
+   "at": [
+    3.1,
+    16.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "I/O1",
+   "at": [
+    4.2,
+    34.2
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 5.6
+  },
+  {
+   "text": "I/O2",
+   "at": [
+    4.2,
+    47.6
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 5.6
+  },
+  {
+   "text": "O/I",
+   "at": [
+    3.6,
+    57.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "CV",
+   "at": [
+    3.1,
+    71.6
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "I/O1",
+   "at": [
+    4.2,
+    89.4
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 5.6
+  },
+  {
+   "text": "I/O2",
+   "at": [
+    4.2,
+    102.2
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 5.6
+  },
+  {
+   "text": "O/I",
+   "at": [
+    3.6,
+    112
+   ],
+   "cap": 2.3,
+   "weight": 450
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 3.2,
+   "y": 29.5,
+   "d": 3,
+   "color": "$led",
+   "lit": true
+  },
+  {
+   "x": 3.2,
+   "y": 43.5,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.2,
+   "y": 84.69999999999999,
+   "d": 3,
+   "color": "$led",
+   "lit": true
+  },
+  {
+   "x": 3.2,
+   "y": 98.1,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  }
+ ]
+}

@@ -28,8 +28,8 @@
       "direction": "in",
       "signal": "MIDI",
       "diameterMm": 16,
-      "socket": "din",
-      "color": "#151618",
+      "socket": "din-ring",
+      "color": "#17181a",
       "turnDeg": 180
     },
     {

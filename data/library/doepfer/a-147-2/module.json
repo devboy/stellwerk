@@ -1,0 +1,385 @@
+{
+  "id": "doepfer/a-147-2",
+  "manufacturer": "Doepfer",
+  "model": "A-147-2",
+  "aliases": [
+    "A-147-2 VCDLFO",
+    "A-147-2 Voltage Controlled Delayed Low Frequency Oscillator"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Voltage-controlled low frequency oscillator with a delay envelope and a built-in amplifier for bringing modulation in late. The amplifier can also work as a polarizer or ring modulator.",
+  "does": [
+    "modulation",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1472.htm",
+    "label": "Maker page, power: Strombedarf/Current: +60mA (+12V) / -40mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "lfoReset",
+      "label": "LFO Reset",
+      "xMm": 7,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lfoCv",
+      "label": "LFO CV",
+      "xMm": 6.8,
+      "yMm": 44.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "delayCv",
+      "label": "Del. CV",
+      "xMm": 7.2,
+      "yMm": 67.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 7,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri",
+      "label": "Triangle",
+      "xMm": 20.2,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcaIn",
+      "label": "VCA In",
+      "xMm": 33.5,
+      "yMm": 83.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "xMm": 7,
+      "yMm": 96.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw",
+      "label": "Saw",
+      "xMm": 20.2,
+      "yMm": 96.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcaOut",
+      "label": "VCA Out",
+      "xMm": 33.5,
+      "yMm": 96.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "delayReset",
+      "label": "Delay Reset",
+      "xMm": 7,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "delayOut",
+      "label": "Delay Out",
+      "xMm": 20.2,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 33.5,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "Frequ.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 23.6
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 44.1
+    },
+    {
+      "id": "delay",
+      "label": "Delay",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 64.6
+    },
+    {
+      "id": "cvMode",
+      "label": "CV Mode",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "At",
+        "Pol"
+      ],
+      "default": "At",
+      "xMm": 7.2,
+      "yMm": 32,
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "vcaMode",
+      "label": "VCA Mode",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "At",
+        "Pol"
+      ],
+      "default": "At",
+      "xMm": 7.2,
+      "yMm": 56,
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1472.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "freq": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "cvAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "delay": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    },
+    {
+      "id": "se",
+      "name": "Special Edition",
+      "controls": {
+        "freq": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "line",
+          "faceShare": 0.7,
+          "color": "#1c1d1f",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.85
+          }
+        },
+        "cvAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "line",
+          "faceShare": 0.7,
+          "color": "#1c1d1f",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.85
+          }
+        },
+        "delay": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "line",
+          "faceShare": 0.7,
+          "color": "#1c1d1f",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.85
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

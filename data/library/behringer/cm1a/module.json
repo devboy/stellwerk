@@ -1,0 +1,124 @@
+{
+  "id": "behringer/cm1a",
+  "manufacturer": "Behringer",
+  "model": "CM1A",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A MIDI to control voltage interface with USB and DIN MIDI inputs that plays notes on two pairs of CV and trigger outputs. It lets a keyboard or computer play the rest of a modular system, with voltage or switch triggers.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/55799bd336ec45d7ab799b8b677867af/QSG_BE_0720-ABN_CM1A_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 70 mA (+12 V), 10 mA (-12 V)\""
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 15.31,
+      "yMm": 45.34,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 15.6,
+      "socket": "din-ring"
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI THRU",
+      "xMm": 15.31,
+      "yMm": 69.36,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 15.6,
+      "socket": "din-ring"
+    },
+    {
+      "id": "cv1",
+      "label": "CV (upper)",
+      "xMm": 9.01,
+      "yMm": 88.7,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG (upper)",
+      "xMm": 21.62,
+      "yMm": 88.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv2",
+      "label": "CV (lower)",
+      "xMm": 9.01,
+      "yMm": 113.32,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG (lower)",
+      "xMm": 21.62,
+      "yMm": 113.32,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "trigMode",
+      "label": "TRIG MODE",
+      "xMm": 21.62,
+      "yMm": 101.23,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "V-TRIG",
+        "BOTH",
+        "S-TRIG"
+      ],
+      "default": "BOTH",
+      "diameterMm": 6.4, "nut": "round",
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABN",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/55799bd336ec45d7ab799b8b677867af/QSG_BE_0720-ABN_CM1A_WW.pdf",
+      "label": "Behringer quick start guide: jacks, switch, modes, specifications"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.71,
+      "y": 3.0
+    },
+    {
+      "x": 7.71,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

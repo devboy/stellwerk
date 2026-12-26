@@ -9,6 +9,7 @@ const ROUND: ReadonlySet<Shape> = new Set([
   'smoothNut',
   'hexNut',
   'jackCollar',
+  'hoop',
   'screw',
   'collar',
   'button',
@@ -19,6 +20,7 @@ const ROUND: ReadonlySet<Shape> = new Set([
   'knobScalloped',
   'knobNotched',
   'knobKeyed',
+  'knobLobed',
   'knobFaceted',
   // The foot under a knob.
   'capInsert',

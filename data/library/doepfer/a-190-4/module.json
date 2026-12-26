@@ -1,0 +1,210 @@
+{
+  "id": "doepfer/a-190-4",
+  "manufacturer": "Doepfer",
+  "model": "A-190-4",
+  "aliases": [
+    "A-190-4 USB/Midi to CV/Gate/Sync Interface"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Interface from USB or MIDI to two control voltages, gate, clock and reset, set up through a display and four keys. A MIDI Thru socket passes the data on.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1904.htm",
+    "label": "Maker page, power: Strombedarf/Current: +200mA (+12V) / -40mA (-12V) (the page says the current varies)"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 5.8,
+      "yMm": 72,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 5.8,
+      "yMm": 84.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 5.8,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 5.8,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 18.8,
+      "yMm": 110.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "midiIn",
+      "label": "Midi In",
+      "xMm": 37.7,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "turnDeg": 0,
+      "socket": "din-ring",
+      "color": "#26272a"
+    },
+    {
+      "id": "midiThru",
+      "label": "Midi Thru",
+      "xMm": 37.7,
+      "yMm": 109.7,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "turnDeg": 0,
+      "socket": "din-ring",
+      "color": "#26272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "minus",
+      "label": "Less",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.3,
+      "yMm": 55.9,
+      "diameterMm": 7,
+      "keycap": {
+        "widthMm": 6.6,
+        "heightMm": 12,
+        "oval": true
+      },
+      "color": "#1d1e20"
+    },
+    {
+      "id": "plus",
+      "label": "More",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.8,
+      "yMm": 55.9,
+      "diameterMm": 7,
+      "keycap": {
+        "widthMm": 6.6,
+        "heightMm": 12,
+        "oval": true
+      },
+      "color": "#1d1e20"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 31.4,
+      "yMm": 55.9,
+      "diameterMm": 7,
+      "keycap": {
+        "widthMm": 6.6,
+        "heightMm": 12,
+        "oval": true
+      },
+      "color": "#1d1e20"
+    },
+    {
+      "id": "enter",
+      "label": "Enter",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 44.2,
+      "yMm": 55.9,
+      "diameterMm": 7,
+      "keycap": {
+        "widthMm": 6.6,
+        "heightMm": 12,
+        "oval": true
+      },
+      "color": "#1d1e20"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1904.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A190_4_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 6.3,
+      "y": 14.6,
+      "width": 38,
+      "height": 18,
+      "color": "#4a0a0c"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 46.7,
+      "y": 100.2,
+      "diameterMm": 5.5
+    }
+  ]
+}

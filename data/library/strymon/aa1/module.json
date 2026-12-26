@@ -1,0 +1,115 @@
+{
+  "id": "strymon/aa1",
+  "manufacturer": "Strymon",
+  "model": "AA.1",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A small interface between guitar-level gear and a modular system: it boosts a quarter-inch stereo input to modular level and brings a second stereo pair down to pedal level. Useful for patching instruments and effect pedals in and out of a rack.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.strymon.net/product/aa1/",
+    "label": "Strymon product page, power: +12V rail 10mA max, -12V rail 10mA max, +5V rail 0mA"
+  },
+  "ports": [
+    {
+      "id": "stereoIn",
+      "label": "STEREO IN",
+      "xMm": 12.7,
+      "yMm": 19.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 13,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "outUpL",
+      "label": "OUT L +18 dB",
+      "xMm": 7.2,
+      "yMm": 35.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "outUpR",
+      "label": "OUT R +18 dB",
+      "xMm": 7.2,
+      "yMm": 47.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "inL",
+      "label": "IN L -18 dB",
+      "xMm": 7.2,
+      "yMm": 60,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "inR",
+      "label": "IN R -18 dB",
+      "xMm": 7.2,
+      "yMm": 72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3
+    },
+    {
+      "id": "outDownL",
+      "label": "OUT L -18 dB",
+      "xMm": 12.9,
+      "yMm": 88.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 13,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "outDownR",
+      "label": "OUT R -18 dB",
+      "xMm": 12.9,
+      "yMm": 108.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 13,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 48
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.strymon.net/product/aa1/",
+      "label": "Strymon product page: HP, depth, current, jacks and their levels, panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

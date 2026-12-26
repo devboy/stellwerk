@@ -1,0 +1,771 @@
+{
+  "id": "befaco/hexpander",
+  "manufacturer": "Befaco",
+  "model": "Hexpander",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Expander for the Hexmix mixer with three stereo aux sends and returns, pre-fader listening, an output for every channel, balanced master outputs and a headphone amplifier. It sits above the Hexmix to make a tall mixing desk.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 137,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://befaco.org/docs/Hexpander/Hex_Mix_System_User_Manual.pdf",
+    "label": "Larger figure of each rail: manual +12V: 137mA (page 90), product page -12V: 85mA (manual 64)"
+  },
+  "ports": [
+    {
+      "id": "return1L",
+      "label": "RETURN 1 L",
+      "xMm": 6.63,
+      "yMm": 14.28,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "return1R",
+      "label": "RETURN 1 R",
+      "xMm": 6.63,
+      "yMm": 25.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "return2L",
+      "label": "RETURN 2 L",
+      "xMm": 6.63,
+      "yMm": 51.99,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "return2R",
+      "label": "RETURN 2 R",
+      "xMm": 6.63,
+      "yMm": 62.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "return3L",
+      "label": "RETURN 3 L",
+      "xMm": 6.63,
+      "yMm": 89.71,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "return3R",
+      "label": "RETURN 3 R",
+      "xMm": 6.63,
+      "yMm": 100.66,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "direct1",
+      "label": "DIRECT OUT 1",
+      "xMm": 22.87,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "direct2",
+      "label": "DIRECT OUT 2",
+      "xMm": 39.41,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "direct3",
+      "label": "DIRECT OUT 3",
+      "xMm": 56.37,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "direct4",
+      "label": "DIRECT OUT 4",
+      "xMm": 73.5,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "direct5",
+      "label": "DIRECT OUT 5",
+      "xMm": 90.22,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "direct6",
+      "label": "DIRECT OUT 6",
+      "xMm": 107.05,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "aux1Pre",
+      "label": "AUX 1 PRE",
+      "xMm": 22.34,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "aux1Post",
+      "label": "AUX 1 POST",
+      "xMm": 39.41,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "aux2Pre",
+      "label": "AUX 2 PRE",
+      "xMm": 56.19,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "aux2Post",
+      "label": "AUX 2 POST",
+      "xMm": 73.38,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "aux3Pre",
+      "label": "AUX 3 PRE",
+      "xMm": 90.04,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "aux3Post",
+      "label": "AUX 3 POST",
+      "xMm": 106.99,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 128.17,
+      "yMm": 16.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 128.47,
+      "yMm": 32.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    },
+    {
+      "id": "phones",
+      "label": "Headphones",
+      "xMm": 128.17,
+      "yMm": 47.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "nut": "hex",
+      "turnDeg": 30,
+      "socket": "6.35"
+    }
+  ],
+  "controls": [
+    {
+      "id": "returnLevel1",
+      "label": "RETURN 1 H/L",
+      "xMm": 6.75,
+      "yMm": 35.69,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "L",
+        "H"
+      ],
+      "default": "H",
+      "diameterMm": 7
+    },
+    {
+      "id": "returnLevel2",
+      "label": "RETURN 2 H/L",
+      "xMm": 6.75,
+      "yMm": 73.41,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "L",
+        "H"
+      ],
+      "default": "H",
+      "diameterMm": 7
+    },
+    {
+      "id": "returnLevel3",
+      "label": "RETURN 3 H/L",
+      "xMm": 6.75,
+      "yMm": 111.01,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "L",
+        "H"
+      ],
+      "default": "H",
+      "diameterMm": 7
+    },
+    {
+      "id": "aux1Level",
+      "label": "AUX 1",
+      "xMm": 30.79,
+      "yMm": 43.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "aux2Level",
+      "label": "AUX 2",
+      "xMm": 64.4,
+      "yMm": 43.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "aux3Level",
+      "label": "AUX 3",
+      "xMm": 98.37,
+      "yMm": 43.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send1Ch1",
+      "label": "AUX SEND 1 CH 1",
+      "xMm": 22.87,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send1Ch2",
+      "label": "AUX SEND 1 CH 2",
+      "xMm": 39.41,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send1Ch3",
+      "label": "AUX SEND 1 CH 3",
+      "xMm": 56.37,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send1Ch4",
+      "label": "AUX SEND 1 CH 4",
+      "xMm": 73.08,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send1Ch5",
+      "label": "AUX SEND 1 CH 5",
+      "xMm": 90.22,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send1Ch6",
+      "label": "AUX SEND 1 CH 6",
+      "xMm": 107.05,
+      "yMm": 57.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c9cbce",
+      "bodyColor": "#c9cbce",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "send2Ch1",
+      "label": "AUX SEND 2 CH 1",
+      "xMm": 22.87,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send2Ch2",
+      "label": "AUX SEND 2 CH 2",
+      "xMm": 39.41,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send2Ch3",
+      "label": "AUX SEND 2 CH 3",
+      "xMm": 56.37,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send2Ch4",
+      "label": "AUX SEND 2 CH 4",
+      "xMm": 73.08,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send2Ch5",
+      "label": "AUX SEND 2 CH 5",
+      "xMm": 90.22,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send2Ch6",
+      "label": "AUX SEND 2 CH 6",
+      "xMm": 107.05,
+      "yMm": 76.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch1",
+      "label": "AUX SEND 3 CH 1",
+      "xMm": 22.87,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch2",
+      "label": "AUX SEND 3 CH 2",
+      "xMm": 39.41,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch3",
+      "label": "AUX SEND 3 CH 3",
+      "xMm": 56.37,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch4",
+      "label": "AUX SEND 3 CH 4",
+      "xMm": 73.08,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch5",
+      "label": "AUX SEND 3 CH 5",
+      "xMm": 90.22,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "send3Ch6",
+      "label": "AUX SEND 3 CH 6",
+      "xMm": 107.05,
+      "yMm": 95.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1c1c1f",
+      "bodyColor": "#1c1c1f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "pfl1",
+      "label": "PFL 1",
+      "xMm": 22.34,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pfl2",
+      "label": "PFL 2",
+      "xMm": 39.17,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pfl3",
+      "label": "PFL 3",
+      "xMm": 56.07,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pfl4",
+      "label": "PFL 4",
+      "xMm": 72.79,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pfl5",
+      "label": "PFL 5",
+      "xMm": 89.44,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pfl6",
+      "label": "PFL 6",
+      "xMm": 106.58,
+      "yMm": 113.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "pflOut",
+      "label": "PFL / OUT",
+      "xMm": 127.81,
+      "yMm": 95.66,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#e9e9e5",
+      "bodyColor": "#e9e9e5",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphones level",
+      "xMm": 127.81,
+      "yMm": 113.75,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.97
+    },
+    {
+      "x": 135.73,
+      "y": 3.21
+    },
+    {
+      "x": 7.94,
+      "y": 125.29
+    },
+    {
+      "x": 135.37,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/hexpander/",
+      "label": "Befaco product page: 28 HP, depth 30 mm, current 90/85 mA, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Hexpander/Hex_Mix_System_User_Manual.pdf",
+      "label": "Befaco Hexmix system manual: controls, jacks, current 137/64 mA, depth 27 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

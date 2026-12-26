@@ -1,0 +1,323 @@
+{
+  "id": "make-noise/bruxa",
+  "manufacturer": "Make Noise",
+  "model": "Bruxa",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 48,
+  "description": "A dirty, short-memory delay and filter experiment with control over its time, decay, filtering and absorption, fed back through its own control voltage outputs. It turns sounds into echoes, resonances, noise and unstable textures.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 90,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/bruxa/",
+    "label": "Maker product page and manual, power: 140mA @+12V, 90mA @-12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "Signal In",
+      "xMm": 6.9,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "blendCv",
+      "label": "Blend CV In",
+      "xMm": 46.7,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out",
+      "label": "Result Out",
+      "xMm": 84.4,
+      "yMm": 15.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 60
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay CV In",
+      "xMm": 84.4,
+      "yMm": 33.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 46
+    },
+    {
+      "id": "timeMod",
+      "label": "Time Mod In",
+      "xMm": 7.15,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "timeUnity",
+      "label": "Time Unity CV In",
+      "xMm": 20.3,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "timeCv",
+      "label": "Time CV In",
+      "xMm": 33.2,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "filterCv",
+      "label": "Filter CV In",
+      "xMm": 50.85,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "cvOut",
+      "label": "CV Out",
+      "xMm": 65.8,
+      "yMm": 100.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "interference",
+      "label": "Interference CV Out",
+      "xMm": 65.8,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 12
+    },
+    {
+      "id": "absorbCv",
+      "label": "Absorb CV In",
+      "xMm": 80.8,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "inLevel",
+      "label": "Input Level",
+      "xMm": 27.7,
+      "yMm": 18.2,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 63.7,
+      "yMm": 18.2,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "xMm": 20.1,
+      "yMm": 45.7,
+      "kind": "knob",
+      "diameterMm": 19.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 81.3,
+      "yMm": 50.3,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "filter",
+      "label": "Filter",
+      "xMm": 50.85,
+      "yMm": 62.1,
+      "kind": "knob",
+      "diameterMm": 19.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "absorb",
+      "label": "Absorb",
+      "xMm": 81.6,
+      "yMm": 74.8,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "timeFine",
+      "label": "Time Fine",
+      "xMm": 19.9,
+      "yMm": 70,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2e2e34"
+    },
+    {
+      "id": "timeModAtt",
+      "label": "Time Mod Att.",
+      "xMm": 9.3,
+      "yMm": 96.1,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "timeCvAtt",
+      "label": "Time CV Att.",
+      "xMm": 30.5,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "filterAtt",
+      "label": "Filter CV Att.",
+      "xMm": 50.85,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "absorbAtt",
+      "label": "Absorb CV Att.",
+      "xMm": 80.8,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 84,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 84,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/bruxa/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/bruxa/bruxa-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

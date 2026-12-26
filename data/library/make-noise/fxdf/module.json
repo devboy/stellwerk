@@ -1,0 +1,134 @@
+{
+  "id": "make-noise/fxdf",
+  "manufacturer": "Make Noise",
+  "model": "FXDf",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "A fixed filter bank that splits a signal into six bands, each with its own output, from two inputs with gentler or sharper slopes. It is used to separate, emphasise and animate parts of a sound's spectrum, and pairs with a mixer or low pass gates.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 27,
+    "minus12Ma": 27,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/retired/retired-modules/fxdf/",
+    "label": "Maker product page, specifications: 27mA @ +12V, 27mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in6",
+      "label": "6dB In",
+      "xMm": 9.0,
+      "yMm": 16.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "in12",
+      "label": "12dB In",
+      "xMm": 9.0,
+      "yMm": 28.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "low",
+      "label": "Low Out",
+      "xMm": 9.0,
+      "yMm": 46.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "b198",
+      "label": "198 Hz Out",
+      "xMm": 9.0,
+      "yMm": 58.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "b373",
+      "label": "373 Hz Out",
+      "xMm": 9.0,
+      "yMm": 69.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "b692",
+      "label": "692 Hz Out",
+      "xMm": 9.0,
+      "yMm": 81.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "b1411",
+      "label": "1411 Hz Out",
+      "xMm": 9.0,
+      "yMm": 94.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "high",
+      "label": "High Out",
+      "xMm": 9.0,
+      "yMm": 105.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 53
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/fxdf/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/fxdf/fxdf-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

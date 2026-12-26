@@ -1,0 +1,131 @@
+{
+  "id": "intellijel/or",
+  "manufacturer": "Intellijel",
+  "model": "OR",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 18,
+  "description": "Passive OR combiner with two sections of three inputs and one output each. It merges gates or triggers from several sources, and with the upper output unpatched it becomes one six-input OR.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "upperIn1",
+      "label": "UPPER IN 1",
+      "xMm": 5.08,
+      "yMm": 21.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "upperIn2",
+      "label": "UPPER IN 2",
+      "xMm": 5.08,
+      "yMm": 33.85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "upperIn3",
+      "label": "UPPER IN 3",
+      "xMm": 5.08,
+      "yMm": 45.55,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "upperOut",
+      "label": "UPPER OUT",
+      "xMm": 5.08,
+      "yMm": 58.15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "lowerIn1",
+      "label": "LOWER IN 1",
+      "xMm": 5.08,
+      "yMm": 71.15,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "lowerIn2",
+      "label": "LOWER IN 2",
+      "xMm": 5.08,
+      "yMm": 83.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "lowerIn3",
+      "label": "LOWER IN 3",
+      "xMm": 5.08,
+      "yMm": 96.0,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "lowerOut",
+      "label": "LOWER OUT",
+      "xMm": 5.08,
+      "yMm": 108.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/or/",
+      "label": "Maker product page: width, depth, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/or_manual_2018.03.28.pdf",
+      "label": "Maker manual: passive, two 3-in OR sections, the normal from upper to lower, 2 HP, 18 mm, no current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2014/02/OR-v2.png",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwStyle": "hole",
+  "screws": [
+    {
+      "x": 2.55,
+      "y": 2.8
+    },
+    {
+      "x": 2.55,
+      "y": 125.5
+    }
+  ]
+}

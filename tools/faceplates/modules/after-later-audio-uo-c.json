@@ -1,0 +1,332 @@
+{
+  "variants": {
+    "after-later-audio/uo-c": {
+      "panel": "#0d0d10",
+      "ink": "#f2f1ec",
+      "gold": "#e5cf95",
+      "dark": "#0d0d10",
+      "finish": "satin"
+    }
+  },
+  "name": "ORNAMENT & CRIME",
+  "title": {
+    "at": [
+      20.3,
+      8.2
+    ],
+    "cap": 2.7,
+    "length": 34.6,
+    "color": "$gold",
+    "weight": 800
+  },
+  "sign": {
+    "text": "",
+    "at": [
+      20.3,
+      122.6
+    ]
+  },
+  "maker": "",
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "up",
+        "down",
+        "encoder*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        3.4000000000000004,
+        0.8000000000000003,
+        7.6,
+        4.6
+      ],
+      "radius": 2.3,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        29.8,
+        0.8000000000000003,
+        7.6,
+        4.6
+      ],
+      "radius": 2.3,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        3.4000000000000004,
+        123.2,
+        7.6,
+        4.6
+      ],
+      "radius": 2.3,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        29.8,
+        123.2,
+        7.6,
+        4.6
+      ],
+      "radius": 2.3,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        1.28,
+        107.77,
+        8.76,
+        12.04
+      ],
+      "fill": "$gold",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        1.88,
+        116.2,
+        7.56,
+        3.2
+      ],
+      "fill": "$dark",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "box": [
+        10.86,
+        107.77,
+        8.77,
+        12.04
+      ],
+      "fill": "$gold",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        11.46,
+        116.2,
+        7.57,
+        3.2
+      ],
+      "fill": "$dark",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "box": [
+        20.29,
+        107.77,
+        8.77,
+        12.04
+      ],
+      "fill": "$gold",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        20.89,
+        116.2,
+        7.57,
+        3.2
+      ],
+      "fill": "$dark",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "box": [
+        29.96,
+        107.77,
+        8.77,
+        12.04
+      ],
+      "fill": "$gold",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        30.56,
+        116.2,
+        7.57,
+        3.2
+      ],
+      "fill": "$dark",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "shape": [
+        [
+          7.000000000000001,
+          40.440000000000005
+        ],
+        [
+          9.8,
+          37.940000000000005
+        ],
+        [
+          12.600000000000001,
+          40.440000000000005
+        ]
+      ],
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "shape": [
+        [
+          27.73,
+          37.940000000000005
+        ],
+        [
+          30.53,
+          40.440000000000005
+        ],
+        [
+          33.33,
+          37.940000000000005
+        ]
+      ],
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "text": "TRIG1",
+      "at": [
+        5.95,
+        93
+      ],
+      "cap": 1.9,
+      "length": 6.8,
+      "weight": 800
+    },
+    {
+      "text": "CV1",
+      "at": [
+        5.95,
+        105.7
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 800
+    },
+    {
+      "text": "OUT A",
+      "at": [
+        5.95,
+        118.2
+      ],
+      "cap": 1.6,
+      "length": 6.4,
+      "weight": 800
+    },
+    {
+      "text": "TRIG2",
+      "at": [
+        15.21,
+        93
+      ],
+      "cap": 1.9,
+      "length": 6.8,
+      "weight": 800
+    },
+    {
+      "text": "CV2",
+      "at": [
+        15.21,
+        105.7
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 800
+    },
+    {
+      "text": "OUT B",
+      "at": [
+        15.21,
+        118.2
+      ],
+      "cap": 1.6,
+      "length": 6.4,
+      "weight": 800
+    },
+    {
+      "text": "TRIG3",
+      "at": [
+        25.04,
+        93
+      ],
+      "cap": 1.9,
+      "length": 6.8,
+      "weight": 800
+    },
+    {
+      "text": "CV3",
+      "at": [
+        25.04,
+        105.7
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 800
+    },
+    {
+      "text": "OUT C",
+      "at": [
+        25.04,
+        118.2
+      ],
+      "cap": 1.6,
+      "length": 6.4,
+      "weight": 800
+    },
+    {
+      "text": "TRIG4",
+      "at": [
+        34.22,
+        93
+      ],
+      "cap": 1.9,
+      "length": 6.8,
+      "weight": 800
+    },
+    {
+      "text": "CV4",
+      "at": [
+        34.22,
+        105.7
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 800
+    },
+    {
+      "text": "OUT D",
+      "at": [
+        34.22,
+        118.2
+      ],
+      "cap": 1.6,
+      "length": 6.4,
+      "weight": 800
+    }
+  ]
+}

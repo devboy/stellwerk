@@ -1,0 +1,118 @@
+{
+ "variants": {
+  "erica-synths/pico-multi2": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "MULTI",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 10.4,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "IN A",
+   "at": [
+    7.6,
+    26.1
+   ],
+   "cap": 1.8,
+   "length": 5.6
+  },
+  {
+   "text": "OUT A1",
+   "at": [
+    7.6,
+    41.9
+   ],
+   "cap": 1.8,
+   "length": 9
+  },
+  {
+   "text": "OUT A2",
+   "at": [
+    7.6,
+    56.9
+   ],
+   "cap": 1.8,
+   "length": 9
+  },
+  {
+   "text": "OUT A3",
+   "at": [
+    7.6,
+    72
+   ],
+   "cap": 1.8,
+   "length": 9
+  },
+  {
+   "text": "IN B",
+   "at": [
+    7.6,
+    86.4
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "OUT B1",
+   "at": [
+    7.6,
+    102.2
+   ],
+   "cap": 1.8,
+   "length": 9
+  },
+  {
+   "text": "OUT B2",
+   "at": [
+    7.6,
+    117.1
+   ],
+   "cap": 1.8,
+   "length": 9
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

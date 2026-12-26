@@ -1,0 +1,288 @@
+{
+  "id": "erica-synths/fusion-vco2",
+  "manufacturer": "Erica Synths",
+  "model": "Fusion VCO2",
+  "aliases": ["Fusion VCO V2"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Analogue oscillator with a sub oscillator, a detune effect from bucket-brigade delays and two valve overdrive stages, plus an input that runs outside audio through the valve. Good for heavy, distorted basses and drones.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 228,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/995/file_id/297/",
+    "label": "Maker manual and product page: Power consumption +228mA, -55mA"
+  },
+  "screens": [
+    {
+      "x": 27.6,
+      "y": 25.4,
+      "width": 15.8,
+      "height": 40,
+      "color": "#12291c"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10.6,
+      "y": 36.3,
+      "diameterMm": 2.5,
+      "color": "#8f8d88", "drive": "slot"
+    }
+  ],
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "AUDIO IN",
+      "xMm": 8.15,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 19.2,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "plsOut",
+      "label": "PLS OUT",
+      "xMm": 63.2,
+      "yMm": 95.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 8.15,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "pwmIn",
+      "label": "PWM IN",
+      "xMm": 19.2,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "syncIn",
+      "label": "SYNC IN",
+      "xMm": 30.25,
+      "yMm": 111.8,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "triOut",
+      "label": "TRI OUT",
+      "xMm": 41.15,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "subOut",
+      "label": "SUB OUT",
+      "xMm": 52.2,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 63.2,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 10.8,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "detune",
+      "label": "DETUNE",
+      "xMm": 59.9,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "pulseWidth",
+      "label": "PULSE WIDTH",
+      "xMm": 10.8,
+      "yMm": 49.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "subLevel",
+      "label": "SUB LEVEL",
+      "xMm": 59.9,
+      "yMm": 49.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "fmLevel",
+      "label": "FM LEVEL",
+      "xMm": 10.9,
+      "yMm": 74,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "tubeCrunch",
+      "label": "TUBE CRUNCH",
+      "xMm": 59.9,
+      "yMm": 74,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "octave",
+      "label": "+1 OCT/-1 OCT",
+      "xMm": 30.25,
+      "yMm": 95.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-1 OCT",
+        "0",
+        "+1 OCT"
+      ],
+      "default": "0",
+      "diameterMm": 9
+    },
+    {
+      "id": "colour",
+      "label": "COLOUR",
+      "xMm": 41.15,
+      "yMm": 95.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "○",
+        "◐",
+        "●"
+      ],
+      "default": "◐",
+      "diameterMm": 9
+    },
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 52.2,
+      "yMm": 95.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRI",
+        "SAW",
+        "PLS"
+      ],
+      "default": "SAW",
+      "diameterMm": 9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/fusion-vco-v2-454/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/995/file_id/297/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

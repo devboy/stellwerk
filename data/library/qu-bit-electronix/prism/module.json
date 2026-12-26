@@ -1,0 +1,306 @@
+{
+  "id": "qu-bit-electronix/prism",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Prism",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Stereo effect built on an audio buffer, with a delay and comb filter, bit and sample rate reduction, a multimode filter and freeze. It is useful for echoes, glitch repeats and lo-fi tone shaping.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/prism",
+    "label": "Qu-Bit product page: 90 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "cutoffCv",
+      "label": "cutoff",
+      "xMm": 49.79,
+      "yMm": 18.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "filterTypeCv",
+      "label": "filter type (clock)",
+      "xMm": 10.19,
+      "yMm": 60.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 30.44,
+      "yMm": 82.56,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "combCv",
+      "label": "comb",
+      "xMm": 9.12,
+      "yMm": 97.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "resCv",
+      "label": "res",
+      "xMm": 23.31,
+      "yMm": 97.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "timeCv",
+      "label": "time",
+      "xMm": 37.33,
+      "yMm": 97.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "decimateCv",
+      "label": "decimate",
+      "xMm": 51.43,
+      "yMm": 97.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1",
+      "label": "in 1",
+      "xMm": 9.12,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "in 2",
+      "xMm": 23.31,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "out1",
+      "label": "out 1",
+      "xMm": 37.33,
+      "yMm": 111.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "out2",
+      "label": "out 2",
+      "xMm": 51.43,
+      "yMm": 111.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "cutoff frequency",
+      "xMm": 30.44,
+      "yMm": 17.79,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "cutoffAtt",
+      "label": "cutoff CV amount",
+      "xMm": 30.44,
+      "yMm": 41.16,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "time",
+      "label": "time",
+      "xMm": 50.36,
+      "yMm": 37.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "resonance",
+      "label": "resonance",
+      "xMm": 50.44,
+      "yMm": 60.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "comb",
+      "label": "comb",
+      "xMm": 11.58,
+      "yMm": 82.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "decimate",
+      "label": "decimate",
+      "xMm": 49.13,
+      "yMm": 82.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "filterType",
+      "label": "lp / hp / bp",
+      "xMm": 7.4,
+      "yMm": 15.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 7.4,
+      "yMm": 30.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "xMm": 7.4,
+      "yMm": 45.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/prism",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/QB_Prism_Manual-6j8x.pdf",
+      "label": "Qu-Bit manual: jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.56,
+      "y": 2.95
+    },
+    {
+      "x": 53.15,
+      "y": 2.95
+    },
+    {
+      "x": 7.56,
+      "y": 125.52
+    },
+    {
+      "x": 53.15,
+      "y": 125.52
+    }
+  ]
+}

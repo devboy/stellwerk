@@ -186,13 +186,27 @@ function stroke(plate, mark, weight = 'rule') {
   };
 }
 
-/** The length of an arrow head; on a small arc it follows the radius. */
-const headSize = ({ head = 2, arc: centre, r }) => (centre === undefined ? head : Math.min(head, r * 1.1));
+const open = mark => mark.headStyle === 'open';
 
+/** The length of an arrow head; an open one is smaller, and on a small arc either follows the radius. */
+const headSize = mark => {
+  const size = mark.head ?? (open(mark) ? 1.2 : 2);
+  return mark.arc === undefined ? size : Math.min(size, mark.r * (open(mark) ? 0.7 : 1.1));
+};
+
+/** The head of an arrow that runs from `from` to `to`: filled, or with `headStyle: "open"` two strokes to the very end. */
 function head(plate, mark, from, to) {
   const size = headSize(mark),
     angle = (Math.atan2(to[0] - from[0], from[1] - to[1]) * 180) / Math.PI;
-  return icon('up', around(to, -size * 0.4, angle), { size, color: mark.color ?? plate.panel.ink, rotate: angle });
+  if (!open(mark))
+    return icon('up', around(to, -size * 0.4, angle), { size, color: mark.color ?? plate.panel.ink, rotate: angle });
+  // On a short line the barbs stay well inside it.
+  const barb = Math.min(size, Math.hypot(to[0] - from[0], to[1] - from[1]) * (mark.arc === undefined ? 0.6 : Infinity));
+  const [left, right] = [140, -140].map(turned => around(to, barb, angle + turned));
+  return path(`M${left.join(' ')}L${to.join(' ')}L${right.join(' ')}`, {
+    ...stroke(plate, mark),
+    'stroke-dasharray': undefined,
+  });
 }
 
 const DRAW = {
@@ -262,8 +276,9 @@ const DRAW = {
     out.svg.push(path(arc(centre, mark.r, from, to), stroke(plate, mark)));
     // An arrow points on past the end it sits on.
     // A head shortened to fit sits astride the end and lies along the circle; a full one stops at it.
+    // An open head ends on the end itself, along the circle there.
     const size = headSize(mark),
-      small = size < (mark.head ?? 2),
+      small = !open(mark) && size < (mark.head ?? 2),
       half = ((size / 2 / mark.r) * 180) / Math.PI;
     for (const [ends, angle, onward] of [
       [['start', 'from', 'both'], from, -1],
@@ -271,7 +286,7 @@ const DRAW = {
     ]) {
       if (!ends.includes(mark.arrow)) continue;
       const turn = onward * Math.sign(to - from),
-        tail = angle - turn * (small ? half : 8),
+        tail = angle - turn * (small ? half : open(mark) ? 2 : 8),
         tip = small ? angle + turn * half : angle;
       out.svg.push(head(plate, mark, around(centre, mark.r, tail), around(centre, mark.r, tip)));
     }

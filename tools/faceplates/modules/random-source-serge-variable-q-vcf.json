@@ -1,0 +1,352 @@
+{
+  "variants": {
+    "random-source/serge-variable-q-vcf": {
+      "panel": "#d8d9da",
+      "ink": "#161517",
+      "black": "#161416",
+      "red": "#b3232e",
+      "white": "#fbfbf8",
+      "finish": "brushed"
+    }
+  },
+  "name": "VARIABLE Q VCF",
+  "title": {
+    "at": [
+      35.6,
+      3.4
+    ],
+    "cap": 3.1,
+    "length": 34.6,
+    "weight": 600
+  },
+  "sign": {
+    "text": "SERGE BY RANDOM*SOURCE",
+    "at": [
+      35.6,
+      125.2
+    ],
+    "cap": 2.3,
+    "length": 43.5,
+    "weight": 800
+  },
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*",
+        "range"
+      ],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        15.3,
+        18.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        35.5,
+        18.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        55.9,
+        18.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        15.3,
+        41.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        35.5,
+        41.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        55.9,
+        41.4
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        15.3,
+        64.3
+      ],
+      "r": 5.6,
+      "fill": "$red",
+      "color": "$red"
+    },
+    {
+      "ring": [
+        35.5,
+        64.3
+      ],
+      "r": 5.6,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        55.9,
+        64.3
+      ],
+      "r": 5.6,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        15.3,
+        87.3
+      ],
+      "r": 5.6,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "box": [
+        5.1,
+        7.0,
+        61,
+        114.3
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "box": [
+        25.3,
+        7.3,
+        40.8,
+        48.2
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "text": "AGC IN",
+      "at": [
+        15.3,
+        27.5
+      ],
+      "cap": 2.3,
+      "length": 11.4,
+      "weight": 500
+    },
+    {
+      "text": "HIGH",
+      "at": [
+        35.5,
+        27.5
+      ],
+      "cap": 2.3,
+      "length": 7.8,
+      "weight": 500
+    },
+    {
+      "text": "BAND",
+      "at": [
+        55.9,
+        27.5
+      ],
+      "cap": 2.3,
+      "length": 8.6,
+      "weight": 500
+    },
+    {
+      "text": "IN",
+      "at": [
+        15.3,
+        50.4
+      ],
+      "cap": 2.3,
+      "length": 3,
+      "weight": 500
+    },
+    {
+      "text": "LOW",
+      "at": [
+        35.5,
+        50.4
+      ],
+      "cap": 2.3,
+      "length": 6.8,
+      "weight": 500
+    },
+    {
+      "text": "NOTCH",
+      "at": [
+        55.9,
+        50.4
+      ],
+      "cap": 2.3,
+      "length": 11,
+      "weight": 500
+    },
+    {
+      "text": "TRIG IN",
+      "at": [
+        15.3,
+        73.2
+      ],
+      "cap": 2.3,
+      "length": 11.6,
+      "weight": 500
+    },
+    {
+      "text": "1V/OCT",
+      "at": [
+        15.3,
+        96.2
+      ],
+      "cap": 2.3,
+      "length": 11.6,
+      "weight": 500
+    },
+    {
+      "text": "VC Q",
+      "at": [
+        35.1,
+        96.2
+      ],
+      "cap": 2.3,
+      "length": 7.6,
+      "weight": 500
+    },
+    {
+      "text": "VC F",
+      "at": [
+        56,
+        96.2
+      ],
+      "cap": 2.3,
+      "length": 7,
+      "weight": 500
+    },
+    {
+      "text": "GAIN",
+      "at": [
+        35.1,
+        119
+      ],
+      "cap": 2.3,
+      "length": 8,
+      "weight": 500
+    },
+    {
+      "text": "FREQ",
+      "at": [
+        56,
+        119
+      ],
+      "cap": 2.3,
+      "length": 7.6,
+      "weight": 500
+    },
+    {
+      "text": "HI",
+      "at": [
+        23.3,
+        106.9
+      ],
+      "cap": 2.0,
+      "length": 2.4,
+      "weight": 500
+    },
+    {
+      "text": "LO",
+      "at": [
+        23.3,
+        113.2
+      ],
+      "cap": 2.0,
+      "length": 3,
+      "weight": 500
+    },
+    {
+      "line": [
+        [
+          35.5,
+          73.3
+        ],
+        [
+          35.5,
+          78.2
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [
+          55.9,
+          73.3
+        ],
+        [
+          55.9,
+          79.8
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "arc": [
+        56.4,
+        87.6
+      ],
+      "r": 8.4,
+      "from": 50,
+      "to": 140,
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        56.4,
+        87.6
+      ],
+      "r": 8.9,
+      "from": 20,
+      "to": 155
+    },
+    {
+      "arc": [
+        56.4,
+        87.6
+      ],
+      "r": 8.9,
+      "from": -140,
+      "to": -20,
+      "weight": "hair"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "doepfer/a-111-3",
+  "manufacturer": "Doepfer",
+  "model": "A-111-3",
+  "aliases": [
+    "A111-3 uPVCO",
+    "A-111-3 Micro Precision VCO"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 65,
+  "description": "Narrow precision oscillator with saw, triangle and pulse outputs that can also run as a low frequency oscillator. It offers exponential and linear modulation, pulse width modulation and sync.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1113.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "xmIn",
+      "label": "XM",
+      "xMm": 4.9,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vOct",
+      "label": "1V",
+      "xMm": 15.2,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 75,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lm",
+      "label": "LM",
+      "xMm": 4.9,
+      "yMm": 91.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pm",
+      "label": "PM",
+      "xMm": 15.2,
+      "yMm": 91.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 185,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw",
+      "label": "Saw",
+      "xMm": 4.9,
+      "yMm": 102.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 240,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sync",
+      "label": "SY",
+      "xMm": 15.2,
+      "yMm": 102.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 295,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "tri",
+      "label": "Triangle",
+      "xMm": 4.9,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 350,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "xMm": 15.2,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "VCO/LFO",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "VCO",
+        "LFO"
+      ],
+      "default": "VCO",
+      "xMm": 10,
+      "yMm": 12.4,
+      "diameterMm": 5.6,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "tune",
+      "label": "Tune",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10,
+      "yMm": 24.1
+    },
+    {
+      "id": "xm",
+      "label": "XM",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10,
+      "yMm": 43.4
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 10,
+      "yMm": 62.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1113.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a111_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "tune": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "xm": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        },
+        "pw": {
+          "color": "#161718",
+          "bodyColor": "#1c1d1f",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#151617",
+            "knob": 0.85
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

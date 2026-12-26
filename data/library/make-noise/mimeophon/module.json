@@ -27,7 +27,9 @@
       "yMm": 15.12,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
     },
     {
       "id": "inR",
@@ -36,7 +38,9 @@
       "yMm": 15.38,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 11
     },
     {
       "id": "outL",
@@ -45,7 +49,9 @@
       "yMm": 15.48,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
     },
     {
       "id": "outR",
@@ -54,7 +60,9 @@
       "yMm": 15.43,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 34
     },
     {
       "id": "mixCv",
@@ -63,7 +71,9 @@
       "yMm": 28.42,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 55
     },
     {
       "id": "repeatsCv",
@@ -72,7 +82,9 @@
       "yMm": 32.47,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 21
     },
     {
       "id": "haloCv",
@@ -81,7 +93,9 @@
       "yMm": 32.47,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
     },
     {
       "id": "zoneCv",
@@ -90,7 +104,9 @@
       "yMm": 80.97,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 7
     },
     {
       "id": "rateCv",
@@ -99,7 +115,9 @@
       "yMm": 86.03,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 16
     },
     {
       "id": "tempoIn",
@@ -108,7 +126,9 @@
       "yMm": 99.32,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 46
     },
     {
       "id": "flipIn",
@@ -117,7 +137,9 @@
       "yMm": 99.32,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 58
     },
     {
       "id": "holdIn",
@@ -126,7 +148,9 @@
       "yMm": 99.28,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 2
     },
     {
       "id": "uRateIn",
@@ -135,7 +159,9 @@
       "yMm": 99.38,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 6
     },
     {
       "id": "rateOut",
@@ -144,7 +170,9 @@
       "yMm": 113.28,
       "direction": "out",
       "signal": "trigger",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 24
     },
     {
       "id": "colorCv",
@@ -153,7 +181,9 @@
       "yMm": 113.43,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 46
     }
   ],
   "controls": [

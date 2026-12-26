@@ -1,0 +1,180 @@
+{
+  "id": "endorphin-es/milky-way",
+  "manufacturer": "Endorphin.es",
+  "model": "Milky Way",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A small stereo effects processor with sixteen algorithms in two banks, from reverbs and delays to modulation, drive and a looper. The two effect parameters, the output level and even the choice of effect can be voltage controlled.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/milky-way",
+    "label": "Endorphin.es product page, power consumption: 120 mA +12V, 15 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 8.31,
+      "yMm": 16.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 21.31,
+      "yMm": 16.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 8.31,
+      "yMm": 41.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 21.31,
+      "yMm": 41.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "dryWetCv",
+      "label": "DRY/WET CV",
+      "xMm": 7.23,
+      "yMm": 52.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "feverCv",
+      "label": "FEVER CV",
+      "xMm": 22.29,
+      "yMm": 75.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 7.43,
+      "yMm": 96.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "cabinPressure",
+      "label": "CABIN PRESSURE",
+      "kind": "knob",
+      "xMm": 19.84,
+      "yMm": 59.04,
+      "diameterMm": 10.4,
+      "color": "#232326",
+      "bodyColor": "#232326",
+      "mark": "line",
+      "grip": "smooth",
+      "default": 5
+    },
+    {
+      "id": "cabinFever",
+      "label": "CABIN FEVER",
+      "kind": "knob",
+      "xMm": 8.99,
+      "yMm": 80.06,
+      "diameterMm": 10.4,
+      "color": "#232326",
+      "bodyColor": "#232326",
+      "mark": "line",
+      "grip": "smooth",
+      "default": 5
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "kind": "knob",
+      "xMm": 20.23,
+      "yMm": 98.63,
+      "diameterMm": 10.4,
+      "color": "#232326",
+      "bodyColor": "#232326",
+      "mark": "line",
+      "grip": "smooth",
+      "default": 5
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.62,
+      "yMm": 113.7,
+      "diameterMm": 9.8,
+      "color": "#252527"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.58,
+      "yMm": 113.7,
+      "diameterMm": 9.8,
+      "color": "#252527"
+    }
+  ],
+  "screws": [
+    {
+      "x": 22.9,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/milky-way",
+      "label": "Endorphin.es product page: HP, depth, current, faceplate colours and pictures"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Milky_Way_manual_new.pdf",
+      "label": "Endorphin.es manual: jacks, controls, LEDs, CV ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

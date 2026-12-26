@@ -1,0 +1,474 @@
+{
+  "id": "intellijel/mutamix",
+  "manufacturer": "Intellijel",
+  "model": "Mutamix",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Six-channel mixer for audio or CV with a fader, a mute and a choice of three output buses per channel. Mutes can be played from buttons or gates and stored as presets, which makes it a performance mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 58,
+    "minus12Ma": 44,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/mutamix_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: Current Draw 58mA @+12V, 44mA @-12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "INPUT 1",
+      "xMm": 12.57,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clk",
+      "label": "Mute 1 / CLK",
+      "xMm": 12.65,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "INPUT 2",
+      "xMm": 25.59,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reset",
+      "label": "Mute 2 / RESET",
+      "xMm": 25.59,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "INPUT 3",
+      "xMm": 38.52,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "dir",
+      "label": "Mute 3 / DIR",
+      "xMm": 38.61,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "INPUT 4",
+      "xMm": 52.66,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "random",
+      "label": "Mute 4 / RANDOM",
+      "xMm": 52.92,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in5",
+      "label": "INPUT 5",
+      "xMm": 65.68,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inv",
+      "label": "Mute 5 / INV.",
+      "xMm": 65.77,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in6",
+      "label": "INPUT 6",
+      "xMm": 78.62,
+      "yMm": 79.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "muteAll",
+      "label": "Mute 6 / MUTE-ALL",
+      "xMm": 78.62,
+      "yMm": 95.43,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "busA",
+      "label": "BUS A",
+      "xMm": 25.76,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "busB",
+      "label": "BUS B",
+      "xMm": 45.63,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "busC",
+      "label": "BUS C",
+      "xMm": 65.77,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "xMode",
+      "label": "X-MODE / mute 1",
+      "xMm": 12.57,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "save",
+      "label": "SAVE / mute 2",
+      "xMm": 25.59,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "load",
+      "label": "LOAD / mute 3",
+      "xMm": 38.52,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "kill",
+      "label": "KILL / mute 4",
+      "xMm": 52.57,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "gate",
+      "label": "GATE / mute 5",
+      "xMm": 65.59,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE / mute 6",
+      "xMm": 78.53,
+      "yMm": 13.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 12.57,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus1",
+      "label": "OUTPUT BUS 1",
+      "xMm": 12.65,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 25.59,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus2",
+      "label": "OUTPUT BUS 2",
+      "xMm": 25.59,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 38.61,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus3",
+      "label": "OUTPUT BUS 3",
+      "xMm": 38.7,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 52.57,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus4",
+      "label": "OUTPUT BUS 4",
+      "xMm": 52.66,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "xMm": 65.59,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus5",
+      "label": "OUTPUT BUS 5",
+      "xMm": 65.68,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "xMm": 78.53,
+      "yMm": 35.21,
+      "kind": "fader",
+      "diameterMm": 3,
+      "color": "#d23a2e",
+      "markColor": "#f4a08a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "travelMm": 26.8
+    },
+    {
+      "id": "bus6",
+      "label": "OUTPUT BUS 6",
+      "xMm": 78.62,
+      "yMm": 61.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "busALevel",
+      "label": "BUS A level",
+      "xMm": 7.17,
+      "yMm": 110.51,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    },
+    {
+      "id": "busCLevel",
+      "label": "BUS C level",
+      "xMm": 84.01,
+      "yMm": 110.51,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/legacy/",
+      "label": "Maker legacy modules page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Mutamix-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/mutamix_manual_2018.09.13.pdf",
+      "label": "Maker manual: jacks and controls, functions, 18 HP, 38 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 4.69,
+      "y": 13.19,
+      "diameterMm": 5.4
+    },
+    {
+      "x": 86.5,
+      "y": 13.19,
+      "diameterMm": 5.4
+    }
+  ]
+}

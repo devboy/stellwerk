@@ -1,0 +1,183 @@
+{
+  "id": "behringer/space-fx",
+  "manufacturer": "Behringer",
+  "model": "Space FX",
+  "aliases": [
+    "SPACE FX"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "A digital stereo effects processor with a set of reverbs, delays and modulation effects chosen on its display. It takes mono or stereo input, at line or modular level.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABQ",
+    "label": "Behringer product page: \"14 HP, 100 mA +12 V, 30 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABQ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/6115294ad85b4ae5b25f022376f1d687/QSG_BE_0720-ABQ_SPACE-FX_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.31,
+      "y": 2.93
+    },
+    {
+      "x": 7.31,
+      "y": 126.59
+    },
+    {
+      "x": 63.73,
+      "y": 2.93
+    },
+    {
+      "x": 63.73,
+      "y": 126.59
+    }
+  ],
+  "screens": [
+    {
+      "x": 9.69,
+      "y": 18.05,
+      "width": 51.66,
+      "height": 19.24,
+      "color": "#101113"
+    },
+    {
+      "x": 13.54,
+      "y": 20.98,
+      "width": 44.06,
+      "height": 13.47,
+      "color": "#f7901e"
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "inL",
+      "label": "INPUT L",
+      "xMm": 9.78,
+      "yMm": 102.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "inR",
+      "label": "INPUT R",
+      "xMm": 9.78,
+      "yMm": 114.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outL",
+      "label": "OUTPUT L",
+      "xMm": 61.17,
+      "yMm": 102.32,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outR",
+      "label": "OUTPUT R",
+      "xMm": 61.17,
+      "yMm": 114.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "param12",
+      "label": "PARAMETER 1/2",
+      "xMm": 16.28,
+      "yMm": 52.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#8c8f93",
+      "bezel": "#d9801a"
+    },
+    {
+      "id": "param3",
+      "label": "PARAMETER 3 (TAP)",
+      "xMm": 54.76,
+      "yMm": 52.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#8c8f93",
+      "bezel": "#d9801a"
+    },
+    {
+      "id": "fxSend",
+      "label": "FX SEND",
+      "xMm": 16.28,
+      "yMm": 75.94,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.4,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.85
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM / VALUE",
+      "xMm": 54.76,
+      "yMm": 75.94,
+      "kind": "encoder",
+      "diameterMm": 13.4,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "inputLevel",
+      "label": "INPUT LEVEL",
+      "xMm": 35.52,
+      "yMm": 96.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "HIGH",
+        "LOW"
+      ],
+      "default": "HIGH",
+      "diameterMm": 3.4,
+      "travelMm": 8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    }
+  ]
+}

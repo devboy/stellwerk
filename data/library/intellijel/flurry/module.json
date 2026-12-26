@@ -1,0 +1,323 @@
+{
+  "id": "intellijel/flurry",
+  "manufacturer": "Intellijel",
+  "model": "Flurry",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "Clock and random pulse generator, noise source with white, pink and sixteen digital noises, sample and hold, track and hold, slew limiter and envelope follower in one. It covers most random modulation and percussion noise needs of a patch.",
+  "does": [
+    "source",
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 116,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/flurry_manual_v1.1_2023.08.23.pdf",
+    "label": "Maker manual, specifications: Current Draw 116 mA @ +12V, 30 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "run",
+      "label": "RUN",
+      "xMm": 7.6,
+      "yMm": 74.62,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 20.45,
+      "yMm": 74.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "morphIn",
+      "label": "MORPH",
+      "xMm": 33.21,
+      "yMm": 74.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 7.6,
+      "yMm": 87.21,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 20.19,
+      "yMm": 87.21,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 33.13,
+      "yMm": 87.21,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "sample",
+      "label": "SAMPLE",
+      "xMm": 7.6,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "white",
+      "label": "WHITE",
+      "xMm": 20.19,
+      "yMm": 100.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "pink",
+      "label": "PINK",
+      "xMm": 33.13,
+      "yMm": 100.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "slewIn",
+      "label": "SLEW IN",
+      "xMm": 7.6,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "xMm": 20.19,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "slewOut",
+      "label": "SLEW OUT",
+      "xMm": 33.13,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [
+    {
+      "id": "morphCv",
+      "label": "MORPH CV amount",
+      "xMm": 6.83,
+      "yMm": 14.65,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7,
+      "default": 5
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 22.93,
+      "yMm": 14.65,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "noiseType",
+      "label": "NOISE TYPE",
+      "xMm": 35.87,
+      "yMm": 14.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#c3c9da",
+      "bezel": "#2b2c31"
+    },
+    {
+      "id": "pulseRate",
+      "label": "PULSE RATE",
+      "xMm": 9.23,
+      "yMm": 34.44,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.2
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV amount",
+      "xMm": 25.42,
+      "yMm": 34.7,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7,
+      "default": 5
+    },
+    {
+      "id": "clock",
+      "label": "CLK / RND",
+      "xMm": 35.87,
+      "yMm": 34.44,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "RND",
+        "CLK"
+      ],
+      "default": "CLK",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "envSlew",
+      "label": "E.F. / SLEW",
+      "xMm": 18.91,
+      "yMm": 49.09,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLEW",
+        "E.F."
+      ],
+      "default": "E.F.",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "sampleTrack",
+      "label": "S&H / T&H",
+      "xMm": 7.26,
+      "yMm": 55.08,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "T&H",
+        "S&H"
+      ],
+      "default": "S&H",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "slewEdge",
+      "label": "Slew edges",
+      "xMm": 18.91,
+      "yMm": 61.17,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "falling",
+        "both",
+        "rising"
+      ],
+      "default": "rising",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "slewTime",
+      "label": "SLEW TIME",
+      "xMm": 31.33,
+      "yMm": 55.17,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/flurry/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/flurry_manual_v1.1_2023.08.23.pdf",
+      "label": "Maker manual: jacks and controls, normals, 8 HP, 34 mm, current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2023/03/Flurry-3U-lighter.png",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

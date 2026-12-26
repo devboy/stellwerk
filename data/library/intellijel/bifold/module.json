@@ -1,0 +1,315 @@
+{
+  "id": "intellijel/bifold",
+  "manufacturer": "Intellijel",
+  "model": "Bifold",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two wavefolders of different design, one parallel and one serial, with a crossfader between them or their inputs. It adds rich and animated harmonics to simple waveforms, separately or blended.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 94,
+    "minus12Ma": 94,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/bifold_manual_2021.08.15.pdf",
+    "label": "Maker manual, specifications: 94 mA @ +12V, 94 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "foldPCv",
+      "label": "FOLD P",
+      "xMm": 7.36,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "foldSCv",
+      "label": "FOLD S",
+      "xMm": 20.39,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xfadeCv",
+      "label": "XFADE",
+      "xMm": 33.42,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inP",
+      "label": "IN P",
+      "xMm": 7.36,
+      "yMm": 100.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inS",
+      "label": "IN S",
+      "xMm": 20.39,
+      "yMm": 100.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 33.42,
+      "yMm": 100.31,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outP",
+      "label": "OUT P",
+      "xMm": 7.36,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outS",
+      "label": "OUT S",
+      "xMm": 20.39,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 33.42,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "sourceP",
+      "label": "SYM X AUX parallel",
+      "xMm": 5.31,
+      "yMm": 14.92,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AUX",
+        "X",
+        "SYM"
+      ],
+      "default": "X",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "sourceS",
+      "label": "SYM X AUX serial",
+      "xMm": 35.14,
+      "yMm": 14.92,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "AUX",
+        "X",
+        "SYM"
+      ],
+      "default": "X",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "fold",
+      "label": "FOLD",
+      "xMm": 20.22,
+      "yMm": 15.32,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "symAuxP",
+      "label": "SYM / AUX amount P",
+      "xMm": 7.36,
+      "yMm": 32.53,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "symAuxS",
+      "label": "SYM / AUX amount S",
+      "xMm": 33.17,
+      "yMm": 32.53,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "phase",
+      "label": "Serial phase",
+      "xMm": 20.06,
+      "yMm": 38.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "0",
+        "invert"
+      ],
+      "default": "0",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "xfade",
+      "label": "XFADE",
+      "xMm": 20.22,
+      "yMm": 52.37,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "xfadeP",
+      "label": "XFADE source P",
+      "xMm": 5.31,
+      "yMm": 58.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "IN P",
+        "FOLD OUT P"
+      ],
+      "default": "IN P",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "xfadeS",
+      "label": "XFADE source S",
+      "xMm": 35.14,
+      "yMm": 58.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "IN S",
+        "FOLD OUT S"
+      ],
+      "default": "IN S",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "foldPAtt",
+      "label": "FOLD P CV amount",
+      "xMm": 7.11,
+      "yMm": 71.38,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "foldSAtt",
+      "label": "FOLD S CV amount",
+      "xMm": 20.22,
+      "yMm": 71.38,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "xfadeAtt",
+      "label": "XFADE CV amount",
+      "xMm": 33.25,
+      "yMm": 71.38,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/bifold/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/bifold_manual_2021.08.15.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.44,
+      "y": 3.03
+    },
+    {
+      "x": 32.84,
+      "y": 3.03
+    },
+    {
+      "x": 7.68,
+      "y": 125.47
+    },
+    {
+      "x": 32.84,
+      "y": 125.47
+    }
+  ]
+}

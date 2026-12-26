@@ -1,0 +1,221 @@
+{
+  "id": "befaco/mex",
+  "manufacturer": "Befaco",
+  "model": "MEX",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Expander for the Muxlicer that adds a second eight-step gate row. A switch per step passes the gates of that step, passes the gate input or stays silent, and several units can be chained.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/mex/",
+    "label": "Befaco product page: Current needs: +12V: 20mA (powered from the Muxlicer)"
+  },
+  "ports": [
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 5.04,
+      "yMm": 113.87,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.51,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "step1",
+      "label": "Step 1",
+      "xMm": 7.9,
+      "yMm": 13.21,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2",
+      "xMm": 7.9,
+      "yMm": 25.82,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3",
+      "xMm": 7.9,
+      "yMm": 38.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4",
+      "xMm": 7.9,
+      "yMm": 51.28,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5",
+      "xMm": 7.9,
+      "yMm": 63.89,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6",
+      "xMm": 7.9,
+      "yMm": 76.98,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7",
+      "xMm": 7.9,
+      "yMm": 89.59,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8",
+      "xMm": 7.9,
+      "yMm": 102.09,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate In",
+        "Off",
+        "All Gates"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "axis": "horizontal",
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.86
+    },
+    {
+      "x": 7.3,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/mex/",
+      "label": "Befaco product page: 4 HP, +12 V current (depth 25 mm), front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/MEX/MEX_User_Manual.pdf",
+      "label": "Befaco user manual: switch positions, jacks, power from the Muxlicer, depth 30 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

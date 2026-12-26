@@ -1,0 +1,307 @@
+{
+  "id": "behringer/1047",
+  "manufacturer": "Behringer",
+  "model": "Multimode Filter / Resonator Module 1047",
+  "aliases": ["1047 Multimode Filter", "1047 Multimode Filter/Resonator", "multimode filter / resonator 1047"],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A voltage-controlled filter with low-pass, band-pass, high-pass and notch outputs at once, with the notch adjustable against the main frequency. At high resonance it rings like a tuned resonator.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABZ",
+    "label": "Behringer product page: \"16 HP, 55 mA +12 V, 45 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABZ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/6b2d3178379440e0a7cf5da2bf270c6c/QSG_BE_P0E94_MULTIMODE-FILTER-RESONATOR-MODULE-1047_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.97
+    },
+    {
+      "x": 73.65,
+      "y": 2.97
+    },
+    {
+      "x": 7.55,
+      "y": 125.53
+    },
+    {
+      "x": 73.65,
+      "y": 125.53
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 8.82,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fCv1",
+      "label": "F CV 1",
+      "xMm": 21.53,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fCv2",
+      "label": "F CV 2",
+      "xMm": 34.24,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "qCv",
+      "label": "Q CV",
+      "xMm": 46.95,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 59.67,
+      "yMm": 113.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 72.38,
+      "yMm": 113.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "notchOut",
+      "label": "NOTCH",
+      "xMm": 59.67,
+      "yMm": 101.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 72.38,
+      "yMm": 101.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "COARSE FREQUENCY",
+      "xMm": 40.6,
+      "yMm": 23.52,
+      "kind": "knob",
+      "diameterMm": 18.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "fine",
+      "label": "FINE FREQUENCY",
+      "xMm": 15.17,
+      "yMm": 40.04,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "q",
+      "label": "RESONANCE (Q)",
+      "xMm": 66.02,
+      "yMm": 40.04,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "notch",
+      "label": "NOTCH FREQ / fc",
+      "xMm": 66.02,
+      "yMm": 65.47,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "limit",
+      "label": "RESONANCE NORM/LIM",
+      "xMm": 40.6,
+      "yMm": 47.77,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "NORM",
+        "LIM"
+      ],
+      "default": "NORM",
+      "diameterMm": 3.4,
+      "travelMm": 7.9,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    },
+    {
+      "id": "fCv1Amount",
+      "label": "F CV 1",
+      "xMm": 15.17,
+      "yMm": 65.47,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "fCv2Amount",
+      "label": "F CV 2",
+      "xMm": 40.6,
+      "yMm": 65.47,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#1597cf",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "inputLevel",
+      "label": "INPUT",
+      "xMm": 15.17,
+      "yMm": 90.89,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#d0293a",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "qCvAmount",
+      "label": "Q CV",
+      "xMm": 40.6,
+      "yMm": 90.89,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    }
+  ]
+}

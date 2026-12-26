@@ -1,0 +1,232 @@
+{
+  "id": "doepfer/a-133-2",
+  "manufacturer": "Doepfer",
+  "model": "A-133-2",
+  "aliases": [
+    "A133-2",
+    "A-133-2 Dual VC Polarizer",
+    "A-133-2 Dual Voltage Controlled VCA/Polarizer/Inverter/Ring Modulator"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two voltage-controlled polarizers that work as VCA, attenuverter, inverter or DC-coupled ring modulator. A light on each unit shows whether its gain is positive or negative, and a Mod input scales the control voltage.",
+  "does": [
+    "mixer",
+    "utility",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1332.htm",
+    "label": "Maker page: Strombedarf/Current +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.2,
+      "yMm": 77.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.2,
+      "yMm": 77.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 60,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod1",
+      "label": "Mod 1",
+      "xMm": 5.2,
+      "yMm": 89.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mod2",
+      "label": "Mod 2",
+      "xMm": 15.2,
+      "yMm": 89.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 35,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.2,
+      "yMm": 101.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 15.2,
+      "yMm": 101.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 70,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 5.2,
+      "yMm": 112.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 15.2,
+      "yMm": 112.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "man1",
+      "label": "Man. 1",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9,
+      "yMm": 18.4,
+      "default": 0
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9,
+      "yMm": 33.6
+    },
+    {
+      "id": "man2",
+      "label": "Man. 2",
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9,
+      "yMm": 48.8,
+      "default": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.4,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9,
+      "yMm": 64.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1332.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

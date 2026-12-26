@@ -1,0 +1,119 @@
+{
+  "id": "instruo/lubadh-cv-expander",
+  "manufacturer": "Instruō",
+  "model": "Lúbadh CV Expander",
+  "aliases": ["Lubadh Expander", "Lubadh CV Expansion", "Lúbadh expander"],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "Passive expander that adds control voltage and trigger inputs for loop length, start point, clock division and erase on both Lúbadh decks. It needs the Lúbadh looper to do anything.",
+  "does": [
+    "utility",
+    "effect"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "lengthL",
+      "label": "LENGTH L",
+      "xMm": 5.08,
+      "yMm": 14.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "startL",
+      "label": "START L",
+      "xMm": 5.08,
+      "yMm": 28.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "clkDivL",
+      "label": "CLK DIV L",
+      "xMm": 5.08,
+      "yMm": 42.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "eraseL",
+      "label": "ERASE L",
+      "xMm": 5.08,
+      "yMm": 56.97,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "lengthR",
+      "label": "LENGTH R",
+      "xMm": 5.08,
+      "yMm": 71.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "startR",
+      "label": "START R",
+      "xMm": 5.08,
+      "yMm": 85.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "clkDivR",
+      "label": "CLK DIV R",
+      "xMm": 5.08,
+      "yMm": 99.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "eraseR",
+      "label": "ERASE R",
+      "xMm": 5.08,
+      "yMm": 113.51,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.9,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/lubadh/",
+      "label": "Instruō Lúbadh product page: 2 HP passive CV expansion, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2023/11/Lubadh-Manual-Firmare-V2-A5-.pdf",
+      "label": "Instruō Lúbadh manual (firmware 2): CV expander and its inputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 3.03,
+      "y": 2.4
+    },
+    {
+      "x": 3.37,
+      "y": 125.76
+    }
+  ]
+}

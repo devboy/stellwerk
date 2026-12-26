@@ -1,0 +1,519 @@
+{
+  "id": "befaco/muxlicer",
+  "manufacturer": "Befaco",
+  "model": "Muxlicer",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Eight-step sequential switch that is also a gate and CV sequencer, with a level fader for each step. It routes one signal to eight jacks or eight to one, chops audio in rhythm and fires patterns of repeated gates.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/muxlicer-2/",
+    "label": "Befaco product page: Current needs: +12V: 45mA, -12V: 5mA"
+  },
+  "ports": [
+    {
+      "id": "addressCv",
+      "label": "ADDRESS CV",
+      "xMm": 25.17,
+      "yMm": 15.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "gateModeCv",
+      "label": "GATE MODE CV",
+      "xMm": 56.46,
+      "yMm": 15.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "reset",
+      "label": "RESET / ONE SHOT",
+      "xMm": 16.84,
+      "yMm": 29.03,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 48.61,
+      "yMm": 29.03,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 64.44,
+      "yMm": 29.03,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 5.06,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 15.06,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 25.29,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 330
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 35.4,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 45.52,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 55.63,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 330
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 65.75,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 76.1,
+      "yMm": 91.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "allIn",
+      "label": "ALL IN",
+      "xMm": 20.29,
+      "yMm": 101.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "com",
+      "label": "COM I/O",
+      "xMm": 40.52,
+      "yMm": 101.97,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.3,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "allGates",
+      "label": "ALL GATES",
+      "xMm": 60.99,
+      "yMm": 101.97,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 70.98,
+      "yMm": 101.97,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "mux1",
+      "label": "MUX I/O 1",
+      "xMm": 4.95,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "mux2",
+      "label": "MUX I/O 2",
+      "xMm": 15.06,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "mux3",
+      "label": "MUX I/O 3",
+      "xMm": 25.29,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "mux4",
+      "label": "MUX I/O 4",
+      "xMm": 35.4,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "mux5",
+      "label": "MUX I/O 5",
+      "xMm": 45.64,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 330
+    },
+    {
+      "id": "mux6",
+      "label": "MUX I/O 6",
+      "xMm": 55.75,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "mux7",
+      "label": "MUX I/O 7",
+      "xMm": 66.1,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "mux8",
+      "label": "MUX I/O 8",
+      "xMm": 76.1,
+      "yMm": 113.63,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "address",
+      "label": "ADDRESS",
+      "xMm": 8.28,
+      "yMm": 15.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.7,
+      "color": "#77797e",
+      "bodyColor": "#77797e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "gateMode",
+      "label": "GATE MODE",
+      "xMm": 72.65,
+      "yMm": 15.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.7,
+      "color": "#77797e",
+      "bodyColor": "#77797e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "speed",
+      "label": "SPEED DIV/MULT",
+      "xMm": 32.91,
+      "yMm": 29.15,
+      "kind": "encoder",
+      "diameterMm": 8.4,
+      "color": "#77797e",
+      "bodyColor": "#77797e",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 40.28,
+      "yMm": 14.75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Reset / one shot",
+        "Off",
+        "Play / stop"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    },
+    {
+      "id": "step1",
+      "label": "STEP 1",
+      "xMm": 4.95,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step2",
+      "label": "STEP 2",
+      "xMm": 15.18,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step3",
+      "label": "STEP 3",
+      "xMm": 25.29,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step4",
+      "label": "STEP 4",
+      "xMm": 35.52,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step5",
+      "label": "STEP 5",
+      "xMm": 45.64,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step6",
+      "label": "STEP 6",
+      "xMm": 55.87,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step7",
+      "label": "STEP 7",
+      "xMm": 65.98,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "step8",
+      "label": "STEP 8",
+      "xMm": 76.1,
+      "yMm": 58.48,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 34.98,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.44,
+      "y": 2.97
+    },
+    {
+      "x": 73.6,
+      "y": 2.97
+    },
+    {
+      "x": 7.44,
+      "y": 125.53
+    },
+    {
+      "x": 73.6,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/muxlicer-2/",
+      "label": "Befaco product page: 16 HP, depth 35 mm, current, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Muxlicer/Muxlicer_User%20Manual.pdf",
+      "label": "Befaco user manual: jacks, directions, encoder, play switch, faders"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

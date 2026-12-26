@@ -1,5 +1,7 @@
 import * as THREE from 'three';
+import type { Pieces } from './backgroundWork.ts';
 import { displayFrame } from './displayRange.ts';
+import { gpuCaughtUp, shaderBuilt } from './gpuFence.ts';
 import { createGpuTimer } from './gpuTimer.ts';
 import type { Screen } from './screen.ts';
 
@@ -19,21 +21,22 @@ export type PictureRenderer = {
     camera: THREE.PerspectiveCamera,
     what: THREE.Object3D,
     hidden: boolean,
-  ): Generator<void, { finished: Promise<unknown> }>;
+  ): Pieces<{ finished: Promise<unknown> }>;
   /**
    * Draws every kind of object once, unseen, pausing in between. Some drivers finish a shader only when it is first
    * drawn with, which would otherwise all happen in the first frame.
    */
-  warmUp(scene: THREE.Scene, camera: THREE.PerspectiveCamera, unreflected: THREE.Object3D): Generator<void, void>;
+  warmUp(scene: THREE.Scene, camera: THREE.PerspectiveCamera, unreflected: THREE.Object3D): Pieces<void>;
   stats(): { pixelRatio: number; gpuMs: number | null };
   dispose(): void;
 };
 
 export function createPictureRenderer(screen: Screen, exposure: number): PictureRenderer {
   const { renderer, target } = screen;
+  const gl = renderer.getContext() as WebGL2RenderingContext;
   /** Like the targets reflections are captured into, which take shaders of their own. */
   const capture = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
-  const timer = createGpuTimer(renderer.getContext() as WebGL2RenderingContext);
+  const timer = createGpuTimer(gl);
 
   return {
     setSize(width, height, pixelRatio) {
@@ -62,10 +65,11 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
       const compiled: Promise<unknown>[] = [];
       for (const mesh of users.values()) {
         // Shaders differ by what they draw into, so the target has to be in place.
+        const known = renderer.info.programs?.length;
         renderer.setRenderTarget(target);
         compiled.push(renderer.compileAsync(mesh, camera, scene));
         renderer.setRenderTarget(null);
-        yield;
+        yield renderer.info.programs?.length === known ? undefined : shaderBuilt(gl);
       }
       return { finished: Promise.all(compiled) };
     },
@@ -113,7 +117,7 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
           renderer.setRenderTarget(null);
           mesh.visible = false;
           mesh.frustumCulled = culled;
-          yield;
+          yield gpuCaughtUp(gl);
         }
       for (const mesh of hidden) mesh.visible = true;
     },

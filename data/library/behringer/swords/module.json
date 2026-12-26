@@ -1,0 +1,471 @@
+{
+  "id": "behringer/swords",
+  "manufacturer": "Behringer",
+  "model": "Swords",
+  "aliases": [
+    "SWORDS"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 52,
+  "description": "Two resonant multimode filters with drive that moves from clipping to wavefolding, each with voltage control of nearly everything. A routing control chains them in series, in parallel or anything between.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 140,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ADG",
+    "label": "Behringer product page: \"18 HP, 150 mA +12 V, 140 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADG",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/a8e3312775ef45b0bcc74d130632d444/QSG_BE_0720-ADG_SWORDS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.53,
+      "y": 2.83
+    },
+    {
+      "x": 7.53,
+      "y": 125.15
+    },
+    {
+      "x": 83.9,
+      "y": 2.83
+    },
+    {
+      "x": 83.9,
+      "y": 125.15
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "ch1ModeCv",
+      "label": "MODE 1 CV",
+      "xMm": 7.53,
+      "yMm": 80.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1DriveCv",
+      "label": "DRIVE 1 CV",
+      "xMm": 7.53,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1FreqCv",
+      "label": "FREQ 1 CV",
+      "xMm": 20.23,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1ResoCv",
+      "label": "RESO 1 CV",
+      "xMm": 33.02,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1In",
+      "label": "IN 1",
+      "xMm": 7.53,
+      "yMm": 113.61,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1VOct",
+      "label": "V/OCT 1",
+      "xMm": 20.23,
+      "yMm": 113.61,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2ModeCv",
+      "label": "MODE 2 CV",
+      "xMm": 83.8,
+      "yMm": 80.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2DriveCv",
+      "label": "DRIVE 2 CV",
+      "xMm": 83.8,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2FreqCv",
+      "label": "FREQ 2 CV",
+      "xMm": 71.21,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2ResoCv",
+      "label": "RESO 2 CV",
+      "xMm": 58.51,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2In",
+      "label": "IN 2",
+      "xMm": 83.8,
+      "yMm": 113.61,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2VOct",
+      "label": "V/OCT 2",
+      "xMm": 71.21,
+      "yMm": 113.61,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "routingCv",
+      "label": "ROUTING CV",
+      "xMm": 45.72,
+      "yMm": 94.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch1Out",
+      "label": "OUT 1",
+      "xMm": 33.02,
+      "yMm": 113.61,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "mainOut",
+      "label": "MAIN",
+      "xMm": 45.72,
+      "yMm": 113.61,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ch2Out",
+      "label": "OUT 2",
+      "xMm": 58.51,
+      "yMm": 113.61,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Drive",
+      "label": "DRIVE 1",
+      "xMm": 13.3,
+      "yMm": 16.99,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch1Reso",
+      "label": "RESO 1",
+      "xMm": 34.91,
+      "yMm": 16.99,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "ch1Response",
+      "label": "response 1, clip to fold",
+      "xMm": 13.3,
+      "yMm": 36.92,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "ch1Freq",
+      "label": "FREQ 1",
+      "xMm": 29.56,
+      "yMm": 43.22,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch1Mode",
+      "label": "MODE 1",
+      "xMm": 13.3,
+      "yMm": 59.06,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch1FreqAmount",
+      "label": "FREQ 1 CV attenuverter",
+      "xMm": 20.23,
+      "yMm": 80.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch1ResoAmount",
+      "label": "RESO 1 CV attenuverter",
+      "xMm": 33.02,
+      "yMm": 80.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch2Drive",
+      "label": "DRIVE 2",
+      "xMm": 78.13,
+      "yMm": 16.99,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch2Reso",
+      "label": "RESO 2",
+      "xMm": 56.52,
+      "yMm": 16.99,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "ch2Response",
+      "label": "response 2, clip to fold",
+      "xMm": 78.13,
+      "yMm": 36.92,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "ch2Freq",
+      "label": "FREQ 2",
+      "xMm": 61.98,
+      "yMm": 43.22,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch2Mode",
+      "label": "MODE 2",
+      "xMm": 78.13,
+      "yMm": 59.06,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch2FreqAmount",
+      "label": "FREQ 2 CV attenuverter",
+      "xMm": 71.21,
+      "yMm": 80.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "ch2ResoAmount",
+      "label": "RESO 2 CV attenuverter",
+      "xMm": 58.51,
+      "yMm": 80.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "routing",
+      "label": "ROUTING",
+      "xMm": 45.72,
+      "yMm": 59.06,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "routingAmount",
+      "label": "ROUTING CV attenuverter",
+      "xMm": 45.72,
+      "yMm": 80.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 45.72,
+      "yMm": 36.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.0,
+      "color": "#3a4a3a",
+      "bezel": "#7fe02c"
+    }
+  ]
+}

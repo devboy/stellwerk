@@ -1,0 +1,271 @@
+{
+  "id": "befaco/vc-adsr",
+  "manufacturer": "Befaco",
+  "model": "VC ADSR",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Attack, decay, sustain and release envelope with a slider and a control voltage input for every stage. Each stage also has its own gate output, and the curve can be bent from linear to exponential.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/vc-adsr/",
+    "label": "Befaco product page: Current needs: +12V: 55mA, -12V: 25mA"
+  },
+  "ports": [
+    {
+      "id": "gateIn",
+      "label": "GATE / TRIGG",
+      "xMm": 7.54,
+      "yMm": 15.24,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 34.25,
+      "yMm": 15.41,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "aGate",
+      "label": "A STATE GATE",
+      "xMm": 5.16,
+      "yMm": 100.96,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "aCv",
+      "label": "A CV",
+      "xMm": 5.16,
+      "yMm": 114.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "dGate",
+      "label": "D STATE GATE",
+      "xMm": 15.32,
+      "yMm": 100.96,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "dCv",
+      "label": "D CV",
+      "xMm": 15.32,
+      "yMm": 114.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "sGate",
+      "label": "S STATE GATE",
+      "xMm": 25.48,
+      "yMm": 100.96,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "sCv",
+      "label": "S CV",
+      "xMm": 25.48,
+      "yMm": 114.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "rGate",
+      "label": "R STATE GATE",
+      "xMm": 35.64,
+      "yMm": 100.96,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "rCv",
+      "label": "R CV",
+      "xMm": 35.64,
+      "yMm": 114.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 5.16,
+      "yMm": 64.99,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.49,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "xMm": 15.32,
+      "yMm": 64.99,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.49,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "s",
+      "label": "S",
+      "xMm": 25.48,
+      "yMm": 64.99,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.49,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "r",
+      "label": "R",
+      "xMm": 35.64,
+      "yMm": 64.99,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.49,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "mode",
+      "label": "TRIGG / GATE",
+      "xMm": 20.89,
+      "yMm": 17.37,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "GATE",
+        "TRIGG"
+      ],
+      "default": "GATE",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    },
+    {
+      "id": "manual",
+      "label": "Manual gate button",
+      "xMm": 11.96,
+      "yMm": 32.62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#e8343c",
+      "bezel": "#b7bac0"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE (curve)",
+      "xMm": 29.09,
+      "yMm": 32.62,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.2,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.03
+    },
+    {
+      "x": 33.02,
+      "y": 3.03
+    },
+    {
+      "x": 7.7,
+      "y": 125.55
+    },
+    {
+      "x": 33.02,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/vc-adsr/",
+      "label": "Befaco product page: 8 HP, depth 26 mm, current (larger than the manual's), functions, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/ADSR/ADSR_User_Manual.pdf",
+      "label": "Befaco user manual: voltage-controlled stages, stage gate outputs, push button, gate/trigger input, curve control"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

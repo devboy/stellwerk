@@ -1,0 +1,457 @@
+{
+  "id": "befaco/percall",
+  "manufacturer": "Befaco",
+  "model": "Percall",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Four voltage-controlled amplifiers with their own decay envelopes and a mixer, for turning four sound sources into percussion. A shared strength input adds accents, and choke switches let one channel cut off its neighbour like open and closed hi-hats.",
+  "does": [
+    "drum",
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/percall/",
+    "label": "Befaco product page: Current needs: +12V: 80mA, -12V: 60mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 8.52,
+      "yMm": 13.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 20.24,
+      "yMm": 13.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 41.13,
+      "yMm": 13.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 52.77,
+      "yMm": 13.11,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "strength",
+      "label": "STRENGTH",
+      "xMm": 30.81,
+      "yMm": 18.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 7.12,
+      "yMm": 24.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 18.68,
+      "yMm": 24.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 42.69,
+      "yMm": 24.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 54.41,
+      "yMm": 24.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "cv1",
+      "label": "DECAY CV 1",
+      "xMm": 5.16,
+      "yMm": 101.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "cv2",
+      "label": "DECAY CV 2",
+      "xMm": 15.48,
+      "yMm": 101.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "cv3",
+      "label": "DECAY CV 3",
+      "xMm": 25.64,
+      "yMm": 101.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "cv4",
+      "label": "DECAY CV 4",
+      "xMm": 35.64,
+      "yMm": 101.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 45.89,
+      "yMm": 101.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 56.05,
+      "yMm": 101.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 45.89,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4 (MIX)",
+      "xMm": 56.05,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "env1",
+      "label": "ENV OUT 1",
+      "xMm": 5.16,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "env2",
+      "label": "ENV OUT 2",
+      "xMm": 15.32,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "env3",
+      "label": "ENV OUT 3",
+      "xMm": 25.56,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "env4",
+      "label": "ENV OUT 4",
+      "xMm": 35.72,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "vol1",
+      "label": "VOL 1",
+      "xMm": 8.19,
+      "yMm": 41.55,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay1",
+      "label": "DECAY 1",
+      "xMm": 8.19,
+      "yMm": 73.35,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.08,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "vol2",
+      "label": "VOL 2",
+      "xMm": 23.02,
+      "yMm": 41.55,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay2",
+      "label": "DECAY 2",
+      "xMm": 23.02,
+      "yMm": 73.35,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.08,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "vol3",
+      "label": "VOL 3",
+      "xMm": 37.94,
+      "yMm": 41.55,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay3",
+      "label": "DECAY 3",
+      "xMm": 37.94,
+      "yMm": 73.35,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.08,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "vol4",
+      "label": "VOL 4",
+      "xMm": 52.93,
+      "yMm": 41.55,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay4",
+      "label": "DECAY 4",
+      "xMm": 52.93,
+      "yMm": 73.35,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.08,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "choke12",
+      "label": "CHOKE 1 > 2",
+      "xMm": 15.65,
+      "yMm": 62.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "choke34",
+      "label": "CHOKE 3 > 4",
+      "xMm": 45.4,
+      "yMm": 62.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 3.2
+    },
+    {
+      "x": 53.59,
+      "y": 3.2
+    },
+    {
+      "x": 7.62,
+      "y": 125.39
+    },
+    {
+      "x": 53.59,
+      "y": 125.14
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/percall/",
+      "label": "Befaco product page: 12 HP, current +80/-60 mA (larger than the manual's), front picture"
+    },
+    {
+      "url": "http://befaco.org/docs/Percall/Percall_V1_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, normalling, choke switches, depth 32 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,147 @@
+{
+  "id": "manhattan-analog/mix",
+  "manufacturer": "Manhattan Analog",
+  "model": "Mix",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "A three-channel mixer with a level knob per input and one for the sum. It is DC-coupled, so it mixes control voltages as well as audio, and a jumper on the board sets whether the output is bipolar.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 13,
+    "minus12Ma": 13,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://manhattananalog.com/products/mix",
+    "label": "Manhattan Analog product page: +12V 13 mA, -12V 13 mA, +5V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "in 1",
+      "xMm": 4.8,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "color": "#f2f2f2",
+      "nutColor": "#f2f2f2"
+    },
+    {
+      "id": "in2",
+      "label": "in 2",
+      "xMm": 15.2,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "color": "#f2f2f2",
+      "nutColor": "#f2f2f2"
+    },
+    {
+      "id": "in3",
+      "label": "in 3",
+      "xMm": 4.8,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "color": "#f2f2f2",
+      "nutColor": "#f2f2f2"
+    },
+    {
+      "id": "out",
+      "label": "out",
+      "xMm": 15.2,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "color": "#f2f2f2",
+      "nutColor": "#f2f2f2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "1",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 17.2,
+      "diameterMm": 13.4,
+      "color": "#0c0c0d",
+      "bodyColor": "#0c0c0d",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "default": 5
+    },
+    {
+      "id": "level2",
+      "label": "2",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 37.5,
+      "diameterMm": 13.4,
+      "color": "#0c0c0d",
+      "bodyColor": "#0c0c0d",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "default": 5
+    },
+    {
+      "id": "level3",
+      "label": "3",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 57.8,
+      "diameterMm": 13.4,
+      "color": "#0c0c0d",
+      "bodyColor": "#0c0c0d",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "default": 5
+    },
+    {
+      "id": "outLevel",
+      "label": "O",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 78.2,
+      "diameterMm": 13.4,
+      "color": "#0c0c0d",
+      "bodyColor": "#0c0c0d",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://manhattananalog.com/products/mix",
+      "label": "Manhattan Analog product page: HP, depth, current, jacks, controls, jumper and panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

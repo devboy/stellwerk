@@ -1,0 +1,46 @@
+{
+  "variants": {"intellijel/qx": {"panel": "#dfe0e3", "ink": "#1d1e2b", "finish": "brushed", "well": "#1f2233", "white": "#f6f6f2", "red": "#d0233c", "red2": "#c92d55", "wine": "#7c1d27", "grey": "#9a9da8", "dgrey": "#44475a", "teal": "#1d1e2b", "light": "#8c8f9b"}},
+  "maker": "Intellijel",
+  "sign": {"at": [15.5, 125.4], "cap": 1.7, "length": 8.2},
+  "title": {"text": "Qx", "at": [15.55, 2.83], "cap": 3.42, "length": 5.6, "weight": 730},
+  "type": {"all": {"weight": 700}},
+  "parts": [
+    {"match": "*", "unnamed": true}
+  ],
+  "leds": [
+    {"x": 16.14, "y": 14.4, "d": 2.95, "color": "#8fd1ae"},
+    {"x": 16.14, "y": 27.38, "d": 2.95, "color": "#dbe04a"},
+    {"x": 16.14, "y": 42.01, "d": 2.95, "color": "#8fd1ae"},
+    {"x": 16.14, "y": 55.7, "d": 2.95, "color": "#dbe04a"},
+    {"x": 16.14, "y": 71.4, "d": 2.95, "color": "#8fd1ae"},
+    {"x": 16.14, "y": 84.5, "d": 2.95, "color": "#dbe04a"},
+    {"x": 16.14, "y": 99.96, "d": 2.95, "color": "#8fd1ae"},
+    {"x": 16.14, "y": 112.94, "d": 2.95, "color": "#dbe04a"}
+  ],
+  "print": [
+    {"box": [2.33, 10.15, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOR 1", "at": [7.17, 20.3], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 14.4], [14.84, 14.4]], "weight": 0.35},
+    {"box": [2.33, 23.13, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOF 1", "at": [7.17, 33.28], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 27.38], [14.84, 27.38]], "weight": 0.35},
+    {"box": [2.33, 38.59, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOR 2", "at": [7.17, 48.74], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 42.01], [14.84, 42.01]], "weight": 0.35},
+    {"box": [2.33, 51.57, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOF 2", "at": [7.17, 61.72], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 55.7], [14.84, 55.7]], "weight": 0.35},
+    {"box": [2.33, 67.03, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOR 3", "at": [7.17, 77.3], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 71.4], [14.84, 71.4]], "weight": 0.35},
+    {"box": [2.33, 80.01, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOF 3", "at": [7.17, 90.28], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 84.5], [14.84, 84.5]], "weight": 0.35},
+    {"box": [2.33, 95.59, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOR 4", "at": [7.17, 105.86], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 99.96], [14.84, 99.96]], "weight": 0.35},
+    {"box": [2.33, 108.57, 9.8, 12.27], "fill": "$well", "radius": 0.6},
+    {"text": "EOF 4", "at": [7.17, 118.96], "cap": 2.12, "length": 7.32, "color": "$white"},
+    {"line": [[12.24, 112.94], [14.84, 112.94]], "weight": 0.35}
+  ]
+}

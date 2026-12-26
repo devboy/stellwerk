@@ -1,6 +1,6 @@
 {
   "variants": {
-    "schlappi-engineering/100-grit/black": {"panel":"#27272c","ink":"#eeede8","faint":"#94979b","grit":"#d7d9dc","socket":"#050506","well":"#c9d0d8","lamp":"#cfe2ff","finish":"anodised"}
+    "schlappi-engineering/100-grit/black": {"panel":"#27272c","ink":"#eeede8","faint":"#94979b","socket":"#050506","well":"#c9d0d8","lamp":"#cfe2ff","finish":"anodised"}
   },
   "maker": "Schlappi Engineering",
   "sheen": 0.1,
@@ -20,9 +20,6 @@
   "leds": [
     {"x":25.7,"y":13.9,"d":6.6,"color":"$lamp","lit":true},
     {"x":45.5,"y":13.9,"d":6.6,"color":"$lamp","lit":true}
-  ],
-  "motifs": [
-    {"motif":"chips","color":"$grit","areas":[[17,70,11,34],[43,66,10,36],[2,99,68,5]],"count":260,"seed":41}
   ],
   "print": [
     {"ring":"touchDist2Out","r":4,"fill":"$socket"},

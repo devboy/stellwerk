@@ -1,0 +1,1365 @@
+{
+  "id": "wmd/metron",
+  "manufacturer": "WMD",
+  "model": "Metron",
+  "variant": "",
+  "hp": 36,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "A sixteen channel gate and trigger sequencer with a large button matrix, variations, fills and live performance functions. It is meant as the rhythm centre of a system and can be extended with expanders.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 240,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/metron",
+    "label": "Maker manual, specifications: maximum consumption +12V: 240mA, -12V: 0mA (typical 180mA)."
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 8.8,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 21.4,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET IN",
+      "xMm": 34,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "assign1",
+      "label": "ASSGN1 IN",
+      "xMm": 8.8,
+      "yMm": 23.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "assign2",
+      "label": "ASSGN2 IN",
+      "xMm": 21.4,
+      "yMm": 23.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "resetOut",
+      "label": "RESET OUT",
+      "xMm": 34,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 65.55,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 65.55,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 78.21,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 78.21,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 90.87,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 90.87,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 103.53,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 103.53,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out9",
+      "label": "OUT 9",
+      "xMm": 116.19,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out10",
+      "label": "OUT 10",
+      "xMm": 116.19,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out11",
+      "label": "OUT 11",
+      "xMm": 128.85,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out12",
+      "label": "OUT 12",
+      "xMm": 128.85,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out13",
+      "label": "OUT 13",
+      "xMm": 141.51,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out14",
+      "label": "OUT 14",
+      "xMm": 141.51,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out15",
+      "label": "OUT 15",
+      "xMm": 154.17,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out16",
+      "label": "OUT 16",
+      "xMm": 154.17,
+      "yMm": 23.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder1",
+      "label": "ENCODER 1",
+      "xMm": 140.9,
+      "yMm": 46.7,
+      "kind": "encoder",
+      "diameterMm": 15,
+      "color": "#141416",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encoder2",
+      "label": "ENCODER 2",
+      "xMm": 171.8,
+      "yMm": 46.7,
+      "kind": "encoder",
+      "diameterMm": 15,
+      "color": "#141416",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "compose",
+      "label": "COMPOSE",
+      "xMm": 21.4,
+      "yMm": 36.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "varA",
+      "label": "VARIATION A",
+      "xMm": 21.27,
+      "yMm": 48.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "varB",
+      "label": "VARIATION B",
+      "xMm": 31.35,
+      "yMm": 48.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "varC",
+      "label": "VARIATION C",
+      "xMm": 41.43,
+      "yMm": 48.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "varD",
+      "label": "VARIATION D",
+      "xMm": 51.51,
+      "yMm": 48.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "varE",
+      "label": "VARIATION E",
+      "xMm": 61.6,
+      "yMm": 48.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "group1",
+      "label": "TRACK GROUP 1-4",
+      "xMm": 8.8,
+      "yMm": 36.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "group2",
+      "label": "TRACK GROUP 5-8",
+      "xMm": 8.8,
+      "yMm": 46.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "group3",
+      "label": "TRACK GROUP 9-12",
+      "xMm": 8.8,
+      "yMm": 56.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "group4",
+      "label": "TRACK GROUP 13-16",
+      "xMm": 8.8,
+      "yMm": 67,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "track1",
+      "label": "TRACK 1",
+      "xMm": 8.8,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "track2",
+      "label": "TRACK 2",
+      "xMm": 8.8,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "track3",
+      "label": "TRACK 3",
+      "xMm": 8.8,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "track4",
+      "label": "TRACK 4",
+      "xMm": 8.8,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "dupl",
+      "label": "DUPL",
+      "xMm": 21.27,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 31.35,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "nudge",
+      "label": "NUDGE",
+      "xMm": 41.43,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "ptnLength",
+      "label": "PTN LENGTH",
+      "xMm": 51.51,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "random",
+      "label": "RANDOM",
+      "xMm": 61.6,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "burst",
+      "label": "BURST",
+      "xMm": 71.68,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 81.76,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "xMm": 102.03,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "global",
+      "label": "GLOBAL",
+      "xMm": 112.11,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "sBus",
+      "label": "S-BUS",
+      "xMm": 122.31,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "triplet",
+      "label": "TRIPLET",
+      "xMm": 132.39,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "fillFx",
+      "label": "FILL FX",
+      "xMm": 142.47,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 162.75,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "record",
+      "label": "RECORD / PAUSE",
+      "xMm": 172.95,
+      "yMm": 60.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "memory",
+      "label": "MEMORY",
+      "xMm": 95.1,
+      "yMm": 48.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute1",
+      "label": "MUTE 1",
+      "xMm": 21.27,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute2",
+      "label": "MUTE 2",
+      "xMm": 31.35,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute3",
+      "label": "MUTE 3",
+      "xMm": 41.43,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute4",
+      "label": "MUTE 4",
+      "xMm": 51.51,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute5",
+      "label": "MUTE 5",
+      "xMm": 61.6,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute6",
+      "label": "MUTE 6",
+      "xMm": 71.68,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute7",
+      "label": "MUTE 7",
+      "xMm": 81.76,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute8",
+      "label": "MUTE 8",
+      "xMm": 91.84,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute9",
+      "label": "MUTE 9",
+      "xMm": 102.03,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute10",
+      "label": "MUTE 10",
+      "xMm": 112.11,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute11",
+      "label": "MUTE 11",
+      "xMm": 122.31,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute12",
+      "label": "MUTE 12",
+      "xMm": 132.39,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute13",
+      "label": "MUTE 13",
+      "xMm": 142.47,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute14",
+      "label": "MUTE 14",
+      "xMm": 152.67,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute15",
+      "label": "MUTE 15",
+      "xMm": 162.75,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mute16",
+      "label": "MUTE 16",
+      "xMm": 172.95,
+      "yMm": 82.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll1",
+      "label": "ROLL 1",
+      "xMm": 21.27,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll2",
+      "label": "ROLL 2",
+      "xMm": 31.35,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll3",
+      "label": "ROLL 3",
+      "xMm": 41.43,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll4",
+      "label": "ROLL 4",
+      "xMm": 51.51,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll5",
+      "label": "ROLL 5",
+      "xMm": 61.6,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll6",
+      "label": "ROLL 6",
+      "xMm": 71.68,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll7",
+      "label": "ROLL 7",
+      "xMm": 81.76,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll8",
+      "label": "ROLL 8",
+      "xMm": 91.84,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll9",
+      "label": "ROLL 9",
+      "xMm": 102.03,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll10",
+      "label": "ROLL 10",
+      "xMm": 112.11,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll11",
+      "label": "ROLL 11",
+      "xMm": 122.31,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll12",
+      "label": "ROLL 12",
+      "xMm": 132.39,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll13",
+      "label": "ROLL 13",
+      "xMm": 142.47,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll14",
+      "label": "ROLL 14",
+      "xMm": 152.67,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll15",
+      "label": "ROLL 15",
+      "xMm": 162.75,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll16",
+      "label": "ROLL 16",
+      "xMm": 172.95,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop1",
+      "label": "LOOP 1",
+      "xMm": 21.27,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop2",
+      "label": "LOOP 2",
+      "xMm": 31.35,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop3",
+      "label": "LOOP 3",
+      "xMm": 41.43,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop4",
+      "label": "LOOP 4",
+      "xMm": 51.51,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop5",
+      "label": "LOOP 5",
+      "xMm": 61.6,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop6",
+      "label": "LOOP 6",
+      "xMm": 71.68,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop7",
+      "label": "LOOP 7",
+      "xMm": 81.76,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop8",
+      "label": "LOOP 8",
+      "xMm": 91.84,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop9",
+      "label": "LOOP 9",
+      "xMm": 102.03,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop10",
+      "label": "LOOP 10",
+      "xMm": 112.11,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop11",
+      "label": "LOOP 11",
+      "xMm": 122.31,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop12",
+      "label": "LOOP 12",
+      "xMm": 132.39,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop13",
+      "label": "LOOP 13",
+      "xMm": 142.47,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop14",
+      "label": "LOOP 14",
+      "xMm": 152.67,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop15",
+      "label": "LOOP 15",
+      "xMm": 162.75,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "loop16",
+      "label": "LOOP 16",
+      "xMm": 172.95,
+      "yMm": 102.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 21.27,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 31.35,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 41.43,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 51.51,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 61.6,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 71.68,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 81.76,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 91.84,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate9",
+      "label": "GATE 9",
+      "xMm": 102.03,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate10",
+      "label": "GATE 10",
+      "xMm": 112.11,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate11",
+      "label": "GATE 11",
+      "xMm": 122.31,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate12",
+      "label": "GATE 12",
+      "xMm": 132.39,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate13",
+      "label": "GATE 13",
+      "xMm": 142.47,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate14",
+      "label": "GATE 14",
+      "xMm": 152.67,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate15",
+      "label": "GATE 15",
+      "xMm": 162.75,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "gate16",
+      "label": "GATE 16",
+      "xMm": 172.95,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#a7a9ac",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/metron",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 21.6,
+      "y": 3
+    },
+    {
+      "x": 162.8,
+      "y": 3
+    },
+    {
+      "x": 21.6,
+      "y": 125.5
+    },
+    {
+      "x": 162.8,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 69.8,
+      "y": 41.2,
+      "width": 17.6,
+      "height": 11.3,
+      "color": "#3a0a0e"
+    },
+    {
+      "x": 103.1,
+      "y": 41.2,
+      "width": 26.7,
+      "height": 11.3,
+      "color": "#3a0a0e"
+    },
+    {
+      "x": 151.8,
+      "y": 41.2,
+      "width": 9.1,
+      "height": 11.3,
+      "color": "#3a0a0e"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 8.76,
+      "y": 74.79,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 34.02,
+      "y": 36.66,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 92.07,
+      "y": 60.65,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 152.67,
+      "y": 60.65,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 15.02,
+      "y": 117.67,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 97.17,
+      "y": 117.67,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    },
+    {
+      "x": 177.93,
+      "y": 117.44,
+      "diameterMm": 3.9,
+      "color": "#c4c6c8"
+    }
+  ]
+}

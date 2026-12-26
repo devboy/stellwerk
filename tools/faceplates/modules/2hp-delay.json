@@ -1,0 +1,136 @@
+{
+ "variants": {
+  "2hp/delay/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/delay/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Delay",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Delay",
+  "at": [
+   5.1,
+   7.7
+  ],
+  "cap": 3,
+  "length": 9.1,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.1
+  ],
+  "cap": 3.1,
+  "length": 6.9
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.1,
+    21.6
+   ],
+   "cap": 2.3,
+   "length": 2.5
+  },
+  {
+   "text": "TIME",
+   "at": [
+    5.1,
+    47.4
+   ],
+   "cap": 2.3,
+   "length": 5.9
+  },
+  {
+   "text": "FDBK",
+   "at": [
+    5.1,
+    74.1
+   ],
+   "cap": 2.3,
+   "length": 6.5
+  },
+  {
+   "text": "MIX",
+   "at": [
+    5.1,
+    100.8
+   ],
+   "cap": 2.3,
+   "length": 4.6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    115.7
+   ],
+   "cap": 2.3,
+   "length": 5.2
+  },
+  {
+   "line": [
+    [
+     5.1,
+     32.5
+    ],
+    [
+     5.1,
+     38
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     59.2
+    ],
+    [
+     5.1,
+     64.5
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     86
+    ],
+    [
+     5.1,
+     91.5
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

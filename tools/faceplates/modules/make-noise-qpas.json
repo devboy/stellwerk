@@ -116,7 +116,7 @@
     {"line":[[53.94,121.91],[73.71,121.91],[77.73,118.25]],"color":"$gold","weight":0.45,"arrow":"end"}
   ],
   "motifs": [
-    {"motif":"flint","pieces":[{"kind":"hatch","area":[27.46,8.18,6.59,12.45],"color":"$ink","angle":45},{"kind":"hatch","area":[37.71,11.84,7.57,10.01],"color":"$gold","angle":45},{"kind":"broken","points":[[40.39,69.44],[48.69,54.79],[54.79,52.6],[58.45,37.71],[62.36,34.05]],"color":"$gold"},{"kind":"broken","points":[[42.83,69.44],[50.16,58.21],[57.23,54.79]],"color":"$ink","width":0.35},{"kind":"sparks","area":[18.18,40.15,5.49,13.42],"color":"$gold","count":7},{"kind":"sparks","area":[14.52,58.45,13.42,5.49],"color":"$ink","count":6},{"kind":"grid","area":[43.81,26.73,7.32,7.32],"color":"$gold"},{"kind":"grid","area":[25.75,58.45,3.66,7.32],"color":"$gold"},{"kind":"hatch","area":[51.38,67,11.96,2.44],"color":"$gold","angle":90},{"kind":"sparks","area":[1.83,60.89,15.13,3.42],"color":"$gold","count":5}]}
+    {"motif":"flint","pieces":[{"kind":"hatch","area":[27.46,8.18,6.59,12.45],"color":"$ink","angle":45},{"kind":"hatch","area":[37.71,11.84,7.57,10.01],"color":"$gold","angle":45},{"kind":"sparks","area":[18.18,40.15,5.49,13.42],"color":"$gold","count":7},{"kind":"sparks","area":[14.52,58.45,13.42,5.49],"color":"$ink","count":6},{"kind":"grid","area":[43.81,26.73,7.32,7.32],"color":"$gold"},{"kind":"grid","area":[25.75,58.45,3.66,7.32],"color":"$gold"},{"kind":"hatch","area":[51.38,67,11.96,2.44],"color":"$gold","angle":90},{"kind":"sparks","area":[1.83,60.89,15.13,3.42],"color":"$gold","count":5}]}
   ],
   "sign": {"at":[44.79,125.69],"cap":2.1,"length":14}
 }

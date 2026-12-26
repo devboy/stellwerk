@@ -1,6 +1,6 @@
 {
   "1010music": ["1010 Music"],
-  "ALM Busy Circuits": ["ALM", "ALM/Busy Circuits", "Busy Circuits"],
+  "ALM Busy Circuits": ["ALM", "ALM/Busy Circuits", "Busy Circuits", "Worng × ALM"],
   "Forge TME": ["Forge", "The Forge"],
   "Industrial Music Electronics": ["The Harvestman", "Harvestman", "IME"],
   "Rides in the Storm": ["RITS"],
@@ -28,5 +28,12 @@
   "Squarp Instruments": ["Squarp"],
   "Instruō": ["Instruo Modular"],
   "Rossum Electro-Music": ["Rossum"],
-  "Joranalogue Audio Design": ["Joranalogue"]
+  "Joranalogue Audio Design": ["Joranalogue"],
+  "Make Noise": ["Make Noise/soundhack", "soundhack"],
+  "Meng Qi Music": ["Meng Qi"],
+  "Erica Synths": ["Hexinverter Électronique"],
+  "After Later Audio": ["After Later"],
+  "Pittsburgh Modular": ["Pittsburgh Modular Synthesizers"],
+  "Random*Source": ["Serge"],
+  "Music Thing Modular": ["Music Thing"]
 }

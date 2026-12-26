@@ -1,0 +1,242 @@
+{
+  "id": "doepfer/a-166",
+  "manufacturer": "Doepfer",
+  "model": "A-166",
+  "aliases": [
+    "A-166 Logic",
+    "A-166 Dual Logic Module"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Two logic units that give AND, OR and exclusive OR of up to three gate signals at once, each output with a lamp. Two separate inverters turn any of them into NAND, NOR or NEXOR.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a166.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "aIn1",
+      "label": "Unit 1 In 1",
+      "xMm": 8.9,
+      "yMm": 16.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "aIn2",
+      "label": "Unit 1 In 2",
+      "xMm": 8.9,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "aIn3",
+      "label": "Unit 1 In 3",
+      "xMm": 8.9,
+      "yMm": 44,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "and1",
+      "label": "Unit 1 AND",
+      "xMm": 28.1,
+      "yMm": 16.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "or1",
+      "label": "Unit 1 OR",
+      "xMm": 28.1,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "xor1",
+      "label": "Unit 1 XOR",
+      "xMm": 28.1,
+      "yMm": 44,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bIn1",
+      "label": "Unit 2 In 1",
+      "xMm": 8.9,
+      "yMm": 57.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bIn2",
+      "label": "Unit 2 In 2",
+      "xMm": 8.9,
+      "yMm": 71,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bIn3",
+      "label": "Unit 2 In 3",
+      "xMm": 8.9,
+      "yMm": 84.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "and2",
+      "label": "Unit 2 AND",
+      "xMm": 28.1,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "or2",
+      "label": "Unit 2 OR",
+      "xMm": 28.1,
+      "yMm": 71,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "xor2",
+      "label": "Unit 2 XOR",
+      "xMm": 28.1,
+      "yMm": 84.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "inv1In",
+      "label": "Inverter 1 In",
+      "xMm": 8.9,
+      "yMm": 98.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "inv1Out",
+      "label": "Inverter 1 Out",
+      "xMm": 28.1,
+      "yMm": 98.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "inv2In",
+      "label": "Inverter 2 In",
+      "xMm": 8.9,
+      "yMm": 111.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "inv2Out",
+      "label": "Inverter 2 Out",
+      "xMm": 28.1,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a166.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a166_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+ "variants": {
+  "2hp/euclid/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/euclid/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Euclid",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Euclid",
+  "at": [
+   5.1,
+   8.3
+  ],
+  "cap": 2.8,
+  "length": 8.7,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.5
+  ],
+  "cap": 3.2,
+  "length": 6.8
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    21.7
+   ],
+   "cap": 2.3,
+   "length": 5.9
+  },
+  {
+   "text": "RESET",
+   "at": [
+    5.1,
+    35.2
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "LENGTH",
+   "at": [
+    5.1,
+    48.3
+   ],
+   "cap": 2.3,
+   "length": 9.5
+  },
+  {
+   "text": "STEPS",
+   "at": [
+    5.1,
+    61
+   ],
+   "cap": 2.3,
+   "length": 7.2
+  },
+  {
+   "text": "LENGTH",
+   "at": [
+    5.1,
+    74.1
+   ],
+   "cap": 2.3,
+   "length": 9.5
+  },
+  {
+   "text": "STEPS",
+   "at": [
+    5.1,
+    88.5
+   ],
+   "cap": 2.3,
+   "length": 7.2
+  },
+  {
+   "text": "OFFSET",
+   "at": [
+    5.1,
+    101.1
+   ],
+   "cap": 2.3,
+   "length": 8.9
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    107.5
+   ],
+   "cap": 2.3,
+   "length": 4.9
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 104.9,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

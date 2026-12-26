@@ -1,0 +1,148 @@
+{
+  "id": "doepfer/a-146",
+  "manufacturer": "Doepfer",
+  "model": "A-146",
+  "aliases": [
+    "A-146 LFO2",
+    "A-146 Low Frequency Oscillator 2",
+    "A-146 Variable Waveform LFO"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Low frequency oscillator whose waveform moves from rising saw through triangle to falling saw on one knob, which also sets the width of its pulse outputs. Three ranges reach from cycles of minutes up to audio rate.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a146.htm",
+    "label": "Maker page: Strombedarf/Current +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "squareOut",
+      "label": "Square",
+      "xMm": 7.5,
+      "yMm": 80.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 17,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pulseOut",
+      "label": "Positive Square",
+      "xMm": 7.5,
+      "yMm": 94.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "triangleOut",
+      "label": "Saw / Triangle",
+      "xMm": 7.5,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "Frequ.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.4,
+      "yMm": 23.8
+    },
+    {
+      "id": "range",
+      "label": "Frequ. Range",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "M",
+        "H",
+        "L"
+      ],
+      "default": "H",
+      "xMm": 21.3,
+      "yMm": 43.9,
+      "diameterMm": 6.6,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "waveform",
+      "label": "Waveform",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.4,
+      "yMm": 64.6,
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a146.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A146_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

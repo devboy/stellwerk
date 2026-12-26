@@ -1,0 +1,119 @@
+{
+ "variants": {
+  "2hp/verb/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/verb/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Verb",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Verb",
+  "at": [
+   5.1,
+   7.9
+  ],
+  "cap": 3,
+  "length": 8.3,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.5
+  ],
+  "cap": 3,
+  "length": 6.8
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN L",
+   "at": [
+    5.1,
+    21.2
+   ],
+   "cap": 2.3,
+   "length": 5.2
+  },
+  {
+   "text": "IN R",
+   "at": [
+    5.1,
+    33.9
+   ],
+   "cap": 2.3,
+   "length": 5.2
+  },
+  {
+   "text": "TIME",
+   "at": [
+    5.1,
+    47.9
+   ],
+   "cap": 2.3,
+   "length": 6.6
+  },
+  {
+   "text": "DAMP",
+   "at": [
+    5.1,
+    61.5
+   ],
+   "cap": 2.3,
+   "length": 8.4
+  },
+  {
+   "text": "MIX",
+   "at": [
+    5.1,
+    91
+   ],
+   "cap": 2.3,
+   "length": 5.3
+  },
+  {
+   "text": "OUTS",
+   "at": [
+    5.1,
+    105.6
+   ],
+   "cap": 2.3,
+   "length": 7.4
+  },
+  {
+   "line": [
+    [
+     5.1,
+     72.8
+    ],
+    [
+     5.1,
+     79.9
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

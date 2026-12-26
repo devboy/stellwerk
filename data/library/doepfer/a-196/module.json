@@ -1,0 +1,193 @@
+{
+  "id": "doepfer/a-196",
+  "manufacturer": "Doepfer",
+  "model": "A-196",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Phase locked loop with its own oscillator, three phase comparators and a low pass filter, each with sockets of its own. It can track an incoming signal, lock to its harmonics or make wobbling and gliding effects.",
+  "does": [
+    "source",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/A196.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -10mA (-12V), versions 2 and 3"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV In",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7.2,
+      "yMm": 22.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 23,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vcoOut",
+      "label": "VCO Out",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 7.2,
+      "yMm": 43.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 19,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 7.2,
+      "yMm": 64,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2 (Signal In)",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 7.2,
+      "yMm": 84.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pcOut",
+      "label": "Phase Comp. Out",
+      "direction": "out",
+      "xMm": 27.8,
+      "yMm": 84.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lpOut",
+      "label": "Low Pass Out",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 6.6,
+      "yMm": 105.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "offset",
+      "label": "Offs.",
+      "xMm": 27.6,
+      "yMm": 22.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 21.5,
+      "yMm": 43.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "hi",
+      "options": [
+        "low",
+        "hi",
+        "mid"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 6.6
+    },
+    {
+      "id": "type",
+      "label": "Type",
+      "xMm": 21.4,
+      "yMm": 64.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "2",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 6.6
+    },
+    {
+      "id": "frequ",
+      "label": "Frequ.",
+      "xMm": 27.6,
+      "yMm": 105.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/A196.htm",
+      "label": "Doepfer product page: width, depth, current, jacks and controls"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A196_man.pdf",
+      "label": "Doepfer manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.6
+    },
+    {
+      "x": 7.3,
+      "y": 125.8
+    }
+  ]
+}

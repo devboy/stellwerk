@@ -29,7 +29,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 20
     },
     {
       "id": "out2",
@@ -40,7 +41,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 22
     },
     {
       "id": "out3",
@@ -51,7 +53,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 32
     },
     {
       "id": "out4",
@@ -62,7 +65,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 5
     },
     {
       "id": "out5",
@@ -73,7 +77,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 28
     },
     {
       "id": "out6",
@@ -84,7 +89,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 20
     },
     {
       "id": "out7",
@@ -95,7 +101,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 15
     },
     {
       "id": "out8",
@@ -106,7 +113,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 45
     },
     {
       "id": "in1",
@@ -117,7 +125,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 5
     },
     {
       "id": "in2",
@@ -128,7 +137,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 5
     },
     {
       "id": "in3",
@@ -139,7 +149,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 30
     },
     {
       "id": "in4",
@@ -150,22 +161,19 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 30
     }
   ],
   "controls": [],
   "sources": [
     {
       "url": "https://expert-sleepers.co.uk/es8.html",
-      "label": "Maker product page: width, depth, current, jacks"
+      "label": "Maker product page: front picture, width, depth, current, jacks"
     },
     {
       "url": "https://expert-sleepers.co.uk/es8usermanual.html",
       "label": "Maker manual: panel diagram with sockets and indicators"
-    },
-    {
-      "url": "https://www.flickr.com/photos/expertsleepers/28890880022",
-      "label": "Maker front picture"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

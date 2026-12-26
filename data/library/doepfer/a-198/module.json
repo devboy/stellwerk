@@ -1,0 +1,177 @@
+{
+  "id": "doepfer/a-198",
+  "manufacturer": "Doepfer",
+  "model": "A-198",
+  "aliases": [
+    "A-198 TRC",
+    "A-198 Trautonium Manual / Ribbon Controller",
+    "A-198-1"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Module for a long ribbon manual with a pressure sensor, turning finger position and pressure into two control voltages and two gates. The playing manual is a separate part in its own frame, joined by a cable.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a198.htm",
+    "label": "Maker page: Strombedarf/Current +40mA (+12V) / -20mA (-12V) (module and manual together)"
+  },
+  "ports": [
+    {
+      "id": "positionGate",
+      "label": "Gate (Position)",
+      "xMm": 6.9,
+      "yMm": 23.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "positionCv",
+      "label": "CV (Position)",
+      "xMm": 6.9,
+      "yMm": 44.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pressureGate",
+      "label": "Gate (Pressure)",
+      "xMm": 6.9,
+      "yMm": 64.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 54,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pressureCv",
+      "label": "CV (Pressure)",
+      "xMm": 7,
+      "yMm": 85,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "hold",
+      "label": "Hold",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "xMm": 27.3,
+      "yMm": 23.5,
+      "diameterMm": 6.6
+    },
+    {
+      "id": "positionScale",
+      "label": "Scale (Position)",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 44.3
+    },
+    {
+      "id": "threshold",
+      "label": "Thres",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 64.6
+    },
+    {
+      "id": "pressureScale",
+      "label": "Scale (Pressure)",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.3,
+      "yMm": 85
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a198.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A198_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

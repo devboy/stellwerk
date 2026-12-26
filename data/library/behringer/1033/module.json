@@ -1,0 +1,319 @@
+{
+  "id": "behringer/1033",
+  "manufacturer": "Behringer",
+  "model": "Dual Envelope Generator Module 1033",
+  "aliases": ["1033 Dual Envelope Generator", "Dual Envelope Generator 1033"],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Two envelope generators, each with a gate delay and attack, initial decay, sustain and final decay. Every envelope comes out both upright and inverted, so a second sound can move the opposite way.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABX",
+    "label": "Behringer product page: \"16 HP, 50 mA +12 V, 20 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABX",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/de8b4649b49d4df7968b3990002d296c/QSG_BE_0720-ABX_DUAL-ENVELOPE-GENERATOR-MODULE-1033_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.63,
+      "y": 3.07
+    },
+    {
+      "x": 73.55,
+      "y": 3.07
+    },
+    {
+      "x": 7.63,
+      "y": 125.6
+    },
+    {
+      "x": 73.55,
+      "y": 125.6
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 8.9,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 21.51,
+      "yMm": 113.73,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outLNeg",
+      "label": "OUT L -",
+      "xMm": 34.23,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outLPos",
+      "label": "OUT L +",
+      "xMm": 46.95,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outRNeg",
+      "label": "OUT R -",
+      "xMm": 59.56,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outRPos",
+      "label": "OUT R +",
+      "xMm": 72.28,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "delayL",
+      "label": "GATE DELAY L",
+      "xMm": 20.24,
+      "yMm": 15.58,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "delayR",
+      "label": "GATE DELAY R",
+      "xMm": 60.83,
+      "yMm": 15.58,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "attackL",
+      "label": "ATTACK TIME L",
+      "xMm": 20.24,
+      "yMm": 33.28,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "attackR",
+      "label": "ATTACK TIME R",
+      "xMm": 60.83,
+      "yMm": 33.28,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "decayL",
+      "label": "INITIAL DECAY TIME L",
+      "xMm": 20.24,
+      "yMm": 51.09,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "decayR",
+      "label": "INITIAL DECAY TIME R",
+      "xMm": 60.83,
+      "yMm": 51.09,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "sustainL",
+      "label": "SUSTAIN LEVEL L",
+      "xMm": 20.24,
+      "yMm": 68.79,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "sustainR",
+      "label": "SUSTAIN LEVEL R",
+      "xMm": 60.83,
+      "yMm": 68.79,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "releaseL",
+      "label": "FINAL DECAY TIME L",
+      "xMm": 20.24,
+      "yMm": 86.59,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "releaseR",
+      "label": "FINAL DECAY TIME R",
+      "xMm": 60.83,
+      "yMm": 86.59,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "manualL",
+      "label": "MANUAL GATE L",
+      "xMm": 8.79,
+      "yMm": 100.48,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#c93a3f",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "modeL",
+      "label": "TRIGGER MODE L",
+      "xMm": 27.87,
+      "yMm": 100.48,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MULTIPLE",
+        "SINGLE"
+      ],
+      "default": "SINGLE",
+      "diameterMm": 6.2, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "manualR",
+      "label": "MANUAL GATE R",
+      "xMm": 72.28,
+      "yMm": 100.48,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#c93a3f",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "modeR",
+      "label": "TRIGGER MODE R",
+      "xMm": 53.2,
+      "yMm": 100.48,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MULTIPLE",
+        "SINGLE"
+      ],
+      "default": "SINGLE",
+      "diameterMm": 6.2, "nut": "round",
+      "color": "#d5d7d9"
+    }
+  ]
+}

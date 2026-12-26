@@ -1,0 +1,101 @@
+{
+  "id": "soundmachines/ls1lightstrip",
+  "manufacturer": "Soundmachines",
+  "model": "LS1lightstrip",
+  "aliases": ["LS1"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "A touch strip that turns finger movement into control voltage and a gate, live or held, and can record up to eight seconds of it and play it back in a loop. Good for hands-on modulation and repeating gestures.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.sound-machines.it/cms/wp-content/uploads/2013/11/LS1lightstrip_Manual_Sep2013.pdf",
+    "label": "Soundmachines manual, current rating: 100mA on the +12V rail (all LEDs on), 5/7mA on the negative supply"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "gate",
+      "xMm": 4.59,
+      "yMm": 115.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv",
+      "label": "cv",
+      "xMm": 14.91,
+      "yMm": 115.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "recMode",
+      "label": "rec/mode",
+      "kind": "button",
+      "physicalType": "touchpad",
+      "xMm": 9.83,
+      "yMm": 15.0,
+      "diameterMm": 5.2,
+      "keycap": {
+        "widthMm": 5.2,
+        "heightMm": 5.2,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#14161b",
+      "bezel": "#14161b"
+    },
+    {
+      "id": "strip",
+      "label": "Touch strip",
+      "kind": "button",
+      "physicalType": "touchpad",
+      "xMm": 10.16,
+      "yMm": 61.71,
+      "diameterMm": 15,
+      "keycap": {
+        "widthMm": 15,
+        "heightMm": 74.6,
+        "flat": true
+      },
+      "color": "#bcc9d8",
+      "bezel": "#bcc9d8"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sound-machines.it/product/ls1lightstrip/",
+      "label": "Soundmachines product page: functions, jumpers and panel picture"
+    },
+    {
+      "url": "https://www.sound-machines.it/cms/wp-content/uploads/2013/11/LS1lightstrip_Manual_Sep2013.pdf",
+      "label": "Soundmachines manual: 4 HP, current, modes, jacks, CV range and jumpers"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

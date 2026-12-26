@@ -1,0 +1,138 @@
+{
+ "variants": {
+  "2hp/freez": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  }
+ },
+ "maker": "2hp",
+ "name": "Freez",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Freez",
+  "at": [
+   5.1,
+   7.9
+  ],
+  "cap": 3.1,
+  "length": 8.4,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   6.4,
+   121.6
+  ],
+  "cap": 3,
+  "length": 6.1
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.1,
+    21.3
+   ],
+   "cap": 2.3,
+   "length": 2.5
+  },
+  {
+   "text": "SIZE",
+   "at": [
+    5.1,
+    44.8
+   ],
+   "cap": 2.3,
+   "length": 4.9
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    78.4
+   ],
+   "cap": 2.3,
+   "length": 5.4
+  },
+  {
+   "text": "S. RATE",
+   "at": [
+    5.1,
+    103.6
+   ],
+   "cap": 2.3,
+   "length": 8.2
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    118.2
+   ],
+   "cap": 2.3,
+   "length": 5.2
+  },
+  {
+   "line": [
+    [
+     5.1,
+     31
+    ],
+    [
+     5.1,
+     35.9
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     65.3
+    ],
+    [
+     5.1,
+     68.7
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     88.9
+    ],
+    [
+     5.1,
+     93.6
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 47.5,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

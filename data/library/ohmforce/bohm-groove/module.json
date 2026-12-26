@@ -1,0 +1,283 @@
+{
+  "id": "ohmforce/bohm-groove",
+  "manufacturer": "OhmForce",
+  "model": "Bohm Groove",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Expander for Bohm that adds a second kick voice played between the main hits, with a volume step for each tap, for rumbles and tops. It puts out the envelope of those taps as CV.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+    "label": "Maker manual, specifications: Groove +12V 20mA, -12V 10mA"
+  },
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 43.1,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.3
+    },
+    {
+      "x": 43.1,
+      "y": 125.3
+    }
+  ],
+  "ports": [
+    {
+      "id": "fxCv",
+      "label": "FX",
+      "xMm": 6.5,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 19.1,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "colorCv",
+      "label": "COLOR",
+      "xMm": 31.6,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "volCv",
+      "label": "VOL",
+      "xMm": 44.3,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lengthCv",
+      "label": "LENGTH",
+      "xMm": 6.5,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 19.1,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tapsCv",
+      "label": "TAPS",
+      "xMm": 31.6,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tapsOut",
+      "label": "TAPS OUT",
+      "xMm": 44.3,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "tap2",
+      "label": "TAPS 2",
+      "xMm": 8.47,
+      "yMm": 17.07,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "tap3",
+      "label": "TAPS 3",
+      "xMm": 25.28,
+      "yMm": 17.07,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "tap4",
+      "label": "TAPS 4",
+      "xMm": 42.23,
+      "yMm": 17.07,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 9.77,
+      "yMm": 38.05,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 29.71,
+      "yMm": 38.05,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 9.77,
+      "yMm": 61.12,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "color",
+      "label": "COLOR",
+      "xMm": 29.19,
+      "yMm": 61.12,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "vol",
+      "label": "VOL",
+      "xMm": 44.45,
+      "yMm": 56.4,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 2.6,
+      "travelMm": 47,
+      "capWidthMm": 8.7,
+      "capLengthMm": 10,
+      "color": "#f2f2ee",
+      "grip": "rounded",
+      "markColor": "#17181a"
+    },
+    {
+      "id": "fxAtten",
+      "label": "FX CV amount",
+      "xMm": 9.77,
+      "yMm": 80.67,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "colorAtten",
+      "label": "COLOR CV amount",
+      "xMm": 29.32,
+      "yMm": 80.67,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+      "label": "Maker manual, specifications: width, depth, current"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/overview/index.html",
+      "label": "Maker manual, overview: names and functions of controls and jacks"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/_images/outline-groove.svg",
+      "label": "Maker manual panel drawing: layout"
+    },
+    {
+      "url": "https://schneidersladen.de/en/ohm-force-bohm-groove-expander-for-bohm",
+      "label": "SchneidersLaden product photo: colours, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

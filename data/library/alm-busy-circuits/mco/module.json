@@ -28,7 +28,7 @@
       "yMm": 19.85,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 34
     },
     {
       "id": "ext",
@@ -37,7 +37,7 @@
       "yMm": 19.85,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 32
     },
     {
       "id": "trig",
@@ -46,7 +46,7 @@
       "yMm": 19.85,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 40
     },
     {
       "id": "cv1",
@@ -55,7 +55,7 @@
       "yMm": 34,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 44
     },
     {
       "id": "cv2",
@@ -64,7 +64,7 @@
       "yMm": 34,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 20
     },
     {
       "id": "cv3",
@@ -73,7 +73,7 @@
       "yMm": 34,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 20
     },
     {
       "id": "outA",
@@ -82,7 +82,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 12
     },
     {
       "id": "outB",
@@ -91,7 +91,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 49
     }
   ],
   "controls": [

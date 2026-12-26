@@ -1,0 +1,335 @@
+{
+  "id": "erica-synths/drum-mixer",
+  "manufacturer": "Erica Synths",
+  "model": "Drum Mixer",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Seven-input mixer for drum voices with a built-in vactrol compressor, level lamps and up to 6 dB of boost. The first three inputs can also feed a separate send output for external effects.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 41,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/719/file_id/212/",
+    "label": "Maker manual and product page: 65mA@+12V, 41mA@-12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 11.5,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 23.5,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 35.6,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 47.5,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 11.5,
+      "yMm": 109.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 23.5,
+      "yMm": 109.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 35.6,
+      "yMm": 109.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "auxOut",
+      "label": "AUX OUT",
+      "xMm": 59.6,
+      "yMm": 97.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mainOut",
+      "label": "MAIN OUT",
+      "xMm": 59.6,
+      "yMm": 109.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 13.7,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 35.75,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 57.8,
+      "yMm": 23.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 13.7,
+      "yMm": 49.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 35.75,
+      "yMm": 49.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "compAmount",
+      "label": "COMP. AMT",
+      "xMm": 57.8,
+      "yMm": 49.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 13.7,
+      "yMm": 75.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 35.75,
+      "yMm": 75.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 57.8,
+      "yMm": 75.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#2b2c30",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "skirt": {
+        "color": "#222327",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "send1",
+      "label": "A+M/M 1",
+      "xMm": 6.1,
+      "yMm": 35.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "M",
+        "A+M"
+      ],
+      "default": "M",
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "send2",
+      "label": "A+M/M 2",
+      "xMm": 6.1,
+      "yMm": 61.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "M",
+        "A+M"
+      ],
+      "default": "M",
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "send3",
+      "label": "A+M/M 3",
+      "xMm": 6.1,
+      "yMm": 87.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "M",
+        "A+M"
+      ],
+      "default": "M",
+      "diameterMm": 5.4,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/drum-mixer-322/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/719/file_id/212/",
+      "label": "Erica Synths user manual: panel drawing, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,146 @@
+{
+  "id": "behringer/904b",
+  "manufacturer": "Behringer",
+  "model": "904B Voltage Controlled High Pass Filter",
+  "aliases": [
+    "904B"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A voltage-controlled high-pass filter in the manner of early large modular systems, with two frequency ranges. It thins out bass under voltage control and pairs with the matching low-pass for band effects.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAT",
+    "label": "Behringer product page: \"8 HP, 55 mA +12 V, 55 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAT",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/c3f1457076be41fa8c03c74f0e9ea359/QSG_BE_0720-AAT_904B-VOLTAGE-CONTROLLED-HIGH-PASS-FILTER_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 2.95
+    },
+    {
+      "x": 7.62,
+      "y": 125.53
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "sigIn",
+      "label": "SIG IN",
+      "xMm": 7.33,
+      "yMm": 101.24,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sigOut",
+      "label": "SIG OUT",
+      "xMm": 33.24,
+      "yMm": 101.24,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv1",
+      "label": "CONTROL INPUT 1",
+      "xMm": 7.33,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv2",
+      "label": "CONTROL INPUT 2",
+      "xMm": 20.29,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv3",
+      "label": "CONTROL INPUT 3",
+      "xMm": 33.24,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fixedCv",
+      "label": "FIXED CONTROL VOLTAGE",
+      "xMm": 20.29,
+      "yMm": 28.0,
+      "kind": "knob",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "frequencyRange",
+      "label": "FREQUENCY RANGE",
+      "xMm": 20.29,
+      "yMm": 55.14,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1,
+      "diameterMm": 16.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "smooth",
+      "mark": "ridge",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.9,
+      "skirt": {
+        "color": "#232427",
+        "knob": 0.42
+      },
+      "startDeg": -15,
+      "endDeg": 15
+    }
+  ]
+}

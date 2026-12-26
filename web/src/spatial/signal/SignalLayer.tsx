@@ -5,6 +5,7 @@ import { cablesWithAll } from '../../model/tags';
 import { createNames } from '../../model/names';
 import type { Narrowing } from '../../workbench/api';
 import type { SignalPort } from '../../rack3d/view/specialViews';
+import { wheelTravel } from '../../views/wheelTravel';
 import { cablesOfKind, legendKinds } from './kindCables';
 import { KindSample } from './KindSample';
 import { shortName } from './shortName';
@@ -156,7 +157,7 @@ export function SignalLayer({
               className="signal-tags"
               aria-label="Tags"
               onWheel={event => {
-                event.currentTarget.scrollLeft += event.deltaY;
+                event.currentTarget.scrollLeft += wheelTravel(event.nativeEvent).y;
               }}
             >
               {tags.map(({ id, label, color }, index) => (

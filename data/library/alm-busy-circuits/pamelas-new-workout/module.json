@@ -29,7 +29,7 @@
       "yMm": 91.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 5
     },
     {
       "id": "out2",
@@ -38,7 +38,7 @@
       "yMm": 91.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 54
     },
     {
       "id": "out3",
@@ -47,7 +47,7 @@
       "yMm": 91.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 57
     },
     {
       "id": "out4",
@@ -56,7 +56,7 @@
       "yMm": 91.503,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 57
     },
     {
       "id": "out5",
@@ -65,7 +65,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 59
     },
     {
       "id": "out6",
@@ -74,7 +74,7 @@
       "yMm": 108.554,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 57
     },
     {
       "id": "out7",
@@ -83,7 +83,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 56
     },
     {
       "id": "out8",
@@ -92,7 +92,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 6
     },
     {
       "id": "clockIn",
@@ -101,7 +101,7 @@
       "yMm": 19.3,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 52
     },
     {
       "id": "runIn",
@@ -110,7 +110,7 @@
       "yMm": 19.3,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 43
     },
     {
       "id": "cvIn1",
@@ -119,7 +119,7 @@
       "yMm": 19.3,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 32
     },
     {
       "id": "cvIn2",
@@ -128,7 +128,7 @@
       "yMm": 19.3,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2
+      "diameterMm": 8.2, "nut": "hex", "turnDeg": 48
     }
   ],
   "controls": [

@@ -1,0 +1,147 @@
+{
+  "id": "doepfer/a-132-1",
+  "manufacturer": "Doepfer",
+  "model": "A-132-1",
+  "aliases": [
+    "A132-1",
+    "A-132-1 Dual VCA",
+    "A-132-1 Dual Voltage Controlled Amplifier"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two linear voltage-controlled amplifiers in a narrow panel, each with two summed control inputs. They are meant mainly for setting the level of control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a132.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1_1",
+      "label": "VCA 1 CV1",
+      "xMm": 12.8,
+      "yMm": 16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2_1",
+      "label": "VCA 1 CV2",
+      "xMm": 12.8,
+      "yMm": 29.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1",
+      "label": "VCA 1 Sig. In",
+      "xMm": 12.8,
+      "yMm": 43.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "VCA 1 Sig. Out",
+      "xMm": 12.8,
+      "yMm": 57.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1_2",
+      "label": "VCA 2 CV1",
+      "xMm": 12.8,
+      "yMm": 70.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2_2",
+      "label": "VCA 2 CV2",
+      "xMm": 12.8,
+      "yMm": 84.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "VCA 2 Sig. In",
+      "xMm": 12.8,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "VCA 2 Sig. Out",
+      "xMm": 12.8,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a132.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A132_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

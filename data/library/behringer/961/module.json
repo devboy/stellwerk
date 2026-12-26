@@ -1,0 +1,462 @@
+{
+  "id": "behringer/961",
+  "manufacturer": "Behringer",
+  "model": "961 Interface",
+  "aliases": [
+    "961"
+  ],
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A converter between the two trigger styles of early modular systems, with trigger outputs derived from audio and adjustable switch-on times. It lets keyboards, sequencers and envelopes of different habits start one another.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABB",
+    "label": "Behringer product page: \"21 HP, 50 mA +12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABB",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/c62b014b507c4472ac77dc219d01e8d2/QSG_BE_0720-ABB_961%20INTERFACE_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.57,
+      "y": 2.95
+    },
+    {
+      "x": 7.57,
+      "y": 125.53
+    },
+    {
+      "x": 99.09,
+      "y": 2.95
+    },
+    {
+      "x": 99.09,
+      "y": 125.53
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "AUDIO IN",
+      "xMm": 21.86,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "audioTrigOut1",
+      "label": "V-TRIG OUT from AUDIO IN 1",
+      "xMm": 78.43,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "audioTrigOut2",
+      "label": "V-TRIG OUT from AUDIO IN 2",
+      "xMm": 91.09,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "strigIn1",
+      "label": "S-TRIG IN 1",
+      "xMm": 16.14,
+      "yMm": 45.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigFromS11",
+      "label": "V-TRIG OUT 1, socket 1",
+      "xMm": 33.95,
+      "yMm": 45.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigFromS12",
+      "label": "V-TRIG OUT 1, socket 2",
+      "xMm": 46.62,
+      "yMm": 45.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA11",
+      "label": "V-TRIG IN 1 A1",
+      "xMm": 9.76,
+      "yMm": 58.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB11",
+      "label": "V-TRIG IN 1 B1",
+      "xMm": 22.43,
+      "yMm": 58.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA12",
+      "label": "V-TRIG IN 1 A2",
+      "xMm": 9.76,
+      "yMm": 69.24,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB12",
+      "label": "V-TRIG IN 1 B2",
+      "xMm": 22.43,
+      "yMm": 69.24,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA13",
+      "label": "V-TRIG IN 1 A3",
+      "xMm": 9.76,
+      "yMm": 80.38,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB13",
+      "label": "V-TRIG IN 1 B3",
+      "xMm": 22.43,
+      "yMm": 80.38,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA14",
+      "label": "V-TRIG IN 1 A4",
+      "xMm": 9.76,
+      "yMm": 91.53,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB14",
+      "label": "V-TRIG IN 1 B4",
+      "xMm": 22.43,
+      "yMm": 91.53,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA15",
+      "label": "V-TRIG IN 1 A5",
+      "xMm": 9.76,
+      "yMm": 102.57,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB15",
+      "label": "V-TRIG IN 1 B5",
+      "xMm": 22.43,
+      "yMm": 102.57,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA16",
+      "label": "V-TRIG IN 1 A6",
+      "xMm": 9.76,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB16",
+      "label": "V-TRIG IN 1 B6",
+      "xMm": 22.43,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "strigOut1",
+      "label": "S-TRIG OUT 1",
+      "xMm": 40.24,
+      "yMm": 108.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "strigIn2",
+      "label": "S-TRIG IN 2",
+      "xMm": 66.95,
+      "yMm": 45.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigFromS21",
+      "label": "V-TRIG OUT 2, socket 1",
+      "xMm": 84.76,
+      "yMm": 45.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigFromS22",
+      "label": "V-TRIG OUT 2, socket 2",
+      "xMm": 97.43,
+      "yMm": 45.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA21",
+      "label": "V-TRIG IN 2 A1",
+      "xMm": 60.57,
+      "yMm": 58.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB21",
+      "label": "V-TRIG IN 2 B1",
+      "xMm": 73.24,
+      "yMm": 58.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA22",
+      "label": "V-TRIG IN 2 A2",
+      "xMm": 60.57,
+      "yMm": 69.24,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB22",
+      "label": "V-TRIG IN 2 B2",
+      "xMm": 73.24,
+      "yMm": 69.24,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA23",
+      "label": "V-TRIG IN 2 A3",
+      "xMm": 60.57,
+      "yMm": 80.38,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB23",
+      "label": "V-TRIG IN 2 B3",
+      "xMm": 73.24,
+      "yMm": 80.38,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA24",
+      "label": "V-TRIG IN 2 A4",
+      "xMm": 60.57,
+      "yMm": 91.53,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB24",
+      "label": "V-TRIG IN 2 B4",
+      "xMm": 73.24,
+      "yMm": 91.53,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA25",
+      "label": "V-TRIG IN 2 A5",
+      "xMm": 60.57,
+      "yMm": 102.57,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB25",
+      "label": "V-TRIG IN 2 B5",
+      "xMm": 73.24,
+      "yMm": 102.57,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigA26",
+      "label": "V-TRIG IN 2 A6",
+      "xMm": 60.57,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vtrigB26",
+      "label": "V-TRIG IN 2 B6",
+      "xMm": 73.24,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "strigOut2",
+      "label": "S-TRIG OUT 2",
+      "xMm": 91.05,
+      "yMm": 108.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "sensitivity",
+      "label": "SENSITIVITY",
+      "xMm": 53.28,
+      "yMm": 28.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "onTime1",
+      "label": "SWITCH-ON TIME 1",
+      "xMm": 40.33,
+      "yMm": 65.72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "onTime2",
+      "label": "SWITCH-ON TIME 2",
+      "xMm": 91.14,
+      "yMm": 65.72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ]
+}

@@ -28,7 +28,7 @@
       "yMm": 20,
       "direction": "in",
       "signal": "MIDI",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 47
     },
     {
       "id": "clock24",
@@ -37,7 +37,7 @@
       "yMm": 60.5,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 25
     },
     {
       "id": "run",
@@ -46,7 +46,7 @@
       "yMm": 60.5,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 32
     },
     {
       "id": "vOct1",
@@ -55,7 +55,7 @@
       "yMm": 80.5,
       "direction": "out",
       "signal": "pitch CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 6
     },
     {
       "id": "vOct2",
@@ -64,7 +64,7 @@
       "yMm": 80.5,
       "direction": "out",
       "signal": "pitch CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 29
     },
     {
       "id": "velocity1",
@@ -73,7 +73,7 @@
       "yMm": 92.6,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 28
     },
     {
       "id": "velocity2",
@@ -82,7 +82,7 @@
       "yMm": 92.6,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 34
     },
     {
       "id": "gate1",
@@ -91,7 +91,7 @@
       "yMm": 108.1,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 20
     },
     {
       "id": "gate2",
@@ -100,7 +100,7 @@
       "yMm": 108.1,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 34
     }
   ],
   "controls": [

@@ -1,0 +1,205 @@
+{
+  "id": "behringer/962",
+  "manufacturer": "Behringer",
+  "model": "962 Sequential Switch",
+  "aliases": [
+    "962"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "A switch that passes one of up to three inputs to a pair of outputs and steps on to the next with each shift trigger. Stages can also be chosen by button or trigger, which lets a three-row sequencer play as one long sequence.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/e708a7589a774f7e9bc985f95e105a04/QSG_BE_0720-ABC_962%20SEQUENTIAL%20SWITCH_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 40 mA (+12 V), 20 mA (-12 V)\"; the product page says 25 mA on +12 V"
+  },
+  "ports": [
+    {
+      "id": "triggerOut1",
+      "label": "TRIGGER OUTPUT 1",
+      "xMm": 7.29,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triggerOut2",
+      "label": "TRIGGER OUTPUT 2",
+      "xMm": 20.3,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triggerOut3",
+      "label": "TRIGGER OUTPUT 3",
+      "xMm": 33.3,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triggerIn1",
+      "label": "TRIGGER INPUT 1",
+      "xMm": 7.29,
+      "yMm": 61.11,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triggerIn2",
+      "label": "TRIGGER INPUT 2",
+      "xMm": 20.3,
+      "yMm": 61.11,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "triggerIn3",
+      "label": "TRIGGER INPUT 3",
+      "xMm": 33.3,
+      "yMm": 61.11,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 20.3,
+      "yMm": 75.84,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sigIn1",
+      "label": "SIG IN 1",
+      "xMm": 7.29,
+      "yMm": 89.11,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sigIn2",
+      "label": "SIG IN 2",
+      "xMm": 7.29,
+      "yMm": 101.42,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sigIn3",
+      "label": "SIG IN 3",
+      "xMm": 7.29,
+      "yMm": 113.81,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "output1",
+      "label": "OUTPUT (upper)",
+      "xMm": 33.3,
+      "yMm": 95.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "output2",
+      "label": "OUTPUT (lower)",
+      "xMm": 33.3,
+      "yMm": 107.48,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "trigger1",
+      "label": "TRIGGER button 1",
+      "xMm": 7.29,
+      "yMm": 46.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#d02a2c",
+      "bezel": "#121314"
+    },
+    {
+      "id": "trigger2",
+      "label": "TRIGGER button 2",
+      "xMm": 20.3,
+      "yMm": 46.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#d02a2c",
+      "bezel": "#121314"
+    },
+    {
+      "id": "trigger3",
+      "label": "TRIGGER button 3",
+      "xMm": 33.3,
+      "yMm": 46.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#d02a2c",
+      "bezel": "#121314"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABC",
+      "label": "Behringer product page: width, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/e708a7589a774f7e9bc985f95e105a04/QSG_BE_0720-ABC_962%20SEQUENTIAL%20SWITCH_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.0
+    },
+    {
+      "x": 7.64,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

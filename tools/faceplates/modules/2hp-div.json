@@ -1,0 +1,111 @@
+{
+ "variants": {
+  "2hp/div/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/div/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Div",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Div",
+  "at": [
+   5.1,
+   8.3
+  ],
+  "cap": 3.8,
+  "length": 6.8,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   120.6
+  ],
+  "cap": 2.7,
+  "length": 5.9
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.1,
+    23.1
+   ],
+   "cap": 2,
+   "length": 2.3
+  },
+  {
+   "text": "RATE",
+   "at": [
+    5.1,
+    38.2
+   ],
+   "cap": 3.1,
+   "length": 8.2
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    58.5
+   ],
+   "cap": 1.9,
+   "length": 4.7
+  },
+  {
+   "text": "RATE",
+   "at": [
+    5.1,
+    85.9
+   ],
+   "cap": 3.1,
+   "length": 8.2
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    108.1
+   ],
+   "cap": 2,
+   "length": 4.9
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 54.8,
+   "d": 2.6,
+   "color": "$led"
+  },
+  {
+   "x": 5.1,
+   "y": 103.5,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "befaco/inamp",
+  "manufacturer": "Befaco",
+  "model": "INamp",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two preamplifiers that lift outside signals to modular level with up to twenty times gain. Each takes a quarter-inch or mini jack cable, so drum machines, synths and some guitar pickups can be patched in.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/inamp/",
+    "label": "Befaco product page: Current needs: +12V: 21mA, -12V: 10mA"
+  },
+  "ports": [
+    {
+      "id": "in1Quarter",
+      "label": "IN 1 (6.3 mm)",
+      "xMm": 10.65,
+      "yMm": 16.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "socket": "6.35"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1 (3.5 mm)",
+      "xMm": 10.24,
+      "yMm": 29.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 10.32,
+      "yMm": 40.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "in2Quarter",
+      "label": "IN 2 (6.3 mm)",
+      "xMm": 10.65,
+      "yMm": 72.12,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "socket": "6.35"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2 (3.5 mm)",
+      "xMm": 10.24,
+      "yMm": 85.48,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 10.32,
+      "yMm": 96.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 120
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "xMm": 10.08,
+      "yMm": 52.29,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "xMm": 10.08,
+      "yMm": 108.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.03
+    },
+    {
+      "x": 7.7,
+      "y": 125.63
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/inamp/",
+      "label": "Befaco product page: 4 HP, depth 30 mm, current, jacks, up to 20 times gain, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/INamp/INamp_V1_4_Assembly_Guide.pdf",
+      "label": "Befaco assembly guide V1.4: jacks, gain controls, lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

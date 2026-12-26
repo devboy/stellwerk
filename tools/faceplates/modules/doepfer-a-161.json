@@ -1,0 +1,186 @@
+{
+ "variants": {
+  "doepfer/a-161": {
+   "panel": "#e2e3e5",
+   "ink": "#1a1b1d",
+   "finish": "brushed",
+   "led": "#c4201a"
+  }
+ },
+ "maker": "Doepfer",
+ "screwStyle": "hole",
+ "name": "A161",
+ "title": {
+  "at": [
+   19.4,
+   3.1
+  ],
+  "cap": 2.8,
+  "length": 8.4,
+  "weight": 500,
+  "align": "end"
+ },
+ "sign": {
+  "at": [
+   10.7,
+   121.2
+  ],
+  "cap": 2.5,
+  "length": 15
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "CLK SEQU.",
+   "at": [
+    10.2,
+    8.3
+   ],
+   "cap": 2.5,
+   "weight": 450,
+   "length": 16.2
+  },
+  {
+   "text": "1",
+   "at": [
+    3.3,
+    21.25
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "2",
+   "at": [
+    3.3,
+    34.9
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "3",
+   "at": [
+    3.3,
+    48.55
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "4",
+   "at": [
+    3.3,
+    62.2
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "5",
+   "at": [
+    3.3,
+    75.85
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "6",
+   "at": [
+    3.3,
+    89.5
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "7",
+   "at": [
+    3.3,
+    103.15
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "8",
+   "at": [
+    3.3,
+    116.8
+   ],
+   "cap": 2.3,
+   "weight": 450
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 3.3,
+   "y": 16.45,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 30.1,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 43.75,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 57.4,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 71.05,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 84.7,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 98.35,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 3.3,
+   "y": 112.0,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  }
+ ]
+}

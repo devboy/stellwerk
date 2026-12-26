@@ -1,0 +1,305 @@
+{
+  "id": "make-noise/telharmonic",
+  "manufacturer": "Make Noise",
+  "model": "Telharmonic",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A digital voice that plays chords and noise from a shared pitch, interval and scale degree, with harmonic, phase modulation and noise outputs. Made with soundhack, it suits drones, chord progressions and evolving additive timbres.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 139,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/telharmonic/",
+    "label": "Maker product page and manual, power: 139mA +12V, 10mA -12V"
+  },
+  "ports": [
+    {
+      "id": "gateOut",
+      "label": "Gate Out",
+      "xMm": 7.4,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "fmIn",
+      "label": "FM In",
+      "xMm": 23.1,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "nOut",
+      "label": "N Out",
+      "xMm": 40,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 12
+    },
+    {
+      "id": "hOut",
+      "label": "H Out",
+      "xMm": 51.95,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "pOut",
+      "label": "P Out",
+      "xMm": 64.1,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "tonicCv",
+      "label": "Tonic CV In",
+      "xMm": 7.1,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 9
+    },
+    {
+      "id": "fluxCv",
+      "label": "Flux CV In",
+      "xMm": 64.5,
+      "yMm": 76.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "intervalCv",
+      "label": "Interval CV In",
+      "xMm": 7.2,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 58
+    },
+    {
+      "id": "dGate",
+      "label": "D-Gate In",
+      "xMm": 19.9,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "degreeCv",
+      "label": "Degree CV In",
+      "xMm": 32.5,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "hLockIn",
+      "label": "H-Lock In",
+      "xMm": 51.95,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "centroidCv",
+      "label": "Centroid CV In",
+      "xMm": 64.15,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
+    }
+  ],
+  "controls": [
+    {
+      "id": "tonic",
+      "label": "Tonic",
+      "xMm": 23.6,
+      "yMm": 36.2,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "centroid",
+      "label": "Centroid",
+      "xMm": 55,
+      "yMm": 36.6,
+      "kind": "knob",
+      "diameterMm": 19.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "flux",
+      "label": "Flux",
+      "xMm": 61.1,
+      "yMm": 59.7,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "interval",
+      "label": "Interval",
+      "xMm": 12.5,
+      "yMm": 70.7,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "degree",
+      "label": "Degree",
+      "xMm": 32.6,
+      "yMm": 70.7,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "intervalAtt",
+      "label": "Interval CV Att.",
+      "xMm": 12.5,
+      "yMm": 92.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "degreeAtt",
+      "label": "Degree CV Att.",
+      "xMm": 32.6,
+      "yMm": 92.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "centroidAtt",
+      "label": "Centroid CV Att.",
+      "xMm": 54.9,
+      "yMm": 92.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "hLock",
+      "label": "H-Lock",
+      "xMm": 42.75,
+      "yMm": 102.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9a4a",
+      "capFinish": "clear"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 63.35,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 125.5
+    },
+    {
+      "x": 63.35,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/telharmonic/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/telharmonic/telharmonic-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,134 @@
+{
+  "id": "make-noise/prsspnt",
+  "manufacturer": "Make Noise",
+  "model": "PrssPnt",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A single touch plate that turns a finger into gate, toggled gate, pressure and slewed function signals. Sensitivity and slew controls shape how it answers, for playing a patch by hand.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 14,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/prsspnt/",
+    "label": "Maker product page and manual, power: 14mA @ +12V, 0mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "press",
+      "label": "Pressure Out",
+      "xMm": 4.8,
+      "yMm": 14.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "gate",
+      "label": "Gate Out",
+      "xMm": 15.9,
+      "yMm": 14.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 6
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth Touch Out",
+      "xMm": 4.7,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "toggle",
+      "label": "Toggled Gate Out",
+      "xMm": 15.9,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "slew",
+      "label": "Slew",
+      "xMm": 9.7,
+      "yMm": 56.5,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "sensitivity",
+      "label": "Sensitivity",
+      "xMm": 9.9,
+      "yMm": 77.8,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "plate",
+      "label": "Touch Plate",
+      "xMm": 10.2,
+      "yMm": 103.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 15,
+      "keycap": {
+        "widthMm": 15.6,
+        "heightMm": 29.4,
+        "flat": true
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/prsspnt/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/prsspnt/prsspnt-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

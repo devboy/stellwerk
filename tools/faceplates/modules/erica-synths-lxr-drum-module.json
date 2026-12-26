@@ -1,0 +1,533 @@
+{
+ "variants": {
+  "erica-synths/lxr-drum-module": {
+   "panel": "#262628",
+   "ink": "#eeeeea",
+   "finish": "satin",
+   "grey": "#85878b"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "LXR DRUM MODULE",
+  "at": [
+   36.8,
+   122.9
+  ],
+  "cap": 3.4,
+  "length": 47,
+  "weight": 600
+ },
+ "sign": {
+  "at": [
+   117.6,
+   122.9
+  ],
+  "cap": 3
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "OSC",
+   "at": [
+    14.9,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 5
+  },
+  {
+   "text": "DRUM1",
+   "at": [
+    14.9,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 9,
+   "color": "$grey"
+  },
+  {
+   "text": "AEG",
+   "at": [
+    30.96,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 5
+  },
+  {
+   "text": "DRUM2",
+   "at": [
+    30.96,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 9,
+   "color": "$grey"
+  },
+  {
+   "text": "MOD",
+   "at": [
+    47.02,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 5.4
+  },
+  {
+   "text": "DRUM3",
+   "at": [
+    47.02,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 9,
+   "color": "$grey"
+  },
+  {
+   "text": "FM",
+   "at": [
+    63.08,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 3.6
+  },
+  {
+   "text": "SNARE",
+   "at": [
+    63.08,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 8.4,
+   "color": "$grey"
+  },
+  {
+   "text": "CLICK",
+   "at": [
+    79.14,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 8
+  },
+  {
+   "text": "CLP/CYM",
+   "at": [
+    79.14,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 12,
+   "color": "$grey"
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    95.2,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 9.6
+  },
+  {
+   "text": "CL HH",
+   "at": [
+    95.2,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 7.4,
+   "color": "$grey"
+  },
+  {
+   "text": "LFO",
+   "at": [
+    111.26,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 5
+  },
+  {
+   "text": "OP HH",
+   "at": [
+    111.26,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 7.4,
+   "color": "$grey"
+  },
+  {
+   "text": "MIX",
+   "at": [
+    127.32,
+    99.4
+   ],
+   "cap": 1.9,
+   "length": 5
+  },
+  {
+   "text": "FX",
+   "at": [
+    127.32,
+    102.3
+   ],
+   "cap": 1.9,
+   "length": 3.4,
+   "color": "$grey"
+  },
+  {
+   "text": "TR1",
+   "at": [
+    13.2,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR2",
+   "at": [
+    24.72,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR3",
+   "at": [
+    36.24,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR4",
+   "at": [
+    47.76,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR5",
+   "at": [
+    59.28,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR6",
+   "at": [
+    70.8,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "TR7",
+   "at": [
+    82.32,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "OUT1",
+   "at": [
+    93.84,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "OUT2",
+   "at": [
+    105.36,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "OUT3",
+   "at": [
+    116.88,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "OUT4",
+   "at": [
+    128.4,
+    14.7
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "ACC1",
+   "at": [
+    13.2,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "ACC2",
+   "at": [
+    24.72,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "ACC3",
+   "at": [
+    36.24,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "ACC4",
+   "at": [
+    47.76,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "ACC5",
+   "at": [
+    59.28,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "ACC6",
+   "at": [
+    70.8,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "CV1",
+   "at": [
+    82.32,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "CV2",
+   "at": [
+    93.84,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "CV3",
+   "at": [
+    105.36,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "CV4",
+   "at": [
+    116.88,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "CV5",
+   "at": [
+    128.4,
+    26.6
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "VOICE",
+   "at": [
+    13.3,
+    46.5
+   ],
+   "cap": 1.8,
+   "length": 8
+  },
+  {
+   "text": "DRUM",
+   "at": [
+    25,
+    46.5
+   ],
+   "cap": 1.8,
+   "length": 6.6,
+   "color": "$grey"
+  },
+  {
+   "text": "MANUAL",
+   "at": [
+    13.3,
+    62.6
+   ],
+   "cap": 1.8,
+   "length": 9.2
+  },
+  {
+   "text": "SAVE/LOAD",
+   "at": [
+    25.6,
+    62.6
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "line": [
+    [
+     13.3,
+     71.6
+    ],
+    [
+     13.3,
+     72
+    ],
+    [
+     25,
+     72
+    ],
+    [
+     25,
+     71.6
+    ]
+   ],
+   "weight": "hair",
+   "color": "$grey"
+  },
+  {
+   "text": "CONFIG",
+   "at": [
+    19.1,
+    74.4
+   ],
+   "cap": 1.8,
+   "length": 8.6,
+   "color": "$grey"
+  },
+  {
+   "text": "DATA",
+   "at": [
+    123.4,
+    46.6
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": -136,
+   "to": -116,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": -106,
+   "to": -70,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": -61,
+   "to": -25,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": -17,
+   "to": 17,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": 25,
+   "to": 61,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": 70,
+   "to": 106,
+   "color": "$grey",
+   "weight": 0.8
+  },
+  {
+   "arc": "data",
+   "r": 11,
+   "from": 116,
+   "to": 136,
+   "color": "$grey",
+   "weight": 0.8
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

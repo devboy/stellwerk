@@ -1,0 +1,333 @@
+{
+  "id": "make-noise/qxg",
+  "manufacturer": "Make Noise",
+  "model": "QXG",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "Four low pass gates with voltage control, mixed to a stereo output whose spread across the channels can be set and modulated. It plucks and mixes four voices, with each channel also available on its own output.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/qxg/",
+    "label": "Maker product page and manual, power: 65mA +12V, 75mA -12V"
+  },
+  "ports": [
+    {
+      "id": "auxL",
+      "label": "Aux In L/Mono",
+      "xMm": 6.6,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "auxR",
+      "label": "Aux In R",
+      "xMm": 19.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "outL",
+      "label": "Mix Out L",
+      "xMm": 41.6,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "outR",
+      "label": "Mix Out R",
+      "xMm": 54.2,
+      "yMm": 15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "in1",
+      "label": "Signal In 1",
+      "xMm": 6.5,
+      "yMm": 31.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "ctrl1",
+      "label": "Control In 1",
+      "xMm": 20.4,
+      "yMm": 31.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 54.1,
+      "yMm": 31.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "in2",
+      "label": "Signal In 2",
+      "xMm": 6.5,
+      "yMm": 51.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "ctrl2",
+      "label": "Control In 2",
+      "xMm": 20.4,
+      "yMm": 51.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 54.1,
+      "yMm": 51.55,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "in3",
+      "label": "Signal In 3",
+      "xMm": 6.5,
+      "yMm": 71.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "ctrl3",
+      "label": "Control In 3",
+      "xMm": 20.4,
+      "yMm": 71.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 54.1,
+      "yMm": 71.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4",
+      "label": "Signal In 4",
+      "xMm": 6.5,
+      "yMm": 91.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "ctrl4",
+      "label": "Control In 4",
+      "xMm": 20.4,
+      "yMm": 91.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 54.1,
+      "yMm": 91.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "xpreadCv",
+      "label": "Xpread CV In",
+      "xMm": 6.4,
+      "yMm": 103.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ctrlKnob1",
+      "label": "Control 1",
+      "xMm": 37.1,
+      "yMm": 31.45,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob2",
+      "label": "Control 2",
+      "xMm": 37.1,
+      "yMm": 51.55,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob3",
+      "label": "Control 3",
+      "xMm": 37.1,
+      "yMm": 71.6,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob4",
+      "label": "Control 4",
+      "xMm": 37.1,
+      "yMm": 91.7,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "xpreadAtt",
+      "label": "Xpread CV Att.",
+      "xMm": 31,
+      "yMm": 110.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "xpread",
+      "label": "Xpread",
+      "xMm": 50.4,
+      "yMm": 110.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "vactrol",
+      "label": "Vactrol",
+      "xMm": 6.5,
+      "yMm": 114.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#16161a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 53,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 53,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/qxg/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/qxg/qxg-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

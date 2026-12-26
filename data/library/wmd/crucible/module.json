@@ -1,0 +1,272 @@
+{
+  "id": "wmd/crucible",
+  "manufacturer": "WMD",
+  "model": "Crucible",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A synthesis voice that models a struck curved plate for cymbal sounds, with separate exciter and resonator settings and no samples. It does hi-hats, rides and crashes, and can also process outside audio into metallic textures.",
+  "does": [
+    "drum",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 61,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/crucible",
+    "label": "Maker manual, specifications: +12V: 61mA, -12V: 17mA."
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "PITCH CV",
+      "xMm": 5.2,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "toneCv",
+      "label": "TONE CV",
+      "xMm": 15.2,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "exciteCv",
+      "label": "EXCITE CV",
+      "xMm": 25.3,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "deformCv",
+      "label": "DEFORM CV",
+      "xMm": 35.5,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE CV",
+      "xMm": 5.2,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 15.2,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 25.3,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "velocity",
+      "label": "VELOCITY",
+      "xMm": 35.5,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "edge",
+      "label": "EDGE",
+      "xMm": 5.2,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mid",
+      "label": "MID",
+      "xMm": 15.2,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "choke",
+      "label": "CHOKE",
+      "xMm": 25.3,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.5,
+      "yMm": 114.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 10.2,
+      "yMm": 15.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 30.8,
+      "yMm": 15.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 10.2,
+      "yMm": 41.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 30.8,
+      "yMm": 41.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "excite",
+      "label": "EXCITE",
+      "xMm": 10.0,
+      "yMm": 70,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "deform",
+      "label": "DEFORM",
+      "xMm": 30.6,
+      "yMm": 70,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "button",
+      "label": "Button",
+      "xMm": 20.3,
+      "yMm": 12,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1c1d20"
+    },
+    {
+      "id": "model",
+      "label": "MODEL",
+      "xMm": 30.6,
+      "yMm": 56,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/crucible",
+      "label": "Maker manual: front picture, panel drawing, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ]
+}

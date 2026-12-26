@@ -1,0 +1,413 @@
+{
+  "id": "ohmforce/bohm",
+  "manufacturer": "OhmForce",
+  "model": "Bohm",
+  "aliases": ["böhm"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A stereo kick drum voice with switchable drum machine models, each shaping pitch, transient, colour and effect, plus a screen and microSD card for further models and samples. It can be widened with two expanders for a second kick and performance effects.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+    "label": "Maker manual, specifications: +12V 130mA, -12V 10mA, +5V 0mA"
+  },
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 83.6,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.3
+    },
+    {
+      "x": 83.6,
+      "y": 125.3
+    }
+  ],
+  "screens": [
+    {
+      "x": 64.9,
+      "y": 20.7,
+      "width": 23,
+      "height": 11.9,
+      "color": "#2a2f6b"
+    }
+  ],
+  "ports": [
+    {
+      "id": "lengthCv",
+      "label": "LENGTH",
+      "xMm": 7.4,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "attackCv",
+      "label": "ATTACK",
+      "xMm": 20.1,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sustainCv",
+      "label": "SUSTAIN",
+      "xMm": 32.8,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hitIn",
+      "label": "HIT",
+      "xMm": 45.5,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 58.2,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "curveCv",
+      "label": "CURVE",
+      "xMm": 70.9,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "colorCv",
+      "label": "COLOR",
+      "xMm": 83.6,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trsDecayCv",
+      "label": "TRS DECAY",
+      "xMm": 7.4,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "toneCv",
+      "label": "TONE",
+      "xMm": 20.1,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "functionCv",
+      "label": "FUNCTION",
+      "xMm": 32.8,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "velocity",
+      "label": "VELOCITY",
+      "xMm": 45.5,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fxCv",
+      "label": "FX",
+      "xMm": 58.2,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 70.9,
+      "yMm": 110.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 83.6,
+      "yMm": 110.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 9.63,
+      "yMm": 16.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "xMm": 31.12,
+      "yMm": 16.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 51.95,
+      "yMm": 16.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 9.63,
+      "yMm": 38.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "curve",
+      "label": "CURVE",
+      "xMm": 31.12,
+      "yMm": 38.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "trsDecay",
+      "label": "TRS DECAY",
+      "xMm": 53.12,
+      "yMm": 38.93,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "color",
+      "label": "COLOR",
+      "xMm": 9.63,
+      "yMm": 61.32,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 30.86,
+      "yMm": 61.32,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "trsTone",
+      "label": "TRS TONE",
+      "xMm": 52.86,
+      "yMm": 61.32,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "function",
+      "label": "FUNCTION",
+      "xMm": 76.68,
+      "yMm": 47.78,
+      "kind": "encoder",
+      "diameterMm": 16.5,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "mark": "none",
+      "grip": "smooth",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "lengthAtten",
+      "label": "LENGTH CV amount",
+      "xMm": 9.5,
+      "yMm": 80.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "sustainAtten",
+      "label": "SUSTAIN CV amount",
+      "xMm": 27.73,
+      "yMm": 80.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "pitchAtten",
+      "label": "PITCH CV amount",
+      "xMm": 63.66,
+      "yMm": 80.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "colorAtten",
+      "label": "COLOR CV amount",
+      "xMm": 81.89,
+      "yMm": 80.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "hit",
+      "label": "HIT",
+      "xMm": 45.57,
+      "yMm": 84.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f2f2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+      "label": "Maker manual, specifications: width, depth, current"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/overview/index.html",
+      "label": "Maker manual, overview: names and functions of controls and jacks"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/_images/outline-bohm.svg",
+      "label": "Maker manual panel drawing: layout"
+    },
+    {
+      "url": "https://schneidersladen.de/en/ohm-force-bohm",
+      "label": "SchneidersLaden product photo: colours, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,123 @@
+{
+  "id": "malekko-heavy-industry/performance-buffered-mult",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Performance Buffered Mult",
+  "aliases": ["MLT"],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 15,
+  "description": "Two buffered multiples of one input and three outputs each, with a button on the panel that turns them into one input feeding six outputs. The button lets the routing change during a performance.",
+  "does": [
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1a",
+      "label": "OUT 1A",
+      "xMm": 5.1,
+      "yMm": 31.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1b",
+      "label": "OUT 1B",
+      "xMm": 5.1,
+      "yMm": 43,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1c",
+      "label": "OUT 1C",
+      "xMm": 5.1,
+      "yMm": 54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.1,
+      "yMm": 65.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2a",
+      "label": "OUT 2A",
+      "xMm": 5.1,
+      "yMm": 76.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2b",
+      "label": "OUT 2B",
+      "xMm": 5.1,
+      "yMm": 87.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2c",
+      "label": "OUT 2C",
+      "xMm": 5.1,
+      "yMm": 97.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "split",
+      "label": "1x3 / 1x6",
+      "xMm": 5.2,
+      "yMm": 109.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#f6f6f4",
+      "capFinish": "plastic",
+      "bezel": "#c9cbce"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191210125537/https://malekkoheavyindustry.com/product/performance-buffered-mult/",
+      "label": "Malekko product page (web archive): functions, width, depth"
+    },
+    {
+      "url": "https://web.archive.org/web/20190518024925/http://malekkoheavyindustry.com/content/uploads/2014/12/MULT_FRONT_SM.png",
+      "label": "Malekko picture (web archive): front"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 2.8
+    },
+    {
+      "x": 7.8,
+      "y": 125.6
+    }
+  ]
+}

@@ -123,6 +123,8 @@ function actuator(definition, control, rings) {
       skirt: control.skirt,
       bezel: control.bezel,
       collar: control.collar,
+      drive: control.drive,
+      nut: control.nut,
       metal: control.capFinish && control.capFinish === 'metal',
       clear: control.capFinish && control.capFinish === 'clear',
       angleDeg: control.axis === 'horizontal' ? 90 : control.angleDeg,

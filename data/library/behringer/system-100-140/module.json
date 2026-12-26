@@ -20,6 +20,7 @@
     "url": "https://www.behringer.com/en/products/0720-AAD",
     "label": "Maker product page, specifications: 50 mA on +12 V and 50 mA on -12 V"
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "env1GateIn",
@@ -28,7 +29,7 @@
       "yMm": 36.86,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -38,7 +39,7 @@
       "yMm": 15.32,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -48,7 +49,7 @@
       "yMm": 26.14,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -58,7 +59,7 @@
       "yMm": 37.04,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -68,7 +69,7 @@
       "yMm": 73.82,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -78,7 +79,7 @@
       "yMm": 52.28,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -88,7 +89,7 @@
       "yMm": 62.91,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -98,7 +99,7 @@
       "yMm": 73.82,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -108,7 +109,7 @@
       "yMm": 84.54,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -118,7 +119,7 @@
       "yMm": 95.99,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -128,7 +129,7 @@
       "yMm": 89.23,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -138,7 +139,7 @@
       "yMm": 111.04,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     }
   ],

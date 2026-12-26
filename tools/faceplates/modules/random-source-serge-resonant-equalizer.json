@@ -1,0 +1,345 @@
+{
+  "variants": {
+    "random-source/serge-resonant-equalizer": {
+      "panel": "#d8d9da",
+      "ink": "#161517",
+      "black": "#161416",
+      "red": "#b3232e",
+      "white": "#fbfbf8",
+      "finish": "brushed"
+    }
+  },
+  "name": "RESONANT EQUALIZER",
+  "title": {
+    "at": [
+      45.8,
+      3.4
+    ],
+    "cap": 3.1,
+    "length": 48.5,
+    "weight": 600
+  },
+  "sign": {
+    "text": "SERGE MODULAR BY RANDOM*SOURCE",
+    "at": [
+      45.8,
+      125.2
+    ],
+    "cap": 2.3,
+    "length": 56,
+    "weight": 800
+  },
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*",
+        "phase"
+      ],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        55.9,
+        18.17
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        76.35,
+        18.17
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        55.9,
+        41.19
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        76.35,
+        41.19
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        56.1,
+        86.82
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        76.35,
+        86.82
+      ],
+      "r": 5.7,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [
+        5.04,
+        6.82,
+        81.48,
+        114.57
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "box": [
+        45.83,
+        7.01,
+        40.69,
+        45.73
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "text": "5.2K",
+      "at": [
+        15.11,
+        27.06
+      ],
+      "cap": 2.4,
+      "length": 6.6,
+      "weight": 500
+    },
+    {
+      "text": "11K",
+      "at": [
+        35.66,
+        27.06
+      ],
+      "cap": 2.4,
+      "length": 5.2,
+      "weight": 500
+    },
+    {
+      "text": "1.5K",
+      "at": [
+        15.11,
+        50.57
+      ],
+      "cap": 2.4,
+      "length": 6.6,
+      "weight": 500
+    },
+    {
+      "text": "2.8K",
+      "at": [
+        35.66,
+        50.57
+      ],
+      "cap": 2.4,
+      "length": 6.6,
+      "weight": 500
+    },
+    {
+      "text": "411",
+      "at": [
+        15.11,
+        73.49
+      ],
+      "cap": 2.4,
+      "length": 5.2,
+      "weight": 500
+    },
+    {
+      "text": "777",
+      "at": [
+        35.66,
+        73.49
+      ],
+      "cap": 2.4,
+      "length": 5.2,
+      "weight": 500
+    },
+    {
+      "text": "115",
+      "at": [
+        15.11,
+        96.5
+      ],
+      "cap": 2.4,
+      "length": 5.2,
+      "weight": 500
+    },
+    {
+      "text": "218",
+      "at": [
+        35.66,
+        96.5
+      ],
+      "cap": 2.4,
+      "length": 5.2,
+      "weight": 500
+    },
+    {
+      "text": "29",
+      "at": [
+        15.11,
+        118.92
+      ],
+      "cap": 2.4,
+      "length": 3.4,
+      "weight": 500
+    },
+    {
+      "text": "61",
+      "at": [
+        35.66,
+        118.92
+      ],
+      "cap": 2.4,
+      "length": 3.4,
+      "weight": 500
+    },
+    {
+      "text": "OUT",
+      "at": [
+        66.08,
+        27.36
+      ],
+      "cap": 2.4,
+      "length": 6.4,
+      "weight": 500
+    },
+    {
+      "text": "COMB 1",
+      "at": [
+        55.71,
+        50.27
+      ],
+      "cap": 2.4,
+      "length": 12.2,
+      "weight": 500
+    },
+    {
+      "text": "COMB 2",
+      "at": [
+        76.35,
+        50.27
+      ],
+      "cap": 2.4,
+      "length": 12.6,
+      "weight": 500
+    },
+    {
+      "text": "Ø",
+      "at": [
+        56.0,
+        72.99
+      ],
+      "cap": 2.6,
+      "length": 2.6,
+      "weight": 500
+    },
+    {
+      "text": "FEEDBACK",
+      "at": [
+        76.35,
+        72.99
+      ],
+      "cap": 2.4,
+      "length": 15.8,
+      "weight": 500
+    },
+    {
+      "text": "IN 1",
+      "at": [
+        56.0,
+        118.92
+      ],
+      "cap": 2.4,
+      "length": 6,
+      "weight": 500
+    },
+    {
+      "text": "IN 2",
+      "at": [
+        76.25,
+        118.92
+      ],
+      "cap": 2.4,
+      "length": 6.4,
+      "weight": 500
+    },
+    {
+      "line": [
+        [
+          63.81,
+          18.17
+        ],
+        [
+          68.74,
+          18.17
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [
+          63.61,
+          64.1
+        ],
+        [
+          68.74,
+          64.1
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [
+          56.0,
+          95.91
+        ],
+        [
+          56.0,
+          100.84
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [
+          76.35,
+          95.91
+        ],
+        [
+          76.35,
+          100.84
+        ]
+      ],
+      "weight": "hair",
+      "radius": 0.2
+    }
+  ]
+}

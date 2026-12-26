@@ -71,14 +71,15 @@ type Port struct {
 	Voltage      string        `json:"voltage,omitempty" yaml:"voltage,omitempty"`
 	DiameterMM   float64       `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
 	Color        string        `json:"color,omitempty" yaml:"color,omitempty"`
-	// Nut is "hex" for a six-sided nut or "slotted" for a smooth round one with two notches, TurnDeg how far it or a socket's flange is turned.
+	// Nut is "hex" for a six-sided nut, "slotted" for a smooth round one with two notches or "round" for one without; TurnDeg is how far it or a socket's flange is turned.
 	Nut string `json:"nut,omitempty" yaml:"nut,omitempty"`
 	// SleeveColor is the threaded collar inside the nut, around the hole, where it is not bare metal.
 	SleeveColor string  `json:"sleeveColor,omitempty" yaml:"sleeveColor,omitempty"`
 	TurnDeg     float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
 	// NutColor is the finish of a nut that is not bare metal.
 	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
-	// Socket is "din" for a five-pin DIN socket, DiameterMM then being its flange, or "6.35" for a quarter-inch jack.
+	// Socket is "din" for a five-pin DIN socket on a metal flange with screws or "din-ring" for one in a plain round ring,
+	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
@@ -100,6 +101,8 @@ type ScrewHead struct {
 	Y          float64 `json:"y" yaml:"y"`
 	DiameterMM float64 `json:"diameterMm" yaml:"diameterMm"`
 	Color      string  `json:"color,omitempty" yaml:"color,omitempty"`
+	// Drive is what turns it: "slot" or "hex"; a cross without one.
+	Drive string `json:"drive,omitempty" yaml:"drive,omitempty"`
 }
 
 // Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
@@ -126,6 +129,8 @@ type Skirt struct {
 	Sign string `json:"sign,omitempty" yaml:"sign,omitempty"`
 	// Ribs counts the notches around a turning skirt's rim.
 	Ribs int `json:"ribs,omitempty" yaml:"ribs,omitempty"`
+	// Finish is what a turning skirt is made of: "clear" is see-through, tinted in Color.
+	Finish Finish `json:"finish,omitempty" yaml:"finish,omitempty"`
 }
 
 type Control struct {
@@ -154,12 +159,17 @@ type Control struct {
 	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
 	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
 	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	// Grip is the outline of a knob, or for a fader cap "ball" (oval), "lit" (a lamp in it) or "rounded"; Flutes how many cuts it has.
+	// Grip is the outline of a knob, for a fader cap "ball" (oval), "lit" (a lamp in it) or "rounded", and for a joystick
+	// "stick" (a long one in a round well); Flutes how many cuts it has.
 	Grip   string `json:"grip,omitempty" yaml:"grip,omitempty"`
 	Flutes int    `json:"flutes,omitempty" yaml:"flutes,omitempty"`
 	// Mark is how a knob shows where it points.
 	Mark      string `json:"mark,omitempty" yaml:"mark,omitempty"`
 	MarkColor string `json:"markColor,omitempty" yaml:"markColor,omitempty"`
+	// Drive makes a knob a trimmer, a screw head turned by a "slot" or "hex" tool.
+	Drive string `json:"drive,omitempty" yaml:"drive,omitempty"`
+	// Nut is "round" for a toggle on a round nut; a hex one without it.
+	Nut string `json:"nut,omitempty" yaml:"nut,omitempty"`
 	// FaceShare is the part of a knob's radius its face takes.
 	FaceShare float64 `json:"faceShare,omitempty" yaml:"faceShare,omitempty"`
 	Skirt     *Skirt  `json:"skirt,omitempty" yaml:"skirt,omitempty"`

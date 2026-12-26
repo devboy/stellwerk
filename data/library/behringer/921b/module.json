@@ -20,6 +20,7 @@
     "url": "https://cdn-media.empowertribe.com/60d9f21fa8cf446cb84ec13736120e26/QSG_BE_0720-AAW_921B-OSCILLATOR_WW.pdf",
     "label": "Behringer quick start guide, specifications: \"Current draw 45 mA (+12 V), 45 mA (-12 V)\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "linkFreqA",
@@ -28,7 +29,7 @@
       "yMm": 76.58,
       "direction": "both",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +39,7 @@
       "yMm": 89.05,
       "direction": "both",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +49,7 @@
       "yMm": 101.35,
       "direction": "both",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +59,7 @@
       "yMm": 113.74,
       "direction": "both",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -68,7 +69,7 @@
       "yMm": 89.05,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -78,7 +79,7 @@
       "yMm": 101.35,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -88,7 +89,7 @@
       "yMm": 113.74,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -98,7 +99,7 @@
       "yMm": 76.58,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -108,7 +109,7 @@
       "yMm": 89.05,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -118,7 +119,7 @@
       "yMm": 101.35,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -128,7 +129,7 @@
       "yMm": 113.74,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],
@@ -148,8 +149,8 @@
       "bodyColor": "#17181a",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.66,
-      "mark": "dot",
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -167,10 +168,11 @@
       "color": "#c3c5c7",
       "capFinish": "metal",
       "bodyColor": "#26272a",
-      "grip": "bar",
-      "mark": "line",
+      "grip": "smooth",
+      "mark": "ridge",
       "markColor": "#f4f4f4",
-      "faceShare": 0.4,
+      "faceShare": 0.9,
+      "skirt": {"color": "#2c2d31", "knob": 0.42},
       "startDeg": -77,
       "endDeg": 77
     },
@@ -187,7 +189,7 @@
         "STRONG"
       ],
       "default": "OFF",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     }
