@@ -4,7 +4,7 @@ import { planPlacement } from './placementPlan.ts';
 import { groupPlacement, HAND_BANK, ladder, mounts } from './placement.ts';
 import { indexProject } from './projectIndex.ts';
 import { takenUp, withOfferedRows } from './offeredRows.ts';
-import { formatOf } from './rowFormat.ts';
+import { formatOf, takes } from './rowFormat.ts';
 
 export type Point = { x: number; y: number };
 
@@ -139,15 +139,22 @@ export function heldInPlace(
   return null;
 }
 
-/** Modules without a common place stand side by side, so that they can move as a block. */
+/**
+ * Modules without a common place stand side by side, so that they can move as a block. Those of each row format have a
+ * line of their own, in the order the case has its formats from the top.
+ */
 function sideBySide(project: Project, ids: readonly string[]): Formation {
-  const { definitionOf } = indexProject(project);
-  let end = 0;
+  const { definitionOf } = indexProject(project),
+    order = project.case.rows.map(row => row.format),
+    format = (id: string) => formatOf(definitionOf(id) ?? { panelHeightMm: 0 }),
+    lines = [...new Set(ids.map(format))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const ends = lines.map(() => 0);
   return new Map(
     ids.map(id => {
-      const hp = end;
-      end += definitionOf(id)?.hp ?? 0;
-      return [id, { rows: 0, hp }];
+      const rows = lines.indexOf(format(id)),
+        hp = ends[rows]!;
+      ends[rows] = hp + (definitionOf(id)?.hp ?? 0);
+      return [id, { rows, hp }];
     }),
   );
 }
@@ -208,11 +215,16 @@ function lackingSpace(project: Project, hand: ModulesInHand, aim: Extract<Aim, {
     members = new Set(hand.ids);
   const width = (id: string) => definitionOf(id)?.hp ?? 0;
   const lined = linedUp(project, hand, aim.xHp);
-  // In a row of another format it is not the space that is lacking.
-  if (!ladder(lined, members).some(row => row.id === aim.rowId)) return null;
+  const { placements } = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp);
+  // Where one would stand in a row of another format, it is not the space that is lacking.
+  const misfit = placements.some(({ instanceId, rowId }) => {
+    const definition = definitionOf(instanceId);
+    return definition && !takes(rows.get(rowId)!, definition);
+  });
+  if (misfit) return null;
   for (const { id, label, capacityHp } of rows.values()) {
-    const wanted = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp)
-      .placements.filter(({ rowId }) => rowId === id)
+    const wanted = placements
+      .filter(({ rowId }) => rowId === id)
       .reduce((sum, { instanceId }) => sum + width(instanceId), 0);
     const others = project.case.placements
       .filter(({ rowId, instanceId }) => rowId === id && !members.has(instanceId))

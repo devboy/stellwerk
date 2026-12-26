@@ -1222,7 +1222,8 @@
 		"24f9a79788686add"
 	],
 	"endorphin-es/cockpit-1u": [
-		"04a1bcfc2150ad81"
+		"04a1bcfc2150ad81",
+		"9b3d0f9195822aa6"
 	],
 	"endorphin-es/cockpit-x-1u": [
 		"e8ad2321c26414b4"
@@ -1238,19 +1239,22 @@
 		"d9a5fae672560216"
 	],
 	"endorphin-es/golden-master-1u": [
-		"68f6c0d3d2b713c8"
+		"68f6c0d3d2b713c8",
+		"da3ecadd3834def5"
 	],
 	"endorphin-es/milky-way": [
 		"f9fdda0f90c22b87"
 	],
 	"endorphin-es/milky-way-1u": [
+		"8ce52da75b75e056",
 		"98a8c4d63a2f45de"
 	],
 	"endorphin-es/queen-of-pentacles": [
 		"144f2d01e3e11472"
 	],
 	"endorphin-es/running-order-1u": [
-		"273d7b671669a2f9"
+		"273d7b671669a2f9",
+		"eb0b58054401f375"
 	],
 	"endorphin-es/squawk-dirty-to-me": [
 		"17d57d626b2ceba9",
@@ -1758,6 +1762,7 @@
 		"de52f488bfd09f91"
 	],
 	"intellijel/audio-io-1u": [
+		"85191872185b054a",
 		"e207e65e1a5d5127"
 	],
 	"intellijel/audio-io-jacks-1u": [
@@ -1796,7 +1801,8 @@
 	],
 	"intellijel/duatt-1u": [
 		"07a01323c4311fa2",
-		"931d100d02621077"
+		"931d100d02621077",
+		"f54b8fc84769fd1c"
 	],
 	"intellijel/flurry": [
 		"1d4cdbdc12fab04e"
@@ -2034,6 +2040,7 @@
 	],
 	"intellijel/xy-io-1u": [
 		"4a20833152e7c629",
+		"7d0b4b14a4316a02",
 		"c0aa23e79e55354a"
 	],
 	"intellijel/zeroscope-1u": [
@@ -2588,6 +2595,7 @@
 		"aa62b6971f136c84"
 	],
 	"nonlinearcircuits/sloth-chaos-1u": [
+		"02f3aca983d35e65",
 		"d08b990018fbdcc1"
 	],
 	"nonlinearcircuits/sloth-chaos-1u-pulp-logic": [
@@ -2662,13 +2670,16 @@
 		"a4c30f884ba27e46"
 	],
 	"plum-audio/1uo-c-4robots": [
+		"334a2cb1cea4505b",
 		"568795fe93bf44e3"
 	],
 	"plum-audio/mult": [
-		"dcb188d8047e5f38"
+		"dcb188d8047e5f38",
+		"ee362f53437c1de0"
 	],
 	"plum-audio/rackplumber-1u": [
-		"3707aa77106d3aa6"
+		"3707aa77106d3aa6",
+		"d1117f9713c1f321"
 	],
 	"plum-audio/ujove": [
 		"960cb506abb881f7",
@@ -2678,36 +2689,46 @@
 		"119915b3aed7651d"
 	],
 	"pulp-logic/att-off": [
+		"3cd36a0138facfce",
 		"9b93577a817ad001"
 	],
 	"pulp-logic/atten-a": [
 		"3f216a84b1f61a45",
+		"415e0f7452cca0fb",
 		"4af80049ee25177b"
 	],
 	"pulp-logic/bmult": [
 		"10c13fd61480ffdf",
+		"2e5385e55f7c3205",
 		"c49d6e0e82effe5c"
 	],
 	"pulp-logic/cyclic-skew": [
-		"9fc42f62d11a2c57"
+		"9fc42f62d11a2c57",
+		"b66986464317122b"
 	],
 	"pulp-logic/fsr": [
-		"67f979dd3fcc9016"
+		"67f979dd3fcc9016",
+		"99cd82d312a87bf5"
 	],
 	"pulp-logic/mix-a": [
 		"08c6012549c71488",
-		"2fb3003ea5b643fe"
+		"2fb3003ea5b643fe",
+		"892a6359cf4e80c6"
 	],
 	"pulp-logic/mix-b": [
+		"c103d2b67968234c",
 		"e71b93b9d5a4750e"
 	],
 	"pulp-logic/mult": [
+		"b448eee9124461ec",
 		"b6f3a5c4b18a15dd"
 	],
 	"pulp-logic/slew": [
-		"144edcb7cc9948d9"
+		"144edcb7cc9948d9",
+		"d38d2e3103327c03"
 	],
 	"pulp-logic/spring-reverberation": [
+		"5d6fed91f83a3835",
 		"78411a15bb27f351"
 	],
 	"qu-bit-electronix/aurora": [

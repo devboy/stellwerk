@@ -31,7 +31,7 @@
 .case-handle--side button { left: -15px; top: -40px; width: 30px; height: 80px; grid-auto-flow: column; justify-content: center; gap: 5px; border-radius: 15px; cursor: ew-resize; touch-action: none; }
 .case-handle--side i { width: 2px; height: 24px; border-radius: 1px; background: currentcolor; opacity: .6; }
 .case-handle__says { position: absolute; left: 0; top: -74px; padding: 4px 10px; border-radius: var(--round); background: var(--dusk); box-shadow: var(--shadow-near); color: var(--light); font-weight: 580; white-space: nowrap; transform: translateX(-50%); }
-.case-handle--remove button { left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 17px; background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); color: var(--light) !important; opacity: 0; transition: opacity var(--quick); }
+.case-handle--remove button { left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 17px; background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); color: var(--light) !important; opacity: .72; transition: opacity var(--quick); }
 .case-handle--remove i { width: 14px; height: 2px; background: currentcolor; }
 .case-handle--remove[data-near] button, .case-handle--remove button:is(:hover, :focus-visible) { opacity: 1; }
 
