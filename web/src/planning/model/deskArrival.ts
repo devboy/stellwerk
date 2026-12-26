@@ -30,8 +30,8 @@ export const proposed = ({ found }: Member): RackChoice =>
 export const unread = (member: string) => `file:${member}`;
 
 /** What the desk is called: its name, or else the racks on it. */
-export const deskName = ({ desk, members }: DeskArrival) =>
-  desk.name || members.map(member => member.found.name).join(' and ');
+export const deskName = ({ desk, members }: DeskArrival, here: (rack: string) => string | undefined) =>
+  desk.name || members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ');
 
 /** Which of one's desks theirs is about, or null if it comes as a desk of its own. */
 export const meets = ({ desks, members }: DeskArrival) =>

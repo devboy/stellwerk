@@ -98,7 +98,10 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
   /** Opens every rack that stands on the desk of the rack at hand, so that it is shown as it is and changes with it. */
   async function gather() {
     const key = onDesk.get(rackAtHand()),
-      racks = deskDocument()?.state().desk.things.flatMap(thing => thing.rack ?? []) ?? [];
+      racks =
+        deskDocument()
+          ?.state()
+          .desk.things.flatMap(thing => thing.rack ?? []) ?? [];
     if (key) {
       join(key, rackAtHand(), racks);
       // One that is gone is left out; its thing stays on the desk, in case it comes back.
