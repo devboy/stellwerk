@@ -1,0 +1,1293 @@
+{
+  "variants": {
+    "vermona/drm1-mkiv.top": {
+      "panel": "#dedddb",
+      "ink": "#2a2a2b",
+      "tag": "#66625c",
+      "lamp": "#6e2a24",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [405.71, 69.87],
+    "cap": 6
+  },
+  "sign": {
+    "at": [405.71, 146.9],
+    "cap": 4.6
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 50.28,
+      "y": 15.23,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 40.34,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 65.46,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 90.58,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 115.69,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 140.81,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 165.93,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 50.28,
+      "y": 191.04,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 375.62,
+      "y": 20.42,
+      "d": 3,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "dial": "kickDecay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickPitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [100.8, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickBend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickTime",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "TIME",
+      "at": [161.71, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickWave",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "WAVE",
+      "at": [192.17, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickNoise",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "NOISE",
+      "at": [222.62, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickAttack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [253.08, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickPan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 32.07],
+      "cap": 1.7
+    },
+    {
+      "dial": "kickVolume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 32.07],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 32.07],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 32.07],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 27.05, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "KICK",
+      "at": [28.25, 29.92],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 34.04],
+        [359.49, 34.04]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "drum1Decay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Pitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [100.8, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Bend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Attack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [161.71, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1FmInt",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FM INT",
+      "at": [192.17, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1FmFreq",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FM FREQ",
+      "at": [222.62, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Wave",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "WAVE",
+      "at": [253.08, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Pan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 57.18],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum1Volume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 57.18],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 57.18],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 57.18],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 52.17, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "DRUM 1",
+      "at": [28.25, 55.03],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 59.15],
+        [359.49, 59.15]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "drum2Decay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Pitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [100.8, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Bend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Attack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [161.71, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2FmInt",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FM INT",
+      "at": [192.17, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2FmFreq",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FM FREQ",
+      "at": [222.62, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Wave",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "WAVE",
+      "at": [253.08, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Pan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 82.3],
+      "cap": 1.7
+    },
+    {
+      "dial": "drum2Volume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 82.3],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 82.3],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 82.3],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 77.28, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "DRUM 2",
+      "at": [28.25, 80.15],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 84.27],
+        [359.49, 84.27]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "multiDecay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiPitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [100.8, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiBend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiAttack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [161.71, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiPitch2",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH 2",
+      "at": [192.17, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiPitch3",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH 3",
+      "at": [222.62, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiHighpass",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "HIGHPASS",
+      "at": [253.08, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiPan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 107.42],
+      "cap": 1.7
+    },
+    {
+      "dial": "multiVolume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 107.42],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 107.42],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 107.42],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 102.4, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "MULTI",
+      "at": [28.25, 105.27],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 109.39],
+        [359.49, 109.39]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "snareDecayRev",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY REV",
+      "at": [70.35, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareReverb",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "REVERB",
+      "at": [100.8, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareDecayNoise",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY NOISE",
+      "at": [131.26, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareNoise",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "NOISE",
+      "at": [161.71, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareAttack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [192.17, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareResonance",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "RESONANCE",
+      "at": [222.62, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareFilter",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FILTER",
+      "at": [253.08, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snarePan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 132.53],
+      "cap": 1.7
+    },
+    {
+      "dial": "snareVolume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 132.53],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 132.53],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 132.53],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 127.52, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "SNARE",
+      "at": [28.25, 130.38],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 134.5],
+        [359.49, 134.5]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "hihat1Decay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Filter",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FILTER",
+      "at": [100.8, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Bend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Attack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [161.71, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Resonance",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "RESONANCE",
+      "at": [192.17, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Mix",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "MIX",
+      "at": [222.62, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Pitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [253.08, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Pan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 157.65],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat1Volume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 157.65],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 157.65],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 157.65],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 152.63, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "HIHAT 1",
+      "at": [28.25, 155.5],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 159.62],
+        [359.49, 159.62]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "hihat2Decay",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY",
+      "at": [70.35, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Filter",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FILTER",
+      "at": [100.8, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Bend",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "BEND",
+      "at": [131.26, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Attack",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "ATTACK",
+      "at": [161.71, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Resonance",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "RESONANCE",
+      "at": [192.17, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Mix",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "MIX",
+      "at": [222.62, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Pitch",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PITCH",
+      "at": [253.08, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Pan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 182.77],
+      "cap": 1.7
+    },
+    {
+      "dial": "hihat2Volume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 182.77],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 182.77],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 182.77],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 177.75, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "HIHAT 2",
+      "at": [28.25, 180.62],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 184.74],
+        [359.49, 184.74]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "clapDecayRev",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "DECAY REV",
+      "at": [70.35, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapReverb",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "REVERB",
+      "at": [100.8, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapClap",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "CLAP",
+      "at": [131.26, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapNoiseColor",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "NOISE COLOR",
+      "at": [161.71, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapNoise",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "NOISE",
+      "at": [192.17, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapResonance",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "RESONANCE",
+      "at": [222.62, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapFilter",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "FILTER",
+      "at": [253.08, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapPan",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "PAN",
+      "at": [283.89, 207.88],
+      "cap": 1.7
+    },
+    {
+      "dial": "clapVolume",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "VOLUME",
+      "at": [314.35, 207.88],
+      "cap": 1.7
+    },
+    {
+      "text": "TRIG",
+      "at": [57.45, 207.88],
+      "cap": 1.7
+    },
+    {
+      "text": "OUT/INSERT",
+      "at": [344.8, 207.88],
+      "cap": 1.7
+    },
+    {
+      "box": [19.11, 202.87, 18.27, 5.73],
+      "fill": "$tag",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "CLAP",
+      "at": [28.25, 205.73],
+      "cap": 2.1,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [19.11, 209.85],
+        [359.49, 209.85]
+      ],
+      "weight": "rule",
+      "color": "$tag"
+    },
+    {
+      "dial": "master",
+      "r": 8,
+      "count": 11,
+      "length": 1.3,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "MASTER",
+      "at": [375.26, 207.88],
+      "cap": 1.7
+    },
+    {
+      "text": "PHONES",
+      "at": [406.43, 207.88],
+      "cap": 1.7
+    },
+    {
+      "text": "POWER",
+      "at": [375.62, 32.25],
+      "cap": 1.7
+    },
+    {
+      "text": "analog drum synthesizer",
+      "at": [405.71, 77.03],
+      "cap": 2.5,
+      "color": "$tag"
+    }
+  ]
+}
