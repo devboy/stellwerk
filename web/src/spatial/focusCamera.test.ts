@@ -9,6 +9,7 @@ import { PALETTE } from '../model/commands.ts';
 import { createCaseKit } from '../rack3d/body/kit.ts';
 import { buildCabinet } from '../rack3d/cabinet.ts';
 import { createCableStand } from '../rack3d/cableStand.ts';
+import { movedPose } from '../rack3d/cameraLimits.ts';
 import { createCameraRig, type CameraPose } from '../rack3d/cameraRig.ts';
 import { createShapeLibrary } from '../rack3d/hardwareShapes.ts';
 import type { PickPanel } from '../rack3d/picker.ts';
@@ -81,7 +82,13 @@ type Scene = {
   resize(): void;
 };
 
-function createScene(animations: boolean): Scene {
+/** Where a rack stands on a desk: the first is the desk's own frame, any other is moved and turned in it. */
+const PLACES: { where: string; stands: THREE.Matrix4 }[] = [
+  { where: '', stands: new THREE.Matrix4() },
+  { where: ' of a turned rack', stands: new THREE.Matrix4().makeRotationY(Math.PI / 3).setPosition(700, 0, 150) },
+];
+
+function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   covering = [];
   const bounds = CABINET.bounds,
     rack = new THREE.Group(),
@@ -95,6 +102,8 @@ function createScene(animations: boolean): Scene {
     if (turned) matrix.multiply(new THREE.Matrix4().makeRotationZ(Math.PI).setPosition(width, -128.5, 0));
     homes.set(id, matrix);
   };
+  stands.decompose(rack.position, rack.quaternion, rack.scale);
+  rack.updateMatrixWorld(true);
   const set = (id: string, matrix: THREE.Matrix4) => {
     const object = objects.get(id)!;
     matrix.decompose(object.position, object.quaternion, object.scale);
@@ -119,7 +128,8 @@ function createScene(animations: boolean): Scene {
         object: { group: objects.get(instance.id)! },
       })),
     get: () => undefined,
-    preview: (id: string, at: { frame: THREE.Matrix4 }) => set(id, at.frame),
+    preview: (id: string, at: { frame: THREE.Matrix4 }) =>
+      set(id, rack.matrixWorld.clone().invert().multiply(at.frame)),
     restore: (ids: string[]) => ids.forEach(id => set(id, homes.get(id)!)),
     withhold() {},
   };
@@ -209,7 +219,7 @@ function createScene(animations: boolean): Scene {
     things: { standing: () => [{ kind: 'rack' }], of: () => null } as never,
     surroundings: {
       layout: { desk: { topY: bounds.min.y } },
-      holderBounds: () => stand.bounds(),
+      holderBounds: () => stand.bounds().applyMatrix4(rack.matrixWorld),
       holderApart: () => stand.apart(),
     } as never,
     instruments: rack,
@@ -234,6 +244,7 @@ function createScene(animations: boolean): Scene {
       stand,
       frames: { animate: () => false },
       overlay: { animate: () => false },
+      surroundings: { lift: () => false },
       carried: nothing,
       positions: { update: () => rack.updateMatrixWorld(true), show() {} },
       look: { ...nothing, arrival: { running: () => false }, light() {}, show() {} },
@@ -424,28 +435,29 @@ test('every view that takes the rack over is one of the states', () => {
 for (const animations of [true, false]) {
   const plain = new Map(
     IDS.map(id => {
-      const scene = createScene(animations);
+      const scene = createScene(animations, PLACES[0]!.stands);
       scene.run(SETTLE);
       scene.update({ focusedId: id });
       scene.run(SETTLE);
       return [id, scene.pose()];
     }),
   );
-  for (const { name, enter, moving, meanwhile } of STATES)
-    test(`focus from ${name}${animations ? '' : ', without animations'}`, () => {
-      for (const id of IDS) {
-        const scene = createScene(animations);
-        scene.run(SETTLE);
-        enter(scene);
-        if (!moving) scene.run(SETTLE);
-        const before = scene.pose();
-        scene.update({ focusedId: id });
-        meanwhile?.(scene);
-        scene.run(SETTLE);
-        assertAt(scene.pose(), plain.get(id)!, `focus on ${id}`);
-        scene.update({ focusedId: null });
-        scene.run(SETTLE);
-        if (!moving) assertAt(scene.pose(), before, `back from ${id}`);
-      }
-    });
+  for (const { where, stands } of PLACES)
+    for (const { name, enter, moving, meanwhile } of STATES)
+      test(`focus from ${name}${where}${animations ? '' : ', without animations'}`, () => {
+        for (const id of IDS) {
+          const scene = createScene(animations, stands);
+          scene.run(SETTLE);
+          enter(scene);
+          if (!moving) scene.run(SETTLE);
+          const before = scene.pose();
+          scene.update({ focusedId: id });
+          meanwhile?.(scene);
+          scene.run(SETTLE);
+          assertAt(scene.pose(), movedPose(plain.get(id)!, stands), `focus on ${id}`);
+          scene.update({ focusedId: null });
+          scene.run(SETTLE);
+          if (!moving) assertAt(scene.pose(), before, `back from ${id}`);
+        }
+      });
 }

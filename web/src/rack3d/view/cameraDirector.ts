@@ -233,7 +233,7 @@ export function createCameraDirector({
     const panel = model.panels.get(id);
     if (!panel) return null;
     if (props().focusedId !== id) return one(panel);
-    // The special views alone know where a module in focus stands, whatever else has it at the moment.
+    // The special views alone know where a module in focus stands, in the frame of its rack, whatever else has it.
     close = views.closeUp(id, animated);
     return close && movedPose(close.pose, stands());
   };
