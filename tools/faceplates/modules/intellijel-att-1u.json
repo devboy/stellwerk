@@ -1,0 +1,18 @@
+{
+  "variants": {"intellijel/att-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[18,36.5],"cap":1},
+  "sign": {"at":[25,36.5],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"box":[18.1,21.5,9.9,11.7],"fill":"$well","radius":0.4,"free":true},
+    {"text":"IN","at":[23.05,7.85],"cap":1.9,"length":2.6},
+    {"text":"ATT","at":[9.0,29.35],"cap":1.9,"length":5.0},
+    {"text":"OUT","at":[23.0,31.8],"cap":2.1,"length":5.9,"color":"$paper"}
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "intellijel/headphones-1u",
+  "manufacturer": "Intellijel",
+  "model": "Headphones 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 37,
+  "description": "A headphone amplifier in a 1U row with a stereo quarter-inch socket and one level knob. A single cable in the left input is heard on both sides.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 36,
+    "minus12Ma": 36,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/headphones-1u_manual_2021.08.05.pdf",
+    "label": "Maker manual, version 2: 36 mA @ +12V, 36 mA @ -12V (the product page says 30; 32 mA is version 1)"
+  },
+  "ports": [
+    {
+      "id": "lIn",
+      "label": "L In",
+      "xMm": 5.7,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 142
+    },
+    {
+      "id": "rIn",
+      "label": "R In",
+      "xMm": 5.7,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 156
+    },
+    {
+      "id": "phones",
+      "label": "Phones",
+      "xMm": 40.7,
+      "yMm": 19.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 20.5,
+      "yMm": 19.8,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/headphones-1u/",
+      "label": "Maker product page: 10 HP, 1U, front picture (it says 32 mm deep and 30 mA)"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/headphones-1u_manual_2021.08.05.pdf",
+      "label": "Maker manual: jacks, knob, normalling; current and depth of version 2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 42.9,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 42.9,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Headphones"
+  ]
+}

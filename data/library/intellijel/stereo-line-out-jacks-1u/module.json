@@ -1,0 +1,80 @@
+{
+  "id": "intellijel/stereo-line-out-jacks-1u",
+  "manufacturer": "Intellijel",
+  "model": "Stereo Line Out Jacks 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 39,
+  "description": "A passive 1U panel with two balanced quarter inch output jacks for the Stereo Line Out 1U module, which it is wired to behind the panel. It is meant for cases without such jacks of their own.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "outL",
+      "label": "LINE OUT L",
+      "xMm": 10.55,
+      "yMm": 19.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "outR",
+      "label": "LINE OUT R",
+      "xMm": 29.55,
+      "yMm": 19.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/stereo-line-out-jacks-1u/",
+      "label": "Maker product page: 8 HP, 39 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/stereo-line-out-1u_manual_2021.08.16.pdf",
+      "label": "Manual of Stereo Line Out 1U: how the jack panel is used"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 32.85,
+      "y": 3
+    },
+    {
+      "x": 32.85,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Stereo Line Out Jacks",
+    "Stereo Out Jacks 1U"
+  ]
+}

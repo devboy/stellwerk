@@ -2,7 +2,7 @@
   "variants": {
     "intellijel/xy-io-1u": {
       "panel": "#dcdde0",
-      "ink": "#17181a",
+      "ink": "#1d1e2b",
       "paper": "#f4f4f2",
       "finish": "brushed"
     }
@@ -21,7 +21,7 @@
     ],
     "cap": 1
   },
-  "screwStyle": "oval",
+  "screwStyle": "slot",
   "type": {
     "all": {
       "weight": 700

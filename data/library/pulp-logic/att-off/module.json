@@ -1,0 +1,111 @@
+{
+  "id": "pulp-logic/att-off",
+  "manufacturer": "Pulp Logic",
+  "model": "Att-Off",
+  "aliases": ["Att Off", "Attenuator Offset Tile", "Att-Off black", "Att-Off silver", "Stmix", "Lúbadh"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 30,
+  "description": "Attenuator and DC offset in one tile with a stacked pair of knobs. It shifts and scales control voltages, and gives a set voltage when nothing is patched in.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/att-off/",
+    "label": "Maker product page: 6 HP, 30 mm deep, +12 V 5 mA, -12 V 5 mA, inner knob attenuates and outer knob offsets, front pictures of each panel colour"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.9,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.5,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "offset",
+      "label": "Offset",
+      "xMm": 15.3,
+      "yMm": 31.3,
+      "kind": "knob",
+      "diameterMm": 16.0,
+      "color": "#161618",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "att",
+      "label": "Att",
+      "xMm": 15.3,
+      "yMm": 31.3,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#161618",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/att-off/",
+      "label": "Maker product page: 6 HP, 30 mm deep, +12 V 5 mA, -12 V 5 mA, inner knob attenuates and outer knob offsets, front pictures of each panel colour"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

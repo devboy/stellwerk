@@ -1,0 +1,21 @@
+{
+  "variants": {"intellijel/line-out-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[48.8,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"box":[31.75,11.35,16.0,16.75],"fill":"$red","radius":0.4,"free":true},
+    {"box":[17.4,4.7,15.0,4.35],"fill":"$slate","radius":0.5,"free":true},
+    {"text":"LINE OUT","at":[24.9,6.9],"cap":2.1,"length":12.6,"color":"$paper"},
+    {"text":"-INF","at":[2.9,27.4],"cap":1.55,"length":4.1},
+    {"text":"+6dB","at":[17.3,27.4],"cap":1.6,"length":5.2},
+    {"line":[[17.0,19.65],[21.2,19.65]],"weight":0.7},
+    {"shape":[[29.4,18.7],[31.15,19.75],[29.4,20.8]],"fill":"$ink"}
+  ]
+}

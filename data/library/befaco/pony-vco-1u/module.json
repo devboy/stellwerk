@@ -1,0 +1,224 @@
+{
+  "id": "befaco/pony-vco-1u",
+  "manufacturer": "Befaco",
+  "model": "Pony VCO 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Analog through-zero oscillator with a wavefolder, four waveforms and its own VCA, laid out for a 1U Intellijel row. The range switch goes from a wide sweep down to LFO speeds.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 32,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/pony-vco/",
+    "label": "Befaco product page: Current Draw: +12v: 32 mA -12v: 25mA"
+  },
+  "ports": [
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 85.85,
+      "yMm": 15.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 16
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 98.2,
+      "yMm": 15.6,
+      "direction": "in",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 111.75,
+      "yMm": 15.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 167
+    },
+    {
+      "id": "tzfm",
+      "label": "TZ-FM",
+      "xMm": 85.85,
+      "yMm": 25.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 98.2,
+      "yMm": 25.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "vca",
+      "label": "VCA CV",
+      "xMm": 111.75,
+      "yMm": 25.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 29
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 11.9,
+      "yMm": 20.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "range",
+      "label": "RANGE/MODE",
+      "xMm": 26.8,
+      "yMm": 20.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "FULL",
+        "1OCT",
+        "1ST",
+        "LFO"
+      ],
+      "default": "1ST",
+      "color": "#1e1f22",
+      "travelMm": 9.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 2.9,
+      "diameterMm": 3.4
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 50.2,
+      "yMm": 15.4,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.2,
+      "travelMm": 23.6,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 5.1,
+      "capLengthMm": 5.1
+    },
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 49.3,
+      "yMm": 24.7,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "+1",
+        "+2"
+      ],
+      "default": "0",
+      "color": "#1e1f22",
+      "travelMm": 20.0,
+      "capWidthMm": 4.0,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.6
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 74.0,
+      "yMm": 20.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Sine",
+        "Triangle",
+        "Ramp",
+        "Square"
+      ],
+      "default": "Sine",
+      "color": "#1e1f22",
+      "travelMm": 9.4,
+      "capWidthMm": 3.0,
+      "capLengthMm": 2.9,
+      "diameterMm": 3.4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 114.6,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 114.6,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/pony-vco/",
+      "label": "Befaco product page: 1U version is 24 HP with Intellijel front, depth, current, 1U front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Pony/Pony_User_Manual.pdf",
+      "label": "Befaco user manual (same circuit and controls): jacks, controls, voltage ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U Pony VCO"
+  ]
+}

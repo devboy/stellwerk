@@ -1,0 +1,107 @@
+{
+  "variants": {
+    "intellijel/fsr-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      25.4,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      25.4,
+      38
+    ],
+    "cap": 1
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 34.9,
+      "y": 9.8,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 34.9,
+      "y": 29.8,
+      "d": 2.7,
+      "color": "#8c1d22"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        33.1,
+        15.9,
+        3.3,
+        7.9
+      ],
+      "fill": "#1f3133",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        38.5,
+        6.4,
+        9.9,
+        11.7
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "CV",
+      "at": [
+        43.4,
+        7.8
+      ],
+      "cap": 2,
+      "length": 3.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        38.5,
+        21.5,
+        9.9,
+        11.7
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "GATE",
+      "at": [
+        43.4,
+        31.8
+      ],
+      "cap": 2,
+      "length": 7.1,
+      "color": "$paper"
+    }
+  ]
+}

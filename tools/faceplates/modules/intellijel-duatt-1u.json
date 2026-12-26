@@ -2,7 +2,7 @@
   "variants": {
     "intellijel/duatt-1u": {
       "panel": "#dcdde0",
-      "ink": "#17181a",
+      "ink": "#1d1e2b",
       "paper": "#f4f4f2",
       "finish": "brushed"
     }
@@ -19,7 +19,7 @@
       35
     ]
   },
-  "screwStyle": "oval",
+  "screwStyle": "slot",
   "type": {
     "all": {
       "weight": 700
@@ -185,13 +185,13 @@
       ]
     },
     {
-      "text": "×2",
+      "text": "A×2",
       "at": [
         20.9,
         11.4
       ],
       "cap": 1.9,
-      "length": 3.2
+      "length": 5.3
     },
     {
       "line": [
