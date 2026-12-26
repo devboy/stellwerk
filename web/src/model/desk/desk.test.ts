@@ -185,6 +185,8 @@ test('the cactus and the headphones are on top of nothing, and leave the desk on
   const decor = lampAndPlant(desk, [case104]);
   const bare = smallThings(desk, [case104], decor);
   assert.ok(bare.cactus.onDesk && bare.headphones.onDesk);
+  // Devices are put down right of the case; nothing of the decor is in their way there.
+  assert.ok(bare.headphones.x < case104.minX);
   const device = rect(200, 120, bare.cactus.x, bare.cactus.z);
   assert.notDeepEqual(smallThings(desk, [case104, device], decor).cactus, bare.cactus);
   const full = smallThings(desk, [desk], decor);
