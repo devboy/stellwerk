@@ -1,0 +1,335 @@
+{
+  "id": "tiptop-audio/buchla-292t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 292t",
+  "aliases": [
+    "292t",
+    "Quad Lopass Gate Model 292t"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Four lopass gates, each switchable between VCA, lopass filter and a combination of both, with a mix of all four outputs. Good for plucked and percussive sounds when pinged and as a small audio mixer.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 91,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_292t.pdf",
+    "label": "Manual: Size 16HP, Depth 45mm; RHS version +12V 91mA / -12V 85mA (vactrol version 87mA / 36mA)"
+  },
+  "ports": [
+    {
+      "id": "all",
+      "label": "OUTPUTS all",
+      "xMm": 8.52,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outA",
+      "label": "OUTPUT A",
+      "xMm": 25.48,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 8.52,
+      "yMm": 34.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "inA",
+      "label": "SIGNAL A",
+      "xMm": 25.48,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outB",
+      "label": "OUTPUT B",
+      "xMm": 40.55,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 8.52,
+      "yMm": 50.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "inB",
+      "label": "SIGNAL B",
+      "xMm": 40.64,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outC",
+      "label": "OUTPUT C",
+      "xMm": 55.72,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvC",
+      "label": "CV C",
+      "xMm": 8.52,
+      "yMm": 67.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "inC",
+      "label": "SIGNAL C",
+      "xMm": 55.8,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outD",
+      "label": "OUTPUT D",
+      "xMm": 70.97,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvD",
+      "label": "CV D",
+      "xMm": 8.52,
+      "yMm": 83.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "inD",
+      "label": "SIGNAL D",
+      "xMm": 70.97,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "A min-max",
+      "xMm": 25.31,
+      "yMm": 34.7,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "modeA",
+      "label": "MODE A",
+      "xMm": 25.31,
+      "yMm": 99.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "gate",
+        "combo",
+        "lopass"
+      ],
+      "default": "gate",
+      "diameterMm": 6.3,
+      "color": "#1f74c4",
+      "nut": "round"
+    },
+    {
+      "id": "levelB",
+      "label": "B min-max",
+      "xMm": 40.47,
+      "yMm": 50.89,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "modeB",
+      "label": "MODE B",
+      "xMm": 40.47,
+      "yMm": 99.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "gate",
+        "combo",
+        "lopass"
+      ],
+      "default": "gate",
+      "diameterMm": 6.3,
+      "color": "#1f74c4",
+      "nut": "round"
+    },
+    {
+      "id": "levelC",
+      "label": "C min-max",
+      "xMm": 55.63,
+      "yMm": 66.99,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "modeC",
+      "label": "MODE C",
+      "xMm": 55.63,
+      "yMm": 99.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "gate",
+        "combo",
+        "lopass"
+      ],
+      "default": "gate",
+      "diameterMm": 6.3,
+      "color": "#1f74c4",
+      "nut": "round"
+    },
+    {
+      "id": "levelD",
+      "label": "D min-max",
+      "xMm": 70.79,
+      "yMm": 83.18,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "modeD",
+      "label": "MODE D",
+      "xMm": 70.79,
+      "yMm": 99.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "gate",
+        "combo",
+        "lopass"
+      ],
+      "default": "gate",
+      "diameterMm": 6.3,
+      "color": "#1f74c4",
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Tiptop Audio Buchla 200 series page: front picture, HP"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_292t.pdf",
+      "label": "Buchla & Tiptop Audio 292t manual: jacks, controls, ranges, HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 5.69,
+      "y": 2.57
+    },
+    {
+      "x": 74.14,
+      "y": 2.48
+    },
+    {
+      "x": 5.69,
+      "y": 124.99
+    },
+    {
+      "x": 73.88,
+      "y": 124.9
+    }
+  ]
+}

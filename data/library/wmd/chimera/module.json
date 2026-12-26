@@ -1,0 +1,295 @@
+{
+  "id": "wmd/chimera",
+  "manufacturer": "WMD",
+  "model": "Chimera",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "power": {
+    "plus12Ma": 63,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260111145036/https://wmdevices.com/products/chimera",
+    "label": "Archived copy of the maker's product page: +12V = 63mA; -12V = 17mA."
+  },
+  "description": "A percussion voice that plays grains of recorded metal, for hats, shakers, tambourines and zaps. It has three playing feels, built-in crushing, rate reduction and comb filtering, and a button to trigger it by hand.",
+  "does": [
+    "drum"
+  ],
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 4.8,
+      "yMm": 89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "envCv",
+      "label": "ENV",
+      "xMm": 14.9,
+      "yMm": 89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "densityCv",
+      "label": "DENSITY",
+      "xMm": 25.3,
+      "yMm": 89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fxAmtCv",
+      "label": "FX AMT",
+      "xMm": 35.6,
+      "yMm": 89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "surfaceCv",
+      "label": "SURFACE",
+      "xMm": 4.8,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 14.9,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 25.3,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "fxCv",
+      "label": "FX",
+      "xMm": 35.6,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 4.8,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 14.9,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "choke",
+      "label": "CHOKE",
+      "xMm": 25.3,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.6,
+      "yMm": 114.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "surface",
+      "label": "SURFACE",
+      "xMm": 10,
+      "yMm": 16.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 30.7,
+      "yMm": 16.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 9.9,
+      "yMm": 41.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "envelope",
+      "label": "ENVELOPE",
+      "xMm": 30.6,
+      "yMm": 41.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 9.9,
+      "yMm": 70,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "fxAmt",
+      "label": "FX AMT",
+      "xMm": 30.6,
+      "yMm": 70,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER BUTTON",
+      "xMm": 20.3,
+      "yMm": 11.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.5,
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "feel",
+      "label": "FEEL",
+      "xMm": 10.1,
+      "yMm": 56.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "same amplitude",
+        "shaking",
+        "free oscillation"
+      ],
+      "default": "same amplitude",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3.3,
+      "color": "#141415"
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 30.6,
+      "yMm": 56.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "quality reduction",
+        "sample rate reduction",
+        "comb filtering"
+      ],
+      "default": "quality reduction",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3.3,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/chimera",
+      "label": "Maker manual: front picture, jacks, controls, width"
+    },
+    {
+      "url": "https://web.archive.org/web/20260111145036/https://wmdevices.com/products/chimera",
+      "label": "Archived copy of the maker's product page: depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.5
+    }
+  ]
+}

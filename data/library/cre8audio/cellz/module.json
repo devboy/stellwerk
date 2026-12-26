@@ -1,0 +1,414 @@
+{
+  "id": "cre8audio/cellz",
+  "manufacturer": "Cre8audio",
+  "model": "Cellz",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Sixteen touch pads that each hold two voltages, played by finger or stepped through with triggers as a two-channel sequencer and arpeggiator. It gives two CV and gate pairs, in semitones or unquantised.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 2.5,
+    "minus12Ma": 1.5,
+    "plus5Ma": 27
+  },
+  "powerSource": {
+    "url": "https://www.cre8audio.com/cellz",
+    "label": "Maker page: 2.5mA from +12V, 27mA from +5V, 1.5mA from -12V"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "gate 1",
+      "xMm": 8.7,
+      "yMm": 16.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv1",
+      "label": "cv 1",
+      "xMm": 23.3,
+      "yMm": 16.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate2",
+      "label": "gate 2",
+      "xMm": 38.3,
+      "yMm": 16.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv2",
+      "label": "cv 2",
+      "xMm": 53.2,
+      "yMm": 16.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "advanceBack",
+      "label": "Advance back",
+      "xMm": 23.3,
+      "yMm": 31,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "advanceForward",
+      "label": "Advance forward",
+      "xMm": 38.3,
+      "yMm": 31,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune1",
+      "label": "tune1",
+      "xMm": 8.4,
+      "yMm": 31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#1a1b20",
+      "bezel": "#c2c5ca"
+    },
+    {
+      "id": "tune2",
+      "label": "tune2",
+      "xMm": 53.2,
+      "yMm": 31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#1a1b20",
+      "bezel": "#c2c5ca"
+    },
+    {
+      "id": "rightKnob",
+      "label": "Repeats / tune (right knob)",
+      "xMm": 53,
+      "yMm": 49.8,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#141519",
+      "bodyColor": "#b9bcc1",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#cdd0d5",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "leftKnob",
+      "label": "Tune / arpeggio speed (left knob)",
+      "xMm": 9.6,
+      "yMm": 101.1,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#141519",
+      "bodyColor": "#b9bcc1",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#f2f2ee",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#cdd0d5",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cell1",
+      "label": "Cell 1",
+      "xMm": 30.4,
+      "yMm": 42.9,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell2",
+      "label": "Cell 2",
+      "xMm": 24.3,
+      "yMm": 53.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell3",
+      "label": "Cell 3",
+      "xMm": 36.6,
+      "yMm": 53.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell4",
+      "label": "Cell 4",
+      "xMm": 18.1,
+      "yMm": 64.2,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell5",
+      "label": "Cell 5",
+      "xMm": 30.4,
+      "yMm": 64.2,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell6",
+      "label": "Cell 6",
+      "xMm": 42.7,
+      "yMm": 64.2,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell7",
+      "label": "Cell 7",
+      "xMm": 11.9,
+      "yMm": 74.9,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell8",
+      "label": "Cell 8",
+      "xMm": 24.3,
+      "yMm": 74.9,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell9",
+      "label": "Cell 9",
+      "xMm": 36.6,
+      "yMm": 74.9,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell10",
+      "label": "Cell 10",
+      "xMm": 49,
+      "yMm": 74.9,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell11",
+      "label": "Cell 11",
+      "xMm": 18.1,
+      "yMm": 85.7,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell12",
+      "label": "Cell 12",
+      "xMm": 30.4,
+      "yMm": 85.7,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell13",
+      "label": "Cell 13",
+      "xMm": 42.7,
+      "yMm": 85.7,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell14",
+      "label": "Cell 14",
+      "xMm": 24.3,
+      "yMm": 96.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell15",
+      "label": "Cell 15",
+      "xMm": 36.6,
+      "yMm": 96.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    },
+    {
+      "id": "cell16",
+      "label": "Cell 16",
+      "xMm": 30.4,
+      "yMm": 107.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 11,
+        "heightMm": 11,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#131114"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cre8audio.com/cellz",
+      "label": "Maker page: width, depth, current, voltage ranges, front pictures"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cHBjHFwkOrU",
+      "label": "Maker video manual: outputs, advance inputs, tune keys, what the two knobs do"
+    },
+    {
+      "url": "https://www.cre8audio.com/frequently-asked-questions",
+      "label": "Maker FAQ: arrow advance jacks, gate and quantise behaviour"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 53,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.3
+    },
+    {
+      "x": 53,
+      "y": 125.3
+    }
+  ]
+}

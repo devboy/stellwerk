@@ -1,0 +1,199 @@
+{
+  "id": "oxi-instruments/oxi-pipe",
+  "manufacturer": "Oxi Instruments",
+  "model": "OXI Pipe",
+  "aliases": [
+    "OXI Pipe MKI",
+    "OXI PIPE"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A passive breakout that brings the eight CV and eight gate outputs of the OXI One sequencer, plus its clock and reset inputs, into the rack over one HDMI cable. It saves a bundle of patch cables between a desktop sequencer and a case.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 4.6,
+      "yMm": 16.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 14.6,
+      "yMm": 16.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 24.6,
+      "yMm": 16.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 4.6,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 14.6,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 24.6,
+      "yMm": 31.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 7.7,
+      "yMm": 43.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "xMm": 21.4,
+      "yMm": 43.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 4.6,
+      "yMm": 60.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 14.6,
+      "yMm": 60.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 24.6,
+      "yMm": 60.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 4.6,
+      "yMm": 75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 14.6,
+      "yMm": 75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 24.6,
+      "yMm": 75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 7.7,
+      "yMm": 86.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 21.4,
+      "yMm": 86.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "resetCvIn",
+      "label": "RESET / CV IN",
+      "xMm": 7.7,
+      "yMm": 98.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 21.4,
+      "yMm": 98.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "http://web.archive.org/web/20240927135009/https://oxiinstruments.com/product/oxi-pipe/",
+      "label": "Maker page (archived): 6 HP, jacks routed, no power needed, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

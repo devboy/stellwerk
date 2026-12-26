@@ -1,0 +1,307 @@
+{
+  "id": "synthesis-technology/e350-morphing-terrarium",
+  "manufacturer": "Synthesis Technology",
+  "model": "E350 Morphing Terrarium",
+  "aliases": [
+    "E350",
+    "Morphing Terrarium"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 47,
+  "description": "A wavetable oscillator with two outputs that morph smoothly through three banks of 64 waves under panel and voltage control. It also runs down to very slow LFO rates.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://synthtech.com/eurorack/E350/",
+    "label": "Maker page: 55mA from +12V, 25mA from -12V"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V / OCT",
+      "xMm": 10.3,
+      "yMm": 87.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM",
+      "xMm": 27.2,
+      "yMm": 87.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 44,
+      "yMm": 87.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "morphXCv",
+      "label": "MORPH X CV",
+      "xMm": 60.9,
+      "yMm": 87.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "morphYCv",
+      "label": "MORPH Y CV",
+      "xMm": 10.3,
+      "yMm": 106.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "morphZCv",
+      "label": "MORPH Z CV",
+      "xMm": 27.2,
+      "yMm": 106.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "xyOut",
+      "label": "XY OUT",
+      "xMm": 44,
+      "yMm": 106.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "zOut",
+      "label": "Z OUT",
+      "xMm": 60.9,
+      "yMm": 106.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 16.7,
+      "yMm": 21.9,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 54.5,
+      "yMm": 21.9,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 16.7,
+      "yMm": 44.4,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "morphX",
+      "label": "MORPH X",
+      "xMm": 54.5,
+      "yMm": 44.4,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      },
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "morphY",
+      "label": "MORPH Y",
+      "xMm": 16.7,
+      "yMm": 66.7,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      },
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "morphZ",
+      "label": "MORPH Z",
+      "xMm": 54.5,
+      "yMm": 66.7,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.9
+      },
+      "min": 1,
+      "max": 64,
+      "default": 1
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 35.6,
+      "yMm": 21.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "MID",
+        "HI"
+      ],
+      "default": "MID",
+      "diameterMm": 8
+    },
+    {
+      "id": "bank",
+      "label": "BANK",
+      "xMm": 35.6,
+      "yMm": 55.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "default": "B",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://synthtech.com/eurorack/E350/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://synthtech.com/docs/E350_manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 63.6,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    },
+    {
+      "x": 63.6,
+      "y": 125.5
+    }
+  ]
+}

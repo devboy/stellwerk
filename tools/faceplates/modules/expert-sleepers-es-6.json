@@ -1,0 +1,185 @@
+{
+ "variants": {
+  "expert-sleepers/es-6": {
+   "panel": "#222328",
+   "ink": "#ecedf0",
+   "dark": "#0b0c0e",
+   "socket": "#2c2e33",
+   "white": "#e9e9e4",
+   "metal": "#b9bcc0",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert",
+  "at": [
+   10.16,
+   116
+  ],
+  "cap": 2.1,
+  "length": 8
+ },
+ "sign": {
+  "text": "sleepers",
+  "at": [
+   10.16,
+   119.2
+  ],
+  "cap": 2.1,
+  "length": 11
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "in1",
+   "unnamed": true
+  },
+  {
+   "match": "in2",
+   "unnamed": true
+  },
+  {
+   "match": "in3",
+   "unnamed": true
+  },
+  {
+   "match": "in4",
+   "unnamed": true
+  },
+  {
+   "match": "in5",
+   "unnamed": true
+  },
+  {
+   "match": "in6",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "1",
+   "at": [
+    2.5,
+    18.4
+   ],
+   "cap": 3.3,
+   "length": 1.3
+  },
+  {
+   "text": "2",
+   "at": [
+    2.5,
+    31.4
+   ],
+   "cap": 3.3,
+   "length": 2.2
+  },
+  {
+   "text": "3",
+   "at": [
+    2.5,
+    44.4
+   ],
+   "cap": 3.3,
+   "length": 2.2
+  },
+  {
+   "text": "4",
+   "at": [
+    2.5,
+    57.4
+   ],
+   "cap": 3.3,
+   "length": 2.2
+  },
+  {
+   "text": "5",
+   "at": [
+    2.5,
+    70.4
+   ],
+   "cap": 3.3,
+   "length": 2.2
+  },
+  {
+   "text": "6",
+   "at": [
+    2.5,
+    83.4
+   ],
+   "cap": 3.3,
+   "length": 2.2
+  },
+  {
+   "box": [
+    5.9,
+    95.4,
+    11,
+    10.8
+   ],
+   "fill": "$socket",
+   "radius": 0.6
+  },
+  {
+   "box": [
+    7.7,
+    97.4,
+    7.2,
+    7
+   ],
+   "fill": "$white",
+   "radius": 0.7
+  },
+  {
+   "dot": [
+    9.8,
+    110.5
+   ],
+   "r": 2.2,
+   "color": "$dark"
+  },
+  {
+   "line": [
+    [
+     8.8,
+     110.5
+    ],
+    [
+     10.8,
+     110.5
+    ]
+   ],
+   "color": "$socket"
+  },
+  {
+   "line": [
+    [
+     9.8,
+     109.5
+    ],
+    [
+     9.8,
+     111.5
+    ]
+   ],
+   "color": "$socket"
+  },
+  {
+   "text": "ES-6",
+   "at": [
+    10.16,
+    122.4
+   ],
+   "cap": 2.1,
+   "length": 8
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

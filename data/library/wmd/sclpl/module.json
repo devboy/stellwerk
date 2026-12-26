@@ -1,0 +1,202 @@
+{
+  "id": "wmd/sclpl",
+  "manufacturer": "WMD",
+  "model": "SCLPL",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "power": {
+    "plus12Ma": 93,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/sclpl",
+    "label": "Maker manual, specifications: typical power consumption +12V: 93mA, -12V: 65mA."
+  },
+  "description": "A digital five-band parametric equaliser for a stereo pair or two separate channels. Nine settings per side can be stored and faded into one another by knob or CV, so the tone itself becomes something to modulate.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "morphA",
+      "label": "MORPH A",
+      "xMm": 5.2,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "morphB",
+      "label": "MORPH B",
+      "xMm": 15.6,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 5.2,
+      "yMm": 103.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 15.6,
+      "yMm": 103.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 5.2,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 15.6,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "io",
+      "label": "I/O",
+      "xMm": 5.6,
+      "yMm": 16.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "band",
+      "label": "BAND",
+      "xMm": 15.8,
+      "yMm": 16.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 5.6,
+      "yMm": 25.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "ab",
+      "label": "A / AB / B",
+      "xMm": 15.8,
+      "yMm": 25.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A",
+        "AB",
+        "B"
+      ],
+      "default": "AB",
+      "diameterMm": 4.6,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 9.8,
+      "yMm": 38.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 9.6,
+      "yMm": 59,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 9.6,
+      "yMm": 80,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/sclpl",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20251009033722/https://wmdevices.com/products/sclpl",
+      "label": "Archived copy of the maker's product page: width, depth and current, matching the manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10.6,
+      "y": 10.7,
+      "diameterMm": 3.8,
+      "color": "#b9bcbf"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+ "variants": {
+  "noise-engineering/sinc-bucina/black": {
+   "panel": "#0e0e10",
+   "ink": "#f4f3ee",
+   "lamp": "#8f8e8a",
+   "finish": "anodised"
+  },
+  "noise-engineering/sinc-bucina/silver": {
+   "panel": "#d6d7d9",
+   "ink": "#141416",
+   "lamp": "#8f8e8a",
+   "finish": "brushed"
+  }
+ },
+ "maker": "Noise Engineering",
+ "screwStyle": "hole",
+ "sheen": 0,
+ "title": {
+  "text": "Sinc",
+  "at": [
+   14.73,
+   5.23
+  ],
+  "cap": 2.22,
+  "length": 7.71
+ },
+ "sign": {
+  "text": "Noise Engineering",
+  "at": [
+   10.1,
+   120.36
+  ],
+  "cap": 1.4,
+  "length": 15
+ },
+ "leds": [
+  {
+   "x": 15.24,
+   "y": 14.39,
+   "d": 3.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 16.53,
+   "y": 19.53,
+   "d": 3.1,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "text": "Bucina",
+   "at": [
+    12.84,
+    8.14
+   ],
+   "cap": 2.2,
+   "length": 11.48,
+   "style": "title"
+  },
+  {
+   "text": "E",
+   "at": [
+    18.41,
+    14.73
+   ],
+   "cap": 2.2,
+   "length": 1.46
+  },
+  {
+   "text": "A",
+   "at": [
+    13.44,
+    19.02
+   ],
+   "cap": 1.9,
+   "length": 1.29
+  },
+  {
+   "text": "Hit",
+   "at": [
+    4.02,
+    21.07
+   ],
+   "cap": 1.9,
+   "length": 4.11
+  },
+  {
+   "text": "Attack",
+   "at": [
+    10.19,
+    34.01
+   ],
+   "cap": 1.9,
+   "length": 10.45
+  },
+  {
+   "text": "Release",
+   "at": [
+    10.1,
+    54.14
+   ],
+   "cap": 1.9,
+   "length": 11.82
+  },
+  {
+   "text": "Slope",
+   "at": [
+    15.76,
+    61.94
+   ],
+   "cap": 1.7,
+   "length": 7.37
+  },
+  {
+   "text": "6",
+   "at": [
+    7.79,
+    63.91
+   ],
+   "cap": 1.4,
+   "length": 0.94
+  },
+  {
+   "text": "0",
+   "at": [
+    7.79,
+    66.22
+   ],
+   "cap": 1.4,
+   "length": 0.94
+  },
+  {
+   "text": "12",
+   "at": [
+    7.79,
+    68.45
+   ],
+   "cap": 1.4,
+   "length": 2.31
+  },
+  {
+   "line": [
+    [
+     10.1,
+     63.14
+    ],
+    [
+     10.1,
+     69.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     10.1,
+     66.22
+    ],
+    [
+     11.22,
+     66.56
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "text": "Ping",
+   "at": [
+    13.87,
+    75.04
+   ],
+   "cap": 1.8,
+   "length": 5.65
+  },
+  {
+   "text": "Envelope",
+   "at": [
+    12.67,
+    81.3
+   ],
+   "cap": 2,
+   "length": 13.88
+  },
+  {
+   "text": "Out",
+   "at": [
+    16.61,
+    88.58
+   ],
+   "cap": 1.7,
+   "length": 4.28
+  },
+  {
+   "text": "Gate",
+   "at": [
+    3.59,
+    94.32
+   ],
+   "cap": 1.7,
+   "length": 5.83
+  },
+  {
+   "text": "In",
+   "at": [
+    2.39,
+    99.37
+   ],
+   "cap": 1.7,
+   "length": 2.57
+  },
+  {
+   "text": "Audio",
+   "at": [
+    14.56,
+    102.8
+   ],
+   "cap": 1.9,
+   "length": 8.4
+  },
+  {
+   "text": "Out",
+   "at": [
+    16.7,
+    115.82
+   ],
+   "cap": 1.7,
+   "length": 4.28
+  },
+  {
+   "line": [
+    [
+     4.36,
+     74.19
+    ],
+    [
+     2.82,
+     75.82
+    ],
+    [
+     2.82,
+     85.67
+    ],
+    [
+     4.7,
+     87.38
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.9
+  },
+  {
+   "line": [
+    [
+     5.56,
+     87.98
+    ],
+    [
+     9.25,
+     91.66
+    ],
+    [
+     15.5,
+     94.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.9
+  },
+  {
+   "line": [
+    [
+     5.56,
+     104.68
+    ],
+    [
+     10.53,
+     106.23
+    ],
+    [
+     15.5,
+     109.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.9
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 720
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "variants": {
+  "expert-sleepers/midi-breakout": {
+   "panel": "#222328",
+   "ink": "#ecedf0",
+   "dark": "#0b0c0e",
+   "socket": "#2c2e33",
+   "white": "#e9e9e4",
+   "metal": "#b9bcc0",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert",
+  "at": [
+   10.16,
+   116.4
+  ],
+  "cap": 2.1,
+  "length": 8
+ },
+ "sign": {
+  "text": "sleepers",
+  "at": [
+   10.16,
+   119.6
+  ],
+  "cap": 2.1,
+  "length": 11
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "in",
+   "at": [
+    10.2,
+    60
+   ],
+   "cap": 3.3,
+   "length": 3.6
+  },
+  {
+   "text": "out",
+   "at": [
+    10.2,
+    71
+   ],
+   "cap": 3.3,
+   "length": 7.5
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

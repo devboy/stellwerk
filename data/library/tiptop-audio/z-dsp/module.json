@@ -1,0 +1,447 @@
+{
+  "id": "tiptop-audio/z-dsp",
+  "manufacturer": "Tiptop Audio",
+  "model": "Z-DSP",
+  "aliases": [
+    "Z-DSP NS",
+    "ZDSP"
+  ],
+  "variant": "white",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Stereo digital effects processor that loads its programs from plug-in cartridges, with voltage control of three parameters, the sample clock, feedback and dry to wet mix. Good for delays, reverbs and experimental processing that can be modulated and patched into its own feedback path.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 87,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/zdsp-ns/",
+    "label": "Maker page: Size 28HP, Depth 25mm, +12V 200mA / -12V 87mA"
+  },
+  "ports": [
+    {
+      "id": "in1Jack",
+      "label": "IN 1",
+      "xMm": 8.06,
+      "yMm": 56.65,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#f0d018",
+      "nutColor": "#f0d018"
+    },
+    {
+      "id": "in2Jack",
+      "label": "IN 2",
+      "xMm": 134.08,
+      "yMm": 57.44,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#f0d018",
+      "nutColor": "#f0d018"
+    },
+    {
+      "id": "fdbIn1",
+      "label": "FDB IN 1",
+      "xMm": 8.26,
+      "yMm": 78.51,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "fdbIn2",
+      "label": "FDB IN 2",
+      "xMm": 134.08,
+      "yMm": 78.51,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "fdb1Cv",
+      "label": "FDB 1 VC",
+      "xMm": 8.26,
+      "yMm": 91.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "fdb2Cv",
+      "label": "FDB 2 VC",
+      "xMm": 134.08,
+      "yMm": 91.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "vcP1",
+      "label": "VC - P1",
+      "xMm": 48.31,
+      "yMm": 75.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "vcP2",
+      "label": "VC - P2",
+      "xMm": 63.62,
+      "yMm": 75.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "vcP3",
+      "label": "VC - P3",
+      "xMm": 78.92,
+      "yMm": 75.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 93.83,
+      "yMm": 75.03,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 45.63,
+      "yMm": 96.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#76b02e",
+      "nutColor": "#76b02e"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 96.31,
+      "yMm": 96.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#76b02e",
+      "nutColor": "#76b02e"
+    },
+    {
+      "id": "fdb1Out",
+      "label": "FDB 1",
+      "xMm": 55.96,
+      "yMm": 111.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#76b02e",
+      "nutColor": "#76b02e"
+    },
+    {
+      "id": "fdb2Out",
+      "label": "FDB 2",
+      "xMm": 86.38,
+      "yMm": 111.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#76b02e",
+      "nutColor": "#76b02e"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 8.36,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#f0d018",
+      "nutColor": "#f0d018"
+    },
+    {
+      "id": "fwdRev",
+      "label": "FWD/REV",
+      "xMm": 23.37,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "vcPrg",
+      "label": "VC-PRG",
+      "xMm": 38.37,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX VC",
+      "xMm": 134.08,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    }
+  ],
+  "controls": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 27.34,
+      "yMm": 56.65,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f0d018",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f0d018",
+      "faceShare": 0.72
+    },
+    {
+      "id": "dsp1",
+      "label": "VC DSP1",
+      "xMm": 50,
+      "yMm": 56.65,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f1f0ec",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.72
+    },
+    {
+      "id": "dsp2",
+      "label": "VC DSP2",
+      "xMm": 71.07,
+      "yMm": 56.65,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f1f0ec",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.72
+    },
+    {
+      "id": "dsp3",
+      "label": "VC DSP3",
+      "xMm": 92.54,
+      "yMm": 56.65,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f1f0ec",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.72
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 115,
+      "yMm": 56.65,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f0d018",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f0d018",
+      "faceShare": 0.72
+    },
+    {
+      "id": "fdb1",
+      "label": "FDB 1",
+      "xMm": 27.34,
+      "yMm": 77.82,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f1f0ec",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.72
+    },
+    {
+      "id": "fdb2",
+      "label": "FDB 2",
+      "xMm": 115,
+      "yMm": 77.82,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f1f0ec",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.72
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 115,
+      "yMm": 110.11,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#76b02e",
+      "bodyColor": "#242426",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#76b02e",
+      "faceShare": 0.72
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM",
+      "xMm": 23.37,
+      "yMm": 96.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f2f2ef",
+      "bezel": "#8d9093"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/zdsp-ns/",
+      "label": "Tiptop Audio Z-DSP (NS) page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://www.tiptopaudio.com/manuals/Tiptop_Audio_z-dsp-ns.pdf",
+      "label": "Tiptop Audio Z-DSP manual: jacks, controls, display, cartridge socket"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 23.86,
+      "y": 19.48,
+      "width": 94.61,
+      "height": 18.48,
+      "color": "#0a0a0c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.67,
+      "y": 3.28
+    },
+    {
+      "x": 134.48,
+      "y": 3.28
+    },
+    {
+      "x": 7.86,
+      "y": 125.52
+    },
+    {
+      "x": 134.67,
+      "y": 125.52
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "in1Jack": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "in2Jack": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "out1": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "out2": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "fdb1Out": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "fdb2Out": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "trigger": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        }
+      },
+      "controls": {
+        "in1": {
+          "color": "#f1f0ec",
+          "markColor": "#f1f0ec"
+        },
+        "in2": {
+          "color": "#f1f0ec",
+          "markColor": "#f1f0ec"
+        },
+        "mix": {
+          "color": "#f1f0ec",
+          "markColor": "#f1f0ec"
+        },
+        "program": {
+          "bezel": "#d4d5d6"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

@@ -1,0 +1,1127 @@
+{
+  "id": "pittsburgh-modular/lifeforms-sv-1",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Lifeforms SV-1",
+  "variant": "",
+  "hp": 48,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A complete analog voice in one wide module: two oscillators, mixer, state-variable filter, envelope, LFO, amplifier, splitters, sample and hold, outputs and a MIDI section with arpeggiator. It works without patch cables and can be rewired at 56 jacks as the centre of a system.",
+  "does": [
+    "source",
+    "filter",
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "lfo1Out",
+      "label": "MIDI lfo 1",
+      "xMm": 8.79,
+      "yMm": 73.69,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "lfo2Out",
+      "label": "MIDI lfo 2",
+      "xMm": 19.92,
+      "yMm": 73.69,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cc",
+      "label": "cc",
+      "xMm": 8.79,
+      "yMm": 87.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "velocity",
+      "label": "velocity",
+      "xMm": 19.92,
+      "yMm": 87.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "midiVo",
+      "label": "MIDI v/o",
+      "xMm": 8.79,
+      "yMm": 100.17,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "midiGate",
+      "label": "gate",
+      "xMm": 19.92,
+      "yMm": 100.17,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "midiIn",
+      "label": "midi in",
+      "xMm": 8.79,
+      "yMm": 112.99,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "clockIo",
+      "label": "clock i/o",
+      "xMm": 19.92,
+      "yMm": 112.99,
+      "direction": "both",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1Vo",
+      "label": "oscillator 1 v/o",
+      "xMm": 57.86,
+      "yMm": 45.03,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1FmCv",
+      "label": "oscillator 1 fm cv",
+      "xMm": 35.94,
+      "yMm": 63.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1WidthCv",
+      "label": "oscillator 1 width cv",
+      "xMm": 57.86,
+      "yMm": 81.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "sync",
+      "label": "sync",
+      "xMm": 35.94,
+      "yMm": 99.83,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "blade",
+      "label": "blade",
+      "xMm": 46.9,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "pulse",
+      "label": "pulse",
+      "xMm": 57.86,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1Sine",
+      "label": "oscillator 1 sine",
+      "xMm": 35.94,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1Triangle",
+      "label": "oscillator 1 triangle",
+      "xMm": 46.9,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc1Saw",
+      "label": "oscillator 1 saw",
+      "xMm": 57.86,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc2Vo",
+      "label": "oscillator 2 v/o",
+      "xMm": 73.88,
+      "yMm": 69.81,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc2FmCv",
+      "label": "oscillator 2 fm cv",
+      "xMm": 84.84,
+      "yMm": 69.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "square",
+      "label": "oscillator 2 square",
+      "xMm": 95.8,
+      "yMm": 69.81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc2Sine",
+      "label": "oscillator 2 sine",
+      "xMm": 73.88,
+      "yMm": 82.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc2Triangle",
+      "label": "oscillator 2 triangle",
+      "xMm": 84.84,
+      "yMm": 82.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "osc2Saw",
+      "label": "oscillator 2 saw",
+      "xMm": 95.8,
+      "yMm": 82.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "modTriangle",
+      "label": "modulation triangle",
+      "xMm": 95.8,
+      "yMm": 99.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "modSquare",
+      "label": "modulation square",
+      "xMm": 95.8,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ch1",
+      "label": "ch 1",
+      "xMm": 111.66,
+      "yMm": 21.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ch2",
+      "label": "ch 2",
+      "xMm": 111.66,
+      "yMm": 34.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "mix12",
+      "label": "mix 1+2",
+      "xMm": 111.66,
+      "yMm": 48.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ch3",
+      "label": "ch 3",
+      "xMm": 111.66,
+      "yMm": 68.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ch4",
+      "label": "ch 4",
+      "xMm": 111.66,
+      "yMm": 82.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "mix34",
+      "label": "mix (3+4)",
+      "xMm": 111.66,
+      "yMm": 95.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "freqCv",
+      "label": "filter freq cv",
+      "xMm": 147.24,
+      "yMm": 51.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "highpass",
+      "label": "highpass",
+      "xMm": 168.99,
+      "yMm": 82.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "filterIn",
+      "label": "filter in",
+      "xMm": 147.07,
+      "yMm": 95.78,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bandpass",
+      "label": "bandpass",
+      "xMm": 158.03,
+      "yMm": 95.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "lowpass",
+      "label": "lowpass",
+      "xMm": 169.16,
+      "yMm": 95.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "sub1",
+      "label": "sub -1",
+      "xMm": 110.98,
+      "yMm": 112.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "sub2",
+      "label": "sub -2",
+      "xMm": 122.28,
+      "yMm": 112.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "noise",
+      "label": "noise",
+      "xMm": 134.59,
+      "yMm": 112.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "sample",
+      "label": "sample",
+      "xMm": 146.56,
+      "yMm": 112.48,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "hold",
+      "label": "hold",
+      "xMm": 157.86,
+      "yMm": 112.48,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "shOut",
+      "label": "s&h out",
+      "xMm": 169.16,
+      "yMm": 112.48,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "adsrIn",
+      "label": "adsr in",
+      "xMm": 184.84,
+      "yMm": 112.82,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "adsrOut",
+      "label": "adsr out",
+      "xMm": 195.97,
+      "yMm": 112.82,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ampIn",
+      "label": "amplifier in",
+      "xMm": 211.83,
+      "yMm": 40.81,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "levelCv",
+      "label": "level cv",
+      "xMm": 222.79,
+      "yMm": 40.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "ampOut",
+      "label": "amplifier out",
+      "xMm": 234.09,
+      "yMm": 40.81,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split1In",
+      "label": "splitter 1 in",
+      "xMm": 211.83,
+      "yMm": 56.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split1Out1",
+      "label": "splitter 1 out 1",
+      "xMm": 222.79,
+      "yMm": 56.49,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split1Out2",
+      "label": "splitter 1 out 2",
+      "xMm": 234.09,
+      "yMm": 56.49,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split2In",
+      "label": "splitter 2 in",
+      "xMm": 211.83,
+      "yMm": 72.51,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split2Out1",
+      "label": "splitter 2 out 1",
+      "xMm": 222.79,
+      "yMm": 72.51,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "split2Out2",
+      "label": "splitter 2 out 2",
+      "xMm": 234.09,
+      "yMm": 72.51,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "outputIn",
+      "label": "outputs in",
+      "xMm": 211.66,
+      "yMm": 112.82,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "phones",
+      "label": "phones",
+      "xMm": 222.79,
+      "yMm": 112.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "main",
+      "label": "main",
+      "xMm": 234.09,
+      "yMm": 112.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "glide",
+      "label": "glide",
+      "xMm": 14.52,
+      "yMm": 54.3,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "osc1Frequency",
+      "label": "oscillator 1 frequency",
+      "xMm": 52.47,
+      "yMm": 21.25,
+      "kind": "knob",
+      "diameterMm": 19.6,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "osc1Fine",
+      "label": "oscillator 1 fine tune",
+      "xMm": 37.29,
+      "yMm": 44.86,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "osc1FmAmount",
+      "label": "oscillator 1 fm cv",
+      "xMm": 55.33,
+      "yMm": 63.58,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "osc1WidthAmount",
+      "label": "oscillator 1 width cv",
+      "xMm": 37.29,
+      "yMm": 81.96,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "osc2Frequency",
+      "label": "oscillator 2 frequency",
+      "xMm": 90.58,
+      "yMm": 21.25,
+      "kind": "knob",
+      "diameterMm": 19.6,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "osc2Fine",
+      "label": "oscillator 2 fine tune",
+      "xMm": 76.24,
+      "yMm": 39.8,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "osc2FmAmount",
+      "label": "oscillator 2 fm cv",
+      "xMm": 92.94,
+      "yMm": 52.11,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "modFrequency",
+      "label": "modulation frequency",
+      "xMm": 76.24,
+      "yMm": 106.75,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "channel1",
+      "label": "channel 1",
+      "xMm": 128.86,
+      "yMm": 20.91,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "channel2",
+      "label": "channel 2",
+      "xMm": 128.86,
+      "yMm": 45.03,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "channel3",
+      "label": "channel 3",
+      "xMm": 128.86,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "channel4",
+      "label": "channel 4",
+      "xMm": 128.86,
+      "yMm": 92.41,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "cutoff",
+      "label": "filter frequency",
+      "xMm": 158.87,
+      "yMm": 21.59,
+      "kind": "knob",
+      "diameterMm": 33,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "freqCvAmount",
+      "label": "filter freq cv",
+      "xMm": 166.97,
+      "yMm": 52.11,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "resonance",
+      "xMm": 151.62,
+      "yMm": 73.69,
+      "kind": "knob",
+      "diameterMm": 16.8,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "attack",
+      "label": "attack",
+      "xMm": 191.25,
+      "yMm": 20.91,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "xMm": 191.25,
+      "yMm": 45.03,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "sustain",
+      "label": "sustain",
+      "xMm": 191.25,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "release",
+      "label": "release",
+      "xMm": 190.41,
+      "yMm": 92.58,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "ampLevel",
+      "label": "amplifier level",
+      "xMm": 222.96,
+      "yMm": 21.25,
+      "kind": "knob",
+      "diameterMm": 19.6,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "outputLevel",
+      "label": "output level",
+      "xMm": 222.96,
+      "yMm": 94.44,
+      "kind": "knob",
+      "diameterMm": 19.6,
+      "faceShare": 0.55,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.82
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "xMm": 6.09,
+      "yMm": 21.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    },
+    {
+      "id": "edit",
+      "label": "edit",
+      "xMm": 14.52,
+      "yMm": 21.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    },
+    {
+      "id": "holdButton",
+      "label": "hold",
+      "xMm": 23.12,
+      "yMm": 21.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    },
+    {
+      "id": "clockButton",
+      "label": "clock",
+      "xMm": 6.09,
+      "yMm": 38.28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    },
+    {
+      "id": "lfoButton",
+      "label": "lfo",
+      "xMm": 23.12,
+      "yMm": 38.28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.11,
+      "y": 2.7
+    },
+    {
+      "x": 234.76,
+      "y": 2.7
+    },
+    {
+      "x": 8.11,
+      "y": 125.46
+    },
+    {
+      "x": 234.76,
+      "y": 125.46
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/lifeforms-sv-1",
+      "label": "Maker page: identity, functions; front picture used for colours and to place parts"
+    },
+    {
+      "url": "https://pittsburghmodular.com/s/LifeformsSV-1Manual.pdf",
+      "label": "Maker manual: jacks, controls, 48 HP, 35 mm depth; power is given as 230 mA without naming the rails"
+    },
+    {
+      "url": "https://pittsburghmodular.com/s/Lifeforms-SV1-Panel.pdf",
+      "label": "Maker panel drawing: printed names and layout"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

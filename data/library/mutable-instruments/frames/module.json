@@ -1,0 +1,303 @@
+{
+  "id": "mutable-instruments/frames",
+  "manufacturer": "Mutable Instruments",
+  "model": "Frames",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four VCAs whose gains are stored as keyframes and interpolated while one large knob or a CV moves through them. Useful for morphing mixes, panning and routing, or as a four-channel CV sequencer and animated modulation source.",
+  "does": [
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/manual/",
+    "label": "Maker manual, installation: 30mA from the -12V rail and 90mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "all",
+      "label": "ALL",
+      "xMm": 9.08,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 23.73,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 38.38,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 52.94,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 67.51,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frameCv",
+      "label": "FRAME CV",
+      "xMm": 81.81,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 9.08,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 23.73,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 38.38,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 52.94,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 67.51,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frameStep",
+      "label": "FR. STEP",
+      "xMm": 81.81,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "Channel 1 gain",
+      "xMm": 10.45,
+      "yMm": 24.16,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "ch2Level",
+      "label": "Channel 2 gain",
+      "xMm": 32.98,
+      "yMm": 24.16,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "ch3Level",
+      "label": "Channel 3 gain",
+      "xMm": 56.54,
+      "yMm": 24.16,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "ch4Level",
+      "label": "Channel 4 gain",
+      "xMm": 79.93,
+      "yMm": 24.16,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "add",
+      "label": "ADD",
+      "xMm": 10.88,
+      "yMm": 46.43,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "del",
+      "label": "DEL",
+      "xMm": 10.88,
+      "yMm": 63.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "frame",
+      "label": "FRAME",
+      "xMm": 45.32,
+      "yMm": 54.4,
+      "kind": "knob",
+      "diameterMm": 31,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.78,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "modulation",
+      "label": "MODULATION",
+      "xMm": 77.36,
+      "yMm": 54.57,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "offset",
+      "label": "+10V OFFSET",
+      "xMm": 9,
+      "yMm": 83.35,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "Off",
+        "+10V"
+      ],
+      "default": "Off",
+      "diameterMm": 4.6,
+      "capWidthMm": 4.2,
+      "capLengthMm": 4.8,
+      "color": "#1d1d1f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/frames/downloads/frames_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

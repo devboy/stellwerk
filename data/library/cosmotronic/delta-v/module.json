@@ -1,0 +1,389 @@
+{
+  "id": "cosmotronic/delta-v",
+  "manufacturer": "Cosmotronic",
+  "model": "Delta-V",
+  "aliases": [
+    "Delta-v"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Two analogue attack-decay function generators, each with shape control, cycling, a slew input, its own VCA and an output attenuverter, plus a sum output. Envelopes, LFOs and audio-rate tones from one narrow module.",
+  "does": [
+    "modulation",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cosmotronic.nl/modules/delta-v/",
+    "label": "Maker page: Power +12v 70 mA, -12v 70 mA, 5v 0 mA"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIGGER 1",
+      "xMm": 5.3,
+      "yMm": 85.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "slew1",
+      "label": "SLEW 1",
+      "xMm": 15.3,
+      "yMm": 85.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "vca1",
+      "label": "VCA 1",
+      "xMm": 25.3,
+      "yMm": 85.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIGGER 2",
+      "xMm": 35.2,
+      "yMm": 85.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "slew2",
+      "label": "SLEW 2",
+      "xMm": 45.2,
+      "yMm": 85.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "attackCv1",
+      "label": "ATTACK CV 1",
+      "xMm": 5.3,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "decayCv1",
+      "label": "DECAY CV 1",
+      "xMm": 15.3,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "vca2",
+      "label": "VCA 2",
+      "xMm": 25.3,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "attackCv2",
+      "label": "ATTACK CV 2",
+      "xMm": 35.2,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "decayCv2",
+      "label": "DECAY CV 2",
+      "xMm": 45.2,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.3,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "eoc1",
+      "label": "EOC 1",
+      "xMm": 15.3,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "sum",
+      "label": "SUM",
+      "xMm": 25.3,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 35.2,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "eoc2",
+      "label": "EOC 2",
+      "xMm": 45.2,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "ATTACK 1",
+      "xMm": 16.6,
+      "yMm": 14.6,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.6
+    },
+    {
+      "id": "attack2",
+      "label": "ATTACK 2",
+      "xMm": 34.1,
+      "yMm": 14.6,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.6
+    },
+    {
+      "id": "decay1",
+      "label": "DECAY 1",
+      "xMm": 11.4,
+      "yMm": 33.9,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.6
+    },
+    {
+      "id": "decay2",
+      "label": "DECAY 2",
+      "xMm": 39.3,
+      "yMm": 33.9,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.6
+    },
+    {
+      "id": "shape1",
+      "label": "SHAPE 1",
+      "xMm": 15.7,
+      "yMm": 53.3,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11
+    },
+    {
+      "id": "shape2",
+      "label": "SHAPE 2",
+      "xMm": 34.9,
+      "yMm": 53.3,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11
+    },
+    {
+      "id": "level1",
+      "label": "Attenuverter 1",
+      "xMm": 11.4,
+      "yMm": 69.7,
+      "kind": "knob",
+      "color": "#151517",
+      "bodyColor": "#b9bab8",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.85,
+      "diameterMm": 6.6,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "level2",
+      "label": "Attenuverter 2",
+      "xMm": 39.3,
+      "yMm": 69.7,
+      "kind": "knob",
+      "color": "#151517",
+      "bodyColor": "#b9bab8",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.85,
+      "diameterMm": 6.6,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "cycle1",
+      "label": "Cycle 1",
+      "xMm": 6,
+      "yMm": 59.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "envelope",
+        "cycle"
+      ],
+      "default": "envelope",
+      "diameterMm": 4.8,
+      "color": "#d6d6d3",
+      "nut": "round"
+    },
+    {
+      "id": "cycle2",
+      "label": "Cycle 2",
+      "xMm": 44.8,
+      "yMm": 59.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "envelope",
+        "cycle"
+      ],
+      "default": "envelope",
+      "diameterMm": 4.8,
+      "color": "#d6d6d3",
+      "nut": "round"
+    },
+    {
+      "id": "link",
+      "label": "LINK triggers",
+      "xMm": 25,
+      "yMm": 75.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "off",
+        "link"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "color": "#08080a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 1.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cosmotronic.nl/modules/delta-v/",
+      "label": "Maker page: width, depth, current, functions of jacks and switches, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 43,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.4
+    },
+    {
+      "x": 43,
+      "y": 125.4
+    }
+  ]
+}

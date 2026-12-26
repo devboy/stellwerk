@@ -1,0 +1,179 @@
+{
+  "id": "pittsburgh-modular/lfo2",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "LFO2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two independent low-frequency oscillators, the upper one with a shape control that moves from saw through triangle to ramp and sets the pulse width. A range switch on each gives more modulation speeds.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/lfo2",
+    "label": "Maker page: +12v 25mA, -12v 25mA. Does not require +5v."
+  },
+  "ports": [
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 5.61,
+      "yMm": 67.17,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 24.18,
+      "yMm": 67.17,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "triangle",
+      "label": "TRIANGLE",
+      "xMm": 5.61,
+      "yMm": 113.31,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "square",
+      "label": "SQUARE",
+      "xMm": 24.18,
+      "yMm": 113.31,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency1",
+      "label": "FREQUENCY 1",
+      "xMm": 14.84,
+      "yMm": 20.56,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "shapeAmount",
+      "label": "SHAPE",
+      "xMm": 15.07,
+      "yMm": 48.48,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "range1",
+      "label": "RANGE 1",
+      "xMm": 14.95,
+      "yMm": 67.17,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "High"
+      ],
+      "default": "Low",
+      "diameterMm": 7
+    },
+    {
+      "id": "frequency2",
+      "label": "FREQUENCY 2",
+      "xMm": 15.07,
+      "yMm": 95.44,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "range2",
+      "label": "RANGE 2",
+      "xMm": 14.95,
+      "yMm": 113.31,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "High"
+      ],
+      "default": "High",
+      "diameterMm": 7
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/lfo2",
+      "label": "Maker page: controls, jacks, 6 HP, 35 mm depth, current"
+    },
+    {
+      "url": "https://pittsburghmodular.com/lfo2",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

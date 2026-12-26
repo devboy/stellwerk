@@ -1,0 +1,234 @@
+{
+  "variants": {
+    "tiptop-audio/sd808/white": {
+      "panel": "#e3e4e2",
+      "ink": "#3b7a1c",
+      "finish": "satin"
+    },
+    "tiptop-audio/sd808/black": {
+      "panel": "#1e1e20",
+      "ink": "#f2f2ee",
+      "finish": "satin"
+    }
+  },
+  "maker": "TIPTOP",
+  "title": {
+    "text": "SD808",
+    "at": [
+      20.19,
+      2.77
+    ],
+    "cap": 2.2,
+    "length": 8.11,
+    "weight": 350,
+    "align": "end"
+  },
+  "sign": {
+    "at": [
+      10.16,
+      119.9
+    ],
+    "cap": 2.3,
+    "length": 13.84,
+    "weight": 400,
+    "track": 0.08
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": "level",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        9.91,
+        8.11
+      ],
+      "cap": 1.6,
+      "length": 7.07,
+      "weight": 750
+    },
+    {
+      "dial": "tone",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "TONE",
+      "at": [
+        10.01,
+        26.19
+      ],
+      "cap": 1.6,
+      "length": 5.73,
+      "weight": 750
+    },
+    {
+      "dial": "snappy",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "SNAPPY",
+      "at": [
+        10.01,
+        43.99
+      ],
+      "cap": 1.6,
+      "length": 8.4,
+      "weight": 750
+    },
+    {
+      "dial": "accent",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "ACCENT",
+      "at": [
+        10.01,
+        61.19
+      ],
+      "cap": 1.6,
+      "length": 8.4,
+      "weight": 750
+    },
+    {
+      "box": [
+        9.75,
+        72.2,
+        0.72,
+        3.55
+      ],
+      "radius": 0.36,
+      "free": true,
+      "weight": 0.22
+    },
+    {
+      "text": "ACCENT IN",
+      "at": [
+        10.21,
+        77.59
+      ],
+      "cap": 1.6,
+      "length": 11.6,
+      "weight": 750
+    },
+    {
+      "text": "GATE IN",
+      "at": [
+        10.21,
+        91.93
+      ],
+      "cap": 1.6,
+      "length": 9.11,
+      "weight": 750
+    },
+    {
+      "text": "SD OUT",
+      "at": [
+        10.21,
+        106.06
+      ],
+      "cap": 1.6,
+      "length": 7.87,
+      "weight": 750
+    },
+    {
+      "box": [
+        3.86,
+        84.81,
+        12.7,
+        13.94
+      ],
+      "radius": 2.4,
+      "free": true,
+      "weight": 0.34
+    },
+    {
+      "line": [
+        [
+          0,
+          84.61
+        ],
+        [
+          0.43,
+          84.61
+        ],
+        [
+          0.93,
+          85.11
+        ],
+        [
+          0.93,
+          112.29
+        ],
+        [
+          0.43,
+          112.78
+        ],
+        [
+          0,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [
+          20.32,
+          84.61
+        ],
+        [
+          19.89,
+          84.61
+        ],
+        [
+          19.39,
+          85.11
+        ],
+        [
+          19.39,
+          112.29
+        ],
+        [
+          19.89,
+          112.78
+        ],
+        [
+          20.32,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    }
+  ]
+}

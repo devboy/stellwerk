@@ -1,0 +1,288 @@
+{
+  "id": "behringer/2600-vco",
+  "manufacturer": "Behringer",
+  "model": "2600-VCO",
+  "aliases": [
+    "2600 VCO"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "An analog oscillator after the ARP 2600, with sine, triangle, saw and pulse outputs, voltage-controlled pulse width and three FM inputs with their own faders. It runs at audio rate with keyboard tracking or slowly as a low-frequency source.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/0bae06ef5327402ea6fd5177d1e66f21/QSG_BE_0720-ABM_2600-VCO_WW.pdf",
+    "label": "Behringer quick start guide: current draw 140 mA (+12 V), 5 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "tri",
+      "label": "TRI OUTPUT",
+      "xMm": 53.14,
+      "yMm": 41.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "saw",
+      "label": "SAW OUTPUT",
+      "xMm": 66.02,
+      "yMm": 41.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sine",
+      "label": "SINE OUTPUT",
+      "xMm": 53.14,
+      "yMm": 53.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE OUTPUT",
+      "xMm": 66.02,
+      "yMm": 53.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "kybdCv",
+      "label": "KYBD CV",
+      "xMm": 15.14,
+      "yMm": 112.38,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fm1Cv",
+      "label": "FM1 CV",
+      "xMm": 27.89,
+      "yMm": 112.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fm2Cv",
+      "label": "FM2 CV",
+      "xMm": 40.64,
+      "yMm": 112.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fm3Cv",
+      "label": "FM3 CV",
+      "xMm": 53.39,
+      "yMm": 112.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 66.02,
+      "yMm": 112.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "INITIAL OSCILLATOR FREQUENCY",
+      "xMm": 27.89,
+      "yMm": 17.75,
+      "kind": "fader",
+      "axis": "horizontal",
+      "diameterMm": 3.2,
+      "travelMm": 40,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1c2a44",
+      "grip": "lit",
+      "markColor": "#4aa8ff"
+    },
+    {
+      "id": "pw",
+      "label": "PULSE WIDTH",
+      "xMm": 27.89,
+      "yMm": 30.5,
+      "kind": "fader",
+      "min": 10,
+      "max": 90,
+      "default": 50,
+      "axis": "horizontal",
+      "diameterMm": 3.2,
+      "travelMm": 40,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1c2a44",
+      "grip": "lit",
+      "markColor": "#4aa8ff"
+    },
+    {
+      "id": "fine",
+      "label": "FINE TUNE",
+      "xMm": 66.02,
+      "yMm": 17.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "range",
+      "label": "AUDIO / LF",
+      "xMm": 15.14,
+      "yMm": 93.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "KYBD OFF / LF",
+        "AUDIO / KYBD ON"
+      ],
+      "default": "AUDIO / KYBD ON",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "fm1",
+      "label": "FM CONTROL 1",
+      "xMm": 27.89,
+      "yMm": 83.38,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 39.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#4a4420",
+      "grip": "lit",
+      "markColor": "#ffe14a"
+    },
+    {
+      "id": "fm2",
+      "label": "FM CONTROL 2",
+      "xMm": 40.64,
+      "yMm": 83.38,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 39.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "fm3",
+      "label": "FM CONTROL 3",
+      "xMm": 53.39,
+      "yMm": 83.38,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 39.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1c2a44",
+      "grip": "lit",
+      "markColor": "#4aa8ff"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 66.02,
+      "yMm": 83.38,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 39.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#24401f",
+      "grip": "lit",
+      "markColor": "#62ee34"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABM",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/0bae06ef5327402ea6fd5177d1e66f21/QSG_BE_0720-ABM_2600-VCO_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 2.87
+    },
+    {
+      "x": 73.64,
+      "y": 2.87
+    },
+    {
+      "x": 7.51,
+      "y": 125.28
+    },
+    {
+      "x": 73.64,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

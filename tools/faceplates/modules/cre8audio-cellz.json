@@ -1,0 +1,276 @@
+{
+ "variants": {
+  "cre8audio/cellz": {
+   "panel": "#e2e5ea",
+   "ink": "#141418",
+   "finish": "satin"
+  }
+ },
+ "maker": "cre8audio",
+ "name": "cellz",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   30.4,
+   6.2
+  ],
+  "cap": 4.4,
+  "length": 16
+ },
+ "sign": {
+  "at": [
+   30.4,
+   124.4
+  ],
+  "cap": 2,
+  "length": 12,
+  "weight": 600
+ },
+ "parts": [
+  {
+   "match": [
+    "gate1",
+    "gate2"
+   ],
+   "label": "gate",
+   "at": "above",
+   "labelCap": 2.3,
+   "gap": 0.5
+  },
+  {
+   "match": [
+    "cv1",
+    "cv2"
+   ],
+   "label": "cv",
+   "at": "above",
+   "labelCap": 2.3,
+   "gap": 0.5
+  },
+  {
+   "match": "button:tune*",
+   "label": "tune*",
+   "at": "above",
+   "labelCap": 2.3,
+   "gap": 0.9
+  },
+  {
+   "match": [
+    "advance*",
+    "knob:*",
+    "cell*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     13.3,
+     16.9
+    ],
+    [
+     14.6,
+     16.9
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     17.1,
+     16.9
+    ],
+    [
+     18.8,
+     16.9
+    ]
+   ]
+  },
+  {
+   "text": "1",
+   "at": [
+    15.85,
+    16.9
+   ],
+   "cap": 2.2,
+   "length": 0.8
+  },
+  {
+   "line": [
+    [
+     42.9,
+     16.9
+    ],
+    [
+     44.3,
+     16.9
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     47.1,
+     16.9
+    ],
+    [
+     48.7,
+     16.9
+    ]
+   ]
+  },
+  {
+   "text": "2",
+   "at": [
+    45.7,
+    16.9
+   ],
+   "cap": 2.2,
+   "length": 1.5
+  },
+  {
+   "line": [
+    [
+     24.6,
+     23.6
+    ],
+    [
+     22.4,
+     25.8
+    ]
+   ],
+   "arrow": "end",
+   "weight": "heavy"
+  },
+  {
+   "line": [
+    [
+     36.9,
+     23.6
+    ],
+    [
+     39.1,
+     25.8
+    ]
+   ],
+   "arrow": "end",
+   "weight": "heavy"
+  }
+ ],
+ "leds": [
+  {
+   "x": 30.4,
+   "y": 42.9,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 24.3,
+   "y": 53.4,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 36.6,
+   "y": 53.4,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 18.1,
+   "y": 64.2,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 30.4,
+   "y": 64.2,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 42.7,
+   "y": 64.2,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 11.9,
+   "y": 74.9,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 24.3,
+   "y": 74.9,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 36.6,
+   "y": 74.9,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 49,
+   "y": 74.9,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 18.1,
+   "y": 85.7,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 30.4,
+   "y": 85.7,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 42.7,
+   "y": 85.7,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 24.3,
+   "y": 96.4,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 36.6,
+   "y": 96.4,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  },
+  {
+   "x": 30.4,
+   "y": 107.3,
+   "d": 2,
+   "color": "#d9c81e",
+   "lit": false
+  }
+ ]
+}

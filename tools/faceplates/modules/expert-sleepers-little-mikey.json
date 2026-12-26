@@ -1,0 +1,218 @@
+{
+ "variants": {
+  "expert-sleepers/little-mikey": {
+   "panel": "#222328",
+   "ink": "#ecedf0",
+   "dark": "#0b0c0e",
+   "socket": "#2c2e33",
+   "white": "#e9e9e4",
+   "metal": "#b9bcc0",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert sleepers",
+  "at": [
+   20.32,
+   118
+  ],
+  "cap": 3,
+  "length": 32.5
+ },
+ "sign": {
+  "text": "little mikey",
+  "at": [
+   20.32,
+   121.9
+  ],
+  "cap": 3,
+  "length": 24
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "gain",
+   "unnamed": true
+  },
+  {
+   "match": [
+    "pad",
+    "hiZ",
+    "jackXlr",
+    "phantom"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 21.4,
+   "y": 18.6,
+   "d": 2.8,
+   "color": "#d8262c"
+  },
+  {
+   "x": 16.9,
+   "y": 83.5,
+   "d": 2.8,
+   "color": "#d8262c"
+  }
+ ],
+ "print": [
+  {
+   "text": "Peak",
+   "at": [
+    30.1,
+    18.5
+   ],
+   "cap": 3,
+   "length": 7.2
+  },
+  {
+   "text": "+17dB",
+   "at": [
+    7.8,
+    43.9
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "+60dB",
+   "at": [
+    29.2,
+    43.9
+   ],
+   "cap": 2.3,
+   "length": 8
+  },
+  {
+   "text": "-20dB",
+   "at": [
+    29,
+    50.8
+   ],
+   "cap": 3,
+   "length": 9.4
+  },
+  {
+   "text": "Hi-Z",
+   "at": [
+    29,
+    61.7
+   ],
+   "cap": 3,
+   "length": 7
+  },
+  {
+   "text": "Jack/XLR",
+   "at": [
+    29,
+    72.6
+   ],
+   "cap": 3,
+   "length": 14.6
+  },
+  {
+   "text": "48V",
+   "at": [
+    29,
+    83.5
+   ],
+   "cap": 3,
+   "length": 6
+  },
+  {
+   "dot": [
+    17.6,
+    104.8
+   ],
+   "r": 9.6,
+   "color": "$socket"
+  },
+  {
+   "ring": [
+    17.6,
+    104.8
+   ],
+   "r": 7.4,
+   "color": "$dark"
+  },
+  {
+   "dot": [
+    13.4,
+    101.6
+   ],
+   "r": 1.1,
+   "color": "$metal"
+  },
+  {
+   "dot": [
+    21.8,
+    101.6
+   ],
+   "r": 1.1,
+   "color": "$metal"
+  },
+  {
+   "dot": [
+    17.6,
+    111
+   ],
+   "r": 1.1,
+   "color": "$metal"
+  },
+  {
+   "dial": [
+    18.6,
+    34.4
+   ],
+   "r": 8.5,
+   "count": 8,
+   "length": 3.1,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "arc": [
+    18.6,
+    34.4
+   ],
+   "r": 8.5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "box": [
+    29.2,
+    99.8,
+    5,
+    10
+   ],
+   "fill": "$metal",
+   "radius": 2.5
+  },
+  {
+   "text": "PUSH",
+   "at": [
+    31.7,
+    104.8
+   ],
+   "cap": 1.7,
+   "length": 6,
+   "rotate": 90,
+   "color": "$dark"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

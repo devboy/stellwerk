@@ -1,0 +1,126 @@
+{
+  "id": "expert-sleepers/es-6",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-6",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Six DC-coupled inputs that turn voltages or audio into an ADAT lightpipe stream for a computer interface. It needs an ES-3 or ES-8 to supply its clock.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 182,
+    "minus12Ma": 53,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/es6.html",
+    "label": "Maker product page: Current draw: 182mA on the +12V rail, 53mA on the -12V rail"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 11.5,
+      "yMm": 18.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 8
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 11.5,
+      "yMm": 31.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 39
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 11.5,
+      "yMm": 44.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 38
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 11.5,
+      "yMm": 57.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 40
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 11.5,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 11.5,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 53
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es6.html",
+      "label": "Maker product page: front picture, width, depth, current, inputs, optical output"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/es6usermanual.html",
+      "label": "Maker manual: host connection"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 14.4,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 125.5
+    },
+    {
+      "x": 14.4,
+      "y": 125.5
+    }
+  ]
+}

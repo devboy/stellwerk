@@ -1,0 +1,276 @@
+{
+  "id": "wmd/geiger-counter",
+  "manufacturer": "WMD",
+  "model": "Geiger Counter",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/geiger-counter-eurorack",
+    "label": "Maker manual: the module uses up to 60mA at +/-12 volts."
+  },
+  "description": "A distortion that runs its input through an analog preamp, then lowers sample rate and bit depth and reshapes it with one of many wave tables. Every digital setting takes control voltage, and it processes CV as well as sound.",
+  "does": [
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6,
+      "yMm": 17,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "directIn",
+      "label": "DIRECT IN",
+      "xMm": 6,
+      "yMm": 35.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sRateCv",
+      "label": "S RATE",
+      "xMm": 6,
+      "yMm": 54.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "bitDepthCv",
+      "label": "BIT DEPTH",
+      "xMm": 6,
+      "yMm": 73.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "wtCv",
+      "label": "WT",
+      "xMm": 6,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 6,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 19.6,
+      "yMm": 15.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 42,
+      "yMm": 15.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 19.6,
+      "yMm": 34.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "sRateAmount",
+      "label": "SR CV",
+      "xMm": 19.6,
+      "yMm": 54.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "sRate",
+      "label": "S RATE",
+      "xMm": 42,
+      "yMm": 54.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "bitDepthAmount",
+      "label": "BD CV",
+      "xMm": 19.6,
+      "yMm": 73.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "bitDepth",
+      "label": "BIT DEPTH",
+      "xMm": 42,
+      "yMm": 73.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "outLevel",
+      "label": "LEVEL",
+      "xMm": 19.8,
+      "yMm": 112.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "wtAmount",
+      "label": "WT CV",
+      "xMm": 42.2,
+      "yMm": 112.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "toneEnable",
+      "label": "TONE",
+      "xMm": 30.8,
+      "yMm": 16.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "diameterMm": 4.6,
+      "nut": "round"
+    },
+    {
+      "id": "waveTable",
+      "label": "WAVE TABLE / MODE",
+      "xMm": 42.4,
+      "yMm": 92.8,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 11.5,
+      "color": "#2a2b2e",
+      "bodyColor": "#232427",
+      "capFinish": "plastic",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/geiger-counter-eurorack",
+      "label": "Maker manual: front picture, jacks, controls, width, current (no depth given)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 43.2,
+      "y": 3
+    },
+    {
+      "x": 43.2,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 13.4,
+      "y": 87.2,
+      "width": 13,
+      "height": 10.8,
+      "color": "#3a0b10"
+    }
+  ]
+}

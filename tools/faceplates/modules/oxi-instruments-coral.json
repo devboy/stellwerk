@@ -1,0 +1,639 @@
+{
+ "variants": {
+  "oxi-instruments/coral/original": {
+   "panel": "#232326",
+   "ink": "#f2f2ef",
+   "sign": "#c4489e",
+   "magenta": "#ad3a90",
+   "pink": "#d455ab",
+   "yellow": "#d9a92c",
+   "yellowText": "#ecba38",
+   "cyan": "#4cc0cf",
+   "cyanText": "#6ed3df",
+   "blue": "#3b429c",
+   "blueText": "#6a72d0",
+   "black": "#0a0a0c",
+   "steel": "#8a8c90",
+   "white": "#f4f4f2",
+   "finish": "anodised",
+   "screw": "#c9ccd1"
+  }
+ },
+ "maker": "OXI",
+ "name": "coral",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   35.39,
+   125.51
+  ],
+  "cap": 2.9,
+  "length": 8.4,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   35.87,
+   5.68
+  ],
+  "cap": 4.2,
+  "length": 12,
+  "weight": 600
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 31.64,
+   "y": 17.53,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 39.01,
+   "y": 17.53,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 45.06,
+   "y": 22.01,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 47.36,
+   "y": 29.02,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 45.06,
+   "y": 36.03,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 39.01,
+   "y": 40.39,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 31.64,
+   "y": 40.39,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 25.71,
+   "y": 36.03,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 23.42,
+   "y": 29.02,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 25.71,
+   "y": 22.01,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    35.39,
+    29.02
+   ],
+   "r": 15.2,
+   "fill": "$magenta",
+   "color": "$magenta"
+  },
+  {
+   "ring": [
+    59.45,
+    15.84
+   ],
+   "r": 7.4,
+   "fill": "$magenta",
+   "color": "$magenta"
+  },
+  {
+   "box": [
+    2.86,
+    55.26,
+    65.05,
+    10.64
+   ],
+   "free": true,
+   "fill": "$yellow",
+   "radius": 5.3
+  },
+  {
+   "box": [
+    2.86,
+    77.51,
+    65.42,
+    7.86
+   ],
+   "free": true,
+   "fill": "$blue",
+   "radius": 3.9
+  },
+  {
+   "box": [
+    2.86,
+    77.51,
+    37.0,
+    7.86
+   ],
+   "free": true,
+   "fill": "$cyan",
+   "radius": 3.9
+  },
+  {
+   "box": [
+    48.2,
+    107.74,
+    21.16,
+    14.27
+   ],
+   "free": true,
+   "fill": "$white",
+   "radius": 3
+  },
+  {
+   "box": [
+    26.44,
+    116.93,
+    6.17,
+    4.23
+   ],
+   "free": true,
+   "fill": "$white",
+   "radius": 2.1
+  },
+  {
+   "box": [
+    29.1,
+    46.43,
+    12.58,
+    2.3
+   ],
+   "free": true,
+   "fill": "$black",
+   "radius": 0.6
+  },
+  {
+   "line": [
+    [
+     30.43,
+     47.52
+    ],
+    [
+     40.35,
+     47.52
+    ]
+   ],
+   "color": "$steel",
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     16.77,
+     49.09
+    ],
+    [
+     16.77,
+     50.3
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     17.31,
+     48.61
+    ],
+    [
+     17.31,
+     50.79
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     17.85,
+     48.37
+    ],
+    [
+     17.85,
+     51.03
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     18.4,
+     48.85
+    ],
+    [
+     18.4,
+     50.54
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     18.94,
+     49.21
+    ],
+    [
+     18.94,
+     50.18
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "box": [
+    51.59,
+    48.73,
+    2.78,
+    2.06
+   ],
+   "free": true,
+   "radius": 0.3,
+   "color": "$sign"
+  },
+  {
+   "text": "harm",
+   "at": [
+    12.05,
+    24.3
+   ],
+   "cap": 2.6,
+   "length": 7.26,
+   "color": "$pink"
+  },
+  {
+   "text": "midi",
+   "at": [
+    12.05,
+    28.3
+   ],
+   "cap": 2.3,
+   "length": 5.08,
+   "color": "$ink"
+  },
+  {
+   "text": "oct",
+   "at": [
+    59.09,
+    26.48
+   ],
+   "cap": 2.6,
+   "length": 4.59,
+   "color": "$pink"
+  },
+  {
+   "text": "freq",
+   "at": [
+    59.09,
+    30.23
+   ],
+   "cap": 2.3,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "timbre",
+   "at": [
+    10.48,
+    49.7
+   ],
+   "cap": 2.6,
+   "length": 9.19,
+   "color": "$pink"
+  },
+  {
+   "text": "noise",
+   "at": [
+    10.48,
+    53.69
+   ],
+   "cap": 2.3,
+   "length": 6.29,
+   "color": "$ink"
+  },
+  {
+   "text": "morph",
+   "at": [
+    60.9,
+    49.7
+   ],
+   "cap": 2.6,
+   "length": 8.71,
+   "color": "$pink"
+  },
+  {
+   "text": "chorus",
+   "at": [
+    60.9,
+    53.69
+   ],
+   "cap": 2.3,
+   "length": 7.98,
+   "color": "$ink"
+  },
+  {
+   "text": "f.env",
+   "at": [
+    9.87,
+    68.56
+   ],
+   "cap": 2.6,
+   "length": 6.29,
+   "color": "$yellowText"
+  },
+  {
+   "text": "level",
+   "at": [
+    10.24,
+    71.95
+   ],
+   "cap": 2.3,
+   "length": 5.32,
+   "color": "$ink"
+  },
+  {
+   "text": "filter",
+   "at": [
+    35.39,
+    69.65
+   ],
+   "cap": 2.6,
+   "length": 6.53,
+   "color": "$yellowText"
+  },
+  {
+   "text": "space",
+   "at": [
+    35.39,
+    72.91
+   ],
+   "cap": 2.3,
+   "length": 6.29,
+   "color": "$ink"
+  },
+  {
+   "text": "f.reso",
+   "at": [
+    60.42,
+    68.32
+   ],
+   "cap": 2.6,
+   "length": 7.5,
+   "color": "$yellowText"
+  },
+  {
+   "text": "pan",
+   "at": [
+    60.42,
+    71.7
+   ],
+   "cap": 2.3,
+   "length": 4.11,
+   "color": "$ink"
+  },
+  {
+   "text": "amp atk",
+   "at": [
+    7.94,
+    88.63
+   ],
+   "cap": 2.3,
+   "length": 9.92,
+   "color": "$cyanText"
+  },
+  {
+   "text": "amp dr",
+   "at": [
+    21.84,
+    88.63
+   ],
+   "cap": 2.3,
+   "length": 8.71,
+   "color": "$cyanText"
+  },
+  {
+   "text": "sust",
+   "at": [
+    35.39,
+    88.63
+   ],
+   "cap": 2.3,
+   "length": 5.08,
+   "color": "$cyanText"
+  },
+  {
+   "text": "mod atk",
+   "at": [
+    48.81,
+    88.63
+   ],
+   "cap": 2.3,
+   "length": 9.92,
+   "color": "$blueText"
+  },
+  {
+   "text": "mod dr",
+   "at": [
+    62.84,
+    88.63
+   ],
+   "cap": 2.3,
+   "length": 8.46,
+   "color": "$blueText"
+  },
+  {
+   "text": "atk",
+   "at": [
+    4.19,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 3.87,
+   "color": "$cyanText"
+  },
+  {
+   "text": "dec",
+   "at": [
+    8.42,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 3.87,
+   "color": "$blueText"
+  },
+  {
+   "text": "filter",
+   "at": [
+    18.34,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 5.8,
+   "color": "$yellowText"
+  },
+  {
+   "text": "part",
+   "at": [
+    29.46,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 4.84,
+   "color": "$ink"
+  },
+  {
+   "text": "harm",
+   "at": [
+    41.31,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 6.05,
+   "color": "$pink"
+  },
+  {
+   "text": "timbre",
+   "at": [
+    52.56,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 7.74,
+   "color": "$pink"
+  },
+  {
+   "text": "morph",
+   "at": [
+    64.53,
+    104.35
+   ],
+   "cap": 2.3,
+   "length": 7.26,
+   "color": "$pink"
+  },
+  {
+   "text": "trig",
+   "at": [
+    6.25,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 4.11,
+   "color": "$ink"
+  },
+  {
+   "text": "amp",
+   "at": [
+    17.98,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 4.84,
+   "color": "$ink"
+  },
+  {
+   "text": "oct",
+   "at": [
+    29.46,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 3.63,
+   "color": "$panel"
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    41.31,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 5.32,
+   "color": "$ink"
+  },
+  {
+   "text": "L",
+   "at": [
+    52.56,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 1.21,
+   "color": "$panel"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    58.12,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 4.84,
+   "color": "$panel"
+  },
+  {
+   "text": "R",
+   "at": [
+    64.05,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 1.69,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    4.3,
+    25.9,
+    2,
+    2
+   ],
+   "free": true,
+   "fill": "$sign",
+   "radius": 0.3,
+   "color": "$sign"
+  }
+ ]
+}

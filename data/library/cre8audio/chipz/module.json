@@ -1,0 +1,308 @@
+{
+  "id": "cre8audio/chipz",
+  "manufacturer": "Cre8audio",
+  "model": "Chipz",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two deliberately unruly digital voices with morphing waveforms, one with a filter and one with pulse width, plus a low-frequency oscillator with two outputs, one four times faster. A cheap way to add raw chip-style sound and modulation to a small system.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 19,
+    "plus5Ma": 30
+  },
+  "powerSource": {
+    "url": "https://www.cre8audio.com/chipz",
+    "label": "Maker page: 35mA from +12V, 30mA from +5V, 19mA from -12V"
+  },
+  "ports": [
+    {
+      "id": "tune1In",
+      "label": "Tune 1",
+      "xMm": 20.1,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "filterIn",
+      "label": "Filter",
+      "xMm": 34.5,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "Chip 1 out",
+      "xMm": 49.1,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "tune2In",
+      "label": "Tune 2",
+      "xMm": 20.1,
+      "yMm": 30.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "widthIn",
+      "label": "Width",
+      "xMm": 34.5,
+      "yMm": 30.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "Chip 2 out",
+      "xMm": 49.1,
+      "yMm": 30.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "lfoReset",
+      "label": "LFO reset",
+      "xMm": 20.1,
+      "yMm": 44.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "lfoOut1",
+      "label": "LFO out1",
+      "xMm": 34.5,
+      "yMm": 44.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "lfoOut2",
+      "label": "LFO out2",
+      "xMm": 49.1,
+      "yMm": 44.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune1",
+      "label": "Tune 1",
+      "xMm": 11.5,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Filter",
+      "xMm": 30.4,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "wave1",
+      "label": "Waveform 1",
+      "xMm": 48.8,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "tune2",
+      "label": "Tune 2",
+      "xMm": 11.5,
+      "yMm": 85.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "width",
+      "label": "Width",
+      "xMm": 30.4,
+      "yMm": 85.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "wave2",
+      "label": "Waveform 2",
+      "xMm": 48.8,
+      "yMm": 85.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "lfoRate",
+      "label": "LFO rate",
+      "xMm": 11.5,
+      "yMm": 106.1,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "lfoDepth",
+      "label": "LFO depth",
+      "xMm": 30.4,
+      "yMm": 106.1,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    },
+    {
+      "id": "lfoWave",
+      "label": "LFO waveform",
+      "xMm": 48.8,
+      "yMm": 106.1,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#1d1b1f",
+      "capFinish": "metal",
+      "bodyColor": "#151417",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "grip": "smooth",
+      "skirt": {
+        "color": "#d5d6da",
+        "knob": 0.91
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cre8audio.com/chipz",
+      "label": "Maker page: width, depth, current, voltage ranges, front pictures"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=U-ECR0YlxzU",
+      "label": "Maker video manual: oscillators, filter, width, LFO outputs, reset, waveforms"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 53.8,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.3
+    },
+    {
+      "x": 53.8,
+      "y": 125.3
+    }
+  ]
+}

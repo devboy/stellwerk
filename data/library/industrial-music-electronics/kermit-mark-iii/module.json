@@ -1,0 +1,404 @@
+{
+  "id": "industrial-music-electronics/kermit-mark-iii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Kermit Mark III",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "Four-channel digital modulator whose channels run as wavetable LFOs, oscillators, one-shot envelopes, random voltages or sample and hold, with tap tempo, presets and an internal modulation matrix. A dense source of related, clocked modulation.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "presetCv",
+      "label": "Preset CV",
+      "xMm": 6.43,
+      "yMm": 27.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "voctA",
+      "label": "OSC A 1V/Oct",
+      "xMm": 6.17,
+      "yMm": 38.38,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvA",
+      "label": "OSC A CV",
+      "xMm": 18.16,
+      "yMm": 38.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvB",
+      "label": "OSC B CV",
+      "xMm": 41.98,
+      "yMm": 80.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "voctB",
+      "label": "OSC B 1V/Oct",
+      "xMm": 54.14,
+      "yMm": 80.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvCd",
+      "label": "C/D CV",
+      "xMm": 5.57,
+      "yMm": 88.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "tap",
+      "label": "Tap",
+      "xMm": 5.57,
+      "yMm": 112.65,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outA",
+      "label": "Output A",
+      "xMm": 16.53,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outB",
+      "label": "Output B",
+      "xMm": 28.7,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outC",
+      "label": "Output C",
+      "xMm": 40.69,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outD",
+      "label": "Output D",
+      "xMm": 52.43,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "presetAttenuator",
+      "label": "Preset CV amount",
+      "xMm": 5.83,
+      "yMm": 15.42,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "none",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "Preset/Edit encoder",
+      "xMm": 52.09,
+      "yMm": 17.39,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "preset",
+      "label": "Preset/Edit",
+      "xMm": 17.56,
+      "yMm": 29.81,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff7b80"
+    },
+    {
+      "id": "frequencyA",
+      "label": "OSC A Frequency",
+      "xMm": 50.71,
+      "yMm": 35.98,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 3
+    },
+    {
+      "id": "channelA",
+      "label": "OSC A",
+      "xMm": 32.81,
+      "yMm": 37.69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#97989d"
+    },
+    {
+      "id": "amplitudeA",
+      "label": "OSC A Amplitude",
+      "xMm": 8.74,
+      "yMm": 51.06,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "waveformA",
+      "label": "OSC A Waveform",
+      "xMm": 25.36,
+      "yMm": 50.89,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "frequencyB",
+      "label": "OSC B Frequency",
+      "xMm": 11.05,
+      "yMm": 70.59,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "amplitudeB",
+      "label": "OSC B Amplitude",
+      "xMm": 33.07,
+      "yMm": 68.62,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "waveformB",
+      "label": "OSC B Waveform",
+      "xMm": 51.23,
+      "yMm": 68.62,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "channelB",
+      "label": "OSC B",
+      "xMm": 28.53,
+      "yMm": 80.96,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#97989d"
+    },
+    {
+      "id": "channelCd",
+      "label": "C/D",
+      "xMm": 15.51,
+      "yMm": 93.38,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff6a70"
+    },
+    {
+      "id": "channelC",
+      "label": "Channel C",
+      "xMm": 28.1,
+      "yMm": 96.8,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "channelD",
+      "label": "Channel D",
+      "xMm": 51.74,
+      "yMm": 96.46,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "tapButton",
+      "label": "Tap tempo",
+      "xMm": 5.57,
+      "yMm": 100.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff7b80"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.74
+    },
+    {
+      "x": 53.28,
+      "y": 2.74
+    },
+    {
+      "x": 6.85,
+      "y": 125.67
+    },
+    {
+      "x": 53.28,
+      "y": 125.67
+    }
+  ],
+  "screens": [
+    {
+      "x": 12.42,
+      "y": 13.19,
+      "width": 27.16,
+      "height": 10.02,
+      "color": "#4a1c06"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/kermit-mark-iii/",
+      "label": "Maker product page: identity, HP, functions; front picture used to place parts"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/kermit-mark-iii/kermitmk3manual_1.pdf",
+      "label": "Maker manual: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

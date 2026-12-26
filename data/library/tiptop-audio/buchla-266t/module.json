@@ -1,0 +1,425 @@
+{
+  "id": "tiptop-audio/buchla-266t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 266t",
+  "aliases": [
+    "266t",
+    "Source of Uncertainty Model 266t"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Collection of random sources with three noise colours, two fluctuating voltages, quantized and stored random voltages, an integrator and a sample and hold with alternating outputs. Good for self-playing patches and evolving modulation.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_266t.pdf",
+    "label": "Manual: Size 24HP, Depth 25mm, +12V 150mA / -12V 100mA"
+  },
+  "ports": [
+    {
+      "id": "noiseLow",
+      "label": "−3db|oct",
+      "xMm": 8.06,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "noiseFlat",
+      "label": "flat",
+      "xMm": 8.06,
+      "yMm": 32.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "noiseHigh",
+      "label": "+3db|oct",
+      "xMm": 8.06,
+      "yMm": 47.72,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "rate1Cv",
+      "label": "fluctuating 1 input",
+      "xMm": 37.87,
+      "yMm": 16.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "fluct1",
+      "label": "fluctuating 1 out",
+      "xMm": 77.88,
+      "yMm": 21.59,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#a78bc4",
+      "nutColor": "#a78bc4"
+    },
+    {
+      "id": "rate2Cv",
+      "label": "fluctuating 2 input",
+      "xMm": 37.87,
+      "yMm": 43.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "fluct2",
+      "label": "fluctuating 2 out",
+      "xMm": 77.88,
+      "yMm": 47.89,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#a78bc4",
+      "nutColor": "#a78bc4"
+    },
+    {
+      "id": "quantCv",
+      "label": "quantization CV",
+      "xMm": 8.15,
+      "yMm": 65.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "quantPulse",
+      "label": "quantized pulse in",
+      "xMm": 7.89,
+      "yMm": 79.07,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "color": "#d2660f",
+      "nutColor": "#d2660f"
+    },
+    {
+      "id": "quantOut2n",
+      "label": "2^n out",
+      "xMm": 55.09,
+      "yMm": 72.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "quantOutN1",
+      "label": "n+1 out",
+      "xMm": 77.96,
+      "yMm": 72.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "distCv",
+      "label": "distribution CV",
+      "xMm": 8.15,
+      "yMm": 95.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "storedPulse",
+      "label": "stored pulse in",
+      "xMm": 8.06,
+      "yMm": 109.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "color": "#d2660f",
+      "nutColor": "#d2660f"
+    },
+    {
+      "id": "storedEven",
+      "label": "stored even out",
+      "xMm": 55.09,
+      "yMm": 101.94,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#a78bc4",
+      "nutColor": "#a78bc4"
+    },
+    {
+      "id": "storedShaped",
+      "label": "stored distributed out",
+      "xMm": 77.96,
+      "yMm": 101.94,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#a78bc4",
+      "nutColor": "#a78bc4"
+    },
+    {
+      "id": "shPulse",
+      "label": "pulse in",
+      "xMm": 91.93,
+      "yMm": 23.56,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "color": "#d2660f",
+      "nutColor": "#d2660f"
+    },
+    {
+      "id": "shPulseOut",
+      "label": "pulse out",
+      "xMm": 113.52,
+      "yMm": 16.36,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "color": "#a3231f",
+      "nutColor": "#a3231f"
+    },
+    {
+      "id": "shPulseAlt",
+      "label": "pulse alt out",
+      "xMm": 113.52,
+      "yMm": 30.41,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "color": "#a3231f",
+      "nutColor": "#a3231f"
+    },
+    {
+      "id": "shCv",
+      "label": "c.v. in",
+      "xMm": 92.01,
+      "yMm": 37.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "shOut",
+      "label": "c.v. out",
+      "xMm": 92.1,
+      "yMm": 52.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "shOutUpper",
+      "label": "c.v. alt upper",
+      "xMm": 113.35,
+      "yMm": 44.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "shOutLower",
+      "label": "c.v. alt lower",
+      "xMm": 113.35,
+      "yMm": 59.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "integratorIn",
+      "label": "integrator in",
+      "xMm": 92.01,
+      "yMm": 79.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "integratorOut",
+      "label": "integrator out",
+      "xMm": 113.43,
+      "yMm": 79.33,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#a78bc4",
+      "nutColor": "#a78bc4"
+    },
+    {
+      "id": "integratorCv",
+      "label": "integrator CV",
+      "xMm": 92.01,
+      "yMm": 95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate1",
+      "label": "fluctuating 1 rate",
+      "xMm": 57.75,
+      "yMm": 21.5,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0.05,
+      "max": 50,
+      "default": 1.6
+    },
+    {
+      "id": "rate2",
+      "label": "fluctuating 2 rate",
+      "xMm": 57.75,
+      "yMm": 47.8,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0.05,
+      "max": 50,
+      "default": 1.6
+    },
+    {
+      "id": "quantization",
+      "label": "quantization",
+      "xMm": 27.85,
+      "yMm": 72.13,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 1,
+      "max": 6,
+      "default": 3.5
+    },
+    {
+      "id": "probability",
+      "label": "probability",
+      "xMm": 27.51,
+      "yMm": 102.03,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0,
+      "max": 10,
+      "default": 5
+    },
+    {
+      "id": "integrator",
+      "label": "integrator",
+      "xMm": 110.6,
+      "yMm": 102.11,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Tiptop Audio Buchla 200 series page: front picture, HP"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_266t.pdf",
+      "label": "Buchla & Tiptop Audio 266t manual: jacks, controls, ranges, HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 5.92,
+      "y": 2.74
+    },
+    {
+      "x": 114.12,
+      "y": 2.66
+    },
+    {
+      "x": 5.92,
+      "y": 124.9
+    },
+    {
+      "x": 114.03,
+      "y": 124.9
+    }
+  ]
+}

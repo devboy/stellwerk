@@ -1,0 +1,487 @@
+{
+  "id": "wmd/sequential-switch-matrix",
+  "manufacturer": "WMD",
+  "model": "Sequential Switch Matrix",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://wmdevices.com/cdn/shop/files/SSM_Manual_Print.pdf",
+    "label": "Maker manual, specs: current consumption +80mA and -32mA."
+  },
+  "description": "A four-in, four-out routing matrix whose patterns are stored in banks and stepped by clock, voltage or hand. Every output mixes whatever is routed to it and has a comparator, so it can sequence audio, CV and gates.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 8.8,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 8.8,
+      "yMm": 25.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stepGate",
+      "label": "Step/Gate",
+      "xMm": 8.8,
+      "yMm": 37,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1",
+      "label": "In1",
+      "xMm": 8.8,
+      "yMm": 50,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "In2",
+      "xMm": 8.8,
+      "yMm": 62.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3",
+      "label": "In3",
+      "xMm": 8.8,
+      "yMm": 75.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in4",
+      "label": "In4",
+      "xMm": 8.8,
+      "yMm": 88.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "compareIn",
+      "label": "Compare In",
+      "xMm": 8.8,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "dac12",
+      "label": "DAC 1:2",
+      "xMm": 9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "comp1",
+      "label": "1>Comp",
+      "xMm": 27.4,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1",
+      "label": "Out1",
+      "xMm": 27.4,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "comp2",
+      "label": "2>Comp",
+      "xMm": 41.9,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "Out2",
+      "xMm": 41.9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "comp3",
+      "label": "3>Comp",
+      "xMm": 56.5,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3",
+      "label": "Out3",
+      "xMm": 56.5,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "comp4",
+      "label": "4>Comp",
+      "xMm": 71.2,
+      "yMm": 101,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out4",
+      "label": "Out4",
+      "xMm": 71.2,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "route11",
+      "label": "ROUTE 1-1",
+      "xMm": 27.4,
+      "yMm": 50,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route12",
+      "label": "ROUTE 1-2",
+      "xMm": 41.9,
+      "yMm": 50,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route13",
+      "label": "ROUTE 1-3",
+      "xMm": 56.5,
+      "yMm": 50,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route14",
+      "label": "ROUTE 1-4",
+      "xMm": 71.2,
+      "yMm": 50,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route21",
+      "label": "ROUTE 2-1",
+      "xMm": 27.4,
+      "yMm": 62.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route22",
+      "label": "ROUTE 2-2",
+      "xMm": 41.9,
+      "yMm": 62.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route23",
+      "label": "ROUTE 2-3",
+      "xMm": 56.5,
+      "yMm": 62.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route24",
+      "label": "ROUTE 2-4",
+      "xMm": 71.2,
+      "yMm": 62.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route31",
+      "label": "ROUTE 3-1",
+      "xMm": 27.4,
+      "yMm": 75.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route32",
+      "label": "ROUTE 3-2",
+      "xMm": 41.9,
+      "yMm": 75.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route33",
+      "label": "ROUTE 3-3",
+      "xMm": 56.5,
+      "yMm": 75.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route34",
+      "label": "ROUTE 3-4",
+      "xMm": 71.2,
+      "yMm": 75.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route41",
+      "label": "ROUTE 4-1",
+      "xMm": 27.4,
+      "yMm": 88.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route42",
+      "label": "ROUTE 4-2",
+      "xMm": 41.9,
+      "yMm": 88.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route43",
+      "label": "ROUTE 4-3",
+      "xMm": 56.5,
+      "yMm": 88.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "route44",
+      "label": "ROUTE 4-4",
+      "xMm": 71.2,
+      "yMm": 88.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f2f2f4"
+    },
+    {
+      "id": "cvOffset",
+      "label": "CV Offset",
+      "xMm": 24.8,
+      "yMm": 15.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#d8242c"
+    },
+    {
+      "id": "cvScale",
+      "label": "CV Scale",
+      "xMm": 24.8,
+      "yMm": 33.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "stepDown",
+      "label": "Step Down / Gate Rnd",
+      "xMm": 37.6,
+      "yMm": 19.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#4a4f5a"
+    },
+    {
+      "id": "step",
+      "label": "Step / Hold/Slave",
+      "xMm": 50.3,
+      "yMm": 19.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#4a4f5a"
+    },
+    {
+      "id": "bank",
+      "label": "Bank / Save",
+      "xMm": 73.8,
+      "yMm": 19.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#b4141e"
+    },
+    {
+      "id": "cvLimit",
+      "label": "CV Limit / CV Sets Top",
+      "xMm": 37.6,
+      "yMm": 32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#4a4f5a"
+    },
+    {
+      "id": "rndMtx",
+      "label": "Rnd Mtx / Rnd Rcl",
+      "xMm": 50.3,
+      "yMm": 32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#4a4f5a"
+    },
+    {
+      "id": "topSet",
+      "label": "Top Set / Top Clear",
+      "xMm": 63,
+      "yMm": 32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#4a4f5a"
+    },
+    {
+      "id": "clearMtx",
+      "label": "Clear Mtx / Reset",
+      "xMm": 73.8,
+      "yMm": 32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#b4141e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://wmdevices.com/cdn/shop/files/SSM_Manual_Print.pdf",
+      "label": "Maker manual: jacks, controls, width, depth, current, panel drawing"
+    },
+    {
+      "url": "https://postmodular.co.uk/modules/sequential-switch-matrix",
+      "label": "Dealer page: front photo (colours, positions)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 73.8,
+      "y": 3
+    },
+    {
+      "x": 73.8,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 58.9,
+      "y": 10.8,
+      "width": 8.6,
+      "height": 12.2,
+      "color": "#8f9194"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 71.4,
+      "y": 11.8,
+      "diameterMm": 5,
+      "color": "#b9bcbf",
+      "drive": "hex"
+    }
+  ]
+}

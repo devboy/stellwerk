@@ -1,0 +1,698 @@
+{
+  "id": "tiptop-audio/trigger-riot",
+  "manufacturer": "Tiptop Audio",
+  "model": "Trigger Riot",
+  "variant": "white",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Trigger sequencer built around a four by four matrix of knobs that sets clock divisions, steps, probability and timing for eight trigger outputs. Good for evolving polyrhythms and for playing drum modules live.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/trigger-riot/",
+    "label": "Maker page and manual: Size 28HP, Depth 28mm, +12V 200mA / -12V 0mA"
+  },
+  "ports": [
+    {
+      "id": "resetOut",
+      "label": "RESET OUT",
+      "xMm": 7.27,
+      "yMm": 75.81,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET IN",
+      "xMm": 7.27,
+      "yMm": 90.94,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 7.27,
+      "yMm": 107.05,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -60
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 25.55,
+      "yMm": 107.05,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 127.76,
+      "yMm": 27.08,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 127.76,
+      "yMm": 48.24,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -25
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 127.76,
+      "yMm": 69.29,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 127.76,
+      "yMm": 90.25,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 44.63,
+      "yMm": 107.05,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -60
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 66.57,
+      "yMm": 107.05,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outC",
+      "label": "OUT C",
+      "xMm": 88.52,
+      "yMm": 107.05,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "xMm": 110.46,
+      "yMm": 107.05,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.9,
+      "nut": "slotted",
+      "turnDeg": -25
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 44.93,
+      "yMm": 13.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "a1",
+      "label": "A1",
+      "xMm": 44.63,
+      "yMm": 26.79,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "b1",
+      "label": "B1",
+      "xMm": 66.47,
+      "yMm": 26.79,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "c1",
+      "label": "C1",
+      "xMm": 88.42,
+      "yMm": 26.79,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "d1",
+      "label": "D1",
+      "xMm": 110.36,
+      "yMm": 26.79,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "a2",
+      "label": "A2",
+      "xMm": 44.63,
+      "yMm": 47.84,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "b2",
+      "label": "B2",
+      "xMm": 66.47,
+      "yMm": 47.84,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "c2",
+      "label": "C2",
+      "xMm": 88.42,
+      "yMm": 47.84,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "xMm": 110.36,
+      "yMm": 47.84,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "a3",
+      "label": "A3",
+      "xMm": 44.63,
+      "yMm": 69.09,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "b3",
+      "label": "B3",
+      "xMm": 66.47,
+      "yMm": 69.09,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "c3",
+      "label": "C3",
+      "xMm": 88.42,
+      "yMm": 69.09,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "xMm": 110.36,
+      "yMm": 69.09,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "a4",
+      "label": "A4",
+      "xMm": 44.63,
+      "yMm": 90.15,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "b4",
+      "label": "B4",
+      "xMm": 66.47,
+      "yMm": 90.15,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "c4",
+      "label": "C4",
+      "xMm": 88.42,
+      "yMm": 90.15,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "d4",
+      "label": "D4",
+      "xMm": 110.36,
+      "yMm": 90.15,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "preset1",
+      "label": "P1",
+      "xMm": 4.7,
+      "yMm": 27.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "bank1",
+      "label": "B1",
+      "xMm": 4.7,
+      "yMm": 35.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "preset2",
+      "label": "P2",
+      "xMm": 12.9,
+      "yMm": 27.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "bank2",
+      "label": "B2",
+      "xMm": 12.9,
+      "yMm": 35.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "preset3",
+      "label": "P3",
+      "xMm": 21.3,
+      "yMm": 27.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "bank3",
+      "label": "B3",
+      "xMm": 21.3,
+      "yMm": 35.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "preset4",
+      "label": "P4",
+      "xMm": 29.51,
+      "yMm": 27.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "bank4",
+      "label": "B4",
+      "xMm": 29.51,
+      "yMm": 35.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "master",
+      "label": "MASTER",
+      "xMm": 11.02,
+      "yMm": 47.74,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#f6f6f3",
+      "bodyColor": "#222325",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.72
+    },
+    {
+      "id": "matrix",
+      "label": "INDEPENDENT/MATRIX",
+      "xMm": 26.24,
+      "yMm": 46.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "boss",
+      "label": "BOSS",
+      "xMm": 26.24,
+      "yMm": 54.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "tapTempo",
+      "label": "TAP TEMPO",
+      "xMm": 4.6,
+      "yMm": 63.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "bpmCycle",
+      "label": "BPM/CYCLE",
+      "xMm": 16.26,
+      "yMm": 63.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "rstClr",
+      "label": "RST/CLR",
+      "xMm": 26.24,
+      "yMm": 63.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "startStop",
+      "label": "start/stop",
+      "xMm": 26.24,
+      "yMm": 71.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "mute1",
+      "label": "MUTE 1",
+      "xMm": 135.86,
+      "yMm": 17.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "mute2",
+      "label": "MUTE 2",
+      "xMm": 135.86,
+      "yMm": 38.95,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "mute3",
+      "label": "MUTE 3",
+      "xMm": 135.86,
+      "yMm": 60,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "mute4",
+      "label": "MUTE 4",
+      "xMm": 135.86,
+      "yMm": 81.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "muteA",
+      "label": "MUTE A",
+      "xMm": 54.91,
+      "yMm": 113.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "muteB",
+      "label": "MUTE B",
+      "xMm": 76.85,
+      "yMm": 113.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "muteC",
+      "label": "MUTE C",
+      "xMm": 98.8,
+      "yMm": 113.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "muteD",
+      "label": "MUTE D",
+      "xMm": 120.84,
+      "yMm": 113.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bezel": "#8d9093"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/trigger-riot/",
+      "label": "Tiptop Audio Trigger Riot page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://www.tiptopaudio.com/manuals/Tiptop_Audio_trigger_riot.pdf",
+      "label": "Tiptop Audio Trigger Riot manual: keys, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 3.26
+    },
+    {
+      "x": 134.78,
+      "y": 2.97
+    },
+    {
+      "x": 7.17,
+      "y": 125.44
+    },
+    {
+      "x": 134.88,
+      "y": 125.83
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "mute1": {
+          "bezel": "#d4d5d6"
+        },
+        "mute2": {
+          "bezel": "#d4d5d6"
+        },
+        "mute3": {
+          "bezel": "#d4d5d6"
+        },
+        "mute4": {
+          "bezel": "#d4d5d6"
+        },
+        "muteA": {
+          "bezel": "#d4d5d6"
+        },
+        "muteB": {
+          "bezel": "#d4d5d6"
+        },
+        "muteC": {
+          "bezel": "#d4d5d6"
+        },
+        "muteD": {
+          "bezel": "#d4d5d6"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

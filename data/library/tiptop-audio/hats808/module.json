@@ -1,0 +1,251 @@
+{
+  "id": "tiptop-audio/hats808",
+  "manufacturer": "Tiptop Audio",
+  "model": "HATS808",
+  "variant": "white",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 14,
+  "description": "Open and closed hi-hats after the TR-808, built from six square wave oscillators, with adjustable filter resonance and a separate band-pass output. Good for metallic hat patterns and for using the raw filtered noise of the oscillators.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/808-2/",
+    "label": "Maker page: Size 8HP, Depth 14mm, +12V 30mA / -12V 25mA"
+  },
+  "ports": [
+    {
+      "id": "vcQ",
+      "label": "VC-Q",
+      "xMm": 30.5,
+      "yMm": 32.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "bandPassOut",
+      "label": "BandPass OUT",
+      "xMm": 30.5,
+      "yMm": 51,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "ohaccentIn",
+      "label": "OH ACCENT IN",
+      "xMm": 10.14,
+      "yMm": 84.71,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -60
+    },
+    {
+      "id": "ohgateIn",
+      "label": "OH GATE IN",
+      "xMm": 10.14,
+      "yMm": 98.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "ohOut",
+      "label": "OH OUT",
+      "xMm": 10.14,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "chaccentIn",
+      "label": "CH ACCENT IN",
+      "xMm": 30.5,
+      "yMm": 84.71,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -25
+    },
+    {
+      "id": "chgateIn",
+      "label": "CH GATE IN",
+      "xMm": 30.5,
+      "yMm": 98.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "chOut",
+      "label": "CH OUT",
+      "xMm": 30.5,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [
+    {
+      "id": "ohLevel",
+      "label": "OH LEVEL",
+      "xMm": 10.14,
+      "yMm": 14.83,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "chLevel",
+      "label": "CH LEVEL",
+      "xMm": 30.5,
+      "yMm": 14.83,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 10.14,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "ohDecay",
+      "label": "OH DECAY",
+      "xMm": 10.14,
+      "yMm": 50.91,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ohAccent",
+      "label": "OH ACCENT",
+      "xMm": 10.14,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "chAccent",
+      "label": "CH ACCENT",
+      "xMm": 30.5,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/808-2/",
+      "label": "Tiptop Audio 808 drum modules page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_HATS808_ns.pdf",
+      "label": "Tiptop Audio HATS808 manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.67,
+      "y": 3
+    },
+    {
+      "x": 7.67,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "ohLevel": {
+          "bodyColor": "#232426"
+        },
+        "chLevel": {
+          "bodyColor": "#232426"
+        },
+        "q": {
+          "bodyColor": "#232426"
+        },
+        "ohDecay": {
+          "bodyColor": "#232426"
+        },
+        "ohAccent": {
+          "bodyColor": "#232426"
+        },
+        "chAccent": {
+          "bodyColor": "#232426"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

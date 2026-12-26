@@ -1,0 +1,267 @@
+{
+  "id": "pittsburgh-modular/analog-delay",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Analog Delay",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Bucket-brigade delay with voltage control of delay time, feedback and wet level, a separate dry level and a true bypass switch. Its grainy repeats suit warm echoes and, at long times, deliberately noisy textures.",
+  "does": [
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 7.61,
+      "yMm": 112.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "fbkCv",
+      "label": "FBK CV",
+      "xMm": 20.6,
+      "yMm": 112.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 33.58,
+      "yMm": 112.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "wetCv",
+      "label": "WET CV",
+      "xMm": 46.65,
+      "yMm": 112.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "fbkOut",
+      "label": "FBK OUT",
+      "xMm": 59.55,
+      "yMm": 112.32,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX OUT",
+      "xMm": 72.62,
+      "yMm": 112.32,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "feedback",
+      "label": "FBK",
+      "xMm": 12.99,
+      "yMm": 19.19,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "bypass",
+      "label": "ON",
+      "xMm": 40.03,
+      "yMm": 17.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 8
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FBK CV",
+      "xMm": 67.66,
+      "yMm": 19.69,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 40.36,
+      "yMm": 41.94,
+      "kind": "knob",
+      "diameterMm": 32,
+      "faceShare": 0.8,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "rateCvAmount",
+      "label": "RATE CV",
+      "xMm": 12.99,
+      "yMm": 64.93,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "wetCvAmount",
+      "label": "WET CV",
+      "xMm": 67.41,
+      "yMm": 64.27,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "dry",
+      "label": "DRY",
+      "xMm": 26.63,
+      "yMm": 89.66,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "wet",
+      "label": "WET",
+      "xMm": 53.6,
+      "yMm": 89.33,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.95,
+      "y": 2.98
+    },
+    {
+      "x": 72.87,
+      "y": 2.98
+    },
+    {
+      "x": 7.11,
+      "y": 124.98
+    },
+    {
+      "x": 73.04,
+      "y": 124.98
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/analog-delay",
+      "label": "Maker page: 16 HP, 35 mm depth, functions; a current of 35 mA is given without naming the rails"
+    },
+    {
+      "url": "https://pittsburghmodular.com/s/AnalogDelay.pdf",
+      "label": "Maker manual: controls, jacks, depth; its panel picture was used to place parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

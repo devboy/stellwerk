@@ -1,0 +1,151 @@
+{
+  "id": "expert-sleepers/es-5",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-5",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "An expander for the ES-3, ES-8, ES-9, ES-10 and disting EX or NT that adds eight gate, clock or sync outputs. Six rear headers take further gate, CV and MIDI expanders.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/es5.html",
+    "label": "Maker product page, current version: 8mA on the +12V rail, 0mA on the -12V rail"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 9.9,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 9.9,
+      "yMm": 31.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 9.9,
+      "yMm": 44.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 9.9,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 9.9,
+      "yMm": 70.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 9.9,
+      "yMm": 83.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 9.9,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 9.9,
+      "yMm": 109.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es5.html",
+      "label": "Maker product page: front picture, width, depth (mk4), current, outputs"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/es5usermanual.html",
+      "label": "Maker manual: host connection, expanders"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 14.4,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 125.5
+    },
+    {
+      "x": 14.4,
+      "y": 125.5
+    }
+  ]
+}

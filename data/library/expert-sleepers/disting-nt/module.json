@@ -1,0 +1,415 @@
+{
+  "id": "expert-sleepers/disting-nt",
+  "manufacturer": "Expert Sleepers",
+  "model": "disting NT",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A programmable multi-function module that stacks several algorithms at once, from oscillators and samplers to effects and CV tools, with a wide display and lit sockets. Twelve inputs and six outputs make it the core of a small system.",
+  "does": [
+    "utility",
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 247,
+    "minus12Ma": 132,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/downloads/manuals/disting_NT_user_manual_1.20.pdf",
+    "label": "Maker manual 1.20, power: idle 211mA/96mA, budget 247mA on +12V and 132mA on -12V with every socket lit; 5V not used"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 10.3,
+      "yMm": 88.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 25.2,
+      "yMm": 88.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 40.3,
+      "yMm": 88.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 55.3,
+      "yMm": 88.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 10.3,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 0
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 25.2,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in7",
+      "label": "Input 7",
+      "xMm": 40.3,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "in8",
+      "label": "Input 8",
+      "xMm": 55.3,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 37
+    },
+    {
+      "id": "in9",
+      "label": "Input 9",
+      "xMm": 10.3,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 0
+    },
+    {
+      "id": "in10",
+      "label": "Input 10",
+      "xMm": 25.2,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 0
+    },
+    {
+      "id": "in11",
+      "label": "Input 11",
+      "xMm": 40.3,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 17
+    },
+    {
+      "id": "in12",
+      "label": "Input 12",
+      "xMm": 55.3,
+      "yMm": 114.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 15
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 87.3,
+      "yMm": 88.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 33
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 102.3,
+      "yMm": 88.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 35
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 87.3,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 21
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 102.3,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 87.3,
+      "yMm": 114.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 15
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 102.3,
+      "yMm": 114.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "potL",
+      "label": "Left pot",
+      "xMm": 24.8,
+      "yMm": 49.6,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#1f2023",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "potC",
+      "label": "Centre pot",
+      "xMm": 61.3,
+      "yMm": 49.6,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#1f2023",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "potR",
+      "label": "Right pot",
+      "xMm": 97.8,
+      "yMm": 49.6,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#1f2023",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "encoderL",
+      "label": "Left encoder",
+      "xMm": 42.6,
+      "yMm": 69.4,
+      "kind": "encoder",
+      "diameterMm": 15,
+      "color": "#1f2023",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encoderR",
+      "label": "Right encoder",
+      "xMm": 78.3,
+      "yMm": 69.4,
+      "kind": "encoder",
+      "diameterMm": 15,
+      "color": "#1f2023",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "button1",
+      "label": "Button 1",
+      "xMm": 19,
+      "yMm": 62.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.9,
+      "color": "#141416"
+    },
+    {
+      "id": "button2",
+      "label": "Button 2",
+      "xMm": 22.9,
+      "yMm": 72.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.9,
+      "color": "#141416"
+    },
+    {
+      "id": "button3",
+      "label": "Button 3",
+      "xMm": 102.6,
+      "yMm": 62.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.9,
+      "color": "#141416"
+    },
+    {
+      "id": "button4",
+      "label": "Button 4",
+      "xMm": 98.7,
+      "yMm": 72.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.9,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/distingNT.html",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/manuals/disting_NT_user_manual_1.20.pdf",
+      "label": "Maker manual 1.20: width, depth, current, controls, inputs and outputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 21.6,
+      "y": 14.4,
+      "width": 78.6,
+      "height": 20.5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 104,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 104,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 13,
+      "y": 12.2,
+      "diameterMm": 5.2,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 108,
+      "y": 12.2,
+      "diameterMm": 5.2,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 64.1,
+      "y": 116,
+      "diameterMm": 3.4,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ]
+}

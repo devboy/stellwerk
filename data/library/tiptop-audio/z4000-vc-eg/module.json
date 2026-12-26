@@ -1,0 +1,296 @@
+{
+  "id": "tiptop-audio/z4000-vc-eg",
+  "manufacturer": "Tiptop Audio",
+  "model": "Z4000 VC-EG",
+  "aliases": [
+    "Z4000",
+    "Z4000 NS"
+  ],
+  "variant": "white",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Envelope generator with attack, decay, sustain and release, each under voltage control, followed by an attenuverter and offset for the output. Good for snappy percussion envelopes, very long ones and inverted or shifted control shapes.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 34,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/z4000-ns/",
+    "label": "Maker page: Size 8HP, Depth 28mm, +12V 34mA / -12V 18mA"
+  },
+  "ports": [
+    {
+      "id": "attackCv",
+      "label": "A CV",
+      "xMm": 9.25,
+      "yMm": 23.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "decayCv",
+      "label": "D CV",
+      "xMm": 9.25,
+      "yMm": 35.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "sustainCv",
+      "label": "S CV",
+      "xMm": 9.25,
+      "yMm": 47.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "releaseCv",
+      "label": "R CV",
+      "xMm": 9.25,
+      "yMm": 59.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "deviaterCv",
+      "label": "DEVIATER VC",
+      "xMm": 9.25,
+      "yMm": 101.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#ececea",
+      "nutColor": "#ececea"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 31.49,
+      "yMm": 101.32,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#72ad33",
+      "nutColor": "#72ad33"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 13.4,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#efd21c",
+      "nutColor": "#efd21c"
+    },
+    {
+      "id": "retrigger",
+      "label": "RTRIG",
+      "xMm": 27.73,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "color": "#efd21c",
+      "nutColor": "#efd21c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attackSlope",
+      "label": "ATK SLOPE",
+      "xMm": 7.47,
+      "yMm": 13.84,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "logarithmic",
+        "exponential"
+      ],
+      "default": "logarithmic",
+      "axis": "horizontal",
+      "diameterMm": 5.2,
+      "color": "#161719",
+      "nut": "round"
+    },
+    {
+      "id": "attack",
+      "label": "A",
+      "xMm": 31.59,
+      "yMm": 18.78,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#f1f0ec",
+      "bodyColor": "#262635",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.75
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "xMm": 31.59,
+      "yMm": 39.04,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#f1f0ec",
+      "bodyColor": "#262635",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.75
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "xMm": 31.59,
+      "yMm": 59.01,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#f1f0ec",
+      "bodyColor": "#262635",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.75
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "xMm": 31.59,
+      "yMm": 79.37,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#f1f0ec",
+      "bodyColor": "#262635",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.75
+    },
+    {
+      "id": "attenuverter",
+      "label": "ATTEN.",
+      "xMm": 8.95,
+      "yMm": 71.37,
+      "kind": "knob",
+      "diameterMm": 7.1,
+      "color": "#161719",
+      "bodyColor": "#242528",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "deviater",
+      "label": "DEVIATER",
+      "xMm": 8.95,
+      "yMm": 87.28,
+      "kind": "knob",
+      "diameterMm": 7.1,
+      "color": "#161719",
+      "bodyColor": "#242528",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "shoot",
+      "label": "SHOOT",
+      "xMm": 20.52,
+      "yMm": 93.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#161719",
+      "bezel": "#17181a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/z4000-ns/",
+      "label": "Tiptop Audio Z4000 page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_z4000.pdf",
+      "label": "Tiptop Audio Z4000 manual: jacks, controls, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.77,
+      "y": 2.97
+    },
+    {
+      "x": 7.77,
+      "y": 125.14
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "out": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "gate": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        },
+        "retrigger": {
+          "color": "#ececea",
+          "nutColor": "#ececea"
+        }
+      },
+      "controls": {
+        "attack": {
+          "bodyColor": "#161618"
+        },
+        "decay": {
+          "bodyColor": "#161618"
+        },
+        "sustain": {
+          "bodyColor": "#161618"
+        },
+        "release": {
+          "bodyColor": "#161618"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

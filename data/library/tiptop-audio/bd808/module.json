@@ -1,0 +1,161 @@
+{
+  "id": "tiptop-audio/bd808",
+  "manufacturer": "Tiptop Audio",
+  "model": "BD808",
+  "variant": "white",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 14,
+  "description": "Analog bass drum with the sound circuit of the TR-808, with level, tone, decay and accent controls. Good for deep kicks, and for distorted ones when the output stage is driven hard.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 13,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/808-2/",
+    "label": "Maker page: Size 4HP, Depth 14mm, +12V 13mA / -12V 6mA"
+  },
+  "ports": [
+    {
+      "id": "accentIn",
+      "label": "ACCENT IN",
+      "xMm": 10.01,
+      "yMm": 84.71,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 10.01,
+      "yMm": 98.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "bdOut",
+      "label": "BD OUT",
+      "xMm": 10.01,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -60
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 10.01,
+      "yMm": 14.83,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 10.01,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 10.01,
+      "yMm": 50.91,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 10.01,
+      "yMm": 68.9,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/808-2/",
+      "label": "Tiptop Audio 808 drum modules page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_BD808_ns.pdf",
+      "label": "Tiptop Audio BD808 manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.94,
+      "y": 3
+    },
+    {
+      "x": 7.94,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "level": {
+          "bodyColor": "#232426"
+        },
+        "tone": {
+          "bodyColor": "#232426"
+        },
+        "decay": {
+          "bodyColor": "#232426"
+        },
+        "accent": {
+          "bodyColor": "#232426"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

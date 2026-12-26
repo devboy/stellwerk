@@ -1,0 +1,376 @@
+{
+  "id": "oxi-instruments/coral",
+  "manufacturer": "Oxi Instruments",
+  "model": "Coral",
+  "aliases": [
+    "OXI Coral"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "An eight-voice multitimbral synth voice with a choice of sound engines, per-voice filter and envelopes, built-in effects, MIDI and CV inputs and a stereo output. One module can play chords, bass, leads and drums at once.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.oxiinstruments.com/oxi-coral-manual/overview/",
+    "label": "Maker manual: +12V: 110 mA, -12V: 10 mA, +5V: 0 mA"
+  },
+  "ports": [
+    {
+      "id": "atkDecCv",
+      "label": "ATKDEC",
+      "xMm": 6.25,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "filterCv",
+      "label": "FILTER CV",
+      "xMm": 17.98,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "partCv",
+      "label": "PART",
+      "xMm": 29.46,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM CV",
+      "xMm": 41.31,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 52.56,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 64.53,
+      "yMm": 97.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 6.25,
+      "yMm": 111.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "ampCv",
+      "label": "AMP",
+      "xMm": 17.98,
+      "yMm": 111.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "octCv",
+      "label": "OCT CV",
+      "xMm": 29.46,
+      "yMm": 111.85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 41.31,
+      "yMm": 111.85,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 52.56,
+      "yMm": 111.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 64.53,
+      "yMm": 111.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "harm",
+      "label": "HARM / MIDI ch",
+      "xMm": 11.69,
+      "yMm": 15.84,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "oct",
+      "label": "OCT / freq",
+      "xMm": 59.09,
+      "yMm": 15.84,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 9.99,
+      "yMm": 40.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 60.9,
+      "yMm": 40.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER / space",
+      "xMm": 35.39,
+      "yMm": 60.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "fEnv",
+      "label": "F.ENV / level",
+      "xMm": 11.32,
+      "yMm": 60.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fReso",
+      "label": "F.RESO / pan",
+      "xMm": 59.33,
+      "yMm": 60.82,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ampAtk",
+      "label": "AMP ATK",
+      "xMm": 7.94,
+      "yMm": 81.38,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ampDr",
+      "label": "AMP DR",
+      "xMm": 21.84,
+      "yMm": 81.38,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "sustain",
+      "label": "SUST",
+      "xMm": 35.39,
+      "yMm": 81.38,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modAtk",
+      "label": "MOD ATK",
+      "xMm": 48.81,
+      "yMm": 81.38,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modDr",
+      "label": "MOD DR",
+      "xMm": 62.96,
+      "yMm": 81.38,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder (push: menus, shift)",
+      "xMm": 35.39,
+      "yMm": 28.9,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#1a1a1d",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-coral-manual/overview/",
+      "label": "Maker manual 3.0: width, depth, current, panel figure"
+    },
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-coral-manual/interface-and-playing/",
+      "label": "Maker manual: knobs and their second functions"
+    },
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-coral-manual/cv-and-midi-modulation/",
+      "label": "Maker manual: CV inputs"
+    },
+    {
+      "url": "https://oxiinstruments.com/products/oxi-coral-polyphonic-multi-engine-eurorack-module",
+      "label": "Maker shop: colour faceplate picture"
+    },
+    {
+      "url": "https://oxiinstruments.com/products/oxi-coral-black-polyphonic-multi-engine-eurorack-module",
+      "label": "Maker shop: black edition picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.58,
+      "y": 3.02
+    },
+    {
+      "x": 63.44,
+      "y": 3.02
+    },
+    {
+      "x": 7.58,
+      "y": 125.39
+    },
+    {
+      "x": 63.44,
+      "y": 125.39
+    }
+  ],
+  "variants": [
+    {
+      "id": "original",
+      "name": "Original",
+      "controls": {
+        "encoder": {
+          "color": "#b26ad8",
+          "capFinish": "metal"
+        }
+      }
+    },
+    {
+      "id": "black",
+      "name": "Black Edition"
+    }
+  ],
+  "defaultVariant": "original"
+}

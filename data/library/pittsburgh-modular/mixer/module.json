@@ -1,0 +1,216 @@
+{
+  "id": "pittsburgh-modular/mixer",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Mixer",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four-channel mixer for audio and control voltages whose first three channels have their own output and then work as separate attenuators. Useful for combining oscillators or modulation and for turning a signal down.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/mixer",
+    "label": "Maker page: +12v 10mA, -12v 10mA. Does not require +5v. The first-revision manual gives 20 mA without rails."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.01,
+      "yMm": 15.42,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.24,
+      "yMm": 29.44,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.01,
+      "yMm": 43.92,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 7.24,
+      "yMm": 57.59,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 7.01,
+      "yMm": 71.26,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 7.24,
+      "yMm": 85.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 7.01,
+      "yMm": 98.83,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX OUT",
+      "xMm": 7.24,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 28.27,
+      "yMm": 23.95,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 28.27,
+      "yMm": 51.75,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 28.27,
+      "yMm": 80.6,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 28.27,
+      "yMm": 108.06,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3.3
+    },
+    {
+      "x": 7.6,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/mixer",
+      "label": "Maker page: functions, 8 HP, 20 mm depth, current"
+    },
+    {
+      "url": "https://pittsburghmodular.com/mixer",
+      "label": "Maker page picture: panel layout and print"
+    },
+    {
+      "url": "https://pittsburghmodular.com/s/mixer-manual.pdf",
+      "label": "Maker manual: inputs, outputs, channel behaviour"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

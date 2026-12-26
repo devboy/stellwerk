@@ -1,0 +1,305 @@
+{
+ "variants": {
+  "wmd/buffered-mult/silver": {
+   "panel": "#d9dadb",
+   "ink": "#1a1a1c",
+   "slot": "#0a0a0b",
+   "lens": "#8f958c",
+   "screw": "#9a9da0",
+   "finish": "satin",
+   "red": "#b81e26",
+   "green": "#1f9a62",
+   "yellow": "#e0b030",
+   "orange": "#e07a20",
+   "pink": "#b98f92"
+  }
+ },
+ "maker": "WMD",
+ "title": {
+  "text": "BUFFERED",
+  "at": [
+   10.2,
+   8.7
+  ],
+  "cap": 2.3,
+  "length": 18,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   10.2,
+   120
+  ],
+  "cap": 4.6,
+  "length": 12.5,
+  "weight": 900
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": [
+    "in1",
+    "out1a",
+    "out1b",
+    "out1c",
+    "in2",
+    "out2a",
+    "out2b",
+    "out2c",
+    "in3",
+    "out3a",
+    "out3b",
+    "out3c"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 10.1,
+   "y": 18.6,
+   "d": 3,
+   "color": "$lens",
+   "lit": false
+  },
+  {
+   "x": 10.1,
+   "y": 54.5,
+   "d": 3,
+   "color": "$lens",
+   "lit": false
+  },
+  {
+   "x": 10.1,
+   "y": 90.1,
+   "d": 3,
+   "color": "$lens",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "In",
+   "at": [
+    5.3,
+    32
+   ],
+   "cap": 1.7,
+   "length": 2.3,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    32
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "1",
+   "at": [
+    10.1,
+    32
+   ],
+   "cap": 2.7,
+   "length": 1.5,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    5.3,
+    44.8
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    44.8
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "In",
+   "at": [
+    5.3,
+    67.8
+   ],
+   "cap": 1.7,
+   "length": 2.3,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    67.8
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    10.1,
+    67.8
+   ],
+   "cap": 2.7,
+   "length": 1.5,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    5.3,
+    80.6
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    80.6
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "In",
+   "at": [
+    5.3,
+    103.6
+   ],
+   "cap": 1.7,
+   "length": 2.3,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    103.6
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "3",
+   "at": [
+    10.1,
+    103.6
+   ],
+   "cap": 2.7,
+   "length": 1.5,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    5.3,
+    116.3
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "Out",
+   "at": [
+    15.1,
+    116.3
+   ],
+   "cap": 1.7,
+   "length": 3.9,
+   "weight": 800
+  },
+  {
+   "text": "MULT",
+   "at": [
+    10.2,
+    12
+   ],
+   "cap": 2.3,
+   "length": 9.5,
+   "weight": 800
+  },
+  {
+   "dot": [
+    15.1,
+    25.5
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    5.3,
+    38.6
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    15.1,
+    38.6
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    15.1,
+    61.1
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    5.3,
+    74.4
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    15.1,
+    74.4
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    15.1,
+    97.2
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    5.3,
+    110.4
+   ],
+   "r": 4.75
+  },
+  {
+   "dot": [
+    15.1,
+    110.4
+   ],
+   "r": 4.75
+  }
+ ]
+}

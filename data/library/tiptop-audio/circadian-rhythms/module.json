@@ -1,0 +1,1269 @@
+{
+  "id": "tiptop-audio/circadian-rhythms",
+  "manufacturer": "Tiptop Audio",
+  "model": "Circadian Rhythms",
+  "aliases": [
+    "CR"
+  ],
+  "variant": "white",
+  "hp": 36,
+  "panelHeightMm": 128.5,
+  "depthMm": 29.4,
+  "description": "Eight-channel gate sequencer with a grid of lit keys, up to 512 steps, presets and groups, swing and its own master clock. Good for programming and playing drum patterns live and for clocking the rest of a system.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/circadian-rhythms/",
+    "label": "Maker page: Size 36HP, Depth 29.4mm, +12V 160mA / -12V 0mA / +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 153.53,
+      "yMm": 71.54,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "color": "#7db23a",
+      "nutColor": "#7db23a"
+    },
+    {
+      "id": "resetOut",
+      "label": "RESET OUT",
+      "xMm": 153.53,
+      "yMm": 85.55,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "color": "#7db23a",
+      "nutColor": "#7db23a"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 153.53,
+      "yMm": 99.56,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "color": "#b92a32",
+      "nutColor": "#b92a32"
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET IN",
+      "xMm": 153.53,
+      "yMm": 113.44,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "color": "#e2c51e",
+      "nutColor": "#e2c51e"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 171.86,
+      "yMm": 15.87,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 171.86,
+      "yMm": 29.76,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 171.86,
+      "yMm": 43.77,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 171.86,
+      "yMm": 57.66,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 171.86,
+      "yMm": 71.54,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 171.86,
+      "yMm": 85.55,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 171.86,
+      "yMm": 99.44,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 171.86,
+      "yMm": 113.33,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#ededeb",
+      "nutColor": "#ededeb"
+    }
+  ],
+  "controls": [
+    {
+      "id": "r1c1",
+      "label": "GROUP (row 1)",
+      "xMm": 11.49,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#22b51e",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c2",
+      "label": "PRESET (row 1)",
+      "xMm": 26.31,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c3",
+      "label": "STEPS (row 1)",
+      "xMm": 41.02,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c4",
+      "label": "CHANNEL (row 1)",
+      "xMm": 55.84,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c5",
+      "label": "MUTE (row 1)",
+      "xMm": 70.67,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c6",
+      "label": "GROUP LOOP ON/OFF (row 1)",
+      "xMm": 85.6,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c7",
+      "label": "SET LOOP (row 1)",
+      "xMm": 100.43,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c8",
+      "label": "PRESET LOOP ON/OFF (row 1)",
+      "xMm": 115.13,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r1c9",
+      "label": "ZOOM (row 1)",
+      "xMm": 130.07,
+      "yMm": 15.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c1",
+      "label": "16TH (row 2)",
+      "xMm": 11.49,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c2",
+      "label": "DIN (row 2)",
+      "xMm": 26.31,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c3",
+      "label": "DAW (row 2)",
+      "xMm": 41.02,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c4",
+      "label": "row 2 step 4",
+      "xMm": 55.84,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c5",
+      "label": "row 2 step 5",
+      "xMm": 70.67,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c6",
+      "label": "COPY (row 2)",
+      "xMm": 85.6,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#22b51e",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c7",
+      "label": "PASTE (row 2)",
+      "xMm": 100.43,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c8",
+      "label": "CLEAR (row 2)",
+      "xMm": 115.13,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r2c9",
+      "label": "row 2 step 9",
+      "xMm": 130.07,
+      "yMm": 29.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c1",
+      "label": "row 3 step 1",
+      "xMm": 11.49,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c2",
+      "label": "row 3 step 2",
+      "xMm": 26.31,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c3",
+      "label": "row 3 step 3",
+      "xMm": 41.02,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#c24320",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c4",
+      "label": "row 3 step 4",
+      "xMm": 55.84,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c5",
+      "label": "row 3 step 5",
+      "xMm": 70.67,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c6",
+      "label": "RND/CHAOS (row 3)",
+      "xMm": 85.6,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c7",
+      "label": "CLK IN/EXT (row 3)",
+      "xMm": 100.43,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c8",
+      "label": "SWING (row 3)",
+      "xMm": 115.13,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r3c9",
+      "label": "row 3 step 9",
+      "xMm": 130.07,
+      "yMm": 43.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c1",
+      "label": "row 4 step 1",
+      "xMm": 11.49,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c2",
+      "label": "row 4 step 2",
+      "xMm": 26.31,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c3",
+      "label": "row 4 step 3",
+      "xMm": 41.02,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c4",
+      "label": "row 4 step 4",
+      "xMm": 55.84,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c5",
+      "label": "row 4 step 5",
+      "xMm": 70.67,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c6",
+      "label": "BEAT (row 4)",
+      "xMm": 85.6,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c7",
+      "label": "TAP TEMPO (row 4)",
+      "xMm": 100.43,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c8",
+      "label": "RESET (row 4)",
+      "xMm": 115.13,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r4c9",
+      "label": "1x64 (row 4)",
+      "xMm": 130.07,
+      "yMm": 57.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c1",
+      "label": "row 5 step 1",
+      "xMm": 11.49,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c2",
+      "label": "row 5 step 2",
+      "xMm": 26.31,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c3",
+      "label": "row 5 step 3",
+      "xMm": 41.02,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c4",
+      "label": "row 5 step 4",
+      "xMm": 55.84,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c5",
+      "label": "row 5 step 5",
+      "xMm": 70.67,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c6",
+      "label": "FILL (row 5)",
+      "xMm": 85.6,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c7",
+      "label": "SYNC/BOSS (row 5)",
+      "xMm": 100.43,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#22b51e",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c8",
+      "label": "GLOBAL (row 5)",
+      "xMm": 115.13,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r5c9",
+      "label": "2x32 (row 5)",
+      "xMm": 130.07,
+      "yMm": 71.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c1",
+      "label": "row 6 step 1",
+      "xMm": 11.49,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c2",
+      "label": "row 6 step 2",
+      "xMm": 26.31,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c3",
+      "label": "row 6 step 3",
+      "xMm": 41.02,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c4",
+      "label": "row 6 step 4",
+      "xMm": 55.84,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c5",
+      "label": "row 6 step 5",
+      "xMm": 70.67,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c6",
+      "label": "TRIG1 (row 6)",
+      "xMm": 85.6,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c7",
+      "label": "TRIG2 (row 6)",
+      "xMm": 100.43,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c8",
+      "label": "TRIG3 (row 6)",
+      "xMm": 115.13,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r6c9",
+      "label": "4x16 (row 6)",
+      "xMm": 130.07,
+      "yMm": 85.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c1",
+      "label": "A (row 7)",
+      "xMm": 11.49,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c2",
+      "label": "B (row 7)",
+      "xMm": 26.31,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c3",
+      "label": "C (row 7)",
+      "xMm": 41.02,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c4",
+      "label": "D (row 7)",
+      "xMm": 55.84,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#22b51e",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c5",
+      "label": "row 7 step 5",
+      "xMm": 70.67,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c6",
+      "label": "TRIG4 (row 7)",
+      "xMm": 85.6,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c7",
+      "label": "TRIG5 (row 7)",
+      "xMm": 100.43,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c8",
+      "label": "TRIG6 (row 7)",
+      "xMm": 115.13,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r7c9",
+      "label": "8x8 (row 7)",
+      "xMm": 130.07,
+      "yMm": 99.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c1",
+      "label": "E (row 8)",
+      "xMm": 11.49,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c2",
+      "label": "F (row 8)",
+      "xMm": 26.31,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c3",
+      "label": "G (row 8)",
+      "xMm": 41.02,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c4",
+      "label": "H (row 8)",
+      "xMm": 55.84,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c5",
+      "label": "row 8 step 5",
+      "xMm": 70.67,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c6",
+      "label": "TRIG7 (row 8)",
+      "xMm": 85.6,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c7",
+      "label": "TRIG8 (row 8)",
+      "xMm": 100.43,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#d9dadb",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c8",
+      "label": "ST/STOP (row 8)",
+      "xMm": 115.13,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#c24320",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "r8c9",
+      "label": "VERTICAL (row 8)",
+      "xMm": 130.07,
+      "yMm": 113.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.9,
+      "color": "#1f9bc4",
+      "bezel": "#8d9093"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 153.53,
+      "yMm": 18.56,
+      "kind": "encoder",
+      "diameterMm": 21,
+      "color": "#ececea",
+      "bodyColor": "#17181a",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.78
+    },
+    {
+      "id": "swing",
+      "label": "SWING",
+      "xMm": 153.53,
+      "yMm": 57.89,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#17181a",
+      "bodyColor": "#1d1e20",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/circadian-rhythms/",
+      "label": "Tiptop Audio Circadian Rhythms page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_circadianrhythms.pdf",
+      "label": "Tiptop Audio Circadian Rhythms manual: keys, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 3.85
+    },
+    {
+      "x": 175.12,
+      "y": 3.97
+    },
+    {
+      "x": 7.87,
+      "y": 124.53
+    },
+    {
+      "x": 175.12,
+      "y": 124.42
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "clockOut": {
+          "color": "#ededeb",
+          "nutColor": "#ededeb"
+        },
+        "resetOut": {
+          "color": "#ededeb",
+          "nutColor": "#ededeb"
+        },
+        "clockIn": {
+          "color": "#ededeb",
+          "nutColor": "#ededeb"
+        },
+        "resetIn": {
+          "color": "#ededeb",
+          "nutColor": "#ededeb"
+        }
+      },
+      "controls": {
+        "r1c1": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r1c6": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r1c8": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r3c2": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r4c4": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r7c4": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r8c8": {
+          "color": "#22b51e",
+          "bezel": "#c9cbcd"
+        },
+        "r2c3": {
+          "color": "#e0302a",
+          "bezel": "#c9cbcd"
+        },
+        "r3c7": {
+          "color": "#e0302a",
+          "bezel": "#c9cbcd"
+        },
+        "r4c6": {
+          "color": "#e0302a",
+          "bezel": "#c9cbcd"
+        },
+        "r2c6": {
+          "color": "#d9dadb",
+          "bezel": "#c9cbcd"
+        },
+        "r3c3": {
+          "color": "#d9dadb",
+          "bezel": "#c9cbcd"
+        },
+        "r5c7": {
+          "color": "#d9dadb",
+          "bezel": "#c9cbcd"
+        },
+        "r1c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r1c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r1c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r1c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r1c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r1c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r2c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c6": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r3c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r4c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c6": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r5c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c6": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r6c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c6": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c8": {
+          "bezel": "#c9cbcd"
+        },
+        "r7c9": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c1": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c2": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c3": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c4": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c5": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c6": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c7": {
+          "bezel": "#c9cbcd"
+        },
+        "r8c9": {
+          "bezel": "#c9cbcd"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

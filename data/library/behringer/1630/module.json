@@ -1,0 +1,282 @@
+{
+  "id": "behringer/1630",
+  "manufacturer": "Behringer",
+  "model": "Bode Frequency Shifter 1630",
+  "aliases": [
+    "1630",
+    "Bode Frequency Shifter"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 53.3,
+  "description": "A frequency shifter after Harald Bode's design that moves every partial of a signal up and down by a fixed number of hertz, with separate outputs for each direction and a blend of both. It goes from slow phasing to clangorous metallic tones.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 110,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/dde312a21b9b45b7a699f1878acae320/QSG_BE_0720-ACJ_BODE-FREQUENCY_SHIFTER-1630_A7_WW.pdf",
+    "label": "Behringer quick start guide: current draw 110 mA (+12 V), 110 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "sigIn",
+      "label": "SIG IN",
+      "xMm": 8.93,
+      "yMm": 101.38,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ctrl1",
+      "label": "CTRL 1",
+      "xMm": 22.3,
+      "yMm": 101.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ctrl2",
+      "label": "CTRL 2",
+      "xMm": 8.93,
+      "yMm": 113.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "ctrl3",
+      "label": "CTRL 3",
+      "xMm": 22.3,
+      "yMm": 113.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outA",
+      "label": "OUT A (top)",
+      "xMm": 35.55,
+      "yMm": 101.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outA2",
+      "label": "OUT A (bottom)",
+      "xMm": 35.55,
+      "yMm": 113.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B (top)",
+      "xMm": 48.93,
+      "yMm": 101.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outB2",
+      "label": "OUT B (bottom)",
+      "xMm": 48.93,
+      "yMm": 113.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX OUT (top)",
+      "xMm": 62.3,
+      "yMm": 101.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "mixOut2",
+      "label": "MIX OUT (bottom)",
+      "xMm": 62.3,
+      "yMm": 113.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "shift",
+      "label": "AMOUNT OF SHIFT",
+      "xMm": 35.43,
+      "yMm": 33.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "squelch",
+      "label": "SQUELCH THRESHOLD",
+      "xMm": 13.68,
+      "yMm": 62.88,
+      "kind": "knob",
+      "min": -60,
+      "max": 0,
+      "default": -40,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "zero",
+      "label": "ZERO ADJUST",
+      "xMm": 57.05,
+      "yMm": 62.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 35.43,
+      "yMm": 73.12,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "diameterMm": 17,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.4,
+      "startDeg": -75,
+      "endDeg": 75
+    },
+    {
+      "id": "mixture",
+      "label": "MIXTURE A / B",
+      "xMm": 57.05,
+      "yMm": 84.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACJ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/dde312a21b9b45b7a699f1878acae320/QSG_BE_0720-ACJ_BODE-FREQUENCY_SHIFTER-1630_A7_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.43,
+      "y": 2.87
+    },
+    {
+      "x": 63.55,
+      "y": 2.87
+    },
+    {
+      "x": 7.43,
+      "y": 125.28
+    },
+    {
+      "x": 63.55,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

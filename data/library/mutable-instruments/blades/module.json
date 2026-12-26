@@ -1,0 +1,478 @@
+{
+  "id": "mutable-instruments/blades",
+  "manufacturer": "Mutable Instruments",
+  "model": "Blades",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Dual analog multimode filter with a drive and wavefolding stage, continuously variable response and one knob that takes the pair from single through parallel to series. Good for dirty filtering, stereo or two-voice patches and self-oscillating sine tones.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 150,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/blades/manual/",
+    "label": "Maker manual, power: 150mA from the -12V rail and 140mA from the +12V rail; the printed quick start gives the two the other way round, the larger figure is taken for each rail."
+  },
+  "ports": [
+    {
+      "id": "mode1Cv",
+      "label": "MODE 1 CV",
+      "xMm": 9.17,
+      "yMm": 82.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mode2Cv",
+      "label": "MODE 2 CV",
+      "xMm": 81.3,
+      "yMm": 82.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "drive1Cv",
+      "label": "DRIVE 1 CV",
+      "xMm": 9.17,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frequency1Cv",
+      "label": "FREQUENCY 1 CV",
+      "xMm": 20.99,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reso1Cv",
+      "label": "RESO 1 CV",
+      "xMm": 33.24,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "routingCv",
+      "label": "ROUTING CV",
+      "xMm": 45.15,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reso2Cv",
+      "label": "RESO 2 CV",
+      "xMm": 57.23,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frequency2Cv",
+      "label": "FREQUENCY 2 CV",
+      "xMm": 69.22,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "drive2Cv",
+      "label": "DRIVE 2 CV",
+      "xMm": 81.3,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 9.17,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct1",
+      "label": "V/OCT 1",
+      "xMm": 20.99,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 33.24,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "main",
+      "label": "MAIN",
+      "xMm": 45.15,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 57.23,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct2",
+      "label": "V/OCT 2",
+      "xMm": 69.22,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 81.3,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive1",
+      "label": "DRIVE 1",
+      "xMm": 9.08,
+      "yMm": 20.65,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "reso1",
+      "label": "RESO 1",
+      "xMm": 32.9,
+      "yMm": 18.68,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "reso2",
+      "label": "RESO 2",
+      "xMm": 57.4,
+      "yMm": 18.68,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "drive2",
+      "label": "DRIVE 2",
+      "xMm": 81.04,
+      "yMm": 20.65,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 45.15,
+      "yMm": 34.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.9,
+      "color": "#e4e2dc",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "driveShape1",
+      "label": "Drive response 1",
+      "xMm": 9.08,
+      "yMm": 40.09,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "driveShape2",
+      "label": "Drive response 2",
+      "xMm": 81.3,
+      "yMm": 40.09,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "frequency1",
+      "label": "FREQUENCY 1",
+      "xMm": 27.41,
+      "yMm": 43.69,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "frequency2",
+      "label": "FREQUENCY 2",
+      "xMm": 62.79,
+      "yMm": 43.69,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mode1",
+      "label": "MODE 1",
+      "xMm": 9,
+      "yMm": 60.82,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "routing",
+      "label": "ROUTING",
+      "xMm": 45.15,
+      "yMm": 60.48,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mode2",
+      "label": "MODE 2",
+      "xMm": 81.04,
+      "yMm": 60.82,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "frequency1Amount",
+      "label": "FREQUENCY 1 CV amount",
+      "xMm": 21.16,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "reso1Amount",
+      "label": "RESO 1 CV amount",
+      "xMm": 33.24,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "routingAmount",
+      "label": "ROUTING CV amount",
+      "xMm": 45.15,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "reso2Amount",
+      "label": "RESO 2 CV amount",
+      "xMm": 57.23,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "frequency2Amount",
+      "label": "FREQUENCY 2 CV amount",
+      "xMm": 69.22,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/blades/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/blades/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/blades/downloads/blades_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
