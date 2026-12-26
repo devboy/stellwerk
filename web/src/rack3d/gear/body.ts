@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { Gear, GearBody } from '../../generated/contracts.ts';
+import type { Gear, GearBody, GearRecess } from '../../generated/contracts.ts';
 import { overhangMm, type CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import {
   EDGES,
   fieldOutline,
   filled,
+  holds,
   marginsOf,
   patch,
   runsOut,
@@ -94,38 +95,62 @@ const OPPOSITE: Record<Wall, Wall> = {
 
 const NOT_SUNK = { left: 0, right: 0, top: 0, bottom: 0, front: 0, back: 0 };
 
-/** The case with every field cut out of it: what is left below them, and on that a bar for every rim. */
-export function solidBlocks(body: GearBody, stand: GearStand): Block[] {
-  const walls = wallsOf(body, stand),
-    { recesses = [] } = body,
-    below = { ...walls },
-    depths: Record<Wall, number> = { ...NOT_SUNK };
-  for (const { side, depthMm } of recesses) {
-    below[side] = { normal: walls[side].normal, at: walls[side].at - depthMm };
-    depths[side] = depthMm;
-  }
-  const bars = recesses.flatMap(({ side, marginsMm }) =>
-    EDGES.flatMap(edge => {
-      const margin = marginsMm[edge];
-      if (!margin) return [];
-      const outer = walls[BEYOND[side][edge]],
-        cut = OPPOSITE[BEYOND[side][edge]];
-      return {
-        walls: {
-          ...below,
-          [side]: walls[side],
-          [cut]: { normal: outer.normal.clone().negate(), at: margin - outer.at },
-        },
-        depths: { ...depths, [side]: 0, [cut]: undefined },
-      };
-    }),
-  );
-  return [{ walls: below, depths }, ...bars];
+/** What is left of a block once a field is cut out of it: all that lies below its floor, and a bar beyond each of its edges. */
+function cut(block: Block, whole: Record<Wall, Plane>, { side, marginsMm, depthMm }: GearRecess): Block[] {
+  const level = block.depths[side];
+  if (level === undefined || level >= depthMm) return [block];
+  const edges = EDGES.map(edge => {
+    const beyond = BEYOND[side][edge],
+      { normal, at } = whole[beyond];
+    return { beyond, across: OPPOSITE[beyond], normal, at: at - (marginsMm[edge] ?? 0) };
+  });
+  // Only a cut can end a block before the field begins.
+  if (edges.some(({ across, at }) => block.depths[across] === undefined && -block.walls[across].at >= at))
+    return [block];
+  const { normal, at } = whole[side];
+  return [
+    {
+      walls: { ...block.walls, [side]: { normal, at: at - depthMm } },
+      depths: { ...block.depths, [side]: depthMm },
+    },
+    ...edges
+      .filter(({ beyond, at }) => at < whole[beyond].at && block.walls[beyond].at > at)
+      .map(({ across, normal, at }) => ({
+        walls: { ...block.walls, [across]: { normal: normal.clone().negate(), at: -at } },
+        depths: { ...block.depths, [across]: undefined },
+      })),
+  ];
 }
 
-/** The case as it is seen from outside: in one piece with its fields as hollows, unless one of them runs out over an edge. */
+const wholeBlock = (body: GearBody, stand: GearStand): Block => ({ walls: wallsOf(body, stand), depths: NOT_SUNK });
+
+/** The case with every field cut out of it, in blocks that may reach into each other. */
+export function solidBlocks(body: GearBody, stand: GearStand): Block[] {
+  const whole = wholeBlock(body, stand);
+  return (body.recesses ?? []).reduce(
+    (blocks, recess) => blocks.flatMap(block => cut(block, whole.walls, recess)),
+    [whole],
+  );
+}
+
+/** The fields that are hollows in a case of one piece: all of them, or none where one runs out over an edge and cuts it. */
+export const hollowsOf = ({ recesses = [] }: GearBody) => (recesses.some(runsOut) ? [] : recesses);
+
+/** The case as it is seen from outside: in one piece around its hollows, or in blocks. */
 export const shellBlocks = (body: GearBody, stand: GearStand): Block[] =>
-  body.recesses?.some(runsOut) ? solidBlocks(body, stand) : [{ walls: wallsOf(body, stand), depths: NOT_SUNK }];
+  hollowsOf(body).length ? [wholeBlock(body, stand)] : solidBlocks(body, stand);
+
+/** The outline of a field in the panel space of its side. */
+export const fieldOf = (recess: GearRecess, body: GearBody, stand: GearStand) =>
+  fieldOutline(wholeSide(recess.side, body, stand), marginsOf(recess), recess.cornerMm ?? 0);
+
+/** Whether a side is there at a place in its panel space: a field that runs out over its edge takes a piece of it away. */
+export function sideCovers(side: CaseSide, body: GearBody, stand: GearStand): (x: number, y: number) => boolean {
+  const pieces = shellBlocks(body, stand)
+    .filter(({ depths }) => depths[side] !== undefined)
+    .map(block => sideOutline(side, block, body, stand));
+  return (x, y) => pieces.some(piece => holds(piece, x, y));
+}
 
 /** A block from its side, standing on the desk, and from where to where it runs across. */
 export function profileOf({ walls, depths }: Block) {
@@ -180,7 +205,7 @@ export function sideOutline(
 
 /** The whole side, whatever is sunk into it. */
 export const wholeSide = (side: CaseSide, body: GearBody, stand: GearStand) =>
-  sideOutline(side, { walls: wallsOf(body, stand) }, body, stand);
+  sideOutline(side, wholeBlock(body, stand), body, stand);
 
 /** Directions on the rounding between two or three walls, each piece of it as a triangle. */
 function rounding(into: Patch, normals: readonly THREE.Vector3[], at: THREE.Vector3, edge: number) {
@@ -206,22 +231,20 @@ function rounding(into: Patch, normals: readonly THREE.Vector3[], at: THREE.Vect
 
 /** The case without its feet: every edge rounded, and the fields sunk into it. */
 export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeometry {
-  const { edgeMm: edge = 0, recesses = [] } = body,
-    hollows = recesses.filter(recess => !runsOut(recess)),
+  const { edgeMm: edge = 0 } = body,
+    hollows = hollowsOf(body),
+    hollowed = [...new Set(hollows.map(({ side }) => side))],
     all = patch();
-  for (const { walls } of shellBlocks(body, stand))
-    rounded(
-      all,
-      walls,
-      edge,
-      hollows.map(({ side }) => side),
-    );
-  for (const { side, depthMm, cornerMm = 0, ...recess } of hollows) {
+  for (const { walls } of shellBlocks(body, stand)) rounded(all, walls, edge, hollowed);
+  for (const side of hollowed) {
     const own = patch(),
-      rim = fieldOutline(wholeSide(side, body, stand), marginsOf(recess), cornerMm);
-    filled(own, sideOutline(side, { walls: wallsOf(body, stand) }, body, stand, edge), 0, rim);
-    filled(own, rim, -depthMm);
-    steps(own, rim, depthMm);
+      fields = hollows.filter(recess => recess.side === side),
+      rims = fields.map(recess => fieldOf(recess, body, stand));
+    filled(own, sideOutline(side, wholeBlock(body, stand), body, stand, edge), 0, rims);
+    fields.forEach(({ depthMm }, index) => {
+      filled(own, rims[index]!, -depthMm);
+      steps(own, rims[index]!, depthMm);
+    });
     const placed = geometryOf(own).applyMatrix4(sideFrame(side, body, stand));
     all.positions.push(...placed.getAttribute('position').array);
     all.normals.push(...placed.getAttribute('normal').array);

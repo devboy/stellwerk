@@ -1,4 +1,4 @@
-import { useImperativeHandle, useRef, type Ref } from 'react';
+import { useImperativeHandle, useRef, type Ref, useState } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { middleOf, outlinesAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
 import { studioOnDesk, studioSet } from '../model/desk/decor.ts';
@@ -28,9 +28,8 @@ type Props = { ref: Ref<Above>; desk: DeskScene; inHand: NonNullable<DeskScene['
  */
 export function DeskFromAbove({ ref, desk, inHand }: Props) {
   const shapes = desk.things.map(thing => ({ thing, outlines: outlinesAt(thing.footprint, thing.place) }));
-  const surface = deskUnder(
-    shapes.filter(({ thing }) => thing.id !== inHand.thing).flatMap(({ outlines }) => outlines),
-  );
+  // The desk as it was when the thing was taken up: it fits itself anew once that is put down.
+  const [surface] = useState(() => deskUnder(shapes.flatMap(({ outlines }) => outlines)));
   const studio = studioOnDesk(
     surface,
     shapes.flatMap(({ outlines }) => outlines.map(rectAround)),

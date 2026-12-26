@@ -71,6 +71,8 @@ button.k-swatch { position: relative; width: 22px; height: 22px; padding: 0; cur
 button.k-swatch::after { content: ''; position: absolute; inset: -5px; }
 button.k-swatch:hover { transform: scale(1.12); }
 button.k-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--light); }
+.k-count { min-width: 20px; box-sizing: border-box; padding: 2px 6px; border-radius: 99px; background: var(--lit); color: var(--light-3); font-size: var(--text-s); font-variant-numeric: tabular-nums; line-height: 1.25; text-align: center; }
+
 .k-chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-s); color: var(--light-2); white-space: nowrap; }
 .k-chip > button[aria-label] { display: grid; padding: 2px; border: 0; background: none; cursor: pointer; }
 .k-chip[data-tone] { min-height: 26px; padding: 0 4px 0 9px; border: 1px solid transparent; border-radius: 99px; background: var(--lit); color: var(--light); }

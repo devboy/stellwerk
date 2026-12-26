@@ -1,0 +1,194 @@
+{
+  "variants": {
+    "novation/bass-station-ii.back": {
+      "panel": "#202125",
+      "ink": "#eef0f2",
+      "white": "#f4f5f6",
+      "black": "#141518",
+      "blue": "#4fb9e8",
+      "hole": "#08080a",
+      "soft": "#8c9096",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [0, 50, 457, 7],
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "NOVATION",
+      "at": [16.8, 28.0],
+      "cap": 4.0,
+      "length": 33.0,
+      "align": "start",
+      "color": "$ink",
+      "weight": 800
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [229.4, 40.9],
+      "cap": 1.9,
+      "length": 12.5,
+      "color": "$ink"
+    },
+    {
+      "text": "LINE",
+      "at": [249.4, 40.9],
+      "cap": 1.9,
+      "length": 5.0,
+      "color": "$ink"
+    },
+    {
+      "text": "EXT IN",
+      "at": [269.5, 40.9],
+      "cap": 1.9,
+      "length": 7.5,
+      "color": "$ink"
+    },
+    {
+      "text": "SUSTAIN",
+      "at": [289.8, 40.9],
+      "cap": 1.9,
+      "length": 8.8,
+      "color": "$ink"
+    },
+    {
+      "text": "OUTPUT",
+      "at": [249.1, 44.5],
+      "cap": 1.9,
+      "length": 7.5,
+      "color": "$ink"
+    },
+    {
+      "text": "(MONO)",
+      "at": [249.1, 48.0],
+      "cap": 1.9,
+      "length": 7.5,
+      "color": "$ink"
+    },
+    {
+      "text": "OUT",
+      "at": [316.6, 41.5],
+      "cap": 1.9,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "IN",
+      "at": [336.9, 41.5],
+      "cap": 1.9,
+      "length": 2.5,
+      "color": "$ink"
+    },
+    {
+      "text": "MIDI",
+      "at": [327.5, 45.1],
+      "cap": 1.9,
+      "length": 5.0,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [321.0, 41.5],
+        [334.0, 41.5]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "text": "USB",
+      "at": [363.4, 41.8],
+      "cap": 1.9,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "USB",
+      "at": [379.9, 41.8],
+      "cap": 1.9,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "OFF",
+      "at": [384.9, 37.1],
+      "cap": 1.6,
+      "length": 3.2,
+      "color": "$ink"
+    },
+    {
+      "text": "ext",
+      "at": [390.2, 41.8],
+      "cap": 1.9,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "DC",
+      "at": [390.2, 45.4],
+      "cap": 1.9,
+      "length": 2.5,
+      "color": "$ink"
+    },
+    {
+      "box": [400.5, 25.9, 9.7, 11.5],
+      "fill": "$hole",
+      "radius": 0.8,
+      "color": "$hole"
+    },
+    {
+      "ring": [405.2, 30.6],
+      "r": 3.0,
+      "fill": "$black",
+      "color": "$soft"
+    },
+    {
+      "ring": [405.2, 30.6],
+      "r": 1.0,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "text": "POWER IN",
+      "at": [405.2, 41.8],
+      "cap": 1.9,
+      "length": 10.0,
+      "color": "$ink"
+    },
+    {
+      "text": "+9V DC",
+      "at": [405.8, 45.4],
+      "cap": 1.6,
+      "length": 6.3,
+      "color": "$ink"
+    },
+    {
+      "text": "300mA",
+      "at": [405.8, 48.6],
+      "cap": 1.6,
+      "length": 5.3,
+      "color": "$ink"
+    },
+    {
+      "box": [424.4, 27.7, 8.8, 4.4],
+      "fill": "$hole",
+      "radius": 0.6,
+      "color": "$soft"
+    }
+  ]
+}

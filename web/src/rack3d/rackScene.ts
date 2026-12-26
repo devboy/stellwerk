@@ -241,7 +241,7 @@ export function createRackScene(
     lights,
     props,
     landingOnDesk: carried.landingOnDesk,
-    backShown: () => director.backShown(),
+    shownJacks: () => director.shownJacks(),
     land: pose => director.land(pose),
     onHover: events.onHover,
     onRest: () => sharpen(),
@@ -291,8 +291,8 @@ export function createRackScene(
       patching.aimHand(ray, jack, false);
       loop.schedule();
     },
-    leftRack() {
-      look.point(null);
+    leftRack(hover) {
+      look.point(hover);
       props().onPoint(null);
     },
     cameraTaken: () => director.userTakes(),

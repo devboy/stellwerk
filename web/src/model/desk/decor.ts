@@ -2,13 +2,14 @@
 import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
 import { railFront } from './deskFrame.ts';
 import { fits } from './fit.ts';
-import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
+import { cornersOf, middleOf, rectAround, type Point, type Rect } from './outline.ts';
 
 /**
  * The speakers stand this far from the middle, further out for what needs the room, and no further in from the ends of a
  * grown desk than `inset`.
  */
-const SPEAKER = { spread: 700, clear: 365, inset: 300, behind: 215 };
+/** `aside` is how much further out the right one stands, which frees the wall for the pictures beside the rack. */
+const SPEAKER = { spread: 700, inset: 300, behind: 215, aside: 320 };
 /** From the back left corner of the desk, with the square each takes. */
 const PLANT = { x: 200, z: 240, width: 200 },
   LAMP = { x: 430, z: 105, width: 120 };
@@ -56,20 +57,12 @@ const taken = (set: StudioSet): Rect[] =>
     at === 'off' ? [] : [rectAround(squareAt(at, STUDIO_SIZE[kind].width))],
   );
 
-/** How far from the middle a speaker has to stand to be clear of what stands on the desk. */
-export function speakerSpread(standing: readonly Rect[], centre = 0): number {
-  const all = rectAround(standing.flatMap(cornersOf));
-  return Math.max(SPEAKER.spread, Math.max(centre - all.minX, all.maxX - centre) + SPEAKER.clear);
-}
-
-/** Left and right behind the desk's back edge, each as far out as its own side of the desk asks. */
-export function speakerPlaces(desk: Rect, standing: readonly Rect[], centre = 0): Point[] {
-  const all = rectAround(standing.flatMap(cornersOf));
+/** Left and right behind the desk's back edge. Where they stand follows from the size of the desk and nothing else. */
+export function speakerPlaces(desk: Rect, centre = 0): Point[] {
   return [-1, 1].map(side => {
-    const things = side < 0 ? centre - all.minX : all.maxX - centre,
-      end = side < 0 ? centre - desk.minX : desk.maxX - centre;
+    const end = side < 0 ? centre - desk.minX : desk.maxX - centre;
     return {
-      x: centre + side * Math.max(SPEAKER.spread, things + SPEAKER.clear, end - SPEAKER.inset),
+      x: centre + side * Math.max(SPEAKER.spread, end - SPEAKER.inset) + (side > 0 ? SPEAKER.aside : 0),
       z: desk.minZ - SPEAKER.behind,
     };
   });
@@ -152,7 +145,7 @@ export function studioSet(studio: readonly StudioThing[] | undefined, origin: Po
 /** Those that stand on the desk itself, each with what it takes of it. */
 export function studioOnDesk(desk: Rect, standing: readonly Rect[], set: StudioSet) {
   const decor = lampAndPlant(desk, standing, set),
-    places = { ...decor, ...smallThings(desk, standing, decor, 0, set) };
+    places = { ...decor, ...smallThings(desk, standing, decor, middleOf(desk).x, set) };
   return (Object.keys(STUDIO_SIZE) as StudioDecor[]).flatMap(kind => {
     const at = places[kind];
     return at?.onDesk ? [{ kind, name: STUDIO_NAMES[kind], outline: squareAt(at, STUDIO_SIZE[kind].width) }] : [];

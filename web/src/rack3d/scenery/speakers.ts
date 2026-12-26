@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { standingHeight, type WorkspaceLayout } from '../workspaceLayout.ts';
-import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
+import { disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { createMonitorFinishes, powerLight, slot, tweeter, woofer, type MonitorFinishes } from './monitorParts.ts';
 import { buildSubwoofer } from './subwoofer.ts';
 import { SUBWOOFER } from '../../model/desk/decor.ts';
+import { fading } from './roomFade.ts';
 
 /** The cabinet of a six-inch nearfield, by its maker's data sheet. */
 export const SPEAKER = { width: 263, height: 368, depth: 246 };
@@ -90,7 +91,12 @@ function buildStand(finishes: MonitorFinishes, height: number) {
 }
 
 /** The monitors on pedestals, tweeters at ear height and toed in to the listener, and their subwoofer. */
-export function buildSpeakers(layout: WorkspaceLayout): SceneryPiece {
+export type Speakers = SceneryPiece & {
+  /** Which of the two are faded out of the picture, left first. */
+  gone(): boolean[];
+};
+
+export function buildSpeakers(layout: WorkspaceLayout): Speakers {
   const object = new THREE.Group();
   object.name = 'studio-speakers';
   const finishes = createMonitorFinishes();
@@ -101,10 +107,10 @@ export function buildSpeakers(layout: WorkspaceLayout): SceneryPiece {
     const speaker = buildSpeaker(finishes);
     speaker.position.y = base - foot;
     assembly.add(buildStand(finishes, base - foot), speaker);
-    object.add(baked(assembly));
+    object.add(fading(assembly, { sight: true }));
     return assembly;
   });
-  const sub = baked(buildSubwoofer(finishes));
+  const sub = fading(buildSubwoofer(finishes), { sight: true });
   object.add(sub);
   // Wherever they go they stand behind the rug, so their pedestals keep their height.
   const arrange = (next: WorkspaceLayout) => {
@@ -117,7 +123,12 @@ export function buildSpeakers(layout: WorkspaceLayout): SceneryPiece {
     sub.position.set(x, standingHeight(next, x, z + SUBWOOFER.depth / 2), z);
   };
   arrange(layout);
-  return { object, arrange, dispose: () => disposeMeshes(object) };
+  return {
+    object,
+    arrange,
+    dispose: () => disposeMeshes(object),
+    gone: () => assemblies.map(({ userData }) => userData.opacity < 0.5),
+  };
 }
 
 /** How small the pair is that stands for the speakers where signals end, and how far apart its two are. */

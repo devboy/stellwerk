@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import type { DeskCable, DeskEnd, DeskOp, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { addCable, removeCables } from '../model/commands.ts';
-import { unpluggable, usualPair } from '../model/cableWords.ts';
-import { cableHome, endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
+import { unpluggable } from '../model/cableWords.ts';
+import { cableHome, endName, invitesEnd, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {
@@ -139,17 +139,8 @@ export function useDeskCable({
       hand.takeCable({ color: cable.color ?? hand.color });
       setAway({ plugged: cable[otherSide(side)], moving: cable });
     },
-    invites(end: DeskEnd) {
-      if (!carried) return false;
-      if (cables.some(cable => cable.id !== away?.moving?.id && (sameEnd(cable.from, end) || sameEnd(cable.to, end))))
-        return false;
-      const port = portAt(parts, end);
-      if (!port) return false;
-      const other = plugged && portAt(parts, plugged);
-      return other
-        ? !sameEnd(plugged!, end) && !unpluggable(other, port) && usualPair(other, port)
-        : port.direction !== 'in';
-    },
+    invites: (end: DeskEnd) =>
+      !!carried && invitesEnd(parts, cables, { plugged, moving: away?.moving?.id ?? null }, end),
   };
 }
 export type DeskCableHand = ReturnType<typeof useDeskCable>;

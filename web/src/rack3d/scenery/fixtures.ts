@@ -5,6 +5,7 @@ import { pierWashPoints, roomAnchor, roomForm } from './room.ts';
 import { baked, disposeMeshes, mesh, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 import { lampHalo } from './halo.ts';
+import { fading } from './roomFade.ts';
 
 const STRIP = { width: 26 };
 const STRIP_RADIANCE = 26;
@@ -19,7 +20,7 @@ export type StripLine = { x: number; y: number; minZ: number; maxZ: number };
 export function stripLines(layout: WorkspaceLayout): StripLine[] {
   const { room } = layout;
   return [-1, 1].map(side => ({
-    x: side * 880,
+    x: (room.minX + room.maxX) / 2 + side * 880,
     y: room.ceilingY - 330,
     minZ: room.minZ + 260,
     maxZ: room.maxZ - 300,
@@ -97,7 +98,7 @@ export function buildFixtures(layout: WorkspaceLayout): Fixtures {
   halo.position.y = 157;
   const deskLampBody = new THREE.Group();
   deskLampBody.add(baked(globe), halo);
-  object.add(deskLampBody, baked(floorLampBody));
+  object.add(deskLampBody, fading(floorLampBody, { sight: true }));
 
   const arrange = (next: WorkspaceLayout) => {
     const { room, floorY, rug, deskLamp, floorLamp, floorPlant } = next;
@@ -132,31 +133,39 @@ function roomLights(
 ): THREE.Group {
   const object = new THREE.Group();
   const { room, floorY } = layout;
-  const glowing = (geometry: THREE.BufferGeometry, name: string, position: readonly [number, number, number]) => {
+  const glowing = (
+    geometry: THREE.BufferGeometry,
+    name: string,
+    position: readonly [number, number, number],
+    into: THREE.Object3D = object,
+  ) => {
     const emitter = mesh(geometry, led, { name, position, castShadow: false, receiveShadow: false });
     emitter.userData[KEEP_SEPARATE] = true;
-    object.add(emitter);
+    into.add(emitter);
   };
   for (const line of stripLines(layout)) {
+    const strip = new THREE.Group();
     const length = line.maxZ - line.minZ,
       z = (line.minZ + line.maxZ) / 2;
     // One-sided like the ceiling it hangs from, so that it never lies across the rack seen from above.
-    object.add(
+    strip.add(
       mesh(new THREE.PlaneGeometry(STRIP.width + 8, length).rotateX(Math.PI / 2), housing, {
         name: 'led-housing',
         position: [line.x, line.y + 1, z],
         castShadow: false,
       }),
     );
-    glowing(new THREE.PlaneGeometry(STRIP.width, length).rotateX(Math.PI / 2), 'led-line', [line.x, line.y, z]);
+    glowing(new THREE.PlaneGeometry(STRIP.width, length).rotateX(Math.PI / 2), 'led-line', [line.x, line.y, z], strip);
     for (const end of [line.minZ + 200, line.maxZ - 200]) {
-      object.add(
+      strip.add(
         mesh(new THREE.CylinderGeometry(1.2, 1.2, room.ceilingY - line.y, 6), housing, {
           position: [line.x, (room.ceilingY + line.y) / 2, end],
           castShadow: false,
         }),
       );
     }
+    object.add(strip);
+    fading(strip, { sight: true });
   }
 
   // Behind the listener the lines fold down the wall. Upright panels mirror that wall, not the ceiling.

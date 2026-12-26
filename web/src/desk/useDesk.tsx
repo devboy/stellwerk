@@ -26,11 +26,11 @@ import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
 import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
-import { inTheWay, STUDIO_KINDS, STUDIO_NAMES, studioStanding } from './studio.ts';
-import { STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
+import { arrangement, givingWay, STUDIO_KINDS, studioStanding } from './studio.ts';
+import { STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { inSteps, obstaclesOf, outlinesOf } from './layout.ts';
+import { inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -84,11 +84,11 @@ export function useDesk(options: Options) {
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
   const studio = useMemo(() => studioStanding(standing, desk?.studio ?? []), [standing, desk?.studio]);
-  /** What can be taken in hand, and what a newcomer has to keep clear of. */
-  const handled = useMemo(() => [...standing, ...studio], [standing, studio]),
-    obstacles = useMemo(() => inTheWay(standing, studio), [standing, studio]);
-  const changes = deskChanges({ change, standing: obstacles, cables, gear, say });
-  const thingHand = useThingHand(handled, obstacles, change, say);
+  /** What can be taken in hand. */
+  const handled = useMemo(() => [...standing, ...studio], [standing, studio]);
+  const makeWay = (after: readonly Standing[]) => givingWay(studio, after);
+  const changes = deskChanges({ change, standing, makeWay, cables, gear, say });
+  const thingHand = useThingHand(handled, makeWay, change, say);
   useEffect(() => thingHand.putBack(), [rack]);
   const cable = useDeskCable({
     hand,
@@ -110,14 +110,14 @@ export function useDesk(options: Options) {
     return device ? { gear: device, values: thing!.values ?? {} } : null;
   };
   const turning = useGearTurning(deviceAt, change);
-  /** The device whose back the pointer has folded up. */
+  /** The device the pointer has come to with a cable. */
   const [pointed, setPointed] = useState<string | null>(null),
     [hovered, setHovered] = useState<string | null>(null);
   /** The desk cable whose note is being written. */
   const [noting, setNoting] = useState<string | null>(null),
     framedRack = useRef(false);
   /** There is a desk to show: something stands or is plugged beside the rack. */
-  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0 || !!desk.studio?.length);
+  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
   const chosenCable = chosen?.on === 'cable' ? cables.find(({ id }) => id === chosen.cable) : undefined;
   const chosenDevice = chosen && 'thing' in chosen ? chosen.thing : null,
@@ -169,7 +169,10 @@ export function useDesk(options: Options) {
     const next = id === atHand ? otherRack(id) : undefined;
     const taken = studio.find(item => item.thing.id === id);
     if (taken)
-      return void change([{ studio: { kind: taken.studio, off: true } }], `Took the ${taken.name} off the desk`);
+      return void change(
+        [...makeWay(standing), { studio: { kind: taken.studio, off: true } }],
+        `Took the ${taken.name} off the desk`,
+      );
     // The rack at hand leaves its desk first, and another one of that desk comes to hand.
     void changes.takeAway(id).then(done => {
       if (done && next) void openRack(next);
@@ -255,7 +258,7 @@ export function useDesk(options: Options) {
   );
   /** What of the studio is moved shows where it is aimed. */
   const furnished = useMemo(() => {
-    const kept = desk?.studio ?? NOTHING_OF_THE_STUDIO,
+    const kept = arrangement(studio, desk?.studio ?? NOTHING_OF_THE_STUDIO),
       held = studio.find(item => item.thing.id === thingHand.now?.thing.id);
     return held
       ? [...kept.filter(item => item.kind !== held.studio), { kind: held.studio, place: inSteps(thingHand.now!.place) }]
@@ -272,13 +275,7 @@ export function useDesk(options: Options) {
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
-          raised:
-            hand.hand.kind === 'cable'
-              ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null))
-              : hand.hand.kind === 'empty'
-                ? pointed
-                : null,
-          revealRaised: !pointed,
+          pointedBack: pointed,
           closeUp,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:
@@ -316,11 +313,9 @@ export function useDesk(options: Options) {
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
-    const outlines = obstacles.flatMap(outlinesOf);
-    // It is printed beside what of the studio has stepped aside, too, without standing further out for that.
-    const aside = studio.filter(item => !item.placed).flatMap(outlinesOf);
-    return plusPlace(outlines, deskUnder(outlines), aside);
-  }, [obstacles, studio]);
+    const outlines = standing.flatMap(outlinesOf);
+    return plusPlace(outlines, deskUnder(outlines));
+  }, [standing]);
   const [plusNear, setPlusNear] = useState(false);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
@@ -483,7 +478,7 @@ export function useDesk(options: Options) {
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
       askForRack(wanted = true) {
-        asked.current = wanted ? { desk, rack, standing: obstacles, known: new Set([rack, ...state.ownRacks]) } : null;
+        asked.current = wanted ? { desk, rack, standing, studio, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
       /** What of the studio was taken off and can be put back, each once. */
@@ -493,12 +488,13 @@ export function useDesk(options: Options) {
       putStudio(kind: StudioDecor) {
         openSheet(null);
         const { width, depth } = STUDIO_SIZE[kind],
-          place = freePlace({ width, depth }, false, obstaclesOf(obstacles));
+          place = freePlace({ width, depth }, false, obstaclesOf(handled));
         if (!place) return say('There is no room left on the desk');
         arrived(
-          change([{ studio: { kind, place: inSteps(place) } }], `Added the ${STUDIO_NAMES[kind]}`).then(done =>
-            done ? studioId(kind) : null,
-          ),
+          change(
+            [...makeWay(standing), { studio: { kind, place: inSteps(place) } }],
+            `Added the ${STUDIO_NAMES[kind]}`,
+          ).then(done => (done ? studioId(kind) : null)),
         );
       },
       /**
@@ -507,7 +503,7 @@ export function useDesk(options: Options) {
        */
       roomForRack(byItself: () => void): boolean {
         const size = standing.find(item => item.thing.rack === rack)?.size;
-        if (!size || freePlace(size, true, obstaclesOf(obstacles))) return true;
+        if (!size || freePlace(size, true, obstaclesOf(standing))) return true;
         notify({
           text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
           action: { label: 'Open it by itself', run: byItself },

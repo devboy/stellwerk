@@ -169,7 +169,7 @@ test('a fixed case keeps its arrangement', () => {
   assert.deepEqual([layout.desk.minX, layout.desk.minZ, layout.desk.maxZ].map(Math.round), [-1000, -223, 677]);
   assert.deepEqual(
     layout.speakers.map(({ x }) => Math.round(x * 10) / 10),
-    [-704.5, 1024.5],
+    [-700, 1020],
   );
   const stand = createCableStand(PALETTE);
   stand.arrange(cabinet, layout.desk.topY);

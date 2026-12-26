@@ -103,7 +103,7 @@ test('gear stands beside the case in two rows, and small boxes fill the gaps', (
 });
 
 test('once both sides are full, gear stands in front of the middle of the case, with room for its plugs', () => {
-  const sides = [rect(800, 550, -760, -60), rect(900, 550, 810, -60)].map(at => ({
+  const sides = [rect(900, 550, -810, -60), rect(1000, 550, 860, -60)].map(at => ({
       outline: cornersOf(at),
       tall: false,
     })),
@@ -145,16 +145,29 @@ test('one thing gets the desk it always had', () => {
   near(desk.minZ, case104.minZ - 130);
 });
 
-test('the desk grows in steps on the side that needs it, up to the largest', () => {
-  const alone = deskFor(case104, []),
-    grown = deskFor(case104, [rect(340, 184, 900)]);
-  assert.equal(grown.minX, alone.minX);
-  // 900 + 170 + 150 reaches 220 beyond 1000.
-  assert.equal(grown.maxX, 1300);
+test('the desk is as wide as what stands on it asks for, in steps, and lies centred under it', () => {
+  const device = rect(340, 184, 900),
+    desk = deskFor(case104, [device]);
+  near(desk.minX + desk.maxX, case104.minX + device.maxX);
+  assert.equal((desk.maxX - desk.minX) % 100, 0);
+  assert.ok(desk.maxX >= device.maxX + 150 && desk.minX <= case104.minX - 150);
   const far = [rect(340, 184, 3000)];
   assert.ok(!fitsDesk(case104, far));
   const most = deskFor(case104, far);
   assert.equal(most.maxX - most.minX, DESK_LIMITS.widthMm.max);
+});
+
+test('moving a thing over shifts the desk under it, beyond its room makes it wider, and back is as before', () => {
+  const at = (left: number, right: number) => deskFor(rect(400, 300, left), [rect(400, 300, right)]),
+    width = ({ minX, maxX }: Rect) => maxX - minX,
+    start = at(-600, 600),
+    shifted = at(-900, 300),
+    apart = at(-1200, 600);
+  assert.equal(width(shifted), width(start));
+  near(shifted.minX, start.minX - 300);
+  assert.ok(width(apart) > width(start));
+  near(apart.minX + apart.maxX, -600);
+  assert.deepEqual(at(-600, 600), start);
 });
 
 test('lamp and plant leave a corner that is taken, and the desk if both are', () => {
@@ -169,17 +182,16 @@ test('lamp and plant leave a corner that is taken, and the desk if both are', ()
   for (const place of [gone.lamp, gone.plant]) assert.ok(!place.onDesk && (place.x < desk.minX || place.x > desk.maxX));
 });
 
-test('speakers move out with what stands on the desk', () => {
-  const desk = deskFor(case104, []);
+test('speakers stand by the size of the desk alone', () => {
+  const desk = { minX: -1000, maxX: 1000, minZ: -223, maxZ: 677 };
   assert.deepEqual(
-    speakerPlaces(desk, [case104]).map(({ x }) => x),
-    [-700, 700],
+    speakerPlaces(desk).map(({ x }) => x),
+    [-700, 1020],
   );
-  const gear = rect(340, 184, 900),
-    grown = deskFor(case104, [gear]),
-    [left, right] = speakerPlaces(grown, [case104, gear]);
-  assert.ok(right!.x > rectAround(cornersOf(gear)).maxX);
-  assert.equal(left!.x, -700);
+  assert.deepEqual(
+    speakerPlaces({ ...desk, maxX: 1400 }).map(({ x }) => x),
+    [-700, 1420],
+  );
 });
 
 test('the cactus and the headphones are on top of nothing, and leave the desk only when it is full', () => {

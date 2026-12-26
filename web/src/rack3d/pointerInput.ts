@@ -130,10 +130,13 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     const ray = rayAt(at),
       full = hand(),
       { hover, onPlug, snap, ...pointed } = aim(at),
-      { target } = pointed;
+      { target } = pointed,
+      // A jack of the desk under the pointer is shown and taken like one of the rack.
+      device = world.desk.hover(ray),
+      over = device?.site && { instanceId: device.instanceId!, portId: device.site.id };
     // As long as letting go would only put the plug back, no jack is named.
     const counts = press.meansSomething(at);
-    if (full === 'cable') world.onHand(ray, counts ? (snap ?? jackOf(target)) : null, zoomed);
+    if (full === 'cable') world.onHand(ray, counts ? (snap ?? over ?? jackOf(target)) : null, zoomed);
     zoomed = false;
     canvas.style.cursor =
       press.phase() === 'pull'
@@ -144,7 +147,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
             ? 'pointer'
             : cursorOver(target, full);
     world.props().onPoint(pointed);
-    world.onHover(counts ? hover : null);
+    world.onHover(counts ? (device ?? hover) : null);
   };
 
   const press = createPressMachine({

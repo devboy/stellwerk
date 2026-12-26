@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "novation/bass-station-ii.right": {
+      "panel": "#202125",
+      "ink": "#eef0f2",
+      "white": "#f4f5f6",
+      "black": "#141518",
+      "blue": "#4fb9e8",
+      "hole": "#08080a",
+      "soft": "#8c9096",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [0, 50, 273, 7],
+      "fill": "$blue",
+      "color": "$blue"
+    }
+  ]
+}

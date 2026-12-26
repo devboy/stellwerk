@@ -51,10 +51,12 @@ the data sheet gives the scale. Look at drawings and photographs, never trace th
 The top is as deep as its slope is long, so measure along it. The sides take their size from the body; it is not repeated.
 
 A field lies on the `top`, `front`, `left` or `right`. `marginsMm` is `{ top, right, bottom, left }`, how far it stays from
-each edge of its side as someone looking at that sees it. `cornerMm` rounds its corners, `depthMm` is at most 10. Where a
-margin is left out, the field runs out over that edge: a panel between two cheeks that stand 7 mm higher is
-`{ "side": "top", "marginsMm": { "left": 27, "right": 27 }, "depthMm": 7 }`. Such a one has no `cornerMm` and is the only
-field of its device. What stands in a field stands on its floor; everything on the side is measured as if it were flat.
+each edge of its side as someone looking at that sees it; `depthMm` may be all but the floor of the case. Where a margin is
+left out, the field runs out over that edge: a panel between two cheeks that stand 7 mm higher is
+`{ "side": "top", "marginsMm": { "left": 27, "right": 27 }, "depthMm": 7 }`, a key well across the front
+`{ "side": "top", "marginsMm": { "top": 167 }, "depthMm": 19 }`. A side may have several fields that do not meet.
+`cornerMm` rounds the corners, where no field of the device runs out over an edge. What stands in a field stands on its
+floor; everything on the side is measured as if it were flat.
 
 `ports` and `controls` are those of a module; [Drawing a faceplate](faceplates.md) lists their fields. An id is used once
 on the whole device, for a cable and a setting name it without its side. Only what a patch cable, a MIDI cable or a USB

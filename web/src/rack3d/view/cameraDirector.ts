@@ -90,8 +90,8 @@ export type CameraDirector = {
   unreveal(): void;
   /** Goes where it was sent, without framing anything. */
   land(pose: CameraPose): void;
-  /** The device whose back stands up for the jacks the camera was sent to, or null. */
-  backShown(): string | null;
+  /** The jacks the camera was last sent to, until it is sent somewhere else. */
+  shownJacks(): readonly Endpoint[];
   /** Where it is going, or where it is. */
   destination(): CameraPose;
   flying(): boolean;
@@ -147,7 +147,7 @@ export function createCameraDirector({
   } | null = null;
   /** What somebody asked to see while the rack was folding. */
   let postponed: CameraRequest | null = null;
-  let standsUp: string | null = null;
+  let shown: readonly Endpoint[] = [];
   /** Where the camera was before it drew back to show something on the desk. */
   let unrevealed: { pose: CameraPose; framing: Framing | null } | null = null;
   /** The module in focus as it was framed, in the frame of its rack. */
@@ -358,8 +358,8 @@ export function createCameraDirector({
 
   const frame = (next: Framing, animated = props().animations) => {
     framing = next;
-    // It stays up while the user looks around, until the camera is sent somewhere else.
-    standsUp = next.kind === 'jacks' ? (next.jacks.map(deviceBehind).find(Boolean)?.id ?? null) : null;
+    // They hold while the user looks around.
+    shown = next.kind === 'jacks' ? next.jacks : [];
     unrevealed = null;
     if (!loaded()) return;
     sync();
@@ -458,7 +458,7 @@ export function createCameraDirector({
   return {
     frame,
     request,
-    backShown: () => standsUp,
+    shownJacks: () => shown,
     refit() {
       free = uncovered();
       if (framing) frame(framing, false);

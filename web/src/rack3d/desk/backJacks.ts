@@ -44,9 +44,9 @@ export function backJacks(
   }));
 }
 
-/** The jack under this point of the flap. */
-export function jackAt(jacks: readonly BackJack[], x: number, y: number): BackJack | null {
+/** The jack nearest to this point of the flap, if within its own size or the pointer's slop. */
+export function jackAt(jacks: readonly BackJack[], x: number, y: number, slopMm = 0): BackJack | null {
   const away = (jack: BackJack) => Math.hypot(jack.x - x, jack.y - y);
-  const near = jacks.filter(jack => away(jack) <= Math.max(jack.radius, LEAST_RADIUS_MM) + SLACK_MM);
+  const near = jacks.filter(jack => away(jack) <= Math.max(Math.max(jack.radius, LEAST_RADIUS_MM) + SLACK_MM, slopMm));
   return near.sort((a, b) => away(a) - away(b))[0] ?? null;
 }
