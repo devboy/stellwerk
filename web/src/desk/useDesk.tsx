@@ -95,7 +95,7 @@ export function useDesk(options: Options) {
     return device ? { gear: device, values: thing!.values ?? {} } : null;
   };
   const turning = useGearTurning(deviceAt, change);
-  /** What is pointed at, as far as a back folds up for it. */
+  /** The device whose back the pointer has folded up. */
   const [pointed, setPointed] = useState<string | null>(null);
   /** The desk cable whose note is being written. */
   const [noting, setNoting] = useState<string | null>(null),
@@ -201,7 +201,13 @@ export function useDesk(options: Options) {
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
-          raised: hand.hand.kind === 'cable' ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null)) : null,
+          raised:
+            hand.hand.kind === 'cable'
+              ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null))
+              : hand.hand.kind === 'empty'
+                ? pointed
+                : null,
+          revealRaised: !pointed,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:
             hand.hand.kind === 'cable'
@@ -209,7 +215,7 @@ export function useDesk(options: Options) {
               : null,
           invites: cable.invites,
           onDeskClick: click,
-          onDeskPoint: target => setPointed(target && 'thing' in target ? target.thing : null),
+          onRaiseBack: setPointed,
           deskTurnOf(target) {
             // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
             if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;

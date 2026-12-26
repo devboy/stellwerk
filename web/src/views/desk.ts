@@ -63,8 +63,10 @@ export type DeskState = {
   selectedCable: string | null;
   /** The jack or control chosen on gear. */
   chosen: { thing: string; on: 'jack' | 'control'; id: string } | null;
-  /** The one device whose back is folded up: the one pointed at or chosen while a cable is in the hand. */
+  /** The one device whose back is folded up. */
   raised: string | null;
+  /** It was folded up by keys, so the camera has to see to it that it is in the picture. */
+  revealRaised: boolean;
   inHand: ThingInHand | null;
   cableInHand: DeskCableInHand | null;
   /** Whether the cable in hand could well go into this jack, so that it is ringed. */
@@ -74,7 +76,8 @@ export type DeskState = {
 export type DeskActions = {
   /** A click, told apart from a drag as on the rack. With a thing in hand, any click puts it down. */
   onDeskClick(target: DeskTarget, shift: boolean): void;
-  onDeskPoint(target: DeskTarget | null): void;
+  /** The back of this device is to fold up, as the pointer asks, or none. */
+  onRaiseBack(thing: string | null): void;
   /** A drag on this would turn it, or null. */
   deskTurnOf(target: DeskTarget): Turn | null;
   /** A plug of a cable between things is dragged out, whether that cable was chosen before or not. */
