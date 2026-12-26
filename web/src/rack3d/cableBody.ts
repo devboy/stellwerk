@@ -108,7 +108,9 @@ export function plugTail(
   if (normal.lengthSq() > 1e-12) into.normal.copy(normal).normalize();
   else into.normal.copy(axisY);
   into.position.copy(position).addScaledVector(into.normal, height - PLUG_INSERTION + lift);
+  into.rise = undefined;
   if (exit && !kind) {
+    into.rise = into.normal.clone();
     into.position.addScaledVector(exit, out);
     into.normal.copy(exit);
   }

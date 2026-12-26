@@ -11,6 +11,8 @@ export type CableAnchor = {
   normal: THREE.Vector3;
   exit?: THREE.Vector3;
   onPlug?: boolean;
+  /** Of a plug's tail that leaves sideways: the way out of the panel, towards which its cable rises later. */
+  rise?: THREE.Vector3;
   /** What the jack takes, as a port says it; a 3.5 mm jack says nothing. */
   socket?: Port['socket'];
 };
@@ -43,6 +45,20 @@ function archBetween(start: CableAnchor, end: CableAnchor, span: number, rise: n
   ).getSpacedPoints(POINTS - 1);
 }
 
+/** How far a cable that leaves a plug sideways stays flat, in the direction of its relief. */
+export const FLAT_MM = 20;
+
+/** Where a tail that leaves sideways begins to rise, and the flat way there. */
+function flatStart(tail: CableAnchor) {
+  if (!tail.rise) return { flat: [], from: tail };
+  const at = (out: number) => tail.position.clone().addScaledVector(tail.normal, out);
+  return {
+    flat: [tail.position, at(FLAT_MM / 2)],
+    // It goes on the way it came, so that nothing kinks, and its weight bends it from there.
+    from: { position: at(FLAT_MM), normal: tail.normal, rise: tail.rise },
+  };
+}
+
 /**
  * Hangs a cable between two plug tails. The jacket leaves each plug along its axis, sags under its own weight and
  * comes to rest on whatever obstacle it meets. `looseness` is how much longer than usual it is, as a part of the way
@@ -55,13 +71,26 @@ export function routeCable(
   obstacles: readonly Obstacle[],
   looseness = 0,
 ): THREE.Vector3[] {
+  const first = flatStart(start),
+    last = flatStart(end);
+  return [...first.flat, ...hang(first.from, last.from, routeIndex, obstacles, looseness), ...last.flat.reverse()];
+}
+
+function hang(
+  start: CableAnchor,
+  end: CableAnchor,
+  routeIndex: number,
+  obstacles: readonly Obstacle[],
+  looseness: number,
+): THREE.Vector3[] {
   const span = start.position.distanceTo(end.position);
   const clearance = CABLE_CLEARANCE + (routeIndex % STACKING.layers) * STACKING.step;
   const slack = 20 + Math.min(60, span * 0.1) + (routeIndex % 5) * 6 + span * looseness;
-  if (span < ARCH_SPAN) return archBetween(start, end, span, clearance);
+  // A short cable arches from jack to jack; one that left sideways would loop over the knobs, so it sags instead.
+  if (span < ARCH_SPAN && !start.rise && !end.rise) return archBetween(start, end, span, clearance);
   const length = span + slack;
   const segment = length / (POINTS - 1);
-  const handle = Math.max(14, Math.min(130, span * 0.36 + 18));
+  const handle = start.rise || end.rise ? 14 : Math.max(14, Math.min(130, span * 0.36 + 18));
   const curve = new THREE.CubicBezierCurve3(
     start.position,
     start.position.clone().addScaledVector(start.normal, handle),
