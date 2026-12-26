@@ -79,11 +79,27 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       if (!key) return;
       join(key, rack, found?.desk.things.map(thing => thing.rack) ?? []);
       await (await hub.open(key))?.follow();
-      tell();
+      await gather();
     } catch (cause) {
       page.set({ error: cause instanceof Error ? cause.message : String(cause) });
     }
   }
+  /** Opens every rack that stands on the desk of the rack at hand, so that it is shown as it is and changes with it. */
+  async function gather() {
+    const key = onDesk.get(rackAtHand()),
+      racks = deskDocument()?.state().desk.things.flatMap(thing => thing.rack ?? []) ?? [];
+    if (key) {
+      join(key, rackAtHand(), racks);
+      // One that is gone is left out; its thing stays on the desk, in case it comes back.
+      await Promise.all(racks.map(rack => hub.open(rack)));
+    }
+    tell();
+  }
+  const gathered = async (made: Promise<boolean>) => {
+    const done = await made;
+    if (done) await gather();
+    return done;
+  };
   /**
    * The desk of the rack at hand, which comes into being here if it has none, with what has to be done first so that the
    * rack stands on it.
@@ -122,6 +138,20 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
             : { ...change, in: (document as Session).name() };
     }
     return latest;
+  }
+
+  let others: ReadonlyMap<string, Project> = new Map();
+  /** The other racks of the desk as they are now; the same map as long as none of them changed. */
+  function beside(): ReadonlyMap<string, Project> {
+    const next = new Map(
+      (deskDocument()?.state().desk.things ?? []).flatMap(({ rack }): [string, Project][] => {
+        const held = rack && rack !== rackAtHand() ? (hub.document(rack) as Session | null) : null,
+          project = held?.state().snapshot?.project;
+        return project ? [[rack!, project]] : [];
+      }),
+    );
+    if (next.size !== others.size || [...next].some(([rack, project]) => others.get(rack) !== project)) others = next;
+    return others;
   }
 
   let shown: {
@@ -178,14 +208,17 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches)),
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
+    others: beside,
     /** One change of the desk, which is one undo. */
     async changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
       const desk = await ensureDesk();
       return (
         desk !== null &&
-        hub.together([
-          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-        ])
+        gathered(
+          hub.together([
+            { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+          ]),
+        )
       );
     },
     /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
@@ -210,8 +243,8 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });
     },
-    undo: () => hub.step('undo'),
-    redo: () => hub.step('redo'),
+    undo: () => gathered(hub.step('undo')),
+    redo: () => gathered(hub.step('redo')),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),
     dismissLastChange: () => hub.beside().forEach(document => document.dismissLastChange()),

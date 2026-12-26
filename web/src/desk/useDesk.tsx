@@ -63,7 +63,7 @@ export function useDesk(options: Options) {
 
   const { chosen, choose } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
-  const state = useDeskState(desk, rack, project, rackName, choosing, sheet === DESK_CHOICE);
+  const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
   const changes = deskChanges({ change, standing, cables, gear, say });

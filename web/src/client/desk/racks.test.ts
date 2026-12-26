@@ -297,8 +297,10 @@ test('with a second rack on the desk, undo goes back in the order things were do
   const names = (racks: ReturnType<typeof open>) => [racks.name('rack'), racks.name('b')];
   await first.racks.undo();
   assert.deepEqual(names(first), ['a1', 'b1']);
+  assert.equal(first.racks.others().get('b')?.name, 'b1', 'shown as it is, from the other rack');
   await first.racks.undo();
   assert.deepEqual(names(first), ['a1', 'b 0'], 'the step of the other rack, without going there');
+  assert.equal(first.racks.others().get('b')?.name, 'b 0');
   assert.equal(first.racks.state().lastChange?.in, 'b');
 
   const again = open(desks, stored, kept);
