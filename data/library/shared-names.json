@@ -1,0 +1,172 @@
+[
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Mult", "Multiple"],
+    "modules": ["2hp/mult", "after-later-audio/mult", "intellijel/mult", "make-noise/mult", "mosaic/multiple", "pittsburgh-modular/multiple", "plum-audio/mult", "pulp-logic/mult"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Buffered Mult", "Buff Mult"],
+    "modules": ["4ms-company/buffered-multiple", "intellijel/buff-mult", "mosaic/buffered-signal-multiplier", "plum-audio/mult", "pulp-logic/bmult", "wmd/buffered-mult"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Passive Mult"],
+    "modules": ["pulp-logic/mult", "synthrotek/passive-mult"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["1U Mult"],
+    "modules": ["after-later-audio/mult-1u", "plum-audio/mult"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["ADSR"],
+    "modules": ["2hp/adsr", "mosaic/adsr", "pittsburgh-modular/adsr"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Dual ADSR"],
+    "modules": ["doepfer/a-140-2", "intellijel/dual-adsr"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["LFO"],
+    "modules": ["2hp/lfo", "mosaic/low-freq-osc"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Delay"],
+    "modules": ["2hp/delay", "mosaic/variable-delay"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Spring Reverb"],
+    "modules": ["befaco/spring-reverb", "doepfer/a-199", "pulp-logic/spring-reverberation"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Mixer"],
+    "modules": ["befaco/mixer", "mosaic/four-channel-mixer", "pittsburgh-modular/mixer"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Mix"],
+    "modules": ["2hp/mix", "manhattan-analog/mix", "plum-audio/mix"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["DVCA"],
+    "modules": ["after-later-audio/dvca-1u", "doepfer/a-132-3"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Dual VCA 1U"],
+    "modules": ["after-later-audio/dvca-1u", "intellijel/dual-vca-1u"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["SVF"],
+    "modules": ["intellijel/svf-1u", "mosaic/state-variable-filter"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Slew", "Slew black"],
+    "modules": ["plum-audio/slew", "pulp-logic/slew"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Noise"],
+    "modules": ["crey-emporium/noise", "plum-audio/noise"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Steps"],
+    "modules": ["after-later-audio/steps-1u", "behringer/steps"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Line In"],
+    "modules": ["intellijel/line-in-1u", "mosaic/line-in"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Line Out"],
+    "modules": ["intellijel/line-out-1u", "mosaic/line-out"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["Outs"],
+    "modules": ["intellijel/outs", "pittsburgh-modular/outs"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["USB Power"],
+    "modules": ["intellijel/usb-power-1u", "pulp-logic/usb-power-breakout"]
+  },
+  {
+    "why": "a plain word for what the module is",
+    "names": ["X Fade"],
+    "modules": ["intellijel/xfade-1u", "pulp-logic/x-fade"]
+  },
+  {
+    "why": "the short name of the part both are built on, a force sensing resistor",
+    "names": ["FSR"],
+    "modules": ["intellijel/fsr-1u", "pulp-logic/fsr"]
+  },
+  {
+    "why": "two makers' compact versions of Mutable Instruments Plaits",
+    "names": ["Beehive"],
+    "modules": ["after-later-audio/beehive", "michigan-synth-works/beehive"]
+  },
+  {
+    "why": "builds of Mutable Instruments Plaits",
+    "names": ["Knit", "Knit (uPlaits)"],
+    "modules": ["after-later-audio/knit", "antumbra/knit"]
+  },
+  {
+    "why": "builds of Mutable Instruments Rings",
+    "names": ["nRings", "NanoRings"],
+    "modules": ["after-later-audio/nrings", "calsynth/nanorings"]
+  },
+  {
+    "why": "builds of the open Ornament and Crime design",
+    "names": ["uO_C", "micro Ornament & Crime", "Ornament and Crime"],
+    "modules": ["after-later-audio/uo-c", "calsynth/uo-c", "sylph-modular/uo-c"]
+  },
+  {
+    "why": "builds of the open Ornament and Crime design in 1U",
+    "names": ["Ornament and Crime 1U"],
+    "modules": ["after-later-audio/uo-c-1u", "plum-audio/1uo-c-4robots"]
+  },
+  {
+    "why": "Intellijel's 1U Zeroscope is made with vpme.de, which has its own in 3U",
+    "names": ["Zeroscope"],
+    "modules": ["intellijel/zeroscope-1u", "vpme-de/zeroscope"]
+  },
+  {
+    "why": "one module in both 1U formats",
+    "names": ["1U Sloth Chaos", "Sloth Chaos 1U"],
+    "modules": ["nonlinearcircuits/sloth-chaos-1u", "nonlinearcircuits/sloth-chaos-1u-pulp-logic"]
+  },
+  {
+    "why": "one module in both 1U formats",
+    "names": ["6equencer 1U"],
+    "modules": ["tubbutec/6equencer-1u", "tubbutec/6equencer-1u-pulp-logic"]
+  },
+  {
+    "why": "one circuit on two front panels",
+    "names": ["Mikrophonie v3"],
+    "modules": ["music-thing-modular/mikrophonie", "music-thing-modular/mikrophonie-bottom"]
+  },
+  {
+    "why": "one design in 3U and 1U",
+    "names": ["Mutes mk2"],
+    "modules": ["divkid/mutes", "divkid/mutes-1u"]
+  },
+  {
+    "why": "the original and the later René",
+    "names": ["Rene"],
+    "modules": ["make-noise/rene", "make-noise/rene-classic"]
+  }
+]
