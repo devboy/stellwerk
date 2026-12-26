@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Small stereo mixer for audio signals that can be chained with further units, useful for summing several voices or an effect return.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 15,
     "minus12Ma": 16,

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Two sample and hold circuits that capture an input voltage on each trigger, switchable to track and hold, with LEDs showing output polarity.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 20,

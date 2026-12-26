@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Two voltage-controlled crossfaders for audio or CV, usable as VCAs, panner or stereo dry/wet control, with CV attenuverters and optional input boost.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 55,
     "minus12Ma": 55,

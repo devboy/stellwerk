@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Digital wavetable oscillator with 1V/octave tracking, voltage controlled wave scanning and bank selection, a bitcrusher, a suboscillator output and an integrated VCA.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 48,
     "minus12Ma": 12,

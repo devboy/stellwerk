@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Analog drum machine voices for kick, snare, clap, two hi-hats and a ride, with single outputs, a mix and accent.",
+  "does": [
+    "drum"
+  ],
   "power": {
     "plus12Ma": 85,
     "minus12Ma": 45,

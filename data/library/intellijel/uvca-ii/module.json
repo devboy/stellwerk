@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Two voltage-controlled amplifiers for audio or CV, where the first output can feed into the second to act as a small mixer.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 36,
     "minus12Ma": 35,

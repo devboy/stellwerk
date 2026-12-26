@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Digital percussion voice based on Erica Synths PERKONS HD-01, offering selectable synthesis algorithms and samples, an analogue multimode filter, overdrive, presets and tunable CV inputs.",
+  "does": [
+    "drum"
+  ],
   "power": {
     "plus12Ma": 59,
     "minus12Ma": 30,

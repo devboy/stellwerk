@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 36,
   "description": "Four-channel performance mixer and effects processor with compressor, filters, saturation, delay, reverb, looper and LFOs; works on the desktop or in a rack.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 900,
     "minus12Ma": 0,

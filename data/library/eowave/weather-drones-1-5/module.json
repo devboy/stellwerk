@@ -8,6 +8,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 38,
   "description": "Drone synth voice with eight digital triangle oscillators, wavefolder, analog low-pass filter, VCA, LFO, noise, sample and hold, slew and attack-decay envelope.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 100,
     "minus12Ma": 10,

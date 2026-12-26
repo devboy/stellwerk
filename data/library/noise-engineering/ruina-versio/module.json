@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 38.1,
   "description": "Stereo distortion effect combining wavefolding, octave effects, phase shifting, multiband saturation and notch filtering under voltage control.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 125,
     "minus12Ma": 10,

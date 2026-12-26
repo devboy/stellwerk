@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Four voltage-controlled slew limiters that smooth pitch or control voltages, giving polyphonic portamento or glide with LEDs showing the slew time.",
+  "does": [
+    "utility"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 40,

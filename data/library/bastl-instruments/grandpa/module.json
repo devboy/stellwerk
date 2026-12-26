@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Two-voice granular sampler that plays WAV files from microSD, with gate triggering and CV control of grains. Needs +5 V. Discontinued.",
+  "does": [
+    "source",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 10,
     "minus12Ma": 10

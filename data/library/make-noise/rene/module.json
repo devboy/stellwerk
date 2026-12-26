@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Three-channel touch-plate sequencer that walks a grid of steps in two and three dimensions, giving quantized pitch voltages and gates with stored states.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 235,
     "minus12Ma": 0,

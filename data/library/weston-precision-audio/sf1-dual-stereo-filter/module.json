@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Two voltage controlled filters, usable separately or linked as a stereo filter, with several response types and a CV panner or crossfader.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 135,
     "minus12Ma": 135,

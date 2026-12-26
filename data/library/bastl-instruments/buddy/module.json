@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Four-channel stereo mixer with preamps that bring external instruments and line signals up to modular level.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
   "power": {
     "plus12Ma": 27,
     "minus12Ma": 27,

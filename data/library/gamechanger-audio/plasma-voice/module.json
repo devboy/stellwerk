@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Synth voice whose sound comes from high-voltage sparks in a tube, driven by digital engines, with envelope, filter, CV, trigger and MIDI control.",
+  "does": [
+    "source",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 220,
     "minus12Ma": 35,

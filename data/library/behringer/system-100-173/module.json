@@ -8,6 +8,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 28,
   "description": "Four voltage-controlled gates that switch buffered signals on and off by normal or inverted gate inputs, together with passive multiples for splitting signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 40,

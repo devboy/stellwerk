@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Small CV source that works as a stepped sequence, random voltage generator or LFO, the number of steps follows CV, and it sends a trigger when each cycle ends.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 44,
     "minus12Ma": 10,

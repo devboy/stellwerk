@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Stereo delay with several time ranges, clock sync, feedback colouring and hold, covering flanging, chorus, echo, looping and reverb-like smearing.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 100,
     "minus12Ma": 10,

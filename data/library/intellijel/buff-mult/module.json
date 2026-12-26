@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 39,
   "description": "Two buffered multiples, each copying one signal to three outputs without pitch voltage loss; the first input also feeds the second when unpatched.",
+  "does": [
+    "utility"
+  ],
   "power": {
     "plus12Ma": 4,
     "minus12Ma": 17,

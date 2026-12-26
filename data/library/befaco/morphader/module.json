@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Voltage-controlled crossfader for four pairs of audio or CV signals, with a master fader, lag, per-channel linear or equal-power response and a normalled mix output.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 50,

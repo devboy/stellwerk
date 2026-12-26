@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Narrow stereo output module that brings modular level signals down for mixers or headphones at the end of a patch.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 7,

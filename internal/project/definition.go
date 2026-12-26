@@ -16,7 +16,7 @@ func ValidateDefinition(d Definition) error {
 	if !finite(d.HP) || d.HP <= 0 || d.HP > MaxRowHP || !finite(d.PanelHeightMM) || d.PanelHeightMM <= 0 || d.PanelHeightMM > 1000 || !finite(d.DepthMM) || d.DepthMM < 0 || d.DepthMM > 1000 {
 		return fmt.Errorf("definition %s has invalid dimensions", d.ID)
 	}
-	for _, check := range []func(Definition) error{validPorts, validControls, validBindings, validFaces, validPower, validProvenance} {
+	for _, check := range []func(Definition) error{validPorts, validControls, validBindings, validKinds, validFaces, validPower, validProvenance} {
 		if err := check(d); err != nil {
 			return err
 		}
@@ -110,6 +110,18 @@ func validBindings(d Definition) error {
 		}
 		if actuator.PhysicalBinding != nil || modifier.PhysicalBinding != nil {
 			return fmt.Errorf("physical binding on control %s must reference unbound controls", x.ID)
+		}
+	}
+	return nil
+}
+
+func validKinds(d Definition) error {
+	if len(d.Does) > MaxModuleKinds {
+		return fmt.Errorf("definition %s does more than %d things", d.ID, MaxModuleKinds)
+	}
+	for i, kind := range d.Does {
+		if !slices.Contains(kind.Values(), kind) || slices.Contains(d.Does[:i], kind) {
+			return fmt.Errorf("definition %s has invalid or repeated kind %q", d.ID, kind)
 		}
 	}
 	return nil

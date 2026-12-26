@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Additive analog oscillator offering the first eight harmonics as separate sine outputs, blended by sliders, CV, scanning and spectral tilt, plus basic waveforms.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 120,
     "minus12Ma": 90,

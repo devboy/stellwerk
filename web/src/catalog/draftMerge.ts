@@ -2,6 +2,7 @@ import type { Control, Definition, Port } from '../generated/contracts';
 
 export type CatalogDraft = Pick<Definition, 'manufacturer' | 'model' | 'variant' | 'hp' | 'panelHeightMm'> & {
   annotationStatus: string;
+  does?: Definition['does'];
   depthMm: number | '';
   passive: boolean;
   power?: Definition['power'];
@@ -21,6 +22,7 @@ export const toCatalogDraft = (definition: Definition): CatalogDraft => ({
   manufacturer: definition.manufacturer,
   model: definition.model,
   variant: definition.variant,
+  does: definition.does,
   hp: definition.hp,
   panelHeightMm: definition.panelHeightMm,
   depthMm: definition.depthMm ?? '',
@@ -44,6 +46,7 @@ const fields: (keyof CatalogDraft)[] = [
   'manufacturer',
   'model',
   'variant',
+  'does',
   'hp',
   'panelHeightMm',
   'depthMm',

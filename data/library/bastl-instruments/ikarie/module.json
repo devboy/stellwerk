@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Resonant filter working in stereo or as two peaks, with a built-in envelope follower and VCA, suited to feedback patching. Made with Casper.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 100,
     "minus12Ma": 95,

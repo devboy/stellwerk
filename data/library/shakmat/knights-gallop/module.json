@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Trigger sequencer with two outputs for Euclidean and related rhythms, with length and density CV, shifting, randomness and step recording.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 22,
     "minus12Ma": 0,

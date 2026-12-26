@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Stereo digital synth voice with sixteen-oscillator FM or additive synthesis, joystick vector morphing, wavefolding, envelopes, LFOs, MIDI input and polyphonic modes.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 5,

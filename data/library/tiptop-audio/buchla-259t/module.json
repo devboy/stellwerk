@@ -8,6 +8,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Complex oscillator after Buchla: principal and modulation VCOs with waveshaping for timbre and harmonics, a modulation bus and automatic tuning.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 260,
     "minus12Ma": 105,

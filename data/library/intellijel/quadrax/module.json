@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 38,
   "description": "Four function generators usable as envelope, LFO or burst generator, linkable to each other, with a matrix that routes incoming CV to their parameters.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 106,
     "minus12Ma": 9,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "State variable filter with voltage-controlled cutoff, offering several filter responses and resonance up to self-oscillation.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 30,
     "minus12Ma": 30,

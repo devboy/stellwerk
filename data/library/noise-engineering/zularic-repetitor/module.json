@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Rhythm generator with four gate outputs, based on African and other traditional patterns; three parts can be shifted against the main one by CV.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 5,
