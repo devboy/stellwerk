@@ -29,20 +29,23 @@ export function usePlanning(workbench: Workbench): Feature {
   startImport.current = imported.start;
   useStandInUpgrades(workbench, planner);
   const unlock = useRef(() => {}),
-    isLocked = planner?.locked ?? false,
-    openName = planner?.open.name,
+    held = planner?.heldRack?.rack,
+    heldName = planner?.heldRack?.name,
+    isOpen = planner?.locked ?? false,
     allowsWhileLocked = planner?.allowsWhileLocked;
   unlock.current = () => void planner?.setLocked(false);
   const locked = useMemo(
     () =>
-      isLocked && allowsWhileLocked
+      held && allowsWhileLocked
         ? {
-            text: `The modules of ${openName} are locked in place`,
+            rack: held,
+            text: `The modules of ${heldName} are locked in place`,
             allows: allowsWhileLocked,
-            action: { label: 'Unlock', run: () => unlock.current() },
+            // Only the open rack can be unlocked from here.
+            action: isOpen ? { label: 'Unlock', run: () => unlock.current() } : undefined,
           }
         : null,
-    [isLocked, openName, allowsWhileLocked],
+    [held, heldName, isOpen, allowsWhileLocked],
   );
   const lookAtChange = useRef(() => {});
   lookAtChange.current = compare.compareOutside;

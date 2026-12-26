@@ -132,7 +132,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         project: saved,
         change,
         canChange,
-        modulesLocked: !!locked,
+        modulesLocked: !!refuseLocked,
         history: { past: store.past, future: store.future },
         shown,
         reshape: showing.reshape,
