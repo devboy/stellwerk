@@ -1,0 +1,158 @@
+{
+  "id": "plum-audio/mix",
+  "manufacturer": "Plum Audio",
+  "model": "MIX",
+  "aliases": [
+    "MIX (Black Panel)",
+    "MIX (Silver Panel)"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Two three-input mixers for audio or CV that act as one five-input mixer when the first is left unpatched. Jumpers on the back set each half to unity-gain adding, for pitch voltages, or to averaging, against clipping.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/mix",
+    "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 8 mA, -12 V 8 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.9,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 17.6,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 33.1,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "in5",
+      "label": "In 5",
+      "xMm": 45.0,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 6.1,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 18.0,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "in6",
+      "label": "In 6",
+      "xMm": 33.2,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 44.9,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/mix",
+      "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 8 mA, -12 V 8 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 2.9
+    },
+    {
+      "x": 45.4,
+      "y": 2.9
+    },
+    {
+      "x": 5.0,
+      "y": 36.9
+    },
+    {
+      "x": 45.4,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

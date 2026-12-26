@@ -25,7 +25,10 @@ type Gear struct {
 	Top  GearFace            `json:"top"`
 	Back GearFace            `json:"back"`
 	// Front is there if the front edge carries something, such as a headphone socket.
-	Front   *GearFace        `json:"front,omitempty"`
+	Front *GearFace `json:"front,omitempty"`
+	// Left and Right are those of someone in front of it, there if a side wall carries something.
+	Left    *GearFace        `json:"left,omitempty"`
+	Right   *GearFace        `json:"right,omitempty"`
 	Sources []project.Source `json:"sources"`
 }
 
@@ -79,7 +82,8 @@ func (r GearRecess) fits(b GearBody) bool {
 }
 
 // GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
-// top and the front from the front, the back from behind.
+// top and the front from the front, the back from behind, a side wall from beside. Where the top slopes down, a side wall
+// is measured from the height of the back.
 type GearFace struct {
 	Finish     string              `json:"finish"`
 	Ports      []project.Port      `json:"ports"`
@@ -95,29 +99,35 @@ const (
 	Top   Side = "top"
 	Back  Side = "back"
 	Front Side = "front"
+	Left  Side = "left"
+	Right Side = "right"
 )
+
+// on gives what a side carries, or nil.
+func (g Gear) on(side Side) *GearFace {
+	return map[Side]*GearFace{Top: &g.Top, Back: &g.Back, Front: g.Front, Left: g.Left, Right: g.Right}[side]
+}
 
 // Sides are those the device has something on.
 func (g Gear) Sides() []Side {
-	if g.Front == nil {
-		return []Side{Top, Back}
-	}
-	return []Side{Top, Back, Front}
+	return slices.DeleteFunc([]Side{Top, Back, Front, Left, Right}, func(side Side) bool { return g.on(side) == nil })
 }
 
 // Face is a side as the panel of a module, which is how everything that knows panels takes it.
 func (g Gear) Face(side Side) project.Definition {
-	face, height := g.Back, g.Body.HeightMM
+	face, width, height := *g.on(side), g.Body.WidthMM, g.Body.HeightMM
 	switch side {
 	case Top:
-		face, height = g.Top, g.Body.topMM()
+		height = g.Body.topMM()
 	case Front:
-		face, height = *g.Front, g.Body.frontMM()
+		height = g.Body.frontMM()
+	case Left, Right:
+		width = g.Body.DepthMM
 	}
 	screens, screws := face.Screens, []project.PointMm{}
 	return project.Definition{
 		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
-		HP: g.Body.WidthMM / project.HPMillimetres, PanelHeightMM: height,
+		HP: width / project.HPMillimetres, PanelHeightMM: height,
 		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads,
 		Screws: &screws, Sources: g.Sources,
 	}

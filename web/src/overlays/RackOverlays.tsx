@@ -84,7 +84,9 @@ export function RackOverlays(props: Props) {
         case 'deskMenu':
           // A thing is what its menu is about, so that stands beside it; a cable only wants its jacks free.
           return [
-            places.thing ? { key, size, as: 'label', box: places.thing } : { key, size, as: 'menu', box: places.cable },
+            places.thing
+              ? { key, size, as: 'label', box: places.thing }
+              : { key, size, as: 'menu', box: places.cable, jacks: places.jacks },
           ];
         case 'from':
         case 'to':
@@ -106,7 +108,7 @@ export function RackOverlays(props: Props) {
           ];
       }
     });
-    const menuElement = elements.current.get('menu'),
+    const menuElement = elements.current.get('menu') ?? elements.current.get('deskMenu'),
       covering = menuElement ? [...(obstacles ?? []), ...noticeBox(menuElement)] : obstacles;
     for (const [key, at] of arrangement(floating, view, covering)) {
       const { style } = elements.current.get(key as Slot)!;

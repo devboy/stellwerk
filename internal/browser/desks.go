@@ -37,3 +37,8 @@ func (s deskShelf) Read(id string) (desk.Kept, error) {
 }
 
 func (s deskShelf) Write(kept desk.Kept) error { return s.write(deskRecords+kept.Desk.ID, kept) }
+
+func (s deskShelf) Remove(id string) error {
+	s.remove(deskRecords + id)
+	return nil
+}

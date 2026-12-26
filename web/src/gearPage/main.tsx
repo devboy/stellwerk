@@ -17,8 +17,14 @@ const DEVICES = Object.values(
   import.meta.glob<Gear>('../../../data/gear/*/*/gear.json', { eager: true, import: 'default' }),
 );
 
-/** Around a device of this size. The last one looks at the jacks from where a hand plugs them in. */
-const viewsOf = ({ size: { widthMm: w, heightMm: h, depthMm: d }, body, back }: Gear): Record<string, View> => {
+/** Around a device of this size, `jacks` from where a hand plugs them in, and each side wall that carries something. */
+const viewsOf = ({
+  size: { widthMm: w, heightMm: h, depthMm: d },
+  body,
+  back,
+  left,
+  right,
+}: Gear): Record<string, View> => {
   const jacks = back.ports.map(({ xMm }) => body.widthMm / 2 - xMm),
     x = jacks.length ? jacks.reduce((sum, at) => sum + at) / jacks.length : 0;
   return {
@@ -29,6 +35,8 @@ const viewsOf = ({ size: { widthMm: w, heightMm: h, depthMm: d }, body, back }: 
     behind: { from: [w * 0.3, w * 0.5, -w * 1.45], at: [0, h * 0.4, 0], light: [900, 1500, -1300] },
     jacks: { from: [x + 40, h + 110, -d / 2 - 190], at: [x, h * 0.45, -d / 2], light: [900, 1500, -1300] },
     keys: { from: [-20, 190, d / 2 + 150], at: [10, h * 0.7, d * 0.12] },
+    ...(left && { left: { from: [-w / 2 - d * 1.4, h + 90, d * 0.35], at: [-w / 2, h * 0.4, 0] } }),
+    ...(right && { right: { from: [w / 2 + d * 1.4, h + 90, d * 0.35], at: [w / 2, h * 0.4, 0] } }),
   };
 };
 
@@ -58,7 +66,7 @@ function Page() {
           </button>
         ))}
         {Object.keys(views).map(view => (
-          <button key={view} aria-pressed={view === name} onClick={() => setName(view)}>
+          <button key={view} data-view={view} aria-pressed={view === name} onClick={() => setName(view)}>
             {view}
           </button>
         ))}

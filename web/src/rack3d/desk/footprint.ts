@@ -67,6 +67,8 @@ export function createFootprint() {
       object.rotation.y = yawOf(place.turn);
       uniforms.size.value.set(footprint.width, footprint.depth);
       uniforms.color.value.set(fits ? FITS : BLOCKED);
+      // Where it does not fit it lies under something, and has to be seen all the same.
+      material.depthTest = fits;
     },
     dispose() {
       geometry.dispose();

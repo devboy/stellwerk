@@ -258,6 +258,7 @@
       "label": "Filter type",
       "xMm": 12.7,
       "yMm": 56.4,
+      "turnDeg": 31,
       "kind": "switch",
       "options": [
         "low",
@@ -273,6 +274,7 @@
       "label": "Key Follow",
       "xMm": 48.5,
       "yMm": 56.4,
+      "turnDeg": 31,
       "kind": "switch",
       "options": [
         "off",
@@ -288,6 +290,7 @@
       "label": "Wave",
       "xMm": 48.5,
       "yMm": 71.7,
+      "turnDeg": 31,
       "kind": "switch",
       "options": [
         "saw",
@@ -303,6 +306,7 @@
       "label": "Mode",
       "xMm": 48.5,
       "yMm": 84.6,
+      "turnDeg": 31,
       "kind": "switch",
       "options": [
         "I",

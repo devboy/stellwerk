@@ -117,6 +117,7 @@
       "physicalType": "toggle",
       "xMm": 15.2,
       "yMm": 96.9,
+      "turnDeg": 32,
       "diameterMm": 8.8,
       "min": 0,
       "max": 1,

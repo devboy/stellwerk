@@ -8,6 +8,7 @@ import {
   type Project,
   type Thing,
 } from '../../generated/contracts.ts';
+import { gearPorts } from '../../hardware/gearFace.ts';
 import { createNames } from '../names.ts';
 import { indexProject } from '../projectIndex.ts';
 
@@ -26,8 +27,6 @@ export const SPEAKER_JACKS: readonly Port[] = SPEAKER_PORTS.map((id, index) => (
   direction: 'in',
   socket: '6.35',
 }));
-
-export const gearPorts = ({ top, back }: Gear): readonly Port[] => [...back.ports, ...top.ports];
 
 export const sameEnd = (a: DeskEnd, b: DeskEnd) =>
   a.thing === b.thing && a.instance === b.instance && a.port === b.port;

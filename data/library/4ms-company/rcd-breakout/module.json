@@ -19,6 +19,7 @@
       "label": "Counting",
       "xMm": 10.2,
       "yMm": 28,
+      "turnDeg": 13,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -33,6 +34,7 @@
       "label": "Gate / Trig",
       "xMm": 10.2,
       "yMm": 41.9,
+      "turnDeg": 44,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -47,6 +49,7 @@
       "label": "Max Div 32",
       "xMm": 10.2,
       "yMm": 56.1,
+      "turnDeg": 47,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -61,6 +64,7 @@
       "label": "Max Div 16",
       "xMm": 10.2,
       "yMm": 69.8,
+      "turnDeg": 59,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -75,6 +79,7 @@
       "label": "Spread",
       "xMm": 10.2,
       "yMm": 83.7,
+      "turnDeg": 18,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -89,6 +94,7 @@
       "label": "Auto-Reset",
       "xMm": 10.2,
       "yMm": 97.7,
+      "turnDeg": 46,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -106,7 +112,27 @@
     },
     {
       "id": "black",
-      "name": "Black"
+      "name": "Black",
+      "controls": {
+        "counting": {
+          "turnDeg": 59
+        },
+        "gateTrig": {
+          "turnDeg": 59
+        },
+        "maxDiv32": {
+          "turnDeg": 30
+        },
+        "maxDiv16": {
+          "turnDeg": 28
+        },
+        "spread": {
+          "turnDeg": 30
+        },
+        "autoReset": {
+          "turnDeg": 59
+        }
+      }
     }
   ],
   "screws": [

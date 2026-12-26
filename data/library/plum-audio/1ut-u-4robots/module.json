@@ -1,0 +1,223 @@
+{
+  "id": "plum-audio/1ut-u-4robots",
+  "manufacturer": "Plum Audio",
+  "model": "1uT_u - 4ROBOTS",
+  "aliases": [
+    "1uT_u 4ROBOTS",
+    "1uT_u - 4ROBOTS - Black"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 27,
+  "description": "Screen-based clock generator and modulator running Temps Utile firmware: six channels with division, sequencing, Euclidean rhythms, random triggers and logic, one of them able to output CV. Takes a Plum Audio CV expander; there is also a Pulp Logic version, the 1uT_u.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/1ut-u-4robots",
+    "label": "Maker product page: 24 HP Intellijel 1U, 27 mm deep, +12 V 50 mA, -12 V 20 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 5.9,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 5.9,
+      "yMm": 26.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 91.9,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 104.2,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 116.3,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out4",
+      "label": "4 DAC",
+      "xMm": 91.9,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 104.2,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out6",
+      "label": "6",
+      "xMm": 116.3,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    }
+  ],
+  "controls": [
+    {
+      "id": "play",
+      "label": "Play / Stop",
+      "xMm": 17.3,
+      "yMm": 11.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#bfe9b0",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 26.9,
+      "yMm": 11.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "xMm": 75.3,
+      "yMm": 11.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "left",
+      "label": "Left Encoder",
+      "xMm": 22.1,
+      "yMm": 24.2,
+      "kind": "encoder",
+      "diameterMm": 13.0,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "right",
+      "label": "Right Encoder",
+      "xMm": 75.7,
+      "yMm": 24.2,
+      "kind": "encoder",
+      "diameterMm": 13.0,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/1ut-u-4robots",
+      "label": "Maker product page: 24 HP Intellijel 1U, 27 mm deep, +12 V 50 mA, -12 V 20 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screens": [
+    {
+      "x": 33.5,
+      "y": 8.6,
+      "width": 31.8,
+      "height": 17.8,
+      "color": "#07080b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.0,
+      "y": 2.9
+    },
+    {
+      "x": 115.2,
+      "y": 2.9
+    },
+    {
+      "x": 7.0,
+      "y": 36.9
+    },
+    {
+      "x": 115.2,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

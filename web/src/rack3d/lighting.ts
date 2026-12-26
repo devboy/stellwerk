@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { areaLight, FIRST_LAYER, LAYER_COUNT, LAYERS, type AreaSource } from './areaLighting.ts';
 import { stripLines, type StripLine } from './scenery/fixtures.ts';
 import type { ShadowLayers } from './shadowLayers.ts';
-import type { Point3, WorkspaceLayout } from './workspaceLayout.ts';
+import type { Bounds3, Point3, WorkspaceLayout } from './workspaceLayout.ts';
 
 /** Somewhere else for the key light and what it is to light there; `part` is how far it has got, from 0 to 1. */
 export type KeyPlace = {
@@ -14,12 +14,18 @@ export type KeyPlace = {
 };
 
 /**
+ * What the sources are aimed at. The lamps are made for one thing, at `own`, and stay on it however much comes to stand
+ * beside it; `added` is what else takes part of the desk, and `middle` the middle of all of it, which shadows cover.
+ */
+export type Lit = { own: Bounds3; added: Bounds3 | null; middle: Point3 };
+
+/**
  * The three broad sources that light the rack, and the shadows they cast. Nothing here knows the camera: shadows are
  * drawn when something in the room moves, and stay as they are otherwise.
  */
 export type RackLighting = {
-  /** Moves the sources to suit this room and a rack around this point. Every shadow is out of date then. */
-  arrange(layout: WorkspaceLayout, focus: Point3): void;
+  /** Moves the sources to suit this room and what stands in it. Every shadow is out of date then. */
+  arrange(layout: WorkspaceLayout, lit: Lit): void;
   setNeutral(neutral: boolean): void;
   /** Takes the key light part of the way from the rack to something else it should light. Null for its own place. A light that moves puts every shadow out of date. */
   lead(key: KeyPlace | null): void;
@@ -40,6 +46,8 @@ const AMBIENT = {
   bias: -0.0002,
 };
 const LAYERS_PER_FRAME = 4;
+/** How far beside and behind what was added the key light still lights alike. */
+const AROUND_ADDED = 250;
 /** One full rack casts fewer shadows than this. With more, half as many layers a frame keep movements smooth, and shadows trail a little longer. */
 const MORE_THAN_A_RACK = 900;
 
@@ -61,8 +69,9 @@ const ORDER = (Object.keys(LAYERS) as AreaSource[])
   )
   .sort((a, b) => a.at - b.at);
 
-export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shadows: ShadowLayers): RackLighting {
+export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: ShadowLayers): RackLighting {
   const focus = new THREE.Vector3(),
+    middle = new THREE.Vector3(),
     keyHome = new THREE.Vector3(),
     overheadTarget = new THREE.Vector3();
   let lines: StripLine[] = [];
@@ -79,7 +88,8 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
   const keyAt = new THREE.Vector3(),
     keyOnto = new THREE.Vector3(),
     toward = new THREE.Vector3();
-  let strength = 1,
+  let even = 0,
+    strength = 1,
     size = 1,
     led: KeyPlace | null = null;
   const lightKey = () => {
@@ -91,20 +101,32 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
     toward.subVectors(keyAt, keyOnto).normalize();
     areaLight.key[0]!.set(keyAt.x, keyAt.y, keyAt.z, KEY.irradiance * strength * keyAt.distanceToSquared(keyOnto));
     areaLight.keyCone[0]!.set(toward.x, toward.y, toward.z, Math.cos(KEY.angle));
+    // Somewhere else it lights one thing, as a lamp does.
+    areaLight.keyEven[0]!.set(keyAt.x - keyOnto.x, keyAt.y - keyOnto.y, keyAt.z - keyOnto.z, even * (1 - part));
   };
   let next = 0,
     stale = LAYER_COUNT;
-  const arrange = (layout: WorkspaceLayout, middle: Point3) => {
+  const arrange = (layout: WorkspaceLayout, { own, added, middle: of }: Lit) => {
     const { floorY, room } = layout;
     stale = LAYER_COUNT;
-    focus.set(middle.x, middle.y, middle.z);
+    focus.set((own.min.x + own.max.x) / 2, (own.min.y + own.max.y) / 2, (own.min.z + own.max.z) / 2);
+    middle.set(of.x, of.y, of.z);
     lines = stripLines(layout);
+    even = added ? 1 : 0;
+    areaLight.keyOwn[0]!.set(own.min.x, own.min.z, own.max.x, own.max.z);
+    if (added)
+      areaLight.keyAdded[0]!.set(
+        added.min.x - AROUND_ADDED,
+        added.min.z - AROUND_ADDED,
+        added.max.x + AROUND_ADDED,
+        added.max.z + AROUND_ADDED,
+      );
     keyHome.set(focus.x - 1650, room.ceilingY - 200, focus.z + 1000);
     overheadTarget.set(focus.x, floorY, focus.z + 350);
     lightKey();
     areaLight.overheadTarget[0]!.set(...overheadTarget.toArray(), Math.cos(KEY.angle * (1 - KEY.penumbra)));
   };
-  arrange(layout, middle);
+  arrange(layout, lit);
   setColor(areaLight.overheadColor[0]!, new THREE.Color(OVERHEAD.color));
 
   const place: Record<AreaSource, (index: number, camera: THREE.Camera, sample: THREE.Vector4) => void> = {
@@ -114,7 +136,7 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
         .set((u - 0.5) * 2, v - 0.5, v - 0.5)
         .multiplyScalar(KEY.spread * size)
         .add(keyAt);
-      camera.lookAt(keyOnto);
+      camera.lookAt(led ? keyOnto : middle);
     },
     overhead(index, camera, sample) {
       const [u] = sequence(index),
@@ -133,8 +155,8 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
         Math.sqrt(1 - radius * radius),
         Math.sin(angle) * radius,
       );
-      camera.position.copy(direction).multiplyScalar(AMBIENT.distance).add(focus);
-      camera.lookAt(focus);
+      camera.position.copy(direction).multiplyScalar(AMBIENT.distance).add(middle);
+      camera.lookAt(middle);
       sample.set(...direction.toArray(), 0);
     },
   };

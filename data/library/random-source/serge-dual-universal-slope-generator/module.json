@@ -278,6 +278,7 @@
       "label": "A BOTH",
       "xMm": 25.18,
       "yMm": 75.33,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -292,6 +293,7 @@
       "label": "A CYCLE",
       "xMm": 35.39,
       "yMm": 86.62,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -306,6 +308,7 @@
       "label": "A rise EXPO",
       "xMm": 28.87,
       "yMm": 109.42,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -320,6 +323,7 @@
       "label": "A fall EXPO",
       "xMm": 42.12,
       "yMm": 109.42,
+      "turnDeg": 20,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -402,6 +406,7 @@
       "label": "B BOTH",
       "xMm": 85.97,
       "yMm": 75.33,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -416,6 +421,7 @@
       "label": "B CYCLE",
       "xMm": 96.18,
       "yMm": 86.62,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -430,6 +436,7 @@
       "label": "B rise EXPO",
       "xMm": 89.66,
       "yMm": 109.42,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -444,6 +451,7 @@
       "label": "B fall EXPO",
       "xMm": 102.69,
       "yMm": 109.42,
+      "turnDeg": 57,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -70,6 +70,7 @@
    "x": 5.2,
    "y": 77.6,
    "d": 6.3,
+   "shape": "lens",
    "color": "#c9ccd0",
    "lit": false
   },
@@ -77,6 +78,7 @@
    "x": 35.45,
    "y": 77.6,
    "d": 6.3,
+   "shape": "lens",
    "color": "#c9ccd0",
    "lit": false
   }

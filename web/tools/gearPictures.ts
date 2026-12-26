@@ -6,8 +6,6 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { serveFolder } from '../smoke/staticSite.ts';
 
-const VIEWS = ['seat', 'above', 'behind', 'angle', 'jacks', 'keys'];
-
 const [page, out, gear, values = '{}'] = process.argv.slice(2);
 if (!page || !out || !gear) throw new Error('usage: gearPictures.ts <built page> <out dir> <maker>/<model> [values]');
 await mkdir(out, { recursive: true });
@@ -24,8 +22,11 @@ try {
   await tab.goto(`${site.url}gear.html?gear=${gear}&values=${encodeURIComponent(values)}`);
   const rests = () =>
     tab.waitForFunction(() => document.documentElement.dataset.rests === 'true', undefined, { timeout: 120_000 });
-  for (const view of VIEWS) {
-    await tab.getByRole('button', { name: view, exact: true }).click();
+  const views = tab.locator('[data-view]');
+  await views.first().waitFor();
+  for (const button of await views.all()) {
+    const view = await button.getAttribute('data-view');
+    await button.click();
     await rests();
     await tab.locator('.stage').screenshot({ path: join(out, `${view}.png`) });
   }

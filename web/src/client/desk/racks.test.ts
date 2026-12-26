@@ -43,6 +43,12 @@ function deskShelf(): DeskKeeping {
             back.unshift({ put: { thing } });
           }
         }
+        // As the core does: a desk left with a rack by itself is not kept, and is made anew by what takes that back.
+        if (next.things.every(thing => thing.rack) && next.things.length < 2) {
+          desks.delete(id);
+          const anew = before.things.map(thing => ({ put: { thing } }));
+          return { desk: { ...next, things: [] }, revision: '', back: anew };
+        }
         desks.set(id, next);
         return { desk: structuredClone(next), revision: revision(next), back };
       },
@@ -235,4 +241,38 @@ test('a rack taken off its desk in another window undoes on its own again', asyn
   assert.equal(here.racks.desk(), null);
   assert.equal(await here.racks.undo(), true);
   assert.equal(here.name('rack'), 'rack 0', 'the step of the rack, not the one of the desk that is gone');
+});
+
+test('what a lock has to judge is the rack’s next step, and nothing where the desk’s is next', async () => {
+  const { racks, take, rename } = open();
+  await take('rack');
+  await racks.commit(rename('a1'));
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  await racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+  assert.deepEqual(await racks.upcoming('undo'), []);
+  await racks.undo();
+  const [next] = await racks.upcoming('undo');
+  assert.deepEqual([next?.rack, next?.now.name, next?.then.name], ['rack', 'a1', 'rack 0']);
+  assert.deepEqual(await racks.upcoming('redo'), []);
+});
+
+test('taking the last device off leaves no desk kept, and Undo brings it back, also after a reload', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  await first.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+  await first.racks.changeDesk([{ takeAway: { thing: 'octa' } }], 'Took the Octatrack MKII off the desk');
+  assert.deepEqual((await desks.store.loadDesks()).desks, []);
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  await settled();
+  await again.racks.undo();
+  assert.deepEqual(
+    (await desks.store.loadDesks()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
+    ['rack', 'elektron/octatrack-mkii'],
+  );
 });

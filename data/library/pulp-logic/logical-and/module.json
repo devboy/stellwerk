@@ -1,0 +1,103 @@
+{
+  "id": "pulp-logic/logical-and",
+  "manufacturer": "Pulp Logic",
+  "model": "Logical AND",
+  "aliases": [
+    "Logical AND Gate",
+    "AND Gate",
+    "Logical AND black"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 14,
+  "description": "Logic tile that gives a high gate only while both inputs are high. Lamps show the state of the inputs and the output.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/logical-and/",
+    "label": "Maker product page: 6 HP, 14 mm deep, +12 V 15 mA, -12 V 0 mA, AND gate tile, front pictures"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "label": "In A",
+      "xMm": 7.8,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.1,
+      "yMm": 13,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "b",
+      "label": "In B",
+      "xMm": 7.9,
+      "yMm": 30.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 51
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/logical-and/",
+      "label": "Maker product page: 6 HP, 14 mm deep, +12 V 15 mA, -12 V 0 mA, AND gate tile, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

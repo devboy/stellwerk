@@ -48,6 +48,25 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
     return null;
   }
 
+  /**
+   * The step that is next that way. Without one on record, the document at hand takes one of its own: from before the
+   * page was loaded, or before it came to the desk. `alone` is a document that shares no desk.
+   */
+  async function next(way: Way, atHand: string, alone: boolean) {
+    await read();
+    for (;;) {
+      const listed = stacks[way].at(-1);
+      // After something new nothing of the desk can be made again, whatever a document still holds.
+      if (!listed && way === 'redo' && stacks.recorded && !alone) return null;
+      const parts = listed ?? [{ id: atHand, from: undefined, to: undefined }];
+      const documents = await Promise.all(parts.map(({ id }) => document(id)));
+      // A step of one part whose history is gone, as after a change elsewhere, is past.
+      if (parts.length > 1 || documents[0]?.has(way)) return { parts, documents, listed: !!listed };
+      if (!listed) return null;
+      stacks[way].pop();
+    }
+  }
+
   return {
     /** A step was made. Without parts it was taken back at once, and only what could be made again is past. */
     async did(parts: readonly Part[]) {
@@ -57,53 +76,43 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
       if (parts.length) stacks.undo.push(parts);
       await keep();
     },
-    /**
-     * Takes one step back or forth. Without one on record, the document at hand takes one of its own: from before the
-     * page was loaded, or before it came to the desk. `alone` is a document that shares no desk.
-     */
+    /** The documents the next step that way would change, none without one. */
+    async upcoming(way: Way, atHand: string, alone: boolean): Promise<readonly string[]> {
+      const found = await next(way, atHand, alone);
+      return found ? found.parts.map(({ id }) => id) : [];
+    },
+    /** Takes one step back or forth. */
     async step(way: Way, atHand: string, alone: boolean): Promise<Outcome> {
-      await read();
-      for (;;) {
-        const listed = stacks[way].at(-1);
-        // After something new nothing of the desk can be made again, whatever a document still holds.
-        if (!listed && way === 'redo' && stacks.recorded && !alone) return NOTHING;
-        const parts = listed ?? [{ id: atHand, from: undefined, to: undefined }];
-        const documents = await Promise.all(parts.map(({ id }) => document(id)));
-        if (parts.length === 1) {
-          if (!documents[0]?.has(way)) {
-            if (!listed) return NOTHING;
-            // Its history is gone, as after a change elsewhere.
-            stacks[way].pop();
-            continue;
-          }
-        } else {
-          const refused = await whyNot(way, parts, documents);
-          if (refused) return { ...NOTHING, refused };
-        }
-        const order = way === 'undo' ? [...parts.keys()].reverse() : [...parts.keys()];
-        const marks = [...parts],
-          taken: number[] = [];
-        for (const index of order) {
-          const held = documents[index]!,
-            before = held.revision();
-          if (!(await held.step(way))) {
-            for (const done of taken.reverse()) await documents[done]!.step(other(way), true);
-            return parts.length > 1
-              ? { ...NOTHING, refused: `${held.name()} could not be saved, so nothing was changed` }
-              : NOTHING;
-          }
-          taken.push(index);
-          const after = held.revision();
-          marks[index] = {
-            id: parts[index]!.id,
-            ...(way === 'undo' ? { from: after, to: before } : { from: before, to: after }),
-          };
-        }
-        if (listed) stacks[way].pop();
-        stacks[other(way)].push(marks);
-        await keep();
-        return { done: true };
+      const found = await next(way, atHand, alone);
+      if (!found) return NOTHING;
+      const { parts, documents, listed } = found;
+      if (parts.length > 1) {
+        const refused = await whyNot(way, parts, documents);
+        if (refused) return { ...NOTHING, refused };
       }
+      const order = way === 'undo' ? [...parts.keys()].reverse() : [...parts.keys()];
+      const marks = [...parts],
+        taken: number[] = [];
+      for (const index of order) {
+        const held = documents[index]!,
+          before = held.revision();
+        if (!(await held.step(way))) {
+          for (const done of taken.reverse()) await documents[done]!.step(other(way), true);
+          return parts.length > 1
+            ? { ...NOTHING, refused: `${held.name()} could not be saved, so nothing was changed` }
+            : NOTHING;
+        }
+        taken.push(index);
+        const after = held.revision();
+        marks[index] = {
+          id: parts[index]!.id,
+          ...(way === 'undo' ? { from: after, to: before } : { from: before, to: after }),
+        };
+      }
+      if (listed) stacks[way].pop();
+      stacks[other(way)].push(marks);
+      await keep();
+      return { done: true };
     },
   };
 }

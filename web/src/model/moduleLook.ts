@@ -66,8 +66,8 @@ function lookAnchor(anchor: Port | Control, look: PortLook | ControlLook | undef
   if (!look) return anchor;
   const { skirt, ...own } = look as ControlLook,
     shown = { ...anchor, ...named(own) };
-  // A faceplate recolours a skirt; the shape of it is the module's.
-  if (skirt && 'skirt' in anchor && anchor.skirt) return { ...shown, skirt: { ...anchor.skirt, ...named(skirt) } };
+  // What a faceplate says about a skirt goes over the module's; one without a skirt gets the faceplate's.
+  if (skirt) return { ...shown, skirt: { ...(anchor as Control).skirt, ...named(skirt) } as Control['skirt'] };
   return shown;
 }
 

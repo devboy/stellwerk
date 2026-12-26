@@ -1,0 +1,159 @@
+{
+  "id": "xodes/ac3-1u",
+  "manufacturer": "XODES",
+  "model": "AC3 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "Takes two signals and gives their inversions, sum, average and both differences. Useful for offsetting, transposing and deriving new shapes or mid and side signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.xodes.net/product/ac3-1u-eurorack-analog-computations",
+    "label": "Maker product page: +12 V 30 mA, -12 V 30 mA"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 8.2,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 174,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 8.2,
+      "yMm": 26.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "invA",
+      "label": "-A",
+      "xMm": 23.3,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 170,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "invB",
+      "label": "-B",
+      "xMm": 23.3,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 3,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "sum",
+      "label": "A+B",
+      "xMm": 38,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "avg",
+      "label": "AVG",
+      "xMm": 38,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "aMinusB",
+      "label": "A-B",
+      "xMm": 52.7,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 77,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "bMinusA",
+      "label": "B-A",
+      "xMm": 52.7,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 2,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/ac3-1u-eurorack-analog-computations",
+      "label": "Maker product page: 12 HP, Intellijel 1U panel, 35 mm deep, +12 V 30 mA, -12 V 30 mA, front picture"
+    },
+    {
+      "url": "https://media.xodes.net/ac3/QUICKSTART_AC3.pdf",
+      "label": "Maker quickstart guide: what the jacks and controls do"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.4,
+      "y": 2.85
+    },
+    {
+      "x": 48,
+      "y": 2.85
+    },
+    {
+      "x": 12.4,
+      "y": 36.8
+    },
+    {
+      "x": 48,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Control, DeskOp, Gear } from '../generated/contracts.ts';
+import { gearControls } from '../hardware/gearFace.ts';
+import type { DeskOp, Gear } from '../generated/contracts.ts';
 import { clickedOn, movedBy, notchesFor, type Position } from '../model/knobPosition.ts';
 import type { Turn } from '../views/rackGesture.ts';
 import { controlDisplayLabel } from '../model/libraryDraft.ts';
@@ -11,8 +12,6 @@ export type DeviceThing = { gear: Gear; values: Readonly<Record<string, Position
 /** So long keys may rest before what they turned counts as one turn, as on a module. */
 const RESTS_MS = 500;
 type Draft = GearControl & { value: Position | undefined };
-
-const controlsOf = ({ top, back }: Gear): readonly Control[] => [...top.controls, ...back.controls];
 
 /**
  * Turning knobs, pulling faders and clicking switches of gear, as on a module: the picture follows at once, and the desk
@@ -36,7 +35,7 @@ export function useGearTurning(
       same = turning?.thing === thing && turning.control === control;
     if (!same && rest.current !== undefined) save();
     const held = latest.current.device(thing),
-      found = held && controlsOf(held.gear).find(({ id }) => id === control);
+      found = held && gearControls(held.gear).find(({ id }) => id === control);
     return found ? { held, control: found, value: same ? turning.value : held.values[control] } : null;
   };
   function save() {
@@ -47,11 +46,11 @@ export function useGearTurning(
     if (!turn || !held) return;
     const { thing, control, value } = turn;
     if (held.values[control] === value) return hold(null);
-    const named = controlsOf(held.gear).find(({ id }) => id === control)!;
+    const named = gearControls(held.gear).find(({ id }) => id === control)!;
     void latest.current
       .change(
         [{ set: { thing, ...(value === undefined ? { forget: [control] } : { values: { [control]: value } }) } }],
-        `Set ${held.gear.model} ${controlDisplayLabel([...controlsOf(held.gear)], named)}`,
+        `Set ${held.gear.model} ${controlDisplayLabel([...gearControls(held.gear)], named)}`,
       )
       .then(() => {
         if (now.current === turn) hold(null);

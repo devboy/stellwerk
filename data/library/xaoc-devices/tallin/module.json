@@ -121,6 +121,7 @@
       "label": "DRIVE A",
       "xMm": 5.9,
       "yMm": 55.1,
+      "turnDeg": 44,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -149,6 +150,7 @@
       "label": "DRIVE B",
       "xMm": 24.6,
       "yMm": 55.1,
+      "turnDeg": 45,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -157,6 +157,7 @@
       "label": "Stop/Run",
       "xMm": 41,
       "yMm": 48.55,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

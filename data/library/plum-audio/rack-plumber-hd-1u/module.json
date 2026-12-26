@@ -1,0 +1,242 @@
+{
+  "id": "plum-audio/rack-plumber-hd-1u",
+  "manufacturer": "Plum Audio",
+  "model": "Rack Plumber HD 1U",
+  "aliases": [
+    "RackPlumber HD 1U",
+    "Rack Plumber HD"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 39.65,
+  "depthMm": 13,
+  "description": "Passive patch extender that carries seventeen mono jacks and one stereo jack to a second unit over an HDMI cable, between cases or inside one. It takes at least two units to make a connection; a 3U version pairs with it.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "hollow1",
+      "label": "Hollow 1",
+      "xMm": 6.2,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "hollow2",
+      "label": "Hollow 2",
+      "xMm": 6.2,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "hollow3",
+      "label": "Hollow 3",
+      "xMm": 18.4,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "hollow4",
+      "label": "Hollow 4",
+      "xMm": 18.4,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "hollow5",
+      "label": "Hollow 5",
+      "xMm": 30.4,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "hollow6",
+      "label": "Hollow 6",
+      "xMm": 30.4,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "hollow7",
+      "label": "Hollow 7",
+      "xMm": 42.9,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "hollow8",
+      "label": "Hollow 8",
+      "xMm": 42.9,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "hollow9",
+      "label": "Hollow 9",
+      "xMm": 55.1,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "filled1",
+      "label": "Filled 1",
+      "xMm": 55.1,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "filled2",
+      "label": "Filled 2",
+      "xMm": 67.6,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "filled3",
+      "label": "Filled 3",
+      "xMm": 67.6,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "filled4",
+      "label": "Filled 4",
+      "xMm": 79.9,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "filled5",
+      "label": "Filled 5",
+      "xMm": 79.9,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "filled6",
+      "label": "Filled 6",
+      "xMm": 92.6,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "filled8",
+      "label": "Filled 8",
+      "xMm": 92.6,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "filled9",
+      "label": "Filled 9",
+      "xMm": 105.0,
+      "yMm": 13.0,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "stereo",
+      "label": "Stereo / MIDI",
+      "xMm": 105.0,
+      "yMm": 26.1,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/rack-plumber-hd-1u-pair",
+      "label": "Maker product page: 26 HP Intellijel 1U, 13 mm deep, passive, silver or black faceplate; sold singly"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 2.6
+    },
+    {
+      "x": 129.0,
+      "y": 2.6
+    },
+    {
+      "x": 5.0,
+      "y": 36.8
+    },
+    {
+      "x": 129.0,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

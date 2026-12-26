@@ -123,7 +123,7 @@ function readClock(control: Control, text: string, { low, high }: { low: number;
   if (!found || (!found[1] && !/clock/i.test(text))) return undefined;
   const degrees = (Number(found[2]) % 12) * 30 + (found[1] ? 15 : 0),
     { startDeg, endDeg } = sweepOf(control);
-  const way = ((degrees > 180 ? degrees - 360 : degrees) - startDeg) / (endDeg - startDeg);
+  const way = ((((degrees - startDeg) % 360) + 360) % 360) / (endDeg - startDeg);
   return way >= 0 && way <= 1 ? tidy(low + way * (high - low)) : undefined;
 }
 

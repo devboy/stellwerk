@@ -244,6 +244,7 @@
       "label": "LIM/DST/SHM",
       "xMm": 7.69,
       "yMm": 58.12,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -260,6 +261,7 @@
       "label": "</=/>",
       "xMm": 7.94,
       "yMm": 67.81,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

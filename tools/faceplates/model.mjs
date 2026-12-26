@@ -7,6 +7,7 @@ import { asDrawn } from '../../web/src/hardware/controlPose.ts';
 import { panelScrews } from '../../web/src/hardware/panelScrews.ts';
 import { isIndependentPhysicalControl } from '../../web/src/hardware/physicalControlBinding.ts';
 import { HP_MM } from '../../web/src/generated/contracts.ts';
+import { LAMP_SHAPES } from './hardware.mjs';
 import { HARDWARE, PLAIN_PANEL, TYPE } from './style.mjs';
 
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -64,6 +65,13 @@ export function ruleIssues(plate, rules) {
       .filter(pattern => !plate.parts.some(part => captures(pattern, part)))
       .map(pattern => `no part matches "${pattern}"`),
   ]);
+}
+
+/** Lamps of a shape there is none of, which would be drawn round. */
+export function lampIssues(leds) {
+  return leds
+    .filter(({ shape }) => shape !== undefined && !LAMP_SHAPES.includes(shape))
+    .map(({ x, y, shape }) => `the lamp at ${x} ${y} has the shape "${shape}", which means nothing`);
 }
 
 /** Everything the description says about one part; later rules count over earlier ones. */
@@ -125,6 +133,7 @@ function actuator(definition, control, rings) {
       collar: control.collar,
       drive: control.drive,
       nut: control.nut,
+      nutColor: control.nutColor,
       metal: control.capFinish && control.capFinish === 'metal',
       clear: control.capFinish && control.capFinish === 'clear',
       angleDeg: control.axis === 'horizontal' ? 90 : control.angleDeg,
@@ -159,6 +168,7 @@ function actuator(definition, control, rings) {
       shape: 'toggle',
       d,
       lean: asDrawn(control).lean,
+      ...said({ turn: control.turnDeg }),
     };
   const { turn } = asDrawn(control);
   return { ...HARDWARE.knob, ...part, shape: control.kind === 'joystick' ? 'joystick' : 'knob', d, turn };

@@ -213,6 +213,7 @@
       "label": "M/+6/0 1",
       "xMm": 7.2,
       "yMm": 109.4,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -228,6 +229,7 @@
       "label": "M/+6/0 2",
       "xMm": 19.35,
       "yMm": 109.4,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -2,6 +2,7 @@
   "id": "intellijel/duatt-1u",
   "manufacturer": "Intellijel",
   "model": "Duatt 1U",
+  "aliases": ["Duatt"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,
@@ -164,8 +165,5 @@
       "y": 36.65
     }
   ],
-  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Duatt"
-  ]
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
 }

@@ -167,6 +167,7 @@
       "label": "PING PONG",
       "xMm": 7.2,
       "yMm": 23.4,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -181,6 +182,7 @@
       "label": "MODE",
       "xMm": 74.1,
       "yMm": 23.4,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

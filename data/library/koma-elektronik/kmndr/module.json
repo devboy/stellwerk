@@ -1,0 +1,82 @@
+{
+  "id": "koma-elektronik/kmndr",
+  "manufacturer": "KOMA Elektronik",
+  "model": "KMNDR",
+  "aliases": ["KMNDR 1U", "KMNDR 1U Kommander"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 23,
+  "description": "An infrared distance controller for a 1U row that turns the movement of a hand above it into a control voltage of up to 10 volts. A gate output goes high as soon as something comes near.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 56,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://koma-elektronik.com/new/product/1u-kommander/",
+    "label": "KOMA product page and manual: -12V 2 mA, +12V 56 mA"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 6.8,
+      "yMm": 25.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#9a7a58",
+      "sleeveColor": "#17171a"
+    },
+    {
+      "id": "gate",
+      "label": "GT",
+      "xMm": 33.85,
+      "yMm": 25.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 90,
+      "nutColor": "#9a7a58",
+      "sleeveColor": "#17171a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://koma-elektronik.com/new/product/1u-kommander/",
+      "label": "KOMA product page: 8 HP Intellijel 1U, 23 mm deep, current and front picture"
+    },
+    {
+      "url": "https://koma-elektronik.com/new/wp-content/uploads/2023/08/KMNDR_Manual_single.pdf",
+      "label": "KOMA manual: functions of the jacks and controls"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 33.1,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.6
+    },
+    {
+      "x": 33.1,
+      "y": 36.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

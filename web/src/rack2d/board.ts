@@ -1,4 +1,4 @@
-import type { DeskEnd, Project } from '../generated/contracts';
+import { SPEAKERS, type DeskEnd, type Project } from '../generated/contracts.ts';
 import { scoped } from '../model/desk/ends.ts';
 import { yawOf } from '../model/desk/place.ts';
 import { indexProject } from '../model/projectIndex.ts';
@@ -6,12 +6,14 @@ import type { DeskScene, ThingView } from '../views/desk';
 import { boardOffsets, moved, movedLayout, unionOf, type BoardPiece } from './boardLayout.ts';
 import type { Bounds, Point } from './camera';
 import { gearLayout, type GearLayout } from './gearLayout.ts';
+import { speakerLayout } from './speakers.ts';
 import { layoutRack, union, type RackLayout } from './rackLayout.ts';
 
 /** A thing beside the rack at hand, drawn where it lies on the board. */
 export type BoardThing = { bounds: Bounds } & (
   | { kind: 'rack'; thing: Extract<ThingView, { kind: 'rack' }>; layout: RackLayout }
-  | { kind: 'gear'; thing: Extract<ThingView, { kind: 'gear' }>; layout: GearLayout }
+  /** A device, or the speakers, which every desk has without holding them. */
+  | { kind: 'gear'; thing: Pick<Extract<ThingView, { kind: 'gear' }>, 'id' | 'name' | 'values'>; layout: GearLayout }
 );
 
 export type Board = {
@@ -32,13 +34,22 @@ function front({ place, footprint: { width, depth } }: ThingView) {
 const rackExtent = (layout: RackLayout) =>
   layout.deskItems.length ? union(layout.caseBounds, layout.deskBounds) : layout.caseBounds;
 
-export function layBoard(desk: DeskScene, atHand: RackLayout): Board {
-  const drawn = desk.things.map(thing => {
+/**
+ * It takes only what moves something on the board, so that the picture is laid out anew for nothing else: a pointer on
+ * the desk changes much of the scene, but none of this.
+ */
+export function layBoard(
+  standing: DeskScene['things'],
+  atHandId: string,
+  speakers: boolean,
+  atHand: RackLayout,
+): Board {
+  const drawn = standing.map(thing => {
     if (thing.kind === 'gear') {
       const layout = gearLayout(thing.gear);
       return { kind: 'gear' as const, thing, layout, extent: layout.extent };
     }
-    const layout = thing.id === desk.atHand ? atHand : layoutRack(thing.project);
+    const layout = thing.id === atHandId ? atHand : layoutRack(thing.project);
     return { kind: 'rack' as const, thing, layout, extent: rackExtent(layout) };
   });
   const pieces = drawn.map(({ thing, extent }): BoardPiece => ({
@@ -47,23 +58,31 @@ export function layBoard(desk: DeskScene, atHand: RackLayout): Board {
     x: thing.place.x,
     front: front(thing),
   }));
-  const { offsets, desk: origin } = boardOffsets(pieces, desk.atHand);
+  const { offsets, desk: origin } = boardOffsets(pieces, atHandId);
   const things = new Map<string, Bounds>(),
     others: BoardThing[] = [];
   for (const item of drawn) {
     const by = offsets.get(item.thing.id)!,
       bounds = moved(item.extent, by);
     things.set(item.thing.id, bounds);
-    if (item.thing.id === desk.atHand) continue;
+    if (item.thing.id === atHandId) continue;
     if (item.kind === 'gear')
       others.push({ kind: 'gear', thing: item.thing, bounds, layout: movedGear(item.layout, by) });
-    else others.push({ kind: 'rack', thing: item.thing, bounds, layout: movedLayout(item.layout, by) });
+    // Each knows that it stands among others, so that an empty strip of its own is not drawn.
+    else others.push({ kind: 'rack', thing: item.thing, bounds, layout: { ...movedLayout(item.layout, by), things } });
   }
-  const home = things.get(desk.atHand)!;
+  const home = things.get(atHandId)!;
+  if (speakers) {
+    const layout = speakerLayout(unionOf([...things.values()])),
+      thing = { id: SPEAKERS, name: 'Speakers', values: {} };
+    things.set(SPEAKERS, layout.extent);
+    others.push({ kind: 'gear', thing, bounds: layout.extent, layout });
+  }
   return { others, desk: origin, layout: { ...atHand, home, content: unionOf([...things.values()]), things } };
 }
 
-const movedGear = ({ parts, extent }: GearLayout, by: Point): GearLayout => ({
+const movedGear = ({ parts, extent, ...look }: GearLayout, by: Point): GearLayout => ({
+  ...look,
   extent: moved(extent, by),
   parts: parts.map(part => ({ ...part, panel: moved(part.panel, by), plate: moved(part.plate, by) })),
 });
@@ -81,6 +100,12 @@ export function joinedDesk(
   const definitions: Project['definitions'] = [],
     instances: Project['instances'] = [],
     modules = new Map<string, Bounds>();
+  // Definitions are shared as they are, so that what is worked out for one is worked out once.
+  const known = new Set<string>();
+  const define = (definition: Project['definitions'][number]) => {
+    if (!known.has(definition.id)) (known.add(definition.id), definitions.push(definition));
+    return definition.id;
+  };
   const addRack = (idOf: (instance: string) => string, rack: Project, at: ReadonlyMap<string, Bounds>) => {
     const { drawn } = indexProject(rack);
     for (const instance of rack.instances) {
@@ -88,8 +113,7 @@ export function joinedDesk(
         bounds = at.get(instance.id);
       if (!definition || !bounds) continue;
       const id = idOf(instance.id);
-      definitions.push({ ...definition, id });
-      instances.push({ ...instance, id, definitionId: id });
+      instances.push({ ...instance, id, definitionId: define(definition) });
       modules.set(id, bounds);
     }
   };
@@ -99,8 +123,7 @@ export function joinedDesk(
     else
       for (const { definition, panel, side } of other.layout.parts) {
         const id = scoped(other.thing.id, side);
-        definitions.push({ ...definition, id });
-        instances.push({ id, definitionId: id, status: 'owned', values: { ...other.thing.values } });
+        instances.push({ id, definitionId: define(definition), status: 'owned', values: { ...other.thing.values } });
         modules.set(id, panel);
       }
   }

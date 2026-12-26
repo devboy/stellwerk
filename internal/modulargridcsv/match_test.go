@@ -19,8 +19,10 @@ func TestFind(t *testing.T) {
 	ripples := module("mutable/ripples", "Mutable Instruments", "Ripples (2020)", 8)
 	uoc := module("sylph/uo-c", "Sylph Modular", "uO_c (micro Ornament & Crime)", 8)
 	uoc.Aliases = []string{"Ornament & Crime"}
+	scope := module("intellijel/zeroscope-1u", "Intellijel", "Zeroscope 1U", 16)
+	scope.Aliases = []string{"Zeroscope (with vpme.de)"}
 	library := []project.Definition{
-		maths, old, ripples, uoc,
+		maths, old, ripples, uoc, scope,
 		module("flame/uqmcv", "Flame", "µQMCV", 5),
 		module("wmd/4tten", "WMD", "4tten", 4),
 		module("intellijel/dixie", "Intellijel", "Dixie II+", 8),
@@ -48,6 +50,7 @@ func TestFind(t *testing.T) {
 		{"After Later", "Ornament & Crime", 8, "", ""},
 		{"Sylph", "uO_c", 8, "sylph/uo-c", ""},
 		{"Sylph Modular", "Ornament and Crime", 8, "sylph/uo-c", ""},
+		{"Intellijel", "Zeroscope (with vpme.de)", 16, "intellijel/zeroscope-1u", ""},
 		// HP that differs, a missing maker and a bracket that says more than a look are questions.
 		{"Make Noise", "STO", 10, "", ""},
 		{"", "STO", 8, "", ""},

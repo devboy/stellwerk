@@ -21,6 +21,9 @@ const shared = shareWithMaterials({
   areaShadowMatrix: Array.from({ length: LAYER_COUNT }, () => new THREE.Matrix4()),
   areaSample: vectors(LAYER_COUNT),
   areaKey: vectors(1),
+  areaKeyEven: vectors(1),
+  areaKeyAdded: vectors(1),
+  areaKeyOwn: vectors(1),
   areaKeyCone: vectors(1),
   areaOverheadTarget: vectors(1),
   areaOverheadColor: vectors(1),
@@ -33,6 +36,11 @@ export const areaLight = {
   samples: shared.areaSample,
   /** Position, intensity. */
   key: shared.areaKey,
+  /** From what the key lights to the light, and how far it lights what was added to the desk alike, as the sun would. */
+  keyEven: shared.areaKeyEven,
+  /** Seen from above, as minX, minZ, maxX, maxZ: what was added, and what the key was made for, which stays as it is. */
+  keyAdded: shared.areaKeyAdded,
+  keyOwn: shared.areaKeyOwn,
   /** Direction from the target to the light, cosine of the cone's edge. */
   keyCone: shared.areaKeyCone,
   /** Where the overhead light points, and the cosine at which the key's cone reaches full strength. */
@@ -77,6 +85,9 @@ const declarations = /* glsl */ `
 #endif
 `;
 
+/** How far the even light fades out around what was added, and in from what the lamp was made for. */
+const EVEN_FADE_MM = { out: 350, in: 250 };
+
 const lighting = /* glsl */ `
 #if defined( STANDARD ) && defined( RE_Direct )
 {
@@ -89,6 +100,14 @@ const lighting = /* glsl */ `
   float keyDistance = length( toKey );
   toKey /= keyDistance;
   float keyLight = areaKey[ 0 ].w / pow2( keyDistance ) * smoothstep( areaKeyCone[ 0 ].w, areaOverheadTarget[ 0 ].w, dot( toKey, areaKeyCone[ 0 ].xyz ) );
+  if ( areaKeyEven[ 0 ].w > 0.0 ) {
+    vec2 toAdded = max( max( areaKeyAdded[ 0 ].xy - worldPosition.xz, worldPosition.xz - areaKeyAdded[ 0 ].zw ), 0.0 );
+    vec2 toOwn = max( max( areaKeyOwn[ 0 ].xy - worldPosition.xz, worldPosition.xz - areaKeyOwn[ 0 ].zw ), 0.0 );
+    float even = areaKeyEven[ 0 ].w * ( 1.0 - smoothstep( 0.0, ${EVEN_FADE_MM.out}.0, length( toAdded ) ) ) * smoothstep( 0.0, ${EVEN_FADE_MM.in}.0, length( toOwn ) );
+    float away = length( areaKeyEven[ 0 ].xyz );
+    toKey = normalize( mix( toKey, areaKeyEven[ 0 ].xyz / away, even ) );
+    keyLight = mix( keyLight, areaKey[ 0 ].w / pow2( away ), even );
+  }
   #ifndef TRANSLUCENT
     keyLight *= step( 0.0, dot( nonPerturbedNormal * toView, toKey ) );
   #endif

@@ -1,0 +1,74 @@
+{
+  "id": "lpzw-modules/out",
+  "manufacturer": "LPZW.modules",
+  "model": "Out",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 39.65,
+  "description": "A balanced stereo output for a 1U row that sends two signals to the audio jacks of an Intellijel case. One switch turns both channels down in steps, and an internal connector can take a mixer without patching.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "inA",
+      "label": "In A",
+      "xMm": 6.15,
+      "yMm": 13.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.85,
+      "nut": "hex",
+      "turnDeg": 58
+    },
+    {
+      "id": "inB",
+      "label": "In B",
+      "xMm": 6.03,
+      "yMm": 26.14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.85,
+      "nut": "hex",
+      "turnDeg": 58
+    }
+  ],
+  "controls": [
+    {
+      "id": "pad",
+      "label": "Pad",
+      "xMm": 15.62,
+      "yMm": 19.76,
+      "kind": "switch",
+      "diameterMm": 7.08,
+      "physicalType": "toggle",
+      "options": [
+        "filled circle",
+        "half circle",
+        "empty circle"
+      ],
+      "default": "empty circle"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://leipzigwest.org/?page_id=342",
+      "label": "Maker page: 4 HP, 1U Intellijel, two channels, pad switch, output header"
+    },
+    {
+      "url": "https://schneidersladen.de/en/lpzw.modules-out-1u",
+      "label": "Dealer (Schneidersladen): straight front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.69,
+      "y": 2.9
+    },
+    {
+      "x": 7.69,
+      "y": 36.48
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

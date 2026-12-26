@@ -102,6 +102,19 @@ test('gear stands beside the case in two rows, and small boxes fill the gaps', (
   assert.ok(all.every(({ minX }) => minX > case104.maxX));
 });
 
+test('once both sides are full, gear stands in front of the middle of the case, with room for its plugs', () => {
+  const sides = [rect(800, 550, -760, -60), rect(900, 550, 810, -60)].map(at => ({
+      outline: cornersOf(at),
+      tall: false,
+    })),
+    size = { width: 430, depth: 160 },
+    standing = [rackAt(case104), ...sides],
+    place = freePlace(size, false, standing)!,
+    { minZ } = rectAround(outlineAt(size, place));
+  assert.equal(place.x, 0);
+  assert.ok(minZ - case104.maxZ >= 70 && minZ - case104.maxZ < 95);
+});
+
 test('a second rack stands in line with the first and hides nothing', () => {
   const [small, rack] = putAll([box, { width: 625, depth: 433, tall: true }]) as [Rect, Rect];
   assert.ok(case104.maxZ - rack.maxZ < 25);

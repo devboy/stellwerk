@@ -63,7 +63,8 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     const found = desks.find(({ desk }) => desk.id === id);
     if (loaded && (found?.revision ?? '') === state.revision) return;
     const kept = await histories.read(id);
-    history = found && kept?.etag === found.revision ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
+    // One that is not kept has its history too: the step that left it bare can be taken back.
+    history = kept?.etag === (found?.revision ?? '') ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
     loaded = true;
     set({
       desk: found?.desk ?? { format: DESK_FORMAT, id, things: [], cables: [] },
@@ -122,10 +123,6 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     has: (way: Way) => history[way].length > 0,
     async obstacle(): Promise<string | null> {
       return (await following()) ? null : 'The desk cannot be read.';
-    },
-    /** A change that is no step of its own: the desk coming into being. */
-    async begin(ops: DeskOp[]): Promise<boolean> {
-      return !!(await save(ops));
     },
     async apply(ops: DeskOp[], title: string): Promise<boolean> {
       const back = await save(ops);

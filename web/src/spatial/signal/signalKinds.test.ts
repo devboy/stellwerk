@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { KINDS, shadeAt, TEMPO, type SignalKind } from './signalKinds.ts';
+import { KINDS, lightOf, shadeAt, TEMPO, type SignalKind } from './signalKinds.ts';
 
 const ALL = Object.keys(KINDS) as SignalKind[];
 /** The places along a cable where the light of a kind comes on, after some time. */
@@ -74,6 +74,13 @@ test('a pattern goes on without a jump where its time wraps, also after hours', 
         );
       }
   }
+});
+
+test('a dark cable is lit in a lighter shade of its colour, a light one in its own', () => {
+  assert.equal(lightOf('#83bbff').getHexString(), '83bbff');
+  const [navy, black] = ['#24305a', '#000000'].map(color => lightOf(color));
+  assert.ok(navy!.b > navy!.r && navy!.g > 0.1);
+  assert.ok(black!.r > 0.2);
 });
 
 test('a jack flashes when a block arrives and fades afterwards', () => {

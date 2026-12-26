@@ -55,12 +55,19 @@ func (s *session) write(name string, value any) error {
 	return err
 }
 
+// remove takes a record away: written without content, it is gone.
+func (s *session) remove(name string) { s.written.Records[name] = nil }
+
 func (s *session) names() ([]string, error) {
 	names, err := s.store.Names()
 	if err != nil {
 		return nil, err
 	}
 	names = append(names, slices.Collect(maps.Keys(s.written.Records))...)
+	names = slices.DeleteFunc(names, func(name string) bool {
+		data, written := s.written.Records[name]
+		return written && data == nil
+	})
 	slices.Sort(names)
 	return slices.Compact(names), nil
 }

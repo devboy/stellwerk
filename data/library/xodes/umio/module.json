@@ -1,0 +1,80 @@
+{
+  "id": "xodes/umio",
+  "manufacturer": "XODES",
+  "model": "µMIO",
+  "aliases": [
+    "uMIO"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "USB-C and MIDI front panel for the Intellijel MIDI 1U module, with in, out and thru jacks. It gives that module the connections found on Intellijel cases.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://www.xodes.net/product/umio-eurorack-1u-usb-midi-input-output-thru-intellijel-midi1u",
+    "label": "Maker product page: +12 V 0 mA, -12 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 8.3,
+      "yMm": 27.2,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 46,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 22.4,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 143,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI Thru",
+      "xMm": 22.4,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 24,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/umio-eurorack-1u-usb-midi-input-output-thru-intellijel-midi1u",
+      "label": "Maker product page: 6 HP, Intellijel 1U panel, 35 mm deep, +12 V 0 mA, -12 V 0 mA, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 17.7,
+      "y": 2.85
+    },
+    {
+      "x": 12.5,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

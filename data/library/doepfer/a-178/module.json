@@ -27,6 +27,15 @@
   },
   "ports": [
     {
+      "id": "antenna",
+      "label": "Antenna",
+      "xMm": 21,
+      "yMm": 23,
+      "direction": "in",
+      "diameterMm": 14.4,
+      "socket": "bnc"
+    },
+    {
       "id": "cvOut",
       "label": "CV Out",
       "xMm": 6.8,

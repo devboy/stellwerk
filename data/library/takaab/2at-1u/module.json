@@ -1,0 +1,117 @@
+{
+  "id": "takaab/2at-1u",
+  "manufacturer": "Takaab",
+  "model": "2AT 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 14,
+  "description": "Two passive attenuators in a 1U row for turning down audio or control voltages before the next module. The first input is wired through to the second, so one signal can be sent out at two levels.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 23.52,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 23.52,
+      "yMm": 26.32,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 51.47,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 51.47,
+      "yMm": 26.32,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 140
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 9.45,
+      "yMm": 19.88,
+      "kind": "knob",
+      "diameterMm": 9.24,
+      "color": "#0b0b0c",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 37.44,
+      "yMm": 19.88,
+      "kind": "knob",
+      "diameterMm": 9.24,
+      "color": "#0b0b0c",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://siammodular.com/products/takaab-2at-1u-dual-passive-attenuator-eurorack-synthesizer-module",
+      "label": "Maker product page (Siam Modular): 12 HP, 1U Intellijel, 14 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20251005192102/https://siammodular.com/products/takaab-2at-1u-dual-passive-attenuator-eurorack-synthesizer-module",
+      "label": "Maker page (archived): attenuators, normalled input, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.04,
+      "y": 2.95
+    },
+    {
+      "x": 53.85,
+      "y": 2.95
+    },
+    {
+      "x": 7.04,
+      "y": 36.62
+    },
+    {
+      "x": 53.85,
+      "y": 36.62
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

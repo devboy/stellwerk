@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "ritual-electronics/reseaux": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "white": "#e9ebec",
+      "finish": "satin"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        27.5,
+        1.19,
+        16.5,
+        3.5
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Réseaux",
+      "at": [
+        35.75,
+        2.94
+      ],
+      "cap": 2.1,
+      "length": 10.2,
+      "color": "$gold",
+      "weight": 600
+    },
+    {
+      "box": [
+        4.01,
+        5.54,
+        11.1,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In/Out",
+      "at": [
+        9.56,
+        7.19
+      ],
+      "cap": 1.7,
+      "length": 7.1,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "Out/In I",
+      "at": [
+        22.56,
+        7.19
+      ],
+      "cap": 1.7,
+      "length": 8.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In II",
+      "at": [
+        35.69,
+        7.19
+      ],
+      "cap": 1.7,
+      "length": 9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In III",
+      "at": [
+        48.69,
+        7.19
+      ],
+      "cap": 1.7,
+      "length": 9.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In IV",
+      "at": [
+        61.81,
+        7.19
+      ],
+      "cap": 1.7,
+      "length": 9.8,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "box": [
+        4.01,
+        30.66,
+        11.1,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In/Out",
+      "at": [
+        9.56,
+        32.31
+      ],
+      "cap": 1.7,
+      "length": 7.1,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "Out/In I",
+      "at": [
+        22.56,
+        32.31
+      ],
+      "cap": 1.7,
+      "length": 8.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In II",
+      "at": [
+        35.69,
+        32.31
+      ],
+      "cap": 1.7,
+      "length": 9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In III",
+      "at": [
+        48.69,
+        32.31
+      ],
+      "cap": 1.7,
+      "length": 9.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Out/In IV",
+      "at": [
+        61.81,
+        32.31
+      ],
+      "cap": 1.7,
+      "length": 9.8,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 11.1,
+        "height": 3.3,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "text": "Ritual Electronics",
+      "at": [
+        35.69,
+        36.88
+      ],
+      "cap": 1.9,
+      "length": 21.6
+    }
+  ]
+}

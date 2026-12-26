@@ -24,6 +24,8 @@ export type Situation = {
 export type Acts = {
   choose: DeskDoings['choose'];
   choosing(next: Chosen): void;
+  /** Chooses another thing by keys and brings it into the picture. */
+  goTo(next: Chosen): void;
   take(thing: string): void;
   takeAway(thing: string): void;
   nudge(x: number, z: number): void;
@@ -94,7 +96,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
       roams && now.shown
         ? () => {
             const next = order[(order.indexOf(device ?? now.atHand) + 1) % order.length]!;
-            acts.choosing(next === now.atHand ? null : { on: 'thing', thing: next });
+            acts.goTo(next === now.atHand ? null : { on: 'thing', thing: next });
           }
         : null,
     frame: acts.frame,

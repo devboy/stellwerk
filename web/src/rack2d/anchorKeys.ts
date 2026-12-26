@@ -17,8 +17,12 @@ export function handleAnchorKey(
     return;
   }
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-  // With a knob chosen on the module in focus, the arrows turn it.
-  if (target.on === 'control' && e.currentTarget.closest('[data-focus]')?.querySelector('.rack2d-control.chosen'))
+  // With a knob chosen on the module in focus, or on a device, the arrows turn it.
+  if (
+    target.on === 'control' &&
+    (e.currentTarget.closest('[data-focus]')?.querySelector('.rack2d-control.chosen') ||
+      (e.currentTarget.classList.contains('chosen') && e.currentTarget.closest('[data-thing-id]')))
+  )
     return;
   e.stopPropagation();
   const currentX = Number(e.currentTarget.getAttribute('data-anchor-x-mm'));

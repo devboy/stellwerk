@@ -2,7 +2,7 @@
   "id": "pulp-logic/mult",
   "manufacturer": "Pulp Logic",
   "model": "Mult",
-  "aliases": ["Mult Tile", "Passive Mult", "MULT black", "Mult silver", "Mix", "μScale [v2]"],
+  "aliases": ["Mult Tile", "Passive Mult", "MULT black", "Mult silver"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,
