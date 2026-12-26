@@ -4,17 +4,11 @@ import type { AnchorOutlines } from '../../hardware/controlOutline.ts';
 import { caseSides, gearFace, type GearSide } from '../../hardware/gearFace.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
 import { panelSize } from '../faceplates.ts';
-import {
-  describePanelHardware,
-  keyTops,
-  PANEL_SURFACE_Z,
-  type HardwarePart,
-  type PanelSite,
-} from '../hardwareParts.ts';
+import { capTop, describePanelHardware, PANEL_SURFACE_Z, type HardwarePart, type PanelSite } from '../hardwareParts.ts';
 import type { ModuleKit } from '../moduleObject.ts';
 import { standard } from '../surfaceMaterial.ts';
 import { bodyGeometry, feetGeometry, geometryOf, putSide, shadeGeometry, standOf, wallOutline } from './body.ts';
-import { fieldOutline, filled, inField, patch } from './field.ts';
+import { fieldOutline, filled, inField, patch, triangle, type Patch } from './field.ts';
 
 export type GearValues = Thing['values'];
 
@@ -26,6 +20,8 @@ export type GearSideObject = {
   parts: HardwarePart[];
   sites: PanelSite[];
   outlines: AnchorOutlines;
+  /** Puts the lettering where these settings lean its keys, and gives the hardware as they turn it. */
+  pose(values: NonNullable<GearValues>): HardwarePart[];
   dispose(): void;
 };
 
@@ -55,6 +51,19 @@ const rectangle = (left: number, bottom: number, right: number, top: number) => 
   new THREE.Vector2(left, top),
 ];
 
+/** Adds a level field by its four corners, counterclockwise. */
+function level(into: Patch, corners: ReturnType<typeof capTop>) {
+  const [a, b, c, d] = corners.map(at => new THREE.Vector3(...at)) as [
+      THREE.Vector3,
+      THREE.Vector3,
+      THREE.Vector3,
+      THREE.Vector3,
+    ],
+    normal = b.clone().sub(a).cross(d.clone().sub(a)).normalize();
+  triangle(into, [a, b, c], [normal, normal, normal]);
+  triangle(into, [a, c, d], [normal, normal, normal]);
+}
+
 /** A side in its own panel space, moved in by `inset`. Under a sloping top a side wall is lower at the front. */
 function sideOutline(gear: Gear, side: GearSide, width: number, height: number, inset = 0) {
   if (side !== 'left' && side !== 'right') return rectangle(inset, inset - height, width - inset, -inset);
@@ -64,7 +73,12 @@ function sideOutline(gear: Gear, side: GearSide, width: number, height: number, 
 }
 
 /** Builds a side by itself, which is also how the back is folded up. */
-export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values: GearValues = {}): GearSideObject {
+export function buildGearSide(
+  kit: ModuleKit,
+  gear: Gear,
+  side: GearSide,
+  values: NonNullable<GearValues> = {},
+): GearSideObject {
   const definition = gearFace(gear, side),
     { width, height } = panelSize(definition),
     { edgeMm: edge = 0, recess } = gear.body,
@@ -72,18 +86,20 @@ export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values
   const whole = sideOutline(gear, side, width, height),
     plain = sideOutline(gear, side, width, height, edge),
     sunk = recess?.sides.some(name => name === side) ? recess : null,
-    surface = patch(),
     at = PANEL_SURFACE_Z + 0.06;
-  if (sunk) {
-    const rim = fieldOutline(whole, sunk.marginMm, sunk.cornerMm ?? 0);
-    filled(surface, plain, at, rim);
-    filled(surface, rim, at - sunk.depthMm);
-  } else filled(surface, plain, at);
-  // The lettering on keys lies in the same picture.
-  for (const { x, y, z, width: across, height: along } of keyTops(definition))
-    filled(surface, rectangle(x - across / 2, y - along / 2, x + across / 2, y + along / 2), z);
+  /** What is printed on the side, and on the caps that stand on it, for all of it lies in one picture. */
+  const print = (caps: readonly HardwarePart[]) => {
+    const surface = patch();
+    if (sunk) {
+      const rim = fieldOutline(whole, sunk.marginMm, sunk.cornerMm ?? 0);
+      filled(surface, plain, at, rim);
+      filled(surface, rim, at - sunk.depthMm);
+    } else filled(surface, plain, at);
+    for (const cap of caps) level(surface, capTop(cap));
+    return printed(geometryOf(surface), width, height);
+  };
   const face = new THREE.Mesh(
-    printed(geometryOf(surface), width, height),
+    print(built.caps),
     kit.faceplates.material(definition, 1) ?? kit.surfaces.get('schematicFace'),
   );
   face.name = 'gear-face';
@@ -94,18 +110,31 @@ export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values
   group.add(face);
   /** What stands in a field stands on its floor. */
   const lowered = (x: number, y: number) => (sunk && inField(whole, sunk, x, y) ? sunk.depthMm : 0);
+  const onFloor = (parts: readonly HardwarePart[]): HardwarePart[] =>
+    parts.map(part => {
+      const [x, y, z] = part.position;
+      return { ...part, position: [x, y, z - lowered(x, y)] };
+    });
+  const leaning = (caps: readonly HardwarePart[]) => caps.map(({ tilt = 0 }) => tilt).join();
+  let leans = leaning(built.caps);
   return {
     side,
     definition,
     group,
-    parts: built.parts.map(part => {
-      const [x, y, z] = part.position;
-      return { ...part, position: [x, y, z - lowered(x, y)] };
-    }),
+    parts: onFloor(built.parts),
     sites: built.sites.map(site =>
       site.kind === 'port' ? { ...site, seat: site.seat - lowered(site.x, site.y) } : site,
     ),
     outlines: built.outlines,
+    pose(next) {
+      const { parts, caps } = describePanelHardware(definition, { values: next });
+      if (leaning(caps) !== leans) {
+        leans = leaning(caps);
+        face.geometry.dispose();
+        face.geometry = print(caps);
+      }
+      return onFloor(parts);
+    },
     dispose: () => face.geometry.dispose(),
   };
 }

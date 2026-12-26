@@ -93,8 +93,8 @@ function ornament(plate, motifs, keepouts) {
   return mask + group([drawMotifs(plate, motifs, keepouts)], { mask: 'url(#ornament)' });
 }
 
-/** A key with a level top, on which lettering can lie. */
-const hasCap = ({ shape, key, point, oval }) => shape === 'button' && key && !point && !oval;
+/** A key or rocker with a level top, on which lettering can lie. */
+const hasCap = ({ shape, key, point, oval }) => (shape === 'button' || shape === 'toggle') && key && !point && !oval;
 
 /** Mounting screws of a colour are part of the look; bare ones are left to their holes. */
 const coloured = ({ screws, screwColor }) =>

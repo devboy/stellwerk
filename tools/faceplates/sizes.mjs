@@ -11,3 +11,12 @@ export const pictureSizes = (width, height) => ({
   display: across(width, height, DISPLAY_LIMITS),
   close: across(width, height, CLOSE_LIMITS),
 });
+
+const ENDINGS = { full: '', display: '.display', bareFull: '.bare', bareDisplay: '.bare.display' };
+
+/** The names the pictures of one drawing are kept under. */
+export const keptNames = (stem, stamp) =>
+  Object.fromEntries(Object.entries(ENDINGS).map(([size, ending]) => [size, `${stem}-${stamp}${ending}.webp`]));
+/** The names they go by in the output. */
+export const writtenNames = stem =>
+  Object.fromEntries(Object.entries(ENDINGS).map(([size, ending]) => [size, `${stem}${ending}.webp`]));

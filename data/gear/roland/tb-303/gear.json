@@ -1,0 +1,722 @@
+{
+  "id": "roland/tb-303",
+  "manufacturer": "Roland",
+  "model": "TB-303",
+  "description": "Bass synthesizer with a step sequencer",
+  "kind": ["synth", "sequencer"],
+  "size": {
+    "widthMm": 300,
+    "heightMm": 55,
+    "depthMm": 146
+  },
+  "body": {
+    "widthMm": 300,
+    "depthMm": 146,
+    "heightMm": 42,
+    "edgeMm": 1.5,
+    "feetMm": 2,
+    "color": "#c3c3bf"
+  },
+  "top": {
+    "finish": "silver",
+    "ports": [],
+    "controls": [
+      {
+        "id": "tuning",
+        "label": "Tuning",
+        "xMm": 88.72,
+        "yMm": 17.25,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "cutoff",
+        "label": "Cut off freq",
+        "xMm": 111.22,
+        "yMm": 17.25,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "resonance",
+        "label": "Resonance",
+        "xMm": 133.62,
+        "yMm": 17.25,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "envMod",
+        "label": "Env mod",
+        "xMm": 156.01,
+        "yMm": 16.82,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "decay",
+        "label": "Decay",
+        "xMm": 178.52,
+        "yMm": 16.82,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "accent",
+        "label": "Accent",
+        "xMm": 201.23,
+        "yMm": 16.82,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#b2b4b8",
+        "capFinish": "metal",
+        "bodyColor": "#85878b",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "tempo",
+        "label": "Tempo",
+        "xMm": 43.72,
+        "yMm": 53.25,
+        "kind": "knob",
+        "diameterMm": 20.0,
+        "color": "#c0c2c5",
+        "capFinish": "metal",
+        "bodyColor": "#94969a",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 5
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 262.31,
+        "yMm": 53.04,
+        "kind": "knob",
+        "diameterMm": 20.0,
+        "color": "#c0c2c5",
+        "capFinish": "metal",
+        "bodyColor": "#94969a",
+        "bodyFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.78,
+        "mark": "line",
+        "markColor": "#4a4c50",
+        "min": 0,
+        "max": 10,
+        "default": 0
+      },
+      {
+        "id": "trackGroup",
+        "label": "Track / pattern group",
+        "xMm": 88.93,
+        "yMm": 53.36,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "diameterMm": 21,
+        "min": 1,
+        "max": 7,
+        "step": 1,
+        "default": 1,
+        "startDeg": -106,
+        "endDeg": 77,
+        "color": "#cfd1d4",
+        "capFinish": "metal",
+        "bodyColor": "#a6a9ad",
+        "bodyFinish": "metal",
+        "grip": "bar",
+        "mark": "line",
+        "markColor": "#5a5c60",
+        "faceShare": 0.4
+      },
+      {
+        "id": "mode",
+        "label": "Mode: track write, track play, pattern play, pattern write",
+        "xMm": 133.62,
+        "yMm": 53.36,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "diameterMm": 21,
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "default": 3,
+        "startDeg": 45,
+        "endDeg": 134,
+        "color": "#cfd1d4",
+        "capFinish": "metal",
+        "bodyColor": "#a6a9ad",
+        "bodyFinish": "metal",
+        "grip": "bar",
+        "mark": "line",
+        "markColor": "#5a5c60",
+        "faceShare": 0.4
+      },
+      {
+        "id": "patternClear",
+        "label": "Pattern clear, D.C., bar reset",
+        "xMm": 20.89,
+        "yMm": 93.91,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.6,
+        "keycap": {
+          "widthMm": 12.0,
+          "heightMm": 5.6
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "runStop",
+        "label": "Run / stop",
+        "xMm": 20.89,
+        "yMm": 114.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "keycap": {
+          "widthMm": 18.2,
+          "heightMm": 11.8
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "pitchMode",
+        "label": "Pitch mode",
+        "xMm": 50.68,
+        "yMm": 94.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.4,
+        "keycap": {
+          "widthMm": 11.6,
+          "heightMm": 5.4
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "function",
+        "label": "Function, bar",
+        "xMm": 44.68,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "c",
+        "label": "C, pattern 1, selector 1",
+        "xMm": 74.15,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "d",
+        "label": "D, pattern 2, selector 2",
+        "xMm": 90.65,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "e",
+        "label": "E, pattern 3, selector 3",
+        "xMm": 107.04,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "f",
+        "label": "F, pattern 4, selector 4",
+        "xMm": 123.44,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "g",
+        "label": "G, pattern 5, selector 5",
+        "xMm": 139.94,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "a",
+        "label": "A, pattern 6, selector 6",
+        "xMm": 156.23,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "b",
+        "label": "B, pattern 7, selector 7",
+        "xMm": 172.52,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "cUpper",
+        "label": "Upper C, pattern 8, selector 8",
+        "xMm": 188.8,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "step",
+        "label": "Transpose down, step, selector 9",
+        "xMm": 206.16,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "triplet",
+        "label": "Transpose up, triplet, selector 0",
+        "xMm": 222.55,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "accentKey",
+        "label": "Accent, pattern section A, selector 100",
+        "xMm": 238.95,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "slideKey",
+        "label": "Slide, pattern section B, selector 200",
+        "xMm": 255.45,
+        "yMm": 114.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 5.9,
+          "heightMm": 12.0
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "cSharp",
+        "label": "C sharp, delete",
+        "xMm": 82.51,
+        "yMm": 95.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.7,
+        "keycap": {
+          "widthMm": 5.7,
+          "heightMm": 11.7
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "dSharp",
+        "label": "D sharp, insert",
+        "xMm": 98.69,
+        "yMm": 95.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.7,
+        "keycap": {
+          "widthMm": 5.7,
+          "heightMm": 11.7
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "fSharp",
+        "label": "F sharp",
+        "xMm": 131.79,
+        "yMm": 95.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.7,
+        "keycap": {
+          "widthMm": 5.7,
+          "heightMm": 11.7
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "gSharp",
+        "label": "G sharp",
+        "xMm": 147.97,
+        "yMm": 95.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.7,
+        "keycap": {
+          "widthMm": 5.7,
+          "heightMm": 11.7
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "aSharp",
+        "label": "A sharp",
+        "xMm": 164.05,
+        "yMm": 95.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.7,
+        "keycap": {
+          "widthMm": 5.7,
+          "heightMm": 11.7
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "slide",
+        "label": "Slide (time mode)",
+        "xMm": 254.49,
+        "yMm": 89.63,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 12.3,
+          "heightMm": 5.9
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "back",
+        "label": "Back",
+        "xMm": 279.24,
+        "yMm": 93.59,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.9,
+        "keycap": {
+          "widthMm": 12.3,
+          "heightMm": 5.9
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      },
+      {
+        "id": "writeNext",
+        "label": "Write / next, D.S., tap",
+        "xMm": 279.24,
+        "yMm": 114.06,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 12.3,
+        "keycap": {
+          "widthMm": 18.8,
+          "heightMm": 12.3
+        },
+        "color": "#c4c6c9",
+        "bezel": "#2a2a2b",
+        "capFinish": "metal"
+      }
+    ]
+  },
+  "back": {
+    "finish": "silver",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Output",
+        "xMm": 36.43,
+        "yMm": 24.29,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 10.8,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9babc"
+      },
+      {
+        "id": "headphone",
+        "label": "Headphone",
+        "xMm": 55.46,
+        "yMm": 24.29,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 10.8,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9babc"
+      },
+      {
+        "id": "gateOut",
+        "label": "Gate out",
+        "xMm": 70.23,
+        "yMm": 25.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 6.8,
+        "nut": "round"
+      },
+      {
+        "id": "cvOut",
+        "label": "CV out",
+        "xMm": 82.38,
+        "yMm": 25.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 6.8,
+        "nut": "round"
+      },
+      {
+        "id": "syncIn",
+        "label": "Sync in (DIN sync)",
+        "xMm": 239.58,
+        "yMm": 21.33,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "DIN sync",
+        "diameterMm": 15.0,
+        "socket": "din-ring",
+        "color": "#17171a"
+      },
+      {
+        "id": "mixIn",
+        "label": "Mix in",
+        "xMm": 280.93,
+        "yMm": 24.94,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 10.8,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9babc"
+      }
+    ],
+    "controls": [
+      {
+        "id": "waveform",
+        "label": "Waveform",
+        "xMm": 261.57,
+        "yMm": 19.69,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["square", "sawtooth"],
+        "default": "sawtooth",
+        "diameterMm": 4,
+        "travelMm": 9,
+        "capWidthMm": 4,
+        "capLengthMm": 4.5,
+        "color": "#8d8f92"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://synthfool.com/docs/Roland/TB303/Roland%20TB-303%20Service%20Notes.pdf",
+      "label": "Maker's service notes, first edition: size 300 x 146 x 55 mm, connections, top and rear photos with part names"
+    },
+    {
+      "url": "https://cdn.roland.com/assets/media/pdf/TB-303_OM.pdf",
+      "label": "Maker's owner's manual p. 7 (rear jacks, order), p. 8 (top panel)"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Roland_TB-303_Panel.jpg",
+      "label": "Straight photo of the top of an original TB-303 (printed lettering as in the service notes), colours"
+    },
+    {
+      "url": "https://retrogearshop.com/products/roland-tb-303-141500",
+      "label": "Dealer's photos of TB-303 no. 141500: top and back straight on; places, sizes of parts and height of the case measured from them"
+    }
+  ]
+}

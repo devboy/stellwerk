@@ -66,7 +66,13 @@ export type PanelSite =
       volume: SiteVolume | null;
     };
 
-export type PanelHardware = { sites: PanelSite[]; parts: HardwarePart[]; outlines: AnchorOutlines };
+export type PanelHardware = {
+  sites: PanelSite[];
+  parts: HardwarePart[];
+  outlines: AnchorOutlines;
+  /** Those of the parts that are caps with a level top, on which lettering can lie. */
+  caps: HardwarePart[];
+};
 /** The metal surface pointers land on, and the slightly raised plane hardware stands on once prints are laid over it. */
 export const PANEL_SURFACE_Z = 2.8;
 export const PANEL_FRONT_Z = 3;
@@ -693,16 +699,19 @@ function knobParts(
   return parts;
 }
 
+/** Where in its nut a lever starts. */
+const LEVER_BASE = 2.2;
+
 /** `lean` runs from down (-1) to up (1). A coloured lever is plastic, a bare one metal. */
 function toggleParts(
   x: number,
   y: number,
   radius: number,
   lean: number,
-  { color, collar, nut: kind, nutColor }: Control,
+  { color, collar, nut: kind, nutColor, riseMm }: Control,
 ): HardwarePart[] {
   const nut = radius * 2,
-    reach = Math.min(8.5, radius * 2.6),
+    reach = riseMm ? riseMm - LEVER_BASE : Math.min(8.5, radius * 2.6),
     finished = nutColor ? ({ finish: 'metal', color: colorValue(nutColor) } as const) : ({ finish: 'nickel' } as const);
   return [
     ...(collar
@@ -725,7 +734,7 @@ function toggleParts(
     {
       shape: 'bat',
       ...(color ? ({ finish: 'plastic', color: colorValue(color) } as const) : ({ finish: 'nickel' } as const)),
-      position: [x, y, PANEL_FRONT_Z + 2.2],
+      position: [x, y, PANEL_FRONT_Z + LEVER_BASE],
       scale: [radius * 0.72, radius * 0.72, reach],
       tilt: -0.24 * lean,
     },
@@ -737,15 +746,30 @@ const rim = (bezel: string | undefined) =>
 
 const keyFinish = ({ capFinish }: ControlAppearance): Finish => (capFinish === 'plastic' ? 'button' : capFinish);
 
-function buttonParts(x: number, y: number, diameter: number, look: ControlAppearance, bezel?: string): HardwarePart[] {
+/** How high the rim around a button or key stands: below the top of the lowest. */
+const rimHeight = (rise: number) => Math.min(1.1, rise / 2);
+
+function buttonParts(
+  x: number,
+  y: number,
+  diameter: number,
+  rise: number,
+  look: ControlAppearance,
+  bezel?: string,
+): HardwarePart[] {
   return [
-    { shape: 'collar', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [diameter, diameter, 1.1] },
+    {
+      shape: 'collar',
+      ...rim(bezel),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter, diameter, rimHeight(rise)],
+    },
     {
       shape: 'button',
       finish: keyFinish(look),
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z],
-      scale: [diameter * 0.84, diameter * 0.84, 2.7],
+      scale: [diameter * 0.84, diameter * 0.84, rise],
     },
   ];
 }
@@ -755,40 +779,41 @@ function keyParts(
   x: number,
   y: number,
   { widthMm: width, heightMm: height, oval, dish, point }: Keycap,
+  rise: number,
   look: ControlAppearance,
   bezel?: string,
 ): HardwarePart[] {
   if (point) {
     const side = point === 'left' ? -1 : 1;
     // A smaller triangle shares the middle of weight, a third of the way from the flat side.
-    const triangle = (share: number, rise: number) => ({
+    const triangle = (share: number, high: number) => ({
       shape: 'triangle' as const,
       position: [x - side * width * (1 / 6 + share / 3), y, PANEL_FRONT_Z] as const,
       turn: (-side * Math.PI) / 2,
-      scale: [height * share, width * share, rise] as const,
+      scale: [height * share, width * share, high] as const,
     });
     return [
-      { ...triangle(1, 1.1), ...rim(bezel) },
-      { ...triangle(0.82, 2.7), finish: keyFinish(look), color: look.cap },
+      { ...triangle(1, rimHeight(rise)), ...rim(bezel) },
+      { ...triangle(0.82, rise), finish: keyFinish(look), color: look.cap },
     ];
   }
   const shape = oval ? 'button' : 'keycap',
     hollow = Math.min(width, height) * 0.6;
   return [
-    { shape, ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [width, height, 1.1] },
+    { shape, ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [width, height, rimHeight(rise)] },
     {
       shape,
       finish: keyFinish(look),
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z],
-      scale: [width - KEY_RIM, height - KEY_RIM, KEY_HEIGHT],
+      scale: [width - KEY_RIM, height - KEY_RIM, rise],
     },
     ...(dish
       ? [
           {
             shape: 'ring',
             finish: 'steel',
-            position: [x, y, PANEL_FRONT_Z + 2.75],
+            position: [x, y, PANEL_FRONT_Z + rise + 0.05],
             scale: [hollow, hollow, 1],
           } satisfies HardwarePart,
         ]
@@ -796,45 +821,62 @@ function keyParts(
   ];
 }
 
-const KEY_HEIGHT = 2.7,
+/** How far a button or key stands out of the panel, and a rocker, where the library does not say. */
+const KEY_RISE = 2.7,
+  ROCKER_RISE = 3.4,
   KEY_RIM = 0.9;
 
-/** The level top of every key that can carry lettering, just above its cap and clear of its rounded corners. */
-export const keyTops = (definition: Definition) =>
-  definition.controls.flatMap(({ kind, grip, keycap, xMm, yMm }) =>
-    kind !== 'button' || !keycap || keycap.oval || keycap.point || keycap.flat || keycap.dish
-      ? []
-      : [
-          {
-            x: xMm,
-            y: -yMm,
-            z: PANEL_FRONT_Z + (grip === 'pad' ? PAD_HEIGHT : KEY_HEIGHT) + 0.03,
-            width: (keycap.widthMm - KEY_RIM) * 0.88,
-            height: (keycap.heightMm - KEY_RIM) * 0.88,
-          },
-        ],
-  );
+/** Whether the top of a key is one level field. */
+const isLevel = ({ oval, point, dish }: Keycap) => !oval && !point && !dish;
+
+/**
+ * The corners of what a cap has for lettering, counterclockwise: just above its top, clear of its rounded corners and
+ * leaning with it.
+ */
+export function capTop({
+  position: [x, y, z],
+  scale: [width, height, rise],
+  tilt = 0,
+  turn = 0,
+}: HardwarePart): Triple[] {
+  const share = 0.44,
+    above = rise + 0.03;
+  return [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ].map(([right, up]) => {
+    const across = right! * width * share,
+      along = up! * height * share * Math.cos(tilt) - above * Math.sin(tilt);
+    return [
+      x + across * Math.cos(turn) - along * Math.sin(turn),
+      y + across * Math.sin(turn) + along * Math.cos(turn),
+      z + up! * height * share * Math.sin(tilt) + above * Math.cos(tilt),
+    ];
+  });
+}
 
 /** A rocker on its frame, the end it leans to pressed in. Laid out to travel bottom to top, like a lever. */
 function rockerParts(
   x: number,
   y: number,
   { widthMm, heightMm }: Keycap,
+  rise: number,
   lean: number,
   angleDeg: number,
   look: ControlAppearance,
-  bezel?: string,
 ): HardwarePart[] {
   const sideways = Math.abs(Math.sin((angleDeg * Math.PI) / 180)) > 0.7;
   const [across, along] = sideways ? [heightMm, widthMm] : [widthMm, heightMm];
   return [
-    { shape: 'keycap', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [across, along, 1.1] },
+    { shape: 'keycap', ...rim(undefined), position: [x, y, PANEL_FRONT_Z], scale: [across, along, rimHeight(rise)] },
     {
       shape: 'keycap',
       finish: keyFinish(look),
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z + 0.4],
-      scale: [across - 1.4, along - 1.4, 3],
+      scale: [across - 1.4, along - 1.4, rise - 0.4],
       tilt: -0.17 * lean,
     },
   ];
@@ -1034,22 +1076,28 @@ const MARKED_CAPS: Record<string, typeof litParts> = {
 };
 
 /** A soft pad to be played: matt, on a rim of its own. */
-const PAD_HEIGHT = 3.6;
+const PAD_RISE = 3.6;
 function padParts(
   x: number,
   y: number,
   { widthMm, heightMm }: Keycap,
+  rise: number,
   look: ControlAppearance,
   bezel?: string,
 ): HardwarePart[] {
   return [
-    { shape: 'keycap', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [widthMm, heightMm, 1] },
+    {
+      shape: 'keycap',
+      ...rim(bezel),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [widthMm, heightMm, Math.min(1, rise / 2)],
+    },
     {
       shape: 'pad',
       finish: 'paint',
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z],
-      scale: [widthMm - 1.2, heightMm - 1.2, PAD_HEIGHT],
+      scale: [widthMm - 1.2, heightMm - 1.2, rise],
     },
   ];
 }
@@ -1186,7 +1234,8 @@ function keyVolume(keycap: Keycap, depth: number): SiteVolume {
 export function describePanelHardware(definition: Definition, instance: Pick<Instance, 'values'>): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
   const sites: PanelSite[] = [];
-  const parts: HardwarePart[] = [];
+  const parts: HardwarePart[] = [],
+    caps: HardwarePart[] = [];
 
   for (const port of definition.ports) {
     const { xMm: x, yMm } = port,
@@ -1217,6 +1266,14 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
   const controls = definition.controls.filter(isIndependentPhysicalControl);
   /** What a round control is made of: what the library says, and else black plastic. */
   const lookOf = (control: Control) => statedAppearance(control, DEFAULT_APPEARANCE);
+
+  /** How high the ring around the inner knob of a double one stands, which carries it. */
+  const ringRise = ({ id, xMm, yMm }: Control) =>
+    Math.max(
+      ...controls
+        .filter(other => other.id !== id && other.xMm === xMm && other.yMm === yMm && concentric.has(other.id))
+        .map(({ riseMm = SKIRT_HEIGHT }) => riseMm),
+    );
 
   for (const control of controls) {
     const { xMm: x, yMm } = control,
@@ -1272,27 +1329,33 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
       } else if (diameter > 0 && physicalType === 'touchpad') {
         parts.push(...touchpadParts(x, y, diameter));
         volume = round(diameter, 0.1);
-      } else if (control.keycap && control.grip === 'pad') {
-        parts.push(...padParts(x, y, control.keycap, lookOf(control), control.bezel));
-        volume = keyVolume(control.keycap, PAD_HEIGHT);
       } else if (control.keycap) {
-        parts.push(...keyParts(x, y, control.keycap, lookOf(control), control.bezel));
-        volume = keyVolume(control.keycap, KEY_HEIGHT);
+        const { keycap, bezel } = control,
+          pad = control.grip === 'pad',
+          rise = control.riseMm ?? (pad ? PAD_RISE : KEY_RISE),
+          built = (pad ? padParts : keyParts)(x, y, keycap, rise, lookOf(control), bezel);
+        parts.push(...built);
+        if (isLevel(keycap)) caps.push(built[1]!);
+        volume = keyVolume(keycap, rise);
       } else if (diameter > 0) {
-        parts.push(...buttonParts(x, y, diameter, lookOf(control), control.bezel));
-        volume = round(diameter, 2.7);
+        const rise = control.riseMm ?? KEY_RISE;
+        parts.push(...buttonParts(x, y, diameter, rise, lookOf(control), control.bezel));
+        volume = round(diameter, rise);
       }
     } else if (control.kind === 'switch' && physicalType !== 'rotary-selector') {
       const lean = leanAt(control, instance.values[control.id]) ?? -1;
       if (control.keycap) {
         const angle = travelDeg(control),
-          built = rockerParts(x, y, control.keycap, lean, angle, lookOf(control), control.bezel);
-        parts.push(...turned(built, x, y, angle));
-        volume = keyVolume(control.keycap, 4);
+          rise = control.riseMm ?? ROCKER_RISE,
+          built = turned(rockerParts(x, y, control.keycap, rise, lean, angle, lookOf(control)), x, y, angle);
+        parts.push(...built);
+        caps.push(built[1]!);
+        // The end that is not pressed in stands above its middle.
+        volume = keyVolume(control.keycap, rise + 0.6);
       } else if (diameter > 0) {
         const built = toggleParts(x, y, diameter / 2, lean, control);
         parts.push(...turned(built, x, y, travelDeg(control)));
-        volume = round(diameter, 5);
+        volume = round(diameter, control.riseMm ?? 5);
       }
     } else if (control.kind === 'touchpoint') {
       if (diameter > 0) {
@@ -1324,9 +1387,13 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
         const across = control.skirt ? diameter * control.skirt.knob : diameter;
         const foot = control.skirt && !control.skirt.ink ? control.skirt : undefined;
         const footHeight = !foot ? 0 : foot.finish === 'clear' ? CLEAR_FLANGE_HEIGHT : FLANGE_HEIGHT;
-        const lowerTier = (ring && !stacked ? SKIRT_HEIGHT : 0) + footHeight;
-        // A lobed knob stands taller than others of its width.
-        const height = stacked ? SKIRT_HEIGHT : knobHeight(across) * (control.grip === 'lobed' ? 1.25 : 1);
+        const lowerTier = (ring && !stacked ? ringRise(control) : 0) + footHeight;
+        const height = control.riseMm
+          ? control.riseMm - lowerTier
+          : stacked
+            ? SKIRT_HEIGHT
+            : // A lobed knob stands taller than others of its width.
+              knobHeight(across) * (control.grip === 'lobed' ? 1.25 : 1);
         const look = lookOf(control),
           turn = pointerAt(control, instance.values[control.id]),
           full = foot ? diameter : across;
@@ -1348,5 +1415,5 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
     else if (part.finish !== 'bore') part.layer = 'control';
   });
   parts.push(...screwParts(definition), ...screwHeadParts(definition), ...screenParts(definition));
-  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters) };
+  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps };
 }

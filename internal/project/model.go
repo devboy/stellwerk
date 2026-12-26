@@ -164,8 +164,10 @@ type Control struct {
 	Options    []string `json:"options,omitempty" yaml:"options,omitempty"`
 	Default    any      `json:"default,omitempty" yaml:"default,omitempty"`
 	DiameterMM float64  `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
-	TravelMM   float64  `json:"travelMm,omitempty" yaml:"travelMm,omitempty"`
-	Axis       Axis     `json:"axis,omitempty" yaml:"axis,omitempty"`
+	// RiseMM is how far a knob, button, key or lever stands out of the panel, where that is not usual for its size.
+	RiseMM   float64 `json:"riseMm,omitempty" yaml:"riseMm,omitempty"`
+	TravelMM float64 `json:"travelMm,omitempty" yaml:"travelMm,omitempty"`
+	Axis     Axis    `json:"axis,omitempty" yaml:"axis,omitempty"`
 	// AngleDeg tilts the travel of a lever or cap, clockwise from upright. Axis "horizontal" is its way of saying 90.
 	AngleDeg    float64 `json:"angleDeg,omitempty" yaml:"angleDeg,omitempty"`
 	CapWidthMM  float64 `json:"capWidthMm,omitempty" yaml:"capWidthMm,omitempty"`
