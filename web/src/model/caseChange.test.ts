@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import type { Project } from '../generated/contracts.ts';
-import { caseWithoutRow, entryOf, lockedOut, makersWord, otherCase, recase, sizedCase } from './caseChange.ts';
+import { caseWithoutRow, entryOf, lockedOut, makersWord, otherCase, recase, sizedCase, sizeOf } from './caseChange.ts';
 import { uprightRows } from './caseSizes.ts';
-import { DOEPFER_CASE, LAKE_BUILT, LAKE_CASE } from './libraryCases.ts';
+import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
 import { travelSize, travelSizing } from './travelCase.ts';
 import { cable, patched } from './testProject.ts';
@@ -231,4 +231,22 @@ test('a Doepfer case has the maker’s figures at a size Doepfer builds, and kee
   assert.equal(sizedCase(monster, { hp: 104, rows: 4, base: false }).limits, undefined);
   const own = { ...free, limits: { moduleDepthMm: 50 } };
   assert.deepEqual(sizedCase(own, { hp: 168, rows: 4, base: false }).limits, own.limits);
+});
+
+test('a folding case has as many rows in each half, and a rack goes there and back without losing a module', () => {
+  const own = rack(),
+    folded = recase(own, otherCase(own.case, FOLD_CASE));
+  // Five rows make three in each half; the last one stays empty.
+  assert.deepEqual(sizeOf(folded.project.case), { hp: 126, rows: 3, angle: 80 });
+  assert.deepEqual(folded.toDesk, []);
+  assert.deepEqual(folded.project.case.placements, own.case.placements);
+  nothingLost(own, recase(folded.project, otherCase(folded.project.case, DOEPFER_CASE)).project);
+  const two = sizedCase(folded.project.case, { hp: 126, rows: 2, angle: 60 });
+  assert.deepEqual(
+    two.banks.map(({ tiltDeg }) => tiltDeg),
+    [30, 90],
+  );
+  const without = caseWithoutRow(two, two.rows[0]!.id);
+  assert.deepEqual(sizeOf(without), { hp: 126, rows: 1, angle: 60 });
+  assert.equal(without.rows[0]!.id, two.rows[1]!.id);
 });

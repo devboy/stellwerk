@@ -1,5 +1,5 @@
 import type { Case, Row } from '../generated/contracts.ts';
-import { clamp, newRowId, uprightRows, widestHp, type CaseSize, type CaseSizing } from './caseSizes.ts';
+import { clamp, newRowId, uprightRows, widestHp, span, type CaseSize, type CaseSizing } from './caseSizes.ts';
 
 /** The widest the maker builds, and as few and as many upright rows as its portable cases have: 12U to 18U. */
 const HP = { min: 42, max: 168 },
@@ -42,6 +42,8 @@ export function lakeSizing(built: Case): CaseSizing {
     uprightRows(value).length ? { hp: widestHp(value), rows: value.rows.length } : undefined;
   return {
     range,
+    totals: span(range.rows),
+    holding: (hp, rows) => ({ hp, rows }),
     sizeOf,
     like: value => ({ hp: clamp(widestHp(value), range.hp), rows: clamp(value.rows.length, range.rows) }),
     resized(value, { hp, rows }) {

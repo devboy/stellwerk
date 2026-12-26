@@ -175,6 +175,8 @@ func limits(out *strings.Builder) {
 	fmt.Fprintf(out, "export const MAX_NOTE_BYTES = %d;\n", project.MaxNoteBytes)
 	fmt.Fprintf(out, "/** The sizes a travel case is made in. */\nexport const TRAVEL_LIMITS = { hp: { min: %d, max: %d }, rows: { min: %d, max: %d } } as const;\n",
 		project.TravelMinHP, project.TravelMaxHP, project.TravelMinRows, project.TravelMaxRows)
+	fmt.Fprintf(out, "/** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */\nexport const FOLD_LIMITS = { rows: { min: %d, max: %d }, tiltDeg: { max: %d } } as const;\n",
+		project.FoldMinRows, project.FoldMaxRows, project.FoldMaxTiltDeg)
 	keys := make([]string, len(project.UnsafeQueryKeys))
 	for i, key := range project.UnsafeQueryKeys {
 		keys[i] = "'" + key + "'"

@@ -23,8 +23,8 @@ export function CaseForm({ value, onSave, onDirtyChange, onResize, disabled }: P
     value,
     onDirtyChange,
   );
-  /** A travel case has its shape chosen on the case, so there is nothing to measure. */
-  const travel = value.body === 'travel';
+  /** A case that comes in any size has its shape chosen on the case, so there is nothing to measure. */
+  const free = value.body === 'travel' || value.body === 'fold';
   const save = (event: FormEvent) => {
     event.preventDefault();
     const problem = geometryProblem(draft);
@@ -46,7 +46,7 @@ export function CaseForm({ value, onSave, onDirtyChange, onResize, disabled }: P
       <FormSection title="Size and rows" hint="These are normally changed right on the case, in the view.">
         <Button onClick={onResize}>Change them on the case</Button>
       </FormSection>
-      {!travel && <Measurements value={draft} disabled={disabled} onChange={setDraft} onProblem={setMessage} />}
+      {!free && <Measurements value={draft} disabled={disabled} onChange={setDraft} onProblem={setMessage} />}
       {conflicts.length > 0 && (
         <GeometryConflicts
           conflicts={conflicts}
@@ -62,7 +62,7 @@ export function CaseForm({ value, onSave, onDirtyChange, onResize, disabled }: P
           </p>
         )}
         <Button submit look="main" disabled={disabled || conflicts.length > 0 || !dirty}>
-          {travel ? 'Save power and depth' : 'Save case'}
+          {free ? 'Save power and depth' : 'Save case'}
         </Button>
       </div>
     </form>

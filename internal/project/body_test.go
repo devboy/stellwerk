@@ -43,3 +43,26 @@ func TestTravelCaseSizeIsReadableFromBanksAndRows(t *testing.T) {
 		}
 	}
 }
+
+func TestFoldingCaseSizeIsReadableFromBanksAndRows(t *testing.T) {
+	fold := func() Case {
+		return Case{Body: BodyFold,
+			Banks: []Bank{{ID: "bank-upper", TiltDeg: 10}, {ID: "bank-lower", TiltDeg: 90}},
+			Rows:  []Row{{ID: "a", BankID: "bank-upper", CapacityHP: 104}, {ID: "b", BankID: "bank-lower", CapacityHP: 104}}}
+	}
+	if err := validateBody(fold()); err != nil {
+		t.Fatal(err)
+	}
+	for name, broken := range map[string]func(*Case){
+		"leaning too far": func(c *Case) { c.Banks[0].TiltDeg = 40 },
+		"one half":        func(c *Case) { c.Banks = c.Banks[:1] },
+		"unlike halves":   func(c *Case) { c.Rows = append(c.Rows, Row{ID: "c", BankID: "bank-lower", CapacityHP: 104}) },
+		"two widths":      func(c *Case) { c.Rows[1].CapacityHP = 84 },
+	} {
+		c := fold()
+		broken(&c)
+		if validateBody(c) == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+}

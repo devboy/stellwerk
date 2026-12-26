@@ -72,9 +72,10 @@ type CaseBody string
 const (
 	BodyLake   CaseBody = "lake"
 	BodyTravel CaseBody = "travel"
+	BodyFold   CaseBody = "fold"
 )
 
-func (CaseBody) Values() []CaseBody { return []CaseBody{BodyLake, BodyTravel} }
+func (CaseBody) Values() []CaseBody { return []CaseBody{BodyLake, BodyTravel, BodyFold} }
 
 type InstanceStatus string
 
