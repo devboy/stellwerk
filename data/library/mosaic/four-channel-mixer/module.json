@@ -1,0 +1,181 @@
+{
+  "id": "mosaic/four-channel-mixer",
+  "manufacturer": "Mosaic",
+  "model": "Four Channel Mixer",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "Four inputs with a level knob each, summed to one output. The inputs are DC coupled, so it mixes control voltages as well as audio. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 41,
+    "minus12Ma": 41,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Four_Channel_Mixer-mwcb.pdf",
+    "label": "Maker manual and product page: +12V = 41mA, -12V = 41mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 9.2,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 22.4,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 35.5,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 48.7,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "mix",
+      "label": "Mix Out",
+      "xMm": 61.6,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 8.4,
+      "yMm": 13.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 25,
+      "yMm": 13.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 43.6,
+      "yMm": 13.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 61.6,
+      "yMm": 13.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/mixer",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Four_Channel_Mixer-mwcb.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

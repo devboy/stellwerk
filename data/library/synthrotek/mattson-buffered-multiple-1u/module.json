@@ -1,0 +1,165 @@
+{
+  "id": "synthrotek/mattson-buffered-multiple-1u",
+  "manufacturer": "Synthrotek",
+  "model": "1U Mattson Buffered Multiple",
+  "aliases": [
+    "Mattson Buffered Multiple 1U",
+    "1U Mattson Buffered Mult"
+  ],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "A precision buffered multiple for pitch voltages that sends one input to eight outputs. A second input takes over the lower four, giving two one-to-four multiples.",
+  "does": [
+    "utility"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "metal",
+      "name": "Metal"
+    }
+  ],
+  "defaultVariant": "black",
+  "power": {
+    "plus12Ma": 18,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://store.synthrotek.com/1u_mattson_buffered_multiple_kit",
+    "label": "Maker store page: +12V 18 mA, -12V 18 mA"
+  },
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.6
+    },
+    {
+      "x": 95.4,
+      "y": 2.6
+    },
+    {
+      "x": 7.3,
+      "y": 37.0
+    },
+    {
+      "x": 95.4,
+      "y": 37.0
+    }
+  ],
+  "ports": [
+    {
+      "id": "inA",
+      "label": "In A",
+      "xMm": 6.18,
+      "yMm": 13.93,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "inB",
+      "label": "In B",
+      "xMm": 6.18,
+      "yMm": 26.33,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "a1",
+      "label": "Out A1",
+      "xMm": 47.52,
+      "yMm": 14.27,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "a2",
+      "label": "Out A2",
+      "xMm": 63.32,
+      "yMm": 14.27,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "a3",
+      "label": "Out A3",
+      "xMm": 79.32,
+      "yMm": 14.27,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "a4",
+      "label": "Out A4",
+      "xMm": 95.32,
+      "yMm": 14.27,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "b1",
+      "label": "Out B1",
+      "xMm": 47.52,
+      "yMm": 26.47,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "b2",
+      "label": "Out B2",
+      "xMm": 63.32,
+      "yMm": 26.47,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "b3",
+      "label": "Out B3",
+      "xMm": 79.32,
+      "yMm": 26.47,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "b4",
+      "label": "Out B4",
+      "xMm": 95.32,
+      "yMm": 26.47,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://store.synthrotek.com/1u_mattson_buffered_multiple_kit",
+      "label": "Maker store page: 20 HP, 32 mm deep, current, one panel for Intellijel and Pulp Logic rows, front picture; pictures of the black and the metal panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "intellijel/power-entry-1u",
+  "manufacturer": "Intellijel",
+  "model": "Power Entry 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "A front-panel inlet for the DC power brick of a powered bus board, with a barrel socket and a rocker switch. It comes with a 2.1 mm or a 2.5 mm socket to suit the supply.",
+  "does": [
+    "utility"
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 33.2,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 33.2,
+      "y": 36.65
+    }
+  ],
+  "ports": [],
+  "controls": [
+    {
+      "id": "power",
+      "label": "Power",
+      "xMm": 30.21,
+      "yMm": 19.62,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 9.6,
+      "color": "#d62b35",
+      "keycap": {
+        "widthMm": 10,
+        "heightMm": 15
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/power-entry-1u/",
+      "label": "Maker product page: 8 HP, 30 mm deep, barrel socket and switch, socket sizes, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

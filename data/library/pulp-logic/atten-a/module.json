@@ -19,7 +19,7 @@
       "xMm": 8.0,
       "yMm": 13.1,
       "direction": "in",
-      "diameterMm": 10.0,
+      "diameterMm": 8.8,
       "nut": "hex",
       "turnDeg": 0
     },
@@ -29,7 +29,7 @@
       "xMm": 22.4,
       "yMm": 13.1,
       "direction": "out",
-      "diameterMm": 10.0,
+      "diameterMm": 8.8,
       "nut": "hex",
       "turnDeg": 20
     }

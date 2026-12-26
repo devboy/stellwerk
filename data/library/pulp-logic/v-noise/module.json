@@ -1,0 +1,110 @@
+{
+  "id": "pulp-logic/v-noise",
+  "manufacturer": "Pulp Logic",
+  "model": "V-Noise",
+  "aliases": [
+    "V Noise",
+    "V-Noise black",
+    "Voltage Controlled Random Pulse Generator"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 25,
+  "description": "Random pulse generator tile whose clock speed follows the knob or a control voltage. Slow it gives random gates, fast it turns into noise.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/v-noise/",
+    "label": "Maker product page: 6 HP, 25 mm deep, +12 V 10 mA, -12 V 5 mA, LFSR random pulse generator, 10 Vpp gates, Rate input normalled to +5 V, knob attenuates the CV, front pictures"
+  },
+  "ports": [
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 7.8,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.4,
+      "yMm": 13,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 85
+    }
+  ],
+  "controls": [
+    {
+      "id": "rateKnob",
+      "label": "Rate",
+      "xMm": 15.2,
+      "yMm": 30.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/v-noise/",
+      "label": "Maker product page: 6 HP, 25 mm deep, +12 V 10 mA, -12 V 5 mA, LFSR random pulse generator, 10 Vpp gates, Rate input normalled to +5 V, knob attenuates the CV, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

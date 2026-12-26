@@ -1,0 +1,576 @@
+{
+  "variants": {
+    "after-later-audio/steps-1u": {
+      "panel": "#111216",
+      "ink": "#f2f1ec",
+      "gold": "#e5cf95",
+      "finish": "satin"
+    }
+  },
+  "name": "STEPS",
+  "maker": "",
+  "title": {
+    "at": [
+      55.65,
+      3
+    ],
+    "cap": 3,
+    "length": 11.4,
+    "color": "$gold"
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        3.6,
+        0.75,
+        7.8,
+        4.5
+      ],
+      "radius": 2.25,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        100.6,
+        1.15,
+        7.8,
+        4.5
+      ],
+      "radius": 2.25,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        3.3,
+        33.65,
+        7.8,
+        4.5
+      ],
+      "radius": 2.25,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        100.2,
+        34.55,
+        7.8,
+        4.5
+      ],
+      "radius": 2.25,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        6.65,
+        24.6
+      ],
+      "cap": 2.1,
+      "length": 8.8
+    },
+    {
+      "text": "STEPS",
+      "at": [
+        23.9,
+        24.8
+      ],
+      "cap": 2.1,
+      "length": 7.6
+    },
+    {
+      "line": [
+        [
+          18.7,
+          9.5
+        ],
+        [
+          20.9,
+          9.5
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          24.1,
+          8.4
+        ],
+        [
+          24.1,
+          11.8
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          27,
+          9.3
+        ],
+        [
+          29.2,
+          9.3
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          28.1,
+          8.2
+        ],
+        [
+          28.1,
+          10.4
+        ]
+      ]
+    },
+    {
+      "text": "LOOP",
+      "at": [
+        37.9,
+        9.1
+      ],
+      "cap": 1.6,
+      "length": 5.8
+    },
+    {
+      "text": "BURST",
+      "at": [
+        37.5,
+        21.2
+      ],
+      "cap": 1.6,
+      "length": 6.3
+    },
+    {
+      "text": "RAND",
+      "at": [
+        47.6,
+        9.2
+      ],
+      "cap": 1.6,
+      "length": 5.9
+    },
+    {
+      "text": "8 STEPS",
+      "at": [
+        47.45,
+        21.3
+      ],
+      "cap": 1.6,
+      "length": 7.4
+    },
+    {
+      "ring": [
+        42.65,
+        26.2
+      ],
+      "r": 3.2,
+      "color": "$gold",
+      "weight": "frame"
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        42,
+        32.7
+      ],
+      "cap": 2,
+      "length": 5.9
+    },
+    {
+      "box": [
+        53.7,
+        14.4,
+        9,
+        11.7
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        54.15,
+        23.25,
+        8.1,
+        2.6
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "STEPS",
+      "at": [
+        58.2,
+        24.55
+      ],
+      "cap": 1.7,
+      "length": 6.8,
+      "color": "$gold"
+    },
+    {
+      "text": "SEQ",
+      "at": [
+        64.35,
+        6.9
+      ],
+      "cap": 1.7,
+      "length": 4.5
+    },
+    {
+      "line": [
+        [
+          54.3,
+          6.8
+        ],
+        [
+          61.4,
+          6.8
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          67.7,
+          6.8
+        ],
+        [
+          74.9,
+          6.8
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          75.4,
+          6.9
+        ],
+        [
+          75.1,
+          34.5
+        ]
+      ]
+    },
+    {
+      "text": "BURST",
+      "at": [
+        93.45,
+        7.1
+      ],
+      "cap": 1.7,
+      "length": 7.4
+    },
+    {
+      "line": [
+        [
+          75.9,
+          7.1
+        ],
+        [
+          88.6,
+          7.1
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          98.2,
+          7.1
+        ],
+        [
+          110.7,
+          7.1
+        ]
+      ]
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        69.45,
+        18.95
+      ],
+      "cap": 2.1,
+      "length": 8.8
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        80.75,
+        18.95
+      ],
+      "cap": 2.1,
+      "length": 9
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        93.1,
+        19.35
+      ],
+      "cap": 2.1,
+      "length": 6
+    },
+    {
+      "line": [
+        [
+          76.9,
+          13.4
+        ],
+        [
+          74,
+          13.4
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          75.1,
+          12
+        ],
+        [
+          73.9,
+          13.4
+        ],
+        [
+          75.1,
+          14.8
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          81.3,
+          22.3
+        ],
+        [
+          81.3,
+          20.8
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          80.1,
+          21.7
+        ],
+        [
+          81.3,
+          20.5
+        ],
+        [
+          82.5,
+          21.7
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "box": [
+        100.9,
+        9.3,
+        9,
+        12
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        101.35,
+        18.15,
+        8.1,
+        2.9
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "GATE",
+      "at": [
+        105.4,
+        19.6
+      ],
+      "cap": 2,
+      "length": 6.4,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        65.2,
+        22.45,
+        9.3,
+        11.65
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        65.65,
+        31.15,
+        8.4,
+        2.7
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "R.GATE",
+      "at": [
+        69.85,
+        32.5
+      ],
+      "cap": 1.8,
+      "length": 7.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        76.6,
+        22.45,
+        9.15,
+        11.65
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        77.05,
+        30.95,
+        8.25,
+        2.9
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        81.2,
+        32.4
+      ],
+      "cap": 2,
+      "length": 7.8,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        88.8,
+        22.45,
+        8.95,
+        11.65
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        89.25,
+        30.95,
+        8.05,
+        2.9
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "PUL",
+      "at": [
+        93.3,
+        32.4
+      ],
+      "cap": 2,
+      "length": 5,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        100.7,
+        22.45,
+        8.95,
+        11.65
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        101.15,
+        30.95,
+        8.05,
+        2.9
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "EOB",
+      "at": [
+        105.2,
+        32.4
+      ],
+      "cap": 2,
+      "length": 5.4,
+      "color": "$gold"
+    }
+  ],
+  "leds": [
+    {
+      "x": 15.35,
+      "y": 10.05,
+      "d": 3.2,
+      "color": "#27a07a"
+    }
+  ]
+}

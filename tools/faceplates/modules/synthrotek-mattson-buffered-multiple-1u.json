@@ -1,0 +1,263 @@
+{
+  "variants": {
+    "synthrotek/mattson-buffered-multiple-1u/black": {
+      "panel": "#18181a",
+      "ink": "#f0f0ee",
+      "finish": "powder"
+    },
+    "synthrotek/mattson-buffered-multiple-1u/metal": {
+      "panel": "#c9cacc",
+      "ink": "#141414",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 800
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        42.45,
+        9.27,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        58.25,
+        9.27,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        74.25,
+        9.27,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        90.25,
+        9.27,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          47.52,
+          14.07
+        ],
+        [
+          95.32,
+          14.07
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "box": [
+        42.45,
+        21.47,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        58.25,
+        21.47,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        74.25,
+        21.47,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        90.25,
+        21.47,
+        10.0,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          47.52,
+          26.27
+        ],
+        [
+          95.32,
+          26.27
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "IN A",
+      "at": [
+        6.32,
+        7.73
+      ],
+      "cap": 1.8,
+      "length": 6
+    },
+    {
+      "text": "IN B",
+      "at": [
+        6.45,
+        32.33
+      ],
+      "cap": 1.8,
+      "length": 6
+    },
+    {
+      "shape": [
+        [
+          11.58,
+          12.93
+        ],
+        [
+          13.58,
+          13.93
+        ],
+        [
+          11.58,
+          14.93
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "shape": [
+        [
+          11.58,
+          25.2
+        ],
+        [
+          13.58,
+          26.2
+        ],
+        [
+          11.58,
+          27.2
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "shape": [
+        [
+          5.38,
+          19.0
+        ],
+        [
+          7.52,
+          19.0
+        ],
+        [
+          6.45,
+          20.87
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "text": "Synthrotek",
+      "at": [
+        26.78,
+        13.67
+      ],
+      "cap": 2.6,
+      "length": 19
+    },
+    {
+      "text": "MATTSON",
+      "at": [
+        26.85,
+        23.27
+      ],
+      "cap": 2.3,
+      "length": 15.4
+    },
+    {
+      "text": "BUFFERED",
+      "at": [
+        26.85,
+        26.13
+      ],
+      "cap": 2.3,
+      "length": 16.6
+    },
+    {
+      "text": "MULTIPLE",
+      "at": [
+        26.85,
+        29.0
+      ],
+      "cap": 2.3,
+      "length": 15.8
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "pulp-logic/nsl-32-vca",
+  "manufacturer": "Pulp Logic",
+  "model": "NSL-32 VCA",
+  "aliases": [
+    "NSL-32",
+    "NSL-32 Opto VCA black",
+    "NSL-32 Black 2019",
+    "NSL-32 Vactrol VCA"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 23,
+  "description": "VCA tile that uses a vactrol, DC coupled for sound and voltages. Its soft, slow fall gives percussive hits a natural tail.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/nsl-32-vactrol-based-vca/",
+    "label": "Maker product page: 6 HP, 23 mm deep, +12 V 10 mA, -12 V 5 mA, DC coupled vactrol VCA, input upper left, output upper right, control lower left, unity at +5 V, front pictures"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.8,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.6,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 7.9,
+      "yMm": 30.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 9
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/nsl-32-vactrol-based-vca/",
+      "label": "Maker product page: 6 HP, 23 mm deep, +12 V 10 mA, -12 V 5 mA, DC coupled vactrol VCA, input upper left, output upper right, control lower left, unity at +5 V, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

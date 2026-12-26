@@ -1,0 +1,144 @@
+{
+  "id": "mosaic/clock",
+  "manufacturer": "Mosaic",
+  "model": "Clock",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A master clock with a rate knob and CV input, a slow and a fast range, and a hold button and gate input that pause it. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 38,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Clock-93a3.pdf",
+    "label": "Maker manual and product page: +12V = 38mA, -12V = 7mA"
+  },
+  "ports": [
+    {
+      "id": "rateCv",
+      "label": "Rate CV",
+      "xMm": 7.9,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "xMm": 7.9,
+      "yMm": 23.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 54
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 33.2,
+      "yMm": 23.4,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 10
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 20.5,
+      "yMm": 13.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "range",
+      "label": "Slow/Fast",
+      "xMm": 33.2,
+      "yMm": 13.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "options": [
+        "Slow",
+        "Fast"
+      ],
+      "default": "Slow",
+      "axis": "horizontal"
+    },
+    {
+      "id": "holdButton",
+      "label": "Hold",
+      "xMm": 20.5,
+      "yMm": 27.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/clock",
+      "label": "Maker product page: 8 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Clock-93a3.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 35.2,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 35.2,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

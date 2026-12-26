@@ -1,0 +1,247 @@
+{
+  "id": "mosaic/quantizer",
+  "manufacturer": "Mosaic",
+  "model": "Quantizer",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A pitch quantizer with a key for every semitone, stored scales, slew and octave shift, and a gate output for every new note. In arpeggiator mode a trigger steps through the chosen notes. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 39,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Quantizer-3wfy.pdf",
+    "label": "Maker manual and product page: +12V = 39mA, -12V = 8mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 8.6,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 8.6,
+      "yMm": 24.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate Out",
+      "xMm": 93,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 93,
+      "yMm": 24.9,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "save",
+      "label": "Save",
+      "xMm": 25,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "load",
+      "label": "Load",
+      "xMm": 35.2,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "arp",
+      "label": "Arp",
+      "xMm": 55.5,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "quant",
+      "label": "Quant",
+      "xMm": 65.7,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 76,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 20,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "scaleDown",
+      "label": "Scale Left",
+      "xMm": 30.1,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "scaleUp",
+      "label": "Scale Right",
+      "xMm": 40.2,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "slewDown",
+      "label": "Slew -",
+      "xMm": 50.4,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "slewUp",
+      "label": "Slew +",
+      "xMm": 60.7,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "octDown",
+      "label": "Oct -",
+      "xMm": 70.9,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    },
+    {
+      "id": "octUp",
+      "label": "Oct +",
+      "xMm": 81.1,
+      "yMm": 23.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/quantizer",
+      "label": "Maker product page: 20 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Quantizer-3wfy.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 95.8,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 95.8,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

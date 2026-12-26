@@ -1,0 +1,442 @@
+{
+  "id": "tubbutec/drummertime-1u",
+  "manufacturer": "Tubbutec",
+  "model": "Drummertime 1U",
+  "variant": "",
+  "hp": 74,
+  "panelHeightMm": 39.65,
+  "depthMm": 12,
+  "description": "A drum sequencer for eight instruments across 74 HP of a 1U row, with a large illuminated key for each of sixteen steps and colour-coded trigger outputs. It takes analogue or MIDI clock, has its own clock too and doubles as a MIDI interface.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tubbutec.de/files/Drummertime/Drummertime%20-%20User%20Manual-web.pdf",
+    "label": "Tubbutec manual: supply current 0-100 mA at +12V only"
+  },
+  "ports": [
+    {
+      "id": "acOut",
+      "label": "AC Out",
+      "xMm": 331.54,
+      "yMm": 13.38,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "bdOut",
+      "label": "BD Out",
+      "xMm": 341.11,
+      "yMm": 13.38,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "snOut",
+      "label": "SN Out",
+      "xMm": 350.68,
+      "yMm": 13.38,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "ltOut",
+      "label": "LT Out",
+      "xMm": 360.13,
+      "yMm": 13.38,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "htOut",
+      "label": "HT Out",
+      "xMm": 331.54,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "cyOut",
+      "label": "CY Out",
+      "xMm": 341.11,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "ohOut",
+      "label": "OH Out",
+      "xMm": 350.68,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "chOut",
+      "label": "CH Out",
+      "xMm": 360.13,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "clkIn",
+      "label": "CLK / MIDI In",
+      "xMm": 369.58,
+      "yMm": 13.38,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "resRsMidiOut",
+      "label": "RES / RS / MIDI Out",
+      "xMm": 369.58,
+      "yMm": 25.9,
+      "direction": "in",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [
+    {
+      "id": "func",
+      "label": "FUNC",
+      "xMm": 9.82,
+      "yMm": 20.44,
+      "kind": "button",
+      "diameterMm": 17.97,
+      "physicalType": "pushbutton",
+      "color": "#1c3c78",
+      "bezel": "#10203c",
+      "keycap": {
+        "widthMm": 17.59,
+        "heightMm": 18.83
+      }
+    },
+    {
+      "id": "ac",
+      "label": "AC",
+      "xMm": 32.07,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "bd",
+      "label": "BD",
+      "xMm": 50.47,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "sn",
+      "label": "SN",
+      "xMm": 69.12,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "lt",
+      "label": "LT",
+      "xMm": 87.76,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "ht",
+      "label": "HT",
+      "xMm": 106.41,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "cy",
+      "label": "CY",
+      "xMm": 125.06,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "oh",
+      "label": "OH",
+      "xMm": 143.7,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "ch",
+      "label": "CH",
+      "xMm": 162.48,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "back",
+      "label": "BACK",
+      "xMm": 181.0,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "fwd",
+      "label": "FWD",
+      "xMm": 199.4,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "song",
+      "label": "SONG",
+      "xMm": 218.04,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "pat",
+      "label": "PAT",
+      "xMm": 236.69,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#d4d1d6",
+      "capFinish": "clear"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 255.34,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 273.98,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 292.63,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    },
+    {
+      "id": "lastStep",
+      "label": "L.STEP",
+      "xMm": 311.28,
+      "yMm": 20.57,
+      "kind": "button",
+      "diameterMm": 17.59,
+      "physicalType": "pushbutton",
+      "bezel": "#0c0c10",
+      "keycap": {
+        "widthMm": 17.35,
+        "heightMm": 18.59
+      },
+      "color": "#1a1a20"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tubbutec.de/drummertime/",
+      "label": "Tubbutec product page: 1U 74 HP version, functions"
+    },
+    {
+      "url": "https://tubbutec.de/files/Drummertime/Drummertime%20-%20User%20Manual-web.pdf",
+      "label": "Tubbutec manual: 74 HP, 12 mm deep with power connector, current, keys and jacks"
+    },
+    {
+      "url": "https://www.nightlife-electronics.com/products/tubbutec-drummertime-1u-74hp-clicky",
+      "label": "Dealer (Nightlife Electronics): straight front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.71,
+      "y": 1.98
+    },
+    {
+      "x": 7.71,
+      "y": 36.8
+    },
+    {
+      "x": 169.93,
+      "y": 2.48
+    },
+    {
+      "x": 169.93,
+      "y": 36.8
+    },
+    {
+      "x": 368.21,
+      "y": 2.48
+    },
+    {
+      "x": 368.21,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Drummertime"
+  ]
+}

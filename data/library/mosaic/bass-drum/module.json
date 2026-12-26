@@ -1,0 +1,178 @@
+{
+  "id": "mosaic/bass-drum",
+  "manufacturer": "Mosaic",
+  "model": "Bass Drum",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 28,
+  "description": "A kick drum voice with knobs and CV inputs for colour, damping and pitch, tracking 1 V per octave so it can also play bass lines. A button fires it by hand. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 83,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Bass_Drum-ean3.pdf",
+    "label": "Maker manual and product page: +12V = 83mA, -12V = 2mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 8.3,
+      "yMm": 26.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "colorCv",
+      "label": "Color CV",
+      "xMm": 22.2,
+      "yMm": 27.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "dampCv",
+      "label": "Damp CV",
+      "xMm": 35.8,
+      "yMm": 26.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "pitchCv",
+      "label": "Pitch CV",
+      "xMm": 49.7,
+      "yMm": 26.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 63.4,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "color",
+      "label": "Color",
+      "xMm": 16.5,
+      "yMm": 13.7,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "damp",
+      "label": "Damp",
+      "xMm": 37,
+      "yMm": 13.7,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 57.5,
+      "yMm": 13.7,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "trigButton",
+      "label": "Trig",
+      "xMm": 5.8,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/bass-drum",
+      "label": "Maker product page: 14 HP, 1U, 28 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Bass_Drum-ean3.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

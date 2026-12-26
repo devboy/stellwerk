@@ -1,0 +1,223 @@
+{
+  "id": "xodes/lb5-1u",
+  "manufacturer": "XODES",
+  "model": "LB5 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Five logic blocks working at once on two inputs: inverters, AND, OR and XOR with their complements, and a flip-flop with reset. Good for combining and dividing gates and triggers.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.xodes.net/product/lb5-1u-eurorack-logic-module",
+    "label": "Maker product page: +12 V 50 mA, -12 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "bd",
+      "label": "B/D",
+      "xMm": 11.3,
+      "yMm": 12.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 70,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "ac",
+      "label": "A/C",
+      "xMm": 11.3,
+      "yMm": 26.85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 176,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 26.55,
+      "yMm": 26.85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 72,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "notB",
+      "label": "NOT B",
+      "xMm": 50.1,
+      "yMm": 12.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 68,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "notA",
+      "label": "NOT A",
+      "xMm": 50.1,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "nand",
+      "label": "NAND",
+      "xMm": 65.5,
+      "yMm": 12.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 76,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "and",
+      "label": "AND",
+      "xMm": 65.5,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 52,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "nor",
+      "label": "NOR",
+      "xMm": 80.6,
+      "yMm": 12.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 57,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "or",
+      "label": "OR",
+      "xMm": 80.6,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 49,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "xnor",
+      "label": "XNOR",
+      "xMm": 95.9,
+      "yMm": 12.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "xor",
+      "label": "XOR",
+      "xMm": 95.9,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 173,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "notQ",
+      "label": "NOT Q",
+      "xMm": 111.2,
+      "yMm": 12.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 5,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 111.2,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 10,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/lb5-1u-eurorack-logic-module",
+      "label": "Maker product page: 24 HP, Intellijel 1U panel, 30 mm deep, +12 V 50 mA, -12 V 0 mA, front picture"
+    },
+    {
+      "url": "https://media.xodes.net/lb5/QUICKSTART_LB5_1U.pdf",
+      "label": "Maker quickstart guide: what the jacks and controls do"
+    }
+  ],
+  "screws": [
+    {
+      "x": 17.7,
+      "y": 2.85
+    },
+    {
+      "x": 104.7,
+      "y": 2.85
+    },
+    {
+      "x": 17.7,
+      "y": 36.8
+    },
+    {
+      "x": 104.7,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

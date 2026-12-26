@@ -1,0 +1,194 @@
+{
+  "variants": {
+    "modular-maculata/mixor-image": {
+      "panel": "#111113",
+      "ink": "#ecebe8",
+      "gold": "#cfae52",
+      "finish": "satin"
+    }
+  },
+  "name": "MIXOR IMAGE",
+  "maker": "MACULATA",
+  "title": {
+    "at": [
+      30.2,
+      3
+    ],
+    "cap": 4,
+    "length": 29.6,
+    "color": "$gold"
+  },
+  "sign": {
+    "at": [
+      41.5,
+      37.6
+    ],
+    "cap": 2.1,
+    "length": 11.6,
+    "color": "$gold"
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        3.3500000000000005,
+        0.9,
+        8.2,
+        4.2
+      ],
+      "fill": "$gold",
+      "radius": 2.1,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        3.3500000000000005,
+        34.55,
+        8.2,
+        4.2
+      ],
+      "fill": "$gold",
+      "radius": 2.1,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        49.07,
+        0.9,
+        8.2,
+        4.2
+      ],
+      "fill": "$gold",
+      "radius": 2.1,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        49.07,
+        34.55,
+        8.2,
+        4.2
+      ],
+      "fill": "$gold",
+      "radius": 2.1,
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "text": "LL",
+      "at": [
+        7.1,
+        7.7
+      ],
+      "cap": 2.7,
+      "length": 3.2
+    },
+    {
+      "text": "CNTR",
+      "at": [
+        21.2,
+        7.7
+      ],
+      "cap": 2.7,
+      "length": 6.8
+    },
+    {
+      "curve": [
+        [
+          25.3,
+          9
+        ],
+        [
+          25.5,
+          7
+        ],
+        [
+          26.6,
+          6.4
+        ],
+        [
+          28.1,
+          6.5
+        ]
+      ]
+    },
+    {
+      "text": "RR",
+      "at": [
+        37.4,
+        7.7
+      ],
+      "cap": 2.7,
+      "length": 3.4
+    },
+    {
+      "text": "L OUT",
+      "at": [
+        53.2,
+        7.8
+      ],
+      "cap": 2.6,
+      "length": 7.2
+    },
+    {
+      "text": "L",
+      "at": [
+        7.2,
+        31.9
+      ],
+      "cap": 2.7,
+      "length": 1.4
+    },
+    {
+      "text": "CNTR",
+      "at": [
+        22.7,
+        31.9
+      ],
+      "cap": 2.7,
+      "length": 6.8
+    },
+    {
+      "text": "R",
+      "at": [
+        37.6,
+        31.9
+      ],
+      "cap": 2.7,
+      "length": 1.5
+    },
+    {
+      "text": "R OUT",
+      "at": [
+        53.2,
+        31.9
+      ],
+      "cap": 2.6,
+      "length": 7.2
+    },
+    {
+      "text": "MODULAR",
+      "at": [
+        18.9,
+        37.6
+      ],
+      "cap": 2.1,
+      "length": 10,
+      "color": "$gold"
+    }
+  ]
+}

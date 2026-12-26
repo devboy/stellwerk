@@ -1,0 +1,45 @@
+{
+  "id": "intellijel/usb-extender-1u",
+  "manufacturer": "Intellijel",
+  "model": "USB Extender 1U",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 39.65,
+  "depthMm": 40,
+  "description": "Brings the Micro USB socket on the back of another module out to the front of a 1U row. It carries no jacks or controls and needs no power.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 2.8,
+      "y": 2.8
+    },
+    {
+      "x": 2.8,
+      "y": 36.7
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.6,
+      "y": 9.6,
+      "diameterMm": 5.5
+    },
+    {
+      "x": 5.6,
+      "y": 28.8,
+      "diameterMm": 5.5
+    }
+  ],
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/usb-extender/",
+      "label": "Maker product page: 2 HP, 40 mm deep with cable, passive, 1U and 3U panels, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

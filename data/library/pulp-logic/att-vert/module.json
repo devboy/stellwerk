@@ -1,0 +1,111 @@
+{
+  "id": "pulp-logic/att-vert",
+  "manufacturer": "Pulp Logic",
+  "model": "Att-Vert",
+  "aliases": [
+    "Att Vert",
+    "Attenuverter Tile",
+    "Att-Vert black",
+    "Att-Vert silver",
+    "Att-Vert black v2"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Attenuverter tile that scales a signal and can turn it upside down. With nothing patched in it serves as a hand-set voltage source.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/att-vert/",
+    "label": "Maker product page: 6 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, attenuverter with a fixed voltage normalled to the input, inverts counterclockwise, silent at the centre, front pictures"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 8.2,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 167
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.3,
+      "yMm": 13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 142
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Attenuvert",
+      "xMm": 15.2,
+      "yMm": 30.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/att-vert/",
+      "label": "Maker product page: 6 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, attenuverter with a fixed voltage normalled to the input, inverts counterclockwise, silent at the centre, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

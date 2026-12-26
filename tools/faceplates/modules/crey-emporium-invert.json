@@ -1,0 +1,86 @@
+{
+  "variants": {
+    "crey-emporium/invert": {
+      "panel": "#12120f",
+      "ink": "#f6f6f2",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      1.6,
+      33
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      3.2,
+      33
+    ],
+    "cap": 0.5
+  },
+  "screwStyle": "hole",
+  "print": [
+    {
+      "ring": [
+        7.6,
+        2.89
+      ],
+      "r": 2.22,
+      "fill": "#efc54a",
+      "color": "#efc54a"
+    },
+    {
+      "ring": [
+        7.6,
+        36.7
+      ],
+      "r": 2.22,
+      "fill": "#efc54a",
+      "color": "#efc54a"
+    },
+    {
+      "ring": [
+        5.03,
+        24.97
+      ],
+      "r": 4.45,
+      "fill": "#ffffff",
+      "color": "#ffffff"
+    },
+    {
+      "text": "Invert",
+      "at": [
+        2.38,
+        4.87
+      ],
+      "cap": 2.44,
+      "length": 7.41,
+      "rotate": -90,
+      "weight": 400
+    },
+    {
+      "line": [
+        [
+          4.08,
+          1.22
+        ],
+        [
+          4.08,
+          8.59
+        ]
+      ],
+      "color": "$ink",
+      "weight": "rule"
+    }
+  ]
+}

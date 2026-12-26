@@ -1,0 +1,178 @@
+{
+  "id": "mosaic/hi-hat",
+  "manufacturer": "Mosaic",
+  "model": "Hi-Hat",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 28,
+  "description": "A hi-hat voice with knobs and CV inputs for timbre, decay and noise, and a button to fire it by hand. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 83,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Hi_Hat-g26h.pdf",
+    "label": "Maker manual and product page: +12V = 83mA, -12V = 2mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 8.3,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "timbreCv",
+      "label": "Timbre CV",
+      "xMm": 22.2,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay CV",
+      "xMm": 35.8,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "noiseCv",
+      "label": "Noise CV",
+      "xMm": 49.7,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 63.4,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "timbre",
+      "label": "Timbre",
+      "xMm": 16.5,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 37.1,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "noise",
+      "label": "Noise",
+      "xMm": 57.5,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "trigButton",
+      "label": "Trig",
+      "xMm": 5.8,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/hi-hat",
+      "label": "Maker product page: 14 HP, 1U, 28 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Hi_Hat-g26h.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

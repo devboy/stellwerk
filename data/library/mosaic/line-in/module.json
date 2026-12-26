@@ -1,0 +1,128 @@
+{
+  "id": "mosaic/line-in",
+  "manufacturer": "Mosaic",
+  "model": "Line In",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A stereo input that brings line-level gear up to modular level, with one gain knob for both sides. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 21,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Line_In-k3st.pdf",
+    "label": "Maker manual and product page: +12V = 23mA, -12V = 21mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "In Left",
+      "xMm": 8.6,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "inR",
+      "label": "In Right",
+      "xMm": 8.6,
+      "yMm": 24.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "outL",
+      "label": "Out Left",
+      "xMm": 32.2,
+      "yMm": 13.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "outR",
+      "label": "Out Right",
+      "xMm": 32.2,
+      "yMm": 24.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 43
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 20.6,
+      "yMm": 19,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/line-input",
+      "label": "Maker product page: 8 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Line_In-k3st.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 35.2,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 35.2,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

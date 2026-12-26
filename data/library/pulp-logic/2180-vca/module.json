@@ -1,0 +1,208 @@
+{
+  "id": "pulp-logic/2180-vca",
+  "manufacturer": "Pulp Logic",
+  "model": "2180 VCA",
+  "aliases": [
+    "2180",
+    "2180 VCA black",
+    "2180 VCA silver"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 43.18,
+  "depthMm": 27,
+  "description": "VCA tile for sound with an exponential response and sliders for input level, bias and control voltage. It stays clean until driven hard.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/2180vca/",
+    "label": "Maker product page: 12 HP, 27 mm deep, +12 V 20 mA, -12 V 20 mA, 2180 VCA for audio, AC coupled, exponential, input level, bias and CV attenuator sliders, LED shows how far it is open, front pictures"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 38.4,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 53.2,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 159
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 38.3,
+      "yMm": 30.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "input",
+      "label": "Input",
+      "xMm": 16.9,
+      "yMm": 12.1,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "bias",
+      "label": "Bias",
+      "xMm": 16.9,
+      "yMm": 21.7,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV Amount",
+      "xMm": 16.9,
+      "yMm": 31.3,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/2180vca/",
+      "label": "Maker product page: 12 HP, 27 mm deep, +12 V 20 mA, -12 V 20 mA, 2180 VCA for audio, AC coupled, exponential, input level, bias and CV attenuator sliders, LED shows how far it is open, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.6
+    },
+    {
+      "x": 56,
+      "y": 2.6
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 56,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "input": {
+          "color": "#161618"
+        },
+        "bias": {
+          "color": "#161618"
+        },
+        "cvAmount": {
+          "color": "#161618"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black",
+  "screwHeads": [
+    {
+      "x": 3.5,
+      "y": 12.1,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30,
+      "y": 12.1,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 3.5,
+      "y": 21.7,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30,
+      "y": 21.7,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 3.5,
+      "y": 31.3,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30,
+      "y": 31.3,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ]
+}

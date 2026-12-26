@@ -1,0 +1,165 @@
+{
+  "id": "mosaic/multiple",
+  "manufacturer": "Mosaic",
+  "model": "Multiple",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 17,
+  "description": "A passive multiple of ten jacks: one signal to eight copies, or two signals to four copies each. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Multiple-wpys.pdf",
+    "label": "Maker manual and product page: passive, 0 mA, needs no power"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 10.1,
+      "yMm": 14.9,
+      "direction": "in",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out1A",
+      "label": "Out 1A",
+      "xMm": 22.9,
+      "yMm": 14.9,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1B",
+      "label": "Out 1B",
+      "xMm": 35.6,
+      "yMm": 14.9,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1C",
+      "label": "Out 1C",
+      "xMm": 48.3,
+      "yMm": 14.9,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1D",
+      "label": "Out 1D",
+      "xMm": 61,
+      "yMm": 14.9,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 57
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 10.1,
+      "yMm": 27.2,
+      "direction": "in",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out2A",
+      "label": "Out 2A",
+      "xMm": 22.9,
+      "yMm": 26.6,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "out2B",
+      "label": "Out 2B",
+      "xMm": 35.6,
+      "yMm": 26.6,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "out2C",
+      "label": "Out 2C",
+      "xMm": 48.3,
+      "yMm": 26.6,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out2D",
+      "label": "Out 2D",
+      "xMm": 61,
+      "yMm": 26.6,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/multiplier",
+      "label": "Maker product page: 14 HP, 1U, 17 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Multiple-wpys.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "transient-modules/u3a",
+  "manufacturer": "Transient Modules",
+  "model": "u3A",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Three attenuverters that scale, offset or invert signals; an empty input gives a fixed voltage from the knob. Unpatched outputs add into the next channel, so the three can mix.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://transientmodules.com/1u-modules",
+    "label": "Maker 1U page: +12 V 30 mA, -12 V 30 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 54.85,
+      "yMm": 13.2,
+      "direction": "in",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 109
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 69.95,
+      "yMm": 13.2,
+      "direction": "in",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 22
+    },
+    {
+      "id": "in3",
+      "label": "IN3",
+      "xMm": 84.55,
+      "yMm": 13.2,
+      "direction": "in",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 22
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 54.85,
+      "yMm": 26.35,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 48
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 69.95,
+      "yMm": 26.35,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "out3",
+      "label": "OUT3",
+      "xMm": 84.55,
+      "yMm": 26.35,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 26
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "Attenuverter 1",
+      "xMm": 7,
+      "yMm": 14.5,
+      "kind": "knob",
+      "diameterMm": 6.7,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "att2",
+      "label": "Attenuverter 2",
+      "xMm": 23.4,
+      "yMm": 14.5,
+      "kind": "knob",
+      "diameterMm": 6.7,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "att3",
+      "label": "Attenuverter 3",
+      "xMm": 39.6,
+      "yMm": 14.5,
+      "kind": "knob",
+      "diameterMm": 6.7,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://transientmodules.com/1u-modules",
+      "label": "Maker 1U page: 18 HP, Intellijel 1U size, 30 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 3
+    },
+    {
+      "x": 84.6,
+      "y": 3
+    },
+    {
+      "x": 7.35,
+      "y": 37
+    },
+    {
+      "x": 84.6,
+      "y": 37
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15.5,
+      "y": 19.8,
+      "diameterMm": 3.3,
+      "drive": "hex"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

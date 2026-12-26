@@ -1,0 +1,147 @@
+{
+  "id": "xodes/mlb-1u",
+  "manufacturer": "XODES",
+  "model": "MLB 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "Voltage-controlled logic block that works as two inverters, as AND, OR or XOR with complementary outputs, or as a D-type flip-flop. A knob or CV picks the function.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.xodes.net/product/mlb-1u-eurorack-malleable-logic-block",
+    "label": "Maker product page: +12 V 40 mA, -12 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "bd",
+      "label": "B/D",
+      "xMm": 8.2,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 24,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "ac",
+      "label": "A/C",
+      "xMm": 8.2,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 65,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 22.1,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 147,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "modeCv",
+      "label": "Mode CV",
+      "xMm": 22.1,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 162,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 52.4,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 115,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 52.4,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 131,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 37.6,
+      "yMm": 27.1,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/mlb-1u-eurorack-malleable-logic-block",
+      "label": "Maker product page: 12 HP, Intellijel 1U panel, 35 mm deep, +12 V 40 mA, -12 V 0 mA, front picture"
+    },
+    {
+      "url": "https://media.xodes.net/mlb/QUICKSTART_MLB.pdf",
+      "label": "Maker quickstart guide: what the jacks and controls do"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.4,
+      "y": 2.85
+    },
+    {
+      "x": 48,
+      "y": 2.85
+    },
+    {
+      "x": 12.4,
+      "y": 36.8
+    },
+    {
+      "x": 48,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,216 @@
+{
+  "id": "after-later-audio/threads-1u",
+  "manufacturer": "After Later Audio",
+  "model": "Threads 1U",
+  "aliases": [
+    "Threads",
+    "Yarns 1U"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "description": "A MIDI to CV interface with sequencer and arpeggiator for a 1U row, based on Mutable Instruments Yarns, with four CV and four gate outputs for up to four voices. MIDI goes in and out on 3.5 mm jacks or through the jacks of an Intellijel case.",
+  "does": [
+    "connection",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260529110325/https://afterlateraudio.com/products/threads-1u",
+    "label": "Maker product page (archived): 60 mA +12V, 2 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 63.2,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 75.8,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 88.45,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 101.55,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 63.2,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 75.8,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 88.45,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 101.55,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI out",
+      "xMm": 116,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI in",
+      "xMm": 115.95,
+      "yMm": 26.3,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 133
+    }
+  ],
+  "controls": [
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 30.9,
+      "yMm": 13.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#141518"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 30.95,
+      "yMm": 26.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#141518"
+    },
+    {
+      "id": "startStop",
+      "label": "S/S",
+      "xMm": 52.75,
+      "yMm": 28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#141518"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 42.9,
+      "yMm": 15.8,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "none"
+    }
+  ],
+  "screens": [
+    {
+      "x": 1.6,
+      "y": 10.9,
+      "width": 25.5,
+      "height": 18.6,
+      "color": "#8d8e88"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260529110325/https://afterlateraudio.com/products/threads-1u",
+      "label": "Maker product page (archived): 24 HP, 60 mA +12V / 2 mA -12V, functions and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.9,
+      "y": 3.05
+    },
+    {
+      "x": 114.5,
+      "y": 2.75
+    },
+    {
+      "x": 9.2,
+      "y": 37.15
+    },
+    {
+      "x": 114.5,
+      "y": 36.55
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

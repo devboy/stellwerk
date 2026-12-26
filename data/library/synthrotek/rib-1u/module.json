@@ -1,0 +1,81 @@
+{
+  "id": "synthrotek/rib-1u",
+  "manufacturer": "Synthrotek",
+  "model": "RIB 1U",
+  "aliases": [
+    "RIB",
+    "Ribbon Controller Touch Interface 1U"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 43.18,
+  "depthMm": 12,
+  "description": "A passive ribbon touch strip for a Pulp Logic row that plays a separate ribbon controller module over a stereo cable. A jack at each end of the strip sets which way the voltage rises.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 115.5,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 40.4
+    },
+    {
+      "x": 115.5,
+      "y": 40.4
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack1",
+      "label": "1",
+      "xMm": 5.5,
+      "yMm": 11.92,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "jack2",
+      "label": "2",
+      "xMm": 5.5,
+      "yMm": 31.33,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "ribbon",
+      "label": "Ribbon",
+      "xMm": 68.67,
+      "yMm": 22.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "color": "#e4e4e2",
+      "keycap": {
+        "widthMm": 100,
+        "heightMm": 7.6,
+        "flat": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://store.synthrotek.com/Ribbon-Controller-Touch-Interface_p_696.html",
+      "label": "Maker store page: 24 HP 1U size, 12 mm deep, passive, jacks, front picture (43.18 mm height measured in it)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

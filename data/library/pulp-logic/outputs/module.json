@@ -1,0 +1,156 @@
+{
+  "id": "pulp-logic/outputs",
+  "manufacturer": "Pulp Logic",
+  "model": "Outputs",
+  "aliases": [
+    "Outputs (full set)",
+    "Outputs (full set) black",
+    "Output Tile Set"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 43.18,
+  "depthMm": 50,
+  "description": "Set of two tiles that brings the patch out to headphones and a pair of quarter inch line outputs with one level knob. The 6 HP control tile joins the jack tile by a cable.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/outputs/",
+    "label": "Maker product page: 6 HP + 12 HP, 50 mm deep, +12 V 25 mA, -12 V 25 mA, standard set of a 6 HP Output control tile and a 12 HP jack tile with 1/4 inch left, right and headphone outputs; left is normalled to mono, front pictures"
+  },
+  "ports": [
+    {
+      "id": "left",
+      "label": "Left In",
+      "xMm": 7.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "right",
+      "label": "Right In",
+      "xMm": 21.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "phones",
+      "label": "Phones",
+      "xMm": 41.8,
+      "yMm": 28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.8,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 47
+    },
+    {
+      "id": "lineLeft",
+      "label": "Left (Mono)",
+      "xMm": 60.9,
+      "yMm": 28.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.8,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "lineRight",
+      "label": "Right",
+      "xMm": 79.4,
+      "yMm": 28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.8,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 22
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 15.2,
+      "yMm": 30.3,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/outputs/",
+      "label": "Maker product page: 6 HP + 12 HP, 50 mm deep, +12 V 25 mA, -12 V 25 mA, standard set of a 6 HP Output control tile and a 12 HP jack tile with 1/4 inch left, right and headphone outputs; left is normalled to mono, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.6
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    },
+    {
+      "x": 35.6,
+      "y": 2.6
+    },
+    {
+      "x": 35.6,
+      "y": 40.6
+    },
+    {
+      "x": 86.5,
+      "y": 2.6
+    },
+    {
+      "x": 86.5,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

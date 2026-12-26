@@ -1,0 +1,224 @@
+{
+  "variants": {
+    "synthrotek/stereo-output-mixer-1u": {
+      "panel": "#18181a",
+      "ink": "#f0f0ee",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "oval",
+  "type": {
+    "all": {
+      "weight": 800
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        1.27,
+        6.67,
+        29.75,
+        14.33
+      ],
+      "color": "$ink",
+      "radius": 1.6,
+      "weight": "frame"
+    },
+    {
+      "box": [
+        32.18,
+        6.67,
+        29.67,
+        14.16
+      ],
+      "color": "$ink",
+      "radius": 1.6,
+      "weight": "frame"
+    },
+    {
+      "box": [
+        1.27,
+        21.92,
+        29.75,
+        14.41
+      ],
+      "color": "$ink",
+      "radius": 1.6,
+      "weight": "frame"
+    },
+    {
+      "box": [
+        32.18,
+        21.83,
+        29.67,
+        14.42
+      ],
+      "color": "$ink",
+      "radius": 1.6,
+      "weight": "frame"
+    },
+    {
+      "box": [
+        85.85,
+        6.25,
+        34.17,
+        29.83
+      ],
+      "color": "$ink",
+      "radius": 1.6,
+      "weight": "frame"
+    },
+    {
+      "box": [
+        21.68,
+        6.83,
+        9.17,
+        14.0
+      ],
+      "fill": "$ink",
+      "radius": 1.4,
+      "free": true
+    },
+    {
+      "box": [
+        52.68,
+        6.83,
+        9.0,
+        13.84
+      ],
+      "fill": "$ink",
+      "radius": 1.4,
+      "free": true
+    },
+    {
+      "box": [
+        21.68,
+        22.08,
+        9.17,
+        14.09
+      ],
+      "fill": "$ink",
+      "radius": 1.4,
+      "free": true
+    },
+    {
+      "box": [
+        52.68,
+        22.0,
+        9.0,
+        14.08
+      ],
+      "fill": "$ink",
+      "radius": 1.4,
+      "free": true
+    },
+    {
+      "box": [
+        86.02,
+        6.42,
+        8.0,
+        29.5
+      ],
+      "fill": "$ink",
+      "radius": 1.4,
+      "free": true
+    },
+    {
+      "text": "A",
+      "at": [
+        31.27,
+        3.0
+      ],
+      "cap": 2.6,
+      "length": 2.6
+    },
+    {
+      "text": "B",
+      "at": [
+        31.52,
+        40.33
+      ],
+      "cap": 2.6,
+      "length": 2.3
+    },
+    {
+      "text": "PAN",
+      "at": [
+        93.77,
+        2.75
+      ],
+      "cap": 2.6,
+      "length": 7.6
+    },
+    {
+      "box": [
+        63.27,
+        9.42,
+        21.25,
+        11.91
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "Synthrotek",
+      "at": [
+        73.85,
+        15.42
+      ],
+      "cap": 2.6,
+      "length": 18,
+      "color": "$panel"
+    },
+    {
+      "text": "STEREO",
+      "at": [
+        73.93,
+        24.25
+      ],
+      "cap": 2.7,
+      "length": 15.6
+    },
+    {
+      "text": "OUTPUT",
+      "at": [
+        73.93,
+        27.75
+      ],
+      "cap": 2.7,
+      "length": 16
+    },
+    {
+      "text": "MIXER",
+      "at": [
+        73.93,
+        31.33
+      ],
+      "cap": 2.7,
+      "length": 12.6
+    }
+  ]
+}

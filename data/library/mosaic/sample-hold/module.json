@@ -1,0 +1,135 @@
+{
+  "id": "mosaic/sample-hold",
+  "manufacturer": "Mosaic",
+  "model": "Sample | Hold",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "Two analog sample and hold channels with very little droop and a level light each. The first input and trigger feed the second channel when its jacks are free. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/S-H-3wyb.pdf",
+    "label": "Maker manual and product page: +12V = 5mA, -12V = 5mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 8.3,
+      "yMm": 13.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "trig1",
+      "label": "Trig 1",
+      "xMm": 22.1,
+      "yMm": 13.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 36.1,
+      "yMm": 13.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 14.6,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "trig2",
+      "label": "Trig 2",
+      "xMm": 28.7,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 43.3,
+      "yMm": 23.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/s-h",
+      "label": "Maker product page: 10 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/S-H-3wyb.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 45,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 45,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

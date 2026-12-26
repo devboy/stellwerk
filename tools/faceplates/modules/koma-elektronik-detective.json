@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "koma-elektronik/detective": {
+      "panel": "#101013",
+      "ink": "#f4f4f2",
+      "finish": "satin"
+    }
+  },
+  "name": "DETECTIVE",
+  "maker": "",
+  "title": {
+    "at": [
+      20.5,
+      3
+    ],
+    "cap": 3,
+    "length": 17.6
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "INSERT",
+      "at": [
+        7.2,
+        12.7
+      ],
+      "cap": 2,
+      "length": 7.6
+    },
+    {
+      "text": "SIGNAL",
+      "at": [
+        7.55,
+        25.65
+      ],
+      "cap": 2,
+      "length": 8
+    },
+    {
+      "line": [
+        [
+          13,
+          10.65
+        ],
+        [
+          3.9,
+          10.65
+        ],
+        [
+          1.9,
+          12.7
+        ],
+        [
+          3.9,
+          14.75
+        ],
+        [
+          13,
+          14.75
+        ]
+      ],
+      "radius": 1.6
+    },
+    {
+      "line": [
+        [
+          13,
+          23.6
+        ],
+        [
+          3.9,
+          23.6
+        ],
+        [
+          1.9,
+          25.65
+        ],
+        [
+          3.9,
+          27.7
+        ],
+        [
+          13,
+          27.7
+        ]
+      ],
+      "radius": 1.6
+    },
+    {
+      "box": [
+        15.6,
+        8.55,
+        12.2,
+        3.4
+      ],
+      "radius": 1.7,
+      "fill": "$ink",
+      "color": "$ink",
+      "free": true
+    },
+    {
+      "text": "ENVL",
+      "at": [
+        20.65,
+        10.25
+      ],
+      "cap": 2,
+      "length": 5.8,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        15.25,
+        26.65,
+        12.25,
+        3.95
+      ],
+      "radius": 2,
+      "fill": "$ink",
+      "color": "$ink",
+      "free": true
+    },
+    {
+      "text": "GATE",
+      "at": [
+        20.45,
+        28.9
+      ],
+      "cap": 2,
+      "length": 6,
+      "color": "$panel"
+    }
+  ],
+  "leds": [
+    {
+      "x": 25.85,
+      "y": 10.2,
+      "d": 2.8,
+      "color": "#3fae3f"
+    },
+    {
+      "x": 25.65,
+      "y": 28.7,
+      "d": 2.8,
+      "color": "#3fae3f"
+    }
+  ]
+}

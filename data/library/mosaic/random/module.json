@@ -1,0 +1,172 @@
+{
+  "id": "mosaic/random",
+  "manufacturer": "Mosaic",
+  "model": "Random",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A random voltage source with gate, smooth and stepped outputs, run by its own clock or an external one. Knobs set the rate and the level of the two voltages. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Random-pwd7.pdf",
+    "label": "Maker manual and product page: +12V = 48mA, -12V = 6mA"
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Clock",
+      "xMm": 6.7,
+      "yMm": 24.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate",
+      "label": "Gate Out",
+      "xMm": 25.4,
+      "yMm": 24.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 12
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth Out",
+      "xMm": 43.9,
+      "yMm": 24.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "stepped",
+      "label": "Stepped Out",
+      "xMm": 62.5,
+      "yMm": 24.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 19,
+      "yMm": 13.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "smoothLevel",
+      "label": "Smooth",
+      "xMm": 38.6,
+      "yMm": 13.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "steppedLevel",
+      "label": "Stepped",
+      "xMm": 58.1,
+      "yMm": 13.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "source",
+      "label": "Int/Ext",
+      "xMm": 7.3,
+      "yMm": 13.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "options": [
+        "Int",
+        "Ext"
+      ],
+      "default": "Ext",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/random",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Random-pwd7.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

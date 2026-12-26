@@ -1,0 +1,157 @@
+{
+  "id": "plum-audio/switch",
+  "manufacturer": "Plum Audio",
+  "model": "Switch",
+  "aliases": [
+    "Switch (Black Panel)",
+    "Switch (Silver Panel)"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Two voltage-controlled two-way switches that work in either direction, fast enough to be switched at audio rate. A jumper on the back of each sets the switching point at 0 V or 2.5 V.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 2,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/switch",
+    "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 2 mA, -12 V 5 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "x1",
+      "label": "1 X",
+      "xMm": 6.0,
+      "yMm": 13.2,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "cv1",
+      "label": "1 Control",
+      "xMm": 17.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "x2",
+      "label": "2 X",
+      "xMm": 32.1,
+      "yMm": 13.2,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "cv2",
+      "label": "2 Control",
+      "xMm": 44.2,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "a1",
+      "label": "1 A",
+      "xMm": 6.0,
+      "yMm": 26.3,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "b1",
+      "label": "1 B",
+      "xMm": 17.8,
+      "yMm": 26.3,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "a2",
+      "label": "2 A",
+      "xMm": 32.1,
+      "yMm": 26.3,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "b2",
+      "label": "2 B",
+      "xMm": 44.2,
+      "yMm": 26.3,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 15
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/switch",
+      "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 2 mA, -12 V 5 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.8,
+      "y": 2.9
+    },
+    {
+      "x": 45.6,
+      "y": 2.9
+    },
+    {
+      "x": 4.8,
+      "y": 36.9
+    },
+    {
+      "x": 45.6,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

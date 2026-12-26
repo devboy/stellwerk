@@ -1,0 +1,175 @@
+{
+  "id": "mosaic/buffered-signal-multiplier",
+  "manufacturer": "Mosaic",
+  "model": "Buffered Signal Multiplier",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A buffered multiple that copies two inputs to four outputs each, or one input to all eight. Two lights show level and polarity of the inputs. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 16,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/shop/p/buffered-signal-multiplier",
+    "label": "Maker product page: +12V = 16mA, -12V = 16mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 12.2,
+      "yMm": 14.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out1A",
+      "label": "Out 1A",
+      "xMm": 25,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1B",
+      "label": "Out 1B",
+      "xMm": 37.8,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1C",
+      "label": "Out 1C",
+      "xMm": 50.4,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out1D",
+      "label": "Out 1D",
+      "xMm": 63.2,
+      "yMm": 14.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 12.2,
+      "yMm": 27.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 57
+    },
+    {
+      "id": "out2A",
+      "label": "Out 2A",
+      "xMm": 25,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "out2B",
+      "label": "Out 2B",
+      "xMm": 37.8,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out2C",
+      "label": "Out 2C",
+      "xMm": 50.4,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out2D",
+      "label": "Out 2D",
+      "xMm": 63.2,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 39
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/buffered-signal-multiplier",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "koma-elektronik/fm-radius",
+  "manufacturer": "KOMA Elektronik",
+  "model": "FM Radius",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 23,
+  "description": "An FM radio receiver in a 1U row whose tuning can be swept by knob or control voltage. It brings broadcasts and static into the patch as raw material, and takes an external antenna for better reception.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 56,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://koma-elektronik.com/new/product/fm-radius-1u-radio/",
+    "label": "KOMA product page and manual: -12V 2 mA, +12V 56 mA"
+  },
+  "ports": [
+    {
+      "id": "chaos",
+      "label": "CHAOS",
+      "xMm": 7.8,
+      "yMm": 25.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 60,
+      "nutColor": "#9a7a58",
+      "sleeveColor": "#17171a"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "xMm": 33.2,
+      "yMm": 25.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#9a7a58",
+      "sleeveColor": "#17171a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "search",
+      "label": "SEARCH",
+      "xMm": 20.3,
+      "yMm": 18.85,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://koma-elektronik.com/new/product/fm-radius-1u-radio/",
+      "label": "KOMA product page: 8 HP Intellijel 1U, 23 mm deep, current and front picture"
+    },
+    {
+      "url": "https://koma-elektronik.com/new/wp-content/uploads/2024/11/FMRADIUS_Manual.pdf",
+      "label": "KOMA manual: functions of the jacks and controls"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.2
+    },
+    {
+      "x": 33.1,
+      "y": 3.2
+    },
+    {
+      "x": 7.5,
+      "y": 36.2
+    },
+    {
+      "x": 33.1,
+      "y": 36.2
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

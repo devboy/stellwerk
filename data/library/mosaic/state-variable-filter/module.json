@@ -1,0 +1,164 @@
+{
+  "id": "mosaic/state-variable-filter",
+  "manufacturer": "Mosaic",
+  "model": "State Variable Filter",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "An analog 12 dB filter with low-pass, band-pass and high-pass outputs that work at the same time. Frequency and resonance each have a knob and a CV input. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/SVF-j852.pdf",
+    "label": "Maker manual and product page: +12V = 55mA, -12V = 55mA"
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "Freq CV",
+      "xMm": 7.3,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "bp",
+      "label": "Band Pass",
+      "xMm": 58,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 43
+    },
+    {
+      "id": "in",
+      "label": "Input",
+      "xMm": 7.3,
+      "yMm": 24.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "resCv",
+      "label": "Res CV",
+      "xMm": 19.3,
+      "yMm": 24.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "lp",
+      "label": "Low Pass",
+      "xMm": 52.2,
+      "yMm": 24.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "hp",
+      "label": "High Pass",
+      "xMm": 63.7,
+      "yMm": 24.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 14
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "Freq",
+      "xMm": 27.9,
+      "yMm": 13.7,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "res",
+      "label": "Res",
+      "xMm": 38.6,
+      "yMm": 24.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/svf",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/SVF-j852.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

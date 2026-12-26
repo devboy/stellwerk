@@ -1,0 +1,148 @@
+{
+  "id": "eowave/levers",
+  "manufacturer": "Eowave",
+  "model": "Levers",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "description": "Two analogue VCAs in a 1U row, each with a level knob, a modulation input and a lamp. They shape the loudness of external signals or serve as a small send and return.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/lever",
+    "label": "Eowave product page: 10 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "mod1",
+      "label": "Mod 1",
+      "xMm": 19.37,
+      "yMm": 13.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.71,
+      "yMm": 26.55,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 19.24,
+      "yMm": 26.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mod2",
+      "label": "Mod 2",
+      "xMm": 31.85,
+      "yMm": 13.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 44.26,
+      "yMm": 26.55,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 31.78,
+      "yMm": 26.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.08,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 6.71,
+      "yMm": 14.16,
+      "kind": "knob",
+      "diameterMm": 8.63,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 44.35,
+      "yMm": 14.16,
+      "kind": "knob",
+      "diameterMm": 8.63,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/lever",
+      "label": "Eowave product page: 10 HP 1U, current, functions, front picture"
+    },
+    {
+      "url": "https://www.nightlife-electronics.com/products/eowave-levers-1u",
+      "label": "Dealer (Nightlife Electronics): straight front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.99
+    },
+    {
+      "x": 43.25,
+      "y": 2.99
+    },
+    {
+      "x": 7.45,
+      "y": 36.4
+    },
+    {
+      "x": 43.25,
+      "y": 36.4
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "mosaic/tap",
+  "manufacturer": "Mosaic",
+  "model": "Tap",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A tap tempo button that turns your taps into a steady clock at one output, with a light that blinks along. Holding the button stops the clock. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 38,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Tap-pj84.pdf",
+    "label": "Maker manual and product page: +12V = 38mA, -12V = 7mA"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 10.1,
+      "yMm": 24.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 18
+    }
+  ],
+  "controls": [
+    {
+      "id": "tap",
+      "label": "Tap",
+      "xMm": 14.1,
+      "yMm": 12.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/tap",
+      "label": "Maker product page: 4 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Tap-pj84.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}
