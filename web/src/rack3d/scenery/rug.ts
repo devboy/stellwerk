@@ -19,6 +19,19 @@ export function patternAt(x: number, beyond: number): number {
   return Math.abs(x) >= half ? x - Math.sign(x) * half : Math.abs(x) - half;
 }
 
+/** A flat rug with corners every so often, and one at each place where the pattern turns. */
+function widened(width: number, thickness: number, depth: number, beyond: number): THREE.BufferGeometry {
+  const strips = Math.ceil(width / STRIP_MM),
+    geometry = new THREE.BoxGeometry(width, thickness, depth, strips),
+    position = geometry.getAttribute('position');
+  for (const turn of [-beyond / 2, 0, beyond / 2]) {
+    const nearest = Math.round((turn / width + 0.5) * strips) * (width / strips) - width / 2;
+    for (let index = 0; index < position.count; index += 1)
+      if (Math.abs(position.getX(index) - nearest) < 0.01) position.setX(index, turn);
+  }
+  return geometry;
+}
+
 /** The antique carpet: a photographed pattern over a raised, matte wool pile. */
 export function buildRug(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
   const size = ({ rug }: WorkspaceLayout) => ({ width: rug.maxX - rug.minX, depth: rug.maxZ - rug.minZ });
@@ -31,6 +44,7 @@ export function buildRug(layout: WorkspaceLayout, assets: StudioAssets): Scenery
     roughnessMap: assets.texture('rug', 'roughness', pile),
     roughness: 1,
   });
+  wool.normalMap!.channel = wool.roughnessMap!.channel = 1;
   // The museum photograph is exposed for a page, not for a lit room.
   wool.color.setRGB(3, 3, 3.1);
 
@@ -44,7 +58,7 @@ export function buildRug(layout: WorkspaceLayout, assets: StudioAssets): Scenery
       // A wider rug needs corners between its ends, for the pattern to be laid out anew there.
       const geometry = millimetreUVs(
         beyond > 0
-          ? new THREE.BoxGeometry(width, rug.thickness, depth, Math.ceil(width / STRIP_MM))
+          ? widened(width, rug.thickness, depth, beyond)
           : new RoundedBoxGeometry(width, rug.thickness, depth, 3, rug.thickness * 0.42),
       );
       const uv = geometry.getAttribute('uv');
@@ -61,6 +75,10 @@ export function buildRug(layout: WorkspaceLayout, assets: StudioAssets): Scenery
           -THREE.MathUtils.clamp(position.getZ(index), -depth / 2 + BORDER_INSET, depth / 2 - BORDER_INSET),
         );
       }
+      // The pile lies one way all over, so only the pattern is mirrored: mirrored pile would catch the light as a patch.
+      const pile = uv.clone();
+      if (beyond > 0) for (let index = 0; index < pile.count; index += 1) pile.setX(index, position.getX(index));
+      geometry.setAttribute('uv1', pile);
       return new THREE.Group().add(
         mesh(geometry, wool, {
           name: 'studio-rug',
