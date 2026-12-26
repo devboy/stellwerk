@@ -149,8 +149,8 @@ test('copying takes the selection wherever the pointer is, and without one what 
     copyModules: (...args: unknown[]) => {
       copied.push(args);
     },
-    takeNewModule: (definition: string) => {
-      copied.push(definition);
+    takeNewModule: (definition: { id: string }) => {
+      copied.push(definition.id);
     },
   };
   const copy = (selection: Selection) =>

@@ -80,7 +80,22 @@ func (s *session) content(name string) (project.Project, error) {
 	default:
 		return project.Project{}, fs.ErrNotExist
 	}
-	p := library.Join(state.Rack, s.core.Shipped, state.Own)
+	own := map[string]bool{}
+	for _, d := range state.Own {
+		own[d.ID] = true
+	}
+	looked := []string{}
+	for _, ref := range state.Rack.Modules {
+		if !own[ref.ID] {
+			looked = append(looked, ref.ID)
+		}
+	}
+	known, err := s.core.Library.Modules(looked)
+	if err != nil {
+		return project.Project{}, &project.StorageError{Err: err}
+	}
+	p := library.Join(state.Rack, known, state.Own)
+	p.Definitions = library.Sorted(p.Definitions)
 	project.Upgrade(&p)
 	_, err = project.Validate(p)
 	return p, err
@@ -109,9 +124,17 @@ func (record) Exclusive() (func(), error)       { return func() {}, nil }
 func (record) Newer() (*project.Project, error) { return nil, nil }
 
 func (r record) Write(p project.Project) (bool, error) {
-	rack, own := library.Split(p, r.session.core.Shipped)
-	r.session.otherwise = r.session.otherwise || !reflect.DeepEqual(library.Join(rack, r.session.core.Shipped, own).Definitions, p.Definitions)
-	err := r.session.write(r.name, State{Rack: rack, Own: own})
+	ids := make([]string, len(p.Definitions))
+	for i, d := range p.Definitions {
+		ids[i] = d.ID
+	}
+	known, err := r.session.core.Library.Modules(ids)
+	if err != nil {
+		return false, err
+	}
+	rack, own := library.Split(p, known)
+	r.session.otherwise = r.session.otherwise || !reflect.DeepEqual(library.Sorted(library.Join(rack, known, own).Definitions), p.Definitions)
+	err = r.session.write(r.name, State{Rack: rack, Own: own})
 	return err == nil, err
 }
 

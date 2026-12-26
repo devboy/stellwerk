@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { HintLine, Search, type Result } from '../design';
-import type { Instance } from '../generated/contracts';
+import { loadModules, moduleInFull, useArrivals, useLibrary } from '../client/library';
+import type { Definition, Instance } from '../generated/contracts';
 import { summaryOf } from '../model/description';
 import { Thumbnail } from '../views/ui/Thumbnail';
 import type { WorkbenchInside } from './coreActions';
 import { keyNames } from './keys';
-import type { PanelOption } from '../model/moduleLook';
+import { withPanel, type PanelOption } from '../model/moduleLook';
+import type { FoundModules } from '../views/scene';
 import { tookPanel, useLastPanels } from '../views/lastPanels';
 import { findModules, type FoundModule } from './searchTerms';
 import { searchPlace } from '../views/searchPlace';
@@ -35,49 +37,93 @@ function turnedTo(found: FoundModule, turned: Turned): FoundModule {
   };
 }
 
+/** Around the chosen one, this many to either side are loaded in full, as far as the row in front of the rack reaches. */
+const AROUND = 12;
+
 /** Finds a module by its name, maker, width or what it does, and puts it into the hand. What is found stands in front of the rack meanwhile. */
 export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
   const { project, view, openSheet, takeModules, takeNewModule, showFound } = workbench;
   const lastPanels = useLastPanels(),
+    library = useLibrary(),
+    arrivals = useArrivals(),
     [turned, setTurned] = useState<Turned>({}),
     [hasPanels, setHasPanels] = useState(false);
-  const turn = ({ key, asked, panels }: FoundModule, index: number) =>
-    setTurned(before => ({ ...before, [key]: { panel: panels[index]!, asked } }));
-  const find = (query: string): Row[] =>
-    findModules(project, query, lastPanels).map(matched => {
-      const found = turnedTo(matched, turned);
-      return {
-        key: found.key,
-        found,
-        group: found.instance ? 'On the desk' : 'Library',
-        title: found.name,
-        note: found.excerpt ?? summaryOf(found.definition),
-        detail: `${found.definition.manufacturer} · ${found.fitsIn ? `fits in ${found.fitsIn}` : 'no free place wide enough'}`,
-        forms: found.panels.length
-          ? {
-              names: found.panels.map(({ name }) => name),
-              on: found.panels.findIndex(({ on }) => on),
-              choose: (index: number) => turn(found, index),
-            }
-          : undefined,
-        fact: `${found.definition.hp} HP`,
-        picture:
-          view === '2D' ? (
-            <Thumbnail definition={found.definition} turned={found.instance?.rotationDeg === 180} />
-          ) : undefined,
-      };
-    });
+  const find = useCallback(
+    (query: string): Row[] => {
+      const turn = ({ key, asked, panels }: FoundModule, index: number) =>
+        setTurned(before => ({ ...before, [key]: { panel: panels[index]!, asked } }));
+      return findModules(project, query, lastPanels, library.modules).map(matched => {
+        const found = turnedTo(matched, turned);
+        return {
+          key: found.key,
+          found,
+          group: found.instance ? 'On the desk' : 'Library',
+          title: found.name,
+          note: found.excerpt ?? summaryOf(found.definition),
+          detail: `${found.definition.manufacturer} · ${found.fitsIn ? `fits in ${found.fitsIn}` : 'no free place wide enough'}`,
+          forms: found.panels.length
+            ? {
+                names: found.panels.map(({ name }) => name),
+                on: found.panels.findIndex(({ on }) => on),
+                choose: (index: number) => turn(found, index),
+              }
+            : undefined,
+          fact: `${found.definition.hp} HP`,
+          picture:
+            view === '2D' ? (
+              <Thumbnail definition={found.definition} turned={found.instance?.rotationDeg === 180} />
+            ) : undefined,
+        };
+      });
+    },
+    [project, library.modules, lastPanels, turned, view],
+  );
+  const inFull = (id: string) => moduleInFull(project.definitions, id);
   const take = ({ found }: Row) => {
-    openSheet(null);
     if (found.instance) {
+      openSheet(null);
       takeModules([found.instance.id], found.instance.id);
       return;
     }
     const { id } = found.definition,
       panel = found.panels.find(({ on }) => on);
-    if (panel) tookPanel(id, panel.id);
-    takeNewModule(id, panel?.kept);
+    const hand = () => {
+      openSheet(null);
+      if (panel) tookPanel(id, panel.id);
+      takeNewModule(inFull(id)!, panel?.kept);
+    };
+    // At once where it can be, so that the one in the row goes into the hand.
+    if (inFull(id)) hand();
+    else void loadModules([id]).then(() => inFull(id) && hand());
   };
+  const listed = useMemo(() => new Map(library.modules.map(module => [module.id, module])), [library.modules]);
+  /** What is shown in front of the rack. Until a module is here in full, it stands there as its entry says. */
+  const shown = useRef<{ items: readonly Row[]; chosen: number; choose(index: number): void }>(null);
+  const tellFound = () => {
+    const last = shown.current;
+    if (!last) return;
+    const { items, chosen, choose } = last;
+    const around = items
+      .slice(Math.max(0, chosen - AROUND), chosen + AROUND + 1)
+      .flatMap(({ found }) => (inFull(found.definition.id) ? [] : [found.definition.id]));
+    if (around.length) void loadModules(around);
+    const drawn: FoundModules['drawn'] = ({ definitionId, variant }) => {
+      const definition = inFull(definitionId) ?? listed.get(definitionId);
+      return definition && withPanel(definition, variant);
+    };
+    showFound({
+      instances: items.map(({ found }) => inFront(found)),
+      chosen,
+      drawn,
+      choose,
+      take: index => {
+        const item = items[index];
+        if (item) take(item);
+      },
+      close: () => openSheet(null),
+    });
+  };
+  useEffect(tellFound, [arrivals]);
   return (
     <div
       className="search-place"
@@ -95,7 +141,7 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
           onClose={() => openSheet(null)}
           nothing={query => (
             <p className="nothing-found">
-              No module called “{query}”.{' '}
+              {library.here ? `No module called “${query}”.` : 'The library is still loading.'}{' '}
               <button type="button" className="chip-button" onClick={() => openSheet('library')}>
                 Add it to the library
               </button>
@@ -104,16 +150,8 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
           sideways
           onFound={(items, chosen, choose) => {
             setHasPanels(!!items[chosen]?.forms);
-            showFound({
-              instances: items.map(({ found }) => inFront(found)),
-              chosen,
-              choose,
-              take: index => {
-                const item = items[index];
-                if (item) take(item);
-              },
-              close: () => openSheet(null),
-            });
+            shown.current = { items, chosen, choose };
+            tellFound();
           }}
           onPick={take}
         />

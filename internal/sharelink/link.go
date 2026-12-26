@@ -331,6 +331,19 @@ func (c content) bounded() bool {
 	return ok
 }
 
+// Modules names the modules a link speaks of; none for a link that cannot be read.
+func Modules(code string) []string {
+	in, err := unpack(code)
+	if err != nil || !in.bounded() {
+		return nil
+	}
+	ids := make([]string, len(in.Modules))
+	for i, m := range in.Modules {
+		ids[i] = m.ID
+	}
+	return ids
+}
+
 // Decode reads the code of a link. have are the modules at hand; a module that is not among them, or does not have the
 // jacks the link plugs into, stands in. It gives the rack and the names of the stand-ins.
 func Decode(code string, have library.Library) (project.Project, []string, error) {

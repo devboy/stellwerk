@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/sharelink"
 	"github.com/devboy/stellwerk/internal/sharepage"
@@ -22,9 +23,13 @@ func (a App) shown(id string) (project.Project, error) {
 	return p, nil
 }
 
-// linked reads a link over the modules of the current rack.
+// linked reads a link over the modules of the current rack and of the library.
 func (a App) linked(code string) (project.Project, []string, error) {
 	current, err := a.shown("")
+	if err != nil {
+		return project.Project{}, nil, err
+	}
+	current, err = a.withLibrary(current, sharelink.Modules(code))
 	if err != nil {
 		return project.Project{}, nil, err
 	}
@@ -32,7 +37,8 @@ func (a App) linked(code string) (project.Project, []string, error) {
 	if err != nil {
 		return project.Project{}, nil, contract.Because(contract.Invalid, err)
 	}
-	return p, standIns, nil
+	p, err = a.carried(p)
+	return p, standIns, err
 }
 
 func (a App) MakeLink(_ context.Context, q contract.LinkOrder) (contract.Link, error) {
@@ -40,7 +46,11 @@ func (a App) MakeLink(_ context.Context, q contract.LinkOrder) (contract.Link, e
 	if err != nil {
 		return contract.Link{}, err
 	}
-	code, standIns, err := sharelink.Encode(p, a.ports.Published, q.Notes)
+	published, err := a.published(library.Used(p.Instances))
+	if err != nil {
+		return contract.Link{}, err
+	}
+	code, standIns, err := sharelink.Encode(p, published, q.Notes)
 	if err != nil {
 		return contract.Link{}, contract.Because(contract.Invalid, err)
 	}

@@ -45,7 +45,7 @@ func Library() (library.Library, error) {
 	return modules, nil
 }
 
-// Demo is the rack a new user starts with, among all modules of the library.
+// Demo is the rack a new user starts with.
 func Demo() (project.Project, error) {
 	var rack library.Rack
 	if err := read("demo.json", &rack); err != nil {
@@ -55,5 +55,5 @@ func Demo() (project.Project, error) {
 	if err != nil {
 		return project.Project{}, err
 	}
-	return library.Join(rack, modules), nil
+	return library.Carried(library.Join(rack, modules), modules)
 }

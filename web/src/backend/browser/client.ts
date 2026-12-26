@@ -34,8 +34,8 @@ export function workerClient(base: URL) {
     return worker;
   };
   return {
-    /** Loads the core, so that the first change does not wait for it. */
-    warm: () => start().postMessage({ warm: true } satisfies ToWorker),
+    /** Loads the core and these modules, so that the first change does not wait for them. */
+    warm: (modules: readonly string[]) => start().postMessage({ warm: modules } satisfies ToWorker),
     ask(operation: OperationName, request: object): Promise<unknown> {
       const id = next++,
         running = start();

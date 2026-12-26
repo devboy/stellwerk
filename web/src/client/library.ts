@@ -1,0 +1,67 @@
+/**
+ * The public library as this page has it: the list of all modules, and those asked for in full. There is one for all
+ * open racks. A module keeps the form it first came in, so that it stays the same while the page is open.
+ */
+import { useEffect, useSyncExternalStore } from 'react';
+import { backend } from '../backend/index.ts';
+import { untilAnswered } from '../backend/retrying.ts';
+import type { Definition } from '../generated/contracts.ts';
+import { listedModule, listedModules } from '../model/listing.ts';
+
+const NONE: readonly Definition[] = [];
+let listed: readonly Definition[] | null = null,
+  listing: Promise<void> | null = null,
+  /** Counts what has arrived, for those who show it. */
+  arrived = 0;
+const full = new Map<string, Definition>(),
+  asked = new Map<string, Promise<void>>(),
+  watching = new Set<() => void>();
+
+const tell = () => {
+  arrived++;
+  watching.forEach(run => run());
+};
+const subscribe = (run: () => void) => {
+  watching.add(run);
+  return () => void watching.delete(run);
+};
+
+/** Asks for the list, once. */
+export function listLibrary(): Promise<void> {
+  return (listing ??= untilAnswered(() => backend().loadLibrary(), { onTrouble: console.warn }).then(({ modules }) => {
+    listed = modules.map(listedModule);
+    tell();
+  }));
+}
+
+/** Asks for those of these modules that are not here yet, and settles when they all are. Unknown ids are left out. */
+export function loadModules(ids: readonly string[]): Promise<unknown> {
+  const missing = ids.filter(id => !full.has(id) && !asked.has(id));
+  if (missing.length) {
+    const answered = untilAnswered(() => backend().loadModules({ ids: missing }), { onTrouble: console.warn }).then(
+      ({ modules }) => {
+        for (const module of modules) full.set(module.id, module);
+        tell();
+      },
+    );
+    for (const id of missing) asked.set(id, answered);
+  }
+  return Promise.all(ids.map(id => asked.get(id)));
+}
+
+/** The list of the library, empty until it is here. */
+export function useLibrary(): { modules: readonly Definition[]; here: boolean } {
+  const modules = useSyncExternalStore(subscribe, () => listed);
+  useEffect(() => void listLibrary(), []);
+  return { modules: modules ?? NONE, here: !!modules };
+}
+
+/** Changes whenever more of the library has arrived. */
+export const useArrivals = () => useSyncExternalStore(subscribe, () => arrived);
+
+/** Every module there is to see beside a rack that holds these. */
+export const useListed = (held: readonly Definition[]) => listedModules(held, useLibrary().modules);
+
+/** A module in full: as the rack holds it, or else as the library has it, once that is here. */
+export const moduleInFull = (held: readonly Definition[], id: string): Definition | undefined =>
+  held.find(module => module.id === id) ?? full.get(id);

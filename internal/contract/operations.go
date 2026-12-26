@@ -73,6 +73,8 @@ var Operations = []Operation{
 	operation("loadRack", get, "project", 0, API.LoadRack),
 	operation("saveRack", put, "project", MaxPayload, API.SaveRack).changes(),
 	operation("exportRack", get, "export", 0, API.ExportRack),
+	operation("loadLibrary", get, "library", 0, API.LoadLibrary),
+	operation("loadModules", post, "library/modules", 1<<20, API.LoadModules),
 	operation("previewModuleCSV", post, "modulargrid/csv/preview", MaxPayload, API.PreviewModuleCSV),
 	operation("exportModules", post, "module-bundle/export", MaxPayload, API.ExportModules),
 	operation("previewModules", post, "module-bundle/import/preview", modulebundle.MaxBundleBytes+1<<20, API.PreviewModules),

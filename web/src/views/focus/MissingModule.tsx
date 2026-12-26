@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { loadModules, moduleInFull, useArrivals, useListed } from '../../client/library';
 import { Button } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api';
@@ -13,7 +15,15 @@ export function MissingModule({
   instance: Instance;
   definition: Definition;
 }) {
-  const others = standsInFor(project, definition);
+  const sameWidth = useListed(project.definitions).filter(({ hp }) => hp === definition.hp);
+  useArrivals();
+  const wanted = sameWidth.map(({ id }) => id);
+  useEffect(() => void loadModules(wanted), [wanted.join('\n')]);
+  const others = standsInFor(
+    project,
+    definition,
+    wanted.flatMap(id => moduleInFull(project.definitions, id) ?? []),
+  ).sort((a, b) => `${a.manufacturer} ${a.model}`.localeCompare(`${b.manufacturer} ${b.model}`));
   return (
     <section className="missing-module" aria-label="Not in your library">
       <p>
@@ -25,7 +35,7 @@ export function MissingModule({
       </Button>
       <Button onClick={() => openSheet('library')}>Look in the library</Button>
       {others.map(other => (
-        <Button key={other.id} onClick={() => void change(current => replaceModule(current, instance.id, other.id))}>
+        <Button key={other.id} onClick={() => void change(current => replaceModule(current, instance.id, other))}>
           Replace with {other.manufacturer} {other.model}
         </Button>
       ))}

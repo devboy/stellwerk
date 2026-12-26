@@ -1,5 +1,6 @@
 import { FIELDS, matchModule } from '../catalog/moduleMatch.ts';
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import { jackWords, listedModules } from '../model/listing.ts';
 import { panelChoices, panelOptions, withPanel, type PanelOption } from '../model/moduleLook.ts';
 import { createNames } from '../model/names.ts';
 import { getSceneModules, indexProject } from '../model/projectIndex.ts';
@@ -27,6 +28,9 @@ export function readModuleQuery(text: string): ModuleQuery {
     });
   return { words: rest.split(/\s+/).filter(Boolean), hp, fits };
 }
+
+/** By name, the same everywhere and quick over a long list. */
+const byName = new Intl.Collator().compare;
 
 /** A match that is neither in the name nor in the maker's. */
 export const LOOSE = 4;
@@ -92,7 +96,8 @@ function panelAsked(words: readonly string[], definition: Definition): string | 
 }
 
 /**
- * Modules that could go into the rack. Those found by their name come first, then by their maker, then by what their
+ * Modules that could go into the rack: those on the desk, and every module of the rack and of the library. Those found
+ * by their name come first, then by their maker, then by what their
  * description says; within each, those on the desk before the library. Only while nothing is found like that do the
  * labels of jacks count.
  */
@@ -100,6 +105,7 @@ export function findModules(
   project: Project,
   text: string,
   lastTaken: Readonly<Record<string, string>> = {},
+  library: readonly Definition[] = [],
 ): FoundModule[] {
   const { words, hp, fits } = readModuleQuery(text),
     free = freeStretches(project),
@@ -132,7 +138,7 @@ export function findModules(
       .filter(({ status }) => status === 'external' || status === 'source-only')
       .map(({ definitionId }) => definitionId),
   );
-  const library = project.definitions
+  const others = listedModules(project.definitions, library)
     .filter(({ id, standIn }) => !standIn && !external.has(id))
     .map(definition => {
       const asked = panelAsked(words, definition),
@@ -148,7 +154,7 @@ export function findModules(
         asked,
       });
     });
-  const wanted = [...lying, ...library].filter(
+  const wanted = [...lying, ...others].filter(
     ({ definition, fitsIn }) =>
       (!hp || (definition.hp >= hp.from && definition.hp <= hp.to)) && (!fits || fitsIn !== null),
   );
@@ -168,18 +174,15 @@ export function findModules(
           FIELDS.indexOf(a.match.field) - FIELDS.indexOf(b.match.field) ||
           Number(!a.item.instance) - Number(!b.item.instance) ||
           a.match.rank - b.match.rank ||
-          a.item.name.localeCompare(b.item.name),
+          byName(a.item.name, b.item.name),
       )
       .map(({ item, match }) => ({ ...item, excerpt: match.excerpt }));
   }
   const byJack = wanted.filter(({ definition }) => {
-    const labels = definition.ports
-      .map(({ label }) => label)
-      .join(' ')
-      .toLocaleLowerCase();
+    const labels = jackWords(definition).toLocaleLowerCase();
     return words.every(word => labels.includes(word));
   });
   return byJack
-    .sort((a, b) => Number(!a.instance) - Number(!b.instance) || a.name.localeCompare(b.name))
+    .sort((a, b) => Number(!a.instance) - Number(!b.instance) || byName(a.name, b.name))
     .map(item => ({ ...item, excerpt: null }));
 }

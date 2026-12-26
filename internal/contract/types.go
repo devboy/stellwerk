@@ -3,6 +3,7 @@ package contract
 import (
 	"io"
 
+	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -45,6 +46,21 @@ type RackSave struct {
 	// MadeIn is the rack the edit was made in. A save for another one is refused.
 	MadeIn  string          `json:"madeIn,omitempty" wire:"made-in"`
 	Project project.Project `json:"project" wire:"body"`
+}
+
+// LibraryIndex lists the public library, as much of each module as a list and a search need.
+type LibraryIndex struct {
+	Modules []library.Entry `json:"modules"`
+}
+
+// ModuleQuery names modules of the public library.
+type ModuleQuery struct {
+	IDs []string `json:"ids"`
+}
+
+// LibraryModules are those of the modules asked for that the public library has, in full.
+type LibraryModules struct {
+	Modules []project.Definition `json:"modules"`
 }
 
 type CSVUpload struct {

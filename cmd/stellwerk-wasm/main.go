@@ -13,6 +13,8 @@ import (
 
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/library"
+	"github.com/devboy/stellwerk/internal/project"
 )
 
 var core browser.Core
@@ -91,12 +93,56 @@ func failure(err error) map[string]any {
 	return map[string]any{"error": string(data)}
 }
 
-// open takes the shipped library and the first rack as JSON.
-func open(_ js.Value, args []js.Value) any {
-	err := errors.Join(json.Unmarshal(bytesOf(args[0]), &core.Shipped), json.Unmarshal(bytesOf(args[1]), &core.First))
+// shipped is the site's library, which the worker reads file by file. A module keeps the form it had when it was first
+// asked for, the same as the page has it.
+type shipped struct {
+	host  js.Value
+	known map[string]project.Definition
+}
+
+func (s shipped) asked(into any, method string, args ...any) error {
+	value, err := await(s.host.Call(method, args...))
 	if err != nil {
+		return err
+	}
+	return json.Unmarshal([]byte(value.String()), into)
+}
+
+func (s shipped) Index() (entries []library.Entry, err error) {
+	return entries, s.asked(&entries, "index")
+}
+
+func (s shipped) Modules(ids []string) (library.Library, error) {
+	missing := []any{}
+	for _, id := range ids {
+		if _, known := s.known[id]; !known {
+			missing = append(missing, id)
+		}
+	}
+	if len(missing) > 0 {
+		var fetched library.Library
+		if err := s.asked(&fetched, "modules", js.ValueOf(missing)); err != nil {
+			return nil, err
+		}
+		for _, d := range fetched {
+			s.known[d.ID] = d
+		}
+	}
+	found := library.Library{}
+	for _, id := range ids {
+		if d, known := s.known[id]; known {
+			found = append(found, d)
+		}
+	}
+	return found, nil
+}
+
+// open takes the first rack as JSON, and the library the site ships: its index() and modules(ids) give promises of JSON.
+func open(_ js.Value, args []js.Value) any {
+	if err := json.Unmarshal(bytesOf(args[0]), &core.First); err != nil {
 		return failure(err)
 	}
+	core.Library = shipped{args[1], map[string]project.Definition{}}
 	return nil
 }
 

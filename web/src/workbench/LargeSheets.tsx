@@ -2,9 +2,10 @@ import { useEffect } from 'react';
 import { CaseSettings } from '../casing/CaseSettings';
 import { LibraryOverlay } from '../catalog/LibraryOverlay';
 import type { DefinitionEditor } from '../catalog/useDefinitionEditor';
+import { loadModules, moduleInFull } from '../client/library';
 import type { useProject } from '../client/useProject';
 import type { Case, Definition } from '../generated/contracts';
-import { addOffRackInstance } from '../model/commands';
+import { addOffRackInstance, withDefinitions } from '../model/commands';
 import { oneModule } from '../model/selection';
 import { CASE_MODE, definitionOfSheet, type Workbench } from './api';
 
@@ -25,20 +26,22 @@ export function LargeSheets({ workbench, store, editor, onImportDraft, onCaseDir
     if (opened) editor.edit(opened, true);
   }, [opened]);
 
+  /** A module of the library that is changed becomes one the rack holds. */
   const saveDefinition = (next: Definition) =>
     change(current => ({
       ...current,
-      definitions: current.definitions.map(item => (item.id === next.id ? next : item)),
+      definitions: current.definitions.some(({ id }) => id === next.id)
+        ? current.definitions.map(item => (item.id === next.id ? next : item))
+        : [...current.definitions, next],
     }));
-  const createDefinition = (next: Definition) =>
-    change(current =>
-      current.definitions.some(({ id }) => id === next.id)
-        ? current
-        : { ...current, definitions: [...current.definitions, next] },
-    );
+  const createDefinition = (next: Definition) => change(current => withDefinitions(current, [next]));
   const addToDesk = async (definitionId: string) => {
     const id = `instance-${crypto.randomUUID()}`;
-    if (!(await change(current => addOffRackInstance(current, definitionId, id)))) return false;
+    await loadModules([definitionId]);
+    const module = moduleInFull(project.definitions, definitionId);
+    if (!module) return false;
+    if (!(await change(current => addOffRackInstance(withDefinitions(current, [module]), definitionId, id))))
+      return false;
     openSheet(null);
     workbench.select(oneModule(id));
     workbench.camera({ to: 'modules', instanceIds: [id] });

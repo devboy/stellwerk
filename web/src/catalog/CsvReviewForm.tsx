@@ -1,15 +1,13 @@
 import { Button, SelectField, TextField, Toggle } from '../design';
-import type { Project } from '../generated/contracts';
 import { NumberField } from '../views/ui/NumberField';
 import { CatalogEditor } from './CatalogEditor';
 import type { CsvImportState, CsvReview } from './useCsvImport';
 
-type Props = { review: CsvReview; project: Project; state: CsvImportState; disabled: boolean };
+type Props = { review: CsvReview; state: CsvImportState; disabled: boolean };
 
 /** One module of the file looked over: new or an update, corrected, confirmed. */
 export function CsvReviewForm({
   review: { mode, targetId, draft, confirmed, editorDirty },
-  project,
   state,
   disabled,
 }: Props) {
@@ -25,7 +23,7 @@ export function CsvReviewForm({
         {mode === 'update' && (
           <SelectField label="Which one" value={targetId} onChange={next => change({ targetId: next })}>
             <option value="">Choose a module</option>
-            {project.definitions.map(target => (
+            {state.listed.map(target => (
               <option key={target.id} value={target.id}>
                 {target.manufacturer} {target.model}
               </option>

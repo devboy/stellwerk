@@ -1,5 +1,6 @@
 import type { Project } from '../generated/contracts';
 import { projectsEqual } from '../model/preserveProjectReferences.ts';
+import { sameRack } from '../model/sameRack.ts';
 
 /**
  * What became of a write whose answer did not come or said no: `applied` although the answer was lost, `refused` with
@@ -20,5 +21,7 @@ export function reconcile({
   matches?(stored: Project): boolean;
 }): Reconciled {
   if (target && (projectsEqual(stored, target) || matches?.(stored))) return 'applied';
-  return previous && projectsEqual(stored, previous) ? 'refused' : 'elsewhere';
+  if (previous && projectsEqual(stored, previous)) return 'refused';
+  // The stored rack may hold fewer modules than what was sent: those it looks up in the library.
+  return target && sameRack(target, stored) ? 'applied' : 'elsewhere';
 }

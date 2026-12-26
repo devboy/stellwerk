@@ -69,7 +69,8 @@ export function moduleActions(
       return;
     }
     const like = instances.get((target && moduleOf(target)) || '');
-    if (like && canCopy(like)) w.takeNewModule(like.definitionId, like.variant);
+    const module = like && project.definitions.find(({ id }) => id === like.definitionId);
+    if (module && canCopy(like)) w.takeNewModule(module, like.variant);
   };
   return [
     {

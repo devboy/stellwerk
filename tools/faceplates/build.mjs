@@ -4,7 +4,8 @@
 // Usage: node tools/faceplates/build.mjs <out dir> <library dir>…
 //
 // Writes a close and a small copy of each face, the same without the hardware for views that build their own, and
-// index.json with their names by "maker/model" or "maker/model/variant". Pictures are kept in build/faces (or
+// index.json with the version and panel colour of each by "maker/model" or "maker/model/variant"; the app knows the
+// names (backend/drawnFaces.ts), so the list stays small with many faces. Pictures are kept in build/faces (or
 // FACES_CACHE) by what they were made of, so only what changed is drawn again. A written file keeps its name from
 // build to build, so that a page still open after a new version is out finds it; the index tells them apart with ?v=.
 import { createHash } from 'node:crypto';
@@ -88,19 +89,12 @@ for (const { key, look, definition, description } of faces(await modules(librari
     .digest('hex')
     .slice(0, 12);
   const stem = key.replaceAll('/', '--'),
-    files = {},
-    written = {};
+    files = {};
   for (const [size, ending] of Object.entries(SIZES)) {
     files[size] = `${stem}-${hash}${ending}.webp`;
     current.set(files[size], `${stem}${ending}.webp`);
-    written[size] = `${stem}${ending}.webp?v=${hash}`;
   }
-  index[key] = {
-    full: written.full,
-    display: written.display,
-    bare: { full: written.bareFull, display: written.bareDisplay },
-    tone: toneOf(description, look),
-  };
+  index[key] = [hash, toneOf(description, look)];
   if (!Object.values(files).every(name => kept.has(name))) {
     jobs.push({
       look,

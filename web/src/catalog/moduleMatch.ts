@@ -55,12 +55,20 @@ function excerptAt(description: string, at: number): string {
   return `${from ? '…' : ''}${description.slice(from, to).trim()}${to < description.length ? '…' : ''}`;
 }
 
+/** The texts of a library are gone through again with every letter typed, so each is lowered once. */
+const lowered = new Map<string, string>();
+function lower(text: string): string {
+  let known = lowered.get(text);
+  if (known === undefined) lowered.set(text, (known = text.toLocaleLowerCase()));
+  return known;
+}
+
 /** Null unless every word is found somewhere. Words are in lower case. */
 export function matchModule(words: readonly string[], { names, maker, description = '' }: ModuleText): Match | null {
-  const own = names.map(name => name.toLocaleLowerCase()),
-    by = maker.toLocaleLowerCase();
+  const own = names.map(lower),
+    by = lower(maker);
   const told = IMPORT_NOTE.test(description) ? '' : description,
-    tells = told.toLocaleLowerCase();
+    tells = lower(told);
   let field = 0,
     excerptFrom = -1;
   for (const word of words) {

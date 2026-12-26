@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { loadModules, moduleInFull, useArrivals, useListed } from '../client/library';
 import { Button } from '../design';
 import type { Definition, Project } from '../generated/contracts';
 import { BundleImport, type ApplyBundle } from './BundleImport';
@@ -48,8 +49,14 @@ export function LibraryOverlay({
     if (open) setPage(startOn);
   }, [open, startOn]);
   const [notice, setNotice] = useState('');
-  const inLibrary = useMemo(() => project.definitions.filter(({ standIn }) => !standIn), [project.definitions]);
-  const named = (id: string | null) => project.definitions.find(item => item.id === id);
+  const listed = useListed(project.definitions);
+  const inLibrary = useMemo(() => listed.filter(({ standIn }) => !standIn), [listed]);
+  useArrivals();
+  const named = (id: string | null) => (id ? moduleInFull(project.definitions, id) : undefined);
+  useEffect(() => {
+    const wanted = [editor.definitionId, editor.waitingId].filter(id => id !== null);
+    if (wanted.length) void loadModules(wanted);
+  }, [editor.definitionId, editor.waitingId]);
   const definition = named(editor.definitionId),
     waiting = named(editor.waitingId);
   const finishEditing = () => {
@@ -131,7 +138,7 @@ export function LibraryOverlay({
         />
       ) : (
         page === 'new' && (
-          <NewModule definitions={project.definitions} disabled={disabled} onCreate={next => void create(next)} />
+          <NewModule definitions={listed} disabled={disabled} onCreate={next => void create(next)} />
         )
       )}
       <div hidden={!!definition || page !== 'grid'}>
@@ -140,7 +147,9 @@ export function LibraryOverlay({
           disabled={disabled}
           onOpen={id => editor.edit(id)}
           onAddToDesk={id => void onAddToDesk(id)}
-          onDuplicate={original => void create(duplicateDefinition(original, freeID(original.id, project.definitions)))}
+          onDuplicate={({ id }) =>
+            void loadModules([id]).then(() => create(duplicateDefinition(named(id)!, freeID(id, listed))))
+          }
           onExport={({ id, model }) => save([id], model)}
         />
       </div>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useListed } from '../client/library';
 import { backend } from '../backend';
 import type { BundlePreview, Definition, ModuleChoice, Project } from '../generated/contracts';
 import {
@@ -19,6 +20,7 @@ export type Choices = Record<string, { mode: 'create' | 'update'; targetId?: str
 
 /** A module file on its way in: looked into, decided module by module, then applied. */
 export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
+  const listed = useListed(project.definitions);
   const [notice, setNotice] = useState('');
   const [bundle, setBundle] = useState<File | null>(null);
   const [preview, setPreview] = useState<BundlePreview | null>(null);
@@ -26,8 +28,8 @@ export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
   const [working, setWorking] = useState(false);
   const collisions = useMemo(
     () =>
-      collidingDefinitionIds(preview?.definitions.map(({ definition }) => definition.id) ?? [], project.definitions),
-    [preview, project.definitions],
+      collidingDefinitionIds(preview?.definitions.map(({ definition }) => definition.id) ?? [], listed),
+    [preview, listed],
   );
 
   const look = async () => {
@@ -45,7 +47,7 @@ export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
             definition.id,
             missing.has(definition.id)
               ? { mode: 'update' as const, targetId: definition.id }
-              : { mode: 'create' as const, targetId: freeID(definition.id, project.definitions) },
+              : { mode: 'create' as const, targetId: freeID(definition.id, listed) },
           ]),
         ),
       );
@@ -96,6 +98,7 @@ export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
     choices,
     working,
     collisions,
+    listed,
     look,
     apply,
     lost,

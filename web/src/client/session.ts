@@ -6,6 +6,7 @@ import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, Ra
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { KeptHistory } from './historyStore';
 import { preserveProjectReferences } from '../model/preserveProjectReferences.ts';
+import { lightened, sameRack } from '../model/sameRack.ts';
 import { createSessionHistory } from './session/history.ts';
 import { createSessionStore, messageOf } from './session/store.ts';
 import { createWrite } from './session/write.ts';
@@ -85,14 +86,19 @@ export function createSession(racks: Racks, histories: Histories) {
     run(async () => {
       const rack = wanted?.rack;
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
-      const kept = stored?.etag === current.revision ? stored : null;
+      // A history also belongs to a rack that says the same, such as one kept before racks left the library out.
+      const kept = stored && (stored.etag === current.revision || sameRack(stored.project, current.project)) ? stored : null;
       set({
         snapshot: kept ? preserveProjectReferences(kept.project, current) : current,
         document: wanted,
         needsReload: false,
         saveState: 'saved',
       });
-      if (kept) history.show(kept);
+      if (kept)
+        history.show({
+          past: lightened(kept.past, kept.project, current.project),
+          future: lightened(kept.future, kept.project, current.project),
+        });
       else history.forget();
       return true;
     }, true);

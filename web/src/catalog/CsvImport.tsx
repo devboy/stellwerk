@@ -81,7 +81,6 @@ export function CsvImport(props: Props) {
             <CsvReviewForm
               key={review.module.moduleId}
               review={review}
-              project={props.project}
               state={state}
               disabled={props.disabled}
             />

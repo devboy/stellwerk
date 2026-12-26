@@ -5,7 +5,7 @@ import type { StageLight } from '../design/scene.ts';
 import type { FollowsModule } from './focus/followModule.ts';
 import type { Aim, DropPlan, ModulesInHand, Point, RowStretch } from '../model/moduleInHand.ts';
 import type { RackHandlers, RackTarget } from './rackGesture.ts';
-import type { Endpoint, Instance, Project } from '../generated/contracts';
+import type { Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import type { RowReport } from '../casing/places.ts';
 
 export type ScenePresentation = {
@@ -64,6 +64,8 @@ export type SelectionBox = {
 export type FoundModules = {
   instances: readonly Instance[];
   chosen: number;
+  /** What is drawn for one of them: the module as it is listed until it is loaded in full. */
+  drawn(instance: Instance): Definition | undefined;
   /** Marks another one, by its place in the list. */
   choose(index: number): void;
   /** Puts one into the hand. */

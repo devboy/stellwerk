@@ -20,6 +20,7 @@ export {
 export { Icon, type IconName } from './icons';
 export { Keys } from './keys';
 export { ListRow, MenuButton, Search, type MenuEntry, type Result } from './lists';
+export { useStretch } from './useStretch';
 export { setMotion, TIMES, weighted, type Moving, type Spring } from './motion';
 export { useIsCut } from './useIsCut';
 export { following, followWindow, scaled, type InterfaceSize } from './scale';

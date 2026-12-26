@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { loadModules, moduleInFull, useListed } from '../client/library';
 import { backend } from '../backend';
 import { BackendError } from '../backend/errors';
 import type { CSVConflict, Definition, ModuleDraft, Project } from '../generated/contracts';
@@ -34,6 +35,7 @@ type Options = {
 
 /** A ModularGrid export on its way in: looked into, then taken over one module at a time. */
 export function useCsvImport({ project, onSave, onCreate, onDraftChange }: Options) {
+  const listed = useListed(project.definitions);
   const [notice, setNotice] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [modules, setModules] = useState<ModuleDraft[]>([]);
@@ -70,13 +72,14 @@ export function useCsvImport({ project, onSave, onCreate, onDraftChange }: Optio
       setNotice('Finish the edits in the module form below first.');
       return;
     }
-    const target = mode === 'update' ? project.definitions.find(definition => definition.id === targetId) : undefined;
+    if (mode === 'update') await loadModules([targetId]);
+    const target = mode === 'update' ? moduleInFull(project.definitions, targetId) : undefined;
     if (mode === 'update' && !target) return;
     const next = target ? mergeCSVMetadata(target, module, draft) : draft;
     setWorking(true);
     const saved = target
       ? await onSave(next)
-      : await onCreate({ ...next, id: freeID(moduleID(next.manufacturer, next.model), project.definitions) });
+      : await onCreate({ ...next, id: freeID(moduleID(next.manufacturer, next.model), listed) });
     setWorking(false);
     if (saved) {
       setReview(null);
@@ -87,6 +90,7 @@ export function useCsvImport({ project, onSave, onCreate, onDraftChange }: Optio
     notice,
     file,
     modules,
+    listed,
     conflicts,
     review,
     working,
@@ -102,7 +106,7 @@ export function useCsvImport({ project, onSave, onCreate, onDraftChange }: Optio
     },
     select(module: ModuleDraft) {
       const named = moduleID(module.manufacturer ?? '', module.model),
-        targetId = project.definitions.find(definition => definition.id === named)?.id ?? '';
+        targetId = listed.find(definition => definition.id === named)?.id ?? '';
       setReview({
         module,
         mode: targetId ? 'update' : 'create',

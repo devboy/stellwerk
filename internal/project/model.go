@@ -76,6 +76,8 @@ type Port struct {
 	TurnDeg float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
 	// Socket is "din" where the jack is a five-pin DIN socket; DiameterMM is then its flange.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
+	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
+	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }
 
 // Keycap is the cap of a rectangular button or touch key.

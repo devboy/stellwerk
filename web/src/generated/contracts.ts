@@ -26,6 +26,7 @@ export type Port = {
   nut?: string;
   turnDeg?: number;
   socket?: string;
+  kept?: boolean;
 };
 export type PhysicalBinding = {
   actuatorControlId: string;
@@ -279,6 +280,34 @@ export type SavedFile = {
   mediaType: string;
   content: Blob;
 };
+export type Face = {
+  id: string;
+  name: string;
+  finish?: string;
+};
+export type Entry = {
+  id: string;
+  manufacturer: string;
+  model: string;
+  variant?: string;
+  hp: number;
+  panelHeightMm: number;
+  depthMm?: number;
+  power?: Rails;
+  description?: string;
+  jacks?: string;
+  faces?: Face[];
+  defaultVariant?: string;
+};
+export type LibraryIndex = {
+  modules: Entry[];
+};
+export type ModuleQuery = {
+  ids: string[];
+};
+export type LibraryModules = {
+  modules: Definition[];
+};
 export type CSVUpload = {
   csv: Blob;
 };
@@ -457,6 +486,8 @@ export type Operations = {
   loadRack(request: RackQuery, signal?: AbortSignal): Promise<RackState>;
   saveRack(request: RackSave, signal?: AbortSignal): Promise<RackState>;
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
+  loadLibrary(signal?: AbortSignal): Promise<LibraryIndex>;
+  loadModules(request: ModuleQuery, signal?: AbortSignal): Promise<LibraryModules>;
   previewModuleCSV(request: CSVUpload, signal?: AbortSignal): Promise<ModuleDrafts>;
   exportModules(request: ModuleExport, signal?: AbortSignal): Promise<SavedFile>;
   previewModules(request: BundleUpload, signal?: AbortSignal): Promise<BundlePreview>;
@@ -509,6 +540,8 @@ export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
+  loadLibrary: { method: 'GET', path: 'library', fields: {  }, blobs: [], reply: 'json' },
+  loadModules: { method: 'POST', path: 'library/modules', fields: {  }, blobs: [], reply: 'json' },
   previewModuleCSV: { method: 'POST', path: 'modulargrid/csv/preview', fields: { csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewModules: { method: 'POST', path: 'module-bundle/import/preview', fields: { bundle: 'part,bundle' }, blobs: ['bundle'], reply: 'json' },
@@ -536,6 +569,8 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     loadRack: (request, signal) => invoke('loadRack', request, signal) as Promise<RackState>,
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
+    loadLibrary: (signal) => invoke('loadLibrary', {}, signal) as Promise<LibraryIndex>,
+    loadModules: (request, signal) => invoke('loadModules', request, signal) as Promise<LibraryModules>,
     previewModuleCSV: (request, signal) => invoke('previewModuleCSV', request, signal) as Promise<ModuleDrafts>,
     exportModules: (request, signal) => invoke('exportModules', request, signal) as Promise<SavedFile>,
     previewModules: (request, signal) => invoke('previewModules', request, signal) as Promise<BundlePreview>,

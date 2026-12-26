@@ -1,4 +1,4 @@
-import { operationsOver, type PictureAddress } from '../../generated/contracts.ts';
+import { operationsOver, type PictureAddress, type RackState } from '../../generated/contracts.ts';
 import { browserKeeping } from '../keeping.ts';
 import { modulePictures } from '../pictures.ts';
 import type { AppBackend } from '../index.ts';
@@ -33,7 +33,8 @@ export function browserBackend(base: URL): AppBackend {
     if (answer && typeof answer === 'object' && ('project' in answer || 'path' in answer)) await findOwn();
     if (!warmed && name === 'loadRack') {
       warmed = true;
-      setTimeout(worker.warm, 2000);
+      const { instances } = (answer as RackState).project;
+      setTimeout(worker.warm, 2000, [...new Set(instances.map(({ definitionId }) => definitionId))]);
     }
     return answer;
   });

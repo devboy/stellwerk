@@ -1,11 +1,15 @@
 import type { Definition, Project } from '../generated/contracts.ts';
+import { withDefinitions } from './commands.ts';
 
-/** The modules that could take the place of a missing one without pulling a cable or losing a setting: same width, same jacks, every written control. */
-export function standsInFor(project: Project, missing: Definition): Definition[] {
+/**
+ * The modules that could take the place of a missing one without pulling a cable or losing a setting: same width, same
+ * jacks, every written control. `candidates` have to be in full.
+ */
+export function standsInFor(project: Project, missing: Definition, candidates: readonly Definition[]): Definition[] {
   const written = project.instances
     .filter(({ definitionId }) => definitionId === missing.id)
     .flatMap(({ values }) => Object.keys(values));
-  return project.definitions.filter(
+  return candidates.filter(
     other =>
       !other.standIn &&
       other.id !== missing.id &&
@@ -17,11 +21,12 @@ export function standsInFor(project: Project, missing: Definition): Definition[]
   );
 }
 
-export function replaceModule(project: Project, instanceId: string, definitionId: string): Project {
+export function replaceModule(project: Project, instanceId: string, module: Definition): Project {
+  const held = withDefinitions(project, [module]);
   return {
-    ...project,
-    instances: project.instances.map(instance =>
-      instance.id === instanceId ? { ...instance, definitionId, variant: undefined } : instance,
+    ...held,
+    instances: held.instances.map(instance =>
+      instance.id === instanceId ? { ...instance, definitionId: module.id, variant: undefined } : instance,
     ),
   };
 }

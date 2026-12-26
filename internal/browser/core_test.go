@@ -48,7 +48,7 @@ func shipped() browser.Core {
 	p.Case.Rows = []project.Row{{ID: "row", BankID: "bank", Label: "Row", CapacityHP: 84, PitchMM: 133.35}}
 	p.Case.Placements = []project.Placement{{InstanceID: "one", RowID: "row"}}
 	rack, _ := library.Split(p, nil)
-	return browser.Core{Shipped: p.Definitions, First: rack}
+	return browser.Core{Library: library.Library(p.Definitions), First: rack}
 }
 
 func do[Answer any](t *testing.T, core browser.Core, k *kept, operation string, request any, blobs map[string][]byte) (Answer, error) {
@@ -119,6 +119,33 @@ func TestASaveIsKeptAndASecondWindowsFromTheSameStateRefused(t *testing.T) {
 	}
 	if at(t, load(t, core, k, "")) != 12 {
 		t.Fatal("the refused save changed something")
+	}
+}
+
+func TestASavedRackFollowsABetterLibraryAndKeepsItsCable(t *testing.T) {
+	core, k := shipped(), newKept()
+	save := moved(load(t, core, k, ""), 0)
+	save.Project.Patch.Connections = []project.Connection{{ID: "c", From: project.Endpoint{InstanceID: "one", PortID: "out"}, To: project.Endpoint{InstanceID: "one", PortID: "in"}}}
+	must[contract.RackState](t, core, k, "saveRack", save, nil)
+
+	better := slices.Clone(core.Library.(library.Library))
+	better[0].HP, better[0].Ports = 10, better[0].Ports[:1]
+	core.Library = better
+	followed := load(t, core, k, "")
+	d := followed.Project.Definitions[0]
+	if d.HP != 10 || len(d.Ports) != 2 || len(followed.Project.Patch.Connections) != 1 {
+		t.Fatalf("not followed with the cable: %+v", d)
+	}
+	must[contract.RackState](t, core, k, "saveRack", moved(followed, 2), nil)
+	var state browser.State
+	if err := json.Unmarshal(k.records["rack"], &state); err != nil || len(state.Own) != 0 {
+		t.Fatalf("a followed module became the rack's own: %v %+v", err, state.Own)
+	}
+	followed = load(t, core, k, "")
+	followed.Project.Patch.Connections = []project.Connection{}
+	must[contract.RackState](t, core, k, "saveRack", moved(followed, 4), nil)
+	if ports := load(t, core, k, "").Project.Definitions[0].Ports; len(ports) != 1 {
+		t.Fatalf("the jack stayed without a cable: %+v", ports)
 	}
 }
 

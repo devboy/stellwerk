@@ -14,20 +14,31 @@ func TestShippedDataIsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	modules := map[string]project.Definition{}
+	library, err := Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	whole := project.Blank()
+	whole.Definitions = library
+	if _, err := project.Validate(whole); err != nil {
+		t.Fatal(err)
+	}
+	for _, module := range library {
+		modules[module.ID] = module
+		if module.PanelAsset != nil {
+			t.Errorf("%s ships a photograph", module.ID)
+		}
+	}
 	if _, err := project.Validate(demo); err != nil {
 		t.Fatal(err)
 	}
 	if warnings := project.PlacementIssues(demo); len(warnings) != 0 || len(demo.Patch.Connections) == 0 {
 		t.Fatal("the demonstration rack needs cables and no warnings", warnings)
 	}
-	modules := map[string]project.Definition{}
 	for _, module := range demo.Definitions {
-		modules[module.ID] = module
 		if module.StandIn {
 			t.Errorf("the demonstration rack uses %s, which the library does not have", module.ID)
-		}
-		if module.PanelAsset != nil {
-			t.Errorf("%s ships a photograph", module.ID)
 		}
 	}
 

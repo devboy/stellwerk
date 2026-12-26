@@ -1,8 +1,18 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { Icon, type IconName } from './icons';
 import { IconButton, Tip } from './controls';
 import { Keys } from './keys';
 import './lists.css';
+import { useStretch } from './useStretch';
 
 export type RowContent = {
   title: string;
@@ -106,13 +116,22 @@ export function Search<Item extends Result>({
     list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(''),
     [chosen, setChosen] = useState(0);
-  const items = find(query),
+  const items = useMemo(() => find(query), [find, query]),
     index = Math.min(chosen, items.length - 1),
     aimed = items[index]?.key,
-    listed = items.map(({ key, forms }) => `${key} ${forms?.on ?? ''}`).join('\n');
-  useEffect(() => {
-    list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
-  }, [aimed]);
+    listed = useMemo(() => items.map(({ key, forms }) => `${key} ${forms?.on ?? ''}`).join('\n'), [items]);
+  /** Heights of the lines that have been built; one not built yet is taken to be like a plain one of its kind. */
+  const heights = useRef(new Map<string, number>()),
+    lines = useRef<HTMLDivElement>(null);
+  const { from, to, before, after, reveal } = useStretch(
+    list,
+    lines,
+    items.length,
+    line =>
+      heights.current.get(items[line]!.key) ??
+      52 + (items[line]!.forms ? 26 : 0) + (items[line]!.group !== items[line - 1]?.group ? 36 : 0),
+  );
+  useLayoutEffect(() => reveal(index), [aimed, index]);
   const tell = useRef(onFound);
   tell.current = onFound;
   useEffect(() => {
@@ -165,25 +184,40 @@ export function Search<Item extends Result>({
         </button>
       </div>
       <div ref={list} className="k-search__list" role="listbox" id={`${id}-list`} aria-label={label}>
-        {items.map((item, position) => (
-          <div key={item.key} role="presentation">
-            {item.group && item.group !== items[position - 1]?.group && <p className="k-search__group">{item.group}</p>}
-            <div
-              className="k-row"
-              role="option"
-              id={`${id}-${position}`}
-              aria-selected={position === index}
-              onPointerMove={event => {
-                const at = `${event.screenX},${event.screenY}`;
-                if (at !== pointer.current) setChosen(position);
-                pointer.current = at;
-              }}
-              onClick={() => onPick(item)}
-            >
-              <Row {...item} />
-            </div>
-          </div>
-        ))}
+        <div ref={lines} role="presentation" style={{ paddingTop: before, paddingBottom: after }}>
+          {items.slice(from, to).map((item, offset) => {
+            const position = from + offset;
+            return (
+              <div
+                key={item.key}
+                role="presentation"
+                ref={line => {
+                  if (line?.offsetHeight) heights.current.set(item.key, line.offsetHeight);
+                }}
+              >
+                {item.group && item.group !== items[position - 1]?.group && (
+                  <p className="k-search__group">{item.group}</p>
+                )}
+                <div
+                  className="k-row"
+                  role="option"
+                  id={`${id}-${position}`}
+                  aria-posinset={position + 1}
+                  aria-setsize={items.length}
+                  aria-selected={position === index}
+                  onPointerMove={event => {
+                    const at = `${event.screenX},${event.screenY}`;
+                    if (at !== pointer.current) setChosen(position);
+                    pointer.current = at;
+                  }}
+                  onClick={() => onPick(item)}
+                >
+                  <Row {...item} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
         {!items.length && (
           <p className="k-search__nothing">{nothing?.(query) ?? `Nothing here is called “${query}”.`}</p>
         )}
