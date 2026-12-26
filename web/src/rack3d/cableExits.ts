@@ -1,11 +1,10 @@
 import * as THREE from 'three';
-import { FLAT_MM } from './cableRoute.ts';
-import { STACKABLE } from './plugShapes.ts';
+import { STACK_LEAD_MM, STACKABLE } from './plugShapes.ts';
 
-/** Something that stands above a panel, round about the line from `from` to `to`: a plug, a knob, the start of a cable. */
+/** Something that stands above a panel, round about the line from `from` to `to`: a plug, its flare, a knob, a cable. */
 export type Solid = { from: THREE.Vector3; to: THREE.Vector3; radius: number };
 
-/** A stackable plug with another one on it, whose cable has to leave sideways. */
+/** A stackable plug with another one on it, whose cable has to come out beside that one. */
 export type CoveredPlug = {
   key: string;
   /** Its jack, which its own column of plugs stands in. */
@@ -17,10 +16,9 @@ export type CoveredPlug = {
 };
 
 const CABLE_RADIUS = 1.75,
-  RELIEF_RADIUS = 2.2;
-/** The relief is stiff, the cable gives way; two cables of one stack had better not lie over each other. */
-// A cable that leaves upwards loops over the knobs above, which is worse than brushing another.
-const COST = { relief: 1e5, up: 1000, root: 100, beside: 50, away: 1 };
+  FLARE_RADIUS = 2.15;
+/** The flare is stiff, the cable gives way; two cables of one stack had better not rise beside each other. */
+const COST = { flare: 1e5, root: 100, beside: 50, away: 1 };
 const APART = THREE.MathUtils.degToRad(60);
 const TURNS = 16;
 
@@ -64,15 +62,15 @@ export function overlap(from: THREE.Vector3, to: THREE.Vector3, radius: number, 
   return sum;
 }
 
-/** The relief and the first of the cable of a plug that lets it out this way. */
+/** The flare and the first of the cable of a plug turned this way. */
 export function exitSolids({ seat, normal }: Pick<CoveredPlug, 'seat' | 'normal'>, exit: THREE.Vector3) {
-  const at = (out: number) =>
-    seat
-      .clone()
-      .addScaledVector(normal, STACKABLE.height - 1.2)
-      .addScaledVector(exit, out);
-  const relief = { from: at(STACKABLE.radius), to: at(STACKABLE.reach - 1), radius: RELIEF_RADIUS };
-  return { relief, root: { from: relief.to, to: at(STACKABLE.reach - 1 + FLAT_MM), radius: CABLE_RADIUS } };
+  const at = (out: number, up: number) => seat.clone().addScaledVector(normal, up).addScaledVector(exit, out);
+  const side = STACKABLE.flare - FLARE_RADIUS,
+    { offset, top } = STACKABLE;
+  return {
+    flare: { from: at(side, 7), to: at(side, top - 1), radius: FLARE_RADIUS },
+    root: { from: at(offset, top), to: at(offset, top + STACK_LEAD_MM), radius: CABLE_RADIUS },
+  };
 }
 
 /** Down the panel, or towards the player on a flat one. */
@@ -88,18 +86,21 @@ const BLOCK_MM = 14;
 const COLUMN_MM = 10.16,
   ROW_MM = 11.5;
 
-/** Left or right by the column, level or down by the row: how a hand would turn it in a block of jacks. */
+/**
+ * How a hand would turn it in a block of jacks: cornerwise, where there is air above the neighbours, left or right by
+ * the column, and down or up by the row, so that neither two neighbours nor two of a stack meet.
+ */
 function byHand({ seat, normal }: CoveredPlug, down: THREE.Vector3, level: number): THREE.Vector3 {
   const right = normal.clone().cross(down);
   const column = Math.floor(seat.dot(right) / COLUMN_MM),
     row = Math.floor(seat.dot(down) / ROW_MM);
   const side = right.multiplyScalar(column % 2 ? 1 : -1);
-  return side.addScaledVector(down, (row + level) % 2).normalize();
+  return side.addScaledVector(down, (row + level + Math.floor(column / 2)) % 2 ? -1 : 1).normalize();
 }
 
 /**
- * Which way each covered plug turns its relief: where there is room among the plugs and knobs around, away from the
- * others of its stack. In a block of jacks it first tries the angle a hand would give it by column and row, elsewhere
+ * Which way each covered plug turns its flare and cable: where there is room among the plugs and knobs around, away
+ * from the others of its stack. In a block of jacks it first tries the angle a hand would give it by column and row, elsewhere
  * the way to where its cable goes. Where nothing is free, the least in the way wins.
  * They choose one after the other in the order given, so that one more cable turns none that was there unless it is in
  * its way; the same plugs always turn the same way.
@@ -110,15 +111,17 @@ export function chooseExits(
   knobs: readonly Solid[] = [],
 ): Map<string, THREE.Vector3> {
   const exits = new Map<string, THREE.Vector3>();
-  const chosen: { jack: string; exit: THREE.Vector3; root: Solid }[] = [];
-  const reach = STACKABLE.reach + FLAT_MM + CABLE_RADIUS;
+  const chosen: { jack: string; exit: THREE.Vector3; flare: Solid; root: Solid }[] = [];
+  const reach = STACKABLE.flare + STACKABLE.top + STACK_LEAD_MM;
   for (const plug of plugs) {
     const near = (solid: Solid) => distance(plug.seat, plug.seat, solid.from, solid.to) < reach + solid.radius;
     const solids = [
       ...[...columns].flatMap(([jack, column]) => (jack !== plug.jack && near(column) ? [column] : [])),
       ...knobs.filter(near),
     ];
-    const roots = chosen.flatMap(({ jack, root }) => (jack !== plug.jack && near(root) ? [root] : []));
+    const others = chosen.filter(({ jack, root }) => jack !== plug.jack && near(root));
+    const flares = others.map(({ flare }) => flare),
+      roots = others.map(({ root }) => root);
     const own = chosen.filter(({ jack }) => jack === plug.jack);
     const down = downOn(plug.normal),
       wanted = plug.toward && plug.toward.clone().sub(plug.seat).projectOnPlane(plug.normal);
@@ -130,27 +133,25 @@ export function chooseExits(
       const exit = down.clone().applyAxisAngle(plug.normal, (turn / TURNS) * Math.PI * 2);
       return { exit, away: aim.angleTo(exit) };
     }).sort((a, b) => a.away - b.away);
-    const inTheWay = [...solids, ...roots];
-    let best: THREE.Vector3 | null = null,
-      least = Infinity,
-      bestRoot: Solid | null = null;
+    const stiff = [...solids, ...flares],
+      inTheWay = [...stiff, ...roots];
+    let best: ReturnType<typeof exitSolids> & { exit: THREE.Vector3 },
+      least = Infinity;
     for (const { exit, away } of turns) {
-      const { relief, root } = exitSolids(plug, exit);
+      const { flare, root } = exitSolids(plug, exit);
       const trouble =
-        COST.up * Math.max(0, -exit.dot(down) - 0.1) +
-        COST.relief * overlap(relief.from, relief.to, relief.radius, solids) +
+        COST.flare * overlap(flare.from, flare.to, flare.radius, stiff) +
         COST.root * overlap(root.from, root.to, root.radius, inTheWay) +
         COST.beside * own.filter(item => item.exit.angleTo(exit) < APART).length;
       const cost = trouble + COST.away * away;
       if (cost < least - 1e-6) {
         least = cost;
-        best = exit;
-        bestRoot = root;
+        best = { exit, flare, root };
       }
       if (!trouble) break;
     }
-    exits.set(plug.key, best!);
-    chosen.push({ jack: plug.jack, exit: best!, root: bestRoot! });
+    exits.set(plug.key, best!.exit);
+    chosen.push({ jack: plug.jack, ...best! });
   }
   return exits;
 }
