@@ -5,7 +5,8 @@
 //
 // Writes a close and a small copy of each face, the same without the hardware for views that build their own, and
 // index.json with their names by "maker/model" or "maker/model/variant". Pictures are kept in build/faces (or
-// FACES_CACHE) by what they were made of, so only what changed is drawn again.
+// FACES_CACHE) by what they were made of, so only what changed is drawn again. A written file keeps its name from
+// build to build, so that a page still open after a new version is out finds it; the index tells them apart with ?v=.
 import { createHash } from 'node:crypto';
 import { copyFile, link, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
@@ -14,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { descriptions } from './descriptions.mjs';
 import { faces, modules } from './library.mjs';
+import { toneOf } from './tone.mjs';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const SIZES = { full: '', display: '.display', bareFull: '.bare', bareDisplay: '.bare.display' };
@@ -76,7 +78,7 @@ const cache = process.env.FACES_CACHE || path.join(repository, 'build/faces');
 await mkdir(cache, { recursive: true });
 const code = await codeKey(),
   kept = new Set(await readdir(cache)),
-  current = new Set(),
+  current = new Map(),
   index = {},
   jobs = [];
 for (const { key, look, definition, description } of faces(await modules(libraries), await descriptions())) {
@@ -85,11 +87,20 @@ for (const { key, look, definition, description } of faces(await modules(librari
     .update(JSON.stringify([look, definition, description ?? null]))
     .digest('hex')
     .slice(0, 12);
-  const files = Object.fromEntries(
-    Object.entries(SIZES).map(([size, ending]) => [size, `${key.replaceAll('/', '--')}-${hash}${ending}.webp`]),
-  );
-  for (const name of Object.values(files)) current.add(name);
-  index[key] = { full: files.full, display: files.display, bare: { full: files.bareFull, display: files.bareDisplay } };
+  const stem = key.replaceAll('/', '--'),
+    files = {},
+    written = {};
+  for (const [size, ending] of Object.entries(SIZES)) {
+    files[size] = `${stem}-${hash}${ending}.webp`;
+    current.set(files[size], `${stem}${ending}.webp`);
+    written[size] = `${stem}${ending}.webp?v=${hash}`;
+  }
+  index[key] = {
+    full: written.full,
+    display: written.display,
+    bare: { full: written.bareFull, display: written.bareDisplay },
+    tone: toneOf(description, look),
+  };
   if (!Object.values(files).every(name => kept.has(name))) {
     jobs.push({
       look,
@@ -106,9 +117,9 @@ for (const name of kept) if (!current.has(name) && name.endsWith('.webp')) await
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await Promise.all(
-  [...current].map(name =>
-    link(path.join(cache, name), path.join(out, name)).catch(() =>
-      copyFile(path.join(cache, name), path.join(out, name)),
+  [...current].map(([kept, name]) =>
+    link(path.join(cache, kept), path.join(out, name)).catch(() =>
+      copyFile(path.join(cache, kept), path.join(out, name)),
     ),
   ),
 );

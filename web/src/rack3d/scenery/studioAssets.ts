@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { untilAnswered } from '../../backend/retrying.ts';
 import { versioned } from '../../backend/versioned.ts';
 import type { StreamedTexture } from '../streamedTexture.ts';
 import type { TexelLoader } from '../texelLoader.ts';
@@ -57,6 +58,7 @@ export function createStudioAssets(options: StudioAssetOptions): StudioAssets {
   const images = new Map<string, StreamedTexture>();
   const models: THREE.Group[] = [],
     modelTextures: StreamedTexture[] = [];
+  const disposal = new AbortController();
   let disposed = false,
     held: (() => void)[] | null = [];
   const counts = { first: 0, following: 0 };
@@ -95,13 +97,18 @@ export function createStudioAssets(options: StudioAssetOptions): StudioAssets {
       image = options.createTexture(channel === 'color', following?.[channel]);
     images.set(url, image);
     const { settle, failed } = awaited(!!following);
+    let missing = false;
     ask(!!following, () =>
-      options.images
-        .load({ image: url })
-        .then(texels => {
-          if (!disposed) options.uploads.add(image.fill(texels), settle);
-        })
-        .catch(failed),
+      untilAnswered(() => options.images.load({ image: url }), {
+        signal: disposal.signal,
+        // The first picture does not wait for one that has to be asked for again.
+        onTrouble(error) {
+          missing = true;
+          failed(error);
+        },
+      }).then(texels => {
+        options.uploads.add(image.fill(texels), missing ? () => options.onChange(!!following) : settle);
+      }),
     );
     return image;
   };
@@ -150,6 +157,7 @@ export function createStudioAssets(options: StudioAssetOptions): StudioAssets {
     },
     dispose() {
       disposed = true;
+      disposal.abort();
       images.forEach(image => image.dispose());
       modelTextures.splice(0).forEach(texture => texture.dispose());
       images.clear();

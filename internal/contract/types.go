@@ -206,4 +206,6 @@ type PictureAddress struct {
 	Display string `json:"display"`
 	// Bare is the same face without the hardware that stands on it, for views that build their own. Only drawn faces have one.
 	Bare *PictureAddress `json:"bare,omitempty"`
+	// Tone is the colour of the panel, shown until the picture is there. Only drawn faces have one.
+	Tone string `json:"tone,omitempty"`
 }
