@@ -80,7 +80,7 @@ function wallBox(
 export function buildRoom(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
   const finishes = createFinishes(assets);
   return shapedPiece('studio-room', layout, {
-    form: next => [...roomForm(next), cloudWidth(next), next.desk.minX + next.desk.maxX],
+    form: next => [...roomForm(next), cloudWidth(next)],
     anchor: roomAnchor,
     build: next => roomMeshes(next, finishes),
   });
@@ -88,12 +88,12 @@ export function buildRoom(layout: WorkspaceLayout, assets: StudioAssets): Scener
 
 /** What the room and everything fixed to it depends on, and the place it all moves with. */
 export const roomForm = ({ room, floorY }: WorkspaceLayout) => [
-  room.minX,
-  room.maxX,
+  room.maxX - room.minX,
   room.maxZ - room.minZ,
   room.ceilingY - floorY,
 ];
-export const roomAnchor = ({ room, floorY }: WorkspaceLayout) => [0, floorY, room.minZ] as const;
+export const roomAnchor = ({ room, floorY }: WorkspaceLayout) =>
+  [(room.minX + room.maxX) / 2, floorY, room.minZ] as const;
 
 function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   const { room, floorY } = layout;
@@ -116,23 +116,23 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   const fixed = new Map<THREE.Group, { side: Wall; parts: THREE.Group }>();
 
   /** A wall group whose local origin is the wall's floor centre and whose +Z faces the room. */
-  const wall = (length: number, x: number, z: number, turn: number, side: Wall, faceAt = 0) => {
+  const wall = (length: number, x: number, z: number, turn: number, side: Wall) => {
     const name = `${side}-wall`;
     const group = new THREE.Group();
     group.name = name;
     group.position.set(x, floorY, z);
     group.rotation.y = turn;
     const face = surface(length, height, finishes.wall, `${name}-face`);
-    face.position.set(faceAt, height / 2, 0);
+    face.position.set(0, height / 2, 0);
     const parts = new THREE.Group();
-    parts.add(wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [faceAt, 35, 0]));
+    parts.add(wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [0, 35, 0]));
     group.add(face, parts);
     fixed.set(group, { side, parts });
     object.add(group);
     return group;
   };
-  // Its piers and panels are about the middle of the world, however far it reaches to either side.
-  const back = wall(width, 0, room.minZ, 0, 'back', centerX);
+  // Its piers and panels are about its middle, which is that of the desk.
+  const back = wall(width, centerX, room.minZ, 0, 'back');
   const left = wall(depth, room.minX, centerZ, Math.PI / 2, 'left');
   const right = wall(depth, room.maxX, centerZ, -Math.PI / 2, 'right');
   wall(width, centerX, room.maxZ, Math.PI, 'front');
@@ -189,7 +189,7 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   }
   const { minX, maxX } = layout.desk;
   const cloud = wallBox({ width: cloudWidth(layout), height: 2700, depth: 60 }, finishes.fabric, 'ceiling-cloud', [
-    maxX - minX > CLOUD.desk ? (minX + maxX) / 2 : 0,
+    (minX + maxX) / 2,
     room.ceilingY,
     room.minZ + 2700,
   ]);
@@ -204,9 +204,10 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
 /** The faces of the brick piers behind the desk, for lights that graze them. */
 export function pierWashPoints(layout: WorkspaceLayout): { base: THREE.Vector3; inward: THREE.Vector3 }[] {
   const { room, floorY } = layout;
+  const middle = (room.minX + room.maxX) / 2;
   return [-1, 1].flatMap(side => [
     {
-      base: new THREE.Vector3(side * BACK_PIERS.offset, floorY, room.minZ + BACK_PIERS.depth),
+      base: new THREE.Vector3(middle + side * BACK_PIERS.offset, floorY, room.minZ + BACK_PIERS.depth),
       inward: new THREE.Vector3(0, 0, 1),
     },
     ...SIDE_WALL.piers.slice(0, 1).map(z => ({

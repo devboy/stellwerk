@@ -2,7 +2,7 @@
 import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
 import { railFront } from './deskFrame.ts';
 import { fits } from './fit.ts';
-import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
+import { cornersOf, middleOf, rectAround, type Point, type Rect } from './outline.ts';
 
 /**
  * The speakers stand this far from the middle, further out for what needs the room, and no further in from the ends of a
@@ -142,16 +142,10 @@ export function studioSet(studio: readonly StudioThing[] | undefined, origin: Po
   return set;
 }
 
-/** A desk too full for one of them on its top reaches out to where that one stands. */
-export function deskReaching(desk: Rect, set: StudioSet): Rect {
-  const kept = taken(set).flatMap(cornersOf);
-  return kept.length ? rectAround([...cornersOf(desk), ...kept]) : desk;
-}
-
 /** Those that stand on the desk itself, each with what it takes of it. */
 export function studioOnDesk(desk: Rect, standing: readonly Rect[], set: StudioSet) {
   const decor = lampAndPlant(desk, standing, set),
-    places = { ...decor, ...smallThings(desk, standing, decor, 0, set) };
+    places = { ...decor, ...smallThings(desk, standing, decor, middleOf(desk).x, set) };
   return (Object.keys(STUDIO_SIZE) as StudioDecor[]).flatMap(kind => {
     const at = places[kind];
     return at?.onDesk ? [{ kind, name: STUDIO_NAMES[kind], outline: squareAt(at, STUDIO_SIZE[kind].width) }] : [];

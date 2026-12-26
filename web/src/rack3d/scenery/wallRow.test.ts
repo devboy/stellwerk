@@ -36,11 +36,12 @@ test('on every desk pictures hang on one line with air around them, and a group 
     const row = spots.map((spot, index) => ({ ...spot!, ...frames[index]! }));
     const edges = [0, ...SIDE_WALL.piers.flatMap(z => [z - SIDE_WALL.pier / 2, z + SIDE_WALL.pier / 2])];
     const [first, second] = row.slice(-2) as [(typeof row)[number], (typeof row)[number]],
-      pier = BACK_PIERS.offset - BACK_PIERS.width / 2;
+      pier = BACK_PIERS.offset - BACK_PIERS.width / 2,
+      middle = (room.minX + room.maxX) / 2;
     assert.ok(first.turn === 0 && second.turn === 0, `beside the rack at ${at}`);
     assert.ok(Math.abs(second.x - first.x - (first.width + second.width) / 2 - AIR.together) < 1e-6, `a pair at ${at}`);
-    assert.ok(first.x - first.width / 2 >= -pier + AIR.edge - 1e-6, `left pier at ${at}`);
-    assert.ok(second.x + second.width / 2 <= pier - AIR.edge + 1e-6, `right pier at ${at}`);
+    assert.ok(first.x - middle - first.width / 2 >= -pier + AIR.edge - 1e-6, `left pier at ${at}`);
+    assert.ok(second.x - middle + second.width / 2 <= pier - AIR.edge + 1e-6, `right pier at ${at}`);
     row.slice(0, -2).forEach((spot, index) => {
       assert.ok(Math.abs(spot.y - lineHeight(layout)) <= 30, `on the line at ${at}`);
       const from = spot.z - room.minZ - spot.width / 2,
