@@ -1,0 +1,558 @@
+{
+  "id": "acid-rain-technology/maestro",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Maestro",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Six clocked modulation lanes that play selectable waveforms and divisions in step with each other, with one output and one trigger input each. It is for tempo-locked movement that can be switched and saved while playing.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://web.archive.org/web/20261128132020/https://acidraintechnology.com/products/maestro",
+    "label": "Maker page (web archive copy): 65mA on +12V, 18mA on -12V, 0mA on +5V"
+  },
+  "ports": [
+    {
+      "id": "clockOut",
+      "label": "clock out",
+      "xMm": 9,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "resetOut",
+      "label": "reset out",
+      "xMm": 19,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "clockIn",
+      "label": "clock in",
+      "xMm": 9,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "resetIn",
+      "label": "reset in",
+      "xMm": 19,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out1",
+      "label": "I out",
+      "xMm": 43,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out2",
+      "label": "II out",
+      "xMm": 53,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out3",
+      "label": "III out",
+      "xMm": 63,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out4",
+      "label": "IV out",
+      "xMm": 73,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out5",
+      "label": "V out",
+      "xMm": 83,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "out6",
+      "label": "VI out",
+      "xMm": 93,
+      "yMm": 15.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in1",
+      "label": "I in",
+      "xMm": 43,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in2",
+      "label": "II in",
+      "xMm": 53,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in3",
+      "label": "III in",
+      "xMm": 63,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in4",
+      "label": "IV in",
+      "xMm": 73,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in5",
+      "label": "V in",
+      "xMm": 83,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "in6",
+      "label": "VI in",
+      "xMm": 93,
+      "yMm": 28.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0
+    }
+  ],
+  "controls": [
+    {
+      "id": "high",
+      "label": "high",
+      "xMm": 9,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "low",
+      "label": "low",
+      "xMm": 23,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "square",
+      "label": "square",
+      "xMm": 37,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "random",
+      "label": "random",
+      "xMm": 51,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "save",
+      "label": "save",
+      "xMm": 65,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "load",
+      "label": "load",
+      "xMm": 79,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "clock",
+      "label": "clock",
+      "xMm": 93,
+      "yMm": 68.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "rampUp",
+      "label": "ramp up",
+      "xMm": 9,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "rampDown",
+      "label": "ramp down",
+      "xMm": 23,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "peak",
+      "label": "triangle up",
+      "xMm": 37,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "valley",
+      "label": "triangle down",
+      "xMm": 51,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "smooth",
+      "label": "smooth",
+      "xMm": 65,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "bipolar",
+      "label": "bipolar",
+      "xMm": 79,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "chain",
+      "label": "chain",
+      "xMm": 93,
+      "yMm": 83.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "half",
+      "label": "1/2",
+      "xMm": 9,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "quarter",
+      "label": "1/4",
+      "xMm": 23,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "eighth",
+      "label": "1/8",
+      "xMm": 37,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "sixteenth",
+      "label": "1/16",
+      "xMm": 51,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "thirtySecond",
+      "label": "1/32",
+      "xMm": 65,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "triplet",
+      "label": "triplet",
+      "xMm": 79,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "slow",
+      "label": "slow",
+      "xMm": 93,
+      "yMm": 98.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "mute",
+      "label": "mute",
+      "xMm": 9,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch1",
+      "label": "I",
+      "xMm": 23,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch2",
+      "label": "II",
+      "xMm": 37,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch3",
+      "label": "III",
+      "xMm": 51,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch4",
+      "label": "IV",
+      "xMm": 65,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch5",
+      "label": "V",
+      "xMm": 79,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    },
+    {
+      "id": "ch6",
+      "label": "VI",
+      "xMm": 93,
+      "yMm": 113.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3cae3",
+      "bezel": "#9ba2bb",
+      "bezel": "#aeb6d2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 93.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.4
+    },
+    {
+      "x": 93.7,
+      "y": 125.4
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15.6,
+      "y": 105.7,
+      "diameterMm": 3.9,
+      "color": "#242427"
+    },
+    {
+      "x": 85.8,
+      "y": 105.7,
+      "diameterMm": 3.9,
+      "color": "#242427"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acidraintechnology.com/products/maestro",
+      "label": "Acid Rain product page: front pictures"
+    },
+    {
+      "url": "http://web.archive.org/web/20261128132020/https://acidraintechnology.com/products/maestro",
+      "label": "Web archive copy of the maker page: width, depth, current, features"
+    },
+    {
+      "url": "https://www.analoguehaven.com/acid-rain-technology/maestro/reference_guide.pdf",
+      "label": "Maker's reference guide (distributor's copy): jacks, keys, LEDs, card slot, front drawing"
+    },
+    {
+      "url": "https://schneidersladen.de/en/acid-rain-technology-maestro",
+      "label": "SchneidersLaden: straight front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

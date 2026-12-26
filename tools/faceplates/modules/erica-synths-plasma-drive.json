@@ -1,0 +1,374 @@
+{
+ "variants": {
+  "erica-synths/plasma-drive": {
+   "panel": "#111113",
+   "ink": "#eeeeea",
+   "finish": "satin",
+   "glow": "#1a22c8"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "PLASMA DRIVE",
+  "at": [
+   40.6,
+   4.1
+  ],
+  "cap": 3.4,
+  "length": 44.5,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   31,
+   118.4
+  ],
+  "cap": 2.6
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    38,
+    23,
+    6,
+    56.6
+   ],
+   "fill": "$glow"
+  },
+  {
+   "dial": "voltageCv",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "VOLTAGE CV",
+   "at": [
+    14.9,
+    9.5
+   ],
+   "cap": 1.7,
+   "length": 13.8
+  },
+  {
+   "dial": "voltage",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "VOLTAGE",
+   "at": [
+    66.3,
+    9.5
+   ],
+   "cap": 1.7,
+   "length": 10.4
+  },
+  {
+   "dial": "inLevel",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "IN LVL",
+   "at": [
+    14.9,
+    34.5
+   ],
+   "cap": 1.7,
+   "length": 7
+  },
+  {
+   "dial": "treble",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "TREBLE",
+   "at": [
+    66.3,
+    34.5
+   ],
+   "cap": 1.7,
+   "length": 8.2
+  },
+  {
+   "dial": "dryWet",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "DRY/WET",
+   "at": [
+    14.9,
+    59.6
+   ],
+   "cap": 1.7,
+   "length": 10
+  },
+  {
+   "dial": "bass",
+   "r": 9.5,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "BASS",
+   "at": [
+    66.3,
+    59.6
+   ],
+   "cap": 1.7,
+   "length": 5.4
+  },
+  {
+   "text": "HIGH VOLTAGE DISTORTION UNIT",
+   "at": [
+    40.6,
+    7.2
+   ],
+   "cap": 1.6,
+   "length": 44.4
+  },
+  {
+   "curve": [
+    [
+     7.4,
+     80.3
+    ],
+    [
+     8.2,
+     79.6
+    ],
+    [
+     9.2,
+     81
+    ],
+    [
+     10,
+     80.3
+    ]
+   ]
+  },
+  {
+   "curve": [
+    [
+     7.4,
+     81.6
+    ],
+    [
+     8.2,
+     80.9
+    ],
+    [
+     9.2,
+     82.3
+    ],
+    [
+     10,
+     81.6
+    ]
+   ]
+  },
+  {
+   "dot": [
+    22.2,
+    80.8
+   ],
+   "r": 0.9
+  },
+  {
+   "text": "EQ ON",
+   "at": [
+    8.1,
+    87.5
+   ],
+   "cap": 1.6,
+   "length": 6.6
+  },
+  {
+   "text": "EQ OFF",
+   "at": [
+    8.1,
+    100.1
+   ],
+   "cap": 1.6,
+   "length": 7
+  },
+  {
+   "text": "OCT UP",
+   "at": [
+    21.3,
+    87.5
+   ],
+   "cap": 1.6,
+   "length": 7.8
+  },
+  {
+   "text": "OCT DOWN",
+   "at": [
+    21.3,
+    100.1
+   ],
+   "cap": 1.6,
+   "length": 12
+  },
+  {
+   "text": "OCT",
+   "at": [
+    60.3,
+    86
+   ],
+   "cap": 1.6,
+   "length": 4.4
+  },
+  {
+   "text": "TRIGG",
+   "at": [
+    60.3,
+    88.4
+   ],
+   "cap": 1.6,
+   "length": 6.4
+  },
+  {
+   "text": "SUB",
+   "at": [
+    73.3,
+    86
+   ],
+   "cap": 1.6,
+   "length": 4.2
+  },
+  {
+   "text": "TRIGG",
+   "at": [
+    73.3,
+    88.4
+   ],
+   "cap": 1.6,
+   "length": 6.4
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    8.1,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 6.4
+  },
+  {
+   "text": "DRY/WET CV",
+   "at": [
+    21.1,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 12.4
+  },
+  {
+   "text": "VOLT CV",
+   "at": [
+    34.1,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 8.6
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    47.6,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 8.6
+  },
+  {
+   "text": "OCT TRIG",
+   "at": [
+    60.2,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 9.6
+  },
+  {
+   "text": "SUB TRIG",
+   "at": [
+    73.3,
+    103.6
+   ],
+   "cap": 1.6,
+   "length": 9.2
+  },
+  {
+   "text": "FUSION",
+   "at": [
+    55,
+    118.4
+   ],
+   "cap": 2.6,
+   "length": 13
+  },
+  {
+   "text": "AND",
+   "at": [
+    40.6,
+    122.4
+   ],
+   "cap": 1.4,
+   "length": 4.6
+  },
+  {
+   "text": "GAMECHANGER | AUDIO",
+   "at": [
+    40.6,
+    125.6
+   ],
+   "cap": 1.6,
+   "length": 56,
+   "weight": 400
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ }
+}

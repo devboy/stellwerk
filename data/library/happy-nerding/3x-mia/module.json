@@ -97,6 +97,19 @@
   ],
   "controls": [
     {
+      "id": "level1B",
+      "label": "Channel 1 B level (outer concentric)",
+      "xMm": 15.404,
+      "yMm": 18.156,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
       "id": "level1",
       "label": "Channel 1 A level (inner concentric)",
       "xMm": 15.404,
@@ -110,6 +123,19 @@
       "markColor": "#f4f4f2"
     },
     {
+      "id": "level2B",
+      "label": "Channel 2 B level (outer concentric)",
+      "xMm": 15.436,
+      "yMm": 41.939,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
       "id": "level2",
       "label": "Channel 2 A level (inner concentric)",
       "xMm": 15.436,
@@ -120,6 +146,19 @@
       "bodyColor": "#121315",
       "capFinish": "metal",
       "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3B",
+      "label": "Channel 3 B level (outer concentric)",
+      "xMm": 15.371,
+      "yMm": 65.231,
+      "kind": "knob",
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
       "markColor": "#f4f4f2"
     },
     {
@@ -154,52 +193,24 @@
       "physicalType": "slide",
       "diameterMm": 5,
       "travelMm": 8
-    },
-    {
-      "id": "level1B",
-      "label": "Channel 1 B level (outer concentric)",
-      "xMm": 15.404,
-      "yMm": 18.156,
-      "kind": "knob",
-      "diameterMm": 16.21,
-      "color": "#121315",
-      "bodyColor": "#121315",
-      "capFinish": "plastic",
-      "grip": "fluted",
-      "markColor": "#f4f4f2"
-    },
-    {
-      "id": "level2B",
-      "label": "Channel 2 B level (outer concentric)",
-      "xMm": 15.436,
-      "yMm": 41.939,
-      "kind": "knob",
-      "diameterMm": 16.21,
-      "color": "#121315",
-      "bodyColor": "#121315",
-      "capFinish": "plastic",
-      "grip": "fluted",
-      "markColor": "#f4f4f2"
-    },
-    {
-      "id": "level3B",
-      "label": "Channel 3 B level (outer concentric)",
-      "xMm": 15.371,
-      "yMm": 65.231,
-      "kind": "knob",
-      "diameterMm": 16.21,
-      "color": "#121315",
-      "bodyColor": "#121315",
-      "capFinish": "plastic",
-      "grip": "fluted",
-      "markColor": "#f4f4f2"
     }
   ],
   "sources": [
     {
       "url": "https://happynerding.com/3xmia/",
-      "label": "Happy Nerding manufacturer product description (function and control behavior)"
+      "label": "Happy Nerding product page: function, control behaviour, width, depth, current, silver and black fronts"
     }
   ],
-  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
 }

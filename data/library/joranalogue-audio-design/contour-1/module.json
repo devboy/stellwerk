@@ -1,0 +1,286 @@
+{
+  "id": "joranalogue-audio-design/contour-1",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Contour 1",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A voltage-controlled slew limiter and function generator with separate rise and fall sliders and adjustable slope bend. It serves as envelope, LFO, oscillator or envelope follower, with gate, trigger and hold inputs.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/contour-1-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 90 mA, -12 V: 85 mA"
+  },
+  "ports": [
+    {
+      "id": "riseRateCv",
+      "label": "RATE (rise)",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 5.1,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "riseBendCv",
+      "label": "BEND (rise)",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 15.15,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fallBendCv",
+      "label": "BEND (fall)",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 25.25,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fallRateCv",
+      "label": "RATE (fall)",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 35.35,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 15.15,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG.",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 25.25,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 35.35,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 5.1,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inv",
+      "label": "INV.",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 15.15,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "riseGate",
+      "label": "RISE",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 25.25,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fallGate",
+      "label": "FALL",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 35.35,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "trigButton",
+      "label": "Trigger",
+      "xMm": 20.1,
+      "yMm": 17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.2,
+      "color": "#1c1c1f",
+      "bezel": "#141416"
+    },
+    {
+      "id": "rise",
+      "label": "Rise",
+      "xMm": 7.6,
+      "yMm": 34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 38.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "fall",
+      "label": "Fall",
+      "xMm": 32.75,
+      "yMm": 34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 38.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "mode",
+      "label": "SLEW/LOOP",
+      "xMm": 20.1,
+      "yMm": 30,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLEW",
+        "LOOP"
+      ],
+      "default": "SLEW",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range",
+      "label": "FULL/AUDIO",
+      "xMm": 20.1,
+      "yMm": 44,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FULL",
+        "AUDIO"
+      ],
+      "default": "FULL",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "riseBend",
+      "label": "BEND (rise)",
+      "xMm": 10,
+      "yMm": 64.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallBend",
+      "label": "BEND (fall)",
+      "xMm": 30.35,
+      "yMm": 64.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "vOctTrim",
+      "label": "V/OCT. trimmer",
+      "xMm": 20.25,
+      "yMm": 56.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.75
+    },
+    {
+      "x": 7.55,
+      "y": 125.75
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260309084135/https://joranalogue.com/products/contour-1",
+      "label": "Maker product page (web archive copy where the shop refused requests): width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/contour-1-front-wide.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/contour-1-user-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

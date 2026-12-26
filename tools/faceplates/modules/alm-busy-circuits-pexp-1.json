@@ -1,0 +1,171 @@
+{
+ "variants": {
+  "alm-busy-circuits/pexp-1": {
+   "panel": "#e4e5e6",
+   "ink": "#141416",
+   "finish": "brushed",
+   "green": "#108058"
+  }
+ },
+ "maker": "ALM",
+ "title": {
+  "text": "\"Pexp-1\"",
+  "at": [
+   10,
+   6.6
+  ],
+  "cap": 3.3,
+  "length": 14.5,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   14.2,
+   120.3
+  ],
+  "cap": 4.4,
+  "length": 9
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 5,
+   "y": 82.2,
+   "d": 3.2,
+   "color": "$green"
+  },
+  {
+   "x": 15.8,
+   "y": 82.2,
+   "d": 3.2,
+   "color": "$green"
+  },
+  {
+   "x": 5,
+   "y": 99.4,
+   "d": 3.2,
+   "color": "$green"
+  },
+  {
+   "x": 15.8,
+   "y": 99.4,
+   "d": 3.2,
+   "color": "$green"
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     0.7,
+     10.5
+    ],
+    [
+     19.5,
+     10.5
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     0.9,
+     75.3
+    ],
+    [
+     19.6,
+     75.3
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     0.8,
+     114.3
+    ],
+    [
+     19.5,
+     114.3
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "Din Out",
+   "at": [
+    10,
+    35.2
+   ],
+   "cap": 2.4,
+   "length": 10.8
+  },
+  {
+   "text": "MIDI Out",
+   "at": [
+    10.1,
+    61.3
+   ],
+   "cap": 2.4,
+   "length": 13.4
+  },
+  {
+   "text": "Gates Out",
+   "at": [
+    8.6,
+    77.8
+   ],
+   "cap": 2.3,
+   "length": 15
+  },
+  {
+   "text": "x4",
+   "at": [
+    5.45,
+    85.7
+   ],
+   "cap": 2,
+   "length": 2.9
+  },
+  {
+   "text": "x2",
+   "at": [
+    15.55,
+    85.7
+   ],
+   "cap": 2,
+   "length": 2.9
+  },
+  {
+   "text": "x1",
+   "at": [
+    5.1,
+    102.8
+   ],
+   "cap": 2,
+   "length": 2
+  },
+  {
+   "text": "/4",
+   "at": [
+    15.6,
+    102.8
+   ],
+   "cap": 2,
+   "length": 2.8
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

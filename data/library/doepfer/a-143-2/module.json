@@ -1,0 +1,739 @@
+{
+  "id": "doepfer/a-143-2",
+  "manufacturer": "Doepfer",
+  "model": "A-143-2",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Four independent ADSR envelope generators with three time ranges and gate outputs that mark the end of attack, decay and release. Gate 1 also drives the other three, and the stage outputs allow chained or self-cycling envelopes.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1432.htm",
+    "label": "Maker page, power: Strombedarf/Current: +70mA (+12V) / -50mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "retrig1",
+      "label": "Rt 1",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 6.4,
+      "yMm": 16.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eoa1",
+      "label": "End of A 1",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 16.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eod1",
+      "label": "End of D 1",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 31.7,
+      "yMm": 16.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 57,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate1",
+      "label": "G 1",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 6.6,
+      "yMm": 29.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 48,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eor1",
+      "label": "End of R 1",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 29.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 58,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "ADSR Out 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 125.7,
+      "yMm": 29.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "retrig2",
+      "label": "Rt 2",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 6.4,
+      "yMm": 42.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 45,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eoa2",
+      "label": "End of A 2",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 42.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 44,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eod2",
+      "label": "End of D 2",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 31.7,
+      "yMm": 42.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 27,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate2",
+      "label": "G 2",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 6.6,
+      "yMm": 56.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 58,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eor2",
+      "label": "End of R 2",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 56.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "ADSR Out 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 125.7,
+      "yMm": 56.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "retrig3",
+      "label": "Rt 3",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 6.4,
+      "yMm": 69.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 31,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eoa3",
+      "label": "End of A 3",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 69.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eod3",
+      "label": "End of D 3",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 31.7,
+      "yMm": 69.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate3",
+      "label": "G 3",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 6.6,
+      "yMm": 83.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 50,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eor3",
+      "label": "End of R 3",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 83.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "ADSR Out 3",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 125.7,
+      "yMm": 83.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "retrig4",
+      "label": "Rt 4",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 6.4,
+      "yMm": 96.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 33,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eoa4",
+      "label": "End of A 4",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 96.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 23,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eod4",
+      "label": "End of D 4",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 31.7,
+      "yMm": 96.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 49,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gate4",
+      "label": "G 4",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 6.6,
+      "yMm": 109.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 52,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "eor4",
+      "label": "End of R 4",
+      "direction": "out",
+      "signal": "gate",
+      "xMm": 19,
+      "yMm": 109.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 36,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out4",
+      "label": "ADSR Out 4",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 125.7,
+      "yMm": 109.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 38,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "Attack 1",
+      "xMm": 47.2,
+      "yMm": 23.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay1",
+      "label": "Decay 1",
+      "xMm": 67.4,
+      "yMm": 23.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain1",
+      "label": "Sustain 1",
+      "xMm": 87.6,
+      "yMm": 23.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release1",
+      "label": "Release 1",
+      "xMm": 107.8,
+      "yMm": 23.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "range1",
+      "label": "Range 1",
+      "xMm": 31.9,
+      "yMm": 29.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "l",
+      "options": [
+        "h",
+        "l",
+        "m"
+      ],
+      "diameterMm": 6.2
+    },
+    {
+      "id": "attack2",
+      "label": "Attack 2",
+      "xMm": 47.2,
+      "yMm": 50.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay2",
+      "label": "Decay 2",
+      "xMm": 67.4,
+      "yMm": 50.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain2",
+      "label": "Sustain 2",
+      "xMm": 87.6,
+      "yMm": 50.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release2",
+      "label": "Release 2",
+      "xMm": 107.8,
+      "yMm": 50.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "range2",
+      "label": "Range 2",
+      "xMm": 31.9,
+      "yMm": 56.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "l",
+      "options": [
+        "h",
+        "l",
+        "m"
+      ],
+      "diameterMm": 6.2
+    },
+    {
+      "id": "attack3",
+      "label": "Attack 3",
+      "xMm": 47.2,
+      "yMm": 76.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay3",
+      "label": "Decay 3",
+      "xMm": 67.4,
+      "yMm": 76.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain3",
+      "label": "Sustain 3",
+      "xMm": 87.6,
+      "yMm": 76.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release3",
+      "label": "Release 3",
+      "xMm": 107.8,
+      "yMm": 76.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "range3",
+      "label": "Range 3",
+      "xMm": 31.9,
+      "yMm": 83.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "l",
+      "options": [
+        "h",
+        "l",
+        "m"
+      ],
+      "diameterMm": 6.2
+    },
+    {
+      "id": "attack4",
+      "label": "Attack 4",
+      "xMm": 47.2,
+      "yMm": 103.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay4",
+      "label": "Decay 4",
+      "xMm": 67.4,
+      "yMm": 103.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain4",
+      "label": "Sustain 4",
+      "xMm": 87.6,
+      "yMm": 103.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release4",
+      "label": "Release 4",
+      "xMm": 107.8,
+      "yMm": 103.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "range4",
+      "label": "Range 4",
+      "xMm": 31.9,
+      "yMm": 109.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "l",
+      "options": [
+        "h",
+        "l",
+        "m"
+      ],
+      "diameterMm": 6.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1432.htm",
+      "label": "Doepfer product page: 26 HP, depth 50 mm, current, jacks and controls"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A1432_man.pdf",
+      "label": "Doepfer manual: jacks, controls and their behaviour"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    },
+    {
+      "x": 124.2,
+      "y": 3
+    },
+    {
+      "x": 124.2,
+      "y": 125.4
+    }
+  ]
+}

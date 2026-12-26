@@ -1,0 +1,186 @@
+{
+ "variants": {
+  "joranalogue-audio-design/link-2": {
+   "panel": "#d3d4d5",
+   "ink": "#19191b",
+   "band": "#1c1c1f",
+   "rev": "#f4f4f2",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "screwStyle": "hole",
+ "name": "",
+ "title": {
+  "at": [
+   1,
+   9.9
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   9.16,
+   9.9
+  ],
+  "cap": 0.5,
+  "length": 0.5
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "print": [
+  {
+   "box": [
+    -0.6,
+    -0.8,
+    11.36,
+    10.05
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "box": [
+    -0.6,
+    119.33,
+    11.36,
+    10.4
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "text": "LINK2",
+   "at": [
+    5.08,
+    7.1
+   ],
+   "cap": 2.66,
+   "weight": 600,
+   "color": "$rev"
+  },
+  {
+   "text": "JORANALOGUE",
+   "at": [
+    5.08,
+    121.9
+   ],
+   "cap": 1.1,
+   "weight": 500,
+   "length": 8.8,
+   "color": "$rev"
+  },
+  {
+   "line": [
+    [
+     4.95,
+     16.4
+    ],
+    [
+     4.95,
+     57.2
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     4.95,
+     70.8
+    ],
+    [
+     4.95,
+     111.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "shape": [
+    [
+     3.8,
+     62.4
+    ],
+    [
+     6.1,
+     62.4
+    ],
+    [
+     4.95,
+     66.6
+    ]
+   ],
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    30.35
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    43.95
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    57.55
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    84.75
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    98.35
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    4.95,
+    111.95
+   ],
+   "r": 4.9,
+   "fill": true,
+   "color": "$ink"
+  }
+ ],
+ "motifs": []
+}

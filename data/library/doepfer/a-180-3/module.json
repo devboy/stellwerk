@@ -1,0 +1,142 @@
+{
+  "id": "doepfer/a-180-3",
+  "manufacturer": "Doepfer",
+  "model": "A-180-3",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two buffered multiples of one input to three outputs, each output with its own buffer, which can work as one to six. Use it to copy pitch voltages without loading them.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1803.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 16.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Outputs 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 29.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 26,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Outputs 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 42.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "Outputs 3",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 56.6,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 70.2,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out4",
+      "label": "Outputs 4",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 83.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out5",
+      "label": "Outputs 5",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 97.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 32,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out6",
+      "label": "Outputs 6",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.1,
+      "yMm": 111.2,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1803.htm",
+      "label": "Doepfer A-180-3 product page (jacks, controls, 4 HP, depth 25 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A180_3_jumper.pdf",
+      "label": "Doepfer A-180-3 jumper sheet (internal)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.9
+    },
+    {
+      "x": 7.5,
+      "y": 125.3
+    }
+  ]
+}

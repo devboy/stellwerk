@@ -1,0 +1,154 @@
+{
+  "id": "alm-busy-circuits/mco",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "MCO",
+  "aliases": [
+    "MCO mk II"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Compact digital synth voice with a colour display, a choice of synthesis programs, chords and two outputs. It covers many kinds of oscillator and voice sounds where rack space is short.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm046",
+    "label": "Maker page, power: Supply: +12V 70mA / -12V 30mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/Oct",
+      "xMm": 5.1,
+      "yMm": 19.85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ext",
+      "label": "Ext",
+      "xMm": 15.4,
+      "yMm": 19.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 25.7,
+      "yMm": 19.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.1,
+      "yMm": 34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.4,
+      "yMm": 34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 25.7,
+      "yMm": 34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 15.4,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 25.7,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "back",
+      "label": "Back",
+      "xMm": 5.3,
+      "yMm": 78.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#1c1c1f",
+      "bezel": "#111113"
+    },
+    {
+      "id": "encoder",
+      "label": "Program encoder",
+      "xMm": 21.4,
+      "yMm": 81.4,
+      "kind": "encoder",
+      "diameterMm": 15.8,
+      "color": "#252528",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.8
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 8.2,
+      "y": 45.3,
+      "width": 14.9,
+      "height": 24.9,
+      "color": "#17181c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm046",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm046-manual.pdf",
+      "label": "ALM user guide: jacks, button, encoder, current, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

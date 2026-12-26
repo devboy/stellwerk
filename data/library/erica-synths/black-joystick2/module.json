@@ -1,0 +1,247 @@
+{
+  "id": "erica-synths/black-joystick2",
+  "manufacturer": "Erica Synths",
+  "model": "Black Joystick2",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Four-channel joystick controller that records movements and can also run each channel as a sine or random LFO, a panner or a drone and noise source. It gives eight CV outputs and two gates for hands-on modulation.",
+  "does": [
+    "modulation",
+    "connection",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 71,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/304/file_id/400/",
+    "label": "Maker product page and manual: Power consumption 71mA@+12V, 20mA@-12V"
+  },
+  "screwHeads": [
+    {
+      "x": 14.05,
+      "y": 82.1,
+      "diameterMm": 3.9,
+      "color": "#2a2a2d"
+    },
+    {
+      "x": 46.9,
+      "y": 82.1,
+      "diameterMm": 3.9,
+      "color": "#2a2a2d"
+    },
+    {
+      "x": 14.05,
+      "y": 114.8,
+      "diameterMm": 3.9,
+      "color": "#2a2a2d"
+    },
+    {
+      "x": 46.9,
+      "y": 114.8,
+      "diameterMm": 3.9,
+      "color": "#2a2a2d"
+    }
+  ],
+  "ports": [
+    {
+      "id": "x1",
+      "label": "X1",
+      "xMm": 7.6,
+      "yMm": 19.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "x2",
+      "label": "X2",
+      "xMm": 22.75,
+      "yMm": 19.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "x3",
+      "label": "X3",
+      "xMm": 38.3,
+      "yMm": 19.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "x4",
+      "label": "X4",
+      "xMm": 53.45,
+      "yMm": 19.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "y1",
+      "label": "Y1",
+      "xMm": 7.6,
+      "yMm": 34.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "y2",
+      "label": "Y2",
+      "xMm": 22.75,
+      "yMm": 34.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "y3",
+      "label": "Y3",
+      "xMm": 38.3,
+      "yMm": 34.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "y4",
+      "label": "Y4",
+      "xMm": 53.45,
+      "yMm": 34.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate3",
+      "label": "GATE3",
+      "xMm": 38.0,
+      "yMm": 48.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate4",
+      "label": "GATE4",
+      "xMm": 53.45,
+      "yMm": 48.3,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 7.8,
+      "yMm": 48.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 22.85,
+      "yMm": 48.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd"
+    },
+    {
+      "id": "ch1",
+      "label": "CH1 JOYSTICK",
+      "xMm": 7.8,
+      "yMm": 62.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd",
+      "capFinish": "clear"
+    },
+    {
+      "id": "ch2",
+      "label": "CH2 SINE",
+      "xMm": 22.95,
+      "yMm": 62.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd",
+      "capFinish": "clear"
+    },
+    {
+      "id": "ch3",
+      "label": "CH3 RND",
+      "xMm": 38.05,
+      "yMm": 62.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd",
+      "capFinish": "clear"
+    },
+    {
+      "id": "ch4",
+      "label": "CH4 SNEW",
+      "xMm": 53.15,
+      "yMm": 62.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#dadcdd",
+      "capFinish": "clear"
+    },
+    {
+      "id": "joystick",
+      "label": "Joystick",
+      "xMm": 30.45,
+      "yMm": 97.6,
+      "kind": "joystick",
+      "diameterMm": 14.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-joystick2-1221/",
+      "label": "Erica Synths product page: width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/304/file_id/400/",
+      "label": "Erica Synths user manual: jacks, buttons, modes, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

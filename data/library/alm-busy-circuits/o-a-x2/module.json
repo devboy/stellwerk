@@ -1,0 +1,156 @@
+{
+  "id": "alm-busy-circuits/o-a-x2",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "O/A/x2",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Two attenuverters, each with its own bipolar voltage offset and a two-colour lamp for the level. For scaling, inverting and shifting control voltages, or mixing two signals with the jumper on the back set.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm010-manual.pdf",
+    "label": "Maker manual: Current Draw ~80ma on +/-12V; the product page says +12V 50mA / -12V 50mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.95,
+      "yMm": 18.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 14,
+      "yMm": 57,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.95,
+      "yMm": 69.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 14,
+      "yMm": 108.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "offset1",
+      "label": "Offset 1",
+      "xMm": 13.3,
+      "yMm": 29.35,
+      "kind": "knob",
+      "default": 0,
+      "min": -8,
+      "max": 8,
+      "diameterMm": 11.2,
+      "color": "#f2f3f4",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "atten1",
+      "label": "Atten 1",
+      "xMm": 6.2,
+      "yMm": 44.3,
+      "kind": "knob",
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "diameterMm": 11.2,
+      "color": "#cbccce",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "offset2",
+      "label": "Offset 2",
+      "xMm": 13.3,
+      "yMm": 80.6,
+      "kind": "knob",
+      "default": 0,
+      "min": -8,
+      "max": 8,
+      "diameterMm": 11.2,
+      "color": "#f2f3f4",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "atten2",
+      "label": "Atten 2",
+      "xMm": 6.2,
+      "yMm": 95.55,
+      "kind": "knob",
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "diameterMm": 11.2,
+      "color": "#cbccce",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm010",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm010-manual.pdf",
+      "label": "ALM manual: jacks, knobs, offset range, LEDs, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

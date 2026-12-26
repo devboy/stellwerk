@@ -1,0 +1,442 @@
+{
+  "id": "doepfer/a-140-2",
+  "manufacturer": "Doepfer",
+  "model": "A-140-2",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two ADSR envelope generators with voltage control of their times, each with gate and retrigger inputs and two outputs. Use it for two envelopes in the space of one module, one of them optionally inverted.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1402.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50mA (+12V) / -40mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "gate1In",
+      "label": "Gate 1",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 15.2,
+      "yMm": 91.1,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 170,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cvt1In",
+      "label": "CVT 1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.9,
+      "yMm": 102.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 172,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "retrig1In",
+      "label": "Retr. 1",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 15.2,
+      "yMm": 102.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 13,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out2_1",
+      "label": "Out2 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 4.9,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 90,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out1_1",
+      "label": "Out1 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 15.2,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 18,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "gate2In",
+      "label": "Gate 2",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 35.6,
+      "yMm": 91.1,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 138,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cvt2In",
+      "label": "CVT 2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 25.3,
+      "yMm": 102.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 43,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "retrig2In",
+      "label": "Retr. 2",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 35.6,
+      "yMm": 102.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 144,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out2_2",
+      "label": "Out2 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 25.3,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 54,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out1_2",
+      "label": "Out1 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 35.6,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 92,
+      "sleeveColor": "#202023"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "A 1",
+      "xMm": 10,
+      "yMm": 16.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay1",
+      "label": "D 1",
+      "xMm": 10,
+      "yMm": 34.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain1",
+      "label": "S 1",
+      "xMm": 10,
+      "yMm": 52.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release1",
+      "label": "R 1",
+      "xMm": 10,
+      "yMm": 70,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cvtAtt1",
+      "label": "CVT 1",
+      "xMm": 5.6,
+      "yMm": 91.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 6.8,
+      "grip": "knurled",
+      "color": "#232326",
+      "bodyColor": "#1b1b1e",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "attack2",
+      "label": "A 2",
+      "xMm": 30.4,
+      "yMm": 16.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "decay2",
+      "label": "D 2",
+      "xMm": 30.4,
+      "yMm": 34.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "sustain2",
+      "label": "S 2",
+      "xMm": 30.4,
+      "yMm": 52.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "release2",
+      "label": "R 2",
+      "xMm": 30.4,
+      "yMm": 70,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cvtAtt2",
+      "label": "CVT 2",
+      "xMm": 25.9,
+      "yMm": 91.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 6.8,
+      "grip": "knurled",
+      "color": "#232326",
+      "bodyColor": "#1b1b1e",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1402.htm",
+      "label": "Doepfer A-140-2 product page (jacks, controls, 8 HP, depth 40 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A140_2_jumper.pdf",
+      "label": "Doepfer A-140-2 jumper sheet (internal)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "attack1": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "decay1": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "sustain1": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "release1": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "attack2": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "decay2": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "sustain2": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "release2": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "id": "joranalogue-audio-design/filter-8",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Filter 8",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "An analogue multimode filter with four lowpass and four mixed responses available at once, which self-oscillates as an eight-phase sine oscillator. It also covers slow ranges for slewing and LFO duty, with hold and ping inputs.",
+  "does": [
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/filter-8-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 75 mA, -12 V: 75 mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT.",
+      "xMm": 5.32,
+      "yMm": 64.08,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "efm",
+      "label": "EFM",
+      "xMm": 15.17,
+      "yMm": 64.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfm",
+      "label": "LFM",
+      "xMm": 45.67,
+      "yMm": 64.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "resCv",
+      "label": "RES.",
+      "xMm": 30.42,
+      "yMm": 71.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.32,
+      "yMm": 97.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.32,
+      "yMm": 112.05,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lp1",
+      "label": "LP1",
+      "xMm": 15.34,
+      "yMm": 91.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lp2",
+      "label": "LP2",
+      "xMm": 25.37,
+      "yMm": 91.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lp3",
+      "label": "LP3",
+      "xMm": 35.47,
+      "yMm": 91.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lp4",
+      "label": "LP4",
+      "xMm": 45.58,
+      "yMm": 91.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "hp1",
+      "label": "HP1",
+      "xMm": 15.34,
+      "yMm": 112.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bbn",
+      "label": "BB+N",
+      "xMm": 25.45,
+      "yMm": 112.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ps",
+      "label": "PS",
+      "xMm": 35.47,
+      "yMm": 112.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bp4",
+      "label": "BP4",
+      "xMm": 45.58,
+      "yMm": 112.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 55.52,
+      "yMm": 112.05,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "xMm": 55.52,
+      "yMm": 97.92,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 30.33,
+      "yMm": 16.45,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 10.29,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 50.72,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "expFm",
+      "label": "EXP. FM",
+      "xMm": 10.29,
+      "yMm": 43.26,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 30.42,
+      "yMm": 33.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "linFm",
+      "label": "LIN. FM",
+      "xMm": 50.72,
+      "yMm": 43.26,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "resMod",
+      "label": "RES. MOD.",
+      "xMm": 30.42,
+      "yMm": 53.54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ac",
+      "label": "AC",
+      "xMm": 55.69,
+      "yMm": 63.82,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "comp",
+      "label": "COMP.",
+      "xMm": 5.15,
+      "yMm": 80.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "holdSwitch",
+      "label": "HOLD",
+      "xMm": 55.78,
+      "yMm": 80.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "vOctTrim",
+      "label": "V/OCT. trimmer",
+      "xMm": 22.88,
+      "yMm": 74.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "resTrim",
+      "label": "RES. trimmer",
+      "xMm": 38.13,
+      "yMm": 74.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.63,
+      "y": 2.57
+    },
+    {
+      "x": 53.46,
+      "y": 2.57
+    },
+    {
+      "x": 7.63,
+      "y": 125.76
+    },
+    {
+      "x": 53.46,
+      "y": 125.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260216065543/https://joranalogue.com/products/filter-8",
+      "label": "Maker product page (web archive copy where the shop refused requests): width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/filter-8-front-wide.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/filter-8-user-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,377 @@
+{
+  "id": "doepfer/a-130-8",
+  "manufacturer": "Doepfer",
+  "model": "A-130-8",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Eight linear voltage-controlled amplifiers in a narrow panel, with mixed outputs for the first four, the last four and all eight. It serves as a bank of amplifiers or as voltage-controlled mixers for audio and control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1308.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50 mA (+12V) / -50 mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 14.3,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 35,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 14.3,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 14.3,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 26.75,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 26.75,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 26.75,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 39.2,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 25,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 39.2,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 39.2,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 35,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 51.65,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 51.65,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 51.65,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 64.1,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in5",
+      "label": "In 5",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 64.1,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 35,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out5",
+      "label": "Out 5",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 64.1,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 76.55,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in6",
+      "label": "In 6",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 76.55,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out6",
+      "label": "Out 6",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 76.55,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 89.0,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in7",
+      "label": "In 7",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 89.0,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 25,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out7",
+      "label": "Out 7",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 89.0,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 101.45,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in8",
+      "label": "In 8",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 101.45,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out8",
+      "label": "Out 8",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 101.45,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 25,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "sum14",
+      "label": "Sum Out 1-4",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 4.95,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "sum18",
+      "label": "Sum Out 1-8",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 25,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "sum58",
+      "label": "Sum Out 5-8",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.1,
+      "yMm": 114,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 50,
+      "sleeveColor": "#202023"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1308.htm",
+      "label": "Doepfer product page: size, depth, the eight VCAs, sum outputs, vintage edition"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

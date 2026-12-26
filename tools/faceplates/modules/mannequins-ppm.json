@@ -1,0 +1,247 @@
+{
+ "variants": {
+  "mannequins/ppm": {
+   "panel": "#d0d2d4",
+   "ink": "#1d1d1f",
+   "dark": "#232225",
+   "light": "#f4f4f1",
+   "faint": "#77777b",
+   "finish": "brushed"
+  }
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    0,
+    21.4,
+    10.16,
+    12.5
+   ],
+   "fill": "$dark",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "box": [
+    0,
+    34.6,
+    10.16,
+    12.5
+   ],
+   "fill": "$dark",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "box": [
+    0,
+    47.8,
+    10.16,
+    12.5
+   ],
+   "fill": "$dark",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "box": [
+    0,
+    107.8,
+    10.16,
+    12.5
+   ],
+   "fill": "$dark",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "text": "PWM",
+   "at": [
+    5.1,
+    32.3
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "color": "$light",
+   "length": 3.8
+  },
+  {
+   "text": "SAW",
+   "at": [
+    5.1,
+    45.5
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "color": "$light",
+   "length": 3.8
+  },
+  {
+   "text": "SINE",
+   "at": [
+    5.1,
+    58.7
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "color": "$light",
+   "length": 4.6
+  },
+  {
+   "text": "HOLLOW",
+   "at": [
+    5.1,
+    118.9
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "color": "$light",
+   "length": 7.0
+  },
+  {
+   "text": "TRIGGER",
+   "at": [
+    5.1,
+    72.2
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "length": 7.6
+  },
+  {
+   "text": "impulse",
+   "at": [
+    5.1,
+    78.2
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "length": 7.6
+  },
+  {
+   "text": "sync",
+   "at": [
+    3.4,
+    87.6
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "length": 4.2
+  },
+  {
+   "text": "cycle",
+   "at": [
+    6.4,
+    90.6
+   ],
+   "cap": 1.8,
+   "slant": 10,
+   "length": 5.0
+  },
+  {
+   "curve": [
+    [
+     1.6,
+     60.4
+    ],
+    [
+     1.6,
+     62.4
+    ],
+    [
+     1.7,
+     63.5
+    ],
+    [
+     2.3,
+     64.6
+    ]
+   ],
+   "color": "$faint"
+  },
+  {
+   "shape": [
+    [
+     1.0,
+     61.2
+    ],
+    [
+     2.2,
+     61.2
+    ],
+    [
+     1.6,
+     62.5
+    ]
+   ],
+   "fill": "$faint"
+  },
+  {
+   "curve": [
+    [
+     2.9,
+     83.0
+    ],
+    [
+     1.9,
+     83.0
+    ],
+    [
+     1.6,
+     83.6
+    ],
+    [
+     1.6,
+     85.0
+    ]
+   ],
+   "color": "$faint"
+  },
+  {
+   "line": [
+    [
+     1.6,
+     85.0
+    ],
+    [
+     1.6,
+     86.4
+    ]
+   ],
+   "color": "$faint"
+  }
+ ],
+ "type": {
+  "all":{"weight":400}
+ },
+ "title": {
+  "text": "PPM",
+  "at": [
+   2.6,
+   6.2
+  ],
+  "cap": 3.4,
+  "slant": 0,
+  "rotate": -90,
+  "weight": 300,
+  "length": 7.6
+ },
+ "sign": {
+  "text": "TO AIR",
+  "at": [
+   5.1,
+   105.7
+  ],
+  "cap": 1.8,
+  "slant": 10,
+  "length": 6.8,
+  "weight": 400
+ }
+}

@@ -1,0 +1,553 @@
+{
+  "id": "instruo/lubadh",
+  "manufacturer": "Instruō",
+  "model": "Lúbadh",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Two-deck audio looper that behaves like a pair of tape machines, with variable speed in both directions, overdubbing, and crossfaders for an auxiliary path. It is useful for building loops, tape-style effects and warped playback.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/lubadh/",
+    "label": "Instruō product page and manual: +12V 250mA, -12V 100mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 8.81,
+      "yMm": 51.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "speedCvL",
+      "label": "SPEED CV L",
+      "xMm": 43.59,
+      "yMm": 51.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "clkOutL",
+      "label": "CLK OUT L",
+      "xMm": 43.46,
+      "yMm": 64.38,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "retrigL",
+      "label": "RETRIG L",
+      "xMm": 43.46,
+      "yMm": 77.53,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 8.81,
+      "yMm": 103.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "recGateL",
+      "label": "REC gate L",
+      "xMm": 20.07,
+      "yMm": 110.41,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 92.92,
+      "yMm": 51.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "speedCvR",
+      "label": "SPEED CV R",
+      "xMm": 58.52,
+      "yMm": 51.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "clkOutR",
+      "label": "CLK OUT R",
+      "xMm": 58.64,
+      "yMm": 64.38,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "retrigR",
+      "label": "RETRIG R",
+      "xMm": 58.52,
+      "yMm": 77.53,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 92.92,
+      "yMm": 103.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "recGateR",
+      "label": "REC gate R",
+      "xMm": 81.79,
+      "yMm": 110.41,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "auxIn",
+      "label": "AUX I",
+      "xMm": 43.46,
+      "yMm": 90.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "auxOut",
+      "label": "AUX O",
+      "xMm": 58.52,
+      "yMm": 90.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "auxInFadeCv",
+      "label": "AUX I crossfade CV",
+      "xMm": 25.51,
+      "yMm": 98.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "auxOutFadeCv",
+      "label": "AUX O crossfade CV",
+      "xMm": 76.22,
+      "yMm": 98.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "reelL",
+      "label": "Tape reel L",
+      "xMm": 25.51,
+      "yMm": 29.85,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 40,
+      "keycap": {
+        "widthMm": 40,
+        "heightMm": 40,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#29282b"
+    },
+    {
+      "id": "speedL",
+      "label": "SPEED L",
+      "xMm": 25.51,
+      "yMm": 29.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "lengthL",
+      "label": "LENGTH L",
+      "xMm": 25.13,
+      "yMm": 58.81,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "startL",
+      "label": "START L",
+      "xMm": 25.51,
+      "yMm": 82.46,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "inputLevelL",
+      "label": "IN level L",
+      "xMm": 8.81,
+      "yMm": 63.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "timeL",
+      "label": "TIME L",
+      "xMm": 8.81,
+      "yMm": 76.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "outputLevelL",
+      "label": "OUT level L",
+      "xMm": 8.81,
+      "yMm": 90.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "retrigShiftL",
+      "label": "Retrig / Shift L",
+      "xMm": 4.64,
+      "yMm": 12.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141416"
+    },
+    {
+      "id": "recordL",
+      "label": "REC L",
+      "xMm": 8.68,
+      "yMm": 114.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.8,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "eraseL",
+      "label": "ERASE L",
+      "xMm": 28.79,
+      "yMm": 114.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141416"
+    },
+    {
+      "id": "reelR",
+      "label": "Tape reel R",
+      "xMm": 77.11,
+      "yMm": 29.85,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 40,
+      "keycap": {
+        "widthMm": 40,
+        "heightMm": 40,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#29282b"
+    },
+    {
+      "id": "speedR",
+      "label": "SPEED R",
+      "xMm": 77.11,
+      "yMm": 29.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "lengthR",
+      "label": "LENGTH R",
+      "xMm": 76.48,
+      "yMm": 58.81,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "startR",
+      "label": "START R",
+      "xMm": 76.48,
+      "yMm": 82.46,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "inputLevelR",
+      "label": "IN level R",
+      "xMm": 93.3,
+      "yMm": 63.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "timeR",
+      "label": "TIME R",
+      "xMm": 93.17,
+      "yMm": 76.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "outputLevelR",
+      "label": "OUT level R",
+      "xMm": 93.17,
+      "yMm": 90.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "retrigShiftR",
+      "label": "Retrig / Shift R",
+      "xMm": 96.96,
+      "yMm": 12.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141416"
+    },
+    {
+      "id": "recordR",
+      "label": "REC R",
+      "xMm": 92.92,
+      "yMm": 114.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.8,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "eraseR",
+      "label": "ERASE R",
+      "xMm": 72.68,
+      "yMm": 114.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141416"
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 50.8,
+      "yMm": 39.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 5,
+      "color": "#c9cbcc"
+    },
+    {
+      "id": "auxInFade",
+      "label": "AUX I crossfade",
+      "xMm": 50.93,
+      "yMm": 103.08,
+      "kind": "fader",
+      "default": 5,
+      "axis": "horizontal",
+      "diameterMm": 2.8,
+      "travelMm": 27,
+      "capWidthMm": 4.6,
+      "capLengthMm": 2.6,
+      "color": "#d9dad8",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "auxOutFade",
+      "label": "AUX O crossfade",
+      "xMm": 50.93,
+      "yMm": 112.82,
+      "kind": "fader",
+      "default": 5,
+      "axis": "horizontal",
+      "diameterMm": 2.8,
+      "travelMm": 27,
+      "capWidthMm": 4.6,
+      "capLengthMm": 2.6,
+      "color": "#d9dad8",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "reelTrimmer",
+      "label": "Reel sensitivity trimmer",
+      "xMm": 86.34,
+      "yMm": 67.54,
+      "kind": "knob",
+      "diameterMm": 2.8,
+      "color": "#c6a96a",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/lubadh/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2023/11/Lubadh-Manual-Firmare-V2-A5-.pdf",
+      "label": "Instruō manual (firmware 2): jack and control names, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.17,
+      "y": 2.5
+    },
+    {
+      "x": 94.3,
+      "y": 2.5
+    },
+    {
+      "x": 7.17,
+      "y": 125.6
+    },
+    {
+      "x": 94.3,
+      "y": 125.6
+    }
+  ]
+}

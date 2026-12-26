@@ -1,0 +1,127 @@
+{
+  "id": "erica-synths/pico-seq",
+  "manufacturer": "Erica Synths",
+  "model": "Pico SEQ",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Sixteen-step CV and gate sequencer with two clickable encoders and a one-digit display, offering scales, several play modes, slides and sixteen pattern memories. It follows an external clock.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1285/file_id/13/",
+    "label": "Maker manual, technical specs: Power consumption +55mA, -4mA"
+  },
+  "screens": [
+    {
+      "x": 2.75,
+      "y": 14.9,
+      "width": 9.3,
+      "height": 12.2,
+      "color": "#1c0509"
+    }
+  ],
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 7.6,
+      "yMm": 79.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 7.6,
+      "yMm": 93.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 7.6,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "step",
+      "label": "STEP",
+      "xMm": 7.6,
+      "yMm": 36.2,
+      "kind": "encoder",
+      "diameterMm": 6.8,
+      "color": "#3fc43a",
+      "bodyColor": "#3fc43a",
+      "capFinish": "clear",
+      "mark": "none",
+      "grip": "knurled"
+    },
+    {
+      "id": "value",
+      "label": "VALUE",
+      "xMm": 7.6,
+      "yMm": 54.3,
+      "kind": "encoder",
+      "diameterMm": 6.8,
+      "color": "#3fc43a",
+      "bodyColor": "#3fc43a",
+      "capFinish": "clear",
+      "mark": "none",
+      "grip": "knurled"
+    },
+    {
+      "id": "rnd",
+      "label": "RND",
+      "xMm": 4,
+      "yMm": 68.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.3,
+      "color": "#151517"
+    },
+    {
+      "id": "loadSave",
+      "label": "L/S",
+      "xMm": 11.1,
+      "yMm": 68.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.3,
+      "color": "#151517"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-seq-14/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1285/file_id/13/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

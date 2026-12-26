@@ -1,0 +1,630 @@
+{
+ "variants": {
+  "qu-bit-electronix/bloom": {
+   "panel": "#3c3c3f",
+   "ink": "#eeeeeb",
+   "patch": "#e4e5e2",
+   "patchInk": "#2d2d30",
+   "finish": "satin"
+  }
+ },
+ "maker": "Qu-Bit",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   45.71,
+   3.03
+  ],
+  "cap": 4.2,
+  "length": 15.8,
+  "weight": 500
+ },
+ "sign": {
+  "at": [
+   45.71,
+   124.86
+  ],
+  "cap": 4.8,
+  "length": 19,
+  "weight": 700
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 19.65,
+   "y": 51.48,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 43.42,
+   "y": 51.48,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 47.93,
+   "y": 51.48,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 71.62,
+   "y": 51.48,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 13.17,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 31.78,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 41.04,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 59.65,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 78.18,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 22.43,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#35605a"
+  },
+  {
+   "x": 50.39,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#35605a"
+  },
+  {
+   "x": 68.92,
+   "y": 70.01,
+   "d": 3.1,
+   "color": "#35605a"
+  },
+  {
+   "x": 19.65,
+   "y": 88.13,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 43.42,
+   "y": 88.13,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 47.93,
+   "y": 88.13,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 71.62,
+   "y": 88.13,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "shape": [
+    [
+     45.96,
+     94.03
+    ],
+    [
+     90.23,
+     94.03
+    ],
+    [
+     90.23,
+     121.41
+    ],
+    [
+     12.27,
+     121.41
+    ],
+    [
+     12.27,
+     107.64
+    ],
+    [
+     45.96,
+     107.64
+    ]
+   ],
+   "fill": "$patch",
+   "color": "$patch",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    37.76,
+    10.74,
+    15.9,
+    7.21
+   ],
+   "fill": "#0d0d0f",
+   "color": "#0d0d0f",
+   "radius": 1.4,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     11.04,
+     14.59
+    ],
+    [
+     15.63,
+     14.59
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     76.13,
+     14.59
+    ],
+    [
+     80.23,
+     14.59
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     31.37,
+     18.86
+    ],
+    [
+     31.37,
+     24.1
+    ],
+    [
+     37.43,
+     24.1
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     59.9,
+     18.86
+    ],
+    [
+     59.9,
+     24.1
+    ],
+    [
+     53.99,
+     24.1
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "arc": [
+    14.05,
+    26.95
+   ],
+   "r": 2.3,
+   "from": -138,
+   "to": 138,
+   "color": "#1667d8",
+   "weight": 0.45
+  },
+  {
+   "dot": [
+    14.05,
+    26.95
+   ],
+   "r": 1.55,
+   "color": "#1667d8"
+  },
+  {
+   "line": [
+    [
+     12.75,
+     26.95
+    ],
+    [
+     13.5,
+     26.95
+    ]
+   ],
+   "color": "$panel",
+   "weight": 0.34
+  },
+  {
+   "dot": [
+    77.69,
+    26.64
+   ],
+   "r": 2.3,
+   "color": "#17a02b"
+  },
+  {
+   "text": "root",
+   "at": [
+    19.56,
+    21.48
+   ],
+   "cap": 2.5,
+   "length": 6
+  },
+  {
+   "text": "rate",
+   "at": [
+    71.7,
+    21.48
+   ],
+   "cap": 2.5,
+   "length": 5.9
+  },
+  {
+   "text": "reseed",
+   "at": [
+    31.53,
+    26.89
+   ],
+   "cap": 2.5,
+   "length": 10
+  },
+  {
+   "text": "reset",
+   "at": [
+    59.73,
+    27.22
+   ],
+   "cap": 2.5,
+   "length": 7.6
+  },
+  {
+   "text": "branch",
+   "at": [
+    21.78,
+    43.53
+   ],
+   "cap": 2.5,
+   "length": 10.4
+  },
+  {
+   "text": "path",
+   "at": [
+    45.88,
+    43.53
+   ],
+   "cap": 2.5,
+   "length": 6.7
+  },
+  {
+   "text": "mutate",
+   "at": [
+    70.39,
+    43.53
+   ],
+   "cap": 2.5,
+   "length": 10.7
+  },
+  {
+   "text": "channel",
+   "at": [
+    7.59,
+    41.89
+   ],
+   "cap": 2.5,
+   "length": 11.8
+  },
+  {
+   "text": "page",
+   "at": [
+    83.75,
+    41.89
+   ],
+   "cap": 2.5,
+   "length": 7.3
+  },
+  {
+   "text": "clock",
+   "at": [
+    6.45,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 7.8
+  },
+  {
+   "text": "branch",
+   "at": [
+    17.6,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 10.4
+  },
+  {
+   "text": "path",
+   "at": [
+    28.83,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 6.7
+  },
+  {
+   "text": "mutate",
+   "at": [
+    40.06,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 10.7
+  },
+  {
+   "text": "gate 1",
+   "at": [
+    51.29,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 8.7,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "gate 2",
+   "at": [
+    62.6,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 9.2,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "gate 3",
+   "at": [
+    73.75,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 9.2,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    84.98,
+    105.84
+   ],
+   "cap": 2.5,
+   "length": 6.2,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "mod 1",
+   "at": [
+    17.6,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 8.6,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "mod 2",
+   "at": [
+    28.83,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 9,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "mod 3",
+   "at": [
+    40.06,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 9,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "note 1",
+   "at": [
+    51.29,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 8.9,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "note 2",
+   "at": [
+    62.6,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 9.3,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "note 3",
+   "at": [
+    73.83,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 9.3,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "clock",
+   "at": [
+    85.07,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 7.6,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "shift",
+   "at": [
+    6.36,
+    119.61
+   ],
+   "cap": 2.5,
+   "length": 6.8
+  },
+  {
+   "text": "(length)",
+   "at": [
+    10.14,
+    48.04
+   ],
+   "cap": 1.7,
+   "length": 7.4,
+   "weight": 400
+  },
+  {
+   "text": "(scale)",
+   "at": [
+    33.83,
+    48.04
+   ],
+   "cap": 1.7,
+   "length": 6.4,
+   "weight": 400
+  },
+  {
+   "text": "(order)",
+   "at": [
+    57.52,
+    48.04
+   ],
+   "cap": 1.7,
+   "length": 6.3,
+   "weight": 400
+  },
+  {
+   "text": "(pattern)",
+   "at": [
+    81.21,
+    48.04
+   ],
+   "cap": 1.7,
+   "length": 8.2,
+   "weight": 400
+  },
+  {
+   "text": "(ratio)",
+   "at": [
+    14.23,
+    91.98
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "weight": 400
+  },
+  {
+   "text": "(resize)",
+   "at": [
+    33.83,
+    91.98
+   ],
+   "cap": 1.7,
+   "length": 7,
+   "weight": 400
+  },
+  {
+   "text": "(rotate)",
+   "at": [
+    57.52,
+    91.98
+   ],
+   "cap": 1.7,
+   "length": 7,
+   "weight": 400
+  },
+  {
+   "text": "(ornament)",
+   "at": [
+    81.21,
+    91.98
+   ],
+   "cap": 1.7,
+   "length": 10.6,
+   "weight": 400
+  }
+ ]
+}

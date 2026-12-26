@@ -1,0 +1,171 @@
+{
+  "id": "alm-busy-circuits/beasts-chalkboard",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Beast's Chalkboard",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Two stepped voltage adders with a rotary switch each, from two volts down to two volts up, with buffered outputs. Mostly used to shift oscillators by octaves, and also works as a voltage source or buffered mult.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm002-manual.pdf",
+    "label": "Maker manual: Current Draw ~30ma on +/-12V; the product page says +12V 25mA / -12V 25mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5,
+      "yMm": 19.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "thru1",
+      "label": "Thru 1",
+      "xMm": 25.8,
+      "yMm": 19.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1a",
+      "label": "Out 1 left",
+      "xMm": 5,
+      "yMm": 56.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1b",
+      "label": "Out 1 right",
+      "xMm": 25.8,
+      "yMm": 56.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5,
+      "yMm": 70.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "thru2",
+      "label": "Thru 2",
+      "xMm": 25.8,
+      "yMm": 70.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2a",
+      "label": "Out 2 left",
+      "xMm": 5,
+      "yMm": 107.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2b",
+      "label": "Out 2 right",
+      "xMm": 25.8,
+      "yMm": 107.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave1",
+      "label": "Octave 1",
+      "xMm": 15.4,
+      "yMm": 38.2,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": -2,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.83,
+      "startDeg": -73,
+      "endDeg": 73,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.83
+      }
+    },
+    {
+      "id": "octave2",
+      "label": "Octave 2",
+      "xMm": 15.4,
+      "yMm": 89.5,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": -2,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.83,
+      "startDeg": -73,
+      "endDeg": 73,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.83
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.2,
+      "y": 2.9
+    },
+    {
+      "x": 6.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm002",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm002-manual.pdf",
+      "label": "ALM manual: jacks, rotary switches, normalling, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

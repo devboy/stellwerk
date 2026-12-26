@@ -1,0 +1,288 @@
+{
+  "id": "erica-synths/bassline",
+  "manufacturer": "Erica Synths",
+  "model": "Bassline",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Analogue synth voice with a three-wave oscillator, transistor sub-oscillator, bucket-brigade detune, lowpass or bandpass filter and decay envelopes with accent. Built for acid basslines and leads from a single gate and pitch source.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/202/file_id/237/",
+    "label": "Maker manual, specs: Power consumption +110mA, -70mA"
+  },
+  "screwHeads": [
+    {
+      "x": 20.5,
+      "y": 15.4,
+      "diameterMm": 2.8,
+      "color": "#8f8d88"
+    }
+  ],
+  "ports": [
+    {
+      "id": "cutoffCvIn",
+      "label": "C OFF CV",
+      "xMm": 35.45,
+      "yMm": 97.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 47.5,
+      "yMm": 97.75,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 59.5,
+      "yMm": 97.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 11.1,
+      "yMm": 109.65,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 23.3,
+      "yMm": 109.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "triOut",
+      "label": "TRI OUT",
+      "xMm": 35.5,
+      "yMm": 109.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sqrOut",
+      "label": "SQR OUT",
+      "xMm": 47.4,
+      "yMm": 109.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mainOut",
+      "label": "MAIN OUT",
+      "xMm": 59.6,
+      "yMm": 109.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 13.35,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "subLevel",
+      "label": "SUBOSC LVL",
+      "xMm": 35.6,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "beef",
+      "label": "BEEF",
+      "xMm": 57.85,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 13.35,
+      "yMm": 49.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 35.6,
+      "yMm": 49.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "fmLevel",
+      "label": "FM LEVEL",
+      "xMm": 57.85,
+      "yMm": 49.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "cutoffCv",
+      "label": "CUTOFF CV",
+      "xMm": 13.35,
+      "yMm": 75.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "vcfEnv",
+      "label": "VCF ENV",
+      "xMm": 35.6,
+      "yMm": 75.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "vcaEnv",
+      "label": "VCA ENV",
+      "xMm": 57.85,
+      "yMm": 75.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#35353a",
+      "bodyColor": "#141417",
+      "capFinish": "plastic",
+      "faceShare": 0.7,
+      "grip": "smooth"
+    },
+    {
+      "id": "vcfMode",
+      "label": "VCF",
+      "xMm": 11.1,
+      "yMm": 97.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP"
+      ],
+      "default": "LP",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 22.85,
+      "yMm": 97.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRI",
+        "SAW",
+        "SQR"
+      ],
+      "default": "SAW",
+      "diameterMm": 7.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/bassline-347/",
+      "label": "Erica Synths product page: width, depth, current, front photo with the current knob names"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/202/file_id/237/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

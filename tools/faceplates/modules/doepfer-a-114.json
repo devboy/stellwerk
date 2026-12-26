@@ -1,0 +1,181 @@
+{
+ "variants": {
+  "doepfer/a-114/silver": {
+   "panel": "#e2e3e5",
+   "ink": "#1a1b1d",
+   "finish": "brushed"
+  },
+  "doepfer/a-114/vintage": {
+   "panel": "#17181a",
+   "ink": "#f2f2ef",
+   "finish": "brushed"
+  }
+ },
+ "maker": "Doepfer",
+ "screwStyle": "hole",
+ "name": "A114",
+ "title": {
+  "at": [
+   19.6,
+   3
+  ],
+  "cap": 2.9,
+  "length": 8.4,
+  "weight": 500,
+  "align": "end"
+ },
+ "sign": {
+  "at": [
+   10.6,
+   121
+  ],
+  "cap": 2.6,
+  "length": 15.4
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "RING MOD.",
+   "at": [
+    10.2,
+    8.3
+   ],
+   "cap": 2.8,
+   "weight": 500,
+   "length": 18
+  },
+  {
+   "line": [
+    [
+     0,
+     64.6
+    ],
+    [
+     20.32,
+     64.6
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "text": "X",
+   "at": [
+    2.9,
+    14.9
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "In",
+   "at": [
+    2.9,
+    18.5
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Y",
+   "at": [
+    2.9,
+    28.5
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "In",
+   "at": [
+    2.9,
+    32.1
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "X*Y",
+   "at": [
+    3.8,
+    42.1
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Out",
+   "at": [
+    3.8,
+    45.7
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "X",
+   "at": [
+    2.9,
+    69.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "In",
+   "at": [
+    2.9,
+    73
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Y",
+   "at": [
+    2.9,
+    83.1
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "In",
+   "at": [
+    2.9,
+    86.7
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "X*Y",
+   "at": [
+    3.8,
+    96.8
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Out",
+   "at": [
+    3.8,
+    100.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

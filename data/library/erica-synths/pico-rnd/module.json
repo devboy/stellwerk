@@ -1,0 +1,121 @@
+{
+  "id": "erica-synths/pico-rnd",
+  "manufacturer": "Erica Synths",
+  "model": "Pico RND",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Small LFO and random source with sine, pulse, random trigger, sample and hold and white noise outputs, and a clock input. It adds movement and chance to a patch from little rack space.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 28,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1277/file_id/26/",
+    "label": "Maker manual, technical specs: Power consumption +28mA, -15mA"
+  },
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 7.6,
+      "yMm": 34.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 7.6,
+      "yMm": 49.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 7.6,
+      "yMm": 64.85,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "rndPulse",
+      "label": "RND PULSE",
+      "xMm": 7.6,
+      "yMm": 79.75,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "sh",
+      "label": "S&H",
+      "xMm": 7.6,
+      "yMm": 94.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 7.6,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 7.6,
+      "yMm": 19.45,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-rnd-29/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1277/file_id/26/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,212 @@
+{
+  "id": "doepfer/a-131",
+  "manufacturer": "Doepfer",
+  "model": "A-131",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Exponential voltage-controlled amplifier with two mixed audio inputs, two CV inputs and an output level. Use it to shape the loudness of audio with an envelope or to modulate amplitude.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a130.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1In",
+      "label": "CV1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7,
+      "yMm": 23.75,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 3,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2In",
+      "label": "CV2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7,
+      "yMm": 44.2,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 1,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn1",
+      "label": "Audio In1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 7,
+      "yMm": 64.6,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn2",
+      "label": "Audio In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 7,
+      "yMm": 85,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio Out",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 7,
+      "yMm": 105.4,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 29,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 27.5,
+      "yMm": 23.75,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 27.5,
+      "yMm": 44.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "in1Level",
+      "label": "In1",
+      "xMm": 27.5,
+      "yMm": 64.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "in2Level",
+      "label": "In2",
+      "xMm": 27.5,
+      "yMm": 85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "outLevel",
+      "label": "Out",
+      "xMm": 27.5,
+      "yMm": 105.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a130.htm",
+      "label": "Doepfer A-131 product page (jacks, controls, 8 HP, depth 45 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A1301_man.pdf",
+      "label": "Doepfer A-130/A-131 manual (jacks, controls)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.8
+    }
+  ]
+}

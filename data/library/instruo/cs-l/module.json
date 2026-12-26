@@ -1,0 +1,693 @@
+{
+  "id": "instruo/cs-l",
+  "manufacturer": "Instruō",
+  "model": "Cš-L",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Complex oscillator pairing a saw-core and a triangle-core voice with frequency modulation, wavefolding and a multiply section. It is useful for rich, evolving timbres and as two separate oscillators.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/csl/",
+    "label": "Instruō product page and manual: +12V 200mA, -12V 80mA"
+  },
+  "ports": [
+    {
+      "id": "aVOct",
+      "label": "1V/OCT A",
+      "xMm": 6.6,
+      "yMm": 26.12,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bVOct",
+      "label": "1V/OCT B",
+      "xMm": 6.73,
+      "yMm": 102.91,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aFm",
+      "label": "FM A",
+      "xMm": 6.6,
+      "yMm": 48.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bFm",
+      "label": "FM B",
+      "xMm": 6.33,
+      "yMm": 81.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "indexCv",
+      "label": "INDEX CV",
+      "xMm": 35.75,
+      "yMm": 64.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aSync",
+      "label": "SYNC A (hard)",
+      "xMm": 66.1,
+      "yMm": 34.57,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bSync",
+      "label": "SYNC B (soft)",
+      "xMm": 66.76,
+      "yMm": 111.22,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aSymCv",
+      "label": "Symmetry CV A",
+      "xMm": 74.01,
+      "yMm": 61.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bSymCv",
+      "label": "Symmetry CV B",
+      "xMm": 61.88,
+      "yMm": 68.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aFoldCv",
+      "label": "WAVEFOLD CV A",
+      "xMm": 77.84,
+      "yMm": 27.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bFoldCv",
+      "label": "WAVEFOLD CV B",
+      "xMm": 77.84,
+      "yMm": 101.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aPwmCv",
+      "label": "PWM CV A",
+      "xMm": 81.93,
+      "yMm": 15.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bPwmCv",
+      "label": "PWM CV B",
+      "xMm": 81.93,
+      "yMm": 114.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aPwmOut",
+      "label": "PWM out A",
+      "xMm": 113.06,
+      "yMm": 15.44,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bPwmOut",
+      "label": "PWM out B",
+      "xMm": 113.06,
+      "yMm": 114.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "multModulator",
+      "label": "Multiply modulator",
+      "xMm": 113.33,
+      "yMm": 54.62,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "multCarrier",
+      "label": "Multiply carrier",
+      "xMm": 113.06,
+      "yMm": 75.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aSine",
+      "label": "Sine A",
+      "xMm": 124.94,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aTri",
+      "label": "Triangle A",
+      "xMm": 124.81,
+      "yMm": 27.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aSaw",
+      "label": "Saw A",
+      "xMm": 124.81,
+      "yMm": 40.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aFinal",
+      "label": "FINAL A",
+      "xMm": 124.67,
+      "yMm": 52.11,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "multiply",
+      "label": "MULTIPLY",
+      "xMm": 124.67,
+      "yMm": 65.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bFinal",
+      "label": "FINAL B",
+      "xMm": 124.67,
+      "yMm": 77.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bTri",
+      "label": "Triangle B",
+      "xMm": 124.67,
+      "yMm": 89.32,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bSquare",
+      "label": "Square B",
+      "xMm": 124.67,
+      "yMm": 102.51,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bSine",
+      "label": "Sine B",
+      "xMm": 124.94,
+      "yMm": 114.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "aCoarse",
+      "label": "COARSE A",
+      "xMm": 31.14,
+      "yMm": 27.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 30,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.84,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.52
+      }
+    },
+    {
+      "id": "aFine",
+      "label": "FINE A",
+      "xMm": 59.9,
+      "yMm": 19.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bCoarse",
+      "label": "COARSE B",
+      "xMm": 31.66,
+      "yMm": 104.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 30,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.84,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.52
+      }
+    },
+    {
+      "id": "bFine",
+      "label": "FINE B",
+      "xMm": 60.03,
+      "yMm": 95.78,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "aFmAtt",
+      "label": "FM A amount",
+      "xMm": 21.9,
+      "yMm": 55.15,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bFmAtt",
+      "label": "FM B amount",
+      "xMm": 21.9,
+      "yMm": 75.86,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "index",
+      "label": "INDEX",
+      "xMm": 45.25,
+      "yMm": 51.32,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "indexAtt",
+      "label": "INDEX CV",
+      "xMm": 45.38,
+      "yMm": 79.16,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "aPwm",
+      "label": "PWM A",
+      "xMm": 97.76,
+      "yMm": 26.78,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bPwm",
+      "label": "PWM B",
+      "xMm": 97.63,
+      "yMm": 103.57,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 97.5,
+      "yMm": 65.44,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "bodyColor": "#141416",
+      "color": "#ecede9",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "aSymAtt",
+      "label": "Symmetry A",
+      "xMm": 66.1,
+      "yMm": 48.95,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "bSymAtt",
+      "label": "Symmetry B",
+      "xMm": 66.1,
+      "yMm": 81.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "aFoldAtt",
+      "label": "WAVEFOLD CV amount A",
+      "xMm": 84.04,
+      "yMm": 55.41,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "bFoldAtt",
+      "label": "WAVEFOLD CV amount B",
+      "xMm": 83.91,
+      "yMm": 74.94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "aFold",
+      "label": "WAVEFOLD A",
+      "xMm": 97.36,
+      "yMm": 40.11,
+      "kind": "fader",
+      "default": 5,
+      "axis": "horizontal",
+      "diameterMm": 2.6,
+      "travelMm": 37,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.2,
+      "color": "#d9dad8",
+      "grip": "lit",
+      "markColor": "#f4f7ff"
+    },
+    {
+      "id": "bFold",
+      "label": "WAVEFOLD B",
+      "xMm": 97.36,
+      "yMm": 89.98,
+      "kind": "fader",
+      "default": 5,
+      "axis": "horizontal",
+      "diameterMm": 2.6,
+      "travelMm": 37,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.2,
+      "color": "#d9dad8",
+      "grip": "lit",
+      "markColor": "#f4f7ff"
+    },
+    {
+      "id": "aLinExp",
+      "label": "LIN/EXP A",
+      "xMm": 6.07,
+      "yMm": 60.03,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN",
+      "axis": "horizontal",
+      "diameterMm": 5,
+      "color": "#c9cbcc"
+    },
+    {
+      "id": "bLinExp",
+      "label": "LIN/EXP B",
+      "xMm": 6.07,
+      "yMm": 70.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN",
+      "axis": "horizontal",
+      "diameterMm": 5,
+      "color": "#c9cbcc"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "xMm": 6.6,
+      "yMm": 13.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9ccc"
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 6.6,
+      "yMm": 114.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9ccc"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 53.83,
+      "yMm": 114.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#94705a"
+    },
+    {
+      "id": "indexButton",
+      "label": "Index",
+      "xMm": 50.53,
+      "yMm": 64.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#787c7b"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 112.01,
+      "yMm": 29.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9ccc"
+    },
+    {
+      "id": "ring",
+      "label": "RING AM RECT",
+      "xMm": 93.54,
+      "yMm": 50.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#b56b46"
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 112.01,
+      "yMm": 99.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9ccc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/csl/",
+      "label": "Instruō product page: HP, depth 42mm, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2024/04/Cs-L-Manual.pdf",
+      "label": "Instruō manual: jack and control names, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.86,
+      "y": 2.51
+    },
+    {
+      "x": 124.81,
+      "y": 2.51
+    },
+    {
+      "x": 6.86,
+      "y": 125.2
+    },
+    {
+      "x": 124.81,
+      "y": 125.2
+    }
+  ]
+}

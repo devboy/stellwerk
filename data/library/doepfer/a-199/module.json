@@ -1,0 +1,249 @@
+{
+  "id": "doepfer/a-199",
+  "manufacturer": "Doepfer",
+  "model": "A-199",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Spring reverb with a separate spring tank, feedback that can be patched through other modules, a middle-frequency emphasis and a dry/wet mix. Use it for spring sound, from slight space to self-oscillating feedback.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a199.htm",
+    "label": "Maker page, power: Strombedarf/Current: +80mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 6.9,
+      "yMm": 44.2,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "feedbackIn",
+      "label": "ext.Feedb. In",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 6.9,
+      "yMm": 64.6,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "reverbOut",
+      "label": "Reverb Out",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 6.9,
+      "yMm": 85,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 25,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 6.9,
+      "yMm": 105.5,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 43,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 27.5,
+      "yMm": 44.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "feedback",
+      "label": "Feedb.",
+      "xMm": 27.5,
+      "yMm": 64.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "emphasis",
+      "label": "Emph.",
+      "xMm": 27.5,
+      "yMm": 85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 27.5,
+      "yMm": 105.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "default": 5,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a199.htm",
+      "label": "Doepfer A-199 product page (jacks, controls, 8 HP, depth 50 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A199_man.pdf",
+      "label": "Doepfer A-199 manual (jacks, controls)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "level": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "feedback": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "emphasis": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "mix": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.9
+    },
+    {
+      "x": 7.6,
+      "y": 125.8
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "id": "squarp-instruments/rample",
+  "manufacturer": "Squarp Instruments",
+  "model": "Rample",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four-voice sample player that reads kits from a microSD card, with effects per voice, gate triggering, assignable CV inputs and MIDI. It is useful for drum kits and melodic samples in a small space.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 220,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://squarp.net/rample/",
+    "label": "Squarp product page: 220 mA on +12 V, 40 mA on -12 V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "cv 1",
+      "xMm": 9.07,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "cv 2",
+      "xMm": 26.59,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "cv 3",
+      "xMm": 44.22,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "cv 4",
+      "xMm": 61.64,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate1",
+      "label": "gate 1",
+      "xMm": 9.07,
+      "yMm": 83.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "gate 2",
+      "xMm": 26.59,
+      "yMm": 83.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate3",
+      "label": "gate 3",
+      "xMm": 44.22,
+      "yMm": 83.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate4",
+      "label": "gate 4",
+      "xMm": 61.64,
+      "yMm": 83.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 9.07,
+      "yMm": 96.88,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 26.59,
+      "yMm": 96.88,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 44.22,
+      "yMm": 96.88,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 61.64,
+      "yMm": 96.88,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midiIn",
+      "label": "midi in",
+      "xMm": 8.97,
+      "yMm": 111.78,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midiThru",
+      "label": "midi thru",
+      "xMm": 26.69,
+      "yMm": 111.78,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 44.12,
+      "yMm": 111.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "menu",
+      "label": "menu encoder",
+      "xMm": 62.75,
+      "yMm": 16.11,
+      "kind": "encoder",
+      "diameterMm": 11.6,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#ececea",
+      "mark": "none"
+    },
+    {
+      "id": "pot1",
+      "label": "Pot 1",
+      "xMm": 8.27,
+      "yMm": 39.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#ececea",
+      "mark": "dot"
+    },
+    {
+      "id": "pot2",
+      "label": "Pot 2",
+      "xMm": 26.29,
+      "yMm": 39.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#ececea",
+      "mark": "dot"
+    },
+    {
+      "id": "pot3",
+      "label": "Pot 3",
+      "xMm": 44.52,
+      "yMm": 39.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#ececea",
+      "mark": "dot"
+    },
+    {
+      "id": "pot4",
+      "label": "Pot 4",
+      "xMm": 62.55,
+      "yMm": 39.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#ececea",
+      "mark": "dot"
+    },
+    {
+      "id": "pitch",
+      "label": "pitch",
+      "xMm": 7.46,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#121216",
+      "bezel": "#c25560"
+    },
+    {
+      "id": "bits",
+      "label": "bits",
+      "xMm": 17.53,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#121216",
+      "bezel": "#c2a94f"
+    },
+    {
+      "id": "filter",
+      "label": "filter",
+      "xMm": 27.5,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#121216",
+      "bezel": "#4a9a9c"
+    },
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 37.37,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#121216",
+      "bezel": "#4f66a8"
+    },
+    {
+      "id": "assign",
+      "label": "assign",
+      "xMm": 53.28,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#a2a5aa",
+      "bezel": "#53555a"
+    },
+    {
+      "id": "listen",
+      "label": "listen",
+      "xMm": 63.35,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.2,
+      "color": "#a80f3c",
+      "bezel": "#53555a"
+    },
+    {
+      "id": "volume",
+      "label": "volume",
+      "xMm": 61.74,
+      "yMm": 111.98,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#4a4b50",
+      "bodyColor": "#3a3b40",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f0f0ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://squarp.net/rample/",
+      "label": "Squarp product page: width, depth, current, inputs, outputs, panel picture"
+    },
+    {
+      "url": "https://squarp.net/static/RAMPLE_QUICKSTART_EN-baf9ce00fb2c7524a5943a5cfc13294e.pdf",
+      "label": "Squarp quickstart: control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 16.02,
+      "y": 12.39,
+      "width": 35.55,
+      "height": 12.79,
+      "color": "#656974"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.76,
+      "y": 2.92
+    },
+    {
+      "x": 63.35,
+      "y": 2.92
+    },
+    {
+      "x": 7.76,
+      "y": 125.48
+    },
+    {
+      "x": 63.35,
+      "y": 125.48
+    }
+  ]
+}
