@@ -7,6 +7,7 @@ export { Logo } from './brand';
 export {
   Button,
   Chip,
+  Count,
   Choice,
   Field,
   IconButton,
