@@ -19,6 +19,7 @@ import { handPose } from '../handPose.ts';
 import type { HeldCable } from '../heldCable.ts';
 import type { LitJack } from '../jackLights.ts';
 import { createCableFrames, sharedFrame, type CableFrame } from '../cableFrames.ts';
+import { sceneJacks, type SceneJack } from '../sceneJacks.ts';
 import { barSolid, type Obstacle } from '../obstacles.ts';
 import { partSolids, knobSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
@@ -50,6 +51,10 @@ export type Patching = {
   /** Where every jack is now: what every cable end, plugged or in the hand, is placed by. */
   anchors: ReadonlyMap<string, CableAnchor>;
   seats(): CableSeats;
+  /** Every jack of the scene as it is now. */
+  jacks(): ReadonlyMap<string, SceneJack>;
+  /** The front that has this jack now. */
+  panelOfJack(instanceId: string, portId: string): PickPanel | undefined;
   /** Seats and hangs all cables. `atHome` says that no special view has modules elsewhere. World matrices must be current. */
   hang(atHome: boolean): void;
   /** The plug that lies on top in a jack, if any. */
@@ -85,6 +90,8 @@ export function createPatching({
   let homeAnchors: ReadonlyMap<string, CableAnchor> = new Map();
   let seats: CableSeats = seatCables([], anchors);
   const frames = createCableFrames();
+  /** Worked out when first asked for, until the cables are hung anew. */
+  let listed: ReadonlyMap<string, SceneJack> | null = null;
   /** Pointing somewhere else changes none of the inviting jacks, so they are kept. */
   let known: { hand: CableInHand; project: Project; seats: CableSeats; among: string; jacks: LitJack[] } | null = null;
 
@@ -161,8 +168,10 @@ export function createPatching({
           ),
         ),
       ...speakers.panels(),
+      ...overlay.panels(),
     ];
   };
+  const jacks = () => (listed ??= sceneJacks(jackPanels(), anchors));
 
   /** The thing of the desk this id of the scene is on; none for the speakers and for loose ends. */
   const thingOf = (instanceId: string) => {
@@ -175,7 +184,10 @@ export function createPatching({
   return {
     anchors,
     seats: () => seats,
+    jacks,
+    panelOfJack: (instanceId, portId) => jacks().get(endpointKey({ instanceId, portId }))?.panel,
     hang(atHome) {
+      listed = null;
       const { project, presentation, cableInHand, resizingCase, animations, desk } = props(),
         connections = desk ? deskConnections(project, desk) : project.patch.connections;
       anchors.clear();
@@ -257,18 +269,11 @@ export function createPatching({
       if (known?.hand === hand && known.project === project && known.seats === seats && known.among === among)
         return known.jacks;
       // Each ring lies on its own jack, also where plugs stand on it: it is what the pointer has to meet.
-      const jacks = jackPanels()
-        .filter(({ instanceId }) => !within || within.has(instanceId))
-        .flatMap(({ instanceId, object, sites }) => {
-          const scale = object.matrixWorld.getMaxScaleOnAxis();
-          return sites.flatMap(site => {
-            if (site.kind !== 'port' || !takes(instanceId, site.id)) return [];
-            const seat = anchors.get(endpointKey({ instanceId, portId: site.id }));
-            return seat ? [{ seat, scale }] : [];
-          });
-        });
-      known = { hand, project, seats, among, jacks };
-      return jacks;
+      const inviting = [...jacks().values()].flatMap(({ instanceId, portId, seat, scale }) =>
+        seat && (!within || within.has(instanceId)) && takes(instanceId, portId) ? [{ seat, scale }] : [],
+      );
+      known = { hand, project, seats, among, jacks: inviting };
+      return inviting;
     },
     aimHand(ray, jack, cameraMoves) {
       const reference = held.reference(),

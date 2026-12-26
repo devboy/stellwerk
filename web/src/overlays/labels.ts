@@ -3,7 +3,11 @@ import type { Definition, Instance, Project } from '../generated/contracts.ts';
 import { controlKindName } from '../hardware/controlPhysicalType.ts';
 import { jackOf, moduleOf, type RackTarget } from '../views/rackGesture.ts';
 import { createNames } from '../model/names.ts';
-import { joinedOutputs, jackStack, stackName } from '../model/stacks.ts';
+import { joinedOutputs, jackStack, stackName, withCables } from '../model/stacks.ts';
+import { deskPatch } from '../model/desk/wiring.ts';
+import { SPEAKERS, type Endpoint } from '../generated/contracts.ts';
+import type { DeskScene } from '../views/desk.ts';
+import { pointedDeskJack } from '../views/deskJacks.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { type SceneProps } from '../views/scene.ts';
 import { namesOnCable } from '../model/tags.ts';
@@ -34,14 +38,37 @@ function selectionLabel(project: Project, instanceId: string, count: number): La
 
 const JOINED = 'Two outputs are joined here';
 
+/** A jack with what is plugged into it. `named` leaves out the module, whose name is written already. */
+function jackLabel(patch: Project, jack: Endpoint, named: boolean): Label {
+  const names = createNames(patch),
+    warning = joinedOutputs(patch)(jack),
+    // A speaker has one jack, so it is named by its side.
+    name =
+      jack.instanceId === SPEAKERS
+        ? `${names.jack(jack)} speaker · Input`
+        : named
+          ? names.jack(jack)
+          : names.place(jack);
+  return { title: withCables(name, jackStack(patch, jack).length), detail: warning ? JOINED : undefined, warning };
+}
+
+/** A jack that is not of the rack at hand: of a device, a speaker or another rack. It is read from the desk's patch. */
+const deskJackLabel = (project: Project, desk: DeskScene, jack: Endpoint) =>
+  jackLabel(deskPatch(project, desk), jack, false);
+
 /** What has the pointer on it, spelled out. `named` says that the module's name is written already, so it isn't written again. */
 function pointedLabel(
   project: Project,
   target: RackTarget,
   named: boolean,
   cableFact?: (cableId: string) => string | undefined,
+  desk?: DeskScene | null,
 ): Label | null {
-  if (target.on === 'nothing' || target.on === 'desk') return null;
+  if (target.on === 'nothing') return null;
+  if (target.on === 'desk') {
+    const jack = desk && pointedDeskJack(desk, target.at);
+    return jack ? deskJackLabel(project, desk, jack) : null;
+  }
   if (target.on === 'holder') return { title: 'Take a cable', detail: 'C' };
   if (target.on === 'cable' || target.on === 'plug') {
     const cable = project.patch.connections.find(({ id }) => id === target.cableId);
@@ -72,18 +99,8 @@ function pointedLabel(
     };
   }
   const found = moduleAt(project, target.instanceId);
-  if (!found) return null;
-  if (target.on === 'jack') {
-    const jack = jackOf(target)!,
-      warning = joinedOutputs(project)(jack),
-      stacked = jackStack(project, jack).length;
-    const title = !named
-      ? stackName(project, jack)
-      : stacked
-        ? `${createNames(project).jack(jack)} - ${stacked} cable${stacked === 1 ? '' : 's'}`
-        : createNames(project).jack(jack);
-    return { title, detail: warning ? JOINED : undefined, warning };
-  }
+  if (!found) return target.on === 'jack' && desk ? deskJackLabel(project, desk, jackOf(target)!) : null;
+  if (target.on === 'jack') return jackLabel(project, jackOf(target)!, named);
   const control = target.on === 'control' ? found.definition.controls.find(({ id }) => id === target.id) : undefined;
   if (control) {
     const fact = positionWords(control, found.instance.values[control.id]) ?? controlKindName(control);
@@ -179,6 +196,6 @@ export function overlayContent(showing: Showing, pointed: RackTarget, writesName
       empty && !marks.length && selectedCableId && project.patch.connections.some(({ id }) => id === selectedCableId)
         ? selectedCableId
         : null,
-    pointed: silent ? null : pointedLabel(project, pointed, named, showing.cableFact),
+    pointed: silent ? null : pointedLabel(project, pointed, named, showing.cableFact, showing.desk),
   };
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { gpuCaughtUp } from './gpuFence.ts';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /** Image-based light for the scene: captured from the studio itself, or a neutral photo box when the studio is off. */
@@ -76,7 +77,10 @@ export function createEnvironmentMaps(renderer: THREE.WebGLRenderer): Environmen
       const compiled = renderer.compileAsync(scene, new THREE.PerspectiveCamera());
       renderer.setRenderTarget(null);
       renderer.toneMapping = toneMapping;
-      return compiled.finally(() => probe.dispose());
+      // Where the driver compiles side by side, a program can report itself ready before the card has all of it.
+      return compiled
+        .then(() => gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext))
+        .finally(() => probe.dispose());
     },
     captureStudio(scene, eye) {
       // The first pass sees direct light only; feeding it back once adds the room's own bounce.

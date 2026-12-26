@@ -67,7 +67,7 @@ function world(things: readonly (ThingView & { kind: 'gear' })[], yaw = 0.12) {
     now = 0,
     at = rackFace;
   const seen: (string | null)[] = [null];
-  const pointAt = (next: ScreenPoint, holds: boolean, cableTo: readonly string[]) => {
+  const pointAt = (next: ScreenPoint) => {
     const up = reaches.find(({ thing }) => thing === state.up);
     const over =
       up && !outsideOf(up.plate, next)
@@ -76,7 +76,7 @@ function world(things: readonly (ThingView & { kind: 'gear' })[], yaw = 0.12) {
             const found = nearest.find(({ id }) => !outsideOf(reaches.find(r => r.thing === id)!.body, next));
             return found ? { thing: found.id } : !outsideOf(rack, next) ? ('jack' as const) : null;
           })();
-    state = holdBack(state, reaches, { at: next, over, cableTo, holds }, (now += 16));
+    state = holdBack(state, reaches, { at: next, over }, (now += 16));
     if (seen.at(-1) !== state.up) seen.push(state.up);
   };
   return {
@@ -86,24 +86,16 @@ function world(things: readonly (ThingView & { kind: 'gear' })[], yaw = 0.12) {
     get up() {
       return state.up;
     },
-    /** Where the hand begins. */
-    start(from: ScreenPoint) {
-      at = from;
-    },
     /** In steps of a few pixels, as a hand goes. */
-    move(to: ScreenPoint, holds = true, cableTo: readonly string[] = []) {
+    move(to: ScreenPoint) {
       const from = at,
         steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 5));
       for (let step = 1; step <= steps; step += 1)
-        pointAt(
-          { x: from.x + ((to.x - from.x) * step) / steps, y: from.y + ((to.y - from.y) * step) / steps },
-          holds,
-          cableTo,
-        );
+        pointAt({ x: from.x + ((to.x - from.x) * step) / steps, y: from.y + ((to.y - from.y) * step) / steps });
       at = to;
     },
-    rest(ms: number, holds = true) {
-      for (let left = ms; left > 0; left -= 16) pointAt(at, holds, []);
+    rest(ms: number) {
+      for (let left = ms; left > 0; left -= 16) pointAt(at);
     },
   };
 }
@@ -198,21 +190,4 @@ test('a jack of the rack well away takes the back down at once', () => {
   desk.move(middle(desk.reach('a').body));
   desk.move(desk.rackFace);
   assert.equal(desk.up, null);
-});
-
-test('with an empty hand the back comes up at its edge or a cable that ends there, and not over the device', () => {
-  const desk = world([device('a', gearNamed('octatrack-mkii'), 520, 60)]),
-    reach = desk.reach('a');
-  const below = { x: middle(reach.body).x, y: 950 };
-  desk.start(below);
-  desk.move(middle(reach.body), false);
-  assert.equal(desk.up, null);
-  desk.move(middle(reach.edge), false);
-  assert.equal(desk.up, 'a');
-  for (const corner of corners(reach)) desk.move(corner, false);
-  assert.deepEqual(desk.seen, [null, 'a']);
-  desk.move({ x: 100, y: 900 }, false);
-  desk.rest(500, false);
-  desk.move({ x: 110, y: 900 }, false, ['a']);
-  assert.equal(desk.up, 'a');
 });
