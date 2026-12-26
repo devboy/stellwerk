@@ -5,6 +5,7 @@ import type { CableStand } from '../cableStand.ts';
 import { furnitureBlockers } from '../deskGear.ts';
 import { solidAt, tabletop, type Obstacle } from '../obstacles.ts';
 import { partSolids } from '../partObstacles.ts';
+import type { Lit } from '../lighting.ts';
 import type { Picker } from '../picker.ts';
 import type { Room } from '../room.ts';
 import { planWorkspace, type WorkspaceLayout } from '../workspaceLayout.ts';
@@ -48,6 +49,15 @@ export type SurroundingParts = {
   studioVisible(): boolean;
 };
 
+/** `first` alone is what the light was made for; `all` is what it has to reach. */
+function litBy(first: THREE.Box3, all: readonly THREE.Box3[]): Lit {
+  const whole = all.reduce((box, taken) => box.union(taken), first.clone()),
+    one = first.getSize(new THREE.Vector3()),
+    size = whole.getSize(new THREE.Vector3()),
+    { x, y, z } = whole.getCenter(new THREE.Vector3());
+  return { middle: { x, y, z }, beyond: Math.max(size.x - one.x, size.z - one.z) };
+}
+
 export function createSurroundings({
   things,
   stand,
@@ -62,6 +72,7 @@ export function createSurroundings({
   let layout: WorkspaceLayout | undefined,
     key = '',
     origin: Point = { x: 0, z: 0 },
+    lit: Lit,
     obstacles: Obstacle[] = [];
   let resting: { key: string; solids: Obstacle[] } = { key: '', solids: [] };
 
@@ -104,6 +115,11 @@ export function createSurroundings({
       // While a thing is moved, cables go on resting on what they did; all of them hang anew once it is down.
       if (!layout || (nextKey !== key && !shown?.inHand)) {
         key = nextKey;
+        // The light stays where it is while a thing is carried about under it.
+        lit = litBy(
+          first!.case,
+          [first!, ...others].map(({ case: taken }) => taken),
+        );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);
         obstacles = [
@@ -115,12 +131,7 @@ export function createSurroundings({
       layout = next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
-      const { min, max } = first!.case;
-      yield* room.arrange(
-        layout,
-        new THREE.Vector3((min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2),
-        studioVisible(),
-      );
+      yield* room.arrange(layout, lit, studioVisible());
       // The speakers can be patched once there is a desk.
       speakers.object.visible = !!shown;
       speakers.arrange(layout);

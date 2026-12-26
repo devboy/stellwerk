@@ -67,7 +67,7 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
         marks.add(plug);
       } else if (ringed[index]) {
         const halo = new THREE.Mesh(ring, ringPaint);
-        halo.scale.setScalar(jack.radius + 3);
+        halo.scale.setScalar(jack.radius + 1);
         halo.position.set(jack.x, jack.y, 3);
         halo.renderOrder = DRAW_ORDER.highlight;
         marks.add(halo);

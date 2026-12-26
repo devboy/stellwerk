@@ -32,9 +32,9 @@ export function buildPoster(layout: WorkspaceLayout, assets: StudioAssets): Post
   let narrow = false,
     current = layout;
 
-  const spot = ({ room, floorY, caseTop, speakers }: WorkspaceLayout): [number, number, number] => [
-    // Beside a wider case it moves out twice as far as the speaker, or the case would cover its edge.
-    narrow ? speakers[0]!.x : speakers[1]!.x * 2 - USUAL_SPEAKER_X,
+  const spot = ({ room, floorY, caseTop, clearOfTall }: WorkspaceLayout): [number, number, number] => [
+    // Beside a wider case it moves out twice as far as the case takes the speaker, or that would cover its edge.
+    narrow ? -clearOfTall : clearOfTall * 2 - USUAL_SPEAKER_X,
     floorY + (narrow ? 1450 : 1050) + Math.max(0, caseTop - floorY - USUAL_CASE_TOP),
     room.minZ + ON_THE_PANELS,
   ];

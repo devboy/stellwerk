@@ -21,6 +21,7 @@ const shared = shareWithMaterials({
   areaShadowMatrix: Array.from({ length: LAYER_COUNT }, () => new THREE.Matrix4()),
   areaSample: vectors(LAYER_COUNT),
   areaKey: vectors(1),
+  areaKeyEven: vectors(1),
   areaKeyCone: vectors(1),
   areaOverheadTarget: vectors(1),
   areaOverheadColor: vectors(1),
@@ -33,6 +34,8 @@ export const areaLight = {
   samples: shared.areaSample,
   /** Position, intensity. */
   key: shared.areaKey,
+  /** From the middle of what the key lights to the light, and how far it lights like the sun: alike everywhere. */
+  keyEven: shared.areaKeyEven,
   /** Direction from the target to the light, cosine of the cone's edge. */
   keyCone: shared.areaKeyCone,
   /** Where the overhead light points, and the cosine at which the key's cone reaches full strength. */
@@ -85,7 +88,7 @@ const lighting = /* glsl */ `
   vec3 worldPosition = cameraPosition - vViewPosition * toView;
   vec3 shadowPosition = worldPosition + nonPerturbedNormal * toView * 0.5;
 
-  vec3 toKey = areaKey[ 0 ].xyz - worldPosition;
+  vec3 toKey = mix( areaKey[ 0 ].xyz - worldPosition, areaKeyEven[ 0 ].xyz, areaKeyEven[ 0 ].w );
   float keyDistance = length( toKey );
   toKey /= keyDistance;
   float keyLight = areaKey[ 0 ].w / pow2( keyDistance ) * smoothstep( areaKeyCone[ 0 ].w, areaOverheadTarget[ 0 ].w, dot( toKey, areaKeyCone[ 0 ].xyz ) );

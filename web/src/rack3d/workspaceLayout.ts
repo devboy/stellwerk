@@ -5,7 +5,7 @@
  */
 import type { DeskSize } from '../generated/contracts.ts';
 import { lampAndPlant, speakerPlaces, type DecorPlace } from '../model/desk/decor.ts';
-import { deskFor } from '../model/desk/deskSize.ts';
+import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
 import { caseOutline, type Rect } from '../model/desk/outline.ts';
 
 export type Point3 = { x: number; y: number; z: number };
@@ -34,6 +34,8 @@ export type WorkspaceLayout = {
   rug: SurfaceRect & { thickness: number };
   listener: Point3;
   speakers: { x: number; z: number; yaw: number; tweeterY: number }[];
+  /** Where the right speaker would stand if only what is tall were on the desk: the wall is free from there on. */
+  clearOfTall: number;
   floorPlant: { x: number; z: number; height: number };
   deskPlant: Point3;
   deskLamp: Point3;
@@ -51,6 +53,8 @@ const DESK_GROWTH_STEP = 100;
 const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560 };
 const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250 };
 const TWEETER_HEIGHT = 1200;
+/** What stands higher than this above the desk hides the wall behind it; devices and skiffs don't. */
+const TALL = 200;
 const LISTENER_DISTANCE = 1500;
 /** The part of the desk from its back edge that gear may lie in, two modules deep, however shallow the case is. */
 const GEAR_ROOM_DEPTH = 340;
@@ -161,16 +165,9 @@ export function planWorkspace(
   const floorY = topY - DESK_HEIGHT;
 
   const standing = [first, ...others].map(caseOutline);
-  const needed = deskFor(standing[0]!, standing.slice(1));
-  // Gear that is parked has widened the desk as far as it needed to.
-  const area = size
-    ? {
-        minX: centerX - size.widthMm / 2,
-        maxX: centerX + size.widthMm / 2,
-        minZ: needed.minZ,
-        maxZ: needed.minZ + size.depthMm,
-      }
-    : { ...needed, maxX: Math.max(needed.maxX, beside?.dropArea.maxX ?? needed.maxX) };
+  const under = deskUnder(standing[0]!, standing.slice(1), size ?? null);
+  // Gear that is parked widens the desk as far as it needs to, unless the desk was given a size.
+  const area = size ? under : { ...under, maxX: Math.max(under.maxX, beside?.dropArea.maxX ?? under.maxX) };
   const desk = { ...area, topY, thickness: DESK_THICKNESS };
   const deskBack = desk.minZ,
     deskFront = desk.maxZ;
@@ -183,6 +180,7 @@ export function planWorkspace(
     tweeterY: floorY + TWEETER_HEIGHT,
   }));
 
+  const tall = [first, ...others.filter(({ max }) => max.y - topY > TALL)].map(caseOutline);
   const rugBack = deskFront - RUG.underDesk;
   const rug = {
     minX: centerX - RUG.width / 2,
@@ -213,6 +211,7 @@ export function planWorkspace(
     rug,
     listener,
     speakers,
+    clearOfTall: speakerPlaces(desk, tall, centerX)[1]!.x,
     floorPlant: { x: desk.minX - 460, z: deskBack - 160, height: 1450 },
     deskPlant: setDown(plant),
     deskLamp: setDown(lamp),
