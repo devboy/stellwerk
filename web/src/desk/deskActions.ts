@@ -32,6 +32,7 @@ export type DeskDoings = {
     note: (() => void) | null;
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
+  takeRackAway(): void;
   /** The other racks of the desk, to be gone to by name. */
   racks: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
@@ -76,6 +77,16 @@ export function deskActions(d: DeskDoings): Action[] {
       run: go,
     })),
   ];
+  if (d.shown)
+    actions.push({
+      id: 'desk.rack.takeoff',
+      title: 'Take this rack off the desk',
+      inMenu: 'Take off the desk',
+      words: 'remove desk',
+      group: 'Studio',
+      when: () => d.empty,
+      run: d.takeRackAway,
+    });
   if (inHand)
     actions.push(
       {

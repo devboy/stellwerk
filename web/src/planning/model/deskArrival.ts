@@ -23,9 +23,11 @@ export type DeskArrival = {
 export const asks = ({ found }: Member) =>
   found.relation === 'further' || found.relation === 'older' || found.relation === 'both';
 
-/** What is offered first: what takes nothing of one's own away unseen. */
-export const proposed = ({ found }: Member): RackChoice =>
-  found.relation === 'further' ? 'take' : found.relation === 'both' ? 'variation' : 'keep';
+/** What is offered first: what takes nothing of one's own away unseen. A locked rack can't be taken over at all. */
+export function proposed({ found }: Member, locked: boolean): RackChoice {
+  if (found.relation === 'further') return locked ? 'variation' : 'take';
+  return found.relation === 'both' ? 'variation' : 'keep';
+}
 
 /** A rack that is not here yet goes by this until it has come in. */
 export const unread = (member: string) => `file:${member}`;

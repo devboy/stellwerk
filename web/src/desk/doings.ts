@@ -31,6 +31,7 @@ export type Acts = {
   takeAway(thing: string): void;
   /** Takes the rack that is this thing to hand. */
   openRack(thing: string): void;
+  takeRackAway(): void;
   nudge(x: number, z: number): void;
   turnThing(steps: number): void;
   put(): void;
@@ -66,6 +67,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     quiet: now.quiet,
     roams,
     shown: now.shown,
+    takeRackAway: acts.takeRackAway,
     choose: acts.choose,
     thing:
       roams && item?.thing.gear

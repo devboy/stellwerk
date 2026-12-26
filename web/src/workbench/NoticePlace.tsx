@@ -17,11 +17,11 @@ function Recovery({ store }: { store: Props['store'] }) {
   const { error, recoveryDraft, recoveryImportFile, recoveryFrom } = store;
   const save = () => {
     if (recoveryDraft)
-      download(
-        'stellwerk-unsaved-project.json',
-        new Blob([JSON.stringify(recoveryDraft, null, 2)], { type: 'application/json' }),
-      );
-    else if (recoveryImportFile) download(recoveryImportFile.name, recoveryImportFile);
+      download({
+        name: 'stellwerk-unsaved-project.json',
+        content: new Blob([JSON.stringify(recoveryDraft, null, 2)], { type: 'application/json' }),
+      });
+    else if (recoveryImportFile) download({ name: recoveryImportFile.name, content: recoveryImportFile });
   };
   return (
     <div className="k-notice k-solid k-ui" role="alert">

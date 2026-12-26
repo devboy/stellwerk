@@ -22,6 +22,7 @@ import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
+import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
@@ -277,6 +278,7 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
+      takeRackAway: () => takeAway(atHand),
       openRack,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
@@ -370,12 +372,33 @@ export function useDesk(options: Options) {
       return true;
     },
     putBack: thingHand.putBack,
+    /** What the bar at the top names; the rack at hand is always among the racks. */
+    bar: {
+      racks: standing.flatMap(({ thing, name }) =>
+        thing.rack ? [{ id: thing.id, name, atHand: thing.id === atHand, go: () => openRack(thing.id) }] : [],
+      ),
+      gear: standing.flatMap(({ thing, name }) =>
+        thing.gear
+          ? [
+              {
+                id: thing.id,
+                name,
+                go() {
+                  choose({ on: 'thing', thing: thing.id });
+                  camera({ to: 'desk' });
+                },
+              },
+            ]
+          : [],
+      ),
+      add: openChoice,
+    } satisfies BarThings,
     choice: {
       gear: [...gear.values()],
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
-      askForRack() {
-        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      askForRack(wanted = true) {
+        asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
       putRack(id: string) {
