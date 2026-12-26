@@ -54,7 +54,8 @@ function flatStart(tail: CableAnchor) {
   const at = (out: number) => tail.position.clone().addScaledVector(tail.normal, out);
   return {
     flat: [tail.position, at(FLAT_MM / 2)],
-    from: { position: at(FLAT_MM), normal: tail.normal.clone().add(tail.rise).normalize() },
+    // It goes on the way it came, so that nothing kinks, and its weight bends it from there.
+    from: { position: at(FLAT_MM), normal: tail.normal, rise: tail.rise },
   };
 }
 
@@ -85,10 +86,11 @@ function hang(
   const span = start.position.distanceTo(end.position);
   const clearance = CABLE_CLEARANCE + (routeIndex % STACKING.layers) * STACKING.step;
   const slack = 20 + Math.min(60, span * 0.1) + (routeIndex % 5) * 6 + span * looseness;
-  if (span < ARCH_SPAN) return archBetween(start, end, span, clearance);
+  // A short cable arches from jack to jack; one that left sideways would loop over the knobs, so it sags instead.
+  if (span < ARCH_SPAN && !start.rise && !end.rise) return archBetween(start, end, span, clearance);
   const length = span + slack;
   const segment = length / (POINTS - 1);
-  const handle = Math.max(14, Math.min(130, span * 0.36 + 18));
+  const handle = start.rise || end.rise ? 14 : Math.max(14, Math.min(130, span * 0.36 + 18));
   const curve = new THREE.CubicBezierCurve3(
     start.position,
     start.position.clone().addScaledVector(start.normal, handle),

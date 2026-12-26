@@ -19,7 +19,8 @@ export type CoveredPlug = {
 const CABLE_RADIUS = 1.75,
   RELIEF_RADIUS = 2.2;
 /** The relief is stiff, the cable gives way; two cables of one stack had better not lie over each other. */
-const COST = { relief: 1e5, root: 100, beside: 50, away: 1 };
+// A cable that leaves upwards loops over the knobs above, which is worse than brushing another.
+const COST = { relief: 1e5, up: 1000, root: 100, beside: 50, away: 1 };
 const APART = THREE.MathUtils.degToRad(60);
 const TURNS = 16;
 
@@ -87,13 +88,13 @@ const BLOCK_MM = 14;
 const COLUMN_MM = 10.16,
   ROW_MM = 11.5;
 
-/** Left or right by the column, up or down by the row: the diagonal a hand would turn it to in a block of jacks. */
+/** Left or right by the column, level or down by the row: how a hand would turn it in a block of jacks. */
 function byHand({ seat, normal }: CoveredPlug, down: THREE.Vector3, level: number): THREE.Vector3 {
   const right = normal.clone().cross(down);
   const column = Math.floor(seat.dot(right) / COLUMN_MM),
     row = Math.floor(seat.dot(down) / ROW_MM);
   const side = right.multiplyScalar(column % 2 ? 1 : -1);
-  return side.addScaledVector(down, (row + level) % 2 ? 1 : -1).normalize();
+  return side.addScaledVector(down, (row + level) % 2).normalize();
 }
 
 /**
@@ -136,6 +137,7 @@ export function chooseExits(
     for (const { exit, away } of turns) {
       const { relief, root } = exitSolids(plug, exit);
       const trouble =
+        COST.up * Math.max(0, -exit.dot(down) - 0.1) +
         COST.relief * overlap(relief.from, relief.to, relief.radius, solids) +
         COST.root * overlap(root.from, root.to, root.radius, inTheWay) +
         COST.beside * own.filter(item => item.exit.angleTo(exit) < APART).length;
