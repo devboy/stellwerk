@@ -14,6 +14,7 @@ import { rememberShaders } from './shaderMemory.ts';
 import { assembleRack } from './view/assembly.ts';
 import { createCameraDirector } from './view/cameraDirector.ts';
 import { createDeskPointer } from './view/deskPointer.ts';
+import { createDeskCamera } from './view/deskCamera.ts';
 import { createDeskReveal } from './view/deskReveal.ts';
 import { createFrame, type Due } from './view/frame.ts';
 import { inspectRack, type RackFacts } from './view/inspect.ts';
@@ -505,6 +506,7 @@ export function createRackScene(
       if (active) loop.invalidate();
     },
     resize,
+    deskView: createDeskCamera({ director, overlay: overlay.object }),
     nudge() {
       held.nudge();
       loop.schedule();

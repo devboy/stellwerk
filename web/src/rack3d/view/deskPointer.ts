@@ -47,6 +47,11 @@ export type DeskPointerParts = {
 export type DeskPointer = {
   /** Things stand elsewhere or are others now. World matrices must be current. */
   refresh(): void;
+  /**
+   * A jack or plug of the desk for the press the rack is following: a plug to drag out with an empty hand, or where a
+   * dragged cable could go. `snap` is the jack the cable in hand is drawn to.
+   */
+  under(ray: THREE.Ray, dragged: boolean): { target: DeskTarget; snap: Endpoint | null } | null;
   take(event: PointerEvent, ray: (at: { x: number; y: number }) => THREE.Ray): boolean;
 };
 
@@ -179,6 +184,17 @@ export function createDeskPointer({
   };
 
   return {
+    under(ray, dragged) {
+      const shown = desk();
+      if (!shown) return null;
+      const found = hit(ray);
+      // Over a device its back folds up, as when the pointer is only there.
+      if (dragged) point(found?.target ?? null);
+      if (!found) return null;
+      const { target } = found;
+      if (target.on !== 'plug' && !(dragged && target.on === 'jack')) return null;
+      return { target, snap: jackOf(shown, target) };
+    },
     refresh() {
       const shown = desk(),
         hand = things.hand(),
@@ -204,7 +220,7 @@ export function createDeskPointer({
           const ray = rayAt(at),
             found = held ? { target: { on: 'desk' } as DeskTarget } : hit(ray);
           beside = !found && free(ray) ? at : null;
-          if (!found) return false;
+          if (!found || found.target.on === 'plug') return false;
           canvas.setPointerCapture(event.pointerId);
           press = {
             pointerId: event.pointerId,

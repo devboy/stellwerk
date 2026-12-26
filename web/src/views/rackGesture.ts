@@ -103,12 +103,15 @@ export function meaningOfPress({
       ? 'box'
       : turns
         ? 'turn'
-        : pulls && (target.on === 'plug' || target.on === 'holder')
+        : pulls && (target.on === 'plug' || target.on === 'holder' || deskPlug(target))
           ? 'pull'
           : 'camera',
     click: clickWithEmptyHand(target, shift),
   };
 }
+
+/** A plug of a cable between things; what takes it along is a click on it. */
+const deskPlug = (target: RackTarget) => target.on === 'desk' && target.at.on === 'plug';
 
 /** Whether someone who drags like this expects the thing itself to come along, where only the camera moves. */
 export const wantsToMove = (target: RackTarget, hand: HandFull, { drag }: PressMeaning) =>
@@ -121,7 +124,7 @@ export function cursorOver(target: RackTarget, hand: HandFull): RackCursor {
   if (hand === 'modules') return 'grabbing';
   if (hand === 'cable')
     return target.on === 'jack' || target.on === 'plug' ? 'crosshair' : target.on === 'holder' ? 'pointer' : 'default';
-  return target.on === 'plug' || target.on === 'holder'
+  return target.on === 'plug' || target.on === 'holder' || deskPlug(target)
     ? 'grab'
     : target.on === 'panel' || target.on === 'nothing'
       ? 'default'
@@ -205,6 +208,7 @@ type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose' | 'onDeskClick'> 
 export function pullFrom(handlers: Pulling, from: RackTarget) {
   if (from.on === 'plug') handlers.onPullPlug(from.cableId, from.side);
   else if (from.on === 'holder') handlers.onTakeLoose(from.color);
+  else if (from.on === 'desk' && from.at.on === 'plug') handlers.onDeskClick?.(from.at, false);
 }
 
 /** What ends a press that began on a grip: only what puts the thing somewhere, or back on the holder. */

@@ -268,6 +268,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
     hand() {},
     look() {},
     setActive() {},
+    deskView() {},
     resize() {},
     nudge() {},
     visit: director.visit,

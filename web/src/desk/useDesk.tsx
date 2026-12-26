@@ -310,7 +310,7 @@ export function useDesk(options: Options) {
     /** What the rack in view does while something of the desk is in the hand. */
     rackHandlers: (): Partial<SceneProps> => {
       if (cable.takesRackJack && !thingHand.now)
-        return { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : undefined) };
+        return { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : hand.putBack()) };
       if (!thingHand.now) return {};
       const put = () => void thingHand.put();
       return {

@@ -15,18 +15,26 @@ const vertexShader = `
     gl_Position = projectionMatrix * viewMatrix * world;
   }`;
 
-/** A line one pixel wide at any angle; where the squares get too small to be told apart it fades and does not shimmer. */
+/**
+ * Lines one pixel wide at any angle, every fifth a little stronger; where the squares get too small to be told apart they
+ * fade and do not shimmer. They are clearest around the thing in the hand and go out over the desk.
+ */
 const fragmentShader = `
   uniform float opacity;
   uniform float cell;
+  uniform vec2 hand;
   varying vec2 at;
-  void main() {
+  float lines(float spacing) {
     vec2 across = max(fwidth(at), vec2(1e-4));
-    vec2 off = abs(fract(at / cell - 0.5) - 0.5) * cell / across;
-    vec2 line = (1.0 - clamp(off - 0.2, 0.0, 1.0)) * smoothstep(3.0, 9.0, cell / across);
-    float cover = max(line.x, line.y) * opacity;
+    vec2 off = abs(fract(at / spacing - 0.5) - 0.5) * spacing / across;
+    vec2 line = (1.0 - clamp(off - 0.2, 0.0, 1.0)) * smoothstep(3.0, 9.0, spacing / across);
+    return max(line.x, line.y);
+  }
+  void main() {
+    float near = 1.0 - smoothstep(120.0, 750.0, distance(at, hand));
+    float cover = max(lines(cell), 1.8 * lines(cell * 5.0)) * opacity * mix(0.15, 1.0, near);
     if (cover < 0.004) discard;
-    gl_FragColor = vec4(1.0, 0.98, 0.94, cover);
+    gl_FragColor = vec4(1.0, 0.95, 0.86, cover);
     #include <colorspace_fragment>
   }`;
 
@@ -36,6 +44,7 @@ export function createGrid() {
     uniforms = {
       opacity: { value: 0 },
       cell: { value: CELL_MM },
+      hand: { value: new THREE.Vector2() },
       scale: { value: new THREE.Vector2(1, 1) },
       centre: { value: new THREE.Vector2() },
     },
@@ -55,8 +64,9 @@ export function createGrid() {
   const shown = createEased(60);
   return {
     object,
-    /** Over this much of the desk, or gone. */
-    show(desk: Rect | null, moves: boolean) {
+    /** Over this much of the desk around the thing in hand, or gone. */
+    show(desk: Rect | null, hand: { x: number; z: number } | null, moves: boolean) {
+      if (hand) uniforms.hand.value.set(hand.x, hand.z);
       if (desk) {
         const width = desk.maxX - desk.minX,
           depth = desk.maxZ - desk.minZ,
@@ -68,7 +78,7 @@ export function createGrid() {
         uniforms.centre.value.set(x, z);
         object.visible = true;
       }
-      shown.aim(desk ? 0.3 : 0, moves);
+      shown.aim(desk ? 0.11 : 0, moves);
     },
     /** True while it is fading. */
     step(ms: number) {

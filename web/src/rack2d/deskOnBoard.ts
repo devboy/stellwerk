@@ -1,7 +1,6 @@
 /** What the desk adds to the rack's flat view: what a press does there, where things float by it, and where it stays. */
 import { useLayoutEffect, useRef } from 'react';
 import type { DeskCableView, DeskScene } from '../views/desk';
-import type { RackTarget } from '../views/rackGesture';
 import type { SceneProps } from '../views/scene';
 import type { Board, JoinedDesk } from './board';
 import type { Bounds, Point } from './camera';
@@ -13,22 +12,6 @@ import type { RackLayout } from './rackLayout';
 /** Between the flat picture of a rack alone and the + beside it. */
 const PLUS_CLEAR_MM = 40;
 
-/** What a press can do: the rack's own, and with a desk also what is done beside it. */
-export function handlersOf(props: SceneProps) {
-  const { desk } = props;
-  if (!desk) return props;
-  return {
-    ...props,
-    onDeskClick: desk.onDeskClick,
-    turnOf: (target: RackTarget) => (target.on === 'desk' ? desk.deskTurnOf(target.at) : props.turnOf(target)),
-    onClear() {
-      props.onClear();
-      desk.onDeskClick({ on: 'desk' }, false);
-    },
-  };
-}
-
-/** Where on the board the desk has something floating: beside the chosen thing, at its selected cable, and the +. */
 export type DeskPlaces = {
   thing: Bounds | null;
   plus: Point | null;
