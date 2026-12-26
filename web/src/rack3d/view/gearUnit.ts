@@ -82,9 +82,9 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     adoptPanels() {
       const { id } = device();
       panels = new Map(
-        built!.object.sides.map(({ side, definition, group, sites, outlines, bulks }) => [
+        built!.object.sides.map(({ side, definition, group, sites, outlines, bulks, covers }) => [
           side,
-          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, bulks, movable: false },
+          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, bulks, covers, movable: false },
         ]),
       );
     },

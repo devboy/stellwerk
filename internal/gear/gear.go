@@ -90,7 +90,7 @@ type GearRecess struct {
 	Side      RecessSide    `json:"side"`
 	MarginsMM RecessMargins `json:"marginsMm"`
 	DepthMM   float64       `json:"depthMm"`
-	// CornerMM rounds the corners of a field with a rim all round.
+	// CornerMM rounds the corners, where no field of the device runs out over an edge.
 	CornerMM float64 `json:"cornerMm,omitempty"`
 }
 
@@ -116,7 +116,18 @@ func (RecessSide) Values() []RecessSide {
 	return []RecessSide{RecessTop, RecessFront, RecessLeft, RecessRight}
 }
 
-const maxRecessMM = 10
+// sizeOf gives how wide and high a side is, at the lower end of a sloping top, and how thick the case is behind it.
+func (b GearBody) sizeOf(side RecessSide) (width, height, thick float64) {
+	low := min(b.HeightMM, b.frontMM())
+	switch side {
+	case RecessTop:
+		return b.WidthMM, b.topMM(), low * b.DepthMM / b.topMM()
+	case RecessFront:
+		return b.WidthMM, low, b.DepthMM
+	default:
+		return b.DepthMM, low, b.WidthMM
+	}
+}
 
 // open reports whether the field runs out over an edge.
 func (r GearRecess) open() bool {
@@ -124,23 +135,12 @@ func (r GearRecess) open() bool {
 	return min(m.Top, m.Right, m.Bottom, m.Left) == 0
 }
 
-// fits reports whether the field leaves its rims and has room on its side of the body, at the lowest end of that.
-func (r GearRecess) fits(b GearBody) bool {
+// fits reports whether the field leaves rims wider than this and a floor below it.
+func (r GearRecess) fits(b GearBody, least float64) bool {
 	if !slices.Contains(r.Side.Values(), r.Side) {
 		return false
 	}
-	width, height := b.WidthMM, min(b.HeightMM, b.frontMM())
-	switch r.Side {
-	case RecessTop:
-		height = b.topMM()
-	case RecessLeft, RecessRight:
-		width = b.DepthMM
-	}
-	// A rim is wider than its rounding; one that stands alone is rounded on both sides.
-	least := b.EdgeMM
-	if r.open() {
-		least *= 2
-	}
+	width, height, thick := b.sizeOf(r.Side)
 	m, rims := r.MarginsMM, 0
 	for _, margin := range []float64{m.Top, m.Right, m.Bottom, m.Left} {
 		if margin == 0 {
@@ -151,15 +151,52 @@ func (r GearRecess) fits(b GearBody) bool {
 		}
 		rims++
 	}
-	return rims > 0 && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && (r.CornerMM == 0 || !r.open()) &&
+	return rims > 0 && r.DepthMM > 0 && r.DepthMM+2*b.EdgeMM < thick && r.CornerMM >= 0 &&
 		m.Left+m.Right+2*r.CornerMM < width && m.Top+m.Bottom+2*r.CornerMM < height
 }
 
-// validRecesses reports whether every field fits. One that runs out over an edge takes a piece of the sides beside it
-// away, so it is the only one.
+// toward gives the margin of a field towards another side, or false where that one is across from it.
+func (r GearRecess) toward(side RecessSide) (float64, bool) {
+	m := r.MarginsMM
+	switch [2]RecessSide{r.Side, side} {
+	case [2]RecessSide{RecessTop, RecessLeft}, [2]RecessSide{RecessFront, RecessLeft}, [2]RecessSide{RecessRight, RecessFront}:
+		return m.Left, true
+	case [2]RecessSide{RecessTop, RecessRight}, [2]RecessSide{RecessFront, RecessRight}, [2]RecessSide{RecessLeft, RecessFront}:
+		return m.Right, true
+	case [2]RecessSide{RecessFront, RecessTop}, [2]RecessSide{RecessLeft, RecessTop}, [2]RecessSide{RecessRight, RecessTop}:
+		return m.Top, true
+	case [2]RecessSide{RecessTop, RecessFront}:
+		return m.Bottom, true
+	}
+	return 0, false
+}
+
+// apart reports whether two fields leave a piece of the case between them.
+func (b GearBody) apart(r, other GearRecess) bool {
+	width, height, thick := b.sizeOf(r.Side)
+	between := 2 * b.EdgeMM
+	if r.Side == other.Side {
+		m, o := r.MarginsMM, other.MarginsMM
+		across := max(o.Left-(width-m.Right), m.Left-(width-o.Right))
+		along := max(o.Top-(height-m.Bottom), m.Top-(height-o.Bottom))
+		return max(across, along) > between
+	}
+	if margin, beside := r.toward(other.Side); beside {
+		back, _ := other.toward(r.Side)
+		return margin > other.DepthMM || back > r.DepthMM
+	}
+	return r.DepthMM+other.DepthMM+between < thick
+}
+
+// validRecesses reports whether every field fits and none meets another. Where one runs out over an edge the case is
+// built of blocks: every rim is then rounded on both sides, and no field has round corners.
 func (b GearBody) validRecesses() bool {
+	least, blocks := b.EdgeMM, slices.ContainsFunc(b.Recesses, GearRecess.open)
+	if blocks {
+		least *= 2
+	}
 	for i, r := range b.Recesses {
-		if !r.fits(b) || r.open() && len(b.Recesses) > 1 || slices.ContainsFunc(b.Recesses[:i], func(other GearRecess) bool { return other.Side == r.Side }) {
+		if !r.fits(b, least) || blocks && r.CornerMM != 0 || slices.ContainsFunc(b.Recesses[:i], func(other GearRecess) bool { return !b.apart(r, other) }) {
 			return false
 		}
 	}
