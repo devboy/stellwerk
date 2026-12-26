@@ -64,7 +64,10 @@ export function useDeskState(
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id)?.size;
-    return size ? [{ id, name, detail: counted(racks.get(id)!.instances.length, 'module'), ...size }] : [];
+    const { instances, case: inCase } = racks.get(id) ?? {};
+    return size && instances && inCase
+      ? [{ id, name, detail: counted(instances.length, 'module'), rows: inCase.rows.length, ...size }]
+      : [];
   });
   return {
     things: onDesk,

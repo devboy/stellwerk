@@ -15,6 +15,8 @@ export type DeskDoings = {
   choose: { open(): void; gear: readonly { id: string; model: string; description: string }[]; put(id: string): void };
   /** The chosen thing; without `takeAway` it has to stay. */
   thing: { name: string; take(): void; takeAway: (() => void) | null } | null;
+  /** Looks closely at the chosen device, and steps back from the one looked at. */
+  look: { at: (() => void) | null; leave: (() => void) | null };
   /** To the next jack of the chosen device or of the speakers. */
   nextJack: (() => void) | null;
   inHand: {
@@ -78,6 +80,25 @@ export function deskActions(d: DeskDoings): Action[] {
       run: () => choose.put(id),
     })),
   ];
+  if (d.look.leave)
+    actions.push({
+      id: 'desk.look.leave',
+      title: 'Step back from the device',
+      group: 'Look around',
+      keys: ['f'],
+      run: d.look.leave,
+      hint: { label: 'Step back', rank: 2 },
+    });
+  else if (d.look.at)
+    actions.push({
+      id: 'desk.look',
+      title: 'Look closely at the device',
+      words: 'focus zoom inspect knobs',
+      group: 'Look around',
+      keys: ['f'],
+      run: d.look.at,
+      hint: { label: 'Look closer', rank: 3 },
+    });
   if (d.shown && d.takeRackAway)
     actions.push({
       id: 'desk.rack.takeoff',

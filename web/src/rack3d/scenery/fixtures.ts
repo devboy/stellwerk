@@ -18,9 +18,8 @@ export type StripLine = { x: number; y: number; minZ: number; maxZ: number };
 /** The two ceiling LED lines; both the visible fixtures and the shadow-casting light sampling follow them. */
 export function stripLines(layout: WorkspaceLayout): StripLine[] {
   const { room } = layout;
-  const centerX = (room.minX + room.maxX) / 2;
   return [-1, 1].map(side => ({
-    x: centerX + side * 880,
+    x: side * 880,
     y: room.ceilingY - 330,
     minZ: room.minZ + 260,
     maxZ: room.maxZ - 300,

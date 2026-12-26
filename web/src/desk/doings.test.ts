@@ -26,6 +26,7 @@ const situation: Situation = {
   atHand: 'rack',
   shown: true,
   lookOnly: false,
+  closeUp: null,
   hand: 'empty',
   held: null,
   moving: null,

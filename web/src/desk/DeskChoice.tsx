@@ -6,7 +6,7 @@ import { Thumbnail } from '../views/ui/Thumbnail.tsx';
 import { ADD_TO_DESK } from './words.ts';
 import './desk.css';
 
-type Outline = { id: string; name: string; detail: string; width: number; depth: number };
+type Outline = { id: string; name: string; detail: string; width: number; depth: number; rows: number };
 /** So many are taken in at a glance; with more there is a field to search them. */
 const AT_A_GLANCE = 8;
 type Props = {
@@ -66,11 +66,15 @@ export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile,
           <div>
             {racks
               .filter(rack => wanted(rack.name))
-              .map(({ id, name, detail, width, depth }) =>
+              .map(({ id, name, detail, width, depth, rows }) =>
                 offer(
                   id,
                   onRack,
-                  <i className="desk-offer__outline" style={scaled(width, depth)} aria-hidden="true" />,
+                  <i
+                    className="desk-offer__outline"
+                    style={{ ...scaled(width, depth), ['--rows' as string]: rows }}
+                    aria-hidden="true"
+                  />,
                   <>
                     <strong>{name}</strong>
                     <small>{detail}</small>
