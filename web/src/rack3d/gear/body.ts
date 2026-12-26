@@ -30,17 +30,19 @@ export function standOf(
 }
 
 /** The case without its feet, every edge rounded. */
-export function bodyGeometry(body: GearBody, { topY, backZ }: GearStand): THREE.BufferGeometry {
-  const { widthMm, depthMm, heightMm, frontHeightMm = heightMm, edgeMm: edge = 0 } = body;
+export function bodyGeometry(body: GearBody, { topY, backZ, slope }: GearStand): THREE.BufferGeometry {
+  const { widthMm, depthMm, heightMm, edgeMm: edge = 0 } = body;
   // Seen from its right side, the front to the left: extruded, that runs along the width.
   const bottom = topY - heightMm,
     front = -(backZ + depthMm),
-    back = -backZ;
+    back = -backZ,
+    /** How high the outline is this far from the back, so that the rounding ends exactly in the slope of the top. */
+    topAt = (from: number) => topY - Math.tan(slope) * from - edge / Math.cos(slope);
   const outline = new THREE.Shape([
     new THREE.Vector2(front + edge, bottom + edge),
     new THREE.Vector2(back - edge, bottom + edge),
-    new THREE.Vector2(back - edge, topY - edge),
-    new THREE.Vector2(front + edge, bottom + frontHeightMm - edge),
+    new THREE.Vector2(back - edge, topAt(edge)),
+    new THREE.Vector2(front + edge, topAt(depthMm - edge)),
   ]);
   const extruded = new THREE.ExtrudeGeometry(outline, {
     depth: widthMm - edge * 2,

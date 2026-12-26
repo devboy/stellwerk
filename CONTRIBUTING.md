@@ -19,6 +19,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `contract` | everything the web app asks for, with requests, answers and errors; `cmd/contractgen` writes its TypeScript into `web/src/generated`, never edited by hand |
 | `app` | carries out the contract over whatever storage it is given |
 | `project`, `planning`, `library` | the rules of a rack, of its variations and saved patches, and of the module library; no HTTP |
+| `desk`, `gear` | what stands on a desk and how it is wired, changed by operations that can be taken back; the devices that can stand there |
 | `sharelink`, `sharepage`, `archive`, `modulebundle`, `modulargridcsv`, `panelimage` | what goes in and out: links, share pages, the file with everything, module bundles, CSV, pictures |
 | `filestore`, `durable`, `panelasset`, `share` | what is kept in files: racks, pictures, share pages |
 | `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
@@ -33,16 +34,17 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `workbench` | state, actions, keys and sheets |
 | `views`, `design`, `overlays`, `frames`, `sound` | what the views share: pointer and hand, the look, names at the pointer, pacing, sounds |
 | `rack2d`, `rack3d`, `view3d` | the flat view, the 3D engine, and the React component around it |
+| `gearPage` | a page to look at a device with, built by `make gear-page` and no part of the app |
 | `spatial` | the views that rearrange the 3D rack: focus, search, signal world, history |
 | `casing`, `catalog`, `planning`, `share`, `keeping` | features: the case, the library, racks and patches, sharing and photos, data kept in the browser |
 
 One change, a module moved, goes through `views/pressMachine.ts`, `workbench/useHand.ts`, `model/moduleInHand.ts`, `client/session.ts`, `backend`, then `contract`, `app`, `project` and `filestore` or `browser`.
 
-`data/` is the public library and the demonstration rack a new user starts with, `tools/` draws faceplates and checks content, and [INTERACTION.md](INTERACTION.md) says how the app is meant to be used.
+`data/` is the public library, the gear and the demonstration rack a new user starts with, `tools/` draws faceplates and checks content, and [INTERACTION.md](INTERACTION.md) says how the app is meant to be used.
 
-## A module or a case
+## A module, a case or a device
 
-In the app, the library adds and edits modules and takes module bundles; the rack's own menu changes its case. Both are saved on your computer. In the repository, a module is `data/library/<maker>/<model>/module.json`; colours and editions of its faceplate are its `variants`. A case is `data/library/cases/<maker>/<model>/case.json`, and `web/src/model/libraryCases.ts` lists it;
+In the app, the library adds and edits modules and takes module bundles; the rack's own menu changes its case. Both are saved on your computer. A device that stands beside the racks is entered as [docs/gear.md](docs/gear.md) says. In the repository, a module is `data/library/<maker>/<model>/module.json`; colours and editions of its faceplate are its `variants`. A case is `data/library/cases/<maker>/<model>/case.json`, and `web/src/model/libraryCases.ts` lists it;
 
 `does` in `module.json` says what a module does, one to three kinds with the main one first, the way a musician would look for it: `source` (oscillators, voices, samplers, noise), `drum`, `filter`, `effect` (delay, reverb, distortion, wavefolder used as one), `modulation` (envelopes, LFOs, function generators, random), `sequencer` (and clock), `mixer` (and VCA), `utility` (mults, attenuators, logic, switches, quantizers, slew) or `connection` (MIDI, audio interfaces, output, controllers, power). Every module of the library has it; your own may leave it out.
 

@@ -19,7 +19,7 @@ const site = await serveFolder(page, '/'),
   });
 try {
   const tab = await browser.newPage({ viewport: { width: 1600, height: 1290 }, deviceScaleFactor: 1.25 });
-  tab.on('console', message => message.type() === 'error' && console.error(message.text()));
+  tab.on('console', message => ['error', 'warning'].includes(message.type()) && console.error(message.text()));
   tab.on('pageerror', error => console.error(error));
   await tab.goto(`${site.url}gear.html?gear=${gear}&values=${encodeURIComponent(values)}`);
   const rests = () =>

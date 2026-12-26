@@ -83,7 +83,8 @@ maker's, nothing traced. The key under `variants` is `<maker>/<model>.top`, `.ba
 
 The back is described once, as seen from behind. When it is folded up for someone in front of the device, every jack is
 straight above its real place, so left and right change sides; that drawing (`<maker>/<model>.raised`) is made from the
-same description, with the words the right way round. Draw and look at both.
+same description, with the words the right way round. Lettering that is printed upside down on a back, `"rotate": 180`, is
+upright there. Draw and look at both.
 
 ## 4. Look at it
 
