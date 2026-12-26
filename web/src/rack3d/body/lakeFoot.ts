@@ -6,25 +6,22 @@ import { CHEEK_MM, cheekGeometry } from './lakeCheek.ts';
 import { screw, toggleLatch, type LakeFinishes } from './lakeParts.ts';
 
 /**
- * The feet of the Case From Lake: under each end of the angled part a second end piece, shaped like the one above it,
- * that stands on the desk and carries the upright part. The two edges round into a waist and part along the back of the
- * angled rows, where a latch holds them together.
+ * The feet of the Case From Lake: under each end of the angled part a stand, hinged there, that carries the upright part.
+ * Open, its upper edge lies against the underside of the angled part along one straight line, where a latch holds it; its
+ * back goes straight down to the desk. The back of the case above it steps in to the upright part, which is shallower.
  */
 
-/** How far down the parting line the two curved edges meet it. */
-const WAIST_MM = 34,
+/** How round the upper back corner of a stand is. */
+const CORNER_MM = 10,
   CURVE_STEPS = 8;
-/** Screws stand this far in from the edges of a foot. */
+/** Screws stand this far in from the edges of a stand. */
 const SCREW_INSET_MM = 16;
 
-/** How much of the back of an angled part this long the curved edge takes. */
-export const waistReach = (lengthMm: number) => Math.min(WAIST_MM, lengthMm / 3);
-
 export type FootShape = {
-  /** The back of the cheek above, with its curved edge. */
+  /** The back of the cheek above, down to the line the stand closes against. */
   cheekRear: ProfilePoint[];
   outline: ProfilePoint[];
-  /** The line the two part along, from the waist down. */
+  /** That line, from the back down. */
   seam: readonly [ProfilePoint, ProfilePoint];
   back: number;
   ground: number;
@@ -47,26 +44,20 @@ const curve = (from: ProfilePoint, corner: ProfilePoint, to: ProfilePoint): Prof
   });
 
 /**
- * Where the back steps out below an upright part, to the depth of the deeper part under it: the foot of a slope of 45°
- * from `above`, the lower end of the upright back. An upright part as deep as the rest has no step.
+ * How the back runs from `above`, the lower end of the upright back, to the angled back that goes from `corner` to `end`:
+ * out to the depth of the lower part, `behind` its panels, by a slope of 45°, and straight down until it meets the line of
+ * the angled back. An upright part as deep as that has no step.
  */
-function shoulderOf(above: ProfilePoint, behind: number): ProfilePoint {
-  const z = Math.min(above.z, -behind);
-  return { y: above.y - (above.z - z), z };
+export function backStep(above: ProfilePoint, corner: ProfilePoint, end: ProfilePoint, behind: number) {
+  const z = Math.min(above.z, corner.z, -behind),
+    shoulder = { y: above.y - (above.z - z), z },
+    // Where the line of the angled back, taken on past its corner, reaches the back.
+    part = (z - end.z) / (corner.z - end.z);
+  return { shoulder, meeting: { y: Math.min(shoulder.y, end.y + (corner.y - end.y) * part), z } };
 }
 
 /**
- * The back between an upright part and the angled one below it: the step out, then round to `to` on the angled back,
- * which has its upper corner at `corner`. `behind` is how far back the lower part reaches.
- */
-export function backCurve(from: ProfilePoint, corner: ProfilePoint, to: ProfilePoint, behind: number): ProfilePoint[] {
-  const shoulder = shoulderOf(from, behind),
-    round = curve(shoulder, { y: corner.y, z: shoulder.z }, to);
-  return shoulder.z < from.z ? [from, ...round] : round;
-}
-
-/**
- * The foot under an end of the case, or none where no angled part hangs below an upright one. `members` are the banks of
+ * The stand under an end of the case, or none where no angled part hangs below an upright one. `members` are the banks of
  * the end from the top down, `rear` the back of their cheek from the lowest bank up.
  */
 export function footShape(
@@ -79,33 +70,21 @@ export function footShape(
   if (!upright.length || !angled.length) return null;
   const corner = angled[0]!.rear[0]!,
     end = angled.at(-1)!.rear[1]!,
-    above = upright.at(-1)!.rear[1]!,
-    shoulder = shoulderOf(above, angled[0]!.behind),
-    back = Math.min(shoulder.z, corner.z),
-    step = back < above.z;
-  const length = Math.hypot(end.y - corner.y, end.z - corner.z),
-    reach = waistReach(length),
-    waist = towards(corner, end, reach);
-  const below = { y: Math.max(ground + reach / 2, corner.y - reach), z: back };
-  // The back of the cheek runs from below the parting line up past its corner; the corner becomes the curved edge, which
-  // bulges out to the depth of the lower part and steps in to the upright one.
+    above = upright.at(-1)!.rear[1]!;
+  const { shoulder, meeting } = backStep(above, corner, end, angled[0]!.behind);
   const at = rear.indexOf(corner),
     under = rear[rear.indexOf(end) - 1];
   return {
-    cheekRear: [
-      ...rear.slice(0, at),
-      ...curve(waist, { y: corner.y, z: back }, step ? { y: shoulder.y, z: back } : above),
-      ...rear.slice(at + 1),
-    ],
+    cheekRear: [...rear.slice(0, at), meeting, ...(shoulder.z < above.z ? [shoulder] : []), ...rear.slice(at + 1)],
     outline: [
       end,
-      ...curve(waist, { y: corner.y, z: back }, below),
-      { y: ground, z: back },
-      // Where the parting line ends above the desk, the foot reaches on under it to where the flat part begins.
+      ...curve(towards(meeting, end, CORNER_MM), meeting, { y: meeting.y - CORNER_MM, z: meeting.z }),
+      { y: ground, z: meeting.z },
+      // Where the parting line ends above the desk, the stand reaches on under it to where the flat part begins.
       ...(end.y > ground + 1 && under ? [under] : []),
     ],
-    seam: [waist, end],
-    back,
+    seam: [meeting, end],
+    back: meeting.z,
     ground,
   };
 }
