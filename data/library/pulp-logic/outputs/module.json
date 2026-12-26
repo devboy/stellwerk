@@ -2,7 +2,7 @@
   "id": "pulp-logic/outputs",
   "manufacturer": "Pulp Logic",
   "model": "Outputs",
-  "aliases": ["Outputs (full set)", "Outputs (full set) black", "Output Tile Set", "A-130-2"],
+  "aliases": ["Outputs (full set)", "Outputs (full set) black", "Output Tile Set"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 43.18,

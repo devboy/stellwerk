@@ -2,6 +2,7 @@
   "id": "mosaic/hi-hat",
   "manufacturer": "Mosaic",
   "model": "Hi-Hat",
+  "aliases": ["Hi-Hat (Black Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

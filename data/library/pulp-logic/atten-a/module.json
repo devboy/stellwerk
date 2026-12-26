@@ -2,7 +2,7 @@
   "id": "pulp-logic/atten-a",
   "manufacturer": "Pulp Logic",
   "model": "Atten-A",
-  "aliases": ["Atten A", "Atten-A Tile", "Atten-A black", "Ensemble Oscillator"],
+  "aliases": ["Atten A", "Atten-A Tile", "Atten-A black"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

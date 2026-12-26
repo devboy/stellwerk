@@ -2,6 +2,7 @@
   "id": "mosaic/tap",
   "manufacturer": "Mosaic",
   "model": "Tap",
+  "aliases": ["Tap (Black Panel)", "Tap (White Panel)"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 39.65,

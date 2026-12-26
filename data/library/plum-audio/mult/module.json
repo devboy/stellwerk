@@ -2,7 +2,7 @@
   "id": "plum-audio/mult",
   "manufacturer": "Plum Audio",
   "model": "Mult",
-  "aliases": ["1U Mult", "Buffered Mult", "MULT (Black Panel)", "MULT (Silver Panel)", "Vhikk X"],
+  "aliases": ["Buffered Mult", "1U Mult", "MULT (Black Panel)", "MULT (Silver Panel)"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 39.65,

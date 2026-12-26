@@ -2,7 +2,7 @@
   "id": "pulp-logic/nsl-32-vca",
   "manufacturer": "Pulp Logic",
   "model": "NSL-32 VCA",
-  "aliases": ["NSL-32", "NSL-32 Opto VCA black", "NSL-32 Black 2019", "NSL-32 Vactrol VCA", "Assimil8or", "FX AID XL"],
+  "aliases": ["NSL-32", "NSL-32 Opto VCA black", "NSL-32 Black 2019", "NSL-32 Vactrol VCA"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

@@ -2,7 +2,7 @@
   "id": "mosaic/line-in",
   "manufacturer": "Mosaic",
   "model": "Line In",
-  "aliases": ["Line Input"],
+  "aliases": ["Line Input", "Line In (Black Panel)", "Line In (White Panel)"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

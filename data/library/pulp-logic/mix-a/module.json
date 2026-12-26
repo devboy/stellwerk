@@ -2,7 +2,7 @@
   "id": "pulp-logic/mix-a",
   "manufacturer": "Pulp Logic",
   "model": "Mix-A",
-  "aliases": ["Mix A", "Mix-A Tile", "Mix-A Black", "A-132-3"],
+  "aliases": ["Mix A", "Mix-A Tile", "Mix-A Black"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,

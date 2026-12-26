@@ -2,6 +2,7 @@
   "id": "mosaic/led",
   "manufacturer": "Mosaic",
   "model": "LED",
+  "aliases": ["LED (Black Panel)"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 39.65,

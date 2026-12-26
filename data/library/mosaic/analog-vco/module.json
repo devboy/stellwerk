@@ -2,6 +2,7 @@
   "id": "mosaic/analog-vco",
   "manufacturer": "Mosaic",
   "model": "Analog VCO",
+  "aliases": ["Analog VCO (Black Panel)"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 39.65,

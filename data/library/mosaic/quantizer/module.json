@@ -2,6 +2,7 @@
   "id": "mosaic/quantizer",
   "manufacturer": "Mosaic",
   "model": "Quantizer",
+  "aliases": ["Quantizer (Black Panel)", "Quantizer (White Panel)"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 39.65,

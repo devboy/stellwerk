@@ -2,6 +2,7 @@
   "id": "mosaic/clock",
   "manufacturer": "Mosaic",
   "model": "Clock",
+  "aliases": ["Clock (Black Panel)"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

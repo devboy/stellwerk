@@ -2,7 +2,7 @@
   "id": "pulp-logic/express",
   "manufacturer": "Pulp Logic",
   "model": "Express",
-  "aliases": ["Express black", "Expression Pedal Tile", "Chainsaw"],
+  "aliases": ["Express black", "Expression Pedal Tile"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

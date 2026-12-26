@@ -2,7 +2,7 @@
   "id": "pulp-logic/gain",
   "manufacturer": "Pulp Logic",
   "model": "Gain",
-  "aliases": ["Gain Tile", "Gain Black", "Cs-L"],
+  "aliases": ["Gain Tile", "Gain Black"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

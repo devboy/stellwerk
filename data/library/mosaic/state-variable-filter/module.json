@@ -2,7 +2,7 @@
   "id": "mosaic/state-variable-filter",
   "manufacturer": "Mosaic",
   "model": "State Variable Filter",
-  "aliases": ["SVF"],
+  "aliases": ["SVF", "State Variable Filter (Black Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

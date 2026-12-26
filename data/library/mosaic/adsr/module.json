@@ -2,7 +2,7 @@
   "id": "mosaic/adsr",
   "manufacturer": "Mosaic",
   "model": "ADSR",
-  "aliases": ["ADSR Envelope"],
+  "aliases": ["ADSR Envelope", "ADSR (Black Panel)", "ADSR Envelope (White Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

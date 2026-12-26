@@ -2,7 +2,7 @@
   "id": "pulp-logic/2180-vca",
   "manufacturer": "Pulp Logic",
   "model": "2180 VCA",
-  "aliases": ["2180", "2180 VCA black", "2180 VCA silver", "modDemix 2014", "Phonogene"],
+  "aliases": ["2180", "2180 VCA black", "2180 VCA silver"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,

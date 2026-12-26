@@ -2,7 +2,7 @@
   "id": "mosaic/sample-hold",
   "manufacturer": "Mosaic",
   "model": "Sample | Hold",
-  "aliases": ["S&H"],
+  "aliases": ["S&H", "Sample | Hold (Black Panel)"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 39.65,

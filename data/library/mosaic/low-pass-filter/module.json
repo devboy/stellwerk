@@ -2,6 +2,7 @@
   "id": "mosaic/low-pass-filter",
   "manufacturer": "Mosaic",
   "model": "Low Pass Filter",
+  "aliases": ["Low Pass Filter (Black Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

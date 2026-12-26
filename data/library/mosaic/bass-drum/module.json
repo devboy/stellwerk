@@ -2,6 +2,7 @@
   "id": "mosaic/bass-drum",
   "manufacturer": "Mosaic",
   "model": "Bass Drum",
+  "aliases": ["Bass Drum (Black Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

@@ -2,7 +2,7 @@
   "id": "mosaic/low-freq-osc",
   "manufacturer": "Mosaic",
   "model": "Low Freq Osc",
-  "aliases": ["LFO"],
+  "aliases": ["LFO", "Low Freq Osc (Black Panel)", "Low Freq Osc (White Panel)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,
