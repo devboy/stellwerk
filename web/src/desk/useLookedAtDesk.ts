@@ -27,6 +27,7 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       atHand: atHand.thing.id,
       cables: cableViews(cables, partsOf(things, racks, gear)),
       selectedThing: null,
+      studio: table.desk.studio ?? [],
       pointedThing: null,
       selectedCable: null,
       chosen: null,

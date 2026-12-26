@@ -60,7 +60,10 @@ export function EdgeHolder({
   taken,
   onTake,
   onPutBack,
+  covers,
 }: {
+  /** Whether the picture has to keep clear of it, as a desk does, which reaches to the edge. */
+  covers: boolean;
   color: string;
   /** The colour of the cable in the hand, empty if that isn't from here, and null without one. */ taken: string | null;
   onTake(color: string): void;
@@ -72,6 +75,7 @@ export function EdgeHolder({
   return (
     <div
       className="edge-holder"
+      data-covers={covers ? 'bottom' : undefined}
       role="region"
       aria-label="Cable holder"
       data-testid="holder"

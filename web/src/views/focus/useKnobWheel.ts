@@ -16,7 +16,7 @@ export function useKnobWheel(workbench: Workbench, sheet: RefObject<HTMLElement 
         target = pointed()?.target;
       // Each view has its sheet. Over something else that lies on the picture, the wheel is its own.
       const over = event.target as Element;
-      if (!sheet.current!.parentElement!.contains(over) || !over.closest('canvas, .rack2d-viewport')) return;
+      if (!sheet.current?.parentElement?.contains(over) || !over.closest('canvas, .rack2d-viewport')) return;
       if (target?.on !== 'control' || part?.kind !== 'control' || target.id !== part.id) return;
       if (target.instanceId !== focusedId || part.instanceId !== focusedId) return;
       event.preventDefault();
