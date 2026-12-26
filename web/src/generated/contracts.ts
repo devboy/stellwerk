@@ -619,6 +619,12 @@ export type ChangedDesk = {
   revision: string;
   back: DeskOp[];
 };
+export type GearRecess = {
+  sides: ('front' | 'left' | 'right')[];
+  marginMm: number;
+  depthMm: number;
+  cornerMm?: number;
+};
 export type GearBody = {
   widthMm: number;
   depthMm: number;
@@ -628,6 +634,7 @@ export type GearBody = {
   feetMm?: number;
   color: string;
   finish?: 'plastic' | 'metal' | 'clear';
+  recess?: GearRecess;
 };
 export type GearFace = {
   finish: string;
