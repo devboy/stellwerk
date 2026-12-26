@@ -5,7 +5,6 @@ import type { Values } from '../../views/desk.ts';
 import { standOf } from '../gear/body.ts';
 import { buildGearObject, type GearObject } from '../gear/object.ts';
 import { createHardwareBatches } from '../hardwareBatches.ts';
-import { describePanelHardware } from '../hardwareParts.ts';
 import { panelSize } from '../faceplates.ts';
 import { endpointKey } from '../cableSeats.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
@@ -86,8 +85,7 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
         yield;
       } else if (built.values !== next.values) {
         built.values = next.values;
-        for (const { side, definition } of built.object.sides)
-          batches.pose(side, describePanelHardware(definition, { values: next.values }).parts);
+        for (const { side, pose } of built.object.sides) batches.pose(side, pose(next.values));
       }
     },
     *sync() {

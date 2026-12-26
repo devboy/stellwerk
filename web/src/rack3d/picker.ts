@@ -20,7 +20,6 @@ export type SurfaceHit = { panel: PickPanel; distance: number; point: THREE.Vect
 export type SiteHit = { panel: PickPanel; site: PanelSite; distance: number; exact: boolean };
 export type PickResult = { surface: SurfaceHit | null; site: SiteHit | null };
 
-const TALLEST_HARDWARE_MM = 20;
 /** Surfaces this close in front of a target still count as the same surface. */
 const DEPTH_TOLERANCE_MM = 0.75;
 /** This part of the slop around a wanted jack also beats a knob that stands in front of it. */
@@ -120,7 +119,8 @@ export type Picker = {
 };
 
 export function createPicker(): Picker {
-  let entries: { panel: PickPanel; inverse: THREE.Matrix4 }[] = [];
+  /** `tallest` is how far the highest part stands out of the panel. */
+  let entries: { panel: PickPanel; inverse: THREE.Matrix4; tallest: number }[] = [];
   let blockers: readonly RayBlocker[] = [];
   const local: LocalRay = { origin: new THREE.Vector3(), direction: new THREE.Vector3() };
   /** How long a millimetre of the panel the ray is in now is in the world. */
@@ -140,9 +140,9 @@ export function createPicker(): Picker {
     return x >= 0 && x <= width && y <= 0 && y >= -height ? t : Infinity;
   };
   /** Whether the ray passes within `margin` of the space the panel and its hardware occupy. */
-  const comesNear = ({ width, height }: PickPanel, margin: number) => {
+  const comesNear = ({ panel: { width, height }, tallest }: (typeof entries)[number], margin: number) => {
     const { origin: o, direction: d } = local;
-    const enterAt = (PANEL_SURFACE_Z + TALLEST_HARDWARE_MM - o.z) / d.z,
+    const enterAt = (PANEL_FRONT_Z + tallest + margin - o.z) / d.z,
       leaveAt = (PANEL_SURFACE_Z - o.z) / d.z;
     const x0 = o.x + d.x * enterAt,
       x1 = o.x + d.x * leaveAt,
@@ -168,7 +168,11 @@ export function createPicker(): Picker {
 
   const picker: Picker = {
     setPanels(panels) {
-      entries = panels.map(panel => ({ panel, inverse: new THREE.Matrix4() }));
+      entries = panels.map(panel => ({
+        panel,
+        inverse: new THREE.Matrix4(),
+        tallest: Math.max(0, ...panel.sites.map(({ volume }) => volume?.depth ?? 0)),
+      }));
       picker.refreshTransforms();
     },
     setBlockers(next) {
@@ -199,8 +203,9 @@ export function createPicker(): Picker {
       const meet = (panel: PickPanel, distance: number) => {
         if (distance < (first?.distance ?? Infinity)) first = { panel, distance };
       };
-      for (const { panel, inverse } of entries) {
-        if (!enter(ray, inverse) || !comesNear(panel, gap.part)) continue;
+      for (const entry of entries) {
+        const { panel, inverse } = entry;
+        if (!enter(ray, inverse) || !comesNear(entry, gap.part)) continue;
         const { origin: o, direction: d } = local,
           t = (PANEL_FRONT_Z + gap.panel - o.z) / d.z,
           x = o.x + d.x * t,
@@ -226,8 +231,9 @@ export function createPicker(): Picker {
       const { hidden } = behind(ray);
       let nearest: SiteHit | null = null,
         least = Infinity;
-      for (const { panel, inverse } of entries) {
-        if (!enter(ray, inverse) || !comesNear(panel, JACK_RING_MM)) continue;
+      for (const entry of entries) {
+        const { panel, inverse } = entry;
+        if (!enter(ray, inverse) || !comesNear(entry, JACK_RING_MM)) continue;
         const { origin: o, direction: d } = local;
         for (const site of panel.sites) {
           if (site.kind !== 'port') continue;
@@ -246,10 +252,11 @@ export function createPicker(): Picker {
       let direct: SiteHit | null = null,
         outlined: SiteHit | null = null;
       let near: (SiteHit & { offset: number; key: string }) | null = null;
-      for (const { panel, inverse } of entries) {
+      for (const entry of entries) {
+        const { panel, inverse } = entry;
         if (!enter(ray, inverse)) continue;
         const margin = Math.max(1.3, reach * Math.abs(local.origin.z / local.direction.z));
-        if (!comesNear(panel, margin)) continue;
+        if (!comesNear(entry, margin)) continue;
         for (const site of panel.sites) {
           if (site.volume) {
             const distance =

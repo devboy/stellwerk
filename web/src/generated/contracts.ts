@@ -66,6 +66,7 @@ export type Control = {
   options?: string[];
   default?: number | string | boolean;
   diameterMm?: number;
+  riseMm?: number;
   travelMm?: number;
   axis?: 'horizontal';
   angleDeg?: number;
