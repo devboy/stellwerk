@@ -73,6 +73,9 @@ type SavedPatch struct {
 	DeletedAt string          `json:"deletedAt,omitempty"`
 	Patch     project.Patch   `json:"patch"`
 	Modules   []PatchedModule `json:"modules"`
+	// Away are the cables from the rack's jacks to other things of its desk; none at all, as in a patch saved before there
+	// were desks, means that it is not known. They are kept beside the list, never in it: see KeptAway.
+	Away []AwayCable `json:"away,omitzero"`
 }
 
 // PatchedModule is what a patch needs from one module. The names say what is missing in a rack without it.
@@ -234,6 +237,13 @@ func (p SavedPatch) validate() error {
 	for _, cable := range p.Patch.Connections {
 		if cable.ID == "" || cables[cable.ID] || cable.From.InstanceID == "" || cable.From.PortID == "" || cable.To.InstanceID == "" || cable.To.PortID == "" || !project.ValidColor(cable.Color) {
 			return fmt.Errorf("patch %q has an invalid cable", p.Name)
+		}
+		cables[cable.ID] = true
+	}
+	for _, cable := range p.Away {
+		if cable.ID == "" || cables[cable.ID] || cable.Jack.InstanceID == "" || cable.Jack.PortID == "" || cable.Far.Thing == "" || cable.Far.Port == "" ||
+			cable.Far.Gear != "" && cable.Far.Rack != "" || !project.ValidColor(cable.Color) {
+			return fmt.Errorf("patch %q has an invalid cable to the desk", p.Name)
 		}
 		cables[cable.ID] = true
 	}

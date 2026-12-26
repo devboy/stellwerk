@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Project } from '../generated/contracts.ts';
+import type { Around } from '../model/desk/around.ts';
 import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
@@ -35,6 +36,8 @@ import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
 import { useGearTurning } from './useGearTurning.ts';
+import { changePreference } from '../client/preferences.ts';
+import { RECENT, RECENT_GEAR } from './words.ts';
 import { useSpeakerStep } from './useSpeakerStep.ts';
 import { useThingHand } from './useThingHand.ts';
 
@@ -167,6 +170,7 @@ export function useDesk(options: Options) {
       camera({ to: 'desk' });
     });
   const putGear = (id: string) => {
+    changePreference<string[]>(RECENT_GEAR, [], used => [id, ...used.filter(other => other !== id)].slice(0, RECENT));
     openSheet(null);
     arrived(changes.putGear(id));
   };
@@ -224,6 +228,19 @@ export function useDesk(options: Options) {
     [standing, gear, state.racks, thingHand.now?.thing.id, thingHand.now?.place, turning.draft],
   );
   const lines = useMemo(() => cableViews(cables, parts), [cables, parts]);
+  const around = useMemo(
+    (): Around | null =>
+      project
+        ? {
+            thing: atHand,
+            things: parts.things,
+            cables,
+            parts,
+            nameOf: id => (id === SPEAKERS ? 'Speakers' : standing.find(item => item.thing.id === id)?.name),
+          }
+        : null,
+    [!project, atHand, cables, parts, standing],
+  );
   const scene: DeskScene | null =
     shown && project
       ? {
@@ -362,6 +379,7 @@ export function useDesk(options: Options) {
       : null;
 
   return {
+    around,
     scene,
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,

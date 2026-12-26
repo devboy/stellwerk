@@ -2,68 +2,63 @@ import * as THREE from 'three';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { baked, disposeMeshes, type SceneryPiece } from './sceneryParts.ts';
-import { createFrameFinishes, framed, printPaper, type PrintSize } from './wallFrame.ts';
-import { PICTURE, wallSpots } from './wallSpots.ts';
-import { NARROW } from './poster.ts';
+import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
+import { frameSize, type PrintSize } from './frameSizes.ts';
+import { wallRow, type Hung } from './wallRow.ts';
 import { litAtTheWalls } from './wallLamps.ts';
 
 /** The group that holds the user's own pictures, so that what they publish can leave them out. */
 export const OWN_PICTURES = 'studio-own-pictures';
 
-const fitted = ({ width, height }: PrintSize): PrintSize => {
-  const scale = Math.min(PICTURE.width / width, PICTURE.height / height);
+/** A portrait poster of 61 x 91 cm fills this; a picture without a size of its own is fitted inside. */
+const LARGEST = { width: 610, height: 915 };
+
+const printSize = ({ width, height }: PrintSize, wanted?: number): PrintSize => {
+  const scale = wanted ? wanted / width : Math.min(LARGEST.width / width, LARGEST.height / height);
   return { width: width * scale, height: height * scale };
 };
 
-export type WallPictures = SceneryPiece & {
-  /** Hangs them where a picture of this aspect has room for them. Returns whether any moved. */
-  shape(aspect: number): boolean;
-};
-
-/** The user's own pictures, framed, on the free stretches of wall. */
-export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): WallPictures {
+/** The pictures of a list and of the user's folder, framed on the side walls, each under its picture light. */
+export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
   const object = new THREE.Group();
   object.name = 'studio-wall-pictures';
   const own = new THREE.Group();
   own.name = OWN_PICTURES;
   object.add(own);
   const finishes = createFrameFinishes();
-  /** By the spot each hangs on. */
-  const hung: THREE.Group[] = [];
-  let current = layout,
-    narrow = false;
+  /** By their place in the order. */
+  const hung: (Hung & { frame: THREE.Group })[] = [];
+  let current = layout;
 
   const place = () => {
-    const spots = wallSpots(current, narrow);
-    hung.forEach((frame, index) => {
-      const { x, y, z, turn } = spots[index]!;
-      frame.position.set(x, y, z);
-      frame.rotation.y = turn;
+    // One still on its way keeps the most room it could need.
+    const frames = Array.from(hung, one => one ?? { width: frameSize(LARGEST).width, wall: 'right' as const });
+    wallRow(current, frames).forEach((spot, index) => {
+      const frame = hung[index]?.frame;
+      if (!frame) return;
+      frame.visible = !!spot;
+      if (!spot) return;
+      frame.position.set(spot.x, spot.y, spot.z);
+      frame.rotation.y = spot.turn;
     });
   };
-  const hang = (spot: number, map: THREE.Texture, size: PrintSize) => {
+
+  assets.wallPictures((map, pixels, picture, index) => {
+    const size = printSize(pixels, picture.width);
     const frame = new THREE.Group();
-    frame.add(framed(printPaper(map), size, finishes));
+    frame.add(framed(printPaper(map, true), size, finishes, true));
     baked(frame);
     litAtTheWalls(frame);
-    hung[spot] = frame;
-    own.add(frame);
+    hung[index] = { frame, width: frameSize(size).width, wall: picture.wall ?? 'right' };
+    (picture.own ? own : object).add(frame);
     place();
-  };
-
-  assets.ownPictures((texture, size, index) => hang(index, texture, fitted(size)));
+  });
 
   return {
     object,
     arrange(next) {
       current = next;
       place();
-    },
-    shape(aspect) {
-      if (narrow === aspect < NARROW) return false;
-      narrow = aspect < NARROW;
-      place();
-      return hung.length > 0;
     },
     dispose: () => disposeMeshes(object),
   };

@@ -226,6 +226,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
   const pinch = createPinch({
     began(firstPointerId) {
       press.cancel(firstPointerId);
+      world.desk.cancel();
       pending = null;
       world.onHover(null);
     },

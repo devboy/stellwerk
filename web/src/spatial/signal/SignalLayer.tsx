@@ -38,7 +38,7 @@ export type SignalLayerProps = {
 
 /** What keeps clear of the bar at the top, and how much further a name goes before it moves over its module. */
 const TOP_PX = 60,
-  RATHER_BELOW_PX = 24;
+  RATHER_BELOW_PX = 48;
 
 type Box = { left: number; right: number; top: number; bottom: number };
 

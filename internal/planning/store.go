@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"sync"
 	"time"
@@ -60,6 +61,9 @@ type Shelf interface {
 	// Passport gives what is kept beside a version to recognise it, none if there is none.
 	Passport(id string) (Passport, error)
 	KeepPassport(id string, passport Passport) error
+	// Away gives what is kept beside a patch of its cables to the desk, nil if there is nothing that can be read.
+	Away(patch string) *KeptAway
+	KeepAway(patch string, kept KeptAway) error
 	// SetAside keeps a copy of everything, before all of it is replaced. LastAside gives the latest one, or nil.
 	SetAside(Everything) error
 	LastAside() (*Everything, error)
@@ -208,7 +212,7 @@ func (s *Store) AsLocked() (project.Project, error) {
 
 // view is the list as it is shown and as writes refer to it.
 func (s *Store) view() PlanningWorkspace {
-	shown := s.workspace
+	shown := s.workspace.joined(s.shelf.Away)
 	if real := shown.RealRack; real != nil && !real.Unlocked {
 		p, err := s.content(real.VersionID)
 		noticed := *real
@@ -224,6 +228,8 @@ type Everything struct {
 	// Racks by version id, the rack itself included.
 	Racks  map[string]project.Project
 	Locked *project.Project
+	// Away by patch id is what is kept beside the patches of Workspace, which holds none of it.
+	Away map[string]KeptAway `json:",omitempty"`
 	// Passports by version id, of those that have one.
 	Passports map[string]Passport `json:",omitempty"`
 	// Desks are nil in what was set aside before there were any: it does not say, so those that are here stay.
@@ -276,12 +282,23 @@ func (s *Store) everything() (Everything, error) {
 			all.Locked = &locked
 		}
 	}
+	all.Workspace, all.Away = all.Workspace.split()
 	return all, nil
+}
+
+// whole is the list with what is kept beside its patches.
+func (e Everything) whole() PlanningWorkspace {
+	return e.Workspace.joined(func(patch string) *KeptAway {
+		if kept, ok := e.Away[patch]; ok {
+			return &kept
+		}
+		return nil
+	})
 }
 
 // check reports why this cannot be kept.
 func (e Everything) check() error {
-	if err := e.Workspace.validate(); err != nil {
+	if err := e.whole().validate(); err != nil {
 		return err
 	}
 	if len(e.Racks) != len(e.Workspace.Versions) {
@@ -369,7 +386,7 @@ func (s *Store) ReplaceAll(next Everything) error {
 			return err
 		}
 	}
-	return s.write(next.Workspace)
+	return s.write(next.whole())
 }
 
 // PutBack brings back what was there before everything was last replaced.
@@ -634,7 +651,17 @@ func (s *Store) update(revision string, change func(PlanningWorkspace) error) (P
 	return shown, shown.revision(), nil
 }
 
+// write saves the list, and first what is kept beside it.
 func (s *Store) write(next PlanningWorkspace) error {
+	next, away := next.split()
+	for patch, kept := range away {
+		if before := s.shelf.Away(patch); before != nil && reflect.DeepEqual(*before, kept) {
+			continue
+		}
+		if err := s.shelf.KeepAway(patch, kept); err != nil {
+			return err
+		}
+	}
 	replaced, err := s.shelf.Write(s.workspace, next, !s.onDisk)
 	if replaced {
 		s.workspace, s.onDisk = next, true

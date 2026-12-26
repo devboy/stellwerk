@@ -119,7 +119,7 @@ const corners = ({ plate }: BackReach) =>
     return { x: corner.x + (centre.x - corner.x) * 0.08, y: corner.y + (centre.y - corner.y) * 0.08 };
   });
 
-test('six devices are tried', () => assert.equal(GEAR.length, 6));
+test('the devices of the library are tried', () => assert.ok(GEAR.length >= 6));
 
 for (const gear of GEAR)
   for (const [turn, yaw] of [
