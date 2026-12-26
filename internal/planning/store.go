@@ -381,6 +381,14 @@ func (s *Store) PutBack() error {
 	if before == nil {
 		return &InvalidError{errors.New("There is nothing to bring back.")}
 	}
+	// What an earlier version set aside is read as every file is.
+	for id, content := range before.Racks {
+		project.Upgrade(&content)
+		before.Racks[id] = content
+	}
+	if before.Locked != nil {
+		project.Upgrade(before.Locked)
+	}
 	return s.ReplaceAll(*before)
 }
 

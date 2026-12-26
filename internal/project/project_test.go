@@ -520,7 +520,7 @@ func TestYAMLRoundTripUnknownFieldsAndUnsafeReferences(t *testing.T) {
 		t.Fatal("unsafe asset path accepted")
 	}
 }
-func TestSourceOnlyAndExternalPlacementStatus(t *testing.T) {
+func TestSourceOnlyPlacementAndCables(t *testing.T) {
 	p := fixture()
 	p.Instances[1].Status = "source-only"
 	p.Case.Placements = p.Case.Placements[:1]
@@ -541,11 +541,6 @@ func TestSourceOnlyAndExternalPlacementStatus(t *testing.T) {
 	p.Patch.Connections = append(p.Patch.Connections, Connection{ID: "source-only-cable", From: Endpoint{InstanceID: "osc1", PortID: "out"}, To: Endpoint{InstanceID: "osc2", PortID: "out"}})
 	if _, e := Validate(p); e == nil {
 		t.Fatal("source-only instance used as cable endpoint accepted")
-	}
-	p = fixture()
-	p.Instances[1].Status = "external"
-	if _, e := Validate(p); e == nil {
-		t.Fatal("external instance with physical rack placement accepted")
 	}
 }
 func TestCaseSpecificationAndSourceSafety(t *testing.T) {

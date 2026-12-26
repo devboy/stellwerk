@@ -61,7 +61,7 @@ const PROJECT = {
   instances: [
     { id: 'rack', definitionId: 'a', status: 'owned', values: {} },
     { id: 'turned', definitionId: 'b', status: 'owned', rotationDeg: 180, values: {} },
-    { id: 'desk', definitionId: 'c', status: 'external', values: {} },
+    { id: 'desk', definitionId: 'c', status: 'off-rack', values: {} },
   ],
   case: { ...demo.case, placements: [] },
   patch: { connections: [cable('1', 'rack', 'turned'), cable('2', 'rack', 'desk')] },
@@ -119,10 +119,9 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
       width = PROJECT.definitions.find(d => d.id === definitionId)!.hp * 5.08;
     panels.set(id, { instanceId: id, object, width, height: 128.5, sites: [] } as unknown as PickPanel);
   });
-  const inRack = PROJECT.instances.filter(({ status }) => status !== 'external');
   const modules = {
     all: () =>
-      inRack.map(instance => ({
+      PROJECT.instances.map(instance => ({
         instance,
         definition: PROJECT.definitions.find(d => d.id === instance.definitionId)!,
         object: { group: objects.get(instance.id)! },
@@ -132,9 +131,6 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
       set(id, rack.matrixWorld.clone().invert().multiply(at.frame)),
     restore: (ids: string[]) => ids.forEach(id => set(id, homes.get(id)!)),
     withhold() {},
-  };
-  const external = {
-    panels: () => [{ instanceId: 'desk', object: objects.get('desk')!, width: 14 * 5.08, height: 128.5 }],
   };
   const anchor = () => ({ position: new THREE.Vector3(), normal: new THREE.Vector3(0, 0, 1) });
   const puppets = new Map(
@@ -182,7 +178,6 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   let director: CameraDirector;
   const views = createSpecialViews({
     modules: modules as never,
-    external: external as never,
     cables: cables as never,
     rig,
     canvas: { addEventListener() {}, removeEventListener() {} } as never,

@@ -71,7 +71,7 @@ test('locked modules are not picked up and never slide', () => {
     ...project,
     instances: project.instances.map(item => (item.id === 'b' ? { ...item, locked: true } : item)),
   };
-  assert.deepEqual(heldInPlace(locked, ['a', 'b']), { reason: 'locked', id: 'b' });
+  assert.equal(heldInPlace(locked, ['a', 'b']), 'b');
   const plan = planDrop(locked, hold('d'), row(9));
   assert.ok(plan.displaced.every(({ id }) => id !== 'b'));
 });
@@ -217,14 +217,4 @@ test('letting go of copies changes nothing, and putting them down is undone in o
     past = pushUndoSnapshot([], before, 50);
   assert.deepEqual(past.at(-1), untouched);
   assert.deepEqual(recordUndoApplied(past, [], next), { past: [], future: [next] });
-});
-
-test('external gear is left out of a copy', () => {
-  const before = spread();
-  before.instances = before.instances.map(item => (item.id === 'a' ? { ...item, status: 'external' as const } : item));
-  assert.deepEqual(
-    copiesInHand(before, ['a', 'b'], 'a', { x: 1, y: 1 })!.added.map(({ definitionId }) => definitionId),
-    ['def-b'],
-  );
-  assert.equal(copiesInHand(before, ['a'], 'a', null), null);
 });
