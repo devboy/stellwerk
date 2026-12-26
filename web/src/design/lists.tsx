@@ -245,7 +245,7 @@ export type MenuEntry = {
   /** Has a tick while true. */ checked?: boolean;
   /** Belongs to the one above it. */ inset?: boolean;
   /** One of many things to choose from, which typing narrows down once there are many. */ find?: boolean;
-  run(): void;
+  run(byPointer?: boolean): void;
 };
 
 /** How many things to choose from are listed before a menu offers to narrow them down. */
@@ -312,9 +312,11 @@ function ObjectMenu({
       if (root.current?.contains(document.activeElement)) cameFrom?.focus({ preventScroll: true });
     };
   }, []);
-  const choose = ({ run }: MenuEntry) => {
+  const choose = ({ run }: MenuEntry, byPointer = false) => {
+    // The keyboard goes back to the button that opened it. A pointer leaves it nowhere, so that Enter means the screen again.
+    if (byPointer) (document.activeElement as HTMLElement | null)?.blur();
     onClose();
-    run();
+    run(byPointer);
   };
   const press = (event: KeyboardEvent) => {
     const by = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0,
@@ -391,7 +393,7 @@ function ObjectMenu({
                 data-look={entry.look}
                 data-inset={entry.inset || undefined}
                 disabled={entry.disabled}
-                onClick={() => choose(entry)}
+                onClick={event => choose(entry, event.detail > 0)}
               >
                 <MenuRow {...entry} />
               </button>

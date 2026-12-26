@@ -42,6 +42,8 @@
 .k-label > * :is(button), .k-label > button { pointer-events: auto; }
 .k-ask { position: fixed; z-index: var(--over-notice); left: 50%; top: 72px; translate: -50%; display: grid; gap: var(--gap-3); box-sizing: border-box; width: min(520px, calc(100vw - 2 * var(--edge))); padding: 16px 12px 12px 18px; box-shadow: var(--shadow-near); animation: k-rise var(--move) var(--settle) backwards; }
 .k-ask h2, .k-ask p { margin: 0; }
+/* Above the hint line and the line that says what happened. */
+.k-ask[data-turn='later'] { top: auto; bottom: 134px; }
 .k-ask__answers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gap-2); }
 :root:has(.k-ask[data-turn='first']) .k-ask:not([data-turn='first']),
 :root:has(.k-ask:not([data-turn='later'])) .k-ask[data-turn='later'],

@@ -182,6 +182,13 @@ export function otherCase(value: Case, entry: LibraryCase): Case {
   return asMade(entry, made, withShallowRowsOf(made, entry.sizing, value, from.sizing));
 }
 
+/**
+ * The case of a new rack of this kind, sized like the open one. The open rack's own kind keeps what its maker doesn't
+ * build; another kind starts as its maker builds it.
+ */
+export const startingCase = (open: Case, entry: LibraryCase): Case =>
+  entry === entryOf(open) ? open : asBuilt(otherCase(open, entry));
+
 /** Puts these modules on the desk. They keep settings and cables, and lie behind what is there already. */
 function parked(project: Project, value: Case, ids: ReadonlySet<string>): Project {
   if (!ids.size) return { ...project, case: value };

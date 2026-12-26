@@ -12,6 +12,11 @@
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1279px) { .rack-name { max-width: 112px; } }
+/* On a phone the two bars don't fit beside each other. */
+@media (max-width: 600px) {
+  .top-right { top: 66px; }
+  .top-left:has([aria-expanded='true']) { z-index: calc(var(--over-sheet) + 1); }
+}
 .rack-naming { box-sizing: border-box; width: 240px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--round-2); background: var(--lit-more); color: var(--light); font: inherit; }
 .rack-mark { padding: 1px 7px; border-radius: var(--round); background: var(--light); color: var(--ink); font-size: var(--text-s); font-weight: 600; }
 .rack-state { padding: 0 6px; color: var(--light-3); font-size: var(--text-s); white-space: nowrap; }
