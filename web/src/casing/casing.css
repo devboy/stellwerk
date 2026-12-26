@@ -9,6 +9,7 @@
 .case-bar__common { min-width: 40px; min-height: 34px; padding: 0 9px; border: 0; border-radius: var(--round); background: none; color: var(--light-3); font-weight: 540; cursor: pointer; }
 .case-bar__common:hover { background: var(--lit-more); color: var(--light); }
 .case-bar__common[aria-pressed='true'] { background: var(--lit); color: var(--light); }
+.case-bar__model { color: var(--light-3); }
 .case-bar__cost { color: var(--warn); font-weight: 580; }
 .case-bar__end { display: flex; gap: var(--gap-2); }
 

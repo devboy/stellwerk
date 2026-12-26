@@ -13,15 +13,13 @@ import {
   type FlightFinishes,
 } from './flightParts.ts';
 import { standard } from '../surfaceMaterial.ts';
-import type { CaseKit } from './kit.ts';
+import { CAVITY_CLEAR_MM, type CaseKit } from './kit.ts';
 import { laminateGrain } from './laminate.ts';
 import { BACK_MM, EDGE_MM, FOOT_HEIGHT_MM, FRONT_MM, travelShape, type Base, type Upright } from './travelShape.ts';
 
 /** The travel case: black laminate on plywood, held by aluminium edges and steel corners. */
 
 const BOARD_MM = 9;
-/** Between the rows and the sides, so that the dark room behind them shows no seam. */
-const GAP_MM = 0.5;
 const BALL_REACH_MM = 7,
   HANDLE_MM = 34;
 /** Feet stand this far in from the corners, near enough to be seen under the edges. */
@@ -102,7 +100,7 @@ function faceFrame(
 function upright(build: Build, shape: Upright, standing: boolean) {
   const { halfWidth: hx, rowsWidth, top, bottom, rowsTop, panelsBottom } = shape,
     { object, fittings, finishes } = build;
-  const inside = rowsWidth / 2 + GAP_MM,
+  const inside = rowsWidth / 2 + CAVITY_CLEAR_MM,
     depth: Span = [BACK_MM, FRONT_MM];
   for (const side of [-1, 1] as const)
     board(build, side < 0 ? [-hx, -inside] : [inside, hx], [bottom, top], depth, 'travel-side');
@@ -160,7 +158,7 @@ function base(
   angledTop: number,
 ) {
   const { object, fittings, finishes } = build,
-    inside = rowsWidth / 2 + GAP_MM,
+    inside = rowsWidth / 2 + CAVITY_CLEAR_MM,
     bottom = FOOT_HEIGHT_MM,
     lip = Math.max(...profile.filter(({ z }) => z === front).map(({ y }) => y));
   for (const side of [-1, 1] as const) {

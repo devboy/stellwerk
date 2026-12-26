@@ -10,11 +10,11 @@ import {
   sameCase,
   shapeOf,
   sizedCase,
-  travelSizeLike,
+  sizeOf,
   widened,
 } from '../model/caseChange';
-import { CASES } from '../model/libraryCases';
-import { travelSize, UPRIGHT_BANK, type TravelSize } from '../model/travelCase';
+import { CASES, DOEPFER_CASE } from '../model/libraryCases';
+import { uprightRows, type CaseSize } from '../model/caseSizes';
 import { CaseBar } from './CaseBar';
 import { CaseHandles } from './CaseHandles';
 import { draftOf, followSaved, isEdited, previewOf, type CaseDraft } from './draft';
@@ -88,13 +88,14 @@ export function useCaseMode(workbench: Workbench): Feature {
   useFramedShape(workbench, open, draggedFromHp !== null ? null : shapeOf(draft?.to ?? project.case));
 
   const to = draft?.to,
-    size = to && travelSize(to);
-  const rows = useMemo(() => to?.rows.filter(row => row.bankId === UPRIGHT_BANK) ?? [], [to]);
+    entry = to && entryOf(to),
+    size = to && sizeOf(to);
+  const rows = useMemo(() => (to ? uprightRows(to) : []), [to]);
   const reshape = (next: (draft: CaseDraft) => CaseDraft['to']) =>
     setDraft(current => current && { ...current, to: next(current) });
-  const resize = (wanted: Partial<TravelSize>) =>
+  const resize = (wanted: Partial<CaseSize>) =>
     reshape(({ from, to }) => {
-      const now = travelSize(to);
+      const now = sizeOf(to);
       return now ? sizedCase(to, { ...now, ...wanted }, from) : to;
     });
 
@@ -123,7 +124,7 @@ export function useCaseMode(workbench: Workbench): Feature {
     {
       id: 'case.mode',
       title: 'Case…',
-      words: 'size width hp rows base travel rack resize',
+      words: 'size width hp rows base doepfer lake travel rack resize',
       group: 'Studio',
       when: () => !workbench.shown,
       run: () => openSheet(CASE_MODE),
@@ -177,17 +178,20 @@ export function useCaseMode(workbench: Workbench): Feature {
           cases={[...own, ...CASES.map(({ name }) => name)]}
           chosen={entryOf(draft.to)?.name ?? draft.to.name}
           size={size}
-          like={travelSizeLike(draft.to)}
+          range={entry?.sizing.range}
+          model={size && entry?.makes(size).model}
+          like={DOEPFER_CASE.sizing.like(draft.to)}
           cost={cost}
           onCase={choose}
           onSize={resize}
           onDone={done}
           onBack={() => openSheet(null)}
         />
-        {size && (
+        {size && entry && (
           <CaseHandles
             follower={follower}
             size={size}
+            range={entry.sizing.range}
             rows={rows}
             dragging={draggedFromHp !== null}
             says={[`${size.hp} HP`, draggedFromHp !== null && cost].filter(Boolean).join(' · ')}

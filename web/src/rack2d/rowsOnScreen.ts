@@ -1,12 +1,18 @@
 import type { RowOnScreen } from '../casing/places.ts';
-import { UPRIGHT_BANK } from '../model/travelCase.ts';
+import type { Case } from '../generated/contracts.ts';
+import { uprightRows } from '../model/caseSizes.ts';
 import { toScreen, type Camera } from './camera.ts';
 import { rowReach, type RackLayout } from './rackLayout.ts';
 
 /** The upright rows as this camera shows them, on a canvas that starts here. */
-export function rowsOnScreen(layout: RackLayout, camera: Camera, canvas: { left: number; top: number }): RowOnScreen[] {
-  return layout.rows
-    .filter(({ row }) => row.bankId === UPRIGHT_BANK)
+export function rowsOnScreen(
+  of: Case,
+  layout: RackLayout,
+  camera: Camera,
+  canvas: { left: number; top: number },
+): RowOnScreen[] {
+  return uprightRows(of)
+    .flatMap(({ id }) => layout.rowById.get(id) ?? [])
     .map(item => {
       const { row } = item,
         { x, y, width, height } = rowReach(item);

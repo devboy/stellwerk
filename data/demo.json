@@ -291,7 +291,7 @@
   ],
   "case": {
     "body": "travel",
-    "name": "Travel case",
+    "name": "Doepfer",
     "banks": [
       {
         "id": "bank-upright",
@@ -463,7 +463,7 @@
       }
     ],
     "sourceNotes": [],
-    "geometryConfidence": "A generic travel case with the proportions of common ones.",
+    "geometryConfidence": "Drawn after Doepfer's A-100 suitcases. Other sizes than Doepfer builds are drawn the same way.",
     "limits": {
       "supplyMa": {
         "plus12Ma": 3000,

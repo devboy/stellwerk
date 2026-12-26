@@ -133,7 +133,7 @@ export interface Workbench {
   history: { past: readonly Project[]; future: readonly Project[] };
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;
-  /** Opens case mode with the case made this wide, as a travel case if need be. */
+  /** Opens case mode with the case made this wide, as a Doepfer case if need be. */
   widenCase(hp: number): void;
   /** The width asked for with `widenCase`, as long as case mode is open. */
   wantedCaseHp: number | null;

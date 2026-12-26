@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LAKE_CASE } from '../model/libraryCases.ts';
+import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Project } from '../generated/contracts.ts';
 import { createCaseKit } from './body/kit.ts';
 import { buildCabinet } from './cabinet.ts';
 import { planWorkspace, standingHeight, type GearFootprint } from './workspaceLayout.ts';
 
-const cabinet = buildCabinet({ case: { banks: LAKE_CASE.banks, rows: LAKE_CASE.rows } } as Project, createCaseKit());
+const cabinet = buildCabinet({ case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project, createCaseKit());
 const module = (id: string, width = 60.96): GearFootprint => ({ id, width, depth: 128.5 });
 
 test('the case stands centred on one 2000 x 900 x 740 mm desk', () => {

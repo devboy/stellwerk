@@ -1,4 +1,5 @@
 import type { Bank, Project, Row } from '../../generated/contracts.ts';
+import { entryOf } from '../../model/caseChange.ts';
 import { RAILS } from '../../model/power.ts';
 
 /** One fact about the case that is not the same in both. */
@@ -10,7 +11,8 @@ const size = ({ widthMm, heightMm, depthMm }: { widthMm: number; heightMm: numbe
 const position = ({ xMm, yMm, zMm }: Bank) => `${xMm} / ${yMm} / ${zMm} mm`;
 
 /** Facts are found again by the ids of rows and banks, so a new name is one change and not a row that went and one that came. */
-function factsOf({ case: { body, name, rows, banks, specification, limits } }: Project): Facts {
+function factsOf({ case: of }: Project): Facts {
+  const { name, rows, banks, specification, limits } = of;
   const ofRow = ({ id, label, capacityHp, offsetMm, pitchMm }: Row, index: number) => [
     [`row ${id} name`, label],
     [`row ${id} width`, `${capacityHp} HP`],
@@ -26,7 +28,7 @@ function factsOf({ case: { body, name, rows, banks, specification, limits } }: P
   ];
   return new Map([
     ['name', name],
-    ['kind', body === 'travel' ? 'travel case' : 'fixed case'],
+    ['kind', entryOf(of)?.name ?? 'own case'],
     ...rows.flatMap(ofRow),
     ...banks.flatMap(ofBank),
     ...(specification
