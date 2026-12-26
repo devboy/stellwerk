@@ -1,0 +1,170 @@
+{
+  "id": "ritual-electronics/diviser",
+  "manufacturer": "Ritual Electronics",
+  "model": "Diviser",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "An analogue clock divider in a 1U row with eight outputs at once, dividing by 2, 3, 4, 5, 7, 8, 16 and 32. It works on clocks and gate patterns and, at audio rate, makes suboctaves.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2485",
+    "label": "Maker manual: +12 V 25 mA, -12 V 3 mA, +5 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 9.7,
+      "yMm": 13.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 9.7,
+      "yMm": 25.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 148
+    },
+    {
+      "id": "div2",
+      "label": "/2",
+      "xMm": 22.6,
+      "yMm": 13.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "div3",
+      "label": "/3",
+      "xMm": 22.6,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "div4",
+      "label": "/4",
+      "xMm": 35.5,
+      "yMm": 13.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "div5",
+      "label": "/5",
+      "xMm": 35.5,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "div7",
+      "label": "/7",
+      "xMm": 48.4,
+      "yMm": 13.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 157
+    },
+    {
+      "id": "div8",
+      "label": "/8",
+      "xMm": 48.4,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "div16",
+      "label": "/16",
+      "xMm": 61.3,
+      "yMm": 13.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 148
+    },
+    {
+      "id": "div32",
+      "label": "/32",
+      "xMm": 61.3,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2485",
+      "label": "Maker manual: 14 HP, 35 mm deep, +12 V 25 mA, -12 V 3 mA, parts and panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/re1u008-diviser-18",
+      "label": "Maker product page: front picture and description"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.62,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 63.62,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Diviser 1U",
+    "RE1U008 Diviser"
+  ],
+  "screwColor": "#c9a64b"
+}

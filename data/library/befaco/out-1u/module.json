@@ -1,0 +1,153 @@
+{
+  "id": "befaco/out-1u",
+  "manufacturer": "Befaco",
+  "model": "Out 1U",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Stereo output module for a 1U Intellijel row: it takes the modular signal down to line level for the case's rear jacks and drives headphones, with a cue input you can listen to instead of the mix. Befaco also builds it for Pulp Logic rows on request.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/1u-out/",
+    "label": "Befaco product page: Current needs: +12V: 30mA, -12V: 30mA"
+  },
+  "ports": [
+    {
+      "id": "mainL",
+      "label": "MAIN IN L(M)",
+      "xMm": 9.4,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "mainR",
+      "label": "MAIN IN R",
+      "xMm": 9.4,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 158
+    },
+    {
+      "id": "cueIn",
+      "label": "CUE IN",
+      "xMm": 22.3,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "headphones",
+      "label": "Headphones",
+      "xMm": 73.5,
+      "yMm": 19.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 14
+    }
+  ],
+  "controls": [
+    {
+      "id": "phonesSource",
+      "label": "Headphone source",
+      "xMm": 21.8,
+      "yMm": 26.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MAIN",
+        "CUE"
+      ],
+      "default": "MAIN",
+      "diameterMm": 7.8,
+      "axis": "horizontal"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 38.3,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.8,
+      "color": "#e01b1f",
+      "bodyColor": "#e01b1f",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphones level",
+      "xMm": 56.4,
+      "yMm": 19.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#8b8e93",
+      "bodyColor": "#6f7076",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 73.6,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 73.6,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/1u-out/",
+      "label": "Befaco product page: 16 HP, depth, current, 1U Intellijel format, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Out/1U_Out_User_Manual.pdf",
+      "label": "Befaco user manual: inputs, clip lamps, source switch, level and headphone knobs, rear connector"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U Out",
+    "Output 1U"
+  ]
+}

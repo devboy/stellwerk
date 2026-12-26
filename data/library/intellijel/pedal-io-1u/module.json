@@ -1,0 +1,153 @@
+{
+  "id": "intellijel/pedal-io-1u",
+  "manufacturer": "Intellijel",
+  "model": "Pedal I/O 1U",
+  "aliases": ["Pedal I/O", "Pedal Interface 1U"],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 39.65,
+  "depthMm": 29,
+  "description": "Puts a guitar pedal or desktop effect into a patch from a 1U row, with send and return levels, a dry/wet mix and a phase switch. The quarter-inch sockets sit behind the panel, on a companion tile or in an Intellijel case.",
+  "does": [
+    "connection",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/pedal-io-1u/",
+    "label": "Maker product page: 10 mA @ +12V, 10 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.1,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 19
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 7.1,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 151
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 27,
+      "yMm": 19.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "xMm": 48.1,
+      "yMm": 19.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "send",
+      "label": "Send",
+      "xMm": 69.3,
+      "yMm": 19.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "level",
+      "label": "Pedal/Line",
+      "xMm": 58.7,
+      "yMm": 13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "LINE",
+        "PEDAL"
+      ],
+      "default": "PEDAL"
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "xMm": 58.7,
+      "yMm": 26.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "0°",
+        "Ø"
+      ],
+      "default": "Ø"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/pedal-io-1u/",
+      "label": "Maker product page: 16 HP, 1U, 29 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/pedal-io-1u_manual_2021.11.15.pdf",
+      "label": "Maker manual: knobs, switches, lamp, jacks (version 2)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 73.6,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 73.6,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Pedal I/O"
+  ]
+}

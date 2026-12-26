@@ -1,0 +1,77 @@
+{
+  "id": "intellijel/att-1u",
+  "manufacturer": "Intellijel",
+  "model": "Att 1U",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 18,
+  "description": "A passive attenuator in a 1U row, with one knob between an input and an output. Use it to turn down control or audio signals for modules that have no level control of their own.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 23.2,
+      "yMm": 13.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 23.2,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [
+    {
+      "id": "att",
+      "label": "ATT",
+      "xMm": 9.0,
+      "yMm": 20.0,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/att-1u/",
+      "label": "Maker product page: 6 HP, 18 mm deep, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/att-1u_manual_2022.07.26.pdf",
+      "label": "Manual: passive, jacks and knob"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Att"
+  ]
+}

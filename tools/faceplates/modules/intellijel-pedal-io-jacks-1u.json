@@ -1,0 +1,19 @@
+{
+  "variants": {"intellijel/pedal-io-jacks-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[38.64,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"box":[21.15,11.55,16.1,16.85],"fill":"$red","radius":0.4,"free":true},
+    {"text":"RETURN","at":[10.2,30.65],"cap":2.0,"length":11.2},
+    {"text":"SEND","at":[29.2,30.65],"cap":2.0,"length":7.5},
+    {"line":[[29.2,10.8],[29.2,5.6],[10.2,5.6],[10.2,11.6]],"color":"$grey","radius":0.6},
+    {"shape":[[9.6,11.4],[10.8,11.4],[10.2,12.8]],"fill":"$grey","color":"$grey"}
+  ]
+}

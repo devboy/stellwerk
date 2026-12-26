@@ -1,0 +1,80 @@
+{
+  "variants": {
+    "intellijel/usb-power-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      10.2,
+      8
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      10.2,
+      32
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [],
+  "print": [
+    {
+      "box": [
+        2.5,
+        16.3,
+        14.6,
+        7.4
+      ],
+      "fill": "#2f6b47",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        3.5,
+        16.9,
+        12.8,
+        6.2
+      ],
+      "fill": "#b9bcc0",
+      "radius": 0.5,
+      "free": true
+    },
+    {
+      "box": [
+        4.1,
+        17.4,
+        11.6,
+        5
+      ],
+      "fill": "#161718",
+      "radius": 0.2,
+      "free": true
+    },
+    {
+      "box": [
+        5.9,
+        19.7,
+        8,
+        1.9
+      ],
+      "fill": "#3a3c40",
+      "radius": 0.2,
+      "free": true
+    }
+  ]
+}

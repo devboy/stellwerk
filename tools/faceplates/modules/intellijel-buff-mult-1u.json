@@ -1,0 +1,170 @@
+{
+  "variants": {
+    "intellijel/buff-mult-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      35.56,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      35.56,
+      38
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [
+          10.8,
+          13.8
+        ],
+        [
+          60.6,
+          13.8
+        ]
+      ]
+    },
+    {
+      "box": [
+        16.2,
+        9.4,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        30.2,
+        9.4,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        44.2,
+        9.4,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        58.2,
+        9.4,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          10.8,
+          25.8
+        ],
+        [
+          60.6,
+          25.8
+        ]
+      ]
+    },
+    {
+      "box": [
+        16.2,
+        21.5,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        30.2,
+        21.5,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        44.2,
+        21.5,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        58.2,
+        21.5,
+        9.9,
+        9
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "shape": [
+        [
+          6.3,
+          19.1
+        ],
+        [
+          8,
+          19.1
+        ],
+        [
+          7.2,
+          20.5
+        ]
+      ],
+      "fill": "$ink"
+    }
+  ]
+}

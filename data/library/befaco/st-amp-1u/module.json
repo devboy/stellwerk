@@ -1,0 +1,131 @@
+{
+  "id": "befaco/st-amp-1u",
+  "manufacturer": "Befaco",
+  "model": "ST Amp 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 37,
+  "description": "Stereo booster in a 1U Intellijel row that lifts outside signals to modular level, with three gain steps, a level knob and level lamps. Its input can also come from the case's rear jacks; Befaco builds it for Pulp Logic rows on request too.",
+  "does": [
+    "utility",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/1u-st-amp/",
+    "label": "Befaco product page: Current needs: +12V: 30mA, -12V: 30mA"
+  },
+  "ports": [
+    {
+      "id": "stIn",
+      "label": "ST IN",
+      "xMm": 28.2,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 45.1,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 92
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 45.1,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 135
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 11.8,
+      "yMm": 19.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#5a5b60",
+      "bodyColor": "#5a5b60",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 28.4,
+      "yMm": 25.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "1",
+        "5",
+        "10"
+      ],
+      "default": "5",
+      "color": "#1e1f22",
+      "travelMm": 7.4,
+      "capWidthMm": 2.3,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.4,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 43.4,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/1u-st-amp/",
+      "label": "Befaco product page: 10 HP, depth, current, 1U Intellijel format, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/STAmp/STAmp_User_Manual.pdf",
+      "label": "Befaco user manual: stereo input, level knob, x1/x5/x10 gain selector, outputs with lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U ST Amp",
+    "ST Amp"
+  ]
+}

@@ -4,7 +4,19 @@
       "panel": "#19191b",
       "ink": "#f2f2ee",
       "lamp": "#c9cbcc",
+      "field": "#1e1e21",
+      "edge": "#5d5e62",
+      "track": "#c9c596",
       "finish": "satin"
+    },
+    "pulp-logic/atten-a/silver": {
+      "panel": "#c3c6c7",
+      "ink": "#151517",
+      "lamp": "#55575a",
+      "field": "#d3d5d6",
+      "edge": "#7f8285",
+      "track": "#c9c596",
+      "finish": "brushed"
     }
   },
   "screwStyle": "hole",
@@ -22,14 +34,14 @@
     {
       "match": "jack:in",
       "label": "IN",
-      "gap": 1.6,
+      "gap": 0.7,
       "labelCap": 2.2,
       "labelLength": 3.2
     },
     {
       "match": "jack:out",
       "label": "OUT",
-      "gap": 1.6,
+      "gap": 0.7,
       "labelCap": 2.2,
       "labelLength": 5.6
     },
@@ -42,12 +54,14 @@
     {
       "dial": [
         15.2,
-        31.6
+        30.3
       ],
       "r": 7.0,
       "count": 11,
       "length": 1.7,
-      "every": 1
+      "every": 1,
+      "from": 30,
+      "to": 330
     }
   ]
 }

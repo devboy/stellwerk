@@ -1,0 +1,293 @@
+{
+  "id": "befaco/motion-mtr-1u",
+  "manufacturer": "Befaco",
+  "model": "Motion MTR 1U",
+  "aliases": ["1U Motion MTR", "Molten Motion Meter 1U", "Molten Motion Meter"],
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Four attenuators in a 1U Intellijel row, each ringed by lamps that show the level, switchable between audio metering, CV attenuation and inversion. Unpatched inputs give a fixed voltage and the fourth output can sum all channels.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/1u-motion-mtr/",
+    "label": "Befaco product page: Current Draw: +12v: 110 mA -12v: 30 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 130.1,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 141
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 142.6,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 155.0,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 167.3,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 130.1,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 142.6,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 14
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 155.0,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 113
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 167.3,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 42
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Mode",
+      "label": "1 mode",
+      "xMm": 3.9,
+      "yMm": 23.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "CV INV",
+        "CV ATT",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "color": "#1e1f22",
+      "travelMm": 8.0,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.8
+    },
+    {
+      "id": "ch1Level",
+      "label": "1 level",
+      "xMm": 19.1,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ch2Mode",
+      "label": "2 mode",
+      "xMm": 34.3,
+      "yMm": 23.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "CV INV",
+        "CV ATT",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "color": "#1e1f22",
+      "travelMm": 8.0,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.8
+    },
+    {
+      "id": "ch2Level",
+      "label": "2 level",
+      "xMm": 49.2,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ch3Mode",
+      "label": "3 mode",
+      "xMm": 64.5,
+      "yMm": 23.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "CV INV",
+        "CV ATT",
+        "AUDIO"
+      ],
+      "default": "CV INV",
+      "color": "#1e1f22",
+      "travelMm": 8.0,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.8
+    },
+    {
+      "id": "ch3Level",
+      "label": "3 level",
+      "xMm": 79.1,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ch4Mode",
+      "label": "4 mode",
+      "xMm": 94.6,
+      "yMm": 23.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "CV INV",
+        "CV ATT",
+        "AUDIO"
+      ],
+      "default": "CV ATT",
+      "color": "#1e1f22",
+      "travelMm": 8.0,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3.0,
+      "diameterMm": 3.8
+    },
+    {
+      "id": "ch4Level",
+      "label": "4 level",
+      "xMm": 109.2,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.4,
+      "y": 3
+    },
+    {
+      "x": 160.6,
+      "y": 3
+    },
+    {
+      "x": 12.4,
+      "y": 36.65
+    },
+    {
+      "x": 160.6,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/1u-motion-mtr/",
+      "label": "Befaco product page: 34 HP, depth, current, functions, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Motion_MTR/mmm-manual-3u1u-pg1.pdf",
+      "label": "Manual (3U and 1U): three switch modes, 10 V normalling, outputs and the sum on Out 4"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U Motion MTR",
+    "Molten Motion Meter 1U"
+  ]
+}

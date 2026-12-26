@@ -1,0 +1,86 @@
+{
+  "id": "befaco/trs-1u",
+  "manufacturer": "Befaco",
+  "model": "TRS 1U",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Passive 1U Intellijel module that brings the case's rear quarter-inch jacks to the front: two stereo connectors split into tip and ring, usable as inputs or outputs, with selectable attenuation down to line level.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "ch1Tip",
+      "label": "1 TIP",
+      "xMm": 8.65,
+      "yMm": 13.5,
+      "direction": "both",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 7
+    },
+    {
+      "id": "ch1Ring",
+      "label": "1 RING",
+      "xMm": 8.65,
+      "yMm": 27.0,
+      "direction": "both",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "ch2Tip",
+      "label": "2 TIP",
+      "xMm": 21.6,
+      "yMm": 13.5,
+      "direction": "both",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 116
+    },
+    {
+      "id": "ch2Ring",
+      "label": "2 RING",
+      "xMm": 21.6,
+      "yMm": 27.0,
+      "direction": "both",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/1u-trs/",
+      "label": "Befaco product page: 6 HP, depth, passive, functions, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/TRS/TRS_User_Manual.pdf",
+      "label": "Befaco user manual: tip and ring jacks of two channels, reversible use, attenuators"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U TRS",
+    "TRS"
+  ]
+}
