@@ -1369,7 +1369,7 @@
         "yMm": 34,
         "direction": "out",
         "physicalType": "jack",
-        "signal": "clock / MIDI",
+        "signal": "MIDI",
         "diameterMm": 16.2,
         "socket": "din-ring",
         "color": "#1c1d1f"
@@ -1381,7 +1381,7 @@
         "yMm": 34,
         "direction": "out",
         "physicalType": "jack",
-        "signal": "clock / MIDI",
+        "signal": "MIDI",
         "diameterMm": 16.2,
         "socket": "din-ring",
         "color": "#1c1d1f"
