@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "crey-emporium/bib": {
+      "panel": "#14140f",
+      "ink": "#f6f6f2",
+      "yellow": "#f7f58e",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      30.5,
+      1.2
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      32.1,
+      1.2
+    ],
+    "cap": 0.5
+  },
+  "screwStyle": "hole",
+  "print": [
+    {
+      "ring": [
+        7.5,
+        2.96
+      ],
+      "r": 2.22,
+      "fill": "#fbf98c",
+      "color": "#fbf98c"
+    },
+    {
+      "ring": [
+        53.53,
+        2.96
+      ],
+      "r": 2.22,
+      "fill": "#fbf98c",
+      "color": "#fbf98c"
+    },
+    {
+      "ring": [
+        7.5,
+        36.89
+      ],
+      "r": 2.22,
+      "fill": "#fbf98c",
+      "color": "#fbf98c"
+    },
+    {
+      "ring": [
+        53.53,
+        36.89
+      ],
+      "r": 2.22,
+      "fill": "#fbf98c",
+      "color": "#fbf98c"
+    },
+    {
+      "ring": [
+        4.86,
+        14.79
+      ],
+      "r": 4.51,
+      "color": "#ffffff",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        4.86,
+        25.25
+      ],
+      "r": 4.51,
+      "color": "#ffffff",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        45.21,
+        26.81
+      ],
+      "r": 4.51,
+      "color": "#ffffff",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        55.98,
+        14.82
+      ],
+      "r": 4.55,
+      "fill": "#ffffff",
+      "color": "#ffffff"
+    },
+    {
+      "ring": [
+        55.98,
+        25.25
+      ],
+      "r": 4.55,
+      "fill": "#ffffff",
+      "color": "#ffffff"
+    },
+    {
+      "text": "L",
+      "at": [
+        7.31,
+        20.08
+      ],
+      "cap": 1.48,
+      "color": "$yellow"
+    },
+    {
+      "text": "R",
+      "at": [
+        7.31,
+        30.43
+      ],
+      "cap": 1.48,
+      "color": "$yellow"
+    },
+    {
+      "text": "X",
+      "at": [
+        47.9,
+        32.3
+      ],
+      "cap": 1.48,
+      "color": "$yellow"
+    },
+    {
+      "text": "L",
+      "at": [
+        58.51,
+        20.08
+      ],
+      "cap": 1.48,
+      "color": "$yellow"
+    },
+    {
+      "text": "R",
+      "at": [
+        58.71,
+        30.58
+      ],
+      "cap": 1.48,
+      "color": "$yellow"
+    },
+    {
+      "text": "Drive",
+      "at": [
+        18.19,
+        32.53
+      ],
+      "cap": 1.48,
+      "length": 4.35,
+      "weight": 400
+    },
+    {
+      "text": "Echo",
+      "at": [
+        26.79,
+        32.53
+      ],
+      "cap": 1.48,
+      "length": 4.35,
+      "weight": 400
+    },
+    {
+      "text": "Verb",
+      "at": [
+        35.5,
+        32.53
+      ],
+      "cap": 1.48,
+      "length": 3.89,
+      "weight": 400
+    },
+    {
+      "text": "Mix",
+      "at": [
+        44.05,
+        32.53
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "weight": 400
+    },
+    {
+      "text": "Bib",
+      "at": [
+        2.33,
+        3.0
+      ],
+      "cap": 2.49,
+      "length": 4.2,
+      "rotate": -90,
+      "weight": 400
+    }
+  ]
+}

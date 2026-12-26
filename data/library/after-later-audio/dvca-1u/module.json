@@ -1,0 +1,174 @@
+{
+  "id": "after-later-audio/dvca-1u",
+  "manufacturer": "After Later Audio",
+  "model": "DVCA 1U",
+  "aliases": ["DVCA", "Dual VCA 1U", "DVCA 1U (Intellijel format)", "Dual VCA (dVCA)", "Dual VCA DVCA 1U"],
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 22,
+  "description": "Two voltage controlled amplifiers in a 1U row, each with a gain knob and a response that turns from exponential to linear, based on Mutable Instruments Veils. The outputs are normalled so that it can also serve as a small mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 17,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809203244/https://afterlateraudio.com/products/dual-vca-dvca-1u-intellijel-format",
+    "label": "Maker product page (archived): 17 mA +12V, 17 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 78.8,
+      "yMm": 14.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 91.75,
+      "yMm": 14.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 104.6,
+      "yMm": 14.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 78.8,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 91.75,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 104.6,
+      "yMm": 24.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "xMm": 11,
+      "yMm": 19.4,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "xMm": 33.4,
+      "yMm": 19.4,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "response2",
+      "label": "Response 2",
+      "xMm": 51.15,
+      "yMm": 14,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "pip",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "response1",
+      "label": "Response 1",
+      "xMm": 51.15,
+      "yMm": 24.6,
+      "kind": "knob",
+      "diameterMm": 8,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "pip",
+      "markColor": "#f2f1ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809203244/https://afterlateraudio.com/products/dual-vca-dvca-1u-intellijel-format",
+      "label": "Maker product page (archived): 22 HP, 17 mA +12V / 17 mA -12V, functions and front picture"
+    },
+    {
+      "url": "https://schneidersladen.de/en/after-later-audio-dvca-1u-veils",
+      "label": "Dealer's figure (SchneidersLaden): 22 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 2.35
+    },
+    {
+      "x": 104.9,
+      "y": 2.5
+    },
+    {
+      "x": 7.35,
+      "y": 36.1
+    },
+    {
+      "x": 104.8,
+      "y": 36.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

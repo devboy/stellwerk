@@ -106,6 +106,7 @@ test('what a file brought goes out of the passport with Undo and back with Redo,
   await session.step('undo');
   assert.deepEqual(server.passport, []);
   await session.step('undo');
+  assert.equal(session.state().lastChange?.title, 'Took it', 'the step keeps its name over a reload');
   await session.load();
   await session.step('redo');
   await session.step('redo');

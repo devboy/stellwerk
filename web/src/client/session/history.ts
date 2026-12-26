@@ -14,20 +14,25 @@ let serial = 0;
 export function createSessionHistory(rack: string | undefined, store: SessionStore, histories: Histories) {
   /** Kept beside the state that undo or redo goes to. */
   const about = new WeakMap<Project, About>();
-  /** What of it has to outlive a reload. */
-  const arrivedAt = ({ past, future }: History) =>
+  /** One thing known of the steps, as far as it has to outlive a reload. */
+  const known = <Field extends 'title' | 'arrived'>(field: Field, { past, future }: History) =>
     new Map(
       [...past, ...future].flatMap(state => {
-        const arrived = about.get(state)?.arrived;
-        return arrived ? [[state, arrived] as const] : [];
+        const value = about.get(state)?.[field];
+        return value ? [[state, value] as const] : [];
       }),
     );
   const show = ({ past, future }: History) => store.set({ past, future, lastChange: null });
   /** Takes over the history that goes with the project just saved. */
   const record = (history: History, saved: Project) => {
     show(history);
-    const arrived = arrivedAt(history);
-    void histories.keep(rack, { etag: store.state().snapshot!.revision, project: saved, ...history, arrived });
+    void histories.keep(rack, {
+      etag: store.state().snapshot!.revision,
+      project: saved,
+      ...history,
+      titles: known('title', history),
+      arrived: known('arrived', history),
+    });
   };
   const tell = (how: LastChange['how'], before: Project, after: Project, known: About = {}) => {
     about.set(how === 'undone' ? after : before, known);
@@ -36,7 +41,8 @@ export function createSessionHistory(rack: string | undefined, store: SessionSto
   return {
     show,
     /** Takes over a history as it was kept. */
-    restore(kept: History & Partial<Pick<KeptHistory, 'arrived'>>) {
+    restore(kept: History & Partial<Pick<KeptHistory, 'titles' | 'arrived'>>) {
+      for (const [state, title] of kept.titles ?? []) about.set(state, { ...about.get(state), title });
       for (const [state, arrived] of kept.arrived ?? []) about.set(state, { ...about.get(state), arrived });
       show(kept);
     },

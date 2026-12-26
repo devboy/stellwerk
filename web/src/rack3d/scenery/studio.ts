@@ -3,6 +3,7 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import { buildDesk } from './desk.ts';
 import { buildFixtures } from './fixtures.ts';
 import { buildPlants } from './plants.ts';
+import { buildPoster } from './poster.ts';
 import { buildRoom } from './room.ts';
 import { buildRug } from './rug.ts';
 import { buildSpeakers } from './speakers.ts';
@@ -15,6 +16,8 @@ export type Studio = {
   /** Moves everything to where the layout puts it now. */
   arrange(layout: WorkspaceLayout): void;
   prepareCapture(active: boolean): void;
+  /** Fits what hangs on the walls to the shape of the picture. Returns whether anything moved. */
+  shape(aspect: number): boolean;
   /** Leaves it out of the picture where it is too dark to be seen. Its lamps and its shadows stay as they are. */
   inPicture(seen: boolean): void;
   dispose(): void;
@@ -25,7 +28,7 @@ const SEEN = 0,
   UNSEEN = 1;
 
 /** What stands close enough to the walls to be lit by their lamps. */
-const AT_THE_WALLS = ['studio-room', 'studio-rug', 'studio-plants', 'studio-fixtures'];
+const AT_THE_WALLS = ['studio-room', 'studio-rug', 'studio-plants', 'studio-fixtures', 'studio-poster'];
 
 /** The whole set around the rack, piece by piece. It is decoration only: nothing here sits on the picking layer. */
 export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Generator<void, Studio> {
@@ -41,6 +44,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     add(build(layout, assets));
     yield;
   }
+  const poster = add(buildPoster(layout, assets));
   const fixtures = add(buildFixtures(layout));
   const lightWalls = () => {
     for (const item of pieces) if (AT_THE_WALLS.includes(item.object.name)) litAtTheWalls(item.object);
@@ -55,6 +59,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       object.userData.layer = undefined;
     },
     prepareCapture: fixtures.prepareCapture,
+    shape: poster.shape,
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;

@@ -1,0 +1,86 @@
+{
+  "id": "xodes/ahh",
+  "manufacturer": "XODES",
+  "model": "AHH",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "description": "Analogue hi-hat voice after the TR-808, with separate closed and open triggers, one output and a decay knob.",
+  "does": [
+    "drum"
+  ],
+  "ports": [
+    {
+      "id": "ch",
+      "label": "CH",
+      "xMm": 8.2,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 137,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.1,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "oh",
+      "label": "OH",
+      "xMm": 8.2,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 150,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 22.2,
+      "yMm": 27.1,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/axx-acid-drums-tr808-inspired-analog-1u-eurorack",
+      "label": "Maker product page: 6 HP, Intellijel 1U panel, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 17.7,
+      "y": 2.85
+    },
+    {
+      "x": 12.5,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

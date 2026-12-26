@@ -1,0 +1,73 @@
+{
+  "id": "mosaic/led",
+  "manufacturer": "Mosaic",
+  "model": "LED",
+  "aliases": ["LED (Black Panel)"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 39.65,
+  "depthMm": 23,
+  "description": "One jack and one light that shows the voltage at it, green when positive and red when negative. For testing cables and signals or watching a clock. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/LED-3c36.pdf",
+    "label": "Maker manual and product page: +12V = 21mA, -12V = 26mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 10.1,
+      "yMm": 26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 19
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/led",
+      "label": "Maker product page: 4 HP, 1U, 23 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/LED-3c36.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

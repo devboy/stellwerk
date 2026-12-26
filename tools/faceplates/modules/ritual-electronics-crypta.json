@@ -1,0 +1,211 @@
+{
+  "variants": {
+    "ritual-electronics/crypta": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "white": "#e9ebec",
+      "finish": "satin"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        38.29,
+        1.38,
+        14.19,
+        3.56
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Crypta",
+      "at": [
+        45.38,
+        3.16
+      ],
+      "cap": 2.1,
+      "length": 8.3,
+      "color": "$gold",
+      "weight": 600
+    },
+    {
+      "box": [
+        1.96,
+        5.94,
+        9.4,
+        3.5
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In",
+      "at": [
+        6.66,
+        7.69
+      ],
+      "cap": 1.7,
+      "length": 1.8,
+      "color": "$gold",
+      "weight": 600
+    },
+    {
+      "text": "Out",
+      "at": [
+        6.66,
+        31.88
+      ],
+      "cap": 1.7,
+      "length": 4.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$gold",
+        "shape": "box",
+        "width": 9.4,
+        "height": 3.5,
+        "radius": 0.2
+      },
+      "weight": 600
+    },
+    {
+      "box": [
+        14.46,
+        30.13,
+        9.4,
+        3.5
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Time",
+      "at": [
+        19.16,
+        31.88
+      ],
+      "cap": 1.7,
+      "length": 4.9,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "Poubelle",
+      "at": [
+        19.16,
+        7.69
+      ],
+      "cap": 1.8,
+      "length": 9.2,
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          21.35,
+          22.19
+        ],
+        [
+          22.41,
+          20.31
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          23.1,
+          19.94
+        ],
+        [
+          27.85,
+          19.94
+        ]
+      ],
+      "dash": "dashed",
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          34.79,
+          19.94
+        ],
+        [
+          35.48,
+          19.94
+        ]
+      ],
+      "color": "$gold"
+    },
+    {
+      "text": "Time",
+      "at": [
+        47.23,
+        34.19
+      ],
+      "cap": 1.8,
+      "length": 5.6
+    },
+    {
+      "text": "Feedback",
+      "at": [
+        66.85,
+        29.06
+      ],
+      "cap": 1.8,
+      "length": 11
+    },
+    {
+      "text": "Blend",
+      "at": [
+        83.35,
+        29.06
+      ],
+      "cap": 1.8,
+      "length": 6.4
+    },
+    {
+      "text": "Ritual Electronics",
+      "at": [
+        45.41,
+        37.5
+      ],
+      "cap": 1.9,
+      "length": 21.6
+    }
+  ]
+}

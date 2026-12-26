@@ -14,6 +14,9 @@ export function rackSummary(project: Project): string {
   return `${counted(project.case.placements.length, 'module')} in ${counted(project.case.rows.length, 'row')}, ${counted(project.patch.connections.length, 'cable')}. Enter selects the first module, the arrow keys go on from there, J goes through its jacks, Escape leaves.`;
 }
 
+/** As a sentence of its own: a reason comes with its full stop, a few words come without. */
+const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+
 /**
  * What is in the hand and where it would land, or else what is selected, in a sentence. `project` is the rack as it is
  * shown, with the modules of the hand in it.
@@ -31,7 +34,7 @@ export function spokenState(
   }
   if (hand.kind === 'modules') {
     const { title, detail } = describeDrop(project, hand.modules, hand.drop);
-    return `In hand: ${title}.${detail ? ` ${detail}.` : ''}`;
+    return ['In hand:', sentence(title), detail && sentence(detail)].filter(Boolean).join(' ');
   }
   if (selection.kind === 'cables') {
     if (selection.ids.length > 1) return `${selection.ids.length} cables selected.`;

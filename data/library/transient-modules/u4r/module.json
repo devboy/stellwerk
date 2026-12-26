@@ -1,0 +1,116 @@
+{
+  "id": "transient-modules/u4r",
+  "manufacturer": "Transient Modules",
+  "model": "u4R",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 31,
+  "description": "Random stepped voltage source with two trigger inputs, each drawing two new values on every rising edge. One trigger can drive all four outputs, unipolar or bipolar per pair.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://transientmodules.com/1u-modules",
+    "label": "Maker 1U page: +12 V 60 mA, -12 V 40 mA"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG1",
+      "xMm": 6.55,
+      "yMm": 13.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG2",
+      "xMm": 6.55,
+      "yMm": 25.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "rnd1",
+      "label": "RND1",
+      "xMm": 25,
+      "yMm": 13.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 78
+    },
+    {
+      "id": "rnd2",
+      "label": "RND2",
+      "xMm": 43.45,
+      "yMm": 13.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 67
+    },
+    {
+      "id": "rnd3",
+      "label": "RND3",
+      "xMm": 25,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "rnd4",
+      "label": "RND4",
+      "xMm": 43.45,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://transientmodules.com/1u-modules",
+      "label": "Maker 1U page: 10 HP, Intellijel 1U size, 31 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 42.8,
+      "y": 2.85
+    },
+    {
+      "x": 7.4,
+      "y": 36.75
+    },
+    {
+      "x": 42.8,
+      "y": 36.75
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

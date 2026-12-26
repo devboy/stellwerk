@@ -1,0 +1,115 @@
+{
+  "id": "plum-audio/ex6-cv-expander",
+  "manufacturer": "Plum Audio",
+  "model": "ex6 CV Expander",
+  "aliases": [
+    "ex6",
+    "ex6 - CV Expander",
+    "ex6 - Silver",
+    "Apex CV"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Four CV inputs for the expander header of Plum Audio's Apex or 1uT_u, to put their parameters under voltage control. It serves one host module at a time.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/ex6-cv-expander",
+    "label": "Maker product page: 6 HP Intellijel 1U, 20 mm deep, +12 V 10 mA, -12 V 10 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 8.1,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 22.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 8.1,
+      "yMm": 26.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 22.8,
+      "yMm": 26.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 95
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/ex6-cv-expander",
+      "label": "Maker product page: 6 HP Intellijel 1U, 20 mm deep, +12 V 10 mA, -12 V 10 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.8,
+      "y": 2.9
+    },
+    {
+      "x": 25.7,
+      "y": 2.9
+    },
+    {
+      "x": 4.8,
+      "y": 36.9
+    },
+    {
+      "x": 25.7,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "winterbloom/hydrogen",
+  "manufacturer": "Winterbloom",
+  "model": "Hydrogen",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Two buffered multiples of one input to four outputs for pitch and other voltages as well as audio, with lamps that show the signals. The second input follows the first when unpatched, giving one to eight. The maker builds it for both 1U formats.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://winterbloom.com/shop/hydrogen/",
+    "label": "Maker product page: +20 mA, -20 mA"
+  },
+  "ports": [
+    {
+      "id": "aIn",
+      "label": "A In",
+      "xMm": 7.3,
+      "yMm": 13.15,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "aOut1",
+      "label": "A Out 1",
+      "xMm": 27.2,
+      "yMm": 13.15,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "aOut2",
+      "label": "A Out 2",
+      "xMm": 38.9,
+      "yMm": 13.15,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 49
+    },
+    {
+      "id": "aOut3",
+      "label": "A Out 3",
+      "xMm": 51.5,
+      "yMm": 13.15,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 57
+    },
+    {
+      "id": "aOut4",
+      "label": "A Out 4",
+      "xMm": 63.3,
+      "yMm": 13.15,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "bIn",
+      "label": "B In",
+      "xMm": 7.3,
+      "yMm": 26.5,
+      "direction": "in",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "bOut1",
+      "label": "B Out 1",
+      "xMm": 27.2,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "bOut2",
+      "label": "B Out 2",
+      "xMm": 38.9,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "bOut3",
+      "label": "B Out 3",
+      "xMm": 51.5,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "bOut4",
+      "label": "B Out 4",
+      "xMm": 63.3,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 8.7,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 5
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://winterbloom.com/shop/hydrogen/",
+      "label": "Maker product page: 14 HP, Intellijel and Pulp Logic 1U, 25 mm deep, current, front picture"
+    },
+    {
+      "url": "https://hydrogen.wntr.dev/",
+      "label": "Maker manual: inputs, outputs, normalling, LEDs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 63.28,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 63.28,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

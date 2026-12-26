@@ -14,6 +14,7 @@ import {
   makersFacts,
   makersWord,
   otherCase,
+  startingCase,
   recase,
   sizedCase,
   sizeOf,
@@ -293,4 +294,10 @@ test('a 1U row added and taken away again leaves a case its owner’s name and f
   const unnamed = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
   assert.equal(unnamed.name, OWN_CASE);
   assert.equal(caseWithoutRow(unnamed, uprightRows(unnamed)[0]!.id).name, LAKE_BUILT.name);
+});
+
+test('a new rack of another kind starts as its maker builds it, one of the same kind as the open one is', () => {
+  const open = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
+  assert.ok(!startingCase(open, SKIFF_CASE).rows.some(row => row.format));
+  assert.equal(startingCase(open, LAKE_CASE), open);
 });
