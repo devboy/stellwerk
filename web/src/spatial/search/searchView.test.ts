@@ -39,6 +39,7 @@ function createView() {
     surfaces: createSurfaceLibrary(),
     faceplates: {
       isReadable: () => true,
+      awaits: () => false,
       material: () => null,
       colors: () => null,
       outline: () => null,

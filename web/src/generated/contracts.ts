@@ -439,6 +439,7 @@ export type PictureAddress = {
   full: string;
   display: string;
   bare?: PictureAddress;
+  tone?: string;
 };
 export type CSVConflict = {
   moduleId: string;

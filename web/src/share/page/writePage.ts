@@ -4,11 +4,11 @@ import fontLicense from '../../design/fonts/OFL.txt?raw';
 import { backend } from '../../backend/index.ts';
 import type { Definition, PageRequest, Project } from '../../generated/contracts.ts';
 import { panelAssetURL } from '../../client/assets.ts';
-import { versioned } from '../../backend/versioned.ts';
 import script from './files/page.js?raw';
 import style from './files/page.css?raw';
 import { privateParts } from './privateParts.ts';
 import { publicPatch, type PublicChoice } from './publicPatch.ts';
+import { pageRenderer } from './renderer.ts';
 import { SharePage } from './SharePage.tsx';
 import type { PageCamera, PageFile, PageProgress } from './shootPage.ts';
 
@@ -24,7 +24,7 @@ const text = (content: string, type: string) => new Blob([content], { type: `${t
 /** A faceplate as a new, smaller picture: nothing of the original file but what can be seen gets out. */
 async function faceplate(definition: Definition): Promise<Blob> {
   const image = new Image();
-  image.src = versioned(panelAssetURL(definition)!);
+  image.src = panelAssetURL(definition)!;
   await image.decode();
   const canvas = document.createElement('canvas'),
     scale = Math.min(1, FACEPLATE_HEIGHT / image.naturalHeight);
@@ -41,7 +41,7 @@ async function faceplate(definition: Definition): Promise<Blob> {
 
 async function pageText(order: PageOrder, project: Project, turn: number) {
   const { patch, faceplates } = publicPatch(project, order);
-  const { renderToStaticMarkup } = await import('react-dom/server.browser');
+  const { renderToStaticMarkup } = await pageRenderer();
   return {
     html: `<!doctype html>\n${renderToStaticMarkup(SharePage({ patch, media: { film: order.film, turn }, address: order.address }))}\n`,
     faceplates,

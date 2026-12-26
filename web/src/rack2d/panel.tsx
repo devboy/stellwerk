@@ -38,6 +38,9 @@ type Props = {
   activate: Activate;
 };
 
+/** How long a photograph may take before the parts are drawn in its place. */
+const LATE_MS = 300;
+
 /** Dark enough for the schematic's light glyphs, but still recognisable as black, silver or white. */
 function panelColour({ finish = '', standIn }: Definition) {
   if (standIn) return BLANK_PANEL.fill;
@@ -84,18 +87,26 @@ function RackPanelImpl({
 }: Props) {
   const { photoHref, faceplateOpacity, labelFontMm } = look;
   const wantsPhoto = !!photoHref && faceplateOpacity > 0;
-  const [photo, setPhoto] = useState<'loading' | 'shown' | 'failed'>('loading');
+  const [arrived, setArrived] = useState(false),
+    [late, setLate] = useState(false);
   useEffect(() => {
-    if (!wantsPhoto) setPhoto('loading');
+    if (!wantsPhoto) setArrived(false);
   }, [wantsPhoto]);
+  // A photograph that is there at once replaces nothing; only one that takes a while is stood in for.
+  useEffect(() => {
+    if (arrived) return;
+    const timer = setTimeout(() => setLate(true), LATE_MS);
+    return () => clearTimeout(timer);
+  }, [arrived]);
   const outlines = outlinesOf(definition);
   const { rings, controls } = useMemo(() => inDrawOrder(definition), [definition]);
   const { width, height } = moduleSize(definition),
     clipId = `rack-panel-${instance.id.replace(/[^\w-]/g, '-')}`;
-  const blended = photo === 'shown' && isMappedPanelAsset(definition) && faceplateOpacity < 1;
-  const drawing = photo === 'shown' && !blended && isPanelDrawing(definition),
+  const blended = arrived && isMappedPanelAsset(definition) && faceplateOpacity < 1;
+  const drawing = arrived && !blended && isPanelDrawing(definition),
     plain = !panelAssetURL(definition);
-  const glyphs = !wantsPhoto || photo === 'failed' || blended || drawing;
+  // Until the photograph is there, the parts are drawn on the panel's own colour.
+  const glyphs = !wantsPhoto || (!arrived && late) || blended || drawing;
   const focusedSite = focusedControlId ? resolveControlPhysicalSite(definition.controls, focusedControlId) : null;
   const first = definition.ports[0] ?? controls[0],
     turned = instance.rotationDeg === 180;
@@ -185,12 +196,11 @@ function RackPanelImpl({
           opacity={faceplateOpacity}
           clipPath={`url(#${clipId})`}
           transform={turned ? `rotate(180 ${width / 2} ${height / 2})` : undefined}
-          onLoad={() => setPhoto('shown')}
-          onError={() => setPhoto('failed')}
+          onLoad={() => setArrived(true)}
         />
       )}
       {/* The picture shows each control as it once stood. One that is noted is shown over it, where it stands now. */}
-      {!glyphs && (
+      {arrived && !glyphs && (
         <g pointerEvents="none">
           {controls.map(control => {
             const outline = outlines.controls.get(control.id);

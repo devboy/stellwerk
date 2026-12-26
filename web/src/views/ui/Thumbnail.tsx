@@ -1,13 +1,15 @@
 import type { Definition } from '../../generated/contracts';
 import { panelImageURL } from '../../client/assetURL';
 import { HP_MM } from '../../generated/contracts.ts';
+import { useAskingAgain } from '../useAskingAgain.ts';
 import './ui.css';
 
 /** The module's faceplate. Its jacks and controls are drawn underneath, for modules without a picture and until it has loaded. */
 export function Thumbnail({ definition, turned = false }: { definition: Definition; turned?: boolean }) {
   const url = panelImageURL(definition, 1),
     width = definition.hp * HP_MM,
-    height = definition.panelHeightMm;
+    height = definition.panelHeightMm,
+    again = useAskingAgain();
   return (
     <span
       className="thumbnail"
@@ -22,7 +24,7 @@ export function Thumbnail({ definition, turned = false }: { definition: Definiti
           <circle key={id} cx={xMm} cy={yMm} r="3" />
         ))}
       </svg>
-      {url && <img src={url} alt="" loading="lazy" />}
+      {url && <img key={again.attempt} src={url} alt="" loading="lazy" onError={again.failed} />}
     </span>
   );
 }

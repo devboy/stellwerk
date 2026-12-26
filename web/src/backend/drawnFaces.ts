@@ -1,4 +1,5 @@
 import type { Definition, PictureAddress } from '../generated/contracts.ts';
+import { untilAnswered } from './retrying.ts';
 
 /**
  * The faces the build drew from the library. Their index names them by module, or by
@@ -7,22 +8,25 @@ import type { Definition, PictureAddress } from '../generated/contracts.ts';
 export function drawnFaces(base: string) {
   let index: Record<string, PictureAddress> = {};
   let loading: Promise<void> | undefined;
-  const at = (address: PictureAddress): PictureAddress => ({
-    full: `${base}faces/${address.full}`,
-    display: `${base}faces/${address.display}`,
-    ...(address.bare ? { bare: at(address.bare) } : {}),
+  const at = ({ full, display, bare, tone }: PictureAddress): PictureAddress => ({
+    full: `${base}faces/${full}`,
+    display: `${base}faces/${display}`,
+    ...(bare ? { bare: at(bare) } : {}),
+    ...(tone ? { tone } : {}),
   });
+  /** The index keeps its name from build to build, so the server is asked each time whether it changed. */
+  const read = async (fetcher: typeof fetch) => {
+    const response = await fetcher(`${base}faces/index.json`, { cache: 'no-cache' });
+    // A server that is busy or broken is asked again; one that says no has none.
+    if (response.status === 429 || response.status >= 500) throw new Error(`faces/index.json: ${response.status}`);
+    return response.ok ? ((await response.json()) as typeof index) : {};
+  };
   return {
     /** Settles once the index is here; a build without drawn faces has none. */
     ready: (fetcher: typeof fetch) =>
-      (loading ??= fetcher(`${base}faces/index.json`)
-        .then(async response => {
-          if (response.ok) index = (await response.json()) as typeof index;
-        })
-        .catch(error => {
-          loading = undefined;
-          console.warn(error);
-        })),
+      (loading ??= untilAnswered(() => read(fetcher), { onTrouble: console.warn }).then(found => {
+        index = found;
+      })),
     of({ id, defaultVariant }: Definition): PictureAddress | undefined {
       const found = defaultVariant ? (index[`${id}/${defaultVariant}`] ?? index[id]) : index[id];
       return found && at(found);
