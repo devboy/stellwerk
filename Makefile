@@ -1,4 +1,4 @@
-.PHONY: check check-content check-go check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
+.PHONY: wall check check-content check-go check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the demonstration rack
@@ -40,12 +40,17 @@ format: web/node_modules
 	$(PRETTIER) --write
 	go run ./cmd/earlierforms
 
-build: web/node_modules
+# The pictures of others on the studio wall live on a branch of their own, so that taking one down takes it out of the
+# repository; without that branch there are none.
+wall:
+	node tools/wall/fetch.mjs web/public/studio/wall
+
+build: web/node_modules wall
 	npm --prefix web run build
 	node tools/faceplates/build.mjs web/dist/faces --gear data/gear data/library
 	go build -o build/stellwerk ./cmd/stellwerk
 
-site: web/node_modules
+site: web/node_modules wall
 	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
