@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Button, Keys, TextField } from '../design';
 import type { DeskCableView } from '../views/desk.ts';
 import { useSavedText } from '../views/useSavedText.ts';
@@ -30,11 +29,13 @@ type Props = {
   onNote(note: string): Promise<boolean>;
   onUnplug(side: 'from' | 'to'): void;
   onRemove(): void;
+  /** The note is being written. */
+  writing: boolean;
+  onWriting(writing: boolean): void;
 };
 
 /** What a cable between things is, beside it: its ends, its plugs, colour and note. */
-export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRemove }: Props) {
-  const [writing, setWriting] = useState(false);
+export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRemove, writing, onWriting }: Props) {
   const note = useSavedText(cable.annotation ?? '', onNote);
   return (
     <div
@@ -63,12 +64,12 @@ export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRe
           {...note}
           onBlur={() => {
             note.onBlur();
-            setWriting(false);
+            onWriting(false);
           }}
         />
       ) : (
         <div className="cable-menu__row cable-menu__foot">
-          <button type="button" className="cable-menu__note" onClick={() => setWriting(true)}>
+          <button type="button" className="cable-menu__note" onClick={() => onWriting(true)}>
             {cable.annotation || (
               <>
                 Note <Keys names={['N']} />

@@ -81,6 +81,8 @@ export function useDesk({
 
   const { select, selection } = selected;
   const [chosen, setChosen] = useState<Chosen>(null);
+  /** The desk cable whose note is being written. */
+  const [noting, setNoting] = useState<string | null>(null);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
   const state = useDeskState(desk, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
@@ -96,6 +98,8 @@ export function useDesk({
     changeBoth,
     changeRack: (work, title) => changeRack(work, undefined, { title }),
     notify: say,
+    // As in the rack, the cable just plugged in is the one that is chosen.
+    onPlugged: id => choose({ on: 'cable', cable: id }),
   });
   const deviceAt = (id: string) => {
     const thing = things.find(item => item.id === id),
@@ -122,10 +126,13 @@ export function useDesk({
     setChosen(next);
   };
 
-  const chosenThing = chosen && 'thing' in chosen ? standing.find(item => item.thing.id === chosen.thing) : undefined;
+  const chosenDevice = chosen && 'thing' in chosen ? chosen.thing : null,
+    chosenThing = standing.find(item => item.thing.id === chosenDevice);
   const chosenCable = chosen?.on === 'cable' ? cables?.find(({ id }) => id === chosen.cable) : undefined;
   const chosenEnd: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null;
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
+  /** A cable can be taken to another thing by keys as well. */
+  const roams = !thingHand.now && hand.hand.kind !== 'modules' && !lookOnly;
 
   const take = (thing: string, grip: Point | null) => {
     if (hand.hand.kind !== 'empty') return;
@@ -304,25 +311,28 @@ export function useDesk({
   const quiet = empty && !chosen && selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
 
   const openChoice = () => openSheet(DESK_CHOICE);
-  const order = standing.map(item => item.thing.id);
+  /** What the keys go through: all that stands on the desk, and the speakers. */
+  const order = [...standing.map(item => item.thing.id), SPEAKERS];
+  const chosenJacks = chosenDevice && roams ? jacksOf(chosenDevice) : [];
   const doings: DeskDoings = {
     empty: empty && !lookOnly,
     shown,
     choose: { open: openChoice, gear: [...gear.values()], put: putGear },
+    roams,
     thing:
-      empty && chosenThing?.thing.gear
+      roams && chosenThing?.thing.gear
         ? {
             name: chosenThing.name,
             take: () => take(chosenThing.thing.id, null),
             takeAway: () => takeAway(chosenThing.thing.id),
-            nextJack() {
-              const jacks = jacksOf(chosenThing.thing.id),
-                at = jacks.findIndex(({ id }) => id === (chosen?.on === 'jack' ? chosen.id : null));
-              const next = jacks[(at + 1) % jacks.length];
-              if (next) choose({ on: 'jack', thing: chosenThing.thing.id, id: next.id });
-            },
           }
         : null,
+    nextJack: chosenJacks.length
+      ? () => {
+          const at = chosenJacks.findIndex(({ id }) => id === (chosen?.on === 'jack' ? chosen.id : null));
+          choose({ on: 'jack', thing: chosenDevice!, id: chosenJacks[(at + 1) % chosenJacks.length]!.id });
+        }
+      : null,
     inHand: thingHand.now
       ? {
           nudge: thingHand.nudge,
@@ -345,6 +355,7 @@ export function useDesk({
             ? () => removeCable(chosenCable.id)
             : null,
       color: empty && chosenCable ? color => void styleCable(chosenCable.id, { color }) : null,
+      note: empty && chosenCable ? () => setNoting(chosenCable.id) : null,
     },
     control:
       empty && controlOf
@@ -357,9 +368,9 @@ export function useDesk({
           }
         : null,
     nextThing:
-      empty && shown
+      roams && shown
         ? () => {
-            const next = order[(order.indexOf(chosenThing?.thing.id ?? atHand) + 1) % order.length]!;
+            const next = order[(order.indexOf(chosenDevice ?? atHand) + 1) % order.length]!;
             choose(next === atHand ? null : { on: 'thing', thing: next });
           }
         : null,
@@ -384,6 +395,8 @@ export function useDesk({
           onNote={annotation => styleCable(chosenCable.id, { annotation })}
           onUnplug={side => cable.pull(chosenCable, side)}
           onRemove={() => removeCable(chosenCable.id)}
+          writing={noting === chosenCable.id}
+          onWriting={writing => setNoting(writing ? chosenCable.id : null)}
         />
       ) : chosen?.on === 'thing' && chosenThing ? (
         <ThingMenu
@@ -444,7 +457,11 @@ export function useDesk({
       id: item.id,
       color: item.color ?? PALETTE[0]!,
       title: `${name(item.from)} → ${name(item.to)}`,
-      detail: [item.loose.from || item.loose.to ? 'Loose' : '', item.plugs ?? '', item.annotation ?? '']
+      detail: [
+        ...(['from', 'to'] as const).map(side => (item.loose[side] ? `Loose: was ${name(item[side])}` : '')),
+        item.plugs ?? '',
+        item.annotation ?? '',
+      ]
         .filter(Boolean)
         .join(' · '),
       choose() {

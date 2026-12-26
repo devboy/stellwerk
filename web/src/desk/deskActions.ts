@@ -5,11 +5,15 @@ import { PALETTE } from '../model/commands.ts';
 export type DeskDoings = {
   /** The hand holds nothing: no thing, no module, no cable. */
   empty: boolean;
+  /** Things and their jacks can be gone to by keys: with nothing in the hand, or a cable. */
+  roams: boolean;
   /** Set once there is more than the rack. */
   shown: boolean;
   choose: { open(): void; gear: readonly { id: string; model: string; description: string }[]; put(id: string): void };
   /** The chosen thing, unless it is the rack. */
-  thing: { name: string; take(): void; takeAway(): void; nextJack(): void } | null;
+  thing: { name: string; take(): void; takeAway(): void } | null;
+  /** To the next jack of the chosen device or of the speakers. */
+  nextJack: (() => void) | null;
   inHand: {
     nudge(x: number, z: number): void;
     turn(steps: number): void;
@@ -22,6 +26,7 @@ export type DeskDoings = {
     /** The chosen cable of the desk, or the one that is out. */
     remove: (() => void) | null;
     color: ((color: string) => void) | null;
+    note: (() => void) | null;
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
   nextThing: (() => void) | null;
@@ -152,6 +157,14 @@ export function deskActions(d: DeskDoings): Action[] {
         run: () => color(item),
       })),
     );
+  if (cable.note)
+    actions.push({
+      id: 'desk.cable.note',
+      title: 'Write a note on the cable',
+      group: 'Cables',
+      keys: ['n'],
+      run: cable.note,
+    });
   if (control) {
     actions.push(
       {
@@ -204,15 +217,16 @@ export function deskActions(d: DeskDoings): Action[] {
         run: thing.takeAway,
         hint: { label: 'Take off', rank: 4 },
       },
-      {
-        id: 'desk.thing.jack',
-        title: 'Next jack of the device',
-        group: 'Look around',
-        keys: ['j'],
-        repeats: true,
-        run: thing.nextJack,
-      },
     );
+  if (d.nextJack)
+    actions.push({
+      id: 'desk.thing.jack',
+      title: 'Next jack of the device',
+      group: 'Look around',
+      keys: ['j'],
+      repeats: true,
+      run: d.nextJack,
+    });
   if (d.nextThing)
     actions.push({
       id: 'desk.next',
