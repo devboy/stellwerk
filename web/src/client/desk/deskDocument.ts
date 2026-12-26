@@ -3,14 +3,8 @@
  * that each save answered with. It knows no view.
  */
 import { BackendError } from '../../backend/errors.ts';
-import {
-  DESK_FORMAT,
-  type ChangedDesk,
-  type Desk,
-  type DeskChange,
-  type DeskList,
-  type DeskOp,
-} from '../../generated/contracts.ts';
+import { type ChangedDesk, type Desk, type DeskChange, type DeskList, type DeskOp } from '../../generated/contracts.ts';
+import { emptyDesk } from '../../model/desk/arrival.ts';
 import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';
@@ -41,7 +35,7 @@ const ELSEWHERE = 'The desk was changed elsewhere. Your change was not made.';
 
 export function createDeskDocument(id: string, store: DeskStore, histories: DeskHistories, page: Page) {
   let state: DeskDocumentState = {
-    desk: { format: DESK_FORMAT, id, things: [], cables: [] },
+    desk: emptyDesk(id),
     revision: '',
     busy: false,
     lastChange: null,
@@ -67,7 +61,7 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     history = kept?.etag === (found?.revision ?? '') ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
     loaded = true;
     set({
-      desk: found?.desk ?? { format: DESK_FORMAT, id, things: [], cables: [] },
+      desk: found?.desk ?? emptyDesk(id),
       revision: found?.revision ?? '',
       lastChange: null,
     });

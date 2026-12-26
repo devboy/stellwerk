@@ -1,5 +1,5 @@
 import { backend } from '../../backend';
-import { takeOver as stepsOfDesk } from '../../model/desk/takeOver';
+import { asHere, deskOps, emptyDesk } from '../../model/desk/arrival';
 import type { Project, RackVersion } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
@@ -174,11 +174,15 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         }
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
+        const own = `on-${first}`.slice(0, 64);
         await backend().changeDesk({
           id: crypto.randomUUID(),
-          desk: `on-${first}`.slice(0, 64),
+          desk: own,
           base: '',
-          ops: stepsOfDesk(desk, here),
+          ops: deskOps(
+            emptyDesk(own),
+            asHere(desk, null, own, member => here.get(member)!),
+          ),
         });
         if (!(await show(others.find(({ id }) => id === first)!))) return false;
         say('The desk is yours now');
