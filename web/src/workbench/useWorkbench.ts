@@ -90,6 +90,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     notify,
     change: editing.change,
     changeDesk: editing.changeDesk,
+    canChange,
   });
   // What is only looked at takes the place of one's own desk.
   const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
@@ -136,7 +137,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         project: saved,
         change,
         canChange,
-        modulesLocked: !!locked,
+        modulesLocked: !!refuseLocked,
         history: { past: store.past, future: store.future },
         shown,
         reshape: showing.reshape,
@@ -161,6 +162,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
+        desk: store.desk?.revision ? store.desk.desk : null,
+        changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
         openDocument(next) {
           hand.putBack();
           select(NOTHING);

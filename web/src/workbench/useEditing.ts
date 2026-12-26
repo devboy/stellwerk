@@ -29,12 +29,23 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
         commit: store.commit,
         changeDesk: store.changeDesk,
         changeBoth: store.changeBoth,
+        changeTogether: store.changeTogether,
         upcoming: store.upcoming,
         undo: store.undo,
         redo: store.redo,
         open: store.open,
       }),
-      [document, store.commit, store.changeDesk, store.changeBoth, store.upcoming, store.undo, store.redo, store.open],
+      [
+        document,
+        store.commit,
+        store.changeDesk,
+        store.changeBoth,
+        store.changeTogether,
+        store.upcoming,
+        store.undo,
+        store.redo,
+        store.open,
+      ],
     ),
     busy,
   );
@@ -55,10 +66,14 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       });
   };
   const refuseLocked = () => notify({ text: locked!.text, action: locked!.action });
-  const allows = (before: Project | undefined, after: Project | undefined) =>
-    !locked || !before || !after || before === after || locked.allows(before, after);
+  const allows = (rack: string, before: Project | undefined, after: Project | undefined) =>
+    locked?.rack !== rack || !before || !after || before === after || locked.allows(before, after);
+  const here = document?.rack ?? RACK_ID;
 
-  type Operations = Pick<typeof store, 'commit' | 'changeDesk' | 'changeBoth' | 'upcoming' | 'undo' | 'redo'>;
+  type Operations = Pick<
+    typeof store,
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
+  >;
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;
@@ -80,7 +95,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       commit(
         current => {
           const next = work(current);
-          if (allows(current, next)) return next;
+          if (allows(here, current, next)) return next;
           refuseLocked();
           return current;
         },
@@ -89,12 +104,11 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       ),
     );
   };
-  /** The lock holds the modules of the rack; what the next step would change says whether it may be taken. */
+  /** The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. */
   const step = (how: 'undo' | 'redo') => {
     if (!canChange || opens.current !== null) return refuse();
     void inThisProject(async operations => {
-      const here = document?.rack ?? RACK_ID;
-      if ((await operations.upcoming(how)).some(next => next.rack === here && !allows(next.now, next.then))) {
+      if ((await operations.upcoming(how)).some(next => !allows(next.rack, next.now, next.then))) {
         refuseLocked();
         return false;
       }
@@ -114,8 +128,8 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
     change,
     changeDesk,
     refuse,
-    /** Set while modules have to stay where they are; it says why. */
-    refuseLocked: locked ? refuseLocked : null,
+    /** Set while the modules of the rack at hand have to stay where they are; it says why. */
+    refuseLocked: locked?.rack === here ? refuseLocked : null,
     undo: () => step('undo'),
     redo: () => step('redo'),
     open(next: Workbench['document']): Promise<boolean> {

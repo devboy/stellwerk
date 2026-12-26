@@ -73,7 +73,7 @@ type Table struct {
 }
 
 var (
-	errNewer    = errors.New("This file was saved by a newer Stellwerk. Reload the page and open it again.")
+	ErrNewer    = errors.New("This file was saved by a newer Stellwerk. Reload the page and open it again.")
 	errNotOurs  = errors.New("This is not a file as Stellwerk saves it.")
 	picturePath = regexp.MustCompile(`^panels/[a-z0-9][a-z0-9._-]{0,127}\.(png|jpe?g|webp)$`)
 )
@@ -295,7 +295,7 @@ func Read(data []byte) (Archive, error) {
 		return a, errNotOurs
 	}
 	if version.Format > Format {
-		return a, errNewer
+		return a, ErrNewer
 	}
 	var in contents
 	decoder := json.NewDecoder(bytes.NewReader(listing))
@@ -329,7 +329,7 @@ func Read(data []byte) (Archive, error) {
 	desks := make([]desk.Desk, len(in.Desks))
 	for i, raw := range in.Desks {
 		if desks[i], err = desk.Decode(raw); errors.Is(err, desk.ErrNewer) {
-			return a, errNewer
+			return a, ErrNewer
 		} else if err != nil {
 			return a, errNotOurs
 		}
@@ -367,7 +367,7 @@ func Read(data []byte) (Archive, error) {
 		return a, nil
 	case KindEverything:
 	default:
-		return a, errNewer
+		return a, ErrNewer
 	}
 	if in.List == nil {
 		return a, errNotOurs

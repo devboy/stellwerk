@@ -29,6 +29,8 @@ export type DeskDoings = {
     note: (() => void) | null;
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
+  /** The other racks of the desk, to be gone to by name. */
+  racks: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
   /** Frames the rack, and the next time the whole desk. */
   frame(): void;
@@ -60,6 +62,14 @@ export function deskActions(d: DeskDoings): Action[] {
       group: 'Studio',
       when: () => d.empty,
       run: () => choose.put(id),
+    })),
+    ...d.racks.map(({ id, name, go }): Action => ({
+      id: `desk.rack.${id}`,
+      title: `Go to ${name}`,
+      words: 'rack switch desk',
+      group: 'Look around',
+      when: () => d.empty,
+      run: go,
     })),
   ];
   if (inHand)

@@ -8,16 +8,18 @@ import { sameBuild } from '../model/build';
 import { compareRacks, isSame } from '../model/compareRacks';
 import { comparisonPicture, type Side } from '../model/comparisonPicture';
 import { isLocked } from '../model/workspace';
+import { lostOnDesk } from '../store/deskFile';
 import { loadVersion } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import { Differences } from './Differences';
+import { LostCables } from './LostCables';
 import { when } from './parts';
 import { useScenery } from './useScenery';
 
 const NEWER = 'planning.newer';
 
 /** A file whose rack is here already, and what was found out about it. `spare` is the rack it had come in as. */
-type Asked = { file: File; found: FileContent; seen: Project; spare?: string };
+type Asked = { file: File; found: FileContent; seen: Project; lost: string[]; spare?: string };
 
 const WORDS = {
   further: ['A newer', 'It goes on from the state that stands here; you have changed nothing in it since.'],
@@ -59,7 +61,9 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
 
   /** `found` is what was just read of the file; the rack it meets is kept as it stands now. */
   const ask = async (file: File, found: FileContent, spare?: string) => {
-    setAsked({ file, found, seen: await loadVersion(found.target!), spare });
+    const seen = await loadVersion(found.target!),
+      lost = found.taken ? await lostOnDesk(found.target!, seen, found.taken) : [];
+    setAsked({ file, found, seen, lost, spare });
     setSide('after');
     openSheet(NEWER);
     camera({ to: 'rack' });
@@ -157,6 +161,7 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
               point={setPointedCable}
             />
           )}
+          <LostCables names={asked.lost} />
           {found.replaced.length > 0 && (
             <p className="planning-warning">
               <span>

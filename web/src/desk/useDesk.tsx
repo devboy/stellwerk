@@ -22,6 +22,7 @@ import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
+import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
 import { outlineOf } from './layout.ts';
@@ -50,7 +51,11 @@ type Options = {
   camera: Workbench['camera'];
   notify: Workbench['notify'];
   change: Workbench['change'];
-  changeDesk(work: (operations: Pick<Store, 'changeDesk' | 'changeBoth'>) => Promise<boolean>): Promise<boolean>;
+  /** False also while another rack is being opened. */
+  canChange: boolean;
+  changeDesk(
+    work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
+  ): Promise<boolean>;
 };
 
 export function useDesk(options: Options) {
@@ -64,7 +69,7 @@ export function useDesk(options: Options) {
 
   const { chosen, choose } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
-  const state = useDeskState(desk, rack, project, rackName, choosing, sheet === DESK_CHOICE);
+  const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
   const changes = deskChanges({ change, standing, cables, gear, say });
@@ -117,6 +122,24 @@ export function useDesk(options: Options) {
     choose(null);
     void changes.removeCable(id);
   };
+  /** Set from asking for a rack that isn't there yet until it stands on the desk it was asked for from. */
+  const asked = useRef<Asked | null>(null);
+  const landed = standing.find(item => item.thing.rack === rack);
+  useEffect(() => {
+    const from = asked.current;
+    if (!from || rack === from.rack || !landed || !options.canChange) return;
+    asked.current = null;
+    if (from.known.has(rack)) return;
+    const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
+    if (!step) return say('There is no room left on the desk');
+    void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
+  }, [rack, !!landed, options.canChange]);
+  /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
+  const openRack = (thing: string) => {
+    const there = standing.find(item => item.thing.id === thing),
+      id = there?.thing.rack;
+    if (id) void store.open(id === RACK_ID ? null : { rack: id, name: there.name });
+  };
   const arrived = (made: Promise<string | null>) =>
     void made.then(id => {
       if (!id) return;
@@ -147,10 +170,8 @@ export function useDesk(options: Options) {
         return void cable.connect(meaning.end);
       case 'miss':
         return hand.missJack();
-      case 'open': {
-        const there = standing.find(item => item.thing.rack === meaning.rack);
-        return void store.open({ rack: meaning.rack, name: there?.name ?? '' });
-      }
+      case 'open':
+        return openRack(meaning.thing);
       case 'choose':
         return choose(meaning.chosen);
       case 'click-control': {
@@ -217,7 +238,10 @@ export function useDesk(options: Options) {
     return plusPlace(outlines, top);
   }, [standing]);
   const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
-  const openChoice = () => openSheet(DESK_CHOICE);
+  const openChoice = () => {
+    asked.current = null;
+    openSheet(DESK_CHOICE);
+  };
 
   const doings = deskDoings(
     {
@@ -245,6 +269,7 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
+      openRack,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
       put: () => void thingHand.put(),
@@ -340,6 +365,10 @@ export function useDesk(options: Options) {
     choice: {
       gear: [...gear.values()],
       racks: state.offers,
+      /** A rack that is asked for now is to stand on this desk. */
+      askForRack() {
+        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      },
       putGear,
       putRack(id: string) {
         const offer = state.offers.find(item => item.id === id);

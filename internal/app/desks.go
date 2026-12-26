@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/gear"
@@ -64,6 +65,16 @@ func (a App) judgeDesk(before, next desk.Desk, list planning.PlanningWorkspace) 
 		}
 		if err != nil {
 			return err
+		}
+	}
+	return nil
+}
+
+// knows refuses a desk from a file with gear, or a control of it, that only a newer Stellwerk has.
+func (a App) knows(theirs desk.Desk) error {
+	for _, thing := range theirs.Things {
+		if thing.Gear != "" && a.judgeGear(thing) != nil {
+			return contract.Because(contract.Invalid, archive.ErrNewer)
 		}
 	}
 	return nil

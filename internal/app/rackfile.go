@@ -197,6 +197,9 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 	if in == nil {
 		none.Kind = file.Kind
 		if table := file.Table; table != nil {
+			if err := a.knows(table.Desk); err != nil {
+				return none, err
+			}
 			none.Name, none.SavedAt, none.Desk = table.Desk.Name, file.SavedAt, &table.Desk
 			for _, thing := range table.Desk.Things {
 				if thing.Rack != "" {
@@ -233,6 +236,7 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 		found.Target, found.Relation = planning.Match(in.rack.Passport, in.state, planning.Modules(in.rack.Project), kept)
 	}
 	if found.Target == "" {
+		found.Taken = &in.rack.Project
 		return found, nil
 	}
 	here, known := all.Racks[found.Target]

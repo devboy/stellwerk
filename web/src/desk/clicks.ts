@@ -9,7 +9,7 @@ export type ClickMeaning =
   | { do: 'keep-module' }
   | { do: 'plug'; end: DeskEnd }
   | { do: 'miss' }
-  | { do: 'open'; rack: string }
+  | { do: 'open'; thing: string }
   | { do: 'choose'; chosen: Chosen }
   /** A control is chosen, and a switch goes on to its next position. */
   | { do: 'click-control'; thing: string; control: string }
@@ -40,7 +40,7 @@ export function meaningOfClick(target: DeskTarget, now: Situation): ClickMeaning
   switch (target.on) {
     case 'thing': {
       const thing = now.thing(target.thing);
-      if (thing?.rack && thing.rack !== now.rack) return { do: 'open', rack: thing.rack };
+      if (thing?.rack && thing.rack !== now.rack) return { do: 'open', thing: thing.id };
       return { do: 'choose', chosen: thing?.gear ? { on: 'thing', thing: thing.id } : null };
     }
     case 'jack':

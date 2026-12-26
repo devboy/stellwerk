@@ -14,6 +14,7 @@ export const RACK_MENU: MenuPlan = [
     [
       'planning.rename',
       'files.saveRack',
+      'files.saveDesk',
       'planning.duplicate',
       'planning.compare',
       'case.mode',
@@ -35,6 +36,7 @@ export const STUDIO_MENU: MenuPlan = [
       'library',
       'files.open',
       'files.saveRack',
+      'files.saveDesk',
       'export',
       'files.saveAll',
       'files.keep',
