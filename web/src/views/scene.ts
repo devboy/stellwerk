@@ -7,6 +7,8 @@ import type { Aim, DropPlan, ModulesInHand, Point, RowStretch } from '../model/m
 import type { RackHandlers, RackTarget } from './rackGesture.ts';
 import type { Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import type { RowReport } from '../casing/places.ts';
+import type { Point as DeskPoint } from '../model/desk/outline.ts';
+import type { DeskScene } from './desk.ts';
 
 export type ScenePresentation = {
   faceplateOpacity: number;
@@ -33,9 +35,12 @@ export type CameraRequest = { serial: number } & (
         | 'up'
         | 'down'
         | 'holder'
-        | 'actual';
+        | 'actual'
+        /** The whole desk. */
+        | 'desk';
     }
   | { to: 'modules'; instanceIds: readonly string[] }
+  | { to: 'thing'; thing: string }
   /** Makes sure that this stretch of a row can be seen; does nothing if it can already. */
   | { to: 'stretch'; rowId: string; xHp: number; hp: number }
 );
@@ -110,6 +115,10 @@ export type SceneState = {
   cameraRequest?: CameraRequest;
   /** Whether a plug comes out when it is dragged. */
   pullsPlugs: boolean;
+  /** Null or left out for one rack alone. */
+  desk?: DeskScene | null;
+  /** Where on the free desk the + stands, while it is offered. */
+  plusAt?: DeskPoint | null;
 };
 
 /** What both views ask for. */
@@ -133,6 +142,10 @@ export interface SceneActions extends RackHandlers {
 export type SceneSlots = {
   cableMenu: ReactNode;
   focusSheet: ((place: Ref<FollowsModule>) => ReactNode) | null;
+  /** The + itself; the view puts its middle at `plusAt`. */
+  plus?: ReactNode;
+  /** What belongs beside the chosen thing or desk cable. */
+  deskMenu?: ReactNode;
 };
 
 export type SceneProps = SceneState & SceneActions & SceneSlots;
