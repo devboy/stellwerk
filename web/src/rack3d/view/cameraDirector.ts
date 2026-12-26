@@ -140,8 +140,11 @@ export function createCameraDirector({
       frontAt: (x, y) => (x > min.x && x < max.x ? caseFrontAt(cabinet, y) : max.z),
     };
   };
-  /** In focus the module keeps the camera in front of it. */
-  const limits = () => (atModule() && close ? closeLimits(close) : roomLimits(room()));
+  /** In focus the module keeps the camera in front of it. Before the first picture there is no room to move in yet. */
+  const limits = () => {
+    if (!loaded()) return STILL;
+    return atModule() && close ? closeLimits(close) : roomLimits(room());
+  };
 
   /** Seen from between the ways they face, panels fill the picture, not the empty corners of a box around them. */
   const several = (panels: readonly PickPanel[]): CameraPose =>
@@ -306,6 +309,8 @@ export function createCameraDirector({
       }
       const { pose, framing: was } = before!;
       before = null;
+      // Before the first picture there is no place to go back to, only what it will frame.
+      if (!loaded()) return frame(was ?? { kind: 'home' });
       if (!inRoom(pose, room())) return frame({ kind: 'home' });
       flight.to(pose, props().animations);
       framing = was;
