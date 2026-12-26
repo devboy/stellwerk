@@ -24,10 +24,7 @@ export const printPaper = (map: THREE.Texture, lit = false) =>
     ...(lit && { emissiveMap: map, emissive: 0xffe4c4, emissiveIntensity: 0.5 }),
   });
 
-/**
- * A box fixed to a wall, without its rear face: walls are not seen from behind, and neither may what hangs on them, or it
- * would float before the room once the camera is past the wall.
- */
+/** A box fixed to a wall, without the face against it. */
 function onWall(width: number, height: number, depth: number): THREE.BufferGeometry {
   const geometry = new THREE.BoxGeometry(width, height, depth);
   geometry.setIndex([...geometry.getIndex()!.array].slice(0, 30));

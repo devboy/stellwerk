@@ -62,6 +62,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
     planWorkspace(bounds),
     { own: bounds, added: null, middle: bounds.getCenter(new THREE.Vector3()) },
     true,
+    'gear',
   ));
   room.follow();
 

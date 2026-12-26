@@ -1,11 +1,11 @@
 /**
  * The one way pictures hang, their middles on one line, with air around them, and what belongs together side by side.
- * The group of the makers' own nights is on the back wall beside the rack, in the first view; every other picture is on a
+ * The back wall holds the group of the makers' own nights and, to its left, what is listed for it. Every other picture is on a
  * side wall, to be found by looking around. Each wall is read from left to right.
  */
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import { SIDE_WALL } from './sideWall.ts';
-import { BACK_PIERS, POSTER } from '../workspaceLayout.ts';
+import { BACK_PIERS, ON_THE_PANELS as ON_THE_BACK } from '../workspaceLayout.ts';
 import { frameSize } from './frameSizes.ts';
 
 export type Wall = 'right' | 'left';
@@ -13,35 +13,40 @@ export type Wall = 'right' | 'left';
 const WALLS: readonly Wall[] = ['right', 'left'];
 
 /** What of a frame says where it hangs. Those of one `group` that follow each other hang together. */
-export type Hung = { width: number; wall: Wall; group?: string };
+/** A side wall that has pictures on stretches, or the back wall. */
+export type Hung = { width: number; wall: Wall | 'back'; group?: string };
 export type WallSpot = { x: number; y: number; z: number; turn: number };
-type Layout = Pick<WorkspaceLayout, 'room' | 'floorY' | 'caseTop' | 'poster'>;
+/** Where pictures hang follows from the size of the room and nothing that is in it. */
+type Layout = Pick<WorkspaceLayout, 'room' | 'floorY'>;
 
 /** The group that hangs beside the rack. */
 export const FRONT_GROUP = 'own-gigs';
-/** The height of the line above the floor, beside the rack and, in a narrow picture, above the case. */
+/** The height of the line above the floor, beside the rack and, above the case in a narrow picture. */
 const LINE = { wide: 1050, narrow: 1450 };
+/** In a narrow picture the case stands before the line, so the group hangs left of the middle above it. */
+const NARROW_MIDDLE = -700;
 /** The sheet beside the rack when it hangs there alone; the frame begins where this one's would. */
 export const ALONE = { width: 500, height: 707 };
 /** Those of a group there are this high, so that their widths follow their proportions. */
 export const PAIR_HEIGHT = 481;
 
 /** Higher than this above the floor, a case takes the pictures up with it. */
-const USUAL_CASE_TOP = 1300;
 /** In front of the panels. */
 const ON_THE_PANELS = 64;
 /** Free wall to a pier, a corner or the edge of a panel; between pictures; and between those of a group. */
 export const AIR = { edge: 300, apart: 200, together: 40 };
 
-/** The height of the line on which all pictures hang. */
-export const lineHeight = ({ floorY, caseTop }: Pick<WorkspaceLayout, 'floorY' | 'caseTop'>, narrow = false) =>
-  floorY + (narrow ? LINE.narrow : LINE.wide) + Math.max(0, caseTop - floorY - USUAL_CASE_TOP);
+/** No further left than this on the back wall: beyond it a speaker would stand before a picture. */
+const BACK_FROM = -1000;
 
-/** Where the front group of this width begins: beside the rack, or above the case, always with air to the piers. */
-function frontFrom({ poster }: Layout, narrow: boolean, width: number): number {
-  const most = BACK_PIERS.offset - BACK_PIERS.width / 2 - AIR.edge,
-    wanted = narrow ? poster.narrow - width / 2 : poster.wide - frameSize(ALONE).width / 2;
-  return Math.max(-most, Math.min(wanted, most - width));
+/** The height of the line on which all pictures hang. */
+export const lineHeight = ({ floorY }: Pick<WorkspaceLayout, 'floorY'>, narrow = false) =>
+  floorY + (narrow ? LINE.narrow : LINE.wide);
+
+/** Where the front group of this width begins: against the right pier, or, above the case in a narrow picture. */
+function frontFrom(narrow: boolean, width: number): number {
+  const most = BACK_PIERS.offset - BACK_PIERS.width / 2 - AIR.edge;
+  return narrow ? NARROW_MIDDLE - width / 2 : most - width;
 }
 
 /** Free wall between two edges, by distance from the back wall. */
@@ -73,7 +78,18 @@ export function wallRow(layout: Layout, frames: readonly Hung[], narrow = false)
     free = stretches(layout),
     taken = new Map<Stretch, number>(),
     spots: (WallSpot | undefined)[] = frames.map(() => undefined);
+  /** Hangs one beside the other on the back wall, the last ending at `end`; what would reach too far gets no place. */
+  const leftOfThePair = (row: readonly number[], end: number) => {
+    let right = end;
+    for (const index of row.toReversed()) {
+      const left = right - frames[index]!.width;
+      if (left < BACK_FROM) return;
+      spots[index] = { x: (left + right) / 2, y, z: room.minZ + ON_THE_BACK, turn: 0 };
+      right = left - AIR.apart;
+    }
+  };
   for (const unit of units(frames)) {
+    if (frames[unit[0]!]!.wall === 'back' && frames[unit[0]!]!.group !== FRONT_GROUP) continue;
     const width = unit.reduce((sum, index) => sum + frames[index]!.width + AIR.together, -AIR.together),
       { wall: own, group } = frames[unit[0]!]!;
     /** Puts the frames of the unit side by side, each where `at` says for the distance of its middle from the first. */
@@ -85,8 +101,12 @@ export function wallRow(layout: Layout, frames: readonly Hung[], narrow = false)
       }
     };
     if (group === FRONT_GROUP) {
-      const from = frontFrom(layout, narrow, width);
-      sideBySide(middle => ({ x: from + middle, z: room.minZ + POSTER.onPanels, turn: 0 }));
+      const from = frontFrom(narrow, width);
+      sideBySide(middle => ({ x: from + middle, z: room.minZ + ON_THE_BACK, turn: 0 }));
+      leftOfThePair(
+        frames.flatMap(({ wall, group }, index) => (wall === 'back' && group !== FRONT_GROUP ? [index] : [])),
+        from - AIR.apart,
+      );
       continue;
     }
     const stretch = [...free.filter(({ wall }) => wall === own), ...free.filter(({ wall }) => wall !== own)].find(

@@ -96,6 +96,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
     picker,
     desk: () => props().desk ?? null,
     studioVisible: () => props().studioEnvironment,
+    opened: () => `${props().project.name}:${!!props().desk}`,
   });
 
   return {

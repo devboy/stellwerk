@@ -8,7 +8,7 @@ import { standard } from '../surfaceMaterial.ts';
 import { createFittings, type Fittings } from './fittings.ts';
 import { CAVITY_CLEAR_MM, type CaseKit } from './kit.ts';
 import { BEVEL_MM, boardGeometry, CHEEK_MM, cheekGeometry } from './lakeCheek.ts';
-import { addFoot, backCurve, footShape, waistReach } from './lakeFoot.ts';
+import { addFoot, backStep, footShape } from './lakeFoot.ts';
 import { cornerGuard, mainsSocket, toggleLatch, type LakeFinishes } from './lakeParts.ts';
 import { laminateGrain } from './laminate.ts';
 
@@ -130,11 +130,8 @@ function sideProfilesOf({ bank, group, left, height, depth }: BankMount, walls: 
   });
 }
 
-/**
- * The skin of one bank behind its panels, its lid's seam, and the screws that hold it to the cheeks. `cut` is how far
- * down the skin begins where the cheeks curve away from the corner behind it.
- */
-function furnishBank(mount: BankMount, cut: number, walls: Walls, fittings: Fittings, finishes: Finishes) {
+/** The skin of one bank behind its panels, its lid's seam, and the screws that hold it to the cheeks. */
+function furnishBank(mount: BankMount, walls: Walls, fittings: Fittings, finishes: Finishes) {
   const { bank, rows, group, width, left, height, depth } = mount;
   const skin = (name: string, size: [number, number, number], position: [number, number, number]) => {
     const part = panel(size, position, finishes.shell, 0.9);
@@ -145,12 +142,12 @@ function furnishBank(mount: BankMount, cut: number, walls: Walls, fittings: Fitt
   const middle = -depth / 2 - 7,
     // From one cheek to the other, ending on their inner faces.
     across = width + CAVITY_CLEAR_MM * 2;
-  skin('back', [across, height - cut, SKIN_MM], [0, -(height + cut) / 2, -depth - SKIN_BEHIND_MM + SKIN_MM / 2]);
+  skin('back', [across, height, SKIN_MM], [0, -height / 2, -depth - SKIN_BEHIND_MM + SKIN_MM / 2]);
   // Where the case ends at a rail, a board carries it, up to the rim; elsewhere only the skin parts two banks.
   const reach = depth + SKIN_BEHIND_MM + RIM_MM,
     centre = RIM_MM - reach / 2;
   if (walls.above) skin('wall', [across, walls.above, reach], [0, walls.above / 2, centre]);
-  else skin('back', [across, SKIN_MM, depth - cut], [0, -SKIN_MM / 2, middle + cut / 2]);
+  else skin('back', [across, SKIN_MM, depth], [0, -SKIN_MM / 2, middle]);
   if (walls.below) skin('wall', [across, walls.below, reach], [0, -height - walls.below / 2, centre]);
   else skin('back', [across, SKIN_MM, depth], [0, -height + SKIN_MM / 2, middle]);
 
@@ -217,9 +214,15 @@ function closeBack(mounts: readonly BankMount[], object: THREE.Group, finishes: 
     const above = down[index]!,
       waist = below.bank.tiltDeg > 0 && below.bank.tiltDeg < 90 && above.bank.tiltDeg === 0;
     const from = skinEnd(above, -above.height),
-      to = skinEnd(below, waist ? -waistReach(below.height) : 0);
-    // The angled part is the deeper one: the back steps out to its depth, and comes down to it in a curve.
-    const path = waist ? backCurve(from, skinEnd(below, 0), to, below.depth + SKIN_BEHIND_MM) : [from, to];
+      to = skinEnd(below, 0);
+    // The angled part is the deeper one: the back steps out to its depth and comes down onto its back.
+    let path = [from, to];
+    if (waist) {
+      const { shoulder, meeting } = backStep(from, to, skinEnd(below, -below.height), below.depth + SKIN_BEHIND_MM);
+      path = [from, shoulder, meeting, to].filter(
+        (point, at, all) => !at || Math.hypot(point.y - all[at - 1]!.y, point.z - all[at - 1]!.z) > 1e-3,
+      );
+    }
     const width = Math.max(above.width, below.width) + CAVITY_CLEAR_MM * 2;
     const board = new THREE.Mesh(boardGeometry(path, SKIN_MM, width), finishes.shell);
     board.name = `cabinet-back:${below.bank.id}`;
@@ -386,12 +389,10 @@ export const lakeBody: CaseBody = {
     const finishes = finishesOf(kit),
       fittings = createFittings(kit);
     const handleBank = topBank(banks);
-    const footed = banks.some(bank => bank.tiltDeg === 0);
     for (const mount of mounts) {
       const own = createFittings(kit),
         { tiltDeg } = mount.bank;
-      const cut = footed && tiltDeg > 0 && tiltDeg < 90 ? waistReach(mount.height) : 0;
-      furnishBank(mount, cut, wallsOf(mount.bank, handleBank), own, finishes);
+      furnishBank(mount, wallsOf(mount.bank, handleBank), own, finishes);
       // The flat part closes onto the upright one: latches on both ends of the one, and on the free end of the other.
       if (mount.bank.tiltDeg === 90) {
         for (const side of [-1, 1] as const) rimLatch(mount, side, own, finishes);

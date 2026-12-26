@@ -309,6 +309,11 @@ export function Swatch({ color, name, on, onClick }: { color: string; name: stri
   );
 }
 
+/** How many there are, quiet after the word for them. What it stands in names both, as in "Gear, 3 devices". */
+export function Count({ children }: { children: number }) {
+  return <span className="k-count">{children}</span>;
+}
+
 /** A short fact beside a name, such as a width or a signal. */
 export function Chip({
   color,

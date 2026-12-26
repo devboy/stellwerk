@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "roland/sh-101.back": {
+      "panel": "#6c6b65",
+      "ink": "#eeede8",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "print": []
+}

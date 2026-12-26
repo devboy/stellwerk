@@ -6,6 +6,7 @@ import { buildFixtures } from './fixtures.ts';
 import { buildHeadphones } from './headphones.ts';
 import { buildPlants } from './plants.ts';
 import { buildRoom } from './room.ts';
+import { createRoomFade } from './roomFade.ts';
 import { buildRug } from './rug.ts';
 import { buildSpeakers } from './speakers.ts';
 import type { SceneryPiece } from './sceneryParts.ts';
@@ -22,6 +23,9 @@ export type Studio = {
   shape(aspect: number): boolean;
   /** Leaves it out of the picture where it is too dark to be seen. Its lamps and its shadows stay as they are. */
   inPicture(seen: boolean): void;
+  /** Fades what of the room is in the way of a camera at `eye` that looks at `target`; without one, nothing is. */
+  /** Returns which speakers are out of the picture. */
+  look(view: { eye: THREE.Vector3; target: THREE.Vector3 } | null): boolean[];
   dispose(): void;
 };
 
@@ -49,7 +53,13 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     pieces.push(item);
     return item;
   };
-  for (const build of [buildRoom, buildDesk, buildRug, buildSpeakers, buildPlants, buildCactus, buildHeadphones]) {
+  for (const build of [buildRoom, buildDesk, buildRug]) {
+    add(build(layout, assets));
+    yield;
+  }
+  const speakers = add(buildSpeakers(layout));
+  yield;
+  for (const build of [buildPlants, buildCactus, buildHeadphones]) {
     add(build(layout, assets));
     yield;
   }
@@ -59,9 +69,12 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     for (const item of pieces) if (AT_THE_WALLS.includes(item.object.name)) litAtTheWalls(item.object);
   };
   lightWalls();
+  const fade = createRoomFade();
+  let current = layout;
   return {
     object,
     arrange(next) {
+      current = next;
       for (const item of pieces) item.arrange(next);
       lightWalls();
       // What was built anew has yet to be put in or left out of the picture.
@@ -69,6 +82,11 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     },
     prepareCapture: fixtures.prepareCapture,
     shape: pictures.shape,
+    look(view) {
+      if (view) fade.see(object, current, view.eye, view.target);
+      else fade.clear(object);
+      return speakers.gone();
+    },
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;
@@ -78,6 +96,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       });
     },
     dispose() {
+      fade.dispose();
       for (const item of pieces) item.dispose();
     },
   };

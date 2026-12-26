@@ -17,15 +17,17 @@ import { standard } from '../surfaceMaterial.ts';
 import {
   bodyGeometry,
   feetGeometry,
+  fieldOf,
   geometryOf,
+  hollowsOf,
   putSide,
   shadeGeometry,
   shellBlocks,
+  sideCovers,
   sideOutline,
   standOf,
-  wholeSide,
 } from './body.ts';
-import { fieldOutline, filled, inField, marginsOf, patch, runsOut, triangle, type Patch } from './field.ts';
+import { filled, holds, patch, triangle, type Patch } from './field.ts';
 
 export type GearValues = Thing['values'];
 
@@ -38,6 +40,7 @@ export type GearSideObject = {
   sites: PanelSite[];
   outlines: AnchorOutlines;
   bulks: Bulk[];
+  covers(x: number, y: number): boolean;
   /** Puts the lettering where these settings lean its keys, and gives the hardware as they turn it. */
   pose(values: NonNullable<GearValues>): HardwarePart[];
   dispose(): void;
@@ -75,12 +78,12 @@ function level(into: Patch, corners: ReturnType<typeof capTop>) {
   triangle(into, [a, c, d], [normal, normal, normal]);
 }
 
-type Printed = { outline: THREE.Vector2[]; hole?: THREE.Vector2[]; depth: number };
+type Printed = { outline: THREE.Vector2[]; holes?: THREE.Vector2[][]; depth: number };
 
 /** The flat pieces of a side that carry print, in its panel space, and how deep below it each lies. */
 function printedPieces(gear: Gear, side: GearSide, width: number, height: number): Printed[] {
   const { body } = gear,
-    { edgeMm: edge = 0, recesses = [] } = body;
+    { edgeMm: edge = 0 } = body;
   // The raised back is a plate of its own.
   if (side === 'raised')
     return [
@@ -95,24 +98,28 @@ function printedPieces(gear: Gear, side: GearSide, width: number, height: number
       },
     ];
   const stand = standOf(gear),
-    hollow = recesses.find(recess => recess.side === side && !runsOut(recess)),
-    hole = hollow && fieldOutline(wholeSide(side, body, stand), marginsOf(hollow), hollow.cornerMm ?? 0);
+    floors = hollowsOf(body)
+      .filter(recess => recess.side === side)
+      .map(recess => ({ outline: fieldOf(recess, body, stand), depth: recess.depthMm })),
+    holes = floors.map(({ outline }) => outline);
   return [
     ...shellBlocks(body, stand).flatMap(block => {
       const depth = block.depths[side];
-      return depth === undefined ? [] : [{ outline: sideOutline(side, block, body, stand, edge), hole, depth }];
+      return depth === undefined ? [] : [{ outline: sideOutline(side, block, body, stand, edge), holes, depth }];
     }),
-    ...(hole ? [{ outline: hole, depth: hollow.depthMm }] : []),
+    ...floors,
   ];
 }
 
 /** How deep the ground lies at each place of a side. */
 function groundOf(gear: Gear, side: GearSide) {
   const { body } = gear,
-    recess = body.recesses?.find(recess => recess.side === side);
-  if (!recess) return undefined;
-  const whole = wholeSide(recess.side, body, standOf(gear));
-  return (x: number, y: number) => (inField(whole, recess, x, y) ? recess.depthMm : 0);
+    stand = standOf(gear),
+    fields = (body.recesses ?? [])
+      .filter(recess => recess.side === side)
+      .map(recess => ({ outline: fieldOf(recess, body, stand), depth: recess.depthMm }));
+  if (!fields.length) return undefined;
+  return (x: number, y: number) => fields.find(({ outline }) => holds(outline, x, y))?.depth ?? 0;
 }
 
 /** Builds a side by itself, which is also how the back is folded up. */
@@ -131,7 +138,7 @@ export function buildGearSide(
   /** What is printed on the side, and on the caps that stand on it, for all of it lies in one picture. */
   const print = (caps: readonly HardwarePart[]) => {
     const surface = patch();
-    for (const { outline, hole, depth } of pieces) filled(surface, outline, at - depth, hole);
+    for (const { outline, holes, depth } of pieces) filled(surface, outline, at - depth, holes);
     for (const cap of caps) level(surface, capTop(cap));
     return printed(geometryOf(surface), width, height);
   };
@@ -155,6 +162,7 @@ export function buildGearSide(
     sites: built.sites,
     outlines: built.outlines,
     bulks: built.bulks,
+    covers: side === 'raised' ? () => true : sideCovers(side, gear.body, standOf(gear)),
     pose(next) {
       const { parts, caps } = describePanelHardware(definition, { values: next }, ground);
       if (leaning(caps) !== leans) {
