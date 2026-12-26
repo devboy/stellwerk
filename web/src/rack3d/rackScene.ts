@@ -1,3 +1,4 @@
+import { gripBox } from './view/gripBox.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { onInterfaceScale } from '../design/scale.ts';
 import { watchCovering } from '../views/covered.ts';
@@ -330,7 +331,7 @@ export function createRackScene(
           { x, z } = surroundings.origin;
         return {
           cable: shown && !shown.inHand ? shown.selectedCable : null,
-          thing: thing?.unit.footprint().case ?? null,
+          thing: thing ? gripBox(thing) : null,
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };
       },

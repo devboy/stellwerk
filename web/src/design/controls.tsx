@@ -1,6 +1,9 @@
 import { rimStyle } from '../model/cableColor';
 import {
+  useEffect,
   useId,
+  useRef,
+  type KeyboardEvent,
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
@@ -333,44 +336,79 @@ export function Chip({
   );
 }
 
-export type CardOption<Value extends string> = {
+export type RadioOption<Value> = {
   value: Value;
   label: string;
   detail: string;
-  /** Missing while it is still being drawn. */ picture?: string;
+  /** For cards; missing while it is still being drawn. */ picture?: string;
 };
 
-/** A choice between kinds of things told apart by their look and a line: radio buttons as cards. */
-export function CardChoice<Value extends string>({
+/**
+ * Exactly one of a few things that each need a line to say what they are: rows marked by a dot, or cards with a picture
+ * for what is told apart by its look. The arrow keys move the choice, Enter goes on with the form.
+ */
+export function RadioChoice<Value extends string | number>({
   label,
+  look,
   value,
   options,
   onChange,
 }: {
   label: string;
+  look: 'rows' | 'cards';
   value: Value;
-  options: readonly CardOption<Value>[];
+  options: readonly RadioOption<Value>[];
   onChange(value: Value): void;
 }) {
-  const name = useId();
+  const name = useId(),
+    group = useRef<HTMLDivElement>(null),
+    cards = look === 'cards';
+  // The chosen one has the keyboard from the start, unless something asks to be typed into.
+  useEffect(() => {
+    if (!(document.activeElement instanceof HTMLInputElement))
+      group.current!.querySelector<HTMLElement>('input:checked')?.focus({ preventScroll: true });
+  }, []);
+  // Radios move by themselves; the keys only must not act on the rack as well.
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      (event.target as HTMLInputElement).form?.requestSubmit();
+    } else if (!event.key.startsWith('Arrow')) return;
+    event.stopPropagation();
+  };
   return (
-    <div className="k-cards" role="radiogroup" aria-label={label}>
-      {options.map(option => (
-        <label key={option.value}>
+    <div
+      ref={group}
+      className={`k-radios k-radios--${look}`}
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+    >
+      {options.map((option, index) => (
+        <label key={option.value} className={cards ? undefined : 'k-row'}>
           <input
             type="radio"
             name={name}
-            value={option.value}
             checked={option.value === value}
             aria-label={option.label}
-            aria-describedby={`${name}-${option.value}`}
+            aria-describedby={`${name}-${index}`}
             onChange={() => onChange(option.value)}
           />
-          <span className="k-cards__card">
-            {option.picture ? <img src={option.picture} alt="" /> : <i aria-hidden="true" />}
-            <strong>{option.label}</strong>
-            <small id={`${name}-${option.value}`}>{option.detail}</small>
-          </span>
+          {cards ? (
+            <span className="k-card">
+              {option.picture ? <img src={option.picture} alt="" /> : <i aria-hidden="true" />}
+              <strong>{option.label}</strong>
+              <small id={`${name}-${index}`}>{option.detail}</small>
+            </span>
+          ) : (
+            <>
+              <span className="k-radio" aria-hidden="true" />
+              <span className="k-row__text">
+                <span>{option.label}</span>
+                <small id={`${name}-${index}`}>{option.detail}</small>
+              </span>
+            </>
+          )}
         </label>
       ))}
     </div>
