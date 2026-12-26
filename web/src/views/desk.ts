@@ -79,6 +79,8 @@ export type DeskActions = {
   onDeskPoint(target: DeskTarget | null): void;
   /** A drag on this would turn it, or null. */
   deskTurnOf(target: DeskTarget): Turn | null;
+  /** A plug of a cable between things is dragged out, whether that cable was chosen before or not. */
+  onPullDeskPlug(cable: string, side: CableSide): void;
   /** Takes a thing in hand by its grip. `grip` is where it is held, from its middle, or null for the middle. */
   onTakeThing(thing: string, grip: Point | null): void;
   /** Where the middle of the thing in hand is wanted. It is snapped and judged by the workbench. */

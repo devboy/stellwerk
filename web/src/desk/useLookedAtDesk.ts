@@ -35,6 +35,7 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       invites: () => false,
       onDeskClick: nothing,
       onDeskPoint: nothing,
+      onPullDeskPlug: nothing,
       deskTurnOf: () => null,
       onTakeThing: nothing,
       onAimThing: nothing,

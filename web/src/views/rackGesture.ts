@@ -110,7 +110,7 @@ export function meaningOfPress({
   };
 }
 
-/** A plug of a cable between things; what takes it along is a click on it. */
+/** A plug of a cable between things. */
 const deskPlug = (target: RackTarget) => target.on === 'desk' && target.at.on === 'plug';
 
 /** Whether someone who drags like this expects the thing itself to come along, where only the camera moves. */
@@ -208,7 +208,7 @@ type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose' | 'onDeskClick'> 
 export function pullFrom(handlers: Pulling, from: RackTarget) {
   if (from.on === 'plug') handlers.onPullPlug(from.cableId, from.side);
   else if (from.on === 'holder') handlers.onTakeLoose(from.color);
-  else if (from.on === 'desk' && from.at.on === 'plug') handlers.onDeskClick?.(from.at, false);
+  else if (from.on === 'desk' && from.at.on === 'plug') handlers.onPullPlug(from.at.cable, from.at.side);
 }
 
 /** What ends a press that began on a grip: only what puts the thing somewhere, or back on the holder. */
