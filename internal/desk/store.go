@@ -2,7 +2,10 @@ package desk
 
 import (
 	"errors"
+	"fmt"
 	"io/fs"
+	"maps"
+	"slices"
 	"sync"
 )
 
@@ -84,6 +87,56 @@ func (s *Store) All() (desks []Desk, damaged []string, err error) {
 		}
 	}
 	return desks, damaged, nil
+}
+
+// Kept gives every desk there is more to than a rack by itself. One that cannot be read is an error: whoever takes all
+// of them must not leave one behind unsaid.
+func (s *Store) Kept() ([]Desk, error) {
+	all, damaged, err := s.All()
+	if err == nil && len(damaged) > 0 {
+		err = &DamagedError{fmt.Errorf("desk %s", damaged[0])}
+	}
+	return slices.DeleteFunc(all, Desk.Bare), err
+}
+
+// ReplaceAll puts these desks in the place of all there are. A desk that is not among them is left with nothing on it.
+func (s *Store) ReplaceAll(next []Desk) error {
+	byID := make(map[string]Desk, len(next))
+	for _, d := range next {
+		if _, twice := byID[d.ID]; twice {
+			return &InvalidError{fmt.Errorf("the desk %q is there twice", d.ID)}
+		}
+		if err := d.Validate(); err != nil {
+			return &InvalidError{err}
+		}
+		byID[d.ID] = d
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	release, err := s.shelf.Exclusive()
+	if err != nil {
+		return err
+	}
+	defer release()
+	ids, err := s.shelf.IDs()
+	if err != nil {
+		return err
+	}
+	for _, id := range ids {
+		before, err := s.read(id)
+		if err != nil {
+			return err
+		}
+		if _, stays := byID[id]; !stays && len(before.Desk.Things) > 0 {
+			byID[id] = Empty(id)
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(byID)) {
+		if err := s.shelf.Write(Kept{Desk: byID[id], Back: []DeskOp{}}); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (s *Store) read(id string) (Kept, error) {

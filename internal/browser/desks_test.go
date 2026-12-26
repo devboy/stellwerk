@@ -1,6 +1,8 @@
 package browser_test
 
 import (
+	"bytes"
+	"encoding/json"
 	"maps"
 	"testing"
 
@@ -81,4 +83,140 @@ func TestADeskTakesOnlyRacksGearAndValuesThereAre(t *testing.T) {
 	core.Gear = nil
 	moved := []desk.DeskOp{{Place: &desk.PlaceThing{Thing: "ot", Place: desk.Place{X: 4}}}}
 	must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "four", Desk: "d", Base: turned.Revision, Ops: moved}, nil)
+}
+
+// laidOut puts the rack, a copy of it and an Octatrack on a desk and gives the copy's id.
+func laidOut(t *testing.T, core browser.Core, k *kept) (contract.ChangedDesk, string) {
+	t.Helper()
+	planned := must[contract.PlanningState](t, core, k, "addVersion", contract.VersionCopy{Name: "Second", FromID: planning.RackID, Revision: list(t, core, k).Revision}, nil)
+	second := planned.Workspace.Versions[1].ID
+	made := must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "one", Desk: "d", Ops: []desk.DeskOp{
+		{Put: &desk.PutThing{Thing: desk.Thing{ID: "left", Rack: planning.RackID}}},
+		{Put: &desk.PutThing{Thing: desk.Thing{ID: "right", Rack: second}}},
+		{Put: &desk.PutThing{Thing: desk.Thing{ID: "ot", Gear: octatrack}}},
+	}}, nil)
+	return made, second
+}
+
+func desksOf(t *testing.T, core browser.Core, k *kept) []desk.Desk {
+	t.Helper()
+	held := []desk.Desk{}
+	for _, d := range must[contract.DeskList](t, core, k, "loadDesks", contract.None{}, nil).Desks {
+		if !d.Desk.Bare() {
+			held = append(held, d.Desk)
+		}
+	}
+	return held
+}
+
+func TestDesksGoAndComeBackWithEverything(t *testing.T) {
+	core, k := withGear(t), newKept()
+	without := must[contract.File](t, core, k, "saveEverything", contract.None{}, nil).Content
+	made, _ := laidOut(t, core, k)
+	with := must[contract.File](t, core, k, "saveEverything", contract.None{}, nil).Content
+	if !bytes.Contains(manifestOf(t, without), []byte(`"format":1`)) || !bytes.Contains(manifestOf(t, with), []byte(`"format":3`)) {
+		t.Error("only a file with a desk may ask for a newer Stellwerk")
+	}
+	open := func(k *kept, file []byte) {
+		t.Helper()
+		must[contract.None](t, core, k, "openEverything", struct{}{}, map[string][]byte{"archive": file})
+	}
+	undo := func(k *kept) {
+		t.Helper()
+		must[contract.None](t, core, k, "undoOpening", contract.None{}, nil)
+	}
+
+	fresh := newKept()
+	open(fresh, with)
+	if got := desksOf(t, core, fresh); len(got) != 1 || !jsonEqual(t, got[0], made.Desk) {
+		t.Fatalf("the desk is not as it was: %+v", got)
+	}
+	undo(fresh)
+	if got := desksOf(t, core, fresh); len(got) != 0 {
+		t.Fatalf("the desk of the file is still here: %+v", got)
+	}
+
+	open(k, without)
+	if got := desksOf(t, core, k); len(got) != 0 {
+		t.Fatalf("a desk without its racks is still here: %+v", got)
+	}
+	undo(k)
+	if got := desksOf(t, core, k); len(got) != 1 || !jsonEqual(t, got[0], made.Desk) {
+		t.Fatalf("the desk did not come back: %+v", got)
+	}
+}
+
+// What a Stellwerk without desks set aside does not say anything about them.
+func TestWhatWasSetAsideBeforeThereWereDesksLeavesThemAlone(t *testing.T) {
+	core, k := withGear(t), newKept()
+	file := must[contract.File](t, core, k, "saveEverything", contract.None{}, nil).Content
+	must[contract.None](t, core, k, "openEverything", struct{}{}, map[string][]byte{"archive": file})
+	var aside map[string]json.RawMessage
+	if err := json.Unmarshal(k.records["before"], &aside); err != nil {
+		t.Fatal(err)
+	}
+	if _, there := aside["Desks"]; !there {
+		t.Fatalf("desks are not set aside: %s", k.records["before"])
+	}
+	delete(aside, "Desks")
+	k.records["before"], _ = json.Marshal(aside)
+	laidOut(t, core, k)
+	must[contract.None](t, core, k, "undoOpening", contract.None{}, nil)
+	if len(desksOf(t, core, k)) != 1 {
+		t.Error("the desk is gone")
+	}
+}
+
+func TestADeskGoesToSomebodyWithItsRacksAndTheirsAreRecognised(t *testing.T) {
+	core, a, b := withGear(t), newKept(), newKept()
+	made, second := laidOut(t, core, a)
+	file := must[contract.File](t, core, a, "saveDeskFile", contract.DeskQuery{Desk: "d"}, nil).Content
+
+	found := read(t, core, b, file)
+	if found.Kind != "desk" || found.Desk == nil || !jsonEqual(t, *found.Desk, made.Desk) || len(found.Members) != 2 || found.Members[1] != (contract.FileMember{ID: second, Name: "Second"}) {
+		t.Fatalf("%+v", found)
+	}
+	look := func(k *kept, file []byte, target string) contract.FileContent {
+		t.Helper()
+		return must[contract.FileContent](t, core, k, "readRackFile", contract.FileLook{Member: second, Target: target}, map[string][]byte{"file": file})
+	}
+	if one := look(b, file, ""); one.Kind != "rack" || one.Relation != planning.RelationNew || one.Name != "Second" {
+		t.Fatalf("%+v", one)
+	}
+	opened := must[contract.PlanningState](t, core, b, "openRackFile", contract.FileOpening{Member: second, As: contract.OpenNew, Revision: list(t, core, b).Revision}, map[string][]byte{"file": file})
+	theirs := opened.Workspace.Versions[len(opened.Workspace.Versions)-1].ID
+	if again := look(b, file, ""); again.Relation != planning.RelationSame || again.Target != theirs {
+		t.Fatalf("%+v", again)
+	}
+	// The rack comes back further along, in a file of its own, and belongs to the one that left on the desk.
+	moveTo(t, core, b, theirs, 30)
+	relation(t, core, a, saveFile(t, core, b, theirs), planning.RelationFurther, second)
+
+	if _, err := do[contract.FileContent](t, core, b, "readRackFile", contract.FileLook{Member: "gone"}, map[string][]byte{"file": file}); kindOf(err) != contract.Invalid {
+		t.Errorf("a rack that is not in the file: %v", err)
+	}
+	if _, err := do[contract.File](t, core, b, "saveDeskFile", contract.DeskQuery{Desk: "gone"}, nil); kindOf(err) != contract.Invalid {
+		t.Errorf("a desk that is not there: %v", err)
+	}
+}
+
+func TestADeskOfANewerStellwerkIsNamedAsThat(t *testing.T) {
+	core, k := withGear(t), newKept()
+	laidOut(t, core, k)
+	file := must[contract.File](t, core, k, "saveDeskFile", contract.DeskQuery{Desk: "d"}, nil).Content
+	for says, change := range map[string][2]string{
+		"newer":     {`"format":1,"id":"d"`, `"format":9,"stands":[],"id":"d"`},
+		"Stellwerk": {`"things":[`, `"thinks":[],"things":[`},
+	} {
+		other := rewritten(t, file, func(manifest []byte) []byte {
+			return bytes.Replace(manifest, []byte(change[0]), []byte(change[1]), 1)
+		})
+		if bytes.Equal(manifestOf(t, other), manifestOf(t, file)) {
+			t.Fatalf("%s: nothing to change in %s", says, manifestOf(t, file))
+		}
+		_, err := do[contract.FileContent](t, core, newKept(), "readRackFile", contract.FileLook{}, map[string][]byte{"file": other})
+		if kindOf(err) != contract.Invalid || !bytes.Contains([]byte(err.Error()), []byte(says)) {
+			t.Errorf("%s: %v", says, err)
+		}
+	}
 }

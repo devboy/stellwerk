@@ -102,6 +102,11 @@ func Empty(id string) Desk {
 	return Desk{Format: Format, ID: id, Things: []Thing{}, Cables: []DeskCable{}}
 }
 
+// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none.
+func (d Desk) Bare() bool {
+	return len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0 && d.Name == "" && d.Size == nil
+}
+
 // Revision names this state of the desk.
 func (d Desk) Revision() string {
 	data, _ := json.Marshal(d)

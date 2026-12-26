@@ -9,6 +9,7 @@ import (
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/gear"
+	"github.com/devboy/stellwerk/internal/planning"
 )
 
 func (a App) LoadDesks(context.Context, contract.None) (contract.DeskList, error) {
@@ -26,11 +27,15 @@ func (a App) LoadDesks(context.Context, contract.None) (contract.DeskList, error
 	return list, nil
 }
 
-func (a App) ChangeDesk(_ context.Context, change desk.DeskChange) (contract.ChangedDesk, error) {
+func (a App) ChangeDesk(ctx context.Context, change desk.DeskChange) (contract.ChangedDesk, error) {
 	if a.ports.Desks == nil {
 		return contract.ChangedDesk{}, unsupported(noDesks)
 	}
-	next, back, err := a.ports.Desks.Change(change, a.judgeDesk)
+	list, err := a.LoadPlanning(ctx, contract.None{})
+	if err != nil {
+		return contract.ChangedDesk{}, err
+	}
+	next, back, err := a.ports.Desks.Change(change, func(before, next desk.Desk) error { return a.judgeDesk(before, next, list.Workspace) })
 	if err != nil {
 		return contract.ChangedDesk{}, classifyPlanning(err)
 	}
@@ -39,34 +44,22 @@ func (a App) ChangeDesk(_ context.Context, change desk.DeskChange) (contract.Cha
 
 // judgeDesk looks at what a change puts on the desk or sets, and leaves alone what was there before: that may be of a
 // newer Stellwerk.
-func (a App) judgeDesk(before, next desk.Desk) error {
+func (a App) judgeDesk(before, next desk.Desk, list planning.PlanningWorkspace) error {
 	for _, thing := range next.Things {
 		was, stood := before.Thing(thing.ID)
 		var err error
 		switch {
 		case stood && was.Rack == thing.Rack && was.Gear == thing.Gear && maps.Equal(was.Values, thing.Values):
 		case thing.Rack != "":
-			err = a.judgeRack(thing.Rack)
+			if _, ok := list.Version(thing.Rack); !ok {
+				err = contract.Refuse(contract.Invalid, fmt.Sprintf("There is no rack %q.", thing.Rack))
+			}
 		default:
 			err = a.judgeGear(thing)
 		}
 		if err != nil {
 			return err
 		}
-	}
-	return nil
-}
-
-func (a App) judgeRack(id string) error {
-	if a.ports.Versions == nil {
-		return unsupported(noVersions)
-	}
-	list, _, err := a.ports.Versions.Snapshot()
-	if err != nil {
-		return classifyPlanning(err)
-	}
-	if _, ok := list.Version(id); !ok {
-		return contract.Refuse(contract.Invalid, fmt.Sprintf("There is no rack %q.", id))
 	}
 	return nil
 }

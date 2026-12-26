@@ -50,7 +50,8 @@ func (c Core) compose(s *session) (app.App, error) {
 	if err != nil {
 		return app.App{}, err
 	}
-	planner := planning.Open(&shelf{s}, rack)
+	desks := desk.Open(deskShelf{s})
+	planner := planning.Open(&shelf{s}, rack, desks)
 	return app.New(app.Ports{
 		Rack: func(id string) (app.Rack, error) {
 			if id == "" {
@@ -62,7 +63,7 @@ func (c Core) compose(s *session) (app.App, error) {
 			}
 			return document, nil
 		},
-		Versions: planner, Pictures: pictures{s}, Library: c.Library, Desks: desk.Open(deskShelf{s}), Gear: c.Gear,
+		Versions: planner, Pictures: pictures{s}, Library: c.Library, Desks: desks, Gear: c.Gear,
 	}), nil
 }
 

@@ -7,6 +7,7 @@ import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
   START,
+  type About,
   type Change,
   type Document,
   type Histories,
@@ -163,7 +164,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       await hub.follow();
       await findDesk();
     },
-    commit: (change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
+    commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
       hub.make(held => (held as Session).commit(change, lead, named)),
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) =>
       hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches)),

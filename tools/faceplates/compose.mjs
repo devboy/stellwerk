@@ -134,7 +134,7 @@ export function compose(definition, description, look = definition.id) {
       // A view that builds the parts itself builds these too.
       ...(hardware === drawPart ? [...coloured(plate), ...plate.screwHeads].map(drawScrewHead) : []),
       ...inOrder.map(hardware),
-      ...(hardware === drawFlat && print.top.length ? plate.parts.filter(hasCap).map(drawCapTop) : []),
+      ...(hardware === drawFlat ? plate.parts.filter(hasCap).map(drawCapTop) : []),
       ...print.top,
       ...leds.map(drawLed),
     ]);

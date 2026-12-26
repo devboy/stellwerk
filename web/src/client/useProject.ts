@@ -24,6 +24,7 @@ export function useProject() {
         },
         saveRack: request => backend().saveRack(request),
         importModules: request => backend().importModules(request),
+        restatePassport: request => backend().restatePassport(request),
       },
       HISTORIES,
       {

@@ -88,6 +88,7 @@ function open(
       return answer(rack);
     },
     importModules: async () => answer(undefined),
+    restatePassport: async () => {},
   };
   const racks = createRacks(
     store,

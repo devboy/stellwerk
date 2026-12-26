@@ -5,6 +5,7 @@ package gear
 import (
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -41,6 +42,40 @@ type GearBody struct {
 	Color  string  `json:"color"`
 	// Finish is what it is made of; without one it is painted.
 	Finish project.Finish `json:"finish,omitempty"`
+	Recess *GearRecess    `json:"recess,omitempty"`
+}
+
+// GearRecess is a flat field sunk into sides of the case, the same distance from every edge of each.
+type GearRecess struct {
+	Sides    []RecessSide `json:"sides"`
+	MarginMM float64      `json:"marginMm"`
+	DepthMM  float64      `json:"depthMm"`
+	// CornerMM rounds the corners of the field.
+	CornerMM float64 `json:"cornerMm,omitempty"`
+}
+
+// RecessSide is a side of the case, left and right as seen from the front.
+type RecessSide string
+
+const (
+	RecessFront RecessSide = "front"
+	RecessLeft  RecessSide = "left"
+	RecessRight RecessSide = "right"
+)
+
+func (RecessSide) Values() []RecessSide { return []RecessSide{RecessFront, RecessLeft, RecessRight} }
+
+const maxRecessMM = 10
+
+// fits reports whether the field leaves a rim and has room on the lowest side of the body.
+func (r GearRecess) fits(b GearBody) bool {
+	for i, side := range r.Sides {
+		if !slices.Contains(side.Values(), side) || slices.Contains(r.Sides[:i], side) {
+			return false
+		}
+	}
+	room := min(b.WidthMM, b.DepthMM, b.frontMM())/2 - r.MarginMM
+	return len(r.Sides) > 0 && r.MarginMM > b.EdgeMM && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && r.CornerMM < room
 }
 
 // GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
@@ -105,7 +140,7 @@ func (g Gear) Validate() error {
 		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)
 	}
 	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
-		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() {
+		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || b.Recess != nil && !b.Recess.fits(b) {
 		return fmt.Errorf("%s has an impossible body", g.ID)
 	}
 	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < b.HeightMM+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {

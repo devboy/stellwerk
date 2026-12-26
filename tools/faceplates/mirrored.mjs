@@ -26,9 +26,14 @@ const MARKS = {
   rotate: degrees => -degrees,
 };
 
-const mark = (entry, width) =>
-  entry &&
-  Object.fromEntries(Object.entries(entry).map(([key, value]) => [key, MARKS[key] ? MARKS[key](value, width) : value]));
+const mark = (entry, width) => {
+  if (!entry) return entry;
+  const put = Object.fromEntries(
+    Object.entries(entry).map(([key, value]) => [key, MARKS[key] ? MARKS[key](value, width) : value]),
+  );
+  // What is printed upside down, to be read over the edge, is read from the other side now. It runs on the same way.
+  return Math.abs(entry.rotate ?? 0) > 90 ? { ...put, rotate: put.rotate + 180, align: entry.align } : put;
+};
 
 /** The description of a back turned into that of the back folded up, `width` millimetres wide. */
 export const mirrored = ({ title, sign, print = [], leds = [], parts = [], ...rest }, width) => ({

@@ -2,7 +2,15 @@
  * One rack and everything that changes it: opening, saving, undo and redo, imports, and what to do when a save does not
  * work. Several can be open beside each other; `desk/racks` holds them. It knows no view.
  */
-import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, RackState } from '../generated/contracts';
+import type {
+  ImportedModules,
+  ModuleChoice,
+  ModuleImport,
+  PassportChange,
+  Project,
+  RackSave,
+  RackState,
+} from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { Way } from './desk/journal.ts';
 import type { KeptHistory } from './historyStore';
@@ -17,7 +25,7 @@ export type Document = { rack: string; name: string };
 
 export type Change = (project: Project) => Project;
 /** What is known about a change besides its effect. `lead` are the modules it was about. */
-export type About = { title?: string; lead?: ReadonlySet<string> };
+export type About = { title?: string; lead?: ReadonlySet<string>; arrived?: readonly string[] };
 /** The latest thing that was saved: a change, or one taken back or made again. `before` and `after` are always those of the change itself. */
 export type LastChange = About & {
   serial: number;
@@ -36,6 +44,7 @@ export type Racks = {
   loadRack(request: { rack?: string }): Promise<RackState>;
   saveRack(request: RackSave): Promise<RackState>;
   importModules(request: ModuleImport): Promise<ImportedModules>;
+  restatePassport(request: PassportChange): Promise<void>;
 };
 export type Histories = {
   read(rack: string | undefined): Promise<KeptHistory | null>;
@@ -102,7 +111,7 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
         needsReload: false,
         saveState: 'saved',
       });
-      if (kept) history.show(kept);
+      if (kept) history.restore(kept);
       else history.forget();
       return true;
     }, true);
@@ -128,7 +137,7 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
       const now = store.state();
       if (current.revision === revision || now.busy || now.snapshot!.revision !== revision) return;
       history.adopt(current);
-      history.show(stored?.etag === current.revision ? stored : { past: [], future: [] });
+      history.restore(stored?.etag === current.revision ? stored : { past: [], future: [] });
     } catch (cause) {
       store.fail(messageOf(cause));
     }
@@ -141,8 +150,15 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
         { past, future } = store.state(),
         target = (way === 'undo' ? past : future).at(-1);
       if (!project || !target) return false;
+      const arrived = history.arrivedWith(target);
+      const restate = async (present: boolean) => {
+        if (arrived?.length) await racks.restatePassport({ rack, states: [...arrived], present });
+      };
+      // Taken out before and put in after: whatever fails, nothing counts as built on that is not.
+      if (way === 'undo') await restate(false);
       if (!(await write({ what: way, target, operation: save(target), unsaved: { recoveryDraft: target } })))
         return false;
+      if (way === 'redo') await restate(true);
       history.stepped(way === 'undo' ? 'undone' : 'redone', past, future, project, target);
       return true;
     }, despiteRecovery);
@@ -173,7 +189,7 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
       return store.state().needsReload ? `${name()} has to be loaded again first` : null;
     },
     step,
-    commit: (change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
+    commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
       store.run(async () => {
         const project = writable();
         if (!project) return false;
