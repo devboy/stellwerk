@@ -110,12 +110,20 @@ function jackParts(x: number, y: number, diameter: number, port: Port): Hardware
           },
         ] satisfies HardwarePart[])
       : ([
-          {
-            shape: 'sleeve',
-            finish: 'rubber',
-            position: [x, y, PANEL_FRONT_Z],
-            scale: [nut * 0.64, nut * 0.64, NUT_HEIGHT * 0.8],
-          },
+          // A finished nut keeps a ring of bare metal around the hole.
+          nutColor
+            ? {
+                shape: 'sleeve',
+                finish: 'nickel',
+                position: [x, y, PANEL_FRONT_Z],
+                scale: [nut * 0.7, nut * 0.7, NUT_HEIGHT * 1.02],
+              }
+            : {
+                shape: 'sleeve',
+                finish: 'rubber',
+                position: [x, y, PANEL_FRONT_Z],
+                scale: [nut * 0.64, nut * 0.64, NUT_HEIGHT * 0.8],
+              },
           { shape: 'disc', finish: 'bore', position: [x, y, PANEL_FRONT_Z + 0.2], scale: [nut * 0.62, nut * 0.62, 1] },
         ] satisfies HardwarePart[])),
   ];

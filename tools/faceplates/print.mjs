@@ -186,8 +186,11 @@ function stroke(plate, mark, weight = 'rule') {
   };
 }
 
+/** The length of an arrow head; on a small arc it follows the radius. */
+const headSize = ({ head = 2, arc: centre, r }) => (centre === undefined ? head : Math.min(head, r * 1.1));
+
 function head(plate, mark, from, to) {
-  const size = mark.head ?? 2,
+  const size = headSize(mark),
     angle = (Math.atan2(to[0] - from[0], from[1] - to[1]) * 180) / Math.PI;
   return icon('up', around(to, -size * 0.4, angle), { size, color: mark.color ?? plate.panel.ink, rotate: angle });
 }
@@ -258,19 +261,19 @@ const DRAW = {
       { from = -140, to = 140 } = mark;
     out.svg.push(path(arc(centre, mark.r, from, to), stroke(plate, mark)));
     // An arrow points on past the end it sits on.
+    // A head shortened to fit sits astride the end and lies along the circle; a full one stops at it.
+    const size = headSize(mark),
+      small = size < (mark.head ?? 2),
+      half = ((size / 2 / mark.r) * 180) / Math.PI;
     for (const [ends, angle, onward] of [
       [['start', 'from', 'both'], from, -1],
       [['end', 'to', 'both'], to, 1],
     ]) {
-      if (ends.includes(mark.arrow))
-        out.svg.push(
-          head(
-            plate,
-            mark,
-            around(centre, mark.r, angle - onward * Math.sign(to - from) * 8),
-            around(centre, mark.r, angle),
-          ),
-        );
+      if (!ends.includes(mark.arrow)) continue;
+      const turn = onward * Math.sign(to - from),
+        tail = angle - turn * (small ? half : 8),
+        tip = small ? angle + turn * half : angle;
+      out.svg.push(head(plate, mark, around(centre, mark.r, tail), around(centre, mark.r, tip)));
     }
     if (mark.dots)
       for (const angle of [from, to])

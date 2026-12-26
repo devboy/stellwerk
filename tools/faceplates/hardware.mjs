@@ -227,8 +227,13 @@ function jack(part) {
     circle(x, y, nut * 0.78, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 }),
     collar
       ? finished(disc(x, y, nut), nutColor) + sleeve(x, y, nut, collar)
-      : circle(x, y, nut * 0.62, { fill: 'url(#nickel-inner)', stroke: '#45484b', 'stroke-width': 0.16 }) +
+      : // A finished nut keeps a thin bright ring of bare metal around the hole.
         finished(disc(x, y, nut), nutColor) +
+        circle(x, y, nut * (nutColor ? 0.56 : 0.62), {
+          fill: nutColor ? 'url(#nickel)' : 'url(#nickel-inner)',
+          stroke: '#45484b',
+          'stroke-width': 0.16,
+        }) +
         circle(x, y, nut * 0.48, { fill: BORE }),
     // The contact spring glints at the back of the bore.
     path(`M${spots([around([x, y], glint, 130)])}A${glint} ${glint} 0 0 1 ${spots([around([x, y], glint, 230)])}`, {
