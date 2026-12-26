@@ -14,7 +14,13 @@
     "heightMm": 84,
     "edgeMm": 1,
     "feetMm": 4.2,
-    "color": "#2f2f2f"
+    "color": "#2f2f2f",
+    "recess": {
+      "sides": ["front", "left", "right"],
+      "marginMm": 7,
+      "depthMm": 2.5,
+      "cornerMm": 7
+    }
   },
   "top": {
     "finish": "black",
