@@ -43,4 +43,5 @@
 .k-ask h2, .k-ask p { margin: 0; }
 .k-ask__answers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gap-2); }
 :root:has(.k-ask[data-turn='first']) .k-ask:not([data-turn='first']),
-:root:has(.k-ask:not([data-turn='later'])) .k-ask[data-turn='later'] { display: none; }
+:root:has(.k-ask:not([data-turn='later'])) .k-ask[data-turn='later'],
+:root:is([data-opening], [data-arriving]) .k-ask[data-turn='later'] { display: none; }

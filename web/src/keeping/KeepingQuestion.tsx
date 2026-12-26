@@ -10,11 +10,13 @@ type Props = {
   file: File | null;
   files: EverythingFile;
   storage: StorageAdvice;
+  /** Asks the browser to keep the work, where that takes a press of the user. */
+  onKeep?(): void;
   onCancel(): void;
 };
 
 /** The one question there is about the files at a time: before opening one, after it, or about the browser's storage. */
-export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dismiss }, onCancel }: Props) {
+export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dismiss }, onKeep, onCancel }: Props) {
   const { busy, opened } = files;
   if (sheet === OPENING && file)
     return (
@@ -43,19 +45,21 @@ export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dis
       </Ask>
     );
   if (!said) return null;
+  const text = {
+    full: 'Soon nothing more can be saved. Save everything to a file, then free some space.',
+    forgets: 'Safari deletes what a page keeps after seven days without a visit.',
+    remind: `${kept ? '' : 'The browser has not promised to keep it, and may delete it when space runs short. '}Save everything to a file now and then.`,
+  }[said];
   return (
     <Ask
       turn="later"
       title={said === 'full' ? 'This browser is nearly full' : 'Your work is only in this browser'}
-      text={
-        said === 'full'
-          ? 'Soon nothing more can be saved. Save everything to a file, then free some space.'
-          : `${kept ? '' : 'The browser has not promised to keep it, and may delete it when space runs short. '}Save everything to a file now and then.`
-      }
+      text={text}
     >
       <Button look="main" disabled={busy} onClick={() => void files.save()}>
         Save a file
       </Button>
+      {said === 'remind' && onKeep && <Button onClick={onKeep}>Ask to keep it</Button>}
       <Button onClick={dismiss}>Not now</Button>
     </Ask>
   );

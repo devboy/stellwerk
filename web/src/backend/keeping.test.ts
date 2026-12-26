@@ -9,6 +9,7 @@ const storage = (usage: number, quota: number, persisted: boolean) =>
     persisted: async () => persisted,
     persist: async () => persisted,
   }) as unknown as StorageManager;
+const deleting = { deletesUnvisited: true, asksAloud: false };
 
 test('space counts as nearly used up with little left, relatively or absolutely', async () => {
   const condition = (usage: number, quota: number) =>
@@ -20,6 +21,14 @@ test('space counts as nearly used up with little left, relatively or absolutely'
   assert.equal(await condition(0.3 * GB, 0.35 * GB), true);
 });
 
+test('a browser that deletes what is not visited forgets, unless it has promised to keep it', async () => {
+  const forgets = async (persisted: boolean) =>
+    (await browserKeeping(storage(0, 10 * GB, persisted), deleting).condition()).forgets;
+  assert.equal(await forgets(false), true);
+  assert.equal(await forgets(true), false);
+});
+
 test('a browser that says nothing has promised nothing', async () => {
-  assert.deepEqual(await browserKeeping(undefined).condition(), { kept: false, nearlyFull: false });
+  const { kept, nearlyFull } = await browserKeeping({} as StorageManager).condition();
+  assert.deepEqual({ kept, nearlyFull }, { kept: false, nearlyFull: false });
 });
