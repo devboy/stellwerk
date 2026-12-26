@@ -125,7 +125,8 @@ export function createSurroundings({
           solidAt(stand.obstacle(), holder.matrixWorld),
         ];
       }
-      layout = next;
+      // While a thing is carried the desk grows under it at once, and the room waits until it is down.
+      layout = shown?.inHand && layout ? { ...next, rug: layout.rug, room: layout.room, poster: layout.poster } : next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
       yield* room.arrange(layout, lit, studioVisible());

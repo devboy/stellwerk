@@ -33,8 +33,8 @@ export type WorkspaceLayout = {
   rug: SurfaceRect & { thickness: number };
   listener: Point3;
   speakers: { x: number; z: number; yaw: number; tweeterY: number }[];
-  /** Where the right speaker would stand if only what is tall were on the desk: the wall is free from there on. */
-  clearOfTall: number;
+  /** Where the poster hangs on the back wall, left to right: in a wide picture and in a narrow one. */
+  poster: { wide: number; narrow: number };
   floorPlant: { x: number; z: number; height: number };
   deskPlant: Point3;
   deskLamp: Point3;
@@ -49,8 +49,19 @@ const GEAR_CASE_GAP = 72;
 const DROP_CASE_GAP = 8;
 const GEAR_EDGE_MARGIN = 48;
 const DESK_GROWTH_STEP = 100;
-const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560 };
-const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250 };
+/** As wide as this it is under the smallest desk; under a wider one it keeps `rim` showing at the sides. */
+export const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560, rim: 600 };
+/**
+ * The side walls stand `width` apart while the desk reaches no further than `reach` from the middle; beyond that each
+ * steps back by whole acoustic panels, on the side the desk grew to.
+ */
+const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250, reach: 1250, step: 620 };
+/** The brick piers of the back wall, at both sides of the middle. */
+export const BACK_PIERS = { offset: 1830, width: 520, depth: 190 };
+/** The poster with its frame, and what it keeps free beside it. */
+export const POSTER = { width: 592, onPanels: 64, gap: 40, usual: 700 };
+/** What can stand between the seat and the wall, as half its width. */
+const IN_FRONT = { speaker: 110, lamp: 200 };
 const TWEETER_HEIGHT = 1200;
 /** What stands higher than this above the desk hides the wall behind it; devices and skiffs don't. */
 const TALL = 200;
@@ -180,8 +191,8 @@ export function planWorkspace(
   const tall = [first, ...others.filter(({ max }) => max.y - topY > TALL)].map(caseOutline);
   const rugBack = deskFront - RUG.underDesk;
   const rug = {
-    minX: centerX - RUG.width / 2,
-    maxX: centerX + RUG.width / 2,
+    minX: Math.min(centerX - RUG.width / 2, desk.minX - RUG.rim),
+    maxX: Math.max(centerX + RUG.width / 2, desk.maxX + RUG.rim),
     minZ: rugBack,
     maxZ: rugBack + RUG.depth,
     thickness: RUG.thickness,
@@ -200,7 +211,14 @@ export function planWorkspace(
   });
 
   const roomBack = deskBack - ROOM.behindDesk;
-  const roomHalf = Math.max(ROOM.width / 2, desk.maxX - centerX + 900, centerX - desk.minX + 900);
+  const wallAt = (reach: number) => ROOM.width / 2 + Math.ceil(Math.max(0, reach - ROOM.reach) / ROOM.step) * ROOM.step;
+  const walls = { minX: centerX - wallAt(centerX - desk.minX), maxX: centerX + wallAt(desk.maxX - centerX) };
+  const floorLamp = { x: desk.maxX + 420, z: deskBack - 1780 };
+
+  // Beside a wider case the poster moves out twice as far as the case takes the speaker, or that would cover its edge.
+  const clear = speakerPlaces(desk, tall, centerX)[1]!.x,
+    hiding = [...speakers.map(({ x, z }) => ({ x, z, half: IN_FRONT.speaker })), { ...floorLamp, half: IN_FRONT.lamp }],
+    wall = { z: roomBack + POSTER.onPanels, ...walls };
   return {
     floorY,
     caseTop: Math.max(first.max.y, ...others.map(({ max }) => max.y)),
@@ -208,19 +226,46 @@ export function planWorkspace(
     rug,
     listener,
     speakers,
-    clearOfTall: speakerPlaces(desk, tall, centerX)[1]!.x,
+    poster: {
+      wide: posterPlace(clear * 2 - POSTER.usual, wall, listener, hiding),
+      narrow: posterPlace(-clear, wall, listener, hiding),
+    },
     floorPlant: { x: desk.minX - 460, z: deskBack - 160, height: 1450 },
     deskPlant: setDown(plant),
     deskLamp: setDown(lamp),
-    floorLamp: { x: desk.maxX + 420, z: deskBack - 1780 },
+    floorLamp,
     room: {
-      minX: centerX - roomHalf,
-      maxX: centerX + roomHalf,
+      ...walls,
       minZ: roomBack,
       maxZ: roomBack + ROOM.depth,
       ceilingY: floorY + ROOM.height,
     },
   };
+}
+
+/**
+ * The place nearest to the wanted one where the poster hangs whole on a stretch of wall between the piers, with no
+ * speaker or lamp before it as seen from the seat.
+ */
+function posterPlace(
+  wanted: number,
+  wall: { minX: number; maxX: number; z: number },
+  seat: Point3,
+  before: readonly { x: number; z: number; half: number }[],
+): number {
+  const half = POSTER.width / 2,
+    inner = BACK_PIERS.offset - BACK_PIERS.width / 2 - half - POSTER.gap,
+    outer = BACK_PIERS.offset + BACK_PIERS.width / 2 + half + POSTER.gap;
+  const whole = (x: number) =>
+    (Math.abs(x) <= inner || Math.abs(x) >= outer) && x - half >= wall.minX && x + half <= wall.maxX;
+  const seen = (x: number) =>
+    before.every(thing => {
+      const spread = (seat.z - wall.z) / (seat.z - thing.z);
+      return Math.abs(x - (seat.x + (thing.x - seat.x) * spread)) >= thing.half * spread + half;
+    });
+  const side = Math.sign(wanted) || 1;
+  const places = [wanted, side * inner, side * outer, -side * inner, -side * outer];
+  return places.find(x => whole(x) && seen(x)) ?? places.find(whole) ?? side * inner;
 }
 
 /** The height something standing at this point rests on. */
