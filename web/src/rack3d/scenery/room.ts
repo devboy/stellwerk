@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { KEEP_SEPARATE } from '../staticMerge.ts';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets, TextureSet } from './studioAssets.ts';
 import { mesh, millimetreUVs, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
@@ -11,7 +12,10 @@ const TRIM = 14;
 const BACK_PIER_OFFSET = 1830;
 const SIDE_PIERS = [1330, 3470, 5530];
 
-type Finishes = Record<'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'timber', THREE.MeshStandardMaterial>;
+type Finishes = Record<
+  'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'hung' | 'timber',
+  THREE.MeshStandardMaterial
+>;
 
 function createFinishes(assets: StudioAssets): Finishes {
   const mapped = (
@@ -29,6 +33,8 @@ function createFinishes(assets: StudioAssets): Finishes {
       ...parameters,
     });
   };
+  const fabric = () =>
+    mapped('acoustic-fabric', 420, { color: false }, { color: 0x3a3c3f, normalScale: new THREE.Vector2(0.8, 0.8) });
   return {
     floor: mapped(
       'wood-floor',
@@ -44,12 +50,9 @@ function createFinishes(assets: StudioAssets): Finishes {
     ),
     ceiling: mapped('wall-plaster', 1700, {}, { color: 0x26282c, normalScale: new THREE.Vector2(0.4, 0.4) }),
     brick: mapped('brick', 1180, {}, { color: 0xf3e6d4, normalScale: new THREE.Vector2(2.1, 2.1) }),
-    fabric: mapped(
-      'acoustic-fabric',
-      420,
-      { color: false },
-      { color: 0x3a3c3f, normalScale: new THREE.Vector2(0.8, 0.8) },
-    ),
+    fabric: fabric(),
+    // Fades as the camera rises past it, so it has a material of its own.
+    hung: Object.assign(fabric(), { transparent: true }),
     timber: standard({ map: assets.texture('oak-desk', 'color', { width: 900 }), color: 0xd6c3a8, roughness: 0.55 }),
   };
 }
@@ -57,6 +60,22 @@ function createFinishes(assets: StudioAssets): Finishes {
 /** A one-sided wall or ceiling: seen from inside, invisible from behind so it never hides the rack. */
 function surface(width: number, height: number, material: THREE.Material, name: string) {
   return mesh(millimetreUVs(new THREE.PlaneGeometry(width, height)), material, { name, castShadow: false });
+}
+
+/** So far below what hangs over the desk the camera begins to see through it. */
+const FADE_MM = 250;
+
+/**
+ * Lets what hangs over the desk go as the camera rises to its underside, so that it never stands between the camera and
+ * the desk. Its shadow and its light stay.
+ */
+function fadeFromAbove(hung: THREE.Mesh, underside: number) {
+  const material = hung.material as THREE.MeshStandardMaterial;
+  hung.userData[KEEP_SEPARATE] = true;
+  hung.onBeforeRender = (_renderer, _scene, camera) => {
+    material.opacity = THREE.MathUtils.clamp((underside - camera.position.y) / FADE_MM, 0, 1);
+    material.depthWrite = material.opacity === 1;
+  };
 }
 
 /** A box fixed to a wall, without its hidden rear face. Local +Z points into the room. */
@@ -162,12 +181,13 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
     for (const z of [2400, 4500]) absorber(group, along(room.minZ + z), 1300, 1500, 1330);
     for (const z of [980, 1680, 3120, 3820, 5180, 5880]) line(group, along(room.minZ + z));
   }
-  const cloud = wallBox({ width: 1180, height: 2700, depth: 60 }, finishes.fabric, 'ceiling-cloud', [
+  const cloud = wallBox({ width: 1180, height: 2700, depth: 60 }, finishes.hung, 'ceiling-cloud', [
     centerX,
     room.ceilingY,
     room.minZ + 2700,
   ]);
   cloud.rotation.x = Math.PI / 2;
+  fadeFromAbove(cloud, room.ceilingY - 60);
   object.add(cloud);
   return object;
 }
