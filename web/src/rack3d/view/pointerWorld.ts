@@ -80,6 +80,7 @@ export function createPointerWorld({
     plugUnder: ray => cables.plugUnder(ray),
     topPlug: patching.plugOnTop,
     onHand: patching.aimHand,
+    hitsCase: ray => model.hitsCase(ray),
     onDoubleClickBeside(ray) {
       if (model.hitsCase(ray)) props().onOpenCase();
     },

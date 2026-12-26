@@ -5,7 +5,6 @@ import type { DeskTarget } from '../views/desk.ts';
 import type { Chosen } from './useChosen.ts';
 
 export type ClickMeaning =
-  | { do: 'put' }
   | { do: 'keep-module' }
   | { do: 'plug'; end: DeskEnd }
   | { do: 'miss' }
@@ -16,8 +15,6 @@ export type ClickMeaning =
   | { do: 'pull'; cable: DeskCable; side: CableSide };
 
 type Situation = {
-  /** A thing is in the hand. */
-  holdsThing: boolean;
   hand: 'empty' | 'cable' | 'modules';
   chosen: Chosen;
   rack: string;
@@ -28,7 +25,6 @@ type Situation = {
 };
 
 export function meaningOfClick(target: DeskTarget, now: Situation): ClickMeaning {
-  if (now.holdsThing) return { do: 'put' };
   if (now.hand === 'modules') return { do: 'keep-module' };
   const cable = target.on === 'cable' || target.on === 'plug' ? now.cable(target.cable) : undefined;
   if (now.hand === 'cable') {
@@ -41,7 +37,7 @@ export function meaningOfClick(target: DeskTarget, now: Situation): ClickMeaning
     case 'thing': {
       const thing = now.thing(target.thing);
       if (thing?.rack && thing.rack !== now.rack) return { do: 'open', thing: thing.id };
-      return { do: 'choose', chosen: thing?.gear ? { on: 'thing', thing: thing.id } : null };
+      return { do: 'choose', chosen: thing ? { on: 'thing', thing: thing.id } : null };
     }
     case 'jack':
       return { do: 'choose', chosen: { on: 'jack', thing: target.thing, id: target.id } };

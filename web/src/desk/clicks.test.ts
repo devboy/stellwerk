@@ -6,10 +6,10 @@ import { meaningOfClick } from './clicks.ts';
 const things: Thing[] = [
   { id: 'octa', gear: 'a/b', place: { x: 0, z: 0 } },
   { id: 'other', rack: 'other', place: { x: 0, z: 0 } },
+  { id: 'here', rack: 'rack', place: { x: 0, z: 0 } },
 ];
 const cable: DeskCable = { id: 'c', from: { thing: 'octa', port: 'out' }, to: { thing: 'speakers', port: 'left' } };
 const now = (over: Partial<Parameters<typeof meaningOfClick>[1]> = {}): Parameters<typeof meaningOfClick>[1] => ({
-  holdsThing: false,
   hand: 'empty',
   chosen: null,
   rack: 'rack',
@@ -17,10 +17,6 @@ const now = (over: Partial<Parameters<typeof meaningOfClick>[1]> = {}): Paramete
   cable: id => (id === cable.id ? cable : undefined),
   gone: () => false,
   ...over,
-});
-
-test('with a thing in the hand any click puts it down', () => {
-  assert.deepEqual(meaningOfClick({ on: 'jack', thing: 'octa', id: 'out' }, now({ holdsThing: true })), { do: 'put' });
 });
 
 test('a cable in the hand goes into a jack, also into one that has a plug', () => {
@@ -42,4 +38,12 @@ test('another rack is opened by a click, gear is chosen', () => {
     do: 'choose',
     chosen: { on: 'thing', thing: 'octa' },
   });
+});
+
+test('a rack is chosen by its case like a device; another one comes to hand first', () => {
+  assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'here' }, now()), {
+    do: 'choose',
+    chosen: { on: 'thing', thing: 'here' },
+  });
+  assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'other' }, now()), { do: 'open', thing: 'other' });
 });

@@ -1,3 +1,4 @@
+import type { Solid } from './cableExits.ts';
 import * as THREE from 'three';
 import { turnedBy } from '../hardware/controlFootprint.ts';
 import { PANEL_FRONT_Z, type SiteVolume } from './hardwareParts.ts';
@@ -56,6 +57,20 @@ function pushOutOfPart(point: THREE.Vector3, { x, y, volume }: Part): boolean {
     point.y += outY;
   }
   return true;
+}
+
+/** The knobs, faders and switches that stand out, each as a round pin, for whatever has to keep clear of them. */
+export function knobSolids(panels: Iterable<PickPanel>): Solid[] {
+  return [...panels].flatMap(({ object, sites }) =>
+    sites.flatMap(({ kind, x, y, volume }) => {
+      if (kind !== 'control' || !volume || volume.depth <= STANDS_OUT_MM) return [];
+      return {
+        from: object.localToWorld(new THREE.Vector3(x, y, PANEL_FRONT_Z)),
+        to: object.localToWorld(new THREE.Vector3(x, y, PANEL_FRONT_Z + volume.depth)),
+        radius: Math.min(volume.width, volume.height) / 2,
+      };
+    }),
+  );
 }
 
 /** The knobs, faders and switches that stand out of the panels, where they are now. World matrices must be current. */
