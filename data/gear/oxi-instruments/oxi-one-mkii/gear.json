@@ -2949,6 +2949,34 @@
     "ports": [],
     "controls": []
   },
+  "left": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 17.3,
+        "yMm": 8.5,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": [
+      {
+        "id": "onOff",
+        "label": "On / Off",
+        "xMm": 35,
+        "yMm": 8.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 4.5,
+        "color": "#b9babd"
+      }
+    ]
+  },
   "sources": [
     {
       "url": "https://oxiinstruments.com/oxi-one-mkii",
