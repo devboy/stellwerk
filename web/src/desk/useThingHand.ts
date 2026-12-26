@@ -12,15 +12,17 @@ const same = (a: Place, b: Place) => a.x === b.x && a.z === b.z && (a.turn ?? 0)
 /** A thing in the hand: it is moved and turned on the screen, and the desk changes once, when it is put down. */
 export function useThingHand(
   standing: readonly Standing[],
-  /** What the thing in hand must not come too close to. */
-  others: readonly Standing[],
+  /** What the studio does when racks and gear come to stand so. */
+  makeWay: (after: readonly Standing[]) => DeskOp[],
   change: (ops: DeskOp[], title: string) => Promise<boolean>,
   notify: (text: string) => void,
 ) {
   const [held, setHeld] = useState<Held | null>(null);
   const before = held && standing.find(({ thing }) => thing.id === held.thing),
     now = before ? { ...before, place: held!.place } : null,
-    why = now && whyNot(now, others);
+    // Racks and gear heed only each other; what is of the studio keeps off everything.
+    things = standing.filter(item => !('studio' in item)),
+    why = now && whyNot(now, 'studio' in now ? standing : things);
   const move = (at: (place: Place) => Place) => setHeld(current => current && { ...current, place: at(current.place) });
 
   return {
@@ -60,11 +62,12 @@ export function useThingHand(
       const turned = now.place.x === before.place.x && now.place.z === before.place.z,
         place = inSteps(now.place);
       await change(
-        [
-          'studio' in now
-            ? { studio: { kind: now.studio as string, place } }
-            : { place: { thing: now.thing.id, place } },
-        ],
+        'studio' in now
+          ? [...makeWay(things), { studio: { kind: now.studio as string, place } }]
+          : [
+              { place: { thing: now.thing.id, place } },
+              ...makeWay(things.map(item => (item.thing.id === now.thing.id ? now : item))),
+            ],
         `${turned ? 'Turned' : 'Moved'} the ${now.name}`,
       );
       setHeld(current => (current?.thing === now.thing.id ? null : current));

@@ -4,6 +4,7 @@
  * the first thing on the desk.
  */
 import {
+  deskReaching,
   lampAndPlant,
   smallThings,
   speakerPlaces,
@@ -179,7 +180,7 @@ export function planWorkspace(
   const floorY = topY - DESK_HEIGHT;
 
   const standing = [first, ...others].map(caseOutline);
-  const under = deskUnder(standing.map(cornersOf));
+  const under = deskReaching(deskUnder(standing.map(cornersOf)), set);
   // Gear that is parked widens the desk as far as it needs to.
   const area = { ...under, maxX: Math.max(under.maxX, beside?.dropArea.maxX ?? under.maxX) };
   const desk = { ...area, topY, thickness: DESK_THICKNESS };

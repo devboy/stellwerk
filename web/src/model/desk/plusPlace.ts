@@ -11,10 +11,10 @@ const BACK_MM = 190;
 
 /**
  * `standing` is all that is on the desk, the first thing first; `desk` is its top. Right of everything, else left of it,
- * else before or behind the first thing; null where the desk has no free square left. `lying` is what it must not be
- * under, without standing further out for it.
+ * else before or behind the first thing; null where the desk has no free square left. What is of the studio
+ * is not told: it gives way to whatever the + brings.
  */
-export function plusPlace(standing: readonly Outline[], desk: Rect, lying: readonly Outline[] = []): Point | null {
+export function plusPlace(standing: readonly Outline[], desk: Rect): Point | null {
   const [first] = standing;
   if (!first) return null;
   const own = rectAround(first),
@@ -36,7 +36,7 @@ export function plusPlace(standing: readonly Outline[], desk: Rect, lying: reado
       x + half <= desk.maxX &&
       z - half >= desk.minZ &&
       z + half <= desk.maxZ &&
-      [...standing, ...lying].every(other => fits(square, other))
+      standing.every(other => fits(square, other))
     );
   };
   return offers.find(free) ?? null;
