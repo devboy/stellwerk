@@ -2,6 +2,7 @@
   "id": "behringer/system-100-130",
   "manufacturer": "Behringer",
   "model": "System 100 130 Dual VCA",
+  "aliases": ["130 Dual VCA"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

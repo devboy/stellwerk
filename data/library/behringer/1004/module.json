@@ -2,6 +2,7 @@
   "id": "behringer/1004",
   "manufacturer": "Behringer",
   "model": "Oscillator Module 1004",
+  "aliases": ["1004 Dual-Core VCO"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

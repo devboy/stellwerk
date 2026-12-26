@@ -2,6 +2,7 @@
   "id": "divkid/mutes",
   "manufacturer": "DivKid",
   "model": "Mutes",
+  "aliases": ["Mutes mk2", "DivKid Mutes"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

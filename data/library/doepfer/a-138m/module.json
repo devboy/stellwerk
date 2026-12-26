@@ -2,6 +2,7 @@
   "id": "doepfer/a-138m",
   "manufacturer": "Doepfer",
   "model": "A-138m",
+  "aliases": ["A-138m Matrix Mixer", "A-138m 4x4 Matrix Mixer"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

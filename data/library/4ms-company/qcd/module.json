@@ -2,6 +2,7 @@
   "id": "4ms-company/qcd",
   "manufacturer": "4ms Company",
   "model": "Quad Clock Distributor",
+  "aliases": ["QCD", "QCD: Quad Clock Distributor"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

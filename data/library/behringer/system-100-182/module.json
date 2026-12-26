@@ -2,6 +2,7 @@
   "id": "behringer/system-100-182",
   "manufacturer": "Behringer",
   "model": "System 100 182 Sequencer",
+  "aliases": ["182 Sequencer", "SYSTEM 100 182 ANALOG SEQUENCER"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

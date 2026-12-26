@@ -2,6 +2,7 @@
   "id": "behringer/system-100-150",
   "manufacturer": "Behringer",
   "model": "System 100 150 Ring Mod/Noise/S&H/LFO",
+  "aliases": ["150 Ring Mod/Noise/S&H/LFO"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

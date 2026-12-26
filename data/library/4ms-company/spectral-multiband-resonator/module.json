@@ -2,6 +2,7 @@
   "id": "4ms-company/spectral-multiband-resonator",
   "manufacturer": "4ms Company",
   "model": "Spectral Multiband Resonator",
+  "aliases": ["SMR", "Spectral Multiband Resonant Filter"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "behringer/system-100-110",
   "manufacturer": "Behringer",
   "model": "System 100 110 VCO/VCF/VCA",
+  "aliases": ["110 VCO/VCF/VCA"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

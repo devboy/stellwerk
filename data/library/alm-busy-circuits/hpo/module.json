@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/hpo",
   "manufacturer": "ALM Busy Circuits",
   "model": "HPO",
+  "aliases": ["ALM019", "HPO Headphone Output"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

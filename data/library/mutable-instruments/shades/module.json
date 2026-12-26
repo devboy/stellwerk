@@ -2,6 +2,7 @@
   "id": "mutable-instruments/shades",
   "manufacturer": "Mutable Instruments",
   "model": "Shades",
+  "aliases": ["Shades original"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

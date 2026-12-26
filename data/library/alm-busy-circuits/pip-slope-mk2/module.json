@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/pip-slope-mk2",
   "manufacturer": "ALM Busy Circuits",
   "model": "Pip Slope mk II",
+  "aliases": ["Pip Slope", "Pip Slope Rev II", "ALM028"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

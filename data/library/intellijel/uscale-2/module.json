@@ -2,6 +2,7 @@
   "id": "intellijel/uscale-2",
   "manufacturer": "Intellijel",
   "model": "uScale v2",
+  "aliases": ["µScale"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

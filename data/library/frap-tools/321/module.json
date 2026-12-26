@@ -2,6 +2,7 @@
   "id": "frap-tools/321",
   "manufacturer": "Frap Tools",
   "model": "321",
+  "aliases": ["321 Utility"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "doepfer/a-156",
   "manufacturer": "Doepfer",
   "model": "A-156",
+  "aliases": ["A-156 Dual Quantizer", "A-156 QNT"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

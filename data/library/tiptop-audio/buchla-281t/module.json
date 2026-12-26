@@ -2,6 +2,7 @@
   "id": "tiptop-audio/buchla-281t",
   "manufacturer": "Tiptop Audio",
   "model": "Buchla 281t",
+  "aliases": ["281t", "Quad Function Generator Model 281t"],
   "variant": "",
   "hp": 28,
   "panelHeightMm": 128.5,

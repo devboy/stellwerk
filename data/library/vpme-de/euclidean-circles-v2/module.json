@@ -2,6 +2,7 @@
   "id": "vpme-de/euclidean-circles-v2",
   "manufacturer": "vpme.de",
   "model": "Euclidean Circles v2",
+  "aliases": ["Euclidean Circles"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

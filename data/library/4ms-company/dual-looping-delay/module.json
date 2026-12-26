@@ -2,6 +2,7 @@
   "id": "4ms-company/dual-looping-delay",
   "manufacturer": "4ms Company",
   "model": "Dual Looping Delay",
+  "aliases": ["DLD"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

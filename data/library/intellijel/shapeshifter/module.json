@@ -2,6 +2,7 @@
   "id": "intellijel/shapeshifter",
   "manufacturer": "Intellijel",
   "model": "Shapeshifter",
+  "aliases": ["Cylonix Shapeshifter"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,

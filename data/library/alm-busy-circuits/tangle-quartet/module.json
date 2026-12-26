@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/tangle-quartet",
   "manufacturer": "ALM Busy Circuits",
   "model": "Tangle Quartet",
+  "aliases": ["ALM009"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

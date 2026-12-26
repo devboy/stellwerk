@@ -2,6 +2,7 @@
   "id": "behringer/305",
   "manufacturer": "Behringer",
   "model": "305 EQ/Mixer/Output",
+  "aliases": ["SYSTEM 100 305 EQ/MIXER/OUTPUT"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 128.5,
