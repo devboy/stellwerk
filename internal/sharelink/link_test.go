@@ -230,7 +230,7 @@ func TestADeskGoesIntoALinkAndComesBackWired(t *testing.T) {
 	first, second := rack(), rack()
 	second.Name = "second"
 	source, target := first.Patch.Connections[0].From, first.Patch.Connections[0].To
-	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{
+	d := desk.Desk{Format: desk.FormatPlain, ID: "on-rack", Things: []desk.Thing{
 		{ID: "thing-a", Rack: "version-a"},
 		{ID: "thing-b", Rack: "version-b", Place: desk.Place{X: 30, Turn: 2}},
 		{ID: "thing-c", Gear: "maker/box", Place: desk.Place{X: -20}},

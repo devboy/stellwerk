@@ -161,7 +161,13 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             />
             <ViewBar workbench={workbench} />
             {!workbench.shown && !view.holderSeen && !workbench.focusedId && !sheet && (
-              <EdgeHolder color={view.color} taken={taken} onTake={parts.onTakeLoose} onPutBack={workbench.putBack} />
+              <EdgeHolder
+                covers={workbench.view === '2D' && !!scene.desk}
+                color={view.color}
+                taken={taken}
+                onTake={parts.onTakeLoose}
+                onPutBack={workbench.putBack}
+              />
             )}
             {(sheet === null || hand.kind !== 'empty') && (
               <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} desk={view.desk} />

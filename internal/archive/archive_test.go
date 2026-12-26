@@ -4,9 +4,11 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"reflect"
 	"testing"
 	"time"
 
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -44,5 +46,32 @@ func TestOnlyAFileWithWhatOldVersionsCannotReadNeedsANewerReader(t *testing.T) {
 		if err := json.NewDecoder(file).Decode(&said); err != nil || said.Format != c.format {
 			t.Errorf("%s: format %d, %v", name, said.Format, err)
 		}
+	}
+}
+
+func TestADeskThatSaysWhereTheStudioStandsNeedsItsOwnFormat(t *testing.T) {
+	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}}, Cables: []desk.DeskCable{},
+		Studio: []desk.StudioThing{{Kind: desk.Lamp, Off: true}}}
+	data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: d, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	zipped, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	file, err := zipped.Open(Manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var said struct {
+		Format int `json:"format"`
+	}
+	if err := json.NewDecoder(file).Decode(&said); err != nil || said.Format != 5 {
+		t.Fatalf("format %d, %v", said.Format, err)
+	}
+	read, err := Read(data)
+	if err != nil || read.Table == nil || !reflect.DeepEqual(read.Table.Desk.Studio, d.Studio) {
+		t.Fatalf("%+v, %v", read.Table, err)
 	}
 }

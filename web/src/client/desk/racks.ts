@@ -22,6 +22,9 @@ import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskSto
 import { createHub } from './hub.ts';
 import type { KeptStacks, Way } from './journal.ts';
 
+/** The racks whose deletion the next Undo takes back, and those the next Redo deletes again. */
+export type Deletions = Partial<Record<Way, readonly string[]>>;
+
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = {
   store: DeskStore;
@@ -29,6 +32,9 @@ export type DeskKeeping = {
   journal(desk: string): KeptStacks;
   /** The racks the list has as deleted: they are kept, but nothing of them can be saved. */
   deletedRacks(): Promise<ReadonlySet<string>>;
+  setDeleted(racks: readonly string[], deleted: boolean): Promise<void>;
+  /** A deletion is in no document's history, so it is kept here, also for after a reload. */
+  deletions: { read(): Promise<Deletions | null>; keep(deletions: Deletions): Promise<void> };
 };
 
 /** One step over a desk and several of its racks, which need not be at hand: the desk may not be kept yet. */
@@ -144,11 +150,39 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     return { key, first: [{ put: { thing: things.length ? { ...thing, id: crypto.randomUUID() } : thing } }] };
   }
 
-  /** A step that no document keeps, such as a deleted rack: the next Undo takes it back, until anything else is done. */
-  let outside: (() => Promise<boolean>) | null = null;
-  const anew = () => {
-    outside = null;
+  /** What no document's history has, until anything else is done. */
+  let deletions: Deletions = {},
+    changed = false;
+  const read = desks.deletions.read().then(kept => {
+    if (!changed) deletions = kept ?? {};
+  });
+  const keepDeletions = (next: Deletions) => {
+    changed = true;
+    deletions = next;
+    void desks.deletions.keep(next);
   };
+  const anew = () => {
+    changed = true;
+    if (deletions.undo || deletions.redo) keepDeletions({});
+  };
+  async function step(way: Way): Promise<boolean> {
+    await read;
+    const racks = deletions[way];
+    if (!racks) return gathered(hub.step(way));
+    keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: racks });
+    // The one that goes may have been taken to hand again meanwhile.
+    if (way === 'redo' && racks.includes(rackAtHand())) {
+      const next =
+        deskDocument()
+          ?.state()
+          .desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack ?? RACK_ID;
+      const named = (hub.document(next) as Session | null)?.name() ?? '';
+      if (!(await take(next === RACK_ID ? null : { rack: next, name: named }))) return false;
+    }
+    await desks.setDeleted(racks, way === 'redo');
+    await gather();
+    return true;
+  }
 
   /** The rack that was asked for last, for another try if none could be opened yet. */
   let wanted: Document | null = null;
@@ -246,9 +280,9 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       anew();
       return hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches));
     },
-    /** What was just done outside every document, with how to take it back. */
-    undoWith(restore: () => Promise<boolean>) {
-      outside = restore;
+    /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
+    deleted(racks: readonly string[]) {
+      keepDeletions({ undo: racks });
     },
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
@@ -297,7 +331,8 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
     async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {
-      if (way === 'undo' && outside) return [];
+      await read;
+      if (deletions[way]) return [];
       return (await hub.upcoming(way)).flatMap(id => {
         if (id.startsWith(DESK)) return [];
         const held = hub.document(id) as Session | null,
@@ -306,12 +341,8 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });
     },
-    undo() {
-      const restore = outside;
-      anew();
-      return restore ? restore() : gathered(hub.step('undo'));
-    },
-    redo: () => gathered(hub.step('redo')),
+    undo: () => step('undo'),
+    redo: () => step('redo'),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),
     dismissLastChange: () => hub.beside().forEach(document => document.dismissLastChange()),

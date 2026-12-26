@@ -18,7 +18,7 @@ func (m memory) Read(id string) (Kept, error) {
 	if !ok {
 		return kept, fs.ErrNotExist
 	}
-	if kept.Desk.Format != Format {
+	if kept.Desk.Format != FormatPlain {
 		return kept, &DamagedError{errors.New("another format")}
 	}
 	return kept, nil
@@ -86,7 +86,7 @@ func TestARefusedChangeKeepsTheDesk(t *testing.T) {
 
 func TestADeskThatCannotBeReadIsNamedAndLeftAlone(t *testing.T) {
 	newer := Empty("newer")
-	newer.Format++
+	newer.Format = Format + 1
 	shelf := memory{"d": {Desk: Empty("d")}, "newer": {Desk: newer}, "wrong": {Desk: Empty("other")}}
 	store := Open(shelf)
 	desks, damaged, err := store.All()

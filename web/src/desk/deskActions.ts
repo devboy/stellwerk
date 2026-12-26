@@ -63,7 +63,8 @@ export function deskActions(d: DeskDoings): Action[] {
       keys: ['shift+a'],
       when: () => d.empty,
       run: choose.open,
-      hint: d.quiet ? { label: ADD_TO_DESK, rank: 2.1 } : undefined,
+      // The bar at the top has its own +, so this is the first to give way when the line is full.
+      hint: d.quiet ? { label: ADD_TO_DESK, rank: 10 } : undefined,
     },
     ...d.places.map(({ id, name, go }): Action => ({
       id: `desk.go.${id}`,

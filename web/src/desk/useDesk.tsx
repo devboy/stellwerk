@@ -15,7 +15,7 @@ import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { patchName } from '../model/patchName.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import type { DeskScene, DeskTarget } from '../views/desk.ts';
+import { studioId, type DeskScene, type DeskTarget } from '../views/desk.ts';
 import type { SceneProps } from '../views/scene.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
@@ -26,9 +26,11 @@ import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
 import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
+import { inTheWay, STUDIO_KINDS, STUDIO_NAMES, studioStanding } from './studio.ts';
+import { STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { obstaclesOf, outlinesOf } from './layout.ts';
+import { inSteps, obstaclesOf, outlinesOf } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -45,6 +47,8 @@ import { useThingHand } from './useThingHand.ts';
 export const DESK_CHOICE = 'desk.put';
 
 type Store = ReturnType<typeof useProject>;
+const NOTHING_OF_THE_STUDIO: DeskScene['studio'] = [];
+
 type Options = {
   store: Store;
   hand: HandControl;
@@ -59,6 +63,7 @@ type Options = {
   change: Workbench['change'];
   /** False also while another rack is being opened. */
   canChange: boolean;
+  in3D: boolean;
   changeDesk(
     work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
   ): Promise<boolean>;
@@ -78,8 +83,12 @@ export function useDesk(options: Options) {
   const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
-  const changes = deskChanges({ change, standing, cables, gear, say });
-  const thingHand = useThingHand(standing, change, say);
+  const studio = useMemo(() => studioStanding(standing, desk?.studio ?? []), [standing, desk?.studio]);
+  /** What can be taken in hand, and what a newcomer has to keep clear of. */
+  const handled = useMemo(() => [...standing, ...studio], [standing, studio]),
+    obstacles = useMemo(() => inTheWay(standing, studio), [standing, studio]);
+  const changes = deskChanges({ change, standing: obstacles, cables, gear, say });
+  const thingHand = useThingHand(handled, obstacles, change, say);
   useEffect(() => thingHand.putBack(), [rack]);
   const cable = useDeskCable({
     hand,
@@ -108,11 +117,11 @@ export function useDesk(options: Options) {
   const [noting, setNoting] = useState<string | null>(null),
     framedRack = useRef(false);
   /** There is a desk to show: something stands or is plugged beside the rack. */
-  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
+  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0 || !!desk.studio?.length);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
   const chosenCable = chosen?.on === 'cable' ? cables.find(({ id }) => id === chosen.cable) : undefined;
   const chosenDevice = chosen && 'thing' in chosen ? chosen.thing : null,
-    chosenThing = standing.find(item => item.thing.id === chosenDevice);
+    chosenThing = handled.find(item => item.thing.id === chosenDevice);
   const name = (end: DeskEnd) => endName(parts, end);
 
   const take = (thing: string, grip: Point | null) => {
@@ -150,14 +159,17 @@ export function useDesk(options: Options) {
   /** Another rack than this one on the desk; the last rack stays, as a desk is only found by one of its racks. */
   const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
   const canTakeAway = (id: string) => {
-    const item = standing.find(other => other.thing.id === id);
-    return !!item && (!item.thing.rack || !!otherRack(id));
+    const item = handled.find(other => other.thing.id === id);
+    return !!item && id !== studioId('holder') && (!item.thing.rack || !!otherRack(id));
   };
   const takeAway = (id: string) => {
     if (!canTakeAway(id)) return;
     thingHand.putBack();
     choose(null);
     const next = id === atHand ? otherRack(id) : undefined;
+    const taken = studio.find(item => item.thing.id === id);
+    if (taken)
+      return void change([{ studio: { kind: taken.studio, off: true } }], `Took the ${taken.name} off the desk`);
     // The rack at hand leaves its desk first, and another one of that desk comes to hand.
     void changes.takeAway(id).then(done => {
       if (done && next) void openRack(next);
@@ -195,7 +207,7 @@ export function useDesk(options: Options) {
       hand: hand.hand.kind,
       chosen,
       rack,
-      thing: id => things.find(thing => thing.id === id),
+      thing: id => things.find(thing => thing.id === id) ?? studio.find(item => item.thing.id === id)?.thing,
       cable: id => cables.find(item => item.id === id),
       gone: end => portAt(parts, end) === null,
     });
@@ -241,12 +253,22 @@ export function useDesk(options: Options) {
         : null,
     [!project, atHand, cables, parts, standing],
   );
+  /** What of the studio is moved shows where it is aimed. */
+  const furnished = useMemo(() => {
+    const kept = desk?.studio ?? NOTHING_OF_THE_STUDIO,
+      held = studio.find(item => item.thing.id === thingHand.now?.thing.id);
+    return held
+      ? [...kept.filter(item => item.kind !== held.studio), { kind: held.studio, place: inSteps(thingHand.now!.place) }]
+      : kept;
+  }, [desk?.studio, studio, thingHand.now?.thing.id, thingHand.now?.place]);
+  // In 3D the studio stands around a rack by itself too, and is there to be taken.
   const scene: DeskScene | null =
-    shown && project
+    (shown || options.in3D) && project
       ? {
           things: views,
           atHand,
           cables: lines,
+          studio: furnished,
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
@@ -294,9 +316,9 @@ export function useDesk(options: Options) {
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
-    const outlines = standing.flatMap(outlinesOf);
+    const outlines = obstacles.flatMap(outlinesOf);
     return plusPlace(outlines, deskUnder(outlines));
-  }, [standing]);
+  }, [obstacles]);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
@@ -307,7 +329,7 @@ export function useDesk(options: Options) {
   const doings = deskDoings(
     {
       chosen,
-      standing,
+      standing: handled,
       atHand,
       shown,
       quiet,
@@ -457,16 +479,31 @@ export function useDesk(options: Options) {
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
       askForRack(wanted = true) {
-        asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
+        asked.current = wanted ? { desk, rack, standing: obstacles, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
+      /** What of the studio was taken off and can be put back, each once. */
+      studio: STUDIO_KINDS.flatMap(kind =>
+        desk?.studio?.some(item => item.kind === kind && item.off) ? [{ kind, name: STUDIO_NAMES[kind] }] : [],
+      ),
+      putStudio(kind: StudioDecor) {
+        openSheet(null);
+        const { width, depth } = STUDIO_SIZE[kind],
+          place = freePlace({ width, depth }, false, obstaclesOf(obstacles));
+        if (!place) return say('There is no room left on the desk');
+        arrived(
+          change([{ studio: { kind, place: inSteps(place) } }], `Added the ${STUDIO_NAMES[kind]}`).then(done =>
+            done ? studioId(kind) : null,
+          ),
+        );
+      },
       /**
        * Whether a rack as large as this one would still find room. If not, that is said before one is made, with the way
        * to make it all the same, by itself.
        */
       roomForRack(byItself: () => void): boolean {
         const size = standing.find(item => item.thing.rack === rack)?.size;
-        if (!size || freePlace(size, true, obstaclesOf(standing))) return true;
+        if (!size || freePlace(size, true, obstaclesOf(obstacles))) return true;
         notify({
           text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
           action: { label: 'Open it by itself', run: byItself },

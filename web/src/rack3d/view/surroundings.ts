@@ -9,6 +9,7 @@ import type { Lit } from '../lighting.ts';
 import type { Picker } from '../picker.ts';
 import type { Room } from '../room.ts';
 import { planWorkspace, type WorkspaceLayout } from '../workspaceLayout.ts';
+import { placeHolder, studioBodies, studioSet, withStudio, type StudioBody } from './deskStudio.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 
@@ -26,6 +27,8 @@ export type Surroundings = {
   /** The space the cable holder takes in the world. It is screwed to the first rack and goes where that goes. */
   holderBounds(): THREE.Box3;
   /** Whether the holder stands on the desk by itself instead. */
+  /** The things of the studio on the desk that can be moved, while there is a desk. */
+  studio(): StudioBody[];
   holderApart(): boolean;
   /** What cables must not go through: the things, the desk and the cable holder. */
   readonly obstacles: readonly Obstacle[];
@@ -97,6 +100,7 @@ export function createSurroundings({
       putInPlace(all);
       const [first, ...others] = all.map(({ unit }) => unit.footprint());
       const shown = desk();
+      placeHolder(holder, stand, shown?.studio, origin);
       const next = planWorkspace(
         first!.case,
         first!.beside,
@@ -107,8 +111,9 @@ export function createSurroundings({
             max: { x: x + width, y: taken.min.y, z: z + depth },
           })),
         ]),
+        studioSet(shown?.studio, origin),
       );
-      const nextKey = JSON.stringify([next.desk, ...all.map(({ unit, place }) => [unit.key, place])]);
+      const nextKey = JSON.stringify([next.desk, shown?.studio, ...all.map(({ unit, place }) => [unit.key, place])]);
       // While a thing is moved, cables go on resting on what they did; all of them hang anew once it is down.
       if (!layout || (nextKey !== key && !shown?.inHand)) {
         key = nextKey;
@@ -119,6 +124,7 @@ export function createSurroundings({
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);
+        placeHolder(holder, stand, shown?.studio, origin);
         obstacles = [
           ...all.flatMap(({ unit }) => unit.solids()),
           tabletop(next.desk, next.desk.topY),
@@ -126,7 +132,8 @@ export function createSurroundings({
         ];
       }
       // The desk and the room are fitted to the first thing, and stay put while one is carried about on them.
-      if (!layout || !shown?.inHand) layout = next;
+      // What of the studio is carried follows the hand.
+      layout = layout && shown?.inHand ? withStudio(layout, next) : next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
       yield* room.arrange(layout, lit, studioVisible());
@@ -161,6 +168,7 @@ export function createSurroundings({
       }
       return moved;
     },
+    studio: () => (desk() && layout ? studioBodies(layout, stand.bounds().applyMatrix4(holder.matrixWorld)) : []),
     holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {

@@ -1,0 +1,325 @@
+{
+  "variants": {
+    "roland/tr-909.back": {
+      "panel": "#dfdcd2",
+      "ink": "#26272b",
+      "soft": "#8d8d90",
+      "dark": "#141518",
+      "cheek": "#9a937c",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "R(MONO)",
+      "at": [90.14, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "L",
+      "at": [108.64, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "RIDE",
+      "at": [130.84, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "CRASH",
+      "at": [149.34, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "HI HAT",
+      "at": [168.52, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "CLAP",
+      "at": [186.68, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "RIM SHOT",
+      "at": [205.52, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "HI TOM",
+      "at": [223.34, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "MID TOM",
+      "at": [241.84, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "LOW TOM",
+      "at": [259.67, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "SNARE",
+      "at": [278.17, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "BASS DRUM",
+      "at": [296.0, 27.9],
+      "cap": 1.8
+    },
+    {
+      "text": "MASTER OUT",
+      "at": [99.23, 22.18],
+      "cap": 2.4
+    },
+    {
+      "text": "MULTI OUT",
+      "at": [214.6, 22.18],
+      "cap": 2.4
+    },
+    {
+      "line": [
+        [80.05, 24.2],
+        [305.42, 24.2]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "SYNC IN",
+      "at": [99.23, 47.41],
+      "cap": 1.8
+    },
+    {
+      "text": "START/STOP",
+      "at": [130.84, 51.78],
+      "cap": 1.8
+    },
+    {
+      "text": "TRIG OUT",
+      "at": [149.34, 49.09],
+      "cap": 1.8
+    },
+    {
+      "text": "(RIM SHOT)",
+      "at": [149.34, 52.45],
+      "cap": 1.8
+    },
+    {
+      "text": "SAVE/OUT",
+      "at": [174.57, 52.79],
+      "cap": 1.7,
+      "length": 10.5
+    },
+    {
+      "text": "LOAD/IN",
+      "at": [193.41, 51.78],
+      "cap": 1.8
+    },
+    {
+      "line": [
+        [224.35, 47.75],
+        [224.35, 44.72],
+        [255.63, 44.72],
+        [255.63, 47.75]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "OUT",
+      "at": [239.83, 43.04],
+      "cap": 1.8
+    },
+    {
+      "text": "IN",
+      "at": [286.92, 47.07],
+      "cap": 1.8
+    },
+    {
+      "line": [
+        [80.39, 71.63],
+        [160.78, 71.63]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "EXT CONTROL",
+      "at": [120.59, 75.66],
+      "cap": 2.2
+    },
+    {
+      "line": [
+        [163.47, 71.63],
+        [205.18, 71.63]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "TAPE MEMORY/SYNC",
+      "at": [184.33, 75.66],
+      "cap": 2.2
+    },
+    {
+      "line": [
+        [207.87, 71.63],
+        [303.06, 71.63]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "MIDI",
+      "at": [255.47, 75.66],
+      "cap": 2.2
+    },
+    {
+      "box": [21.86, 11.08, 19.51, 59.2],
+      "fill": "$dark",
+      "color": "$soft",
+      "weight": "hair",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "text": "CARTRIDGE",
+      "at": [58.86, 22.18],
+      "cap": 2.2
+    },
+    {
+      "text": "M-64C",
+      "at": [58.86, 27.23],
+      "cap": 1.8
+    },
+    {
+      "box": [314.03, 12.43, 1.6, 18.84],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "box": [319.08, 12.43, 1.6, 18.84],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "box": [324.12, 12.43, 1.6, 18.84],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "box": [328.83, 12.43, 1.6, 18.84],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "box": [333.88, 12.43, 1.6, 18.84],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "text": "POWER",
+      "at": [443.66, 17.81],
+      "cap": 2.2
+    },
+    {
+      "text": "ON",
+      "at": [438.28, 22.18],
+      "cap": 1.7
+    },
+    {
+      "text": "OFF",
+      "at": [449.04, 22.18],
+      "cap": 1.7
+    },
+    {
+      "text": "AC",
+      "at": [442.99, 48.75],
+      "cap": 2.2
+    },
+    {
+      "box": [420.79, 51.45, 45.75, 22.54],
+      "fill": "$dark",
+      "color": "$dark",
+      "weight": "hair",
+      "radius": 5,
+      "free": true
+    },
+    {
+      "box": [431.66, 55.21, 24, 15],
+      "fill": "$dark",
+      "color": "$soft",
+      "weight": "hair",
+      "radius": 2.5,
+      "free": true
+    },
+    {
+      "box": [436.66, 62.21, 2, 4],
+      "fill": "$soft",
+      "color": "$soft",
+      "weight": "hair",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [442.66, 58.21, 2, 4],
+      "fill": "$soft",
+      "color": "$soft",
+      "weight": "hair",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [448.66, 62.21, 2, 4],
+      "fill": "$soft",
+      "color": "$soft",
+      "weight": "hair",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "Roland",
+      "at": [358.22, 66.92],
+      "cap": 4.4,
+      "weight": 700
+    },
+    {
+      "box": [0, 0, 7.5, 95],
+      "fill": "$cheek",
+      "color": "$cheek",
+      "weight": "hair",
+      "radius": 1.5,
+      "free": true
+    },
+    {
+      "box": [478.5, 0, 7.5, 95],
+      "fill": "$cheek",
+      "color": "$cheek",
+      "weight": "hair",
+      "radius": 1.5,
+      "free": true
+    }
+  ]
+}

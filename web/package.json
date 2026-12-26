@@ -2,7 +2,7 @@
   "name": "stellwerk",
   "version": "0.1.0",
   "private": true,
-  "description": "Plan and patch a eurorack case in 2D and 3D",
+  "description": "Plan and patch your eurorack studio in 2D and 3D",
   "license": "AGPL-3.0-or-later",
   "homepage": "https://devboy.github.io/stellwerk/",
   "repository": {

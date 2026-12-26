@@ -106,7 +106,8 @@ export function buildFixtures(layout: WorkspaceLayout): Fixtures {
     accent.position.set(floorPlant.x + 420, room.ceilingY - 40, floorPlant.z + 1150);
     accent.target.position.set(floorPlant.x, floorY + 1000, floorPlant.z);
     fixed.arrange(next);
-    deskLampBody.position.set(deskLamp.x, deskLamp.y, deskLamp.z);
+    deskLampBody.visible = !!deskLamp;
+    if (deskLamp) deskLampBody.position.set(deskLamp.x, deskLamp.y, deskLamp.z);
     floorLampBody.position.set(floorLamp.x, floorY, floorLamp.z);
   };
   arrange(layout);

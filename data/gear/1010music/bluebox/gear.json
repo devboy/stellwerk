@@ -1,0 +1,521 @@
+{
+  "id": "1010music/bluebox",
+  "manufacturer": "1010music",
+  "model": "Bluebox",
+  "description": "Desktop digital mixer and multitrack recorder with six stereo inputs, three stereo outputs, a touch screen and recording to microSD",
+  "kind": ["mixer", "recorder"],
+  "size": {
+    "widthMm": 140,
+    "heightMm": 50,
+    "depthMm": 130
+  },
+  "body": {
+    "widthMm": 140,
+    "depthMm": 130,
+    "heightMm": 29,
+    "frontHeightMm": 15,
+    "edgeMm": 1.5,
+    "feetMm": 1,
+    "color": "#4a84b6"
+  },
+  "top": {
+    "finish": "blue",
+    "ports": [],
+    "controls": [
+      {
+        "id": "b",
+        "label": "B",
+        "xMm": 16.5,
+        "yMm": 24.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "color": "#1b1c21",
+        "bezel": "#111216"
+      },
+      {
+        "id": "a",
+        "label": "A",
+        "xMm": 123.7,
+        "yMm": 24.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "color": "#1b1c21",
+        "bezel": "#111216"
+      },
+      {
+        "id": "top-left-knob",
+        "label": "Top left knob",
+        "xMm": 16.0,
+        "yMm": 43.7,
+        "kind": "encoder",
+        "diameterMm": 17,
+        "color": "#222328",
+        "bodyColor": "#18191d",
+        "grip": "knurled",
+        "mark": "none",
+        "skirt": {
+          "color": "#18191d",
+          "knob": 0.7
+        }
+      },
+      {
+        "id": "bottom-left-knob",
+        "label": "Bottom left knob",
+        "xMm": 16.0,
+        "yMm": 67.3,
+        "kind": "encoder",
+        "diameterMm": 17,
+        "color": "#222328",
+        "bodyColor": "#18191d",
+        "grip": "knurled",
+        "mark": "none",
+        "skirt": {
+          "color": "#18191d",
+          "knob": 0.7
+        }
+      },
+      {
+        "id": "top-right-knob",
+        "label": "Top right knob",
+        "xMm": 124.0,
+        "yMm": 43.7,
+        "kind": "encoder",
+        "diameterMm": 17,
+        "color": "#222328",
+        "bodyColor": "#18191d",
+        "grip": "knurled",
+        "mark": "none",
+        "skirt": {
+          "color": "#18191d",
+          "knob": 0.7
+        }
+      },
+      {
+        "id": "bottom-right-knob",
+        "label": "Bottom right knob",
+        "xMm": 124.0,
+        "yMm": 67.3,
+        "kind": "encoder",
+        "diameterMm": 17,
+        "color": "#222328",
+        "bodyColor": "#18191d",
+        "grip": "knurled",
+        "mark": "none",
+        "skirt": {
+          "color": "#18191d",
+          "knob": 0.7
+        }
+      },
+      {
+        "id": "mixer",
+        "label": "MIXER",
+        "xMm": 13.9,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "track",
+        "label": "TRACK",
+        "xMm": 29.97,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "main",
+        "label": "MAIN",
+        "xMm": 46.04,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "eq",
+        "label": "EQ",
+        "xMm": 62.11,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "fx",
+        "label": "FX",
+        "xMm": 78.18,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "edit",
+        "label": "EDIT",
+        "xMm": 94.25,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "proj",
+        "label": "PROJ",
+        "xMm": 110.32,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "tools",
+        "label": "TOOLS",
+        "xMm": 126.39,
+        "yMm": 92.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "keycap": {
+          "widthMm": 12.6,
+          "heightMm": 10.5
+        },
+        "color": "#eeecf0",
+        "bezel": "#111216"
+      },
+      {
+        "id": "rec",
+        "label": "REC",
+        "xMm": 80.6,
+        "yMm": 114.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 12.8,
+        "keycap": {
+          "widthMm": 17.9,
+          "heightMm": 12.8
+        },
+        "color": "#1b1c21",
+        "bezel": "#111216"
+      },
+      {
+        "id": "stop",
+        "label": "STOP",
+        "xMm": 102.0,
+        "yMm": 114.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 12.8,
+        "keycap": {
+          "widthMm": 17.9,
+          "heightMm": 12.8
+        },
+        "color": "#1b1c21",
+        "bezel": "#111216"
+      },
+      {
+        "id": "play",
+        "label": "PLAY",
+        "xMm": 123.4,
+        "yMm": 114.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 12.8,
+        "keycap": {
+          "widthMm": 17.9,
+          "heightMm": 12.8
+        },
+        "color": "#1b1c21",
+        "bezel": "#111216"
+      }
+    ],
+    "screens": [
+      {
+        "x": 33.4,
+        "y": 18.7,
+        "width": 73.4,
+        "height": 57.0,
+        "color": "#0c0c0f"
+      }
+    ]
+  },
+  "back": {
+    "finish": "blue",
+    "ports": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 17.5,
+        "yMm": 17.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 12.2,
+        "socket": "usb-b",
+        "color": "#d4521f"
+      },
+      {
+        "id": "device",
+        "label": "Device",
+        "xMm": 34.4,
+        "yMm": 16.0,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 13.2,
+        "socket": "usb-a",
+        "color": "#eeeeee"
+      },
+      {
+        "id": "in1",
+        "label": "In 1",
+        "xMm": 48.2,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "in2",
+        "label": "In 2",
+        "xMm": 58.4,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "in3",
+        "label": "In 3",
+        "xMm": 68.7,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "in4",
+        "label": "In 4",
+        "xMm": 79.0,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "in5",
+        "label": "In 5",
+        "xMm": 89.2,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "in6",
+        "label": "In 6",
+        "xMm": 99.5,
+        "yMm": 14.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "out1",
+        "label": "Out 1",
+        "xMm": 109.8,
+        "yMm": 14.4,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "out2",
+        "label": "Out 2",
+        "xMm": 120.0,
+        "yMm": 14.4,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 131.3,
+        "yMm": 14.4,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.5,
+        "nut": "round",
+        "nutColor": "#111216"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 4.8,
+        "y": 23.2,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      },
+      {
+        "x": 70.0,
+        "y": 23.2,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      },
+      {
+        "x": 134.9,
+        "y": 23.2,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      }
+    ]
+  },
+  "front": {
+    "finish": "blue",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 45.1,
+        "yMm": 8.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 5.5,
+        "midiType": "both",
+        "nut": "round",
+        "nutColor": "#111216"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 55.3,
+        "yMm": 8.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 5.5,
+        "midiType": "B",
+        "nut": "round",
+        "nutColor": "#111216"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 4.8,
+        "y": 10.3,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      },
+      {
+        "x": 70.0,
+        "y": 10.3,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      },
+      {
+        "x": 134.9,
+        "y": 10.3,
+        "diameterMm": 5.4,
+        "color": "#17181c",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://1010music.com/product/bluebox",
+      "label": "Product page of the desktop Bluebox: size, jacks, controls, Type B MIDI adapters in the box; photos of top, back and front"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2021/07/blueboxusermanual-1-1-2-a-clean.pdf",
+      "label": "User manual 1.1.2 of the desktop Bluebox: connections, controls, the MIDI input takes TRS Type A and B"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2026/08/bluebox-1.2-quick-start-guide-March-31-2023.pdf",
+      "label": "Quick start guide: which connections are on the back and the front"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2023/05/Blackbox-User-Manual-3.0-2023-05-04a.pdf",
+      "label": "User manual of the Blackbox: the TRS MIDI pin mapping 1010music products use (Type B)"
+    }
+  ]
+}

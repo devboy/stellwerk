@@ -1,0 +1,29 @@
+{
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "print": [
+    {
+      "shape": [
+        [260, 0],
+        [0, 25],
+        [0, 27.2],
+        [260, 2.2]
+      ],
+      "fill": "$green"
+    }
+  ],
+  "variants": {
+    "roland/tr-8.right": {
+      "panel": "#161719",
+      "ink": "#eef0ef",
+      "green": "#2c9a58",
+      "finish": "powder"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  }
+}

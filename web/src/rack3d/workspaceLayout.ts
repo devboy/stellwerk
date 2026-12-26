@@ -10,6 +10,7 @@ import {
   speakerSpread,
   subwooferPlace,
   type DecorPlace,
+  type StudioSet,
 } from '../model/desk/decor.ts';
 import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
 import { caseOutline, cornersOf, type Rect } from '../model/desk/outline.ts';
@@ -43,11 +44,12 @@ export type WorkspaceLayout = {
   /** Where the poster hangs on the back wall, left to right: in a wide picture and in a narrow one. */
   poster: { wide: number; narrow: number };
   floorPlant: { x: number; z: number; height: number };
-  deskPlant: Point3;
-  deskLamp: Point3;
+  /** Null for what was taken off the desk, as for the cactus and the headphones. */
+  deskPlant: Point3 | null;
+  deskLamp: Point3 | null;
   floorLamp: { x: number; z: number };
-  deskCactus: Point3;
-  headphones: Point3;
+  deskCactus: Point3 | null;
+  headphones: Point3 | null;
   subwoofer: { x: number; z: number };
   room: SurfaceRect & { ceilingY: number };
 };
@@ -176,6 +178,7 @@ export function planWorkspace(
   first: Bounds3,
   beside?: Pick<RackLayout, 'gear' | 'dropArea'>,
   others: readonly Bounds3[] = [],
+  set: StudioSet = {},
 ): WorkspaceLayout {
   // The room is laid out about the middle of the world, where a case stands; one that grows to one side doesn't drag it along.
   const centerX = 0;
@@ -213,13 +216,14 @@ export function planWorkspace(
     minZ: z,
     maxZ: z + depth,
   }));
-  const { lamp, plant } = lampAndPlant(desk, [...standing, ...lying]);
-  const { cactus, headphones } = smallThings(desk, [...standing, ...lying], { lamp, plant }, centerX);
-  const setDown = ({ x, z, onDesk }: DecorPlace) => ({
-    x,
-    y: onDesk ? topY : standingHeight({ rug, floorY }, x, z),
-    z,
-  });
+  const { lamp, plant } = lampAndPlant(desk, [...standing, ...lying], set);
+  const { cactus, headphones } = smallThings(desk, [...standing, ...lying], { lamp, plant }, centerX, set);
+  const setDown = (place: DecorPlace | null) =>
+    place && {
+      x: place.x,
+      y: place.onDesk ? topY : standingHeight({ rug, floorY }, place.x, place.z),
+      z: place.z,
+    };
 
   const roomBack = deskBack - ROOM.behindDesk;
   const wallAt = (reach: number) => ROOM.width / 2 + Math.ceil(Math.max(0, reach - ROOM.reach) / ROOM.step) * ROOM.step;

@@ -12,13 +12,15 @@ const same = (a: Place, b: Place) => a.x === b.x && a.z === b.z && (a.turn ?? 0)
 /** A thing in the hand: it is moved and turned on the screen, and the desk changes once, when it is put down. */
 export function useThingHand(
   standing: readonly Standing[],
+  /** What the thing in hand must not come too close to. */
+  others: readonly Standing[],
   change: (ops: DeskOp[], title: string) => Promise<boolean>,
   notify: (text: string) => void,
 ) {
   const [held, setHeld] = useState<Held | null>(null);
   const before = held && standing.find(({ thing }) => thing.id === held.thing),
     now = before ? { ...before, place: held!.place } : null,
-    why = now && whyNot(now, standing);
+    why = now && whyNot(now, others);
   const move = (at: (place: Place) => Place) => setHeld(current => current && { ...current, place: at(current.place) });
 
   return {
@@ -55,9 +57,14 @@ export function useThingHand(
         return;
       }
       if (same(now.place, before.place)) return setHeld(null);
-      const turned = now.place.x === before.place.x && now.place.z === before.place.z;
+      const turned = now.place.x === before.place.x && now.place.z === before.place.z,
+        place = inSteps(now.place);
       await change(
-        [{ place: { thing: now.thing.id, place: inSteps(now.place) } }],
+        [
+          'studio' in now
+            ? { studio: { kind: now.studio as string, place } }
+            : { place: { thing: now.thing.id, place } },
+        ],
         `${turned ? 'Turned' : 'Moved'} the ${now.name}`,
       );
       setHeld(current => (current?.thing === now.thing.id ? null : current));
