@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DeskCable, DeskEnd, DeskOp, DeskTag, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { unpluggable } from '../model/cableWords.ts';
@@ -45,7 +45,8 @@ export function useDeskCable({
   notify,
   onPlugged,
 }: Options) {
-  const [away, setAway] = useState<Away | null>(null);
+  const [away, setAway] = useState<Away | null>(null),
+    saving = useRef(false);
   const carried = hand.hand.kind === 'cable' ? hand.hand.cable : null;
   useEffect(() => {
     if (!carried) setAway(null);
@@ -85,7 +86,7 @@ export function useDeskCable({
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
-    if (!carried || !project) return;
+    if (!carried || !project || saving.current) return;
     if (!plugged) {
       setAway({ plugged: to, moving: null });
       return;
@@ -117,19 +118,21 @@ export function useDeskCable({
         like: { color, annotation: (moving ?? rackCable)?.annotation, tags: carriedTags(project) },
         was,
       });
+    // As with a cable of the rack, the hand keeps it until it is saved, so that there is never none to see.
+    saving.current = true;
+    const done = await (
+      rack && ops.length ? changeBoth(rack, ops, title) : rack ? changeRack(rack, title) : change(ops, title)
+    ).finally(() => (saving.current = false));
+    if (!done) return;
     hand.putBack();
-    const done = await (rack && ops.length
-      ? changeBoth(rack, ops, title)
-      : rack
-        ? changeRack(rack, title)
-        : change(ops, title));
-    if (done && onDesk) onPlugged(onDesk);
+    if (onDesk) onPlugged(onDesk);
   }
 
   return {
     plugged,
     color,
-    moving: away?.moving ?? null,
+    /** The cable of the desk that is out, for as long as it is as it was. */
+    moving: away?.moving && cables.includes(away.moving) ? away.moving : null,
     /** Set while a click on a jack of the rack at hand is not the rack's own business. */
     takesRackJack: !!away,
     connect,

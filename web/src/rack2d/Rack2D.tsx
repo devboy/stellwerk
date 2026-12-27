@@ -9,6 +9,7 @@ import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case, Endpoint } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
+import { wiredCables } from './looseEnds';
 import { handlersOf, handOf } from '../views/deskHandlers';
 import { speakersShown } from './speakers';
 import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
@@ -181,6 +182,19 @@ export function Rack2D(props: Rack2DProps) {
         : null,
     [joined, fromAfar?.plugged, fromAfar?.color],
   );
+  const saved = useMemo(
+    () =>
+      desk && joined
+        ? [
+            ...project.patch.connections,
+            ...wiredCables(
+              desk.cables.filter(({ id }) => id !== desk.cableInHand?.cable),
+              joined,
+            ),
+          ]
+        : project.patch.connections,
+    [project, joined, desk?.cables, desk?.cableInHand?.cable],
+  );
   /** The rings of the jacks on the board, which on a desk goes by other ids than the rule does for a device. */
   const ringOf = useMemo(() => {
     if (!cableInHand && !desk?.cableInHand) return null;
@@ -306,6 +320,8 @@ export function Rack2D(props: Rack2DProps) {
             project={heldFromAfar ? joined!.project : project}
             modules={heldFromAfar ? joined!.modules : modules}
             hand={heldFromAfar ?? cableInHand}
+            saved={saved}
+            farEnd={desk?.cableInHand?.plugged && joined ? joined.endpoint(desk.cableInHand.plugged) : null}
             pointer={pointer}
             over={pointedAt && joined ? joined.endpoint({ ...pointedAt, port: pointedAt.id }) : jackOf(target)}
             store={store}
