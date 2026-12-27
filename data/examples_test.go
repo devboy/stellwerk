@@ -22,6 +22,10 @@ var unstated = map[string]bool{
 	"xor-electronics/nerdseq-trs-a-midi-expander": true,
 }
 
+// unsupplied are the racks of examples whose case states no supply, such as one that no maker is named for. The case of
+// every other rack has to say what it can give.
+var unsupplied = map[string]bool{"vile-tensor/drums": true}
+
 func shippedExamples(t *testing.T) (*example.Shipped, library.Library) {
 	t.Helper()
 	modules, err := Library()
@@ -55,7 +59,7 @@ func TestEveryExampleIsSoundAndPatched(t *testing.T) {
 			}
 			cables := 0
 			for id, rack := range all.Racks {
-				t.Run(id, func(t *testing.T) { checkRack(t, rack) })
+				t.Run(id, func(t *testing.T) { checkRack(t, rack, !unsupplied[e.Name+"/"+id]) })
 				cables += len(rack.Patch.Connections)
 			}
 			if cables == 0 {
@@ -97,7 +101,7 @@ func TestEarlierVisitorsKeepTheRackTheyHad(t *testing.T) {
 	}
 }
 
-func checkRack(t *testing.T, rack project.Project) {
+func checkRack(t *testing.T, rack project.Project, isSupplied bool) {
 	if _, err := project.Validate(rack); err != nil {
 		t.Fatal(err)
 	}
@@ -114,18 +118,24 @@ func checkRack(t *testing.T, rack project.Project) {
 	for _, instance := range rack.Instances {
 		placed[instance.ID] = modules[instance.DefinitionID]
 	}
-	checkCase(t, rack, placed)
+	checkCase(t, rack, placed, isSupplied)
 	checkCables(t, rack.Patch, placed)
 }
 
 // checkCase asks that the case holds the modules and can feed them.
-func checkCase(t *testing.T, rack project.Project, placed map[string]project.Definition) {
-	limits := rack.Case.Limits
-	if limits == nil || limits.SupplyMa == nil {
-		t.Fatal("the case says nothing about its supplies")
-	}
+func checkCase(t *testing.T, rack project.Project, placed map[string]project.Definition, isSupplied bool) {
 	if len(rack.Case.Placements) != len(rack.Instances) {
 		t.Error("a module lies beside the case")
+	}
+	limits := rack.Case.Limits
+	if !isSupplied {
+		if limits != nil && limits.SupplyMa != nil {
+			t.Error("the case does state a supply: take it off the list")
+		}
+		return
+	}
+	if limits == nil || limits.SupplyMa == nil {
+		t.Fatal("the case says nothing about its supplies")
 	}
 	var draw [3]float64
 	for _, module := range placed {
