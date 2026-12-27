@@ -75,6 +75,7 @@ export function EdgeHolder({
   return (
     <div
       className="edge-holder"
+      data-corner
       data-covers={covers ? 'bottom' : undefined}
       role="region"
       aria-label="Cable holder"

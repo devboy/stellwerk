@@ -4,6 +4,7 @@
  * - `data-covers="left"`, `"right"`, `"top"` or `"bottom"` names the edge it takes; side sheets need no word.
  * - `data-home` beside it: only the view at home keeps clear of it, and it never moves the camera by itself.
  * - `data-passing` beside it: views make room when it comes, and stay where they are when it goes.
+ * - `data-corner` stands for a thing in a lower corner, which a card there keeps clear of.
  */
 
 /** The parts of the picture that something lies over, in pixels from each edge. */
@@ -62,3 +63,6 @@ export function coveredEdges(picture: Element, home = false): Covered {
     bottom: Math.min(covered.bottom, box.height * 0.6),
   };
 }
+
+/** Where the things in the corners stand. */
+export const cornerThings = (): DOMRect[] => [...document.querySelectorAll('[data-corner]')].map(atRest);

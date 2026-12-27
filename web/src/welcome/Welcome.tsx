@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { keepNewRackInSight } from './inSight';
+import { useClearOfCorner } from './useClearOfCorner';
 import { useOpening } from './useSettled';
 import { useWelcome } from './useWelcome';
 import { WelcomeChoices, type WelcomeChoice } from './WelcomeChoices';
@@ -52,12 +53,16 @@ function Card({ waiting, onChoose }: { waiting: boolean; onChoose(choice: Welcom
     window.addEventListener('keydown', escape, true);
     return () => window.removeEventListener('keydown', escape, true);
   }, [waiting, onChoose]);
+  const card = useRef<HTMLElement>(null),
+    alone = useClearOfCorner(card);
   return (
     <aside
+      ref={card}
       className="welcome k-solid k-ui"
       aria-label="Welcome"
       data-covers="bottom"
       data-passing
+      data-alone={alone || undefined}
       data-waiting={waiting || undefined}
     >
       <p>{__APP_DESCRIPTION__}.</p>
