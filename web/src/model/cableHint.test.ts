@@ -13,7 +13,8 @@ const jack = (direction: Port['direction'], signal: string, more: Partial<Port> 
   ...more,
 });
 const module = (port: Port) => ({ port });
-const device = (port: Port) => ({ port, device: true });
+const device = (port: Port) => ({ port, host: 'device' as const });
+const outputs = (port: Port) => ({ port, host: 'interface' as const });
 const big = { socket: '6.35' } as const;
 
 test('control signals go anywhere in a rack without a word', () => {
@@ -45,6 +46,15 @@ test('line level is quiet in the rack, between devices it is as it should be', (
   // A device's small jack may work at either level.
   assert.equal(cableHint(device(jack('out', 'audio')), module(jack('in', 'audio'))), null);
   assert.equal(cableHint(device(jack('out', 'audio / gate', big)), module(jack('in', 'clock'))), null);
+});
+
+test('nothing is said where a level is not known', () => {
+  const line = device(jack('in', 'audio', big));
+  assert.equal(cableHint(outputs(jack('out', 'audio')), line), null);
+  assert.equal(cableHint(module(jack('out', 'audio', { label: 'MAIN L' })), line), null);
+  assert.equal(cableHint(outputs(jack('out', 'audio', { level: 'line' })), line), null);
+  assert.match(cableHint(outputs(jack('out', 'audio', { level: 'modular' })), line)!, /turn it down/);
+  assert.match(cableHint(outputs(jack('out', 'audio', { level: 'line' })), module(jack('in', 'audio')))!, /quiet/);
 });
 
 test('mic and phono inputs take less than line or modular level', () => {

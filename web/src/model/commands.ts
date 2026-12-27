@@ -2,7 +2,7 @@ import { PALETTE } from './cableColor.ts';
 import type { Connection, Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
-import { cableHint } from './cableHint.ts';
+import { cableHint, moduleHost } from './cableHint.ts';
 import { cableWords } from './cableWords.ts';
 
 export function canRotateInstance(instance: Instance | undefined): boolean {
@@ -67,8 +67,13 @@ export function endpointInfo(project: Project, endpoint: Endpoint) {
 }
 
 /** What deserves a second look before patching a cable physically, or null. */
-export const unusualCable = (project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null =>
-  cableHint(endpointInfo(project, from), endpointInfo(project, to));
+export function unusualCable(project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
+  const end = (at: Endpoint) => {
+    const { port, definition } = endpointInfo(project, at);
+    return { port, host: moduleHost(definition) };
+  };
+  return cableHint(end(from), end(to));
+}
 
 /** What is to be said about the plugs of a cable in a rack, or null. */
 export function connectionWords(project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {

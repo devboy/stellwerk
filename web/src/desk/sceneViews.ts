@@ -2,7 +2,7 @@
 import type { DeskCable, Gear, Project } from '../generated/contracts.ts';
 import { cableHint } from '../model/cableHint.ts';
 import { cableWords } from '../model/cableWords.ts';
-import { onDevice, portAt, type DeskParts } from '../model/desk/cables.ts';
+import { hostOf, portAt, type DeskParts } from '../model/desk/cables.ts';
 import type { Position } from '../model/knobPosition.ts';
 import type { DeskCableView, ThingView } from '../views/desk.ts';
 import type { Standing } from './layout.ts';
@@ -48,10 +48,7 @@ export const cableViews = (cables: readonly DeskCable[], parts: DeskParts): Desk
       words: from && to ? cableWords(from, to) : null,
       hint:
         from && to
-          ? cableHint(
-              { port: from, device: onDevice(parts, cable.from) },
-              { port: to, device: onDevice(parts, cable.to) },
-            )
+          ? cableHint({ port: from, host: hostOf(parts, cable.from) }, { port: to, host: hostOf(parts, cable.to) })
           : null,
     };
   });
