@@ -26,4 +26,5 @@ export { useStretch } from './useStretch';
 export { setMotion, TIMES, weighted, type Moving, type Spring } from './motion';
 export { useIsCut } from './useIsCut';
 export { following, followWindow, scaled, type InterfaceSize } from './scale';
+export { StillLine } from './StillLine';
 export { Ask, Empty, HintLine, NoticeLine, ObjectLabel, Sheet } from './overlays';
