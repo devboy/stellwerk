@@ -39,5 +39,10 @@ export function speakerLayout({ x, y, width }: Bounds): GearLayout {
     const panel = { x: index ? x + width : x - WIDTH_MM, y: top, width: WIDTH_MM, height: HEIGHT_MM };
     return { side: port.id, definition: plate(port), panel, plate: panel };
   });
-  return { parts, extent: { x: x - WIDTH_MM, y: top, width: width + 2 * WIDTH_MM, height: HEIGHT_MM }, color: '#222426', corner: 8 };
+  return {
+    parts,
+    extent: { x: x - WIDTH_MM, y: top, width: width + 2 * WIDTH_MM, height: HEIGHT_MM },
+    color: '#222426',
+    corner: 8,
+  };
 }

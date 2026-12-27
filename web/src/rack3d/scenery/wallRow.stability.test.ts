@@ -120,6 +120,9 @@ test('at every desk the speakers stand beyond its ends, clear of floor plant and
     const bearing = (x: number, z: number) => Math.abs(x - listener.x) / (listener.z - z);
     // The back corner of a case that reaches the margin the desk leaves at its ends.
     const corner = bearing(desk.maxX - 150, desk.minZ + 130);
-    assert.ok(bearing(right.x - SPEAKER.width / 2, right.z) > corner, `behind a case on a desk ${desk.maxX - desk.minX} wide`);
+    assert.ok(
+      bearing(right.x - SPEAKER.width / 2, right.z) > corner,
+      `behind a case on a desk ${desk.maxX - desk.minX} wide`,
+    );
   }
 });
