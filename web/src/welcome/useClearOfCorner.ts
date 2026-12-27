@@ -1,14 +1,7 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
+import { pixels } from '../design/pixels';
 import { cornerThings } from '../views/covered';
 import { besideCorner } from './besideCorner';
-
-/** A custom property's length in pixels; the build writes them in rem. */
-function pixels(element: Element, name: string): number {
-  const value = getComputedStyle(element).getPropertyValue(name).trim();
-  return (
-    parseFloat(value) * (value.endsWith('rem') ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1)
-  );
-}
 
 /** Narrows the card where it would meet what stands in the corner. Returns whether it has to stand alone. */
 export function useClearOfCorner(card: RefObject<HTMLElement | null>): boolean {
