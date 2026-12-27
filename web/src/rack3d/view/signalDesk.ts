@@ -80,6 +80,7 @@ export function createSignalDesk({
       face: panel,
       shrink: Math.min(1, WIDEST_MM / body.widthMm),
       visiting: true,
+      litByPoint: true,
       awayJack(port) {
         const site = back.find(({ id, kind }) => kind === 'port' && id === port);
         return site?.kind === 'port'
@@ -133,6 +134,7 @@ export function createSignalDesk({
       panel,
       face: panel,
       visiting: true,
+      litByPoint: true,
       awayJack(port) {
         const index = SPEAKER_PORTS.indexOf(port as (typeof SPEAKER_PORTS)[number]),
           at = jacks[index];
