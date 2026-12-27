@@ -41,6 +41,10 @@ type Candidate struct {
 	HP           float64 `json:"hp"`
 	// Format is the kind of row the module goes into.
 	Format project.RowFormat `json:"format,omitempty"`
+	// AskedLook is the faceplate the file names where the module has none like it. Looks are then the names of those it
+	// has, none where it has one that nobody named.
+	AskedLook string   `json:"askedLook,omitempty"`
+	Looks     []string `json:"looks,omitempty"`
 }
 
 // Matcher finds the modules of a file among the known ones.
@@ -86,8 +90,14 @@ func (m Matcher) maker(name string) string {
 	return k
 }
 
-func candidate(e entry, variant string) Candidate {
-	return Candidate{DefinitionID: e.ID, Variant: variant, Maker: e.Maker, Model: e.Model, HP: e.HP, Format: e.Format}
+func candidate(e entry, l look) Candidate {
+	c := Candidate{DefinitionID: e.ID, Variant: l.variant, Maker: e.Maker, Model: e.Model, HP: e.HP, Format: e.Format, AskedLook: l.unmet}
+	if l.unmet != "" {
+		for _, v := range e.Variants {
+			c.Looks = append(c.Looks, v.Name)
+		}
+	}
+	return c
 }
 
 const (
@@ -97,51 +107,37 @@ const (
 
 // Find gives the module if there is no doubt about it, and otherwise what it may be, the likeliest first.
 func (m Matcher) Find(maker, name string, hp float64) (found *Candidate, suggestions []Candidate) {
-	base, brackets := unbracketed(name)
-	whole, short, from := key(name), key(base), m.maker(maker)
-	exact := []entry{}
-	for _, e := range m.entries {
-		if e.maker == from && (slices.Contains(e.names, whole) || short != "" && slices.Contains(e.names, short)) {
-			exact = append(exact, e)
-		}
+	n, from := readName(name), m.maker(maker)
+	exact := m.called(from, n.isNamed)
+	if len(exact) == 0 {
+		exact = m.called(from, func(e entry) bool { return len(n.trailing(e)) > 0 })
 	}
 	// A name in full, brackets and all, is more telling than one without them.
-	if full := slices.DeleteFunc(slices.Clone(exact), func(e entry) bool { return key(e.Model) != whole }); len(full) > 0 {
+	if full := slices.DeleteFunc(slices.Clone(exact), func(e entry) bool { return key(e.Model) != n.whole }); len(full) > 0 {
 		exact = full
 	}
 	if len(exact) == 1 && math.Abs(exact[0].HP-hp) < sameHP {
-		if variant, sure := faceplate(exact[0], brackets); sure {
-			c := candidate(exact[0], variant)
+		if look := faceplate(exact[0], n.looks(exact[0])); look.sure {
+			c := candidate(exact[0], look)
 			return &c, nil
 		}
 	}
-	return nil, m.suggest(from, maker == "", short, words(base), brackets, hp)
+	return nil, m.suggest(from, maker == "", n, hp)
 }
 
-// faceplate is the variant the brackets name. They are not sure if they say something else than a look.
-func faceplate(e entry, brackets []string) (variant string, sure bool) {
-	// What any of its names has in brackets is part of what it is called.
-	own := []string{}
-	for _, name := range append([]string{e.Model}, e.Aliases...) {
-		_, inside := unbracketed(name)
-		own = append(own, inside...)
-	}
-	for _, bracket := range brackets {
-		asked := lookKey(bracket)
-		at := slices.IndexFunc(e.Variants, func(v project.Variant) bool { return lookKey(v.Name) == asked || lookKey(v.ID) == asked })
-		switch {
-		case at >= 0:
-			variant = e.Variants[at].ID
-		case slices.ContainsFunc(own, func(o string) bool { return key(o) == key(bracket) }), aboutLooks(bracket):
-		default:
-			return "", false
+// called are the modules of a maker that go by the name.
+func (m Matcher) called(maker string, by func(entry) bool) []entry {
+	all := []entry{}
+	for _, e := range m.entries {
+		if e.maker == maker && by(e) {
+			all = append(all, e)
 		}
 	}
-	return variant, true
+	return all
 }
 
 // suggest ranks the modules by how much of the name, the maker and the width agree.
-func (m Matcher) suggest(maker string, unnamed bool, short string, asked, brackets []string, hp float64) []Candidate {
+func (m Matcher) suggest(maker string, unnamed bool, n name, hp float64) []Candidate {
 	type ranked struct {
 		Candidate
 		score float64
@@ -151,19 +147,19 @@ func (m Matcher) suggest(maker string, unnamed bool, short string, asked, bracke
 		likeness := 0.0
 		for _, name := range e.names {
 			switch {
-			case name == short:
+			case name == n.short:
 				likeness = 1
-			case len(name) > 2 && len(short) > 2 && (strings.Contains(name, short) || strings.Contains(short, name)):
+			case len(name) > 2 && len(n.short) > 2 && (strings.Contains(name, n.short) || strings.Contains(n.short, name)):
 				likeness = max(likeness, 0.6)
 			}
 		}
 		common := 0
-		for _, word := range asked {
+		for _, word := range n.words {
 			if slices.Contains(e.words, word) {
 				common++
 			}
 		}
-		if total := len(asked) + len(e.words) - common; total > 0 {
+		if total := len(n.words) + len(e.words) - common; total > 0 {
 			likeness = max(likeness, float64(common)/float64(total))
 		}
 		sameMaker := !unnamed && e.maker == maker
@@ -179,8 +175,7 @@ func (m Matcher) suggest(maker string, unnamed bool, short string, asked, bracke
 		if math.Abs(e.HP-hp) < sameHP {
 			score += 0.25
 		}
-		variant, _ := faceplate(e, brackets)
-		all = append(all, ranked{candidate(e, variant), score})
+		all = append(all, ranked{candidate(e, faceplate(e, n.looks(e))), score})
 	}
 	slices.SortStableFunc(all, func(a, b ranked) int {
 		return cmp.Or(cmp.Compare(b.score, a.score), strings.Compare(a.DefinitionID, b.DefinitionID))

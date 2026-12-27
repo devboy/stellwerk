@@ -491,6 +491,10 @@ func (s *Store) add(origin, revision string, make func(PlanningWorkspace) (strin
 		if err := validateName(name); err != nil {
 			return &InvalidError{err}
 		}
+		// A rack of its own is called so itself too, and not as the one it was made from.
+		if origin == "" {
+			p.Name = name
+		}
 		id, err := newID()
 		if err != nil {
 			return err
@@ -605,10 +609,10 @@ func (s *Store) note(versionID string, added Passport, kept *Passport) error {
 	return s.shelf.KeepPassport(versionID, *kept)
 }
 
-// emptied is the same project with nothing in the case, on the desk or patched.
+// emptied is a new rack in the case of another one. What is noted about that case is about that one.
 func emptied(p project.Project) project.Project {
 	p.Instances = []project.Instance{}
-	p.Case.Placements = []project.Placement{}
+	p.Case.Placements, p.Case.SourceNotes = []project.Placement{}, []string{}
 	p.Patch = project.Patch{Connections: []project.Connection{}, Paths: []project.Path{}}
 	return p
 }

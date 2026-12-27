@@ -78,29 +78,3 @@ func unbracketed(name string) (string, []string) {
 	}
 	return strings.TrimSpace(bracketed.ReplaceAllString(name, " ")), inside
 }
-
-// lookWords say that a bracket is about the faceplate and nothing else.
-var lookWords = map[string]bool{
-	"aluminium": true, "aluminum": true, "black": true, "edition": true, "face": true, "faceplate": true, "gold": true,
-	"grey": true, "gray": true, "knob": true, "knobs": true, "natural": true, "panel": true, "silver": true, "white": true,
-}
-
-// lookKey names a faceplate by what is particular about it.
-func lookKey(name string) string {
-	kept := []string{}
-	for _, word := range words(name) {
-		if word != "panel" && word != "faceplate" && word != "face" && word != "edition" {
-			kept = append(kept, word)
-		}
-	}
-	return strings.Join(kept, "")
-}
-
-func aboutLooks(bracket string) bool {
-	for _, word := range words(bracket) {
-		if !lookWords[word] {
-			return false
-		}
-	}
-	return true
-}
