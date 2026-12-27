@@ -74,16 +74,21 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   const { thing, port } = device[0]!;
   const jackNow = async (owner: string, port: string) =>
     (await jacks())?.find(j => j.thing === owner && j.port === port);
-  /** Where the jack of the device rests, and where it is seen, once nothing moves any more. */
-  const atRest = () =>
+  /**
+   * A jack once nothing moves any more and it is in sight, as far as `is` says it has got: where it is seen and where
+   * it stands are only worth clicking and comparing then.
+   */
+  const settled = (owner: string, name: string, what: string, is: (world: World) => boolean = () => true) =>
     until(
       page,
       async () => {
-        const now = (await report(page)).atRest && (await jackNow(thing, port));
-        return now && now.at && now;
+        const jack = (await report(page)).atRest && (await jackNow(owner, name));
+        return jack && jack.at && is(jack.world) ? jack : null;
       },
-      'the desk does not come to rest',
+      what,
     );
+  /** Where the jack of the device rests, and where it is seen. */
+  const atRest = () => settled(thing, port, 'the desk does not come to rest');
   let resting = await atRest();
   const inHand = async () => (await report(page)).lines.find(line => line.id === null);
   const plugged = async (end: World) =>
@@ -93,14 +98,7 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   const raise = async () => {
     const at = resting.at!;
     await page.mouse.move(at.x, at.y + 24, { steps: 6 });
-    return until(
-      page,
-      async () => {
-        const now = await jackNow(thing, port);
-        return now && apart(now.world, resting.world) > 10 ? now : null;
-      },
-      'the back did not rise',
-    );
+    return settled(thing, port, 'the back did not rise', world => apart(world, resting.world) > 10);
   };
   let rose = 0;
   /** Looks away, so that the back folds down again. */
@@ -121,13 +119,17 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   };
 
   for (const order of ['device first', 'rack first'] as const) {
-    const rack = rackJacks[order === 'device first' ? 0 : 1]!;
+    const chosen = rackJacks[order === 'device first' ? 0 : 1]!,
+      /** Read anew each time: the desk may have moved since the first look. */
+      rackJack = () => settled(chosen.thing, chosen.port, `${order}: the jack of the rack is not in sight`);
     resting = await atRest();
+    let rack = await rackJack();
     await page.keyboard.press('c');
     if (order === 'rack first') await page.mouse.click(rack.at!.x, rack.at!.y);
     const risen = await raise();
     rose = apart(risen.world, resting.world);
     await page.mouse.click(risen.at!.x, risen.at!.y);
+    rack = await rackJack();
     if (order === 'device first') {
       // The cable runs from the jack one clicked to the pointer.
       await page.mouse.move(rack.at!.x, rack.at!.y, { steps: 8 });
