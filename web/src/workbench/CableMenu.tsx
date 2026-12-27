@@ -1,5 +1,5 @@
 import { ColorRow } from './ColorRow';
-import { annotateCable, recolorCables, removeCables, connectionWords, unusualCable } from '../model/commands';
+import { annotateCable, connectionWords, unusualCable } from '../model/commands';
 import { createNames } from '../model/names';
 import { joinedOutputs } from '../model/stacks';
 import type { Workbench } from './api';
@@ -17,7 +17,7 @@ export function CableMenu({
   /** The selected ones; the menu stands at the last. */ cableIds: readonly string[];
   field: { field: MenuField; serial: number } | null;
 }) {
-  const { project, change } = workbench,
+  const { project, change, carryOut } = workbench,
     cableId = cableIds.at(-1)!,
     cable = project.patch.connections.find(({ id }) => id === cableId)!,
     one = cableIds.length === 1;
@@ -32,6 +32,7 @@ export function CableMenu({
     .every(other => other.color === cable.color)
     ? cable.color
     : undefined;
+
   return (
     <div
       className="cable-menu k-solid k-ui"
@@ -54,7 +55,10 @@ export function CableMenu({
       ) : (
         <p className="cable-menu__name">{cableIds.length} cables</p>
       )}
-      <ColorRow value={color} onPick={next => void change(current => recolorCables(current, cableIds, next))} />
+      <ColorRow
+        value={color}
+        onPick={next => void carryOut({ name: 'color_cable', params: { cables: cableIds, color: next } })}
+      />
       <CableWriting
         workbench={workbench}
         cableIds={cableIds}
@@ -67,7 +71,7 @@ export function CableMenu({
               }
             : undefined
         }
-        onRemove={() => void change(current => removeCables(current, cableIds))}
+        onRemove={() => void carryOut({ name: 'unplug_cable', params: { cables: cableIds } })}
       />
     </div>
   );

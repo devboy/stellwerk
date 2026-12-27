@@ -1,6 +1,7 @@
 import type { Project } from '../generated/contracts';
-import { assignTag, offeredTags, tagCables, type Tag } from '../model/tags';
+import { offeredTags, type Tag } from '../model/tags';
 import { usePreference } from '../client/preferences';
+import type { Workbench } from './api';
 
 /** One change of tags; `title` names it where its effect alone wouldn't say what was done. */
 type ChangeTags = (edit: (tagged: Project) => Project, title?: string) => Promise<boolean>;
@@ -23,7 +24,11 @@ const NONE: readonly string[] = [];
  * The one way tags get onto cables and off them, of the rack and of the desk alike, which also remembers which cables were
  * tagged last.
  */
-export function useTagging(project: Project | undefined, change: ChangeTags): Omit<Tagging, 'project'> {
+export function useTagging(
+  project: Project | undefined,
+  carryOut: Workbench['carryOut'],
+  change: ChangeTags,
+): Omit<Tagging, 'project'> {
   const [tagged, setTagged] = usePreference('taggedCables', NONE);
   // The one before is kept too, so that the cable being tagged still has one to take from.
   const remember = (cableIds: readonly string[]) => {
@@ -33,13 +38,13 @@ export function useTagging(project: Project | undefined, change: ChangeTags): Om
   return {
     change,
     add(cableIds, names) {
-      void change(current => tagCables(current, cableIds, names)).then(saved => {
-        if (saved) remember(cableIds);
+      void carryOut({ name: 'tag_cable', params: { cables: cableIds, tags: names } }).then(({ done }) => {
+        if (done) remember(cableIds);
       });
     },
     remove(tagId, cableIds) {
-      void change(current => assignTag(current, tagId, cableIds, false)).then(saved => {
-        if (saved) remember(cableIds);
+      void carryOut({ name: 'untag_cable', params: { cables: cableIds, tag: tagId } }).then(({ done }) => {
+        if (done) remember(cableIds);
       });
     },
     offered: cableIds => (project ? offeredTags(project, tagged, cableIds) : []),

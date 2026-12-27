@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { DeskOp, StudioThing } from '../generated/contracts.ts';
-import { deskUnder } from '../model/desk/deskSize.ts';
-import { fits } from '../model/desk/fit.ts';
-import { freePlace } from '../model/desk/freePlace.ts';
+import type { DeskOp, StudioThing } from '../../generated/contracts.ts';
+import { deskUnder } from './deskSize.ts';
+import { fits } from './fit.ts';
+import { freePlace } from './freePlace.ts';
 import { inMillimetres, inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { arrangement, givingWay, studioStanding } from './studio.ts';
 
