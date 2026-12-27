@@ -3,6 +3,7 @@ import type { JackRing } from '../model/jackRing.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
 import { JACK_RING_MM } from './hardwareParts.ts';
+import { RING, ringBreaksTable } from './ringBreaks.ts';
 
 /** A jack with the scale its module is shown at. */
 export type LitJack = { seat: CableAnchor; scale: number; ring: JackRing };
@@ -35,9 +36,7 @@ void main() {
   perPixel = -seen.z * 2.0 / ( projectionMatrix[ 1 ][ 1 ] * viewport );
   gl_Position = projectionMatrix * seen;
 }`;
-/** An output's ring is broken into this many pieces, which fill this much of the circle. */
-const SEGMENTS = 8,
-  FILLED = 0.67;
+const table = ringBreaksTable();
 
 /**
  * `ringKind` is: an output, completes the cable, has a plug in it, stands in a rack that is not worked on. An input is
@@ -48,18 +47,25 @@ const fragmentShader = /* glsl */ `
 varying vec2 at;
 varying vec4 ringKind;
 varying float perPixel, radius;
+uniform float density;
+uniform sampler2D breaks;
 float stroke( float away, float width, float soft ) { return 1.0 - smoothstep( width, width + soft, away ); }
 void main() {
   float out_ = ringKind.x, strong = ringKind.y, stacked = ringKind.z, elsewhere = ringKind.w;
   float width = max( 0.2, perPixel * 0.34 ), away = abs( length( at ) - radius );
   float pieces = 1.0;
   if ( out_ > 0.5 ) {
-    float step_ = ${(2 * Math.PI) / SEGMENTS}, along = ( fract( atan( at.y, at.x ) / step_ ) - 0.5 ) * step_ * radius;
+    // How far the gaps are open goes by the ring's size on screen, see ringBreaks.
+    float across = radius / perPixel * density / ${table.reach.toFixed(1)};
+    vec2 open_ = texture2D( breaks, vec2( ( across * ${table.steps - 1}.0 + 0.5 ) / ${table.steps}.0, 0.5 ) ).rg;
     // A pixel of this very fragment, which a tilted panel makes longer.
     float pixel = max( length( fwidth( at ) ) * 0.7, 1e-4 );
-    pieces = stroke( abs( along ), step_ * radius * ${FILLED / 2} - pixel * 0.5, pixel );
-    // Gaps of less than a pixel would crawl as the camera moves, so from there on the ring closes.
-    pieces = mix( ${FILLED}, pieces, smoothstep( 3.0, 5.0, step_ * radius / pixel ) );
+    float step_ = ${(2 * Math.PI) / RING.gaps}, turn = atan( at.y, at.x ) / step_;
+    float gap = min( max( step_ * radius * ${(1 - RING.filled).toFixed(2)}, pixel * ${RING.narrowestGap} ), step_ * radius * 0.8 );
+    // The gaps lie at whole turns, fixed on the jack; every second one is all that a small ring has.
+    float nearest = floor( turn + 0.5 ), away_ = abs( turn - nearest ) * step_ * radius;
+    float broken = 1.0 - stroke( away_, gap * 0.5 - pixel * 0.5, pixel ) * ( mod( nearest, 2.0 ) < 0.5 ? 1.0 : open_.r );
+    pieces = mix( ${RING.filled}, broken, open_.g );
   }
   float line = stroke( away, width, perPixel ) * pieces;
   // Rings that are only a few pixels wide would be a white carpet on a full desk, so they fade from far off: those of
@@ -82,7 +88,10 @@ export function createJackLights(): JackLights {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(12), 3));
   geometry.setIndex([0, 1, 2, 0, 2, 3]);
   geometry.instanceCount = 0;
-  const uniforms = { viewport: { value: 1 } };
+  const breaks = new THREE.DataTexture(table.data, table.steps, 1, THREE.RGFormat);
+  breaks.magFilter = breaks.minFilter = THREE.LinearFilter;
+  breaks.needsUpdate = true;
+  const uniforms = { viewport: { value: 1 }, density: { value: 1 }, breaks: { value: breaks } };
   const material = new THREE.ShaderMaterial({
     uniforms,
     vertexShader,
@@ -148,12 +157,14 @@ export function createJackLights(): JackLights {
       geometry.instanceCount = jacks.length;
       return true;
     },
-    setViewport(height) {
+    setViewport(height, pixelRatio) {
       uniforms.viewport.value = Math.max(1, height);
+      uniforms.density.value = pixelRatio;
     },
     dispose() {
       geometry.dispose();
       material.dispose();
+      breaks.dispose();
     },
   };
 }

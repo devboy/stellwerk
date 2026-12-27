@@ -18,6 +18,15 @@ export type Stream = {
 /** Which module feeds which. */
 export type SignalGraph = { streams: readonly Stream[]; moduleIds: readonly string[] };
 
+/** The modules these cables run between, or null if all cables are meant. */
+export const reachedBy = ({ streams }: SignalGraph, cables: ReadonlySet<string> | null): ReadonlySet<string> | null =>
+  cables &&
+  new Set(
+    streams
+      .filter(({ cableId }) => cables.has(cableId))
+      .flatMap(({ source, destination }) => [source.instanceId, destination.instanceId]),
+  );
+
 const SOURCE = 2,
   EITHER = 1,
   SINK = 0;

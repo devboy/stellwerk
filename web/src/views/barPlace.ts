@@ -9,3 +9,18 @@ export const barPlace = ({ top, left, right }: Covered, gap: number): BarPlace =
   left: left + gap,
   right: right + gap,
 });
+
+type Box = { left: number; right: number; top: number; height: number };
+
+/** In the row of the two bars at the top, centred between them; null where they leave too little room for it. */
+export function rowPlace(
+  before: Box,
+  after: Box,
+  { width, height }: { width: number; height: number },
+  picture: number,
+  gap: number,
+): BarPlace | null {
+  const left = before.right + gap,
+    right = picture - after.left + gap;
+  return picture - left - right < width ? null : { top: before.top + (before.height - height) / 2, left, right };
+}
