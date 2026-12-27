@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Feature, Workbench } from '../workbench/api';
+import { useMayInterrupt } from '../workbench/useMayInterrupt';
 import { KeepingQuestion, OPENING } from './KeepingQuestion';
 import { SAVE_PAGE } from '../files/useFiles';
 import { useEverythingFile } from './useEverythingFile';
@@ -8,7 +9,8 @@ import { useStorageAdvice } from './useStorageAdvice';
 /** Everything out into one file and back in, and where the browser alone keeps it, a word about that in time. */
 export function useKeeping(workbench: Workbench): Feature {
   const [file, setFile] = useState<File | null>(null);
-  const storage = useStorageAdvice();
+  const storage = useStorageAdvice(),
+    mayRemind = useMayInterrupt(workbench);
   const files = useEverythingFile(workbench, storage);
   const { sheet, openSheet, notify } = workbench;
   const { ask } = storage,
@@ -49,6 +51,7 @@ export function useKeeping(workbench: Workbench): Feature {
     layer: (
       <>
         <KeepingQuestion
+          mayRemind={mayRemind}
           sheet={sheet}
           file={file}
           files={files}
