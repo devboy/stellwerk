@@ -2,17 +2,23 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNod
 import { IconButton, Sheet, TextField } from '../design';
 import type { Gear } from '../generated/contracts.ts';
 import { gearFace } from '../hardware/gearFace.ts';
-import { byMaker, soughtGear } from '../model/desk/gearWords.ts';
+import { rackWays, type RackOffer, type RackWay } from '../model/desk/choice.ts';
+import { byMaker, matches, soughtGear } from '../model/desk/gearWords.ts';
 import { usePreference } from '../client/preferences.ts';
 import { Thumbnail } from '../views/ui/Thumbnail.tsx';
 import { ADD_TO_DESK, RECENT_GEAR } from './words.ts';
+import { RackPicker } from './RackPicker.tsx';
 import './desk.css';
 
-type Outline = { id: string; name: string; detail: string; width: number; depth: number; rows: number };
+const WAYS: Readonly<Record<RackWay, readonly [title: string, line: string]>> = {
+  new: ['New rack…', 'An empty case'],
+  file: ['From a file…', 'Yours or somebody’s'],
+  own: ['One of your racks…', 'Put a rack you have on this desk'],
+};
 type Props = {
   gear: readonly Gear[];
   /** Racks that are not on this desk. */
-  racks: readonly Outline[];
+  racks: readonly RackOffer[];
   onGear(id: string): void;
   onRack(id: string): void;
   /** What of the studio is off the desk, to be set back. */
@@ -44,13 +50,12 @@ export function DeskChoice({
   const list = useRef<HTMLDivElement>(null),
     find = useRef<HTMLDivElement>(null),
     [sought, setSought] = useState(''),
+    [picking, setPicking] = useState(false),
     [recent] = usePreference<string[]>(RECENT_GEAR, []);
-  const words = sought.toLocaleLowerCase().split(/\s+/).filter(Boolean),
-    wanted = (text: string) => words.every(word => text.toLocaleLowerCase().includes(word));
   const found = soughtGear(gear, sought),
     lately = sought ? [] : recent.flatMap(id => gear.find(device => device.id === id) ?? []),
     groups: [string, Gear[]][] = [
-      ...(lately.length ? [['Lately', lately] as [string, Gear[]]] : []),
+      ...(lately.length ? [['Recently added', lately] as [string, Gear[]]] : []),
       ...byMaker(found),
     ];
   const move = (event: KeyboardEvent) => {
@@ -78,7 +83,13 @@ export function DeskChoice({
       {words}
     </button>
   );
-  const studioFound = studio.filter(({ name }) => wanted(name));
+  const studioFound = studio.filter(({ name }) => matches(name, sought));
+  const take: Readonly<Record<RackWay, () => void>> = {
+    new: onNewRack,
+    file: onRackFile,
+    own: () => setPicking(true),
+  };
+  if (picking) return <RackPicker racks={racks} onRack={onRack} onClose={() => setPicking(false)} />;
   const scaled = (width: number, depth: number) => ({ '--width': width, '--depth': depth }) as CSSProperties;
   return (
     <Sheet title={ADD_TO_DESK} detail="Everything is to scale" onClose={onClose}>
@@ -87,42 +98,26 @@ export function DeskChoice({
           Add a module instead
         </button>
         <div ref={find}>
-          <TextField label="Find" type="search" autoFocus value={sought} onChange={setSought} />
+          <TextField
+            label="Find gear"
+            placeholder="Name or maker"
+            type="search"
+            autoFocus
+            value={sought}
+            onChange={setSought}
+          />
         </div>
-        {(!sought || racks.some(rack => wanted(rack.name))) && (
+        {/* While searching, Enter takes the first thing found. */}
+        {!sought && (
           <section aria-label="A rack">
             <h3 className="k-heading">A rack</h3>
             <div>
-              {racks
-                .filter(rack => wanted(rack.name))
-                .map(({ id, name, detail, width, depth, rows }) =>
-                  offer(
-                    id,
-                    onRack,
-                    <i
-                      className="desk-offer__outline"
-                      style={{ ...scaled(width, depth), ['--rows' as string]: rows }}
-                      aria-hidden="true"
-                    />,
-                    <>
-                      <strong>{name}</strong>
-                      <small>{detail}</small>
-                    </>,
-                  ),
-                )}
-              {/* While searching, Enter takes the first thing found. */}
-              {!sought && (
-                <>
-                  <button type="button" className="desk-offer" onClick={onNewRack}>
-                    <strong>New rack…</strong>
-                    <small>An empty case</small>
-                  </button>
-                  <button type="button" className="desk-offer" onClick={onRackFile}>
-                    <strong>From a file…</strong>
-                    <small>Yours or somebody’s</small>
-                  </button>
-                </>
-              )}
+              {rackWays(racks.length).map(way => (
+                <button key={way} type="button" className="desk-offer" onClick={take[way]}>
+                  <strong>{WAYS[way][0]}</strong>
+                  <small>{WAYS[way][1]}</small>
+                </button>
+              ))}
             </div>
           </section>
         )}

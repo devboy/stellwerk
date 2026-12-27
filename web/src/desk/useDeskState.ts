@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../backend/index.ts';
 import { useGear } from '../client/gear.ts';
-import { counted } from '../model/counted.ts';
+import { rackLine } from '../model/desk/choice.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
@@ -71,9 +71,7 @@ export function useDeskState(
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id)?.size;
     const { instances, case: inCase } = racks.get(id) ?? {};
-    return size && instances && inCase
-      ? [{ id, name, detail: counted(instances.length, 'module'), rows: inCase.rows.length, ...size }]
-      : [];
+    return size && instances && inCase ? [{ id, name, detail: rackLine(instances.length, inCase.rows), ...size }] : [];
   });
   return {
     things: onDesk,
