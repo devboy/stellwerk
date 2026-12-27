@@ -1,4 +1,5 @@
 /** The worker as the page sees it. */
+import { missed } from '../../loading/parts.ts';
 import type { OperationName } from '../../generated/contracts.ts';
 import { BackendError } from '../errors.ts';
 import type { FromWorker, ToWorker } from './worker.ts';
@@ -7,14 +8,14 @@ export function workerClient(base: URL) {
   const waiting = new Map<number, { resolve(answer: unknown): void; reject(error: Error): void }>();
   let worker: Worker | null = null,
     next = 0;
-  const stop = (why: string) => {
+  const stop = () => {
     worker?.terminate();
     worker = null;
     waiting.forEach(({ reject }) =>
       reject(
         new BackendError({
           kind: 'storage',
-          error: `The part that checks and saves stopped. Reload to try again. (${why})`,
+          error: 'The part that checks and saves stopped. Reload to try again.',
         }),
       ),
     );
@@ -29,7 +30,10 @@ export function workerClient(base: URL) {
       if ('error' in data) call?.reject(new BackendError(data.error));
       else call?.resolve(data.answer);
     };
-    worker.onerror = event => stop(event.message || 'its script did not load');
+    worker.onerror = event => {
+      missed(event.message);
+      stop();
+    };
     worker.postMessage({ base: base.href } satisfies ToWorker);
     return worker;
   };

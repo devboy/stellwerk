@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useRef, useState } from 'react';
 import { PerspectiveCamera } from 'three';
 import type { Workbench } from '../../workbench/api.ts';
@@ -47,7 +48,7 @@ export function useShooting({ studio, operator, settings, caption, among, viewfi
       if (leaving.current.signal.aborted || (error instanceof DOMException && error.name === 'AbortError')) return;
       if (!(error instanceof NothingToFilm)) console.error(error);
       notify({
-        text: error instanceof Error ? error.message : 'This did not work. Try a smaller size.',
+        text: error instanceof Error ? messageOf(error) : 'This did not work. Try a smaller size.',
         tone: 'problem',
       });
     } finally {

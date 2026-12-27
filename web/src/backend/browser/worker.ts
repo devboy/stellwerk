@@ -46,9 +46,10 @@ function started(): Promise<Core> {
   core ??= loadCore(base, get, shelf, gear).catch(cause => {
     // Asked again, it tries again.
     core = null;
+    console.error(cause);
     throw new BackendError({
       kind: 'storage',
-      error: `The part that checks and saves could not run. Reload to try again. (${String(cause)})`,
+      error: 'The part that checks and saves could not run. Reload to try again.',
     });
   });
   return core;

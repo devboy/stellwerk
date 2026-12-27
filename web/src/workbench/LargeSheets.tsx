@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useRef } from 'react';
 import { CaseSettings } from '../casing/CaseSettings';
 import { LibraryOverlay } from '../catalog/LibraryOverlay';
@@ -45,7 +46,7 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
     try {
       if (!moduleInFull(project.definitions, definitionId)) await loadModules([definitionId]);
     } catch (cause) {
-      if (sheetNow.current === sheet) notify({ text: (cause as Error).message, tone: 'problem' });
+      if (sheetNow.current === sheet) notify({ text: messageOf(cause), tone: 'problem' });
       return false;
     } finally {
       waiting.current.delete(definitionId);

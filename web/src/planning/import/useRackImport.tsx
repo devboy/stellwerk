@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
@@ -41,7 +42,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
         text: await file.text(),
       };
     } catch (cause) {
-      read = { problem: cause instanceof Error ? cause.message : String(cause) };
+      read = { problem: messageOf(cause) };
     }
     setChosen(current => (current?.file === file ? { ...current, ...read } : current));
   };
