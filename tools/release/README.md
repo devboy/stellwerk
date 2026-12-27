@@ -4,8 +4,8 @@
 
 ## Pictures
 
-`pictures.sh <base-ref> <head-ref>` (or `make pictures FROM=… TO=…`) builds both commits and takes the same pictures of each on this machine, in the installed Chrome with its graphics card: there are no stored pictures to compare with, because every card draws a little differently. It says for each scene how much of it differs, keeps the pictures, and for a scene over the limit writes before, after and the differing pixels side by side; it exits with 1 then.
+Every pull request has six pictures of the app taken on one of GitHub's Macs (`.github/workflows/pictures.yml`) and held against those of `main`, which are taken once per commit and kept. Pictures of different Macs are alike to well below the limit, so nothing is stored in the repository. The run says for each scene how much of it differs, and keeps before, after and the differing pixels side by side.
 
-`--quick` (`QUICK=1`) takes six scenes, about four minutes with the two builds: for every candidate. The whole list takes about twelve: before a release. Names of scenes after the refs take those alone; they are listed in `web/tools/pictures/scenes.ts`.
+A difference is not yet a fault: look at the picture. What counts is set in `web/tools/pictures/compare.ts`, the scenes are in `scenes.ts` beside it.
 
-A difference is not yet a fault: look at the picture. What counts is set in `web/tools/pictures/compare.ts`.
+Macs are few at GitHub. Where none comes within ten minutes, `pictures.sh <base-ref> <head-ref> --quick` (or `make pictures FROM=… TO=… QUICK=1`) builds both commits and does the same on this machine, in about four minutes. Without `--quick` it takes the whole list, in about twelve: before an announcement. Names of scenes after the refs take those alone.

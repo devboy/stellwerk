@@ -156,7 +156,8 @@ export function SignalLayer({
           ))}
         </ul>
         {tags.length > 0 && (
-          <>
+          // The heading goes along where a narrow window takes the tags onto the next line.
+          <div className="signal-group">
             <p className="signal-heading" aria-hidden="true">
               Tags
             </p>
@@ -184,7 +185,7 @@ export function SignalLayer({
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )}
         <div data-flow-showing />
       </div>

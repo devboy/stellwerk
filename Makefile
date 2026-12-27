@@ -1,4 +1,4 @@
-.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-agent
+.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -98,7 +98,7 @@ gear-page: web/node_modules
 smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
-	$(MAKE) smoke-browser smoke-server smoke-desk
+	$(MAKE) smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds
 	$(MAKE) site BASE=/stellwerk/ VITE_AGENT=1
 	$(MAKE) smoke-agent
 
@@ -107,8 +107,17 @@ smoke-browser:
 	node --experimental-strip-types --test web/smoke/browserMode.smoke.ts
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
+# ONLY runs the scenarios whose name holds it.
 smoke-desk:
-	node --experimental-strip-types --test web/smoke/deskCables.smoke.ts
+	node --experimental-strip-types --test $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/deskCables.smoke.ts
+
+# What the author of a change shows with the pointer, one file each: CONTRIBUTING.md says how. The same build.
+smoke-pointer:
+	node --experimental-strip-types --test --test-concurrency 1 $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/pointer/*.smoke.ts
+
+# Needs no build: renders the app's sounds from their source.
+smoke-sounds:
+	node --experimental-strip-types --test web/smoke/sounds.smoke.ts
 
 # Needs a page that offers to connect an agent: `make site VITE_AGENT=1`. Packs the bridge itself, and takes its port.
 # Beside a live agent: four ports, as `VITE_AGENT=1 VITE_TEST_HOOKS=1 VITE_AGENT_PORTS=61891,61892,61893,61894` for `make site`
