@@ -69,5 +69,10 @@
   "XODES": ["XO Devices"],
   "TLM Audio": ["TLM"],
   "Modular Maculata": ["Maculata"],
-  "Sovage Engineering": ["Sovage"]
+  "Sovage Engineering": ["Sovage"],
+  "Tesseract Modular": ["Tesseract"],
+  "Złob": ["Zlob Modular", "Zlob"],
+  "Flame": ["Flame Instruments"],
+  "AI Synthesis": ["AISynthesis"],
+  "Malstrom Audio": ["Malstrom"]
 }

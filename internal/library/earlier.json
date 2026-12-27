@@ -1764,6 +1764,9 @@
 	"flame/c-1u-knobrekorder": [
 		"273c8a92466cc350"
 	],
+	"flame/c3-mkii": [
+		"0de93a2f0cfbe770"
+	],
 	"flame/uqmcv": [
 		"1a5fc0c75ff3fdf4",
 		"6ab6da3bc5a8945f",
@@ -3723,6 +3726,15 @@
 		"20a8ef78c394a964",
 		"47b62ed0bfc59e7b"
 	],
+	"tesseract-modular/tex-mix-4-mono-channels": [
+		"5cb3ee269292c099"
+	],
+	"tesseract-modular/tex-mix-4-stereo-channels": [
+		"ac3f353e083c017b"
+	],
+	"tesseract-modular/tex-mix-master-section": [
+		"a6d92782ac717b92"
+	],
 	"threetom-modular/steves-ms-22": [
 		"148d5f6076dde8c5",
 		"68d5bfaf9c21ab91"
@@ -4196,6 +4208,9 @@
 	],
 	"zlob/diode-chaos": [
 		"b9588a43d4bf443a"
+	],
+	"zlob/svf": [
+		"4949b3802dd79ae2"
 	],
 	"zlob/vnicursal-vca": [
 		"6f7a0fec93fee18d",

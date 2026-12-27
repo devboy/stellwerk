@@ -1,0 +1,264 @@
+{
+  "id": "flame/c3-mkii",
+  "manufacturer": "Flame",
+  "model": "C-3 MK2 Knobrekorder",
+  "aliases": ["C-3 MkII Knob Recorder", "C3 MkII", "C-3 MK2", "C3 MK2 Knob Rekorder"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 33,
+  "description": "A three-track recorder for knob movements that plays them back as control voltages, once or looped, with adjustable speed or offset. The first track can also record an external CV, and one reset input restarts all tracks.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://www.flame-instruments.de/pdf/Manual_Flame_C3MK2_module_v100_eng.pdf",
+    "label": "Manual, technical details: Current consumption: + 30mA / - 5mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV-1",
+      "xMm": 10.5,
+      "yMm": 102.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "color": "#17171a",
+      "nutColor": "#1f1f22",
+      "nut": "round"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 20.6,
+      "yMm": 102.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "color": "#17171a",
+      "nutColor": "#1f1f22",
+      "nut": "round"
+    },
+    {
+      "id": "out1",
+      "label": "CV-OUT 1",
+      "xMm": 5.4,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "color": "#17171a",
+      "nutColor": "#1f1f22",
+      "nut": "round"
+    },
+    {
+      "id": "out2",
+      "label": "CV-OUT 2",
+      "xMm": 15.4,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "color": "#17171a",
+      "nutColor": "#1f1f22",
+      "nut": "round"
+    },
+    {
+      "id": "out3",
+      "label": "CV-OUT 3",
+      "xMm": 25.4,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "color": "#17171a",
+      "nutColor": "#1f1f22",
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Rec",
+      "label": "REC 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.4,
+      "yMm": 14.9,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch1Knob",
+      "label": "Knob 1",
+      "kind": "knob",
+      "xMm": 11.9,
+      "yMm": 28.8,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#232325",
+      "bodyColor": "#6d6e70",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "ch1Play",
+      "label": "PLAY 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 22.2,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch1Stop",
+      "label": "STOP 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 34.3,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch2Rec",
+      "label": "REC 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.4,
+      "yMm": 42.3,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch2Knob",
+      "label": "Knob 2",
+      "kind": "knob",
+      "xMm": 11.9,
+      "yMm": 56.3,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#232325",
+      "bodyColor": "#6d6e70",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "ch2Play",
+      "label": "PLAY 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 49.8,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch2Stop",
+      "label": "STOP 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 61.8,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch3Rec",
+      "label": "REC 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.4,
+      "yMm": 69.9,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch3Knob",
+      "label": "Knob 3",
+      "kind": "knob",
+      "xMm": 11.9,
+      "yMm": 83.8,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#232325",
+      "bodyColor": "#6d6e70",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "ch3Play",
+      "label": "PLAY 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 77.3,
+      "diameterMm": 4,
+      "color": "#33403f"
+    },
+    {
+      "id": "ch3Stop",
+      "label": "STOP 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.9,
+      "yMm": 89.3,
+      "diameterMm": 4,
+      "color": "#33403f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://www.flame-instruments.de/pdf/Manual_Flame_C3MK2_module_v100_eng.pdf",
+      "label": "Manual 1.00: size, depth, current, jacks, keys, knobs, lamps; panel art for positions"
+    },
+    {
+      "url": "http://www.flame-instruments.de/flame2/instruments_modular.html",
+      "label": "Maker module page: name and function; front photo for colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.9,
+      "y": 3
+    },
+    {
+      "x": 7.9,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15.4,
+      "y": 11.7,
+      "diameterMm": 4,
+      "color": "#c9cbce",
+      "drive": "slot"
+    },
+    {
+      "x": 2.8,
+      "y": 102.3,
+      "diameterMm": 4,
+      "color": "#c9cbce",
+      "drive": "slot"
+    },
+    {
+      "x": 27.8,
+      "y": 102.3,
+      "diameterMm": 4,
+      "color": "#c9cbce",
+      "drive": "slot"
+    }
+  ]
+}

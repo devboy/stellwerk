@@ -67,7 +67,7 @@
   {
     "why": "a plain word for what the module is",
     "names": ["SVF"],
-    "modules": ["intellijel/svf-1u", "mosaic/state-variable-filter"]
+    "modules": ["intellijel/svf-1u", "mosaic/state-variable-filter", "zlob/svf"]
   },
   {
     "why": "a plain word for what the module is",
