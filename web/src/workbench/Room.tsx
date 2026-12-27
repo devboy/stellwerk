@@ -28,6 +28,7 @@ import { ViewBar } from './ViewBar';
 import './workbench.css';
 import { LookCard } from './LookCard';
 import { Welcome } from '../welcome/Welcome';
+import { useWelcomePending } from '../welcome/useWelcome';
 import { useNewRackInSight } from '../welcome/inSight';
 import { rackSummary, spokenState } from './spoken';
 import { useFirstSteps } from './useFirstSteps';
@@ -60,7 +61,9 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const { display } = view,
     { lookOnly } = display;
   const steps = useFirstSteps(workbench, display.sounds);
-  const guide = steps.lesson && !workbench.focusedId && !workbench.shown && (
+  // One help at a time: the first steps wait for the welcome to be answered.
+  const welcoming = useWelcomePending();
+  const guide = steps.lesson && !welcoming && !workbench.focusedId && !workbench.shown && (
     <FirstSteps
       lesson={steps.lesson}
       view={workbench.view}
