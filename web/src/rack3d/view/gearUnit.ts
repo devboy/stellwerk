@@ -6,7 +6,6 @@ import { profileOf, shellBlocks, solidBlocks, standOf } from '../gear/body.ts';
 import { buildGearObject, type GearObject } from '../gear/object.ts';
 import { createHardwareBatches } from '../hardwareBatches.ts';
 import { panelSize } from '../faceplates.ts';
-import { endpointKey } from '../cableSeats.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
 import { extrudedSolid, solidAt } from '../obstacles.ts';
 import type { PickPanel } from '../picker.ts';
@@ -110,13 +109,7 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     },
     collectAnchors(anchors) {
       const { id } = device();
-      for (const { group, sites, definition } of built!.object.sides) {
-        collectSiteAnchors(anchors, id, group, sites);
-        for (const { id: portId, socket } of definition.ports) {
-          const anchor = anchors.get(endpointKey({ instanceId: id, portId }));
-          if (anchor) anchor.socket = socket;
-        }
-      }
+      for (const { group, sites } of built!.object.sides) collectSiteAnchors(anchors, id, group, sites);
     },
     solids() {
       return shellBlocks(gear().body, stand()).map(block => {

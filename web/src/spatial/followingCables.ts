@@ -139,10 +139,11 @@ function between(a: CableAnchor, b: CableAnchor, part: number): CableAnchor {
   mid.normal.lerpVectors(a.normal, b.normal, part).normalize();
   return mid;
 }
-const copyAnchor = ({ position, normal, exit }: CableAnchor): CableAnchor => ({
+const copyAnchor = ({ position, normal, exit, socket }: CableAnchor): CableAnchor => ({
   position: position.clone(),
   normal: normal.clone(),
   ...(exit && { exit: exit.clone() }),
+  ...(socket && { socket }),
 });
 function toLocal(anchor: CableAnchor, home: THREE.Matrix4 | null): CableAnchor {
   const local = copyAnchor(anchor);
