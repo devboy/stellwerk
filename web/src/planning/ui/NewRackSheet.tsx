@@ -106,7 +106,7 @@ export function NewRackSheet({
             look="cards"
             label="Which case?"
             value={chosen}
-            options={offers.map((offer, index) => ({ ...offer, picture: pictures[index] }))}
+            options={offers.map((offer, index) => ({ ...offer, picture: pictures && pictures[index] }))}
             onChange={setChosen}
           />
         </section>

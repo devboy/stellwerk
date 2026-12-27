@@ -1,12 +1,13 @@
-import { lazy, Suspense, useMemo, useRef } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
+import { lazySheet } from '../release/views.tsx';
 import type { Feature, Workbench } from '../workbench/api.ts';
 import { PAGE, pageActions, PHOTO, photoActions } from './actions.ts';
 import { pageDesk, photoMode, usePartsAtHand } from './parts.ts';
 import type { PageDesk as PageDeskState } from './ui/usePageDesk.ts';
 import type { PhotoMode as PhotoModeState } from './ui/usePhotoMode.ts';
 
-const PhotoMode = lazy(photoMode),
-  PageDesk = lazy(pageDesk);
+const PhotoMode = lazySheet(photoMode),
+  PageDesk = lazySheet(pageDesk);
 
 /** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
 export function useShare(workbench: Workbench): Feature {
