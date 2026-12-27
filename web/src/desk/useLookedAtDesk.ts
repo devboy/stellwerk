@@ -11,12 +11,13 @@ const nothing = () => {};
 
 /** The desk of somebody else, to look at: it shows everything and lets nothing be done. Null while there is none. */
 export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | null {
-  const catalog = useGear(!!table);
+  const wantsGear = !!table?.desk.things.some(thing => thing.gear),
+    catalog = useGear(wantsGear);
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
   const racks = useMemo(() => new Map(Object.entries(table?.racks ?? {})), [table]);
   const footprints = useFootprints(racks);
   return useMemo(() => {
-    if (!table || !catalog.length) return null;
+    if (!table || (wantsGear && !catalog.length)) return null;
     const { things, cables } = knownDesk(table.desk, new Set(gear.keys())).desk,
       standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
       atHand = standing.find(({ thing }) => thing.rack);
@@ -56,5 +57,5 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       onPutThing: nothing,
       onPutBackThing: nothing,
     };
-  }, [table, catalog, gear, racks, footprints]);
+  }, [table, wantsGear, catalog, gear, racks, footprints]);
 }

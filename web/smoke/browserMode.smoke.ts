@@ -1,22 +1,71 @@
 // The published page, as anyone first meets it: `make site` below /stellwerk/.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import demo from '../../data/examples/night-shift/rack.json' with { type: 'json' };
+import type { Page } from 'playwright-core';
+import earlier from '../../data/examples/night-shift/rack.json' with { type: 'json' };
+import desk from '../../data/examples/vile-tensor/desk.json' with { type: 'json' };
+import begun from '../../data/examples/vile-tensor/rack.json' with { type: 'json' };
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
 
+const idsOf = (rack: { instances: { id: string }[] }) => rack.instances.map(({ id }) => id).sort();
+const devices = desk.things.filter(({ gear }) => gear).length;
+
+/** Leaves what someone has here who kept something, but no rack, before examples were kept with the first change. */
+const keptSomething = (page: Page) =>
+  page.addInitScript(() => {
+    const opening = indexedDB.open('stellwerk', 2);
+    opening.onupgradeneeded = () => {
+      for (const store of ['records', 'pictures', 'answers']) opening.result.createObjectStore(store);
+    };
+    opening.onsuccess = () => {
+      const writing = opening.result.transaction('records', 'readwrite');
+      writing.objectStore('records').put('{}', 'passport/earlier');
+      writing.oncomplete = () => opening.result.close();
+    };
+  });
+
 scenario(
-  'browser mode',
+  'browser mode, a new visitor',
   () => serveFolder(join(ROOT, 'build/site'), '/stellwerk/'),
   async (site, newProfile) => {
-    const first = await newProfile(),
-      app = studio(first.page);
-
-    await first.page.goto(site.url);
+    const { page, quiet } = await newProfile(),
+      app = studio(page);
+    await page.goto(site.url);
     await app.seeIn3D();
     await app.changeTo2D();
-    assert.deepEqual(await app.modulesShown(), demo.instances.map(({ id }) => id).sort());
+    assert.deepEqual(await app.modulesShown(), idsOf(begun));
+    await app
+      .gearOnDesk()
+      .nth(devices - 1)
+      .waitFor();
+
+    // The first change keeps all of it, the desk as well.
+    const { to } = await app.moveElsewhere('3x-mia');
+    await quiet();
+    await page.reload();
+    await app.standsAt('3x-mia', to);
+    assert.deepEqual(await app.modulesShown(), idsOf(begun));
+    // The devices follow the rack.
+    await app
+      .gearOnDesk()
+      .nth(devices - 1)
+      .waitFor();
+  },
+);
+
+scenario(
+  'browser mode, an earlier visitor',
+  () => serveFolder(join(ROOT, 'build/site'), '/stellwerk/'),
+  async (site, newProfile) => {
+    const first = await newProfile({ view: '2D' }),
+      app = studio(first.page);
+
+    await keptSomething(first.page);
+    await first.page.goto(site.url);
+    await app.see2D();
+    assert.deepEqual(await app.modulesShown(), idsOf(earlier));
 
     const { from, to } = await app.moveElsewhere('pam');
     assert.notDeepEqual(to, from);
@@ -31,15 +80,16 @@ scenario(
 
     await app.addModule('Steppy');
     const rack = await app.rack();
-    assert.equal(rack.modules.length, demo.instances.length + 1);
+    assert.equal(rack.modules.length, earlier.instances.length + 1);
 
-    // The visitor looks in 2D at once: 3D has been seen, and building it again would double the run.
+    // Looking in 2D at once is enough: the other scenario has seen 3D.
     const link = await app.copyLink(),
       second = await newProfile({ view: '2D' }),
       visitor = studio(second.page);
     await second.page.goto(link);
     await visitor.seeLinkedRack();
     assert.deepEqual(await visitor.rack(), rack);
+    assert.equal(await visitor.gearOnDesk().count(), 0, 'the devices of the visitor stand beside a rack from a link');
 
     // Gear stands beside the rack, in the same order of Undo, and is still there after a reload.
     await app.putOnDesk('Octatrack MKII');

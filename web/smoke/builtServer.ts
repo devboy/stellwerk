@@ -1,7 +1,7 @@
-// Starts the built program on a free port, with a data folder that is empty.
+// Starts the built program on a free port, with a data folder of its own.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -21,10 +21,18 @@ async function freePort() {
   return port;
 }
 
-export async function startServer(): Promise<BuiltServer> {
+/** On an empty folder, where the program begins as for a new user. */
+export const startServer = () => start(async () => {});
+
+/** On the folder of someone who had kept something, but no rack: they find the small rack everybody began with once. */
+export const startEarlierServer = () =>
+  start(async folder => void (await mkdir(join(folder, 'planning/passports'), { recursive: true })));
+
+async function start(prepare: (folder: string) => Promise<void>): Promise<BuiltServer> {
   const folder = await mkdtemp(join(tmpdir(), 'stellwerk-smoke-')),
     data = join(folder, 'project.json'),
     address = `127.0.0.1:${await freePort()}`;
+  await prepare(folder);
   const program = spawn(
     join(ROOT, 'build/stellwerk'),
     ['-addr', address, '-data', data, '-cache-dir', join(folder, 'cache'), '-web', join(ROOT, 'web/dist')],
