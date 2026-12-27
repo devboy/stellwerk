@@ -85,7 +85,12 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
    * A jack in sight once the backs are still, as far as `is` says it has got: where it is seen and where it stands are
    * only worth clicking and comparing then.
    */
-  const settled = (owner: string, name: string, what: string, is: (world: World) => boolean = () => true) =>
+  const settled = (
+    owner: string,
+    name: string,
+    what: string | (() => string),
+    is: (world: World) => boolean = () => true,
+  ) =>
     until(
       page,
       async () => {
@@ -110,10 +115,25 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     (await report(page)).lines.find(line => line.id !== null && line.ends.some(at => apart(at, end) < PLUG_MM));
 
   /** Points at the device until its back stands, and says where the jack is then. */
-  const raise = async () => {
-    const at = resting.at!;
-    await page.mouse.move(at.x, at.y + 24, { steps: 6 });
-    return settled(thing, port, 'the back did not rise', world => apart(world, resting.world) > 10);
+  const raise = async (order: string) => {
+    // Where it is seen now, with the cable in the hand: the view may have moved since the desk was at rest.
+    const aimed = (await settled(thing, port, `${order}: the jack of the device is not in sight`)).at!;
+    await page.mouse.move(aimed.x, aimed.y + 24, { steps: 6 });
+    let last = 'never looked at';
+    return settled(
+      thing,
+      port,
+      () => `${order}: the back did not rise; pointed below ${aimed.x.toFixed()},${aimed.y.toFixed()}, ${last}`,
+      world => {
+        last = `the jack has moved ${apart(world, resting.world).toFixed(1)} mm`;
+        return apart(world, resting.world) > 10;
+      },
+    ).catch(async (error: Error) => {
+      const { jacks: all, atRest, backsStill } = await report(page),
+        seen = all.find(jack => jack.key === `${thing}\u0000${port}`)?.at;
+      error.message += `; now seen at ${seen ? `${seen.x.toFixed()},${seen.y.toFixed()}` : 'no place in sight'}, at rest ${atRest}, backs still ${backsStill}`;
+      throw error;
+    });
   };
   let rose = 0;
   /** Looks away, so that the back folds down again. */
@@ -150,7 +170,7 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
         `${order}: no cable from the jack of the rack`,
       );
     }
-    const risen = await raise();
+    const risen = await raise(order);
     rose = apart(risen.world, resting.world);
     await page.mouse.click(risen.at!.x, risen.at!.y);
     rack = await rackJack();
