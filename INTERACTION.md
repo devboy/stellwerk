@@ -151,7 +151,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
 - A selected module offers "On the desk" (D) and "Remove" (Delete). Only one that is owned can lie on the desk. A locked module or rack refuses both and offers to unlock.
-- What is of the studio is always wholly on the desk: where the desk shrinks or moves from under one, it goes to the nearest free place; the desk never grows for it.
+- What is of the studio is always wholly on the desk: where the desk shrinks or moves from under one, it goes to the nearest free place; the desk never grows for it. Where the app chooses its place, that is never before a rack or a device, seen from the seat; put there by hand, it stays.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
 - A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is not chosen or moved, it hangs at its rack; plant, lamp, cactus and headphones have no action, and a click chooses them.
 
