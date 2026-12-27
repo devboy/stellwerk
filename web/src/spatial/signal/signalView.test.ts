@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { CameraPose } from '../../rack3d/cameraRig.ts';
 import type { ViewKit } from '../takeoverView.ts';
 import { createSignalView } from './signalView.ts';
-import type { SignalWorld } from './signalWorld.ts';
+import { SIGNAL_VIEW, type SignalWorld } from './signalWorld.ts';
 
 /** The view over a patch of two modules, which counts how often it asks for the next frame. */
 function view() {
@@ -51,7 +51,7 @@ function view() {
     }
     return { wanted, drawn };
   };
-  return { signal, rack, run, shown };
+  return { signal, rack, run, shown, pose: () => pose };
 }
 
 test('the light keeps asking for frames as long as the world is open, and stops once it has closed', () => {
@@ -72,4 +72,32 @@ test('without animations it stands still', () => {
   run(1, false);
   assert.deepEqual(run(2, false), { wanted: 0, drawn: 0 });
   assert.ok(shown.every(seconds => seconds === 0));
+});
+
+test('the modules leave the room under the bars to the line that says what is shown', () => {
+  const { signal, rack, run, pose } = view();
+  signal.enter(rack, false);
+  run(2, false);
+  const { target, distance, fov } = pose(),
+    camera = new THREE.PerspectiveCamera(fov, 1600 / 1000);
+  camera.position.copy(SIGNAL_VIEW.toward).multiplyScalar(distance).add(target);
+  camera.up.copy(SIGNAL_VIEW.up);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  // The highest corner of the two modules, in pixels from the top of the picture.
+  const top = ((1 - new THREE.Vector3(0, 128, 0).project(camera).y) / 2) * 1000;
+  assert.ok(top >= 140, `the modules reach up to ${top} px`);
+});
+
+test('choosing cables moves nothing: the picture is framed the same with and without', () => {
+  const { signal, rack, run, pose } = view();
+  signal.enter(rack, false);
+  run(2, false);
+  const whole = pose();
+  signal.bringForward(new Set(['one']));
+  run(2, false);
+  assert.deepEqual(pose(), whole);
+  signal.bringForward(null);
+  run(2, false);
+  assert.deepEqual(pose(), whole);
 });

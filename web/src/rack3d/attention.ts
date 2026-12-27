@@ -32,7 +32,8 @@ export type Attention = {
 
 /** So dark that even lamps are only a trace, and can go out without anybody seeing it happen. */
 const DARK = 0.0007;
-const MOST_PLACES = 16,
+// The signal world puts every module in the dusk that the chosen cables don't reach.
+const MOST_PLACES = 48,
   MOST_WIDE = 3;
 /** Panels stand side by side, so the light of one ends right at its edge. */
 const EDGE_MM = 1.2;

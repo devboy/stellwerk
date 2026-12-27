@@ -31,7 +31,9 @@ export type SignalView = TakeoverView & {
 
 const SECONDS = { in: 1.2, out: 0.8 };
 /** What stays free around the modules for names, and for the signals and hints below them, in pixels. */
-const WORDS = { left: 56, right: 56, top: 78, bottom: 184 },
+// At the top there is room for the bars and under them the line that says what is shown, also while it isn't there:
+// nothing may move as it comes and goes.
+const WORDS = { left: 56, right: 56, top: 150, bottom: 184 },
   CLOSER = 110;
 
 export function createSignalView(kit: ViewKit, createWorld = createSignalWorld): SignalView {

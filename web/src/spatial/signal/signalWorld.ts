@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { SPEAKERS } from '../../generated/contracts.ts';
 import { LIGHT, LIT } from '../../design/scene.ts';
 import type { Project } from '../../generated/contracts.ts';
-import type { LitScene } from '../../rack3d/attention.ts';
+import type { LitPlace, LitScene } from '../../rack3d/attention.ts';
 import { plugTail } from '../../rack3d/cableBody.ts';
 import { KEY_WHOLE_RAD, type KeyPlace } from '../../rack3d/lighting.ts';
 import { createNames } from '../../model/names.ts';
@@ -16,8 +16,8 @@ import { arrangeSignals, type Arrangement } from './arrangement.ts';
 import { kept } from './kept.ts';
 import { createJackGlow } from './jackGlow.ts';
 import { shortName } from './shortName.ts';
-import { readSignals, type SignalGraph } from './signalGraph.ts';
-import { createStreamCoat, disposeShapes, type StreamCoat } from './streamCoat.ts';
+import { reachedBy, readSignals, type SignalGraph } from './signalGraph.ts';
+import { createStreamCoat, presenceOf, disposeShapes, type StreamCoat } from './streamCoat.ts';
 import { streamLine } from './streamLine.ts';
 import { routeStream, type Obstruction } from './streamRoute.ts';
 
@@ -73,7 +73,10 @@ const DARK = { ...LIGHT.signals, softness: 120, margin: 40 };
 const KEY = { across: -1050, up: 1000, near: 1250 };
 /** How much of their light cables show: all of them alike, those asked for, and the others then. */
 const LEVEL = { patch: 0.8, asked: 1, other: 0.04 },
-  FADE_SECONDS = 0.17;
+  FADE_SECONDS = 0.18;
+/** How much of its light a module keeps that the chosen cables don't reach, and how far it reaches in front of its panel. */
+const FAINT_MODULE = 0.1,
+  MODULE_DEPTH_MM = 40;
 /** How bright the jack a signal runs into is between arrivals, and how much an arrival adds, against the jack it leaves. */
 const JACK = { rest: 0.55, arrival: 0.45 };
 const NAMEPLATE_BELOW_MM = 9;
@@ -88,6 +91,8 @@ type Stream = {
   coat: StreamCoat;
   level: number;
   wanted: number;
+  /** How much of its plugs was last asked of the cable. */
+  plugs?: number;
   /** The side of the jack the signal runs into. */ destination: number;
 };
 
@@ -145,7 +150,30 @@ export function createSignalWorld({
     soft: 12,
   };
   const key: KeyPlace = { from: new THREE.Vector3(), onto: new THREE.Vector3(), part: 0 };
-  const lit = { room: 1, places: [signalsPlace, rackPlace] };
+  const lit: { room: number; places: LitPlace[] } = { room: 1, places: [] };
+  /** The modules that are out of the light, or on their way there or back: how far, from 0 to 1, and where to. */
+  const dimmed = new Map<string, { part: number; wanted: number; place: LitPlace }>();
+  const fade = () => {
+    const reached = reachedBy(graph, forward);
+    for (const [id, module] of dimmed) module.wanted = reached && !reached.has(id) ? 1 : 0;
+    for (const id of reached ? graph.moduleIds : []) {
+      const object = rack.object(id),
+        size = rack.size(id);
+      if (reached!.has(id) || dimmed.has(id) || !object || !size) continue;
+      const half = new THREE.Vector3(size.width / 2, size.height / 2, MODULE_DEPTH_MM / 2),
+        center = new THREE.Vector3(half.x, -half.y, half.z - 1);
+      const place = { key: `faint:${id}`, object, center, half, light: 1, module: true };
+      dimmed.set(id, { part: 0, wanted: 1, place });
+    }
+  };
+  const light = () => {
+    lit.places = [signalsPlace, rackPlace];
+    for (const { part, place } of dimmed.values()) {
+      place.light = signalsPlace.light * (1 - (1 - FAINT_MODULE) * part * key.part);
+      lit.places.push(place);
+    }
+    return lit;
+  };
 
   const layOut = () => {
     const modules = new Map<string, Pose>(),
@@ -326,8 +354,12 @@ export function createSignalWorld({
       glow.place(cable.index * 2 + side, cable.seats[side]!.position, rack.facing(cable.instanceIds[side]!, facing));
     }
   };
-  const shine = ({ cable, coat, level, destination }: Stream, strength: number, seconds: number) => {
+  const shine = (stream: Stream, strength: number, seconds: number) => {
+    const { cable, coat, level, destination } = stream,
+      plugs = 1 - strength * (1 - presenceOf(level));
     coat.show(strength, level, seconds, cable.length);
+    // Painting a cable anew has its batch written again, so only a change is asked for.
+    if (stream.plugs !== plugs) cable.puppet.emphasis((stream.plugs = plugs));
     for (let side = 0; side < 2; side += 1)
       glow.light(
         cable.index * 2 + side,
@@ -363,6 +395,9 @@ export function createSignalWorld({
       layOut();
       readStreams();
       layLines();
+      // Modules may be drawn anew since the light was last told which of them are out of it.
+      for (const [id, { place }] of dimmed) place.object = rack.object(id) ?? place.object;
+      fade();
     },
     readCables() {
       readStreams();
@@ -386,11 +421,11 @@ export function createSignalWorld({
         return;
       }
       if (!dressed)
-        for (const {
-          cable: { puppet },
-          coat,
-        } of streams.values())
-          puppet.dress(coat);
+        for (const stream of streams.values()) {
+          stream.cable.puppet.dress(stream.coat);
+          // It gets its own look back whenever it comes to rest.
+          stream.plugs = undefined;
+        }
       dressed = object.visible = true;
       const strength = glide((progress - 0.2) / 0.7);
       for (const stream of streams.values()) {
@@ -399,10 +434,11 @@ export function createSignalWorld({
       }
       glow.commit();
     },
-    light: () => lit,
+    light,
     keyLight: () => key,
     bringForward(cableIds) {
       forward = cableIds;
+      fade();
       for (const [id, stream] of streams)
         stream.wanted = !forward ? LEVEL.patch : forward.has(id) ? LEVEL.asked : LEVEL.other;
     },
@@ -412,6 +448,15 @@ export function createSignalWorld({
         if (stream.level === stream.wanted) continue;
         const change = animated ? seconds / FADE_SECONDS : 1;
         stream.level += Math.max(-change, Math.min(change, stream.wanted - stream.level));
+        fading = true;
+      }
+      for (const [id, module] of dimmed) {
+        if (module.part === module.wanted) {
+          if (!module.part) dimmed.delete(id);
+          continue;
+        }
+        const change = animated ? seconds / FADE_SECONDS : 1;
+        module.part += Math.max(-change, Math.min(change, module.wanted - module.part));
         fading = true;
       }
       return fading;

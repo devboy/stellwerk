@@ -10,7 +10,7 @@ import { cablesOfKind, legendKinds } from './kindCables';
 import { KindSample } from './KindSample';
 import { layNames } from './nameLayout';
 import { shortName } from './shortName';
-import type { SignalGraph } from './signalGraph';
+import { reachedBy, type SignalGraph } from './signalGraph';
 import { KINDS, type SignalKind } from './signalKinds';
 import type { StreamTag } from './streamTags';
 import './signal.css';
@@ -99,13 +99,7 @@ export function SignalLayer({
       }),
     [signal],
   );
-  const reached =
-    forward &&
-    new Set(
-      graph.streams
-        .filter(({ cableId }) => forward.has(cableId))
-        .flatMap(({ source, destination }) => [source.instanceId, destination.instanceId]),
-    );
+  const reached = reachedBy(graph, forward);
   const stream = graph.streams.find(({ cableId }) => cableId === followed);
   const lead = stream && (
     <span className="signal-followed" role="status">
