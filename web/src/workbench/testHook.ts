@@ -22,7 +22,7 @@ export type WorkbenchReport = {
   actions: { id: string; keys: readonly string[]; possible: boolean }[];
   /** Client pixels, or null when it is out of view. */
   place(
-    kind: 'jack' | 'control' | 'plug' | 'module' | 'cable' | 'holder' | 'grip',
+    kind: 'jack' | 'control' | 'plug' | 'module' | 'cable' | 'holder' | 'steel' | 'grip',
     id?: string,
     part?: string,
   ): { x: number; y: number } | null;

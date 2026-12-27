@@ -102,7 +102,7 @@ smoke-browser:
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 smoke-desk:
-	node --experimental-strip-types --test web/smoke/deskCables.smoke.ts
+	node --experimental-strip-types --test --test-concurrency=1 web/smoke/deskCables.smoke.ts web/smoke/cableStand.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

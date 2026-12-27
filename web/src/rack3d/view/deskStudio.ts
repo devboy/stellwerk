@@ -13,6 +13,8 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 /** Where the layout keeps each. */
 const AT = { plant: 'deskPlant', lamp: 'deskLamp', cactus: 'deskCactus', headphones: 'headphones' } as const;
 const KINDS = Object.keys(AT) as StudioDecor[];
+/** The holder's steel is mostly edge-on and thin, so so far around it means it too. Its cables still go first. */
+const HOLDER_REACH_MM = 16;
 
 /**
  * `box` is the room it takes, which its menu and grip stand at. `body` is what the pointer has to meet: what of it is
@@ -58,5 +60,5 @@ export function studioBodies(
       },
     ];
   });
-  return [...small, { thing: studioId('holder'), box: holder, body: holder }];
+  return [...small, { thing: studioId('holder'), box: holder, body: holder.clone().expandByScalar(HOLDER_REACH_MM) }];
 }

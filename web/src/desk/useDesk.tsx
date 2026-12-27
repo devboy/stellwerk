@@ -459,8 +459,8 @@ export function useDesk(options: Options) {
       ? name(cable.plugged)
       : null;
 
-  /** What is chosen shows what can be done with it. */
-  const hasMenu = shown && empty && !sheet;
+  /** What is chosen shows what can be done with it; the studio's things also around a rack by itself. */
+  const hasMenu = (shown || (!!chosenThing && 'studio' in chosenThing)) && empty && !sheet;
   return {
     around,
     scene,
