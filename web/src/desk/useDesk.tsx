@@ -292,7 +292,6 @@ export function useDesk(options: Options) {
             hand.hand.kind === 'cable'
               ? { plugged: cable.plugged, color: cable.color, cable: cable.moving?.id ?? null }
               : null,
-          invites: cable.invites,
           onDeskClick: click,
           onRaiseBack: setPointed,
           pointedThing: empty ? hovered : null,

@@ -7,6 +7,7 @@ const jacks = (count: number): LitJack[] =>
   Array.from({ length: count }, (_, index) => ({
     seat: { position: new THREE.Vector3(index * 10, 0, 0), normal: new THREE.Vector3(0, 0, 1) },
     scale: 1,
+    ring: { form: 'in', strength: 'strong', stacked: false, elsewhere: false },
   }));
 
 test('every jack that is lit is drawn, however few were lit before', () => {

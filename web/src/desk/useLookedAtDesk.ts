@@ -53,7 +53,6 @@ export function useLookedAtDesk(visit: Visit | undefined): {
       closeUp: null,
       inHand: null,
       cableInHand: null,
-      invites: () => false,
       onDeskClick: nothing,
       onRaiseBack: nothing,
       onPointThing: nothing,

@@ -70,15 +70,6 @@ export function plugIn(project: Project, hand: Exclude<CableInHand, { kind: 'loo
   return hand.color ? recolorCables(moved, [hand.cableId], hand.color) : moved;
 }
 
-/** Whether the cable in hand could well go into this jack: a free one, and one where the signal then flows from an output to an input. */
-export function invites(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
-  if (project.patch.connections.some(({ from, to }) => equalEndpoints(from, endpoint) || equalEndpoints(to, endpoint)))
-    return false;
-  return hand.kind === 'loose'
-    ? endpointInfo(project, endpoint).port?.direction !== 'in'
-    : makesSense(project, hand, endpoint);
-}
-
 /** Why the held end cannot go into this jack, as its plug does not fit, or null. */
 export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: Endpoint): string | null {
   const plugged = heldCable(project, hand)?.plugged,
