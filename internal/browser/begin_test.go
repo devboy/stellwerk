@@ -1,6 +1,7 @@
 package browser_test
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/devboy/stellwerk/internal/browser"
@@ -87,5 +88,34 @@ func TestWhoeverHasKeptSomethingWithoutARackFindsTheEarlierOne(t *testing.T) {
 	desks := must[contract.DeskList](t, site, k, "loadDesks", contract.None{}, nil)
 	if len(desks.Desks) != 1 || desks.Desks[0].Revision != made.Revision {
 		t.Errorf("their desk is %+v", desks)
+	}
+}
+
+// What the site has begun with, one after the other: the rack alone, two racks with gear, and what it begins with now.
+func TestNothingAnybodyKeptChangesWithWhatTheSiteBeginsWithNow(t *testing.T) {
+	now := begins(t)
+	now.Begin.New = example.Example{Name: "now", Desk: now.Begin.New.Desk, Racks: map[string]library.Rack{
+		planning.RackID: called(now.Begin.New.Racks["second"], "Now"), "second": now.Begin.New.Racks["second"]}}
+	alone, together := begins(t), begins(t)
+	alone.Begin.New = alone.Begin.Earlier
+
+	for name, then := range map[string]browser.Core{"the rack alone": alone, "racks with gear": together} {
+		for _, kept := range []bool{true, false} {
+			k := newKept()
+			if kept {
+				must[contract.RackState](t, then, k, "saveRack", moved(load(t, then, k, ""), 4), nil)
+			}
+			rack, planned := load(t, then, k, ""), list(t, then, k)
+			desks := must[contract.DeskList](t, then, k, "loadDesks", contract.None{}, nil)
+
+			same := reflect.DeepEqual(load(t, now, k, ""), rack) && reflect.DeepEqual(list(t, now, k), planned) &&
+				reflect.DeepEqual(must[contract.DeskList](t, now, k, "loadDesks", contract.None{}, nil), desks)
+			if kept && !same {
+				t.Errorf("%s: something they kept is another one now", name)
+			}
+			if found := load(t, now, k, "").Name; !kept && found != "Now" {
+				t.Errorf("%s: who only looked finds %q", name, found)
+			}
+		}
 	}
 }

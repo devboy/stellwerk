@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "on-rack",
+  "things": [
+    {
+      "id": "rack",
+      "rack": "rack",
+      "place": {
+        "x": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tr-1000",
+      "gear": "roland/tr-1000",
+      "place": {
+        "x": 24,
+        "z": 2
+      }
+    }
+  ],
+  "cables": [
+    {
+      "id": "desk-cable-1",
+      "from": {
+        "thing": "rack",
+        "instance": "bluebox",
+        "port": "out-1",
+        "was": "Bluebox, Out 1"
+      },
+      "to": {
+        "thing": "tr-1000",
+        "port": "extIn1",
+        "was": "TR-1000, External in L / mono 1"
+      },
+      "color": "#7fd8e8",
+      "annotation": "Mix"
+    },
+    {
+      "id": "desk-cable-2",
+      "from": {
+        "thing": "rack",
+        "instance": "bluebox",
+        "port": "out-2",
+        "was": "Bluebox, Out 2"
+      },
+      "to": {
+        "thing": "tr-1000",
+        "port": "extIn2",
+        "was": "TR-1000, External in R / mono 2"
+      },
+      "color": "#7fd8e8",
+      "annotation": "Mix"
+    }
+  ]
+}
