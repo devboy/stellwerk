@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { backend } from '../../backend';
 import { useGear } from '../../client/gear';
@@ -68,7 +69,7 @@ export function useLinkedRack(
         (cause: unknown) => {
           if (!current) return;
           latest.current.notify({
-            text: cause instanceof Error ? cause.message : String(cause),
+            text: messageOf(cause),
             tone: 'code' in asked ? 'problem' : 'plain',
           });
           withoutLink();

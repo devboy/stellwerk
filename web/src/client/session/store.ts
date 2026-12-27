@@ -1,7 +1,8 @@
+import { messageOf } from '../../loading/parts.ts';
 import type { SessionState } from '../session.ts';
 import type { Page, PageState } from './page.ts';
 
-export const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
+export { messageOf };
 
 type Own = Omit<SessionState, keyof PageState>;
 

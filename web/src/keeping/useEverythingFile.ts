@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useRef, useState } from 'react';
 import { backend } from '../backend';
 import { onSavedHere } from '../backend/windows';
@@ -8,7 +9,6 @@ import type { StorageAdvice } from './useStorageAdvice';
 
 /** Carries the name of an opened file over the reload that shows it. */
 const OPENED = 'stellwerk.opened';
-const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 /** Everything out into one file, and a file in the place of everything, with a way back until something is changed. */
 export function useEverythingFile(workbench: Workbench, record: Pick<StorageAdvice, 'savedToFile' | 'openedFile'>) {

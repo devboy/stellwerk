@@ -7,7 +7,8 @@ const root = import.meta.dirname;
 
 /** From the bottom up. A layer imports from itself and from those below it; every folder not named here is a view. */
 const LAYERS: readonly (readonly string[])[] = [
-  ['generated'],
+  // `loading` words what did not come and counts on nothing else.
+  ['generated', 'loading'],
   ['hardware'],
   ['model', 'planning/model'],
   ['backend', 'client'],

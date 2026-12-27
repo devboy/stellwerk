@@ -1,3 +1,4 @@
+import { missed } from '../loading/parts.ts';
 import type { TexelReply, TexelRequest, Texels } from './texelWorker.ts';
 
 /** Downloads and decodes images away from the main thread. */
@@ -32,6 +33,7 @@ export function createTexelLoader({ onUnavailable }: TexelLoaderOptions): TexelL
     // Nothing this one was asked for will ever arrive. The next request of its turn starts another.
     worker.onerror = event => {
       event.preventDefault();
+      missed(event.message);
       worker.terminate();
       workers[slot] = undefined;
       for (const [id, request] of waiting) {

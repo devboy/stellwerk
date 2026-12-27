@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useRef } from 'react';
 import { BackendError } from '../../backend/errors';
 import type { RackVersion } from '../../generated/contracts';
@@ -29,7 +30,7 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
 
   const problem = (cause: unknown) =>
     latest.current.workbench.notify({
-      text: cause instanceof BackendError || cause instanceof Error ? cause.message : String(cause),
+      text: messageOf(cause),
       tone: 'problem',
     });
 

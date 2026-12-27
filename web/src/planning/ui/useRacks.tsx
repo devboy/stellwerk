@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useState } from 'react';
 import type { Case } from '../../generated/contracts';
 import { shapeOf } from '../../model/caseChange';
@@ -111,7 +112,7 @@ export function useRacks(
     sizes.read([id]);
     void keptDesks().then(
       desks => setDoomed({ id, between: cablesInto(desks, goesWith(workspace, id)) }),
-      cause => workbench.notify({ text: (cause as Error).message, tone: 'problem' }),
+      cause => workbench.notify({ text: messageOf(cause), tone: 'problem' }),
     );
   };
 

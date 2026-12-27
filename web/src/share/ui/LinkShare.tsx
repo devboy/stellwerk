@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useState } from 'react';
 import { backend } from '../../backend';
 import { Button, Choice, Toggle } from '../../design';
@@ -29,7 +30,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
           if (current) setLink(made);
         },
         (cause: unknown) => {
-          if (current) setProblem(cause instanceof Error ? cause.message : String(cause));
+          if (current) setProblem(messageOf(cause));
         },
       );
     return () => {
@@ -52,7 +53,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
       const { name, content } = desk ? await backend().saveDeskFile({ desk }) : await backend().exportRack({ rack });
       download({ name, content });
     } catch (cause) {
-      setProblem(cause instanceof Error ? cause.message : String(cause));
+      setProblem(messageOf(cause));
     }
   };
 
