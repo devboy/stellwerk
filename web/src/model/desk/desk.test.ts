@@ -183,15 +183,15 @@ test('lamp and plant leave a corner that is taken, and the desk if both are', ()
     assert.ok(!place.onDesk && (place.x < desk.minX || place.x > desk.maxX));
 });
 
-test('speakers stand by the size of the desk alone', () => {
+test('a speaker stands at each end of the desk, beyond it', () => {
   const desk = { minX: -1000, maxX: 1000, minZ: -223, maxZ: 677 };
-  assert.deepEqual(
-    speakerPlaces(desk).map(({ x }) => x),
-    [-700, 1020],
-  );
+  assert.deepEqual(speakerPlaces(desk), [
+    { x: -1280, z: -438 },
+    { x: 1280, z: -438 },
+  ]);
   assert.deepEqual(
     speakerPlaces({ ...desk, maxX: 1400 }).map(({ x }) => x),
-    [-700, 1420],
+    [-1280, 1680],
   );
 });
 

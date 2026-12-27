@@ -106,3 +106,23 @@ test('the row on the back wall stays where it is and nothing stands before it as
   }
   assert.equal(places.size, 1);
 });
+
+test('at every desk the speakers stand beyond its ends, clear of floor plant and lamp, and no case at an end hides them', () => {
+  for (const { desk, speakers, listener, floorPlant, floorLamp } of desks) {
+    const [left, right] = speakers as [(typeof speakers)[number], (typeof speakers)[number]];
+    /** Half of what a foot takes from side to side, turned as it is. */
+    const half = ({ yaw }: (typeof speakers)[number]) => 140 * Math.abs(Math.cos(yaw)) + 150 * Math.abs(Math.sin(yaw));
+    assert.ok(left.x + half(left) < desk.minX && right.x - half(right) > desk.maxX, 'clear of the desk');
+    assert.ok(Math.abs(left.x + right.x - desk.minX - desk.maxX) < 1e-6, 'alike on both sides');
+    assert.ok(left.x - half(left) - floorPlant.x > 400, 'the plant');
+    assert.ok(Math.abs(floorLamp.z - right.z) > 600, 'the lamp');
+    /** How far to the side something is seen from the seat, for each millimetre ahead. */
+    const bearing = (x: number, z: number) => Math.abs(x - listener.x) / (listener.z - z);
+    // The back corner of a case that reaches the margin the desk leaves at its ends.
+    const corner = bearing(desk.maxX - 150, desk.minZ + 130);
+    assert.ok(
+      bearing(right.x - SPEAKER.width / 2, right.z) > corner,
+      `behind a case on a desk ${desk.maxX - desk.minX} wide`,
+    );
+  }
+});
