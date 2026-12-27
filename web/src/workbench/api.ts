@@ -24,6 +24,9 @@ import type { Selection } from '../model/selection.ts';
 import type { TagFilter } from './useTagFilter.ts';
 import type { Tagging } from './useTagging.ts';
 
+/** The sheet under which the signal world is open. */
+export const SIGNAL_SHEET = 'signal';
+
 export type View = '2D' | '3D';
 
 /** The sheet of case mode. Who opens it gets the case on the desk to work on. */

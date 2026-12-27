@@ -170,3 +170,4 @@
 .other-colour[data-chosen]::-webkit-color-swatch { opacity: 1; }
 .other-colour[data-chosen]::-moz-color-swatch { opacity: 1; }
 .other-colour:is([data-chosen], :focus-visible) { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--light); outline: none; }
+.tag-line__folded { display: flex; align-items: center; gap: var(--gap-2); padding-left: var(--gap-2); white-space: nowrap; }

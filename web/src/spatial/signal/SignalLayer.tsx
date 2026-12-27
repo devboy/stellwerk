@@ -186,6 +186,7 @@ export function SignalLayer({
             </ul>
           </>
         )}
+        <div data-flow-showing />
       </div>
       <div className="hint-place" onMouseDown={event => event.preventDefault()}>
         <HintLine onBack={onClose} lead={lead} hints={hints} />

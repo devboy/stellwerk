@@ -74,9 +74,8 @@ const KEY = { across: -1050, up: 1000, near: 1250 };
 /** How much of their light cables show: all of them alike, those asked for, and the others then. */
 const LEVEL = { patch: 0.8, asked: 1, other: 0.04 },
   FADE_SECONDS = 0.18;
-/** How much of its light a module keeps that the chosen cables don't reach, and how far it reaches in front of its panel. */
-const FAINT_MODULE = 0.1,
-  MODULE_DEPTH_MM = 40;
+/** How much of its light a thing keeps that the chosen cables don't reach. */
+const FAINT_THING = 0.1;
 /** How bright the jack a signal runs into is between arrivals, and how much an arrival adds, against the jack it leaves. */
 const JACK = { rest: 0.55, arrival: 0.45 };
 const NAMEPLATE_BELOW_MM = 9;
@@ -151,25 +150,30 @@ export function createSignalWorld({
   };
   const key: KeyPlace = { from: new THREE.Vector3(), onto: new THREE.Vector3(), part: 0 };
   const lit: { room: number; places: LitPlace[] } = { room: 1, places: [] };
-  /** The modules that are out of the light, or on their way there or back: how far, from 0 to 1, and where to. */
+  /** The things that are out of the light, or on their way there or back: how far, from 0 to 1, and where to. */
   const dimmed = new Map<string, { part: number; wanted: number; place: LitPlace }>();
   const fade = () => {
     const reached = reachedBy(graph, forward);
-    for (const [id, module] of dimmed) module.wanted = reached && !reached.has(id) ? 1 : 0;
+    for (const [id, thing] of dimmed) thing.wanted = reached && !reached.has(id) ? 1 : 0;
     for (const id of reached ? graph.moduleIds : []) {
-      const object = rack.object(id),
-        size = rack.size(id);
-      if (reached!.has(id) || dimmed.has(id) || !object || !size) continue;
-      const half = new THREE.Vector3(size.width / 2, size.height / 2, MODULE_DEPTH_MM / 2),
-        center = new THREE.Vector3(half.x, -half.y, half.z - 1);
-      const place = { key: `faint:${id}`, object, center, half, light: 1, module: true };
+      const object = rack.object(id);
+      if (reached!.has(id) || dimmed.has(id) || !object) continue;
+      const room = rack.room(id)!,
+        place = {
+          key: `faint:${id}`,
+          object,
+          center: room.getCenter(new THREE.Vector3()),
+          half: room.getSize(new THREE.Vector3()).multiplyScalar(0.5),
+          light: 1,
+          module: !rack.litByPoint(id),
+        };
       dimmed.set(id, { part: 0, wanted: 1, place });
     }
   };
   const light = () => {
     lit.places = [signalsPlace, rackPlace];
     for (const { part, place } of dimmed.values()) {
-      place.light = signalsPlace.light * (1 - (1 - FAINT_MODULE) * part * key.part);
+      place.light = signalsPlace.light * (1 - (1 - FAINT_THING) * part * key.part);
       lit.places.push(place);
     }
     return lit;
@@ -450,13 +454,13 @@ export function createSignalWorld({
         stream.level += Math.max(-change, Math.min(change, stream.wanted - stream.level));
         fading = true;
       }
-      for (const [id, module] of dimmed) {
-        if (module.part === module.wanted) {
-          if (!module.part) dimmed.delete(id);
+      for (const [id, thing] of dimmed) {
+        if (thing.part === thing.wanted) {
+          if (!thing.part) dimmed.delete(id);
           continue;
         }
         const change = animated ? seconds / FADE_SECONDS : 1;
-        module.part += Math.max(-change, Math.min(change, module.wanted - module.part));
+        thing.part += Math.max(-change, Math.min(change, thing.wanted - thing.part));
         fading = true;
       }
       return fading;
