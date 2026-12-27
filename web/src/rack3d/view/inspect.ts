@@ -22,6 +22,8 @@ export type RackFacts = {
   cable(cableId: string): CanvasPoint;
   /** Every jack as it is now, by the key of its end: what cables are placed by. */
   jacks(): { key: string; at: CanvasPoint; world: WorldPoint }[];
+  /** No device's back is coming up or going down, though the picture may still move elsewhere. */
+  backsStill(): boolean;
   /** Both ends of every cable line that is drawn; the one in the hand has no id. */
   lines(): { id: string | null; ends: [WorldPoint, WorldPoint] }[];
 };
@@ -35,9 +37,11 @@ type Inspected = {
   seats(): CableSeats;
   anchors: ReadonlyMap<string, CableAnchor>;
   held: HeldCable;
+  overlay: { backsStill(): boolean };
 };
 
-export function inspectRack({ host, camera, cables, stand, panels, seats, anchors, held }: Inspected): RackFacts {
+export function inspectRack(scene: Inspected): RackFacts {
+  const { host, camera, cables, stand, panels, seats, anchors, held, overlay } = scene;
   const view = () => ({ width: host.clientWidth, height: host.clientHeight });
   const at = (point: THREE.Vector3 | null | undefined): CanvasPoint => {
     const box = point && pointBox(point, camera, view(), 0);
@@ -46,6 +50,7 @@ export function inspectRack({ host, camera, cables, stand, panels, seats, anchor
   const world = ({ x, y, z }: { x: number; y: number; z: number }): WorldPoint => [x, y, z];
   return {
     jacks: () => [...anchors].map(([key, { position }]) => ({ key, at: at(position), world: world(position) })),
+    backsStill: () => overlay.backsStill(),
     lines() {
       const drawn = [
         ...[...cables.pickable()].map(({ id, centers }) => ({ id: id as string | null, line: centers })),

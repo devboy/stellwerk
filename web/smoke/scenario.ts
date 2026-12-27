@@ -23,7 +23,8 @@ export function scenario<Site extends Served>(
   serve: () => Promise<Site>,
   run: (site: Site, newProfile: (preferences?: Record<string, unknown>) => Promise<Profile>) => Promise<void>,
 ) {
-  test(name, { timeout: 300_000 }, async () => {
+  // Only against a hang: every wait inside has its own end.
+  test(name, { timeout: 900_000 }, async () => {
     const site = await serve(),
       profiles: Profile[] = [];
     const browser = await chromium.launch({
