@@ -88,7 +88,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   // While the rack to come is shown, the bar names that one and not the open one.
   const title =
     isOpen && preview
-      ? { mark: 'New', text: typed.trim() || IMPORTED_RACK, about: 'A new rack beside yours' }
+      ? { mark: 'New', text: typed.trim() || IMPORTED_RACK, project: preview, about: 'A new rack beside yours' }
       : undefined;
   return {
     actions: [],

@@ -5,105 +5,101 @@ import { useGear } from '../../client/gear';
 import { knownDesk } from '../../model/desk/knownDesk';
 import { deskOfOne } from '../../model/desk/ownDesk';
 import { Ask, Button } from '../../design';
-import { askedFor, withoutLink, type Asked } from '../../share/link/address';
+import { useAsked } from '../../share/link/useAsked';
 import type { LinkedTable, Project } from '../../generated/contracts';
 import type { Feature, Workbench } from '../../workbench/api';
 import { RACK_ID } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 
-type Linked = { code: string; about: string; project: Project; standIns: string[]; table?: LinkedTable };
+type Linked = {
+  code: string;
+  about: string;
+  project: Project;
+  standIns: string[];
+  isDesk: boolean;
+  table: LinkedTable;
+};
 
 /** A rack that came without a desk stands on one of its own: nothing of one's own is beside it. */
 const alone = (project: Project): LinkedTable => ({ desk: deskOfOne(RACK_ID), racks: { [RACK_ID]: project } });
-
-/** An example is looked at and kept like whatever else comes as a link; null if there is none of that name. */
-async function find(asked: Asked) {
-  if ('code' in asked) return { code: asked.code };
-  const { examples } = await backend().loadExamples(),
-    example = examples.find(({ name }) => name === asked.example);
-  return example ? { code: example.link, example } : null;
-}
 
 /** A rack that came as a link: it is shown to look at, and becomes one's own on asking. */
 export function useLinkedRack(
   workbench: Workbench,
   planner: Planner | null,
 ): { card: ReactNode; title?: Feature['title'] } {
-  const [asked, setAsked] = useState(() => askedFor(window.location.hash)),
-    [linked, setLinked] = useState<Linked | null>(null),
+  const [asked, done] = useAsked(),
+    code = asked && 'code' in asked ? asked.code : null;
+  const [linked, setLinked] = useState<Linked | null>(null),
     [keeping, setKeeping] = useState(false);
-  const catalog = useGear(!!linked?.table);
+  const catalog = useGear(!!linked?.isDesk);
   const latest = useRef(workbench);
   latest.current = workbench;
+  const keepNow = useRef(() => {});
   const ready = !!planner,
-    isShown = !!linked && workbench.shown?.project === linked.project;
+    isShown = !!linked && workbench.shown?.visit?.table === linked.table;
 
   useEffect(() => {
-    const paste = () => setAsked(askedFor(window.location.hash));
-    window.addEventListener('hashchange', paste);
-    return () => window.removeEventListener('hashchange', paste);
-  }, []);
-  useEffect(() => {
-    if (!ready || !asked) return;
+    if (!ready || !code) return;
     let current = true;
-    find(asked)
-      .then(async link => link && { ...link, ...(await backend().readLink({ code: link.code })) })
+    backend()
+      .readLink({ code })
       .then(
         found => {
           if (!current) return;
-          if (!found) {
-            latest.current.notify({ text: 'There is no example of that name' });
-            return withoutLink();
-          }
-          const { code, example, project, standIns, table } = found,
-            about = example?.description ?? `A ${table ? 'desk' : 'rack'} from a link, to look at.`;
+          const { project, standIns } = found,
+            isDesk = !!found.table,
+            table = found.table ?? alone(project),
+            about = `A ${isDesk ? 'desk' : 'rack'} from a link, to look at.`;
+          const rack = table.desk.things.find(thing => thing.rack)!.rack!;
           latest.current.openSheet(null);
           latest.current.show({
             project,
             marks: [],
-            name: example?.title ?? project.name,
-            table: table ?? alone(project),
+            name: project.name,
+            visit: { table, rack, keep: () => keepNow.current() },
           });
-          setLinked({ code, about, project, standIns, table });
+          setLinked({ code, about, project, standIns, isDesk, table });
         },
         (cause: unknown) => {
           if (!current) return;
           latest.current.notify({
             text: messageOf(cause),
-            tone: 'code' in asked ? 'problem' : 'plain',
+            tone: 'problem',
           });
-          withoutLink();
+          done();
         },
       );
     return () => {
       current = false;
     };
-  }, [ready, asked]);
+  }, [ready, code]);
   // Framed once the card is there, so that the views leave its place free.
   useEffect(() => {
-    if (isShown) latest.current.camera({ to: linked?.table ? 'desk' : 'rack' });
+    if (isShown) latest.current.camera({ to: linked?.isDesk ? 'desk' : 'rack' });
   }, [isShown]);
   // Whatever ends the look, the link is done with; a reload then shows one's own rack.
   const wasShown = useRef(false);
   useEffect(() => {
     if (wasShown.current && !isShown) {
       setLinked(null);
-      setAsked(null);
-      withoutLink();
+      done();
     }
     wasShown.current = isShown;
   }, [isShown]);
 
   if (!linked || !isShown) return { card: null };
   const known =
-    linked.table && catalog.length ? knownDesk(linked.table.desk, new Set(catalog.map(({ id }) => id))) : null;
+    linked.isDesk && catalog.length ? knownDesk(linked.table.desk, new Set(catalog.map(({ id }) => id))) : null;
   const keep = () => {
+    if (keeping) return;
     setKeeping(true);
-    const taking = linked.table
+    const taking = linked.isDesk
       ? planner!.keepLinkedDesk(linked.code, { ...linked.table, desk: known?.desk ?? linked.table.desk })
       : planner!.keepLinked(linked.code, linked.project.name);
     void taking.finally(() => setKeeping(false));
   };
+  keepNow.current = keep;
   const blanks = linked.standIns.length;
   const missing =
     blanks === 1
