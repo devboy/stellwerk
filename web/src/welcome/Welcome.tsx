@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { keepNewRackInSight } from './inSight';
-import { useSettled } from './useSettled';
+import { useOpening } from './useSettled';
 import { useWelcome } from './useWelcome';
 import { WelcomeChoices, type WelcomeChoice } from './WelcomeChoices';
 import './welcome.css';
@@ -26,10 +26,11 @@ type Props = {
 /** The card of a first visit, low over the picture. Only what it covers takes the pointer. */
 export function Welcome({ lookOnly, sheet, looking, ready, run, openSheet }: Props) {
   const { open, answer } = useWelcome(lookOnly, sheet),
-    settled = useSettled();
-  if (!open || !settled || !ready || sheet !== null || looking) return null;
+    opening = useOpening();
+  if (!open || opening === 'opening' || !ready || sheet !== null || looking) return null;
   return (
     <Card
+      waiting={opening === 'arriving'}
       onChoose={choice => {
         const { action, sheet } = WAYS[choice];
         answer();
@@ -41,18 +42,27 @@ export function Welcome({ lookOnly, sheet, looking, ready, run, openSheet }: Pro
   );
 }
 
-function Card({ onChoose }: { onChoose(choice: WelcomeChoice): void }) {
+/** While the flight is under way the card is in its place unseen, so that the view lands clear of it. */
+function Card({ waiting, onChoose }: { waiting: boolean; onChoose(choice: WelcomeChoice): void }) {
   useEffect(() => {
+    if (waiting) return;
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onChoose('look');
     };
     window.addEventListener('keydown', escape, true);
     return () => window.removeEventListener('keydown', escape, true);
-  }, [onChoose]);
+  }, [waiting, onChoose]);
   return (
-    <aside className="welcome k-solid k-ui" aria-label="Welcome">
+    <aside
+      className="welcome k-solid k-ui"
+      aria-label="Welcome"
+      data-covers="bottom"
+      data-passing
+      data-waiting={waiting || undefined}
+    >
       <p>{__APP_DESCRIPTION__}.</p>
-      <WelcomeChoices onChoose={onChoose} />
+      {/* Anew once it is seen: the first choice takes the keyboard then. */}
+      <WelcomeChoices key={String(waiting)} onChoose={onChoose} />
     </aside>
   );
 }
