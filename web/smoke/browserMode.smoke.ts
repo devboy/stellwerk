@@ -33,6 +33,13 @@ scenario(
       app = studio(page);
     await page.goto(site.url);
     await app.seeIn3D();
+    // Behind the module search the studio stays to be seen and reached: the room's own light does the dimming.
+    await page.keyboard.press('a');
+    const search = page.getByTestId('module-search');
+    await search.waitFor();
+    assert.equal(await search.evaluate(over => getComputedStyle(over).pointerEvents), 'none');
+    await page.keyboard.press('Escape');
+    await search.waitFor({ state: 'detached' });
     await app.changeTo2D();
     assert.deepEqual(await app.modulesShown(), idsOf(begun));
     await app
