@@ -1,0 +1,172 @@
+{
+  "format": 2,
+  "id": "on-rack",
+  "things": [
+    {
+      "id": "rack",
+      "rack": "rack",
+      "place": {
+        "x": -4,
+        "z": 17
+      }
+    },
+    {
+      "id": "octatrack-mkii",
+      "gear": "elektron/octatrack-mkii",
+      "place": {
+        "x": 17,
+        "z": 22
+      }
+    },
+    {
+      "id": "boum",
+      "gear": "oto/boum",
+      "place": {
+        "x": 19,
+        "z": 13
+      }
+    },
+    {
+      "id": "midi-thru-5",
+      "gear": "kenton/midi-thru-5",
+      "place": {
+        "x": 13,
+        "z": 12
+      }
+    }
+  ],
+  "cables": [
+    {
+      "id": "desk-cable-1",
+      "from": {
+        "thing": "octatrack-mkii",
+        "port": "midiOut",
+        "was": "Octatrack MKII, MIDI Out"
+      },
+      "to": {
+        "thing": "midi-thru-5",
+        "port": "midiIn",
+        "was": "MIDI THRU-5, MIDI In"
+      },
+      "color": "#f2eee2",
+      "annotation": "MIDI"
+    },
+    {
+      "id": "desk-cable-2",
+      "from": {
+        "thing": "midi-thru-5",
+        "port": "midiThru1",
+        "was": "MIDI THRU-5, MIDI Thru 1"
+      },
+      "to": {
+        "thing": "boum",
+        "port": "midiIn",
+        "was": "BOUM, MIDI in"
+      },
+      "color": "#f2eee2",
+      "annotation": "MIDI"
+    },
+    {
+      "id": "desk-cable-3",
+      "from": {
+        "thing": "midi-thru-5",
+        "port": "midiThru2",
+        "was": "MIDI THRU-5, MIDI Thru 2"
+      },
+      "to": {
+        "thing": "rack",
+        "instance": "nerdseq-trs-a-midi-expander",
+        "port": "midiIn",
+        "was": "NerdSEQ TRS-A MIDI · MIDI IN"
+      },
+      "color": "#f2eee2",
+      "annotation": "MIDI"
+    },
+    {
+      "id": "desk-cable-4",
+      "from": {
+        "thing": "rack",
+        "instance": "geminis-path",
+        "port": "audioOut1",
+        "was": "Gemini's Path · OUT1"
+      },
+      "to": {
+        "thing": "octatrack-mkii",
+        "port": "inputC",
+        "was": "Octatrack MKII, Input C"
+      },
+      "color": "#2b2c30",
+      "annotation": "Mix, left"
+    },
+    {
+      "id": "desk-cable-5",
+      "from": {
+        "thing": "rack",
+        "instance": "geminis-path",
+        "port": "audioOut2",
+        "was": "Gemini's Path · OUT2"
+      },
+      "to": {
+        "thing": "octatrack-mkii",
+        "port": "inputD",
+        "was": "Octatrack MKII, Input D"
+      },
+      "color": "#2b2c30",
+      "annotation": "Mix, right"
+    },
+    {
+      "id": "desk-cable-6",
+      "from": {
+        "thing": "octatrack-mkii",
+        "port": "mainRight",
+        "was": "Octatrack MKII, Main out R"
+      },
+      "to": {
+        "thing": "boum",
+        "port": "inR",
+        "was": "BOUM, In R"
+      },
+      "color": "#2b2c30",
+      "annotation": "Mix, right"
+    },
+    {
+      "id": "desk-cable-7",
+      "from": {
+        "thing": "octatrack-mkii",
+        "port": "mainLeft",
+        "was": "Octatrack MKII, Main out L"
+      },
+      "to": {
+        "thing": "boum",
+        "port": "inL",
+        "was": "BOUM, In L"
+      },
+      "color": "#2b2c30",
+      "annotation": "Mix, left"
+    }
+  ],
+  "studio": [
+    {
+      "kind": "cactus",
+      "place": {
+        "x": 34,
+        "z": 5
+      }
+    },
+    {
+      "kind": "headphones",
+      "off": true
+    },
+    {
+      "kind": "lamp",
+      "off": true
+    },
+    {
+      "kind": "plant",
+      "place": {
+        "x": -33,
+        "z": 5
+      }
+    }
+  ]
+}
