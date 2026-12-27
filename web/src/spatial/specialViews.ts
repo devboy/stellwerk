@@ -113,6 +113,9 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     if (!found) search.show(null);
   };
 
+  /** What was open at the last refresh, as far as its module ids go. */
+  let refreshedFor: string | undefined;
+
   return {
     objects: { world: takeovers.object, rack: search.object },
     camera: {
@@ -150,7 +153,10 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       modules.withhold(search.borrowed());
     },
     refresh() {
-      const { project, animations, modulesInHand, found } = props();
+      const { project, opened, animations: moves, modulesInHand, found } = props(),
+        // Another rack can know its modules by the same names: nothing travels from the one that was there before.
+        animations = moves && opened === refreshedFor;
+      refreshedFor = opened;
       // What the hand or a search holds is where they want it.
       takeovers.refresh(project, host.caseBounds(), animations && !modulesInHand && !found);
       focus.refresh(project, host.caseBounds(), animations);
