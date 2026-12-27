@@ -4,12 +4,14 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import desk from '../../data/examples/night-shift/desk.json' with { type: 'json' };
 import begun from '../../data/examples/night-shift/rack.json' with { type: 'json' };
+import live from '../../data/examples/vile-tensor/desk.json' with { type: 'json' };
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
 
 const idsOf = (rack: { instances: { id: string }[] }) => rack.instances.map(({ id }) => id).sort();
-const devices = desk.things.filter(({ gear }) => gear).length;
+const devicesOn = ({ things }: { things: { gear?: string }[] }) => things.filter(({ gear }) => gear).length;
+const devices = devicesOn(desk);
 
 /** The patch guide opens and goes on: once it took the whole app down on a rack with nothing beside it. */
 async function followGuide(page: Page) {
@@ -137,7 +139,10 @@ scenario(
       follow = () => page.evaluate(() => void (window.location.hash = '#example=vile-tensor'));
     await page.goto(`${site.url}#example=vile-tensor`);
     await app.saved(/^Vile Tensor is in your racks now/);
-    await app.gearOnDesk().nth(2).waitFor();
+    await app
+      .gearOnDesk()
+      .nth(devicesOn(live) - 1)
+      .waitFor();
 
     // What was there before is still one's own.
     await atHand.getByRole('button').click();
@@ -153,7 +158,10 @@ scenario(
     await follow();
     await atHand.getByRole('button', { name: 'Vile Tensor Synths 2, rack menu' }).waitFor();
     // The rack is at hand a moment before the desk it stands on.
-    await app.gearOnDesk().nth(2).waitFor();
-    assert.equal(await app.gearOnDesk().count(), 3, 'the fresh copy has what the changed one was given');
+    await app
+      .gearOnDesk()
+      .nth(devicesOn(live) - 1)
+      .waitFor();
+    assert.equal(await app.gearOnDesk().count(), devicesOn(live), 'the fresh copy has what the changed one was given');
   },
 );

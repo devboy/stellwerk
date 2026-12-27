@@ -11,35 +11,43 @@
       }
     },
     {
-      "id": "drums",
-      "rack": "drums",
-      "place": {
-        "x": 37,
-        "z": 16
-      }
-    },
-    {
       "id": "octatrack-mkii",
       "gear": "elektron/octatrack-mkii",
       "place": {
-        "x": 17,
-        "z": 22
+        "x": 20,
+        "z": 30
       }
     },
     {
       "id": "boum",
       "gear": "oto/boum",
       "place": {
-        "x": 19,
-        "z": 13
+        "x": 24,
+        "z": 18
       }
     },
     {
       "id": "midi-thru-5",
       "gear": "kenton/midi-thru-5",
       "place": {
-        "x": 13,
-        "z": 12
+        "x": 18,
+        "z": 9
+      }
+    },
+    {
+      "id": "drums",
+      "rack": "drums",
+      "place": {
+        "x": 43,
+        "z": 17
+      }
+    },
+    {
+      "id": "oxi-one-mkii",
+      "gear": "oxi-instruments/oxi-one-mkii",
+      "place": {
+        "x": 45,
+        "z": 31
       }
     }
   ],
@@ -56,8 +64,7 @@
         "port": "midiIn",
         "was": "MIDI THRU-5, MIDI In"
       },
-      "color": "#f2eee2",
-      "annotation": "MIDI"
+      "color": "#f2eee2"
     },
     {
       "id": "desk-cable-2",
@@ -71,8 +78,7 @@
         "port": "midiIn",
         "was": "BOUM, MIDI in"
       },
-      "color": "#f2eee2",
-      "annotation": "MIDI"
+      "color": "#f2eee2"
     },
     {
       "id": "desk-cable-3",
@@ -83,18 +89,17 @@
       },
       "to": {
         "thing": "rack",
-        "instance": "nerdseq-trs-a-midi-expander",
+        "instance": "synths-nerdseq-trs-a-midi-expander",
         "port": "midiIn",
         "was": "NerdSEQ TRS-A MIDI · MIDI IN"
       },
-      "color": "#f2eee2",
-      "annotation": "MIDI"
+      "color": "#f2eee2"
     },
     {
       "id": "desk-cable-4",
       "from": {
         "thing": "rack",
-        "instance": "geminis-path",
+        "instance": "synths-geminis-path",
         "port": "audioOut1",
         "was": "Gemini's Path · OUT1"
       },
@@ -103,14 +108,13 @@
         "port": "inputC",
         "was": "Octatrack MKII, Input C"
       },
-      "color": "#2b2c30",
-      "annotation": "Mix, left"
+      "color": "#2b2c30"
     },
     {
       "id": "desk-cable-5",
       "from": {
         "thing": "rack",
-        "instance": "geminis-path",
+        "instance": "synths-geminis-path",
         "port": "audioOut2",
         "was": "Gemini's Path · OUT2"
       },
@@ -119,8 +123,7 @@
         "port": "inputD",
         "was": "Octatrack MKII, Input D"
       },
-      "color": "#2b2c30",
-      "annotation": "Mix, right"
+      "color": "#2b2c30"
     },
     {
       "id": "desk-cable-6",
@@ -134,8 +137,7 @@
         "port": "inR",
         "was": "BOUM, In R"
       },
-      "color": "#2b2c30",
-      "annotation": "Mix, right"
+      "color": "#2b2c30"
     },
     {
       "id": "desk-cable-7",
@@ -149,8 +151,52 @@
         "port": "inL",
         "was": "BOUM, In L"
       },
-      "color": "#2b2c30",
-      "annotation": "Mix, left"
+      "color": "#2b2c30"
+    },
+    {
+      "id": "desk-cable-8",
+      "from": {
+        "thing": "drums",
+        "instance": "drums-bohm",
+        "port": "outL",
+        "was": "bohm · OUT L"
+      },
+      "to": {
+        "thing": "rack",
+        "instance": "synths-geminis-path",
+        "port": "externalIn",
+        "was": "Gemini's Path · EXT"
+      },
+      "color": "#2b2c30"
+    },
+    {
+      "id": "desk-cable-9",
+      "from": {
+        "thing": "oxi-one-mkii",
+        "port": "pipe",
+        "was": "OXI One MKII, Pipe"
+      },
+      "to": {
+        "thing": "drums",
+        "instance": "drums-oxi-pipe",
+        "port": "hdmi",
+        "was": "OXI Pipe · HDMI"
+      },
+      "color": "#f2eee2"
+    },
+    {
+      "id": "desk-cable-10",
+      "from": {
+        "thing": "midi-thru-5",
+        "port": "midiThru3",
+        "was": "MIDI THRU-5, MIDI Thru 3"
+      },
+      "to": {
+        "thing": "oxi-one-mkii",
+        "port": "midiIn",
+        "was": "OXI One MKII, MIDI In"
+      },
+      "color": "#e5484d"
     }
   ],
   "studio": [
@@ -172,7 +218,7 @@
     {
       "kind": "plant",
       "place": {
-        "x": -20,
+        "x": -19,
         "z": 3
       }
     }
