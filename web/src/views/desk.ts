@@ -83,8 +83,6 @@ export type DeskState = {
   closeUp: string | null;
   inHand: ThingInHand | null;
   cableInHand: DeskCableInHand | null;
-  /** Whether the cable in hand could well go into this jack, so that it is ringed. */
-  invites(end: DeskEnd): boolean;
 };
 
 export type DeskActions = {

@@ -7,7 +7,6 @@ import { indexProject } from '../model/projectIndex';
 import { type ModulePart, type SceneProps } from '../views/scene';
 import type { StageSituation } from '../views/stageLight';
 import type { CableEmphasis } from '../views/cableEmphasis';
-import { InvitingJacks } from './InvitingJacks';
 import type { Bounds } from './camera';
 import { RackCables } from './cables';
 import { DeskDrawing, CaseDrawing } from './CaseDrawing';
@@ -209,7 +208,6 @@ export const RackScene = memo(function RackScene({
         marked={markedCables}
         hand={hand}
       />
-      {hand && <InvitingJacks project={project} modules={modules} hand={hand} within={onStage} />}
     </>
   );
 });

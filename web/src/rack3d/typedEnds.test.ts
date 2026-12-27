@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import type { Port, Project } from '../generated/contracts.ts';
-import { invites, takeNewCable, whyUnpluggable } from '../model/cableInHand.ts';
+import { makesSense, takeNewCable, whyUnpluggable } from '../model/cableInHand.ts';
 import { unpluggable } from '../model/cableWords.ts';
 import { jack, patched } from '../model/testProject.ts';
 import type { CableAnchor } from './cableRoute.ts';
@@ -66,10 +66,10 @@ test('a cable from a module’s jack goes only where its plug can, as on gear', 
       const end = { instanceId: 'typed-b', portId: to.id },
         why = unpluggable(from, to);
       assert.equal(whyUnpluggable(project, hand, end), why, `${from.id} to ${to.id}`);
-      assert.equal(invites(project, hand, end), !why, `${from.id} to ${to.id}`);
+      assert.equal(makesSense(project, hand, end), !why, `${from.id} to ${to.id}`);
     }
   }
   const hdmi = takeNewCable(jack('typed-a.hdmi'), { color: '#fff' });
-  assert.equal(invites(project, hdmi, jack('typed-b.jack')), false);
-  assert.equal(invites(project, hdmi, jack('typed-b.hdmi-mini')), true);
+  assert.equal(makesSense(project, hdmi, jack('typed-b.jack')), false);
+  assert.equal(makesSense(project, hdmi, jack('typed-b.hdmi-mini')), true);
 });
