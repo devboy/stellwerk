@@ -11,6 +11,9 @@ export const PLUG_MM = 40;
  */
 const HAPPENS_MS = 240_000;
 
+/** The pointer goes to a place in so many moves. Each waits for a frame, and in software one with a cable in hand takes seconds. */
+export const STEPS = 3;
+
 /** A place in the scene, in millimetres. */
 export type World = readonly number[];
 export type Seen = { x: number; y: number };
@@ -95,7 +98,7 @@ export function handIn3D(page: Page) {
       { kind, id, part },
     );
 
-  const pointAt = ({ x, y }: Seen) => page.mouse.move(x, y, { steps: 8 });
+  const pointAt = ({ x, y }: Seen) => page.mouse.move(x, y, { steps: STEPS });
   async function click(at: Seen) {
     await pointAt(at);
     await page.mouse.click(at.x, at.y);
