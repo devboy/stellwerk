@@ -11,6 +11,11 @@
   padding: var(--gap-3) var(--gap-4);
   animation: k-rise var(--move) var(--settle) backwards;
 }
+/* Not risen yet either, so that it does when it is seen. */
+.welcome[data-waiting] {
+  visibility: hidden;
+  animation: none;
+}
 .welcome > p {
   margin: 0;
   font-weight: 580;

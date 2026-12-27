@@ -158,16 +158,21 @@ export function createCameraDirector({
 
   /** Whether the camera is with the module in focus. */
   const atModule = () => framing?.kind === 'module' && framing.id === props().focusedId;
-  /** The part of the picture that nothing lies over. */
-  const uncovered = (): FreeArea => {
-    const { left, right, bottom } = coveredEdges(host),
+  /**
+   * The part of the picture that nothing lies over. The view at home also keeps clear of the bars at the top and the
+   * bottom; the others let those lie over their edges.
+   */
+  const uncovered = (home = false): FreeArea => {
+    const covered = coveredEdges(host, home),
+      { left, right, bottom } = covered,
+      top = home ? covered.top : 0,
       width = Math.max(1, host.clientWidth),
       height = Math.max(1, host.clientHeight);
     return {
       width: 1 - (left + right) / width,
-      height: 1 - bottom / height,
+      height: 1 - (top + bottom) / height,
       aside: (right - left) / width,
-      raise: bottom / 2 / height,
+      raise: (bottom - top) / 2 / height,
     };
   };
   /** The free part the camera was last placed for. */
@@ -328,7 +333,7 @@ export function createCameraDirector({
     if (next.kind === 'studio') return studioPose(surroundings.layout, rig.camera.aspect);
     if (next.kind === 'home') {
       // Next to words the rack counts, not what stands around it, which would keep it away from them.
-      const free = uncovered(),
+      const free = uncovered(true),
         view = facing(viewOf(props().project, HOME_VIEW));
       if (free.width < 1) return rig.framing(caseCorners(), view, free);
       const rack = things.hand(),

@@ -5,7 +5,7 @@ import { keyNames } from './keys';
 /** The few controls that are always of use: how the rack is shown, and the way to search, display and keys. */
 export function ViewBar({ workbench: { view, setView, openSheet } }: { workbench: Workbench }) {
   return (
-    <nav className="top-right k-bar" aria-label="View" data-covers="top">
+    <nav className="top-right k-bar" aria-label="View" data-covers="top" data-home>
       <span data-key="V">
         <Choice<View>
           label="View"
