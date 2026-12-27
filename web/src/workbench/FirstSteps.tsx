@@ -1,8 +1,12 @@
 import { Keys } from '../design';
+import type { View } from './api';
+import { lookWords } from './gestures';
+import { keyNames } from './keys';
 import type { Deed, Lesson } from './lessons';
 
 type Props = {
   lesson: Lesson;
+  /** The view the words are about. */ view: View;
   did(deed: Deed): void;
   /** The system asks for less motion and the animations are on: the calmer way is offered, this once. */
   calmer: (() => void) | null;
@@ -10,12 +14,12 @@ type Props = {
 };
 
 /** The one quiet line at the action bar that shows a newcomer around. */
-export function FirstSteps({ lesson, did, calmer, turnSoundOn }: Props) {
+export function FirstSteps({ lesson, view, did, calmer, turnSoundOn }: Props) {
   return (
     <span className="first-steps" data-testid="first-steps" data-lesson={lesson}>
       <span className="first-steps__words">
         {lesson === 'look' ? (
-          'Drag to look around · scroll to come closer · click a module'
+          lookWords(view, keyNames('mod')[0]!)
         ) : lesson === 'cable' ? (
           <>
             Take a cable from the holder, or press <Keys names={['C']} />
