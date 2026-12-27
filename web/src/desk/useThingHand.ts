@@ -3,6 +3,7 @@ import { aThing } from '../model/desk/thingWords.ts';
 import { DESK_GRID, type DeskOp, type Place } from '../generated/contracts.ts';
 import type { Point } from '../model/desk/outline.ts';
 import { turnedBy } from '../model/desk/place.ts';
+import { hides } from './studio.ts';
 import { inSteps, placeAt, whyNot, type Standing } from './layout.ts';
 
 /** `grip` is where it is held, from its middle; null until the pointer first says where it is. */
@@ -24,7 +25,12 @@ export function useThingHand(
     // Racks and gear heed only each other; what is of the studio keeps off everything.
     things = standing.filter(item => !('studio' in item)),
     // Its loose modules find new places once it is down, so only its case has to fit.
-    why = now && whyNot({ ...now, beside: [] }, 'studio' in now ? standing : things);
+    hidden = now && 'studio' in now ? hides(now, standing) : undefined,
+    why =
+      now &&
+      (hidden
+        ? `It would stand in front of the ${hidden.name}`
+        : whyNot({ ...now, beside: [] }, 'studio' in now ? standing : things));
   const move = (at: (place: Place) => Place) => setHeld(current => current && { ...current, place: at(current.place) });
 
   return {

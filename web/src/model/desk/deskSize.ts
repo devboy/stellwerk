@@ -7,6 +7,11 @@ import { rectAround, cornersOf, type Outline, type Rect } from './outline.ts';
 
 /** What stays free beside and behind what stands on the desk, and in front of it for a hand. */
 const MARGIN = { side: 150, back: 130, front: 160 };
+/**
+ * What the ends get where the largest desk has it to give, so that what is of the studio can stand beside things and
+ * not in front of them.
+ */
+const ROOMY_SIDE_MM = 400;
 /** The first thing keeps this much on each side of it, where lamp, plant and cable holder are. */
 const BESIDE_FIRST = 650;
 const STEP = 100;
@@ -21,7 +26,8 @@ function needed(first: Rect, others: readonly Rect[]) {
       width: Math.max(DESK_LIMITS.widthMm.min, first.maxX - first.minX + 2 * BESIDE_FIRST),
       depth: Math.max(DESK_LIMITS.depthMm.min, first.maxZ - first.minZ + MARGIN.back + MARGIN.front),
     };
-  const width = least.width + steps(all.maxX - all.minX + 2 * MARGIN.side - least.width),
+  const wide = (side: number) => least.width + steps(all.maxX - all.minX + 2 * side - least.width),
+    width = Math.max(wide(MARGIN.side), Math.min(wide(ROOMY_SIDE_MM), DESK_LIMITS.widthMm.max)),
     centre = (all.minX + all.maxX) / 2;
   const back = first.minZ - MARGIN.back,
     minZ = back - steps(back - (all.minZ - MARGIN.back)),

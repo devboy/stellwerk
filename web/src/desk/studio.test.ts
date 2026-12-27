@@ -5,7 +5,7 @@ import { deskUnder } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import { inMillimetres, inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
-import { arrangement, givingWay, studioStanding } from './studio.ts';
+import { arrangement, givingWay, hides, studioStanding } from './studio.ts';
 
 const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
   thing: { id, rack: id, place: { x, z } },
@@ -57,7 +57,8 @@ test('a thing that a rack is put on steps aside, in the same step', () => {
 test('what was taken off stays off', () => {
   const studio = studioStanding([rackAt(0, 0)], [{ kind: 'lamp', off: true }]);
   assert.ok(!studio.some(item => item.studio === 'lamp'));
-  assert.deepEqual(arrangement(studio, [{ kind: 'lamp', off: true }])[0], { kind: 'lamp', off: true });
+  const lamp = arrangement(studio, [{ kind: 'lamp', off: true }]).find(item => item.kind === 'lamp');
+  assert.deepEqual(lamp, { kind: 'lamp', off: true });
 });
 
 test('a new thing lands where it would without a cactus there, and the cactus steps aside', () => {
@@ -127,4 +128,20 @@ test('a place kept just off the desk, or where the cable holder hangs, is left o
         ),
       );
     }
+});
+
+test('nothing of the studio stands before a rack or a device, beside two devices or a second rack', () => {
+  const rack = rackAt(0, 0),
+    device = (at: number): Standing => ({ ...rackAt(at, 0, `gear-${at}`), size: { width: 300, depth: 200 } });
+  for (const standing of [
+    [rack, device(20), device(-20)],
+    [rack, rackAt(24, 0, 'other')],
+  ]) {
+    const inFront = { kind: 'plant' as const, place: { x: -10, z: 9 } },
+      studio = studioStanding(standing, [inFront]);
+    assert.equal(studio.length, 4);
+    for (const item of studio) assert.equal(hides(item, standing), undefined, item.name);
+    for (const item of studioStanding(standing, placesOf(givingWay(studio, standing))))
+      assert.equal(hides(item, standing), undefined, item.name);
+  }
 });

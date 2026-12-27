@@ -9,6 +9,7 @@ import { studioSet } from '../model/desk/decor.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
 import {
+  cornersOf,
   middleOf,
   outlineAt,
   outlinesAt,
@@ -43,6 +44,28 @@ function holderRoom(standing: readonly Standing[]): Outline[] {
   return outlinesAt({ size: rack.size, beside: [strip] }, rack.place).slice(1);
 }
 
+/** How far beside its front a thing is still in the way of seeing it. */
+const VIEW_MM = 80;
+
+/**
+ * The strip before each rack and device, up to the front of the desk. One sits there, so nothing of the studio stands
+ * in it.
+ */
+const fronts = (standing: readonly Standing[], desk: Rect): Outline[] =>
+  standing.map(item => {
+    const { minX, maxX, maxZ } = rectAround(outlinesOf(item)[0]!);
+    return cornersOf({ minX: minX - VIEW_MM, maxX: maxX + VIEW_MM, minZ: maxZ, maxZ: desk.maxZ });
+  });
+
+/** The thing it would hide from whoever sits at the desk, or undefined. */
+export function hides(wanted: Standing, standing: readonly Standing[]): Standing | undefined {
+  const things = standing.filter(item => !('studio' in item));
+  if (!things.length) return undefined;
+  const own = outlinesOf(wanted)[0]!,
+    strips = fronts(things, deskUnder(things.flatMap(outlinesOf)));
+  return things.find((_, at) => !fits(own, strips[at]!, 0));
+}
+
 /** What each of them keeps from the edges of the desk. */
 const EDGE_MM = 20;
 
@@ -59,7 +82,7 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, middleOf(desk).x, set) };
   const surface = insetBy(desk, EDGE_MM),
-    taken = [...outlines, ...holderRoom(standing)],
+    taken = [...outlines, ...holderRoom(standing), ...fronts(standing, desk)],
     studio: StudioStanding[] = [];
   for (const kind of STUDIO_KINDS) {
     const at = where[kind],
@@ -90,10 +113,14 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
 }
 
 /** What the views are to draw: every one where it is, and which are off. */
-export const arrangement = (studio: readonly StudioStanding[], kept: readonly StudioThing[]): StudioThing[] => [
-  ...kept.filter(item => item.off),
-  ...studio.map(item => ({ kind: item.studio, place: item.thing.place })),
-];
+export const arrangement = (studio: readonly StudioStanding[], kept: readonly StudioThing[]): StudioThing[] =>
+  STUDIO_KINDS.map(kind => {
+    const item = studio.find(found => found.studio === kind);
+    // One the desk has no room for is left out of the picture, not put where it would be in the way.
+    return item && !kept.some(said => said.kind === kind && said.off)
+      ? { kind, place: item.thing.place }
+      : { kind, off: true };
+  });
 
 /** Places on the grid around one, nearer rings first, as far as the largest desk reaches. */
 function* around({ x, z }: Place) {
@@ -132,8 +159,9 @@ function nearestFree(size: Size, wanted: Place, surface: Rect, taken: readonly O
  */
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[]): DeskOp[] {
   const own = after.flatMap(outlinesOf),
-    things = [...own, ...holderRoom(after)],
-    surface = insetBy(deskUnder(own), EDGE_MM),
+    desk = deskUnder(own),
+    things = [...own, ...holderRoom(after), ...fronts(after, desk)],
+    surface = insetBy(desk, EDGE_MM),
     now = [...studio];
   return studio.flatMap((item, index) => {
     // Something is put on it, or the desk has moved away from under it.
