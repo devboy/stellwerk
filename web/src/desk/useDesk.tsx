@@ -22,6 +22,7 @@ import type { HandControl } from '../workbench/useHand.ts';
 import type { useSelection } from '../workbench/useSelection.ts';
 import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
+import { barChoice, type NamedThing } from './barChoice.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
 import type { BarThings } from './DeskBar.tsx';
@@ -156,6 +157,12 @@ export function useDesk(options: Options) {
   const bring = (thing: string) => {
     chooseComing(thing);
     void openRack(thing);
+  };
+  /** The camera follows what is chosen in the bar. */
+  const goTo = async (thing: NamedThing) => {
+    const { opens, chooses, camera: there } = barChoice(thing, atHand);
+    if (chooses) choose({ on: 'thing', thing: thing.id });
+    if (!opens || (await openRack(thing.id))) camera(there);
   };
   /** Another rack than this one on the desk; the last rack stays, as a desk is only found by one of its racks. */
   const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
@@ -458,7 +465,9 @@ export function useDesk(options: Options) {
     /** What the bar at the top names; the rack at hand is always among the racks. */
     bar: {
       racks: standing.flatMap(({ thing, name }) =>
-        thing.rack ? [{ id: thing.id, name, atHand: thing.id === atHand, go: () => openRack(thing.id) }] : [],
+        thing.rack
+          ? [{ id: thing.id, name, atHand: thing.id === atHand, go: () => void goTo({ id: thing.id, kind: 'rack' }) }]
+          : [],
       ),
       gear: standing.flatMap(({ thing, name }) =>
         thing.gear
@@ -466,10 +475,7 @@ export function useDesk(options: Options) {
               {
                 id: thing.id,
                 name,
-                go() {
-                  choose({ on: 'thing', thing: thing.id });
-                  camera({ to: 'desk' });
-                },
+                go: () => void goTo({ id: thing.id, kind: 'gear' }),
               },
             ]
           : [],

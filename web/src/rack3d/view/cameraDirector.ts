@@ -211,7 +211,14 @@ export function createCameraDirector({
     const onDesk = [...model.panels.values()].filter(
       ({ instanceId }) => !placements.has(instanceId) && !inHand.has(instanceId),
     );
-    return [...caseCorners(), ...boxCorners(surroundings.holderBounds()), ...onDesk.flatMap(panelCorners)];
+    // The cable holder is screwed to the first rack of a desk and stays with it.
+    const racks = things.standing().filter(thing => thing.kind === 'rack'),
+      holds = racks.length < 2 || racks[0]!.unit.object === model.object;
+    return [
+      ...caseCorners(),
+      ...(holds ? boxCorners(surroundings.holderBounds()) : []),
+      ...onDesk.flatMap(panelCorners),
+    ];
   };
   /** The same with what stands in front of it. */
   const setUp = (): THREE.Vector3[] => [...ownSetUp(), ...inFront().flatMap(corners)];
@@ -312,6 +319,12 @@ export function createCameraDirector({
       uncovered(),
     );
   };
+  /** A rack of the desk by itself, seen as at home, or a device closely. */
+  const thing = (id: string): CameraPose | null => {
+    if (things.of(id)?.unit !== things.hand()) return device(id);
+    const view = facing(viewOf(props().project, HOME_VIEW));
+    return homeFraming(ownSetUp(), [], view, rig.camera.aspect, uncovered(true));
+  };
   /** The device at this end, if the jack is one on its back. */
   const deviceBehind = ({ instanceId, portId }: Endpoint) => {
     const thing = props().desk?.things.find(item => item.id === instanceId);
@@ -355,7 +368,7 @@ export function createCameraDirector({
       return rig.framing(surroundings.holderBounds(), facing({ yaw: 0.2, pitch: 0.2, margin: 1.5 }), uncovered());
     instruments.updateMatrixWorld(true);
     if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
-    if (next.kind === 'thing') return device(next.id);
+    if (next.kind === 'thing') return thing(next.id);
     if (next.kind === 'jacks') return jacks(next.jacks);
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
