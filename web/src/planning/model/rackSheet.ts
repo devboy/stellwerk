@@ -85,8 +85,5 @@ export function otherLook({ askedLook, looks }: Pick<Candidate, 'askedLook' | 'l
   return `The library has it ${here}; the file says ${askedLook}.`;
 }
 
-export function rackNameFor(fileName: string): string {
-  const number = /rack[_ -]?(\d+)/i.exec(fileName)?.[1];
-  if (number) return `Rack ${number}`;
-  return fileName.replace(/\.[^.]*$/, '').trim() || 'Imported rack';
-}
+/** What an imported rack is called at first. A file's name has the number of the rack at ModularGrid, which is nobody else's to know. */
+export const IMPORTED_RACK = 'Rack from ModularGrid';
