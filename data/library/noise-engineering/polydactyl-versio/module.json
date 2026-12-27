@@ -1,0 +1,313 @@
+{
+  "id": "noise-engineering/polydactyl-versio",
+  "manufacturer": "Noise Engineering",
+  "model": "Polydactyl Versio",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Stereo dynamics processor on the Versio platform that treats low, mid and high bands separately, with saturation, a limiter and a noise gate. Useful for gluing a whole mix together or for squashing and colouring a single voice.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/polydactyl-versio/",
+    "label": "Maker manual, power: +12 V 125 mA, -12 V 10 mA."
+  },
+  "ports": [
+    {
+      "id": "lowCeilingCv",
+      "label": "L Ceil",
+      "xMm": 5.7,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "midCeilingCv",
+      "label": "M Ceil",
+      "xMm": 19,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "highCeilingCv",
+      "label": "H Ceil",
+      "xMm": 32.3,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "satCv",
+      "label": "Sat",
+      "xMm": 45,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "lowRoomCv",
+      "label": "L Room",
+      "xMm": 5.7,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "midRoomCv",
+      "label": "M Room",
+      "xMm": 19,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "highRoomCv",
+      "label": "H Room",
+      "xMm": 32.3,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "fsuGate",
+      "label": "FSU",
+      "xMm": 45,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "gate",
+      "voltage": "above +2 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 5.7,
+      "yMm": 111.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 19,
+      "yMm": 111.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 32.3,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 45,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "lowCeiling",
+      "label": "Low Ceiling",
+      "xMm": 8.2,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "midCeiling",
+      "label": "Mid Ceiling",
+      "xMm": 25.6,
+      "yMm": 28.75,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "highCeiling",
+      "label": "High Ceiling",
+      "xMm": 43.75,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "lowRoom",
+      "label": "Low Room",
+      "xMm": 8.2,
+      "yMm": 39.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "midRoom",
+      "label": "Mid Room",
+      "xMm": 25.6,
+      "yMm": 49.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "highRoom",
+      "label": "High Room",
+      "xMm": 43.75,
+      "yMm": 39.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "sat",
+      "label": "Sat",
+      "xMm": 43.75,
+      "yMm": 60.6,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "band",
+      "label": "Hz",
+      "xMm": 8.9,
+      "yMm": 57.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1k/4k",
+        "500/2k",
+        "250/1k"
+      ],
+      "default": "500/2k",
+      "diameterMm": 7.4,
+      "turnDeg": 0
+    },
+    {
+      "id": "cut",
+      "label": "Cut",
+      "xMm": 8.9,
+      "yMm": 67.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Max",
+        "Some",
+        "None"
+      ],
+      "default": "Some",
+      "diameterMm": 7.4,
+      "turnDeg": 0
+    },
+    {
+      "id": "fsuButton",
+      "label": "FSU",
+      "xMm": 26.6,
+      "yMm": 69.35,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/polydactyl-versio/",
+      "label": "Noise Engineering product page: identity, HP, depth, power"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/polydactyl-versio/",
+      "label": "Noise Engineering manual: depth, power, jacks, controls, voltages; its panel picture placed the parts"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0552/0923/0485/articles/NE_PV_slv_d0e790ec-1347-4637-91bc-999d4d48bcac.jpg",
+      "label": "Noise Engineering picture of the silver panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

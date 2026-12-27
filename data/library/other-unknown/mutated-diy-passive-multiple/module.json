@@ -1,0 +1,98 @@
+{
+  "id": "other-unknown/mutated-diy-passive-multiple",
+  "manufacturer": "Other / DIY",
+  "model": "Mutated DIY Passive Multiple",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "A home-built passive multiple in 2 HP, shown with a plain stand-in panel of two groups of one input and three outputs. It copies one signal to several places without needing power.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.1,
+      "yMm": 17,
+      "direction": "in",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.1,
+      "yMm": 30,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.1,
+      "yMm": 43,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.1,
+      "yMm": 56,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.1,
+      "yMm": 74,
+      "direction": "in",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.1,
+      "yMm": 87,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 5.1,
+      "yMm": 100,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 5.1,
+      "yMm": 113,
+      "direction": "out",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [],
+  "sources": [],
+  "annotationStatus": "Plain stand-in: a hand-made panel without a maker or published source; the number, grouping and places of the jacks are assumed."
+}

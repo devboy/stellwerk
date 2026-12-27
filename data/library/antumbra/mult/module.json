@@ -1,0 +1,194 @@
+{
+  "id": "antumbra/mult",
+  "manufacturer": "Antumbra",
+  "model": "MULT",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four one-to-three multiples in 4 HP; an unpatched input takes the signal of the group above, so one source can reach twelve outputs. It is a DIY design that can be built passive, as listed here, or buffered.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 4.95,
+      "yMm": 23.2,
+      "direction": "in",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out1a",
+      "label": "OUT 1A",
+      "xMm": 15.3,
+      "yMm": 23.2,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out1b",
+      "label": "OUT 1B",
+      "xMm": 4.95,
+      "yMm": 35.8,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out1c",
+      "label": "OUT 1C",
+      "xMm": 15.3,
+      "yMm": 35.8,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 4.95,
+      "yMm": 48.6,
+      "direction": "in",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out2a",
+      "label": "OUT 2A",
+      "xMm": 15.3,
+      "yMm": 48.6,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out2b",
+      "label": "OUT 2B",
+      "xMm": 4.95,
+      "yMm": 61.3,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out2c",
+      "label": "OUT 2C",
+      "xMm": 15.3,
+      "yMm": 61.3,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 4.95,
+      "yMm": 74.0,
+      "direction": "in",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out3a",
+      "label": "OUT 3A",
+      "xMm": 15.3,
+      "yMm": 74.0,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out3b",
+      "label": "OUT 3B",
+      "xMm": 4.95,
+      "yMm": 86.6,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out3c",
+      "label": "OUT 3C",
+      "xMm": 15.3,
+      "yMm": 86.6,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 4.95,
+      "yMm": 99.2,
+      "direction": "in",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out4a",
+      "label": "OUT 4A",
+      "xMm": 15.3,
+      "yMm": 99.2,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out4b",
+      "label": "OUT 4B",
+      "xMm": 4.95,
+      "yMm": 111.7,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out4c",
+      "label": "OUT 4C",
+      "xMm": 15.3,
+      "yMm": 111.7,
+      "direction": "out",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 10.2,
+      "y": 3
+    },
+    {
+      "x": 10.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://antumbra.eu/modules/mult",
+      "label": "Antumbra MULT page: 4 HP, depth 20 mm, 0 mA on all rails, passive or buffered, normalling, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

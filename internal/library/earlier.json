@@ -315,6 +315,9 @@
 	"after-later-audio/uo-c-1u": [
 		"1b8952626b763453"
 	],
+	"ai-synthesis/ai010-switching-attenuator": [
+		"a2e90d8db59d398a"
+	],
 	"ai-synthesis/ai018-stereo-matrix-mixer": [
 		"f7bf7271b18c3324"
 	],
@@ -451,6 +454,9 @@
 		"8edd19d6f5b98019",
 		"d3a1bc9b2a5cb9aa"
 	],
+	"antumbra/mult": [
+		"6ccee33d93a837b6"
+	],
 	"arcus-audio/buffered-multiple-1u": [
 		"e83072b479da7837"
 	],
@@ -459,6 +465,9 @@
 	],
 	"arcus-audio/quad-attenumixer-1u": [
 		"39baf6a9d1feeeb4"
+	],
+	"avalon-harmonics/cvmod4": [
+		"931897d8d6afeaeb"
 	],
 	"bastl-instruments/1983": [
 		"78489b34ce474e44"
@@ -1077,6 +1086,9 @@
 	"doepfer/a-124": [
 		"3a6e6a86f42feec7",
 		"de2f40776b45e59a"
+	],
+	"doepfer/a-124-2se": [
+		"ce678f381e2d181d"
 	],
 	"doepfer/a-130-1": [
 		"255e455a76b0b76a",
@@ -1755,6 +1767,9 @@
 	"flame/c-1u-knobrekorder": [
 		"273c8a92466cc350"
 	],
+	"flame/c3-mkii": [
+		"0de93a2f0cfbe770"
+	],
 	"flame/uqmcv": [
 		"1a5fc0c75ff3fdf4",
 		"6ab6da3bc5a8945f",
@@ -2377,6 +2392,9 @@
 		"794243b23cc5b026",
 		"a0c02ffb2f42d681"
 	],
+	"knobula/echo-cinematic": [
+		"7744883928f4f79a"
+	],
 	"knobula/poly-cinematic": [
 		"96c360fa5099f2ca",
 		"9bcb8dd941139448",
@@ -2405,6 +2423,9 @@
 	"ladik/c-012": [
 		"30635761bab612ba",
 		"c9e8497b384d53af"
+	],
+	"lpzw-modules/elster": [
+		"23a43eee27a4e530"
 	],
 	"lpzw-modules/out": [
 		"6bbf6d7888f579e6"
@@ -2567,6 +2588,9 @@
 		"0c79b94b5c01ff6d",
 		"16bae434703722a7"
 	],
+	"malekko-heavy-industry/quad-lfo": [
+		"a1450f464a0e17c3"
+	],
 	"malekko-heavy-industry/richter-dual-borg": [
 		"0b47bf902ceca2b7",
 		"7413f7dabb2c80d0"
@@ -2579,6 +2603,9 @@
 	],
 	"malekko-heavy-industry/voltage-block": [
 		"916f70f3b7c94425"
+	],
+	"malstrom/wyvern": [
+		"4fea68d0c74220e7"
 	],
 	"manhattan-analog/cvp": [
 		"a18f8b313f100948"
@@ -2969,6 +2996,7 @@
 	],
 	"noise-engineering/desmodus-versio": [
 		"31a73baf2ebabf22",
+		"38a0f129c46c89e3",
 		"560fc3a12b53f5df",
 		"760c5967fa6e41c7"
 	],
@@ -2979,6 +3007,9 @@
 	"noise-engineering/imitor-versio": [
 		"0aa024eef88d3839",
 		"142acf7e3fbbfcab"
+	],
+	"noise-engineering/kith-ruina": [
+		"d1c3e0e8899828e4"
 	],
 	"noise-engineering/lapsus-os": [
 		"245451c45ba0afd9",
@@ -3006,6 +3037,9 @@
 		"5f389d6bd9db2e14",
 		"8d13c8290bdbefdc",
 		"a03c579005318f90"
+	],
+	"noise-engineering/polydactyl-versio": [
+		"bce20d2aeb5d77ae"
 	],
 	"noise-engineering/ruina-versio": [
 		"36c6869848d8316c",
@@ -3073,6 +3107,9 @@
 	"oscillosaurus/ornament-crime": [
 		"31a122f7d6f095d2",
 		"9f3b9b9c989516e1"
+	],
+	"other-unknown/mutated-diy-passive-multiple": [
+		"54fed09cfe34f1ab"
 	],
 	"oxi-instruments/coral": [
 		"934e2e222d30cb2e",
@@ -3618,6 +3655,9 @@
 		"0389e264442deaac",
 		"8ff4cf5ab6f64427"
 	],
+	"steady-state-fate/triptych": [
+		"6ea982c3ca9cc463"
+	],
 	"steady-state-fate/ultra-random-analog": [
 		"52906a310016f590"
 	],
@@ -3707,6 +3747,15 @@
 	"takaab/2lpg-v2": [
 		"20a8ef78c394a964",
 		"47b62ed0bfc59e7b"
+	],
+	"tesseract-modular/tex-mix-4-mono-channels": [
+		"5cb3ee269292c099"
+	],
+	"tesseract-modular/tex-mix-4-stereo-channels": [
+		"ac3f353e083c017b"
+	],
+	"tesseract-modular/tex-mix-master-section": [
+		"a6d92782ac717b92"
 	],
 	"threetom-modular/steves-ms-22": [
 		"148d5f6076dde8c5",
@@ -3980,6 +4029,9 @@
 	"wmd/chimera": [
 		"aef75e2cdc7f928c"
 	],
+	"wmd/clutch": [
+		"7a1904abdd592831"
+	],
 	"wmd/crater": [
 		"3754d6a4b6ec4a81"
 	],
@@ -4181,6 +4233,9 @@
 	],
 	"zlob/diode-chaos": [
 		"b9588a43d4bf443a"
+	],
+	"zlob/svf": [
+		"4949b3802dd79ae2"
 	],
 	"zlob/vnicursal-vca": [
 		"6f7a0fec93fee18d",

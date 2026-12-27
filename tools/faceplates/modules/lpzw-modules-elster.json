@@ -1,0 +1,269 @@
+{
+  "variants": {
+    "lpzw-modules/elster": {
+      "panel": "#dcdcda",
+      "ink": "#1b1b1d",
+      "red": "#b22b33",
+      "green": "#1f9a58",
+      "yellow": "#d9a93b",
+      "blue": "#2fb0d8",
+      "finish": "brushed"
+    }
+  },
+  "maker": "LPZW.",
+  "name": "ELSTER",
+  "screwStyle": "oval",
+  "title": {
+    "text": "ELSTER",
+    "at": [
+      14.6,
+      6.4
+    ],
+    "cap": 2.0,
+    "length": 7.6
+  },
+  "sign": {
+    "text": "LPZW.",
+    "at": [
+      14.3,
+      3.4
+    ],
+    "cap": 2.0,
+    "length": 7
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "TRIG•",
+      "at": [
+        3.9,
+        11.7
+      ],
+      "cap": 1.7,
+      "length": 6.0
+    },
+    {
+      "text": "CH",
+      "at": [
+        8.5,
+        11.7
+      ],
+      "cap": 1.7,
+      "length": 2.3,
+      "color": "$red"
+    },
+    {
+      "text": "OUT",
+      "at": [
+        15.0,
+        11.7
+      ],
+      "cap": 1.7,
+      "length": 4
+    },
+    {
+      "text": "ACC",
+      "at": [
+        5.1,
+        25.2
+      ],
+      "cap": 1.7,
+      "length": 4
+    },
+    {
+      "text": "REV•",
+      "at": [
+        13.8,
+        25.2
+      ],
+      "cap": 1.7,
+      "length": 5.0
+    },
+    {
+      "text": "OH",
+      "at": [
+        17.9,
+        25.2
+      ],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$red"
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        5.1,
+        38.6
+      ],
+      "cap": 1.7,
+      "length": 5.6
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        15.0,
+        38.6
+      ],
+      "cap": 1.7,
+      "length": 6.4
+    },
+    {
+      "dot": [
+        5.1,
+        53
+      ],
+      "r": 0.8
+    },
+    {
+      "dot": [
+        15.0,
+        53
+      ],
+      "r": 0.8
+    },
+    {
+      "text": "RANGE",
+      "at": [
+        5.1,
+        90.9
+      ],
+      "cap": 1.6,
+      "length": 4.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.8,
+        "height": 2.6
+      }
+    },
+    {
+      "text": "MOJO",
+      "at": [
+        15.0,
+        90.9
+      ],
+      "cap": 1.6,
+      "length": 4.2,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.8,
+        "height": 2.6
+      }
+    },
+    {
+      "text": "REV•",
+      "at": [
+        2.9,
+        106.3
+      ],
+      "cap": 1.5,
+      "length": 4.2
+    },
+    {
+      "text": "SWAP",
+      "at": [
+        7.3,
+        106.3
+      ],
+      "cap": 1.5,
+      "length": 4.0,
+      "color": "$red"
+    },
+    {
+      "text": "RC•CR•",
+      "at": [
+        13.6,
+        106.3
+      ],
+      "cap": 1.5,
+      "length": 6.0
+    },
+    {
+      "text": "HH",
+      "at": [
+        18.1,
+        106.3
+      ],
+      "cap": 1.5,
+      "length": 2.2,
+      "color": "$red"
+    },
+    {
+      "ring": [
+        5.1,
+        112.8
+      ],
+      "r": 3.4,
+      "weight": 0.8,
+      "color": "$red"
+    },
+    {
+      "ring": [
+        5.1,
+        18.2
+      ],
+      "r": 4.2,
+      "weight": 0.9,
+      "color": "$green"
+    },
+    {
+      "ring": [
+        5.1,
+        31.0
+      ],
+      "r": 4.2,
+      "weight": 0.9,
+      "color": "$yellow"
+    },
+    {
+      "ring": [
+        15.0,
+        31.0
+      ],
+      "r": 4.2,
+      "weight": 0.9,
+      "color": "$red"
+    },
+    {
+      "ring": [
+        5.1,
+        44.8
+      ],
+      "r": 4.2,
+      "weight": 0.9,
+      "color": "$ink"
+    },
+    {
+      "ring": [
+        15.0,
+        44.8
+      ],
+      "r": 4.2,
+      "weight": 0.9,
+      "color": "$ink"
+    },
+    {
+      "box": [
+        10.6,
+        13.9,
+        8.8,
+        8.8
+      ],
+      "fill": "$blue",
+      "free": true
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 800
+    }
+  }
+}

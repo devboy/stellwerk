@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { allCablesWords, countEverywhere } from '../../model/cableCount';
+import { allCablesWords } from '../../model/cableCount';
 import { Button, Empty, HintLine, ListRow, Sheet, Swatch } from '../../design';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
@@ -29,7 +29,7 @@ export function GuideSheet({
   workbench,
   planner,
   pair,
-  at: { steps, step, index, done, shown, problem },
+  at: { steps, step, index, done, shown, count, problem },
   listed,
   wholeNote,
   printing,
@@ -45,17 +45,7 @@ export function GuideSheet({
     from = pair
       ? `From ${nameOf(pair.before)} to ${nameOf(pair.after)}`
       : [planner.openPatch?.name, planner.open.name].filter(Boolean).join(' · ');
-  /** What the steps of a patch count; those of a rebuild are not all cables. */
-  const cables =
-    !pair && steps
-      ? allCablesWords(
-          countEverywhere(
-            workbench.project,
-            workbench.around?.cables ?? [],
-            new Set(steps.flatMap(({ cableId }) => cableId ?? [])),
-          ),
-        )
-      : null;
+  const cables = count && allCablesWords(count);
   const close = () => workbench.openSheet(null);
   const hints = step
     ? [

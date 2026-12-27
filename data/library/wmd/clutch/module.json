@@ -1,0 +1,330 @@
+{
+  "id": "wmd/clutch",
+  "manufacturer": "WMD",
+  "model": "Clutch",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A hi-hat sample player that blends pairs from a memory card with a built-in set, each with closed and open sounds, plus effects and patterns that vary the accents. It covers the hats of a drum rack in one place, played from triggers.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 82,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://wmdevices.com/cdn/shop/files/CLUTCH_Manual.pdf",
+    "label": "Maker manual rev. 1.02: Power: +82mA, -17mA (depth 38mm with cables)"
+  },
+  "ports": [
+    {
+      "id": "pitchACv",
+      "label": "PITCH A",
+      "xMm": 5,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 47
+    },
+    {
+      "id": "abCv",
+      "label": "A / B",
+      "xMm": 15.3,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "surfaceACv",
+      "label": "SRF A",
+      "xMm": 5,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "releaseCv",
+      "label": "RELEASE",
+      "xMm": 15.3,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 103
+    },
+    {
+      "id": "velocity",
+      "label": "VELOCITY",
+      "xMm": 25.2,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 19
+    },
+    {
+      "id": "fxPrm",
+      "label": "FX PRM",
+      "xMm": 35.3,
+      "yMm": 102,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "closed",
+      "label": "CLSD",
+      "xMm": 5,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 114
+    },
+    {
+      "id": "open",
+      "label": "OPEN",
+      "xMm": 15.3,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 114
+    },
+    {
+      "id": "choke",
+      "label": "CHOKE",
+      "xMm": 25.2,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 41
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.3,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.1,
+      "nut": "slotted",
+      "turnDeg": 112
+    }
+  ],
+  "controls": [
+    {
+      "id": "surfaceA",
+      "label": "SURFACE A",
+      "xMm": 9.9,
+      "yMm": 16.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "pitchA",
+      "label": "PITCH A",
+      "xMm": 30.9,
+      "yMm": 16.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 9.9,
+      "yMm": 41.9,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "ab",
+      "label": "A/B",
+      "xMm": 30.9,
+      "yMm": 41.9,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "balOffsetHpf",
+      "label": "R. OFFSET / FX PARAM",
+      "xMm": 9.9,
+      "yMm": 71.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "surfaceBPitchLpf",
+      "label": "PITCH B / FX INTENSITY",
+      "xMm": 30.9,
+      "yMm": 71.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#2b2c30",
+      "bodyColor": "#27282b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "bank",
+      "label": "BANK / HOLD FX",
+      "xMm": 36.6,
+      "yMm": 31.2,
+      "kind": "button",
+      "diameterMm": 4.9,
+      "physicalType": "pushbutton",
+      "color": "#f2f2f0"
+    },
+    {
+      "id": "balMode",
+      "label": "BAL / R. OFFSET / HPF",
+      "xMm": 10.2,
+      "yMm": 56.1,
+      "kind": "switch",
+      "diameterMm": 3.4,
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "travelMm": 6.8,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3,
+      "color": "#141415",
+      "options": [
+        "BAL",
+        "R. OFFSET",
+        "HPF"
+      ],
+      "default": "BAL"
+    },
+    {
+      "id": "bMode",
+      "label": "SRFB / PITCH B / LPF",
+      "xMm": 30.5,
+      "yMm": 56.1,
+      "kind": "switch",
+      "diameterMm": 3.4,
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "travelMm": 6.8,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3,
+      "color": "#141415",
+      "options": [
+        "SRFB",
+        "PITCH B",
+        "LPF"
+      ],
+      "default": "SRFB"
+    },
+    {
+      "id": "cvEnable",
+      "label": "CV ON/OFF",
+      "xMm": 20,
+      "yMm": 79,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "CV ON",
+        "OFF"
+      ],
+      "default": "CV ON",
+      "nut": "round"
+    },
+    {
+      "id": "feel",
+      "label": "ACC / FEEL PTN",
+      "xMm": 30.2,
+      "yMm": 91.6,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "-",
+        "center",
+        "+"
+      ],
+      "default": "center",
+      "axis": "horizontal",
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://wmdevices.com/products/clutch",
+      "label": "WMD product page: controls, front photo"
+    },
+    {
+      "url": "https://wmdevices.com/cdn/shop/files/CLUTCH_Manual.pdf",
+      "label": "WMD manual: jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

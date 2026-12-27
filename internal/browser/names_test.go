@@ -13,7 +13,7 @@ import (
 func TestARackKeepsItsNameOnEveryWay(t *testing.T) {
 	core, k := begins(t), newKept()
 	renamed := list(t, core, k)
-	renamed.Workspace.Versions[0].Name = "Dominic"
+	renamed.Workspace.Versions[0].Name = "Renamed"
 	must[contract.PlanningState](t, core, k, "savePlanning", contract.PlanningSave{Revision: renamed.Revision, Workspace: renamed.Workspace}, nil)
 
 	read := func(core browser.Core, code string) contract.LinkedRack {
@@ -41,7 +41,7 @@ func TestARackKeepsItsNameOnEveryWay(t *testing.T) {
 			contract.FileOpening{Revision: list(t, core, newKept()).Revision, As: contract.OpenNew, Member: planning.RackID},
 			map[string][]byte{"file": file("saveDeskFile", contract.DeskQuery{Desk: "d"})})),
 	} {
-		if name != "Dominic" {
+		if name != "Renamed" {
 			t.Errorf("%s calls it %q", way, name)
 		}
 	}

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { Workbench } from '../../workbench/api';
 import type { RackMark, Shown } from '../../model/marks';
+import { countEverywhere, stepWords } from '../../model/cableCount';
 import { indexProject } from '../../model/projectIndex';
 import type { Project } from '../../generated/contracts';
 import { rackDuring } from '../model/rackDuring';
@@ -76,11 +77,28 @@ export function useGuideSteps(
       [pair, before.project, project],
     ),
     goal = pair ? after.project : project;
+  /** What the steps of a patch count; those of a rebuild are not all cables. */
+  const count = useMemo(
+    () =>
+      !pair && steps
+        ? countEverywhere(
+            workbench.project,
+            workbench.around?.cables ?? [],
+            new Set(steps.flatMap(({ cableId }) => cableId ?? [])),
+          )
+        : null,
+    [pair, steps, workbench.project, workbench.around],
+  );
   const shown = useMemo(
     () =>
-      steps && step && start && goal ? stepPicture(step, rackDuring(start, goal, steps, done, step), !!pair) : null,
-    [pair, steps, step, done, start, goal],
+      steps && step && start && goal
+        ? {
+            ...stepPicture(step, rackDuring(start, goal, steps, done, step), !!pair),
+            told: count ? stepWords(index, steps.length, count) : undefined,
+          }
+        : null,
+    [pair, steps, step, done, start, goal, count],
   );
-  return { steps, step, index, done, subject, shown, problem: before.problem ?? after.problem };
+  return { steps, step, index, done, subject, shown, count, problem: before.problem ?? after.problem };
 }
 export type GuideSteps = ReturnType<typeof useGuideSteps>;

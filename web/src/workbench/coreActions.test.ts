@@ -67,13 +67,13 @@ test('no key has two meanings in any state', () => {
   }
 });
 
-test('while a sheet is open only Escape is left of them', () => {
+test('while a sheet is open only Escape, undo and redo are left of them', () => {
   for (const { workbench } of states()) {
     assert.deepEqual(
       gather(coreActions(workbench), [], 'planning')
         .filter(({ keys, when }) => keys && (!when || when()))
         .map(({ id }) => id),
-      ['back'],
+      ['back', 'undo', 'redo'],
     );
   }
 });
