@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { SPEAKERS, type Endpoint, type Project } from '../../generated/contracts.ts';
-import { invites, type CableInHand, type CableSide } from '../../model/cableInHand.ts';
+import { type CableInHand, type CableSide } from '../../model/cableInHand.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
+import { cableRings } from '../../model/jackRing.ts';
 import type { PlugTarget } from '../../model/patchTarget.ts';
 import { cableFloors } from '../deskGear.ts';
 import type { DeskScene } from '../../views/desk.ts';
@@ -138,23 +139,6 @@ export function createPatching({
         });
       }
   };
-  /**
-   * Which jacks the cable in hand could go into. The rack at hand knows that for itself; with its other end elsewhere on
-   * the desk, the desk does.
-   */
-  const invited = (hand: CableInHand) => {
-    const { project, desk } = props(),
-      plugged = desk?.cableInHand?.plugged,
-      elsewhere = !!desk && (!!desk.cableInHand?.cable || (!!plugged && plugged.thing !== desk.atHand));
-    return (instanceId: string, portId: string) => {
-      const { thing, own } = unscoped(instanceId);
-      if (thing !== null) return !!desk?.invites({ thing, instance: own, port: portId });
-      if (desk && deviceOf(desk, own)) return desk.invites({ thing: own, port: portId });
-      return elsewhere
-        ? desk.invites({ thing: desk.atHand, instance: instanceId, port: portId })
-        : invites(project, hand, { instanceId, portId });
-    };
-  };
   /** Every panel with jacks, under the ids the cables know it by. */
   const jackPanels = (): PickPanel[] => {
     if (!props().desk) return [...model.panels.values()];
@@ -267,14 +251,15 @@ export function createPatching({
     },
     invitingJacks(hand, within) {
       const { project } = props(),
-        among = within ? [...within].join() : '',
-        takes = invited(hand);
+        among = within ? [...within].join() : '';
       if (known?.hand === hand && known.project === project && known.seats === seats && known.among === among)
         return known.jacks;
       // Each ring lies on its own jack, also where plugs stand on it: it is what the pointer has to meet.
-      const inviting = [...jacks().values()].flatMap(({ instanceId, portId, seat, scale }) =>
-        seat && (!within || within.has(instanceId)) && takes(instanceId, portId) ? [{ seat, scale }] : [],
-      );
+      const ringed = cableRings(project, props().desk, hand),
+        inviting = [...jacks().values()].flatMap(({ instanceId, portId, seat, scale }) => {
+          const ring = seat && (!within || within.has(instanceId)) ? ringed({ instanceId, portId }) : null;
+          return ring ? [{ seat: seat!, scale, ring }] : [];
+        });
       known = { hand, project, seats, among, jacks: inviting };
       return inviting;
     },

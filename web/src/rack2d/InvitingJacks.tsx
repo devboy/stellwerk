@@ -1,39 +1,63 @@
 import { memo, useMemo } from 'react';
-import type { Project } from '../generated/contracts';
-import { invites, type CableInHand } from '../model/cableInHand';
+import type { Endpoint, Project } from '../generated/contracts';
+import type { JackRing } from '../model/jackRing';
 import { getSceneModules } from '../model/projectIndex';
 import type { Bounds } from './camera';
 import { jackFinder } from './plugs';
 
 const RING_MM = 5;
+/** An output's ring is broken as in 3D: into this many pieces, which fill this much of the circle. */
+const SEGMENTS = 12,
+  FILLED = 0.67;
 
-/** Quiet rings around the jacks the cable in hand would usually go into. */
+const opacity = ({ strength, stacked, elsewhere }: JackRing) =>
+  (strength === 'strong' ? 0.9 : 0.55) * (stacked ? 0.55 : 1) * (elsewhere ? 0.45 : 1);
+
+const dashes = (radius: number) => {
+  const piece = (2 * Math.PI * radius) / SEGMENTS;
+  return `${piece * FILLED} ${piece * (1 - FILLED)}`;
+};
+
+/** Quiet rings around the jacks the cable in hand can go into: a whole line around an input, a broken one around an output. */
 export const InvitingJacks = memo(function InvitingJacks({
   project,
   modules,
-  hand,
+  ringOf,
   within,
 }: {
   project: Project;
   modules: ReadonlyMap<string, Bounds>;
-  hand: CableInHand;
+  ringOf: (end: Endpoint) => JackRing | null;
   /** Only what stands here can be patched; null for everything. */ within: ReadonlyMap<string, Bounds> | null;
 }) {
   const rings = useMemo(() => {
-    const find = jackFinder(project, modules);
-    return getSceneModules(project)
-      .filter(({ instance }) => !within || within.has(instance.id))
-      .flatMap(({ instance, definition }) =>
-        definition.ports.flatMap(({ id }) => {
-          const jack = { instanceId: instance.id, portId: id },
-            place = invites(project, hand, jack) && find(jack);
-          if (!place) return [];
-          const { at, scale } = place,
-            radius = RING_MM * scale;
-          return `M${at.x - radius} ${at.y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
-        }),
-      )
-      .join('');
-  }, [project, modules, hand, within]);
-  return <path d={rings} className="rack2d-inviting" aria-hidden="true" />;
+    const find = jackFinder(project, modules),
+      alike = new Map<string, { radius: number; ring: JackRing; path: string }>();
+    for (const { instance, definition } of getSceneModules(project)) {
+      if (within && !within.has(instance.id)) continue;
+      for (const { id } of definition.ports) {
+        const jack = { instanceId: instance.id, portId: id },
+          ring = ringOf(jack),
+          place = ring && find(jack);
+        if (!ring || !place) continue;
+        const { at, scale } = place,
+          radius = RING_MM * scale,
+          key = `${ring.form} ${opacity(ring)} ${radius}`,
+          group = alike.get(key) ?? { radius, ring, path: '' };
+        group.path += `M${at.x - radius} ${at.y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
+        alike.set(key, group);
+      }
+    }
+    return [...alike];
+  }, [project, modules, ringOf, within]);
+  return rings.map(([key, { radius, ring, path }]) => (
+    <path
+      key={key}
+      d={path}
+      className="rack2d-inviting"
+      opacity={opacity(ring)}
+      strokeDasharray={ring.form === 'out' ? dashes(radius) : undefined}
+      aria-hidden="true"
+    />
+  ));
 });
