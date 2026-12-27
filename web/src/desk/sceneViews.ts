@@ -32,7 +32,7 @@ export function thingViews({ atHand, standing, gear, racks, aimed, valuesOf }: T
       return [{ ...base, kind: 'gear', gear: device, values: valuesOf(thing.id, thing.values ?? {}) }];
     }
     const project = racks.get(thing.rack!);
-    return project ? [{ ...base, kind: 'rack', project }] : [];
+    return project ? [{ ...base, kind: 'rack', rack: thing.rack!, project }] : [];
   });
   return views.some(({ id }) => id === atHand) ? views : null;
 }
