@@ -19,6 +19,8 @@ export type HandedCable = { cableId: string; points: readonly Point3[]; lifts: r
 
 export type CableLayerInput = {
   connections: readonly Connection[];
+  /** Which desk the cables are on. Those of another one are all new, and none is seen leaving or arriving. */
+  desk: string;
   /** What a cable is, whatever it is called just now: one that only got another id is left as it hangs. */
   identity(id: string): string;
   /** The frame each cable lives in; null is the desk's, which is the world. */
@@ -235,6 +237,7 @@ export function createCableLayer(): CableLayer {
   let missing: string[] = [],
     animatedAt = 0;
   /** The cables that are there from the beginning don't arrive one by one. */
+  let deskShown: string | undefined;
   let started = false,
     hung = 0;
 
@@ -251,6 +254,19 @@ export function createCableLayer(): CableLayer {
     cables.delete(id);
     movedAt.delete(id);
     waiting.delete(id);
+  };
+  /** Takes every cable away at once, as when the first one is yet to be hung. */
+  const clear = () => {
+    // Those on their way out as well.
+    trips.dispose();
+    for (const { render } of cables.values()) {
+      render.object.removeFromParent();
+      render.dispose();
+    }
+    cables.clear();
+    waiting.clear();
+    movedAt.clear();
+    started = false;
   };
   /** Takes over the cables that are called differently now. */
   const rename = (connections: readonly Connection[], identity: (id: string) => string) => {
@@ -283,9 +299,11 @@ export function createCableLayer(): CableLayer {
   return {
     object,
     factory,
-    sync({ connections, identity, frame, stretched, seats, obstacles, floors, inHand, handed, loose }) {
+    sync({ desk, connections, identity, frame, stretched, seats, obstacles, floors, inHand, handed, loose }) {
       missing = [];
       const placed = new Set<Space>();
+      if (desk !== deskShown) clear();
+      deskShown = desk;
       rename(connections, identity);
       const present = new Set(connections.map(({ id }) => id));
       for (const id of [...cables.keys()]) if (!present.has(id)) remove(id);

@@ -5,7 +5,7 @@ import type { RackVersion } from '../../generated/contracts';
 import type { Feature, Saving, Workbench } from '../../workbench/api';
 import { isKnown, needsAsking } from '../model/deskArrival';
 import { versions } from '../model/workspace';
-import { readDeskFile, twinOf } from '../store/deskFile';
+import { readDeskFile } from '../store/deskFile';
 import { readFile } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import { useDeskFileSheet } from './useDeskFileSheet';
@@ -68,18 +68,6 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
     else await planner!.openDesk(arrival, new Map(), true);
   };
 
-  const opensExample = async (file: File, title: string) => {
-    const found = await readFile(file);
-    // One without a desk is a rack like any other.
-    if (!found.desk) return openRack(file);
-    const arrival = await readDeskFile(file, found),
-      { planner } = latest.current;
-    const known = new Set(versions(planner!.workspace).map(({ id }) => id)),
-      twin = await twinOf(arrival, id => known.has(id));
-    if (!twin) return planner!.addExample(arrival, title);
-    if (await planner!.showKnown(file, twin)) latest.current.workbench.camera({ to: 'desk' });
-  };
-
   const opens: Feature['opens'] = planner
     ? { rack: openRack, desk: openDesk, project: addProject, modulargrid: importSheet }
     : {};
@@ -107,11 +95,5 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
           : []),
       ]
     : [];
-  return {
-    opensExample: planner ? opensExample : undefined,
-    actions: planner ? newer.actions : [],
-    opens,
-    saves,
-    sheet: newer.sheet ?? desks.sheet,
-  };
+  return { actions: planner ? newer.actions : [], opens, saves, sheet: newer.sheet ?? desks.sheet };
 }

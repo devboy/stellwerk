@@ -44,6 +44,13 @@ scenario(
       app = studio(page);
     await page.goto(site.url);
     await app.seeIn3D();
+    // Behind the module search the studio stays to be seen and reached: the room's own light does the dimming.
+    await page.keyboard.press('a');
+    const search = page.getByTestId('module-search');
+    await search.waitFor();
+    assert.equal(await search.evaluate(over => getComputedStyle(over).pointerEvents), 'none');
+    await page.keyboard.press('Escape');
+    await search.waitFor({ state: 'detached' });
     await app.changeTo2D();
     assert.deepEqual(await app.modulesShown(), idsOf(begun));
     await app
@@ -117,34 +124,5 @@ scenario(
     await first.quiet();
     await first.page.reload();
     await app.gearOnDesk().waitFor();
-  },
-);
-
-scenario(
-  'browser mode, an example by its link',
-  () => serveFolder(join(ROOT, 'build/site'), '/stellwerk/'),
-  async (site, newProfile) => {
-    const { page } = await newProfile({ view: '2D' }),
-      app = studio(page);
-    const atHand = page.getByTestId('rack-menu'),
-      follow = () => page.evaluate(() => void (window.location.hash = '#example=vile-tensor'));
-    await page.goto(`${site.url}#example=vile-tensor`);
-    await app.saved(/^Vile Tensor is in your racks now/);
-    await app.gearOnDesk().nth(2).waitFor();
-
-    // What was there before is still one's own.
-    await atHand.getByRole('button').click();
-    await page.getByRole('menuitem', { name: begun.name }).waitFor();
-    await page.keyboard.press('Escape');
-
-    await follow();
-    await app.saved(/^You have this already, as Vile Tensor Synths$/);
-
-    await page.keyboard.press('Shift+A');
-    await page.getByTestId('desk-choice').getByRole('button', { name: 'TR-1000' }).click();
-    await app.saved(/^Added the TR-1000/);
-    await follow();
-    await atHand.getByRole('button', { name: 'Vile Tensor Synths 2, rack menu' }).waitFor();
-    assert.equal(await app.gearOnDesk().count(), 3, 'the fresh copy has what the changed one was given');
   },
 );

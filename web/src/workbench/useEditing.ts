@@ -63,8 +63,6 @@ export function useEditing(
 
   const refuse = () => {
     if (opens.current !== null) notify({ text: `Opening ${opens.current.name}` });
-    else if (shown?.visit)
-      notify({ text: 'Make it yours first', action: { label: 'Make it mine', run: shown.visit.keep } });
     else if (shown)
       notify({ text: 'This is only a look at another state', action: { label: 'Back', run: stopShowing } });
     else

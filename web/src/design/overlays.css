@@ -20,6 +20,10 @@
 .k-sheet__head > div { flex: 1; min-width: 0; }
 .k-sheet__head .k-title { display: -webkit-box; overflow: hidden; padding-bottom: .12em; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .k-sheet__head .k-small { margin-top: 6px; }
+/* Every wording of a still line lies in the same place, so the longest one sets its height. */
+.k-still { display: grid; }
+.k-still > span { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+.k-still > [aria-hidden] { visibility: hidden; }
 .k-sheet__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; flex: 1; min-height: 0; padding: 0 26px 26px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
 /* It stands under the project's name and leaves the hint line free. The scene behind it is dark, see LIGHT in scene.ts. */
 /* The rack is about as wide as the window is high. Both stand in the middle together, and the rack makes room for that, see covered.ts. */

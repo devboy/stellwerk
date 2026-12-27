@@ -87,7 +87,7 @@ export function sceneState({
   };
   return {
     ...display,
-    opened: shown ? `look:${shown.name}:${shown.visit?.rack ?? ''}` : rack,
+    opened: shown ? `look:${shown.name}` : rack,
     project,
     part,
     focusedId,

@@ -2,7 +2,7 @@ import type { RackVersion } from '../../generated/contracts';
 import { Button, IconButton, ListRow, Sheet } from '../../design';
 import { counted } from '../../model/counted';
 import { canDelete, deletedGroups } from '../model/racks';
-import { isLocked } from '../model/workspace';
+import { isLocked, versions } from '../model/workspace';
 import { AS_LOCKED } from '../store/planningClient';
 import type { RackSizes } from '../store/useRackSizes';
 import type { Planner } from '../usePlanner';
@@ -48,6 +48,10 @@ export function RacksSheet({
 }: Props) {
   const { open, families, workspace } = planner,
     deleted = deletedGroups(workspace);
+  const looking = (name: string) => `Looking at ${name}.`,
+    atRest = open.deletedAt
+      ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
+      : `${open.name} is open.`;
   const row = (version: RackVersion, isVariation: boolean) => {
     const size = sizes.of(version.id),
       locked = isLocked(workspace, version.id);
@@ -115,13 +119,8 @@ export function RacksSheet({
     <Sheet
       size="beside"
       title="Racks"
-      detail={
-        shown
-          ? `You are looking at ${shown}. ${open.name} is still the open one.`
-          : open.deletedAt
-            ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
-            : `${open.name} is open.`
-      }
+      detail={shown ? looking(shown) : atRest}
+      mayRead={[atRest, ...versions(workspace).map(({ name }) => looking(name))]}
       onClose={onClose}
     >
       <div data-testid="planning-racks">

@@ -78,6 +78,7 @@ export async function testSet() {
     inHand: null,
     frame: () => null,
     stretched: new Set(),
+    desk: 'desk',
     identity: id => id,
     handed: null,
     loose: { ids: new Set(), obstacles: [], swings: false },

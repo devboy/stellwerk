@@ -96,7 +96,6 @@ export type Feature = {
   title?: {
     /** Says in one word what kind of rack this is, such as "Variation". */ mark?: string;
     text: string;
-    /** What it names, if that is not the rack at hand. */ project?: Project;
     locked?: boolean;
     /** A sentence on what kind of rack this is, for the card of a phone, which has no bar to say it. */
     about?: string;
@@ -113,8 +112,6 @@ export type Feature = {
   needs3D?: string;
   /** What it does with a file that turned out to be of one of these kinds. */
   opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
-  /** Opens the file of an example under its title, or the copy of it that is here and unchanged. */
-  opensExample?(file: File, title: string): Promise<unknown>;
   /** What it can put into a file. */
   saves?: readonly Saving[];
   /** What more there is to say about a cable that is pointed at. */
@@ -194,8 +191,6 @@ export interface Workbench {
   /** Draws another project instead of the open one, only to look at. Escape ends it. */
   show(shown: Shown | null): void;
   shown: Shown | null;
-  /** Says why nothing can be changed right now, with the way out. */
-  refuse(): void;
 
   /** Null for the live rack. Opening another one empties the hand and the selection. */
   document: Document | null;

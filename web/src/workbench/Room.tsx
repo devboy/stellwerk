@@ -1,3 +1,4 @@
+import { onlyAtHand } from '../desk/DeskBar';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
@@ -7,7 +8,6 @@ import type { SceneSlots } from '../views/scene';
 import { useDefinitionEditor } from '../catalog/useDefinitionEditor';
 import type { useProject } from '../client/useProject';
 import { gather } from './actions';
-import type { Action } from './api';
 import { CableMenu } from './CableMenu';
 import { coreActions } from './coreActions';
 import { EdgeHolder } from './EdgeHolder';
@@ -25,7 +25,6 @@ import { NoticePlace } from './NoticePlace';
 import { useDragTip } from './DragTip';
 import { TagLine } from './TagLine';
 import { useWorkbench } from './useWorkbench';
-import { visitActions, whileVisiting } from './visiting';
 import { ViewBar } from './ViewBar';
 import './workbench.css';
 import { LookCard } from './LookCard';
@@ -59,13 +58,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const features = useFeatures(workbench, view),
     alone = features.find(({ exclusive }) => exclusive);
   const files = fileActions(workbench),
-    visit = workbench.shown?.visit,
-    /** Each menu and key is about what is in the picture. */
-    offered = (actions: readonly Action[]) =>
-      visit
-        ? [...visitActions(visit.keep, () => workbench.show(null)), ...whileVisiting(actions, workbench.refuse)]
-        : [...actions],
-    actions = offered(gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet));
+    actions = gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet);
   const { display } = view,
     { lookOnly } = display;
   const steps = useFirstSteps(workbench, display.sounds);
@@ -184,11 +177,12 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           <>
             <ProjectBar
               workbench={workbench}
-              desk={view.desk.bar}
-              onNewRack={newRackInSight && !visit ? () => run('planning.new') : undefined}
+              // What came with a link stands on a desk of its own, so nothing of one's own is named then.
+              desk={workbench.shown?.table ? onlyAtHand(view.desk.bar) : view.desk.bar}
+              onNewRack={newRackInSight ? () => run('planning.new') : undefined}
               title={features.find(({ title }) => title)?.title}
               state={state}
-              actions={offered([...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files])}
+              actions={[...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files]}
             />
             <ViewBar workbench={workbench} />
             {/* The flat view has no holder of its own in the picture, from the first frame on the way there. */}
