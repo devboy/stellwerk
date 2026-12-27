@@ -2,6 +2,7 @@
 // server shows it while it loads, and the rack without the interface, as a link to the page shows it.
 // The site has to be built for the root path. `make still` does all of it. CHROME names another Chrome than the usual one.
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -40,8 +41,13 @@ if (!site || !out || !linked)
 const HOLD = `{ const frame = window.requestAnimationFrame.bind(window); let held;
   window.requestAnimationFrame = callback => frame(now => { if (document.documentElement.hasAttribute('data-arriving')) held ??= now; callback(held ?? now); }); }`;
 
+/** The wall pictures the page asked for, which is all it can have drawn. */
+const hung = new Set();
+
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://site').pathname);
+  const picture = /^\/studio\/wall\/(.+\.webp)$/.exec(path);
+  if (picture) hung.add(picture[1]);
   const file = resolve(site, `.${path.endsWith('/') ? `${path}index.html` : path}`);
   if (!file.startsWith(resolve(site)) || !existsSync(file)) {
     response.writeHead(404).end();
@@ -148,6 +154,15 @@ try {
   await sleep(8000);
   keep(linked, (await send('Page.captureScreenshot', { format: 'jpeg', quality: LINKED_QUALITY })).data);
   socket.close();
+
+  // Beside each picture, for the content check: none of others' flyers may be in a committed one.
+  const listed = join(site, 'studio/wall/list.json');
+  const list = existsSync(listed) ? JSON.parse(readFileSync(listed, 'utf8')) : [];
+  const wall = [...hung].sort().map(file => ({ file, group: list.find(entry => entry.file === file)?.group }));
+  for (const file of [out, linked]) {
+    const sha256 = createHash('sha256').update(readFileSync(file)).digest('hex');
+    writeFileSync(`${file}.drawn.json`, `${JSON.stringify({ sha256, wall }, null, 2)}\n`);
+  }
 } finally {
   chrome.kill();
   await closed;
