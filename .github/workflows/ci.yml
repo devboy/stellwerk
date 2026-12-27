@@ -68,7 +68,7 @@ jobs:
   # Patching between rack and device in 3D, which takes minutes where there is no graphics chip: beside the others.
   desk:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     concurrency:
       group: ci-${{ github.ref }}-desk
       cancel-in-progress: true
