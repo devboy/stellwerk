@@ -12,7 +12,6 @@ import {
 import { gearPorts } from '../../hardware/gearFace.ts';
 import { createNames } from '../names.ts';
 import { indexProject } from '../projectIndex.ts';
-import { unpluggable, usualPair } from '../cableWords.ts';
 
 /** What an end is looked up in. A rack that is not at hand may not have been read yet. */
 export type DeskParts = {
@@ -53,25 +52,6 @@ export function portAt(
       ?.ports.find(({ id }) => id === port) ??
       null)
   );
-}
-
-/**
- * Whether the cable in hand could well go into this jack: a free one; from the end that is in, one its plug goes into
- * and where the signal flows from an output to an input. `moving` is the cable that is in the hand.
- */
-export function invitesEnd(
-  parts: DeskParts,
-  cables: readonly DeskCable[],
-  { plugged, moving }: { plugged: DeskEnd | null; moving: string | null },
-  end: DeskEnd,
-): boolean {
-  if (cables.some(cable => cable.id !== moving && (sameEnd(cable.from, end) || sameEnd(cable.to, end)))) return false;
-  const port = portAt(parts, end);
-  if (!port) return false;
-  const other = plugged && portAt(parts, plugged);
-  return other
-    ? !sameEnd(plugged!, end) && !unpluggable(other, port) && usualPair(other, port)
-    : port.direction !== 'in';
 }
 
 /** As in "Octatrack MKII, In A" or "Quadrax · OUT 1". A jack that is gone goes by what it was called. */

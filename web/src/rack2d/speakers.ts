@@ -1,5 +1,6 @@
 import { HP_MM, SPEAKERS, type Definition } from '../generated/contracts.ts';
 import { SPEAKER_JACKS } from '../model/desk/cables.ts';
+import { cableRings } from '../model/jackRing.ts';
 import type { DeskScene } from '../views/desk';
 import type { Bounds } from './camera';
 import type { GearLayout } from './gearLayout.ts';
@@ -13,9 +14,16 @@ const { width: WIDTH_MM, height: HEIGHT_MM, jack } = SPEAKER_MM,
  * Whether the flat view shows the speakers: while they matter, with a cable in one of them or with one in the hand that
  * could go there. Otherwise it draws racks and devices only.
  */
-export const speakersShown = ({ cables, cableInHand, invites }: DeskScene) =>
-  cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS) ||
-  (!!cableInHand && SPEAKER_JACKS.some(({ id }) => invites({ thing: SPEAKERS, port: id })));
+export function speakersShown(desk: DeskScene): boolean {
+  if (desk.cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS)) return true;
+  const atHand = desk.things.find(({ id }) => id === desk.atHand);
+  if (!desk.cableInHand?.plugged || atHand?.kind !== 'rack') return false;
+  const ringOf = cableRings(atHand.project, desk, null);
+  return SPEAKER_JACKS.some(({ id }) => {
+    const ring = ringOf({ instanceId: SPEAKERS, portId: id });
+    return !!ring && ring.strength === 'strong' && !ring.stacked;
+  });
+}
 
 const plate = (port: (typeof SPEAKER_JACKS)[number]): Definition => ({
   id: `${SPEAKERS}.${port.id}`,

@@ -3,7 +3,7 @@ import type { DeskCable, DeskEnd, DeskOp, Endpoint, Project } from '../generated
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { addCable, removeCables } from '../model/commands.ts';
 import { unpluggable } from '../model/cableWords.ts';
-import { cableHome, endName, invitesEnd, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
+import { cableHome, endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {
@@ -139,8 +139,6 @@ export function useDeskCable({
       hand.takeCable({ color: cable.color ?? hand.color });
       setAway({ plugged: cable[otherSide(side)], moving: cable });
     },
-    invites: (end: DeskEnd) =>
-      !!carried && invitesEnd(parts, cables, { plugged, moving: away?.moving?.id ?? null }, end),
   };
 }
 export type DeskCableHand = ReturnType<typeof useDeskCable>;

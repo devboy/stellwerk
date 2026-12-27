@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import * as THREE from 'three';
-import type { Gear, Thing } from '../generated/contracts.ts';
+import type { Gear } from '../generated/contracts.ts';
 import { gearPorts } from '../hardware/gearFace.ts';
-import { invitesEnd, SPEAKER_JACKS, type DeskParts } from '../model/desk/cables.ts';
+import { SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { endpointKey } from './cableSeats.ts';
 import type { PickPanel } from './picker.ts';
 import { sceneJacks } from './sceneJacks.ts';
@@ -42,22 +42,4 @@ test('the jacks of devices and speakers are listed where cable ends are, those o
   assert.equal(at('seq', second!.id)!.panel, resting);
   assert.equal(at('speakers', 'left')!.panel, speakers);
   assert.equal(jacks.size, 4);
-});
-
-test('a cable in hand lights only the jacks of a device that its end can go into', () => {
-  const octatrack: Gear = JSON.parse(
-      readFileSync(new URL('../../../data/gear/elektron/octatrack-mkii/gear.json', import.meta.url), 'utf8'),
-    ),
-    things: Thing[] = [{ id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 0, z: 0 } }],
-    parts: DeskParts = { things, project: () => undefined, gear: () => octatrack };
-  const lit = (plugged: string) =>
-    gearPorts(octatrack)
-      .filter(({ id }) =>
-        invitesEnd(parts, [], { plugged: { thing: 'octa', port: plugged }, moving: null }, { thing: 'octa', port: id }),
-      )
-      .map(({ id }) => id);
-  // From the MIDI output: every input, and neither another output nor the USB socket.
-  assert.deepEqual(lit('midiOut').sort(), ['inputA', 'inputB', 'inputC', 'inputD', 'midiIn']);
-  // Nothing but USB takes the USB plug.
-  assert.deepEqual(lit('usb'), []);
 });

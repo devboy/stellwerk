@@ -7,7 +7,7 @@ import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick } from '../v
 import { type SceneProps } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
-import type { Case } from '../generated/contracts';
+import type { Case, Endpoint } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
 import { handlersOf, handOf } from '../views/deskHandlers';
 import { speakersShown } from './speakers';
@@ -15,6 +15,10 @@ import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove, type Above } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
 import { DeskWiring } from './DeskWiring';
+import { InvitingJacks } from './InvitingJacks';
+import { cableRings } from '../model/jackRing';
+import { unscoped } from '../model/desk/ends.ts';
+import { endpointOf } from '../model/desk/wiring.ts';
 import { ThingNames } from './ThingNames';
 import type { Bounds, Camera, Point, Size } from './camera';
 import type { CameraStore } from './cameraStore';
@@ -177,6 +181,18 @@ export function Rack2D(props: Rack2DProps) {
         : null,
     [joined, fromAfar?.plugged, fromAfar?.color],
   );
+  /** The rings of the jacks on the board, which on a desk goes by other ids than the rule does for a device. */
+  const ringOf = useMemo(() => {
+    if (!cableInHand && !desk?.cableInHand) return null;
+    const ring = cableRings(project, desk, cableInHand);
+    if (!desk) return ring;
+    return ({ instanceId, portId }: Endpoint) => {
+      const { thing, own } = unscoped(instanceId),
+        of = thing ?? desk.atHand,
+        rackThing = desk.things.find(({ id }) => id === of)?.kind === 'rack';
+      return ring(endpointOf({ thing: of, instance: rackThing ? own : undefined, port: portId }, desk.atHand));
+    };
+  }, [project, cableInHand, desk?.cableInHand?.plugged, desk?.cableInHand?.cable, desk?.cables, desk?.atHand]);
   const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
   const deskFloats = useMemo(
     () => deskPlaces(board, joined, layout, props),
@@ -274,6 +290,14 @@ export function Rack2D(props: Rack2DProps) {
                 things={layout.things!}
                 shown={presentation.cables === 'all'}
                 lit={cables.lit}
+              />
+            )}
+            {ringOf && (
+              <InvitingJacks
+                project={joined?.project ?? project}
+                modules={joined?.modules ?? modules}
+                ringOf={ringOf}
+                within={focusStage?.places ?? null}
               />
             )}
             {board && <ThingNames names={namedThings(desk!, board, props.showRulers)} px={scaled(1) / settledScale} />}
