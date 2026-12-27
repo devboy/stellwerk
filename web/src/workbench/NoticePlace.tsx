@@ -6,6 +6,8 @@ import { describeChange } from '../model/changeSummary';
 import { download } from './fileActions';
 import { keyNames } from './keys';
 import type { Workbench } from './api';
+import { showsNow } from './mayInterrupt';
+import { useMayInterrupt } from './useMayInterrupt';
 import type { useWorkbench } from './useWorkbench';
 
 type Props = {
@@ -41,7 +43,8 @@ function Recovery({ store }: { store: Props['store'] }) {
 /** The one line that says what matters most right now, with what can be done about it. */
 export function NoticePlace({ store, view, workbench }: Props) {
   const { needsReload, hasRecovery, error, lastChange, dismissLastChange, dismissError, load } = store,
-    { notice } = view;
+    { notice } = view,
+    may = useMayInterrupt(workbench);
   const { outdated } = useRelease();
   useReload(store.busy);
   const changeText = useMemo(() => {
@@ -66,7 +69,7 @@ export function NoticePlace({ store, view, workbench }: Props) {
     if (hasRecovery) return <Recovery store={store} />;
     if (error) return <NoticeLine key={error} tone="problem" text={error} onLeave={dismissError} />;
     if (outdated) return <NewVersionNotice />;
-    if (notice)
+    if (notice && showsNow(notice, may))
       return (
         <NoticeLine
           key={notice.serial}

@@ -151,6 +151,8 @@ export type Notice = {
   action?: { label: string; run(): void };
   /** It waits until it is acted on or dismissed. */
   stays?: boolean;
+  /** It answers nothing the user did, so it waits for empty hands and for other help to be done. */
+  uninvited?: boolean;
 };
 
 export type Wiring = {
