@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
@@ -117,6 +117,15 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         : saveState === 'rejected'
           ? { text: 'Not saved', problem: true }
           : null;
+
+  useEffect(() => {
+    if (view.display.flatForSpeed)
+      notify({
+        text: '3D is slow on this computer. You are in 2D.',
+        action: { label: 'Try 3D anyway', run: () => workbench.setView('3D') },
+        stays: true,
+      });
+  }, [view.display.flatForSpeed]);
 
   const unavailable = () => {
     const needs = features.find(({ needs3D }) => needs3D)?.needs3D;

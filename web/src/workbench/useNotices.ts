@@ -10,7 +10,7 @@ export function useNotices() {
   const notify = useCallback((next: Notice) => setNotice(last => ({ ...next, serial: (last?.serial ?? 0) + 1 })), []);
   const dismiss = useCallback(() => setNotice(null), []);
   useEffect(() => {
-    if (!notice) return;
+    if (!notice || notice.stays) return;
     const timer = window.setTimeout(dismiss, SHOWN_MS);
     return () => window.clearTimeout(timer);
   }, [notice, dismiss]);

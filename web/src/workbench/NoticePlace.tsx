@@ -68,6 +68,7 @@ export function NoticePlace({ store, view, workbench }: Props) {
           key={notice.serial}
           text={notice.text}
           tone={notice.tone}
+          lasts={notice.stays ? 1e9 : undefined}
           action={
             notice.action && {
               ...notice.action,
