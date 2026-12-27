@@ -149,6 +149,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
 - Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
+- A selected module offers "On the desk" (D) and "Remove" (Delete). Only one that is owned can lie on the desk. A locked module or rack refuses both and offers to unlock.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
 - A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is not chosen or moved, it hangs at its rack; plant, lamp, cactus and headphones have no action, and a click chooses them.
 
@@ -270,7 +271,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | Shift+left, right | with modules in hand: next place they fit |
 | R, L, D | turn, lock, put on the desk |
 | S, N | tags of the selected cables, note of the cable |
-| Delete, Backspace | remove the selected cables, or modules on the desk; for modules in the rack it says that they have to go on the desk first |
+| Delete, Backspace | remove the selected cables or modules, each module with its cables, in the rack or on the desk; one Undo brings them back |
 | K | cables: all, only of what is selected (with nothing selected, of what is pointed at), none |
 | P | the whole patch |
 | V | 2D or 3D |

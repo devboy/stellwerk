@@ -83,8 +83,7 @@ export function speakerStep(
   return {
     rack(current) {
       // A monitor that was put into a row leaves its place first.
-      const placements = current.case.placements.filter(({ instanceId }) => !going.has(instanceId));
-      return ids.reduce(removeModule, { ...current, case: { ...current.case, placements } });
+      return ids.reduce(removeModule, current);
     },
     ops,
     untagged: project.patch.paths.filter(tag => tag.connectionIds.some(id => lost.has(id))).map(({ label }) => label),

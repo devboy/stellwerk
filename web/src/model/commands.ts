@@ -224,17 +224,20 @@ export function parkModules(project: Project, ids: readonly string[]): Project {
   };
 }
 
-/** Removes a module that is not in the rack, together with its cables. */
+/** Removes a module, from the rack or the desk, together with its cables. */
 export function removeModule(project: Project, id: string): Project {
   if (!project.instances.some(item => item.id === id)) return project;
-  if (project.case.placements.some(item => item.instanceId === id))
-    throw new Error('Move the module to the desk before removing it.');
   const cables = project.patch.connections.filter(({ from, to }) => from.instanceId === id || to.instanceId === id);
   const unpatched = removeCables(
     project,
     cables.map(({ id }) => id),
   );
-  return { ...unpatched, instances: unpatched.instances.filter(item => item.id !== id) };
+  const placements = unpatched.case.placements.filter(item => item.instanceId !== id);
+  return {
+    ...unpatched,
+    instances: unpatched.instances.filter(item => item.id !== id),
+    case: { ...unpatched.case, placements },
+  };
 }
 
 export const noteModule = (project: Project, id: string, notes: string): Project =>

@@ -119,11 +119,13 @@ const offered = (selection: Selection) =>
     keys![0],
   ]);
 
-test('selected modules offer picking up, turning, copying, looking closer and a cable, in this order', () => {
+test('selected modules offer picking up, turning, copying, the desk, removing, looking closer and a cable, in this order', () => {
   const all = [
     ['Pick up', 'g'],
     ['Turn', 'r'],
     ['Copy', 'q'],
+    ['On the desk', 'd'],
+    ['Remove', 'delete'],
     ['Look closer', 'f'],
     ['Take a cable', 'c'],
   ];
