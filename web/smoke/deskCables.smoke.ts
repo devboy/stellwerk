@@ -56,6 +56,10 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   await app.putOnDesk('BeatStep Pro');
   await page.keyboard.press('v');
   await app.seeIn3D();
+  // How 3D opens depends on whether it was built before the device came: ask for the whole desk, as one does by the key
+  // that goes from the desk to the rack and back.
+  await page.keyboard.press('0');
+  await page.keyboard.press('0');
 
   /** A free jack of the rack or of the device, as it is now. */
   const jacks = async () => {
@@ -79,6 +83,12 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     'no device jacks',
   );
   const { thing, port } = device[0]!;
+  await until(
+    page,
+    async () =>
+      (await jacks())?.every(jack => jack.thing !== thing || (jack.at && jack.at.x < page.viewportSize()!.width - 20)),
+    'the whole device is not in view',
+  );
   const jackNow = async (owner: string, port: string) =>
     (await jacks())?.find(j => j.thing === owner && j.port === port);
   /**
