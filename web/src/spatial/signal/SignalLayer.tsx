@@ -8,6 +8,7 @@ import type { SignalPort } from '../../rack3d/view/specialViews';
 import { wheelTravel } from '../../views/wheelTravel';
 import { cablesOfKind, legendKinds } from './kindCables';
 import { KindSample } from './KindSample';
+import { layNames } from './nameLayout';
 import { shortName } from './shortName';
 import type { SignalGraph } from './signalGraph';
 import { KINDS, type SignalKind } from './signalKinds';
@@ -36,46 +37,27 @@ export type SignalLayerProps = {
   onClose(): void;
 };
 
-/** What keeps clear of the bar at the top, and how much further a name goes before it moves over its module. */
-const TOP_PX = 60,
-  RATHER_BELOW_PX = 48,
-  EDGE_PX = 4;
-
-type Box = { left: number; right: number; top: number; bottom: number };
-
-/**
- * No name over another. Each stands right under its module or right over it, whichever is free with less moving, and
- * further away only where both are taken. `floor` is where the bars at the bottom begin.
- */
+/** Puts the names that are to be seen where `layNames` has them. */
 function standApart(
-  names: readonly { element: HTMLElement; x: number; y: number; above: number }[],
+  names: readonly { element: HTMLElement; x: number; y: number; above: number; weight: number }[],
   floor: number,
   wide: number,
 ) {
-  const taken: Box[] = [];
-  for (const { element, x, y, above } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
-    const label = element.firstElementChild as HTMLElement,
-      { offsetWidth: width, offsetHeight: height } = label,
-      // A name of a module in sight stays whole in the window; one outside it goes out with its module.
-      left = x > 0 && x < wide ? Math.max(EDGE_PX, Math.min(wide - width - EDGE_PX, x - width / 2)) : x - width / 2;
-    /** The first free place from `top` on, going down or up. */
-    const free = (top: number, way: 1 | -1) => {
-      for (
-        let other;
-        (other = taken.find(
-          box => left < box.right && left + width > box.left && top < box.bottom && top + height > box.top,
-        ));
-      )
-        top = way > 0 ? other.bottom + 2 : other.top - height - 2;
-      return top;
-    };
-    const under = free(y, 1),
-      over = free(above - height, -1);
-    const out = (top: number) => (top < TOP_PX || top + height > floor ? floor : 0);
-    const top = under - y + out(under) <= above - height - over + RATHER_BELOW_PX + out(over) ? under : over;
-    taken.push({ left, right: left + width, top, bottom: top + height });
-    element.style.transform = `translate(${Math.round(left + width / 2)}px, ${Math.round(top)}px)`;
-  }
+  const places = layNames(
+    names.map(({ element, ...name }) => {
+      const label = element.firstElementChild as HTMLElement;
+      return { ...name, width: label.offsetWidth, height: label.offsetHeight };
+    }),
+    floor,
+    wide,
+  );
+  names.forEach(({ element }, index) => {
+    const place = places[index],
+      width = (element.firstElementChild as HTMLElement).offsetWidth;
+    element.style.visibility = place ? 'visible' : 'hidden';
+    if (place)
+      element.style.transform = `translate(${Math.round(place.left + width / 2)}px, ${Math.round(place.top)}px)`;
+  });
 }
 
 /** The words of the signal world: names under the modules, the kinds of signal, the tags, and what can be done. */
@@ -97,15 +79,21 @@ export function SignalLayer({
 }: SignalLayerProps) {
   const labels = useRef(new Map<string, HTMLDivElement>()),
     bar = useRef<HTMLDivElement>(null),
-    names = createNames(project);
+    names = createNames(project),
+    /** A module with more cables, and one the signal is followed through, keeps its name longest. */
+    weights = useRef(new Map<string, number>());
+  weights.current = new Map();
+  for (const { cableId, source, destination } of graph.streams)
+    for (const { instanceId } of [source, destination])
+      weights.current.set(instanceId, (weights.current.get(instanceId) ?? 0) + (cableId === followed ? 1000 : 1));
   useEffect(
     () =>
       signal?.followNames(at => {
         const shown: Parameters<typeof standApart>[0][number][] = [];
         for (const [id, element] of labels.current) {
           const place = at(id);
-          element.style.visibility = place ? 'visible' : 'hidden';
-          if (place) shown.push({ element, ...place });
+          if (place) shown.push({ element, ...place, weight: weights.current.get(id) ?? 0 });
+          else element.style.visibility = 'hidden';
         }
         standApart(shown, bar.current!.offsetTop, bar.current!.parentElement!.clientWidth);
       }),
