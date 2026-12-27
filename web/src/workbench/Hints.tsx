@@ -160,6 +160,8 @@ export function Hints({
   return (
     <section
       className="hint-place"
+      data-covers="bottom"
+      data-home
       aria-label="Actions"
       data-testid="hints"
       onMouseDown={event => event.preventDefault()}

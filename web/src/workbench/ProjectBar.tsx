@@ -34,7 +34,7 @@ export function ProjectBar({
   actions: readonly Action[];
 }) {
   return (
-    <header className="top-left k-bar k-ui" data-covers="top">
+    <header className="top-left k-bar k-ui" data-covers="top" data-home>
       <Logo />
       <i />
       <DeskBar
