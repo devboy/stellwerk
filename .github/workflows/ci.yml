@@ -65,6 +65,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/toolchain
       - run: make -j check-content check-types check-node check-format
+      - run: make smoke-sounds
 
   build:
     needs: tried
