@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { setBackend } from './backend';
+import { loadPart } from './release/parts';
 import { endStartScreen } from './startScreen';
 import { ErrorBoundary } from './views/ErrorBoundary';
 import { pinchAsWheel } from './views/pinchAsWheel';
@@ -12,8 +13,9 @@ pinchAsWheel(window);
 async function start() {
   // A build for plain files has no server to ask.
   if (import.meta.env.MODE === 'static') {
-    const { browserBackend } = await import('./backend/browser');
-    setBackend(browserBackend(new URL(import.meta.env.BASE_URL, window.location.href)));
+    const part = await loadPart(() => import('./backend/browser'));
+    if (!part) throw new Error('Stellwerk could not be loaded. Reload the page.');
+    setBackend(part.browserBackend(new URL(import.meta.env.BASE_URL, window.location.href)));
   }
   root.render(
     <ErrorBoundary wholeApp>

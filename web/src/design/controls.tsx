@@ -345,7 +345,7 @@ export type RadioOption<Value> = {
   value: Value;
   label: string;
   detail: string;
-  /** For cards; missing while it is still being drawn. */ picture?: string;
+  /** For cards; missing while it is still being drawn, null if only a reload brings it. */ picture?: string | null;
 };
 
 /**
@@ -401,7 +401,13 @@ export function RadioChoice<Value extends string | number>({
           />
           {cards ? (
             <span className="k-card">
-              {option.picture ? <img src={option.picture} alt="" /> : <i aria-hidden="true" />}
+              {option.picture ? (
+                <img src={option.picture} alt="" />
+              ) : option.picture === null ? (
+                <i>Reload to see this</i>
+              ) : (
+                <i aria-hidden="true" />
+              )}
               <strong>{option.label}</strong>
               <small id={`${name}-${index}`}>{option.detail}</small>
             </span>

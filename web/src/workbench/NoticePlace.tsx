@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Button, NoticeLine } from '../design';
 import type { useProject } from '../client/useProject';
+import { NewVersionNotice, useRelease, useReload } from '../release/views';
 import { describeChange } from '../model/changeSummary';
 import { download } from './fileActions';
 import { keyNames } from './keys';
@@ -41,6 +42,8 @@ function Recovery({ store }: { store: Props['store'] }) {
 export function NoticePlace({ store, view, workbench }: Props) {
   const { needsReload, hasRecovery, error, lastChange, dismissLastChange, dismissError, load } = store,
     { notice } = view;
+  const { outdated } = useRelease();
+  useReload(store.busy);
   const changeText = useMemo(() => {
     if (!lastChange) return null;
     const { how, title, before, after, lead, in: where } = lastChange,
@@ -62,6 +65,7 @@ export function NoticePlace({ store, view, workbench }: Props) {
       );
     if (hasRecovery) return <Recovery store={store} />;
     if (error) return <NoticeLine key={error} tone="problem" text={error} onLeave={dismissError} />;
+    if (outdated) return <NewVersionNotice />;
     if (notice)
       return (
         <NoticeLine
