@@ -16,7 +16,9 @@ const SETTLED_MS = 5000;
 export function usePartsAtHand() {
   useEffect(() => {
     const timer = setTimeout(() => {
-      for (const part of [photoMode, pageDesk, pageRenderer]) void loadPart<unknown>(part);
+      void Promise.all([photoMode, pageDesk, pageRenderer].map(part => loadPart<unknown>(part))).then(() =>
+        document.documentElement.toggleAttribute('data-parts-at-hand', true),
+      );
     }, SETTLED_MS);
     return () => clearTimeout(timer);
   }, []);

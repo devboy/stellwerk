@@ -168,6 +168,8 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
       {View && mayBuild && (
         <div
           className={`rack3d-layer${shown ? ' rack3d-layer--shown' : ''}`}
+          // Its first picture is complete, so its workers and files have come.
+          data-ready={ready || undefined}
           data-folding={folding || undefined}
           inert={!shown || folding || changing}
         >
