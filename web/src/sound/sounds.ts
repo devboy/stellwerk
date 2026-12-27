@@ -32,53 +32,59 @@ const SOUNDS: Record<Sound, { clicks: readonly Click[]; bodies: readonly Body[] 
 const LOUDNESS = 0.32,
   SILENT = 0.0001;
 
-export function createSounds(): { play(sound: Sound): void; dispose(): void } {
-  let audio: AudioContext | null = null,
-    out: GainNode,
-    noise: AudioBuffer;
-  const start = () => {
-    const context = (audio = new AudioContext());
-    out = context.createGain();
-    out.gain.value = LOUDNESS;
-    out.connect(context.destination);
-    noise = context.createBuffer(1, context.sampleRate / 5, context.sampleRate);
-    const samples = noise.getChannelData(0);
-    for (let index = 0; index < samples.length; index += 1) samples[index] = Math.random() * 2 - 1;
-    return context;
-  };
+/** Plays the sounds into a context at a time of its own, live or while a film is mixed. */
+export function createVoice(context: BaseAudioContext, into: AudioNode, chance: () => number = Math.random) {
+  const out = context.createGain(),
+    noise = context.createBuffer(1, context.sampleRate / 5, context.sampleRate),
+    samples = noise.getChannelData(0);
+  out.gain.value = LOUDNESS;
+  out.connect(into);
+  for (let index = 0; index < samples.length; index += 1) samples[index] = chance() * 2 - 1;
   /** A level that is there at once and dies away. */
-  const dying = (context: AudioContext, begin: number, seconds: number, level: number) => {
+  const dying = (begin: number, seconds: number, level: number) => {
     const gain = context.createGain();
     gain.gain.setValueAtTime(level, begin);
     gain.gain.exponentialRampToValueAtTime(SILENT, begin + seconds);
     gain.connect(out);
     return gain;
   };
+  return (sound: Sound, now: number) => {
+    // No two plugs sound quite the same.
+    const tuning = 0.95 + chance() * 0.1;
+    for (const { at, frequency, sharpness, seconds, level } of SOUNDS[sound].clicks) {
+      const source = context.createBufferSource(),
+        filter = context.createBiquadFilter();
+      source.buffer = noise;
+      filter.type = 'bandpass';
+      filter.frequency.value = frequency * tuning;
+      filter.Q.value = sharpness;
+      source.connect(filter).connect(dying(now + at, seconds, level));
+      source.start(now + at, chance() * 0.05, seconds);
+    }
+    for (const { at, from, to, seconds, level } of SOUNDS[sound].bodies) {
+      const tone = context.createOscillator();
+      tone.frequency.setValueAtTime(from * tuning, now + at);
+      tone.frequency.exponentialRampToValueAtTime(to * tuning, now + at + seconds);
+      tone.connect(dying(now + at, seconds, level));
+      tone.start(now + at);
+      tone.stop(now + at + seconds);
+    }
+  };
+}
+
+export function createSounds(): { play(sound: Sound): void; dispose(): void } {
+  let audio: AudioContext | null = null,
+    voice: ReturnType<typeof createVoice>;
+  const start = () => {
+    audio = new AudioContext();
+    voice = createVoice(audio, audio.destination);
+    return audio;
+  };
   return {
     play(sound) {
-      const context = audio ?? start(),
-        now = context.currentTime + 0.004;
+      const context = audio ?? start();
       if (context.state === 'suspended') void context.resume();
-      // No two plugs sound quite the same.
-      const tuning = 0.95 + Math.random() * 0.1;
-      for (const { at, frequency, sharpness, seconds, level } of SOUNDS[sound].clicks) {
-        const source = context.createBufferSource(),
-          filter = context.createBiquadFilter();
-        source.buffer = noise;
-        filter.type = 'bandpass';
-        filter.frequency.value = frequency * tuning;
-        filter.Q.value = sharpness;
-        source.connect(filter).connect(dying(context, now + at, seconds, level));
-        source.start(now + at, Math.random() * 0.05, seconds);
-      }
-      for (const { at, from, to, seconds, level } of SOUNDS[sound].bodies) {
-        const tone = context.createOscillator();
-        tone.frequency.setValueAtTime(from * tuning, now + at);
-        tone.frequency.exponentialRampToValueAtTime(to * tuning, now + at + seconds);
-        tone.connect(dying(context, now + at, seconds, level));
-        tone.start(now + at);
-        tone.stop(now + at + seconds);
-      }
+      voice(sound, context.currentTime + 0.004);
     },
     dispose() {
       void audio?.close();
