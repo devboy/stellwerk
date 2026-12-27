@@ -98,6 +98,7 @@ test('a page knows nothing that was not chosen', () => {
   );
   // The unused module still fills its place in the rack; the one on the desk does not appear.
   assert.equal(patch.rack.panels.length, 3);
+  assert.equal(patch.moduleCount, 3, 'said as the picture shows them');
 });
 
 test('notes and faceplates only go out when asked for', () => {

@@ -16,12 +16,14 @@ import (
 )
 
 func TestAnExampleIsAFileLikeTheOnesPeopleSave(t *testing.T) {
-	rack, _ := library.Split(project.Blank(), nil)
+	blank := project.Blank()
+	blank.Name = "Named"
+	rack, _ := library.Split(blank, nil)
 	table := desk.Empty("d")
 	table.Things = []desk.Thing{{ID: "a", Rack: planning.RackID}}
 	racks := map[string]library.Rack{planning.RackID: rack}
 	alone := example.Example{Name: "alone", Racks: racks}
-	placed := example.Example{Name: "placed", Racks: racks, Desk: &table, Names: map[string]string{planning.RackID: "Named"}}
+	placed := example.Example{Name: "placed", Racks: racks, Desk: &table}
 	api := app.New(app.Ports{Library: library.Library{}, Examples: &example.Shipped{All: []example.Example{alone, placed}, Begin: example.Beginning{New: placed}}})
 
 	list, err := api.LoadExamples(context.Background(), contract.None{})
@@ -47,7 +49,7 @@ func TestAnExampleIsAFileLikeTheOnesPeopleSave(t *testing.T) {
 		}
 		return got
 	}
-	if got := read("alone"); got.Kind != archive.KindRack || got.Rack.Passport.ID != "" || got.SavedAt != "" {
+	if got := read("alone"); got.Kind != archive.KindRack || got.Rack.Name != "Named" || got.Rack.Passport.ID != "" || got.SavedAt != "" {
 		t.Errorf("%+v", got)
 	}
 	if got := read("placed"); got.Kind != archive.KindDesk || got.Table.Racks[planning.RackID].Name != "Named" || got.Table.Racks[planning.RackID].Passport.ID != "" {

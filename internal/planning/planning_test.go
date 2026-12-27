@@ -351,7 +351,7 @@ func TestLockingAndSavingOnTwoServersNeverBothWin(t *testing.T) {
 	}
 }
 
-func TestExportKnowsWhatAnotherProgramSaved(t *testing.T) {
+func TestTheRackKnowsWhatAnotherProgramSaved(t *testing.T) {
 	f := newFolder(t)
 	s := f.start(t)
 	other, _ := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "", nil)
@@ -360,8 +360,8 @@ func TestExportKnowsWhatAnotherProgramSaved(t *testing.T) {
 	if err := save(other, p); err != nil {
 		t.Fatal(err)
 	}
-	if data, err := s.Rack().ExportYAML(); err != nil || !strings.Contains(string(data), p.Name) {
-		t.Fatalf("outdated export: %v", err)
+	if known, _, _, err := s.Rack().Snapshot(); err != nil || known.Name != p.Name {
+		t.Fatalf("outdated: %q, %v", known.Name, err)
 	}
 }
 

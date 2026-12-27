@@ -230,7 +230,7 @@ export function createPatching({
         const unit = thingOf(instanceId)?.unit;
         if (!unit) return null;
         let frame = framed.get(unit);
-        if (!frame) framed.set(unit, (frame = frames.of(unit, resting)));
+        if (!frame) framed.set(unit, (frame = frames.of(unit, resting, surroundings.arranged)));
         return frame;
       };
       cables.sync({

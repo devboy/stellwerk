@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Connection } from '../generated/contracts';
 import { Button, Empty, IconButton, ListRow, Sheet, Swatch, TextField } from '../design';
+import { allCablesWords, countCables } from '../model/cableCount';
 import { createNames, freeName } from '../model/names';
 import { oneCable } from '../model/selection';
 import { addTag, findTag, namesOnCable, newTagColor } from '../model/tags';
@@ -32,11 +33,11 @@ export function PatchSheet({
     return words.every(word => text.includes(word));
   };
   const listed = connections.filter(cable => (!tagFilter.cables || tagFilter.cables.has(cable.id)) && wanted(cable));
-  const across = tagFilter.cables
-    ? []
-    : between.filter(({ title, detail }) =>
-        words.every(word => `${title} ${detail}`.toLocaleLowerCase().includes(word)),
-      );
+  const across = between.filter(
+    ({ id, title, detail }) =>
+      (!tagFilter.cables || tagFilter.cables.has(id)) &&
+      words.every(word => `${title} ${detail}`.toLocaleLowerCase().includes(word)),
+  );
   const row = (cable: Connection) => (
     <ListRow
       key={cable.id}
@@ -80,7 +81,7 @@ export function PatchSheet({
   return (
     <Sheet
       title="Patch"
-      detail={`${connections.length + between.length} cables, ${tags.length} tags`}
+      detail={`${allCablesWords(countCables(project, between))}, ${tags.length} tags`}
       onClose={() => openSheet(null)}
       actions={
         <>

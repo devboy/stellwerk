@@ -88,7 +88,7 @@ func TestTheIndexListsEveryExample(t *testing.T) {
 // Those who came before examples were kept may have cables from a desk of theirs to this very rack.
 func TestEarlierVisitorsKeepTheRackTheyHad(t *testing.T) {
 	examples, _ := shippedExamples(t)
-	if earlier := examples.Begin.Earlier; earlier.Name != "night-shift" || earlier.Desk != nil || len(earlier.Racks) != 1 || len(earlier.Names) != 0 {
+	if earlier := examples.Begin.Earlier; earlier.Name != "night-shift" || earlier.Desk != nil || len(earlier.Racks) != 1 {
 		t.Errorf("they would find %s", earlier.Name)
 	}
 }
