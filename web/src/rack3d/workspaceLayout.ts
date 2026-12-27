@@ -64,7 +64,7 @@ export const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560, ri
  */
 const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250, reach: 1250, step: 620 };
 /** The brick piers of the back wall, at both sides of the middle. */
-export const BACK_PIERS = { offset: 1920, width: 520, depth: 190 };
+export const BACK_PIERS = { offset: 1950, width: 520, depth: 190 };
 /** How far proud of the back wall the pictures on it hang. */
 export const ON_THE_PANELS = 64;
 const TWEETER_HEIGHT = 1200;

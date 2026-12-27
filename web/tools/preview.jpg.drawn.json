@@ -1,9 +1,9 @@
 {
-  "sha256": "f72997be5468fe3d9a1f398729a982132a80f6a5a2a6125a1a29b4788d12089e",
+  "sha256": "841e3f0c4281975c138742ecb66e2c19de4627b4b3c446d322d6c6c1f5818b8b",
   "wall": [
     {
       "file": "m4k1nas-2026-10-23.webp",
-      "group": "own-gigs"
+      "ours": true
     }
   ]
 }

@@ -10,7 +10,15 @@ const WALLS = ['right', 'left', 'back'] as const;
 type Wall = (typeof WALLS)[number];
 
 /** `width` is that of the print in millimetres; without it, it is as large as a picture may be. */
-export type ListedPicture = { file: string; width?: number; wall?: Wall; group?: string };
+/** `place` orders the back wall's row from left to right; `ours` marks the makers' own, which committed pictures show. */
+export type ListedPicture = {
+  file: string;
+  width?: number;
+  wall?: Wall;
+  group?: string;
+  place?: number;
+  ours?: boolean;
+};
 export type WallPicture = Omit<ListedPicture, 'file'> & { name: string; url: string; own: boolean };
 
 /** Set at build time from public/studio/wall/list.json, which a build without that branch does not have. */
@@ -25,8 +33,8 @@ async function ownFolder(): Promise<WallPicture[]> {
   return names.map(name => ({ name, url: folder + encodeURIComponent(name), group: groupByName(name), own: true }));
 }
 
-/** Whether the list hangs any picture in this group. */
-export const listedInGroup = (group: string) => __WALL_PICTURES__.some(picture => picture.group === group);
+/** Whether the list hangs any picture on the back wall. */
+export const listedOnBack = () => __WALL_PICTURES__.some(picture => picture.wall === 'back');
 
 /** A list may name a wall this build has none of; the picture then hangs like one that names none. */
 function known(file: string, wall: Wall | undefined): Wall | undefined {
