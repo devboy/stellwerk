@@ -1,3 +1,4 @@
+import { programsReady } from '../programsReady.ts';
 import * as THREE from 'three';
 import { shaderBuilt } from '../gpuFence.ts';
 import { createShadowCasters } from '../shadowCasters.ts';
@@ -154,7 +155,7 @@ export function createHandShadow(renderer: THREE.WebGLRenderer): HandShadow {
       for (const sample of samples.children) sample.layers.enable(HAND_LAYER);
       casters.collect(samples);
       renderer.setRenderTarget(target);
-      const compiled = renderer.compileAsync(casters.scene, camera);
+      const compiled = programsReady(renderer, casters.scene, camera);
       renderer.setRenderTarget(null);
       await compiled;
       await shaderBuilt(renderer.getContext() as WebGL2RenderingContext);
