@@ -2,12 +2,15 @@ import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { addCable, endpointInfo, recolorCables, repatchCable } from './commands.ts';
 import { unpluggable } from './cableWords.ts';
 import { equalEndpoints } from './projectIndex.ts';
-import { assignTag } from './tags.ts';
+import { bringTags, onCable, type Tag } from './tags.ts';
 
 export type CableSide = 'from' | 'to';
 
 /** What a cable that is not in the project yet will be like. */
-export type CableToBe = { color: string; /** The tags it is going to carry. */ tagIds?: readonly string[] };
+export type CableToBe = {
+  color: string;
+  /** The tags it is going to carry, which the place it goes to need not know. */ tags?: readonly Tag[];
+};
 
 /**
  * A cable in the user's hand. A loose one has just been taken from the holder and hangs from its first plug; a new one
@@ -24,12 +27,12 @@ export const otherSide = (side: CableSide): CableSide => (side === 'from' ? 'to'
 /** The end that stays in its jack. */
 export const pluggedSide = (hand: Extract<CableInHand, { kind: 'replug' }>) => otherSide(hand.side);
 
-export const takeLooseCable = ({ color, tagIds }: CableToBe): CableInHand => ({ kind: 'loose', color, tagIds });
-export const takeNewCable = (from: Endpoint, { color, tagIds }: CableToBe): CableInHand => ({
+export const takeLooseCable = ({ color, tags }: CableToBe): CableInHand => ({ kind: 'loose', color, tags });
+export const takeNewCable = (from: Endpoint, { color, tags }: CableToBe): CableInHand => ({
   kind: 'new',
   from,
   color,
-  tagIds,
+  tags,
 });
 export const recolorHand = (hand: CableInHand, color: string): CableInHand => ({ ...hand, color });
 
@@ -63,8 +66,7 @@ export function putsBack(project: Project, hand: CableInHand, endpoint: Endpoint
 export function plugIn(project: Project, hand: Exclude<CableInHand, { kind: 'loose' }>, endpoint: Endpoint): Project {
   if (hand.kind === 'new') {
     const next = addCable(project, hand.from, endpoint, hand.color);
-    const added = next.patch.connections.at(-1)!.id;
-    return (hand.tagIds ?? []).reduce((tagged, tagId) => assignTag(tagged, tagId, [added], true), next);
+    return bringTags(next, onCable(hand.tags ?? [], next.patch.connections.at(-1)!.id));
   }
   const moved = repatchCable(project, hand.cableId, hand.side, endpoint);
   return hand.color ? recolorCables(moved, [hand.cableId], hand.color) : moved;

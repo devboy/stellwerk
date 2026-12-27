@@ -70,7 +70,7 @@ export function moduleActions(
     if (original) {
       w.takeCopy({
         color: original.color ?? PALETTE[0]!,
-        tagIds: tagsOfCable(w.tags.project, original.id).map(({ id }) => id),
+        tags: tagsOfCable(w.tags.project, original.id),
       });
       return;
     }

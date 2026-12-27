@@ -15,7 +15,7 @@ import {
 } from '../../generated/contracts.ts';
 import { removeModule } from '../commands.ts';
 import { indexProject } from '../projectIndex.ts';
-import { tagsOfCable, type Tag } from '../tags.ts';
+import { onCable, tagsOfCable, type Tag } from '../tags.ts';
 import { endName, sameEnd, type DeskParts } from './cables.ts';
 import { bringTagsToDesk } from './cableTags.ts';
 
@@ -79,13 +79,13 @@ export function speakerStep(
     ops.push({
       connect: { cable: { id, from: named(from), to: named(to), color: cable.color, annotation: cable.annotation } },
     });
-    brought.push(...tagsOfCable(project, cable.id).map(tag => ({ ...tag, connectionIds: [id] })));
+    brought.push(...onCable(tagsOfCable(project, cable.id), id));
   }
+  // A monitor that was put into a row leaves its place first.
+  const rack = (current: Project) => ids.reduce(removeModule, current),
+    plugged = [...cables, ...ops.flatMap(({ connect }) => connect?.cable ?? [])];
   return {
-    rack(current) {
-      // A monitor that was put into a row leaves its place first.
-      return ids.reduce(removeModule, current);
-    },
-    ops: [...ops, ...bringTagsToDesk({ cables, tags }, brought)],
+    rack,
+    ops: [...ops, ...bringTagsToDesk(rack(project), { cables: plugged, tags }, brought)],
   };
 }
