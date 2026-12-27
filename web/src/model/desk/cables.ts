@@ -26,11 +26,15 @@ export const SPEAKER_JACKS: readonly Port[] = SPEAKER_PORTS.map((id, index) => (
   xMm: index,
   yMm: 0,
   direction: 'in',
+  signal: 'audio',
   socket: '6.35',
 }));
 
 export const sameEnd = (a: DeskEnd, b: DeskEnd) =>
   a.thing === b.thing && a.instance === b.instance && a.port === b.port;
+
+/** Whether an end is on a device or the speakers, not on a module in a rack. */
+export const onDevice = ({ things }: DeskParts, { thing }: DeskEnd) => !things.find(({ id }) => id === thing)?.rack;
 
 /** The jack at an end, null where it is gone, and undefined while what would have it is not read. */
 export function portAt(
