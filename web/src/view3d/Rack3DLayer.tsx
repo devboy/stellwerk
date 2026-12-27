@@ -6,7 +6,10 @@ import type { Scene3DProps } from '../rack3d/view/updates';
 import type { RackScene } from '../rack3d/rackScene';
 import type { Rack3DProps } from './Rack3D';
 import type { Sharpness } from '../rack3d/sharpness';
-import { warmGraphics } from './warmGraphics';
+import { probeGraphics } from './graphicsProbe';
+import { studioGate, useStudioHeld } from './studioGate';
+import { useFirstFrames } from './useFirstFrames';
+import { OpeningWayOut } from './OpeningWayOut';
 import './rack3dLayer.css';
 
 const HINT_AFTER_MS = 1000;
@@ -61,11 +64,17 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
   const [problem, setProblem] = useState<'outdated' | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0),
     [opening, setOpening] = useState(visible);
+  const held = useStudioHeld();
   useEffect(() => {
-    if (!wanted) return;
+    if (!wanted || held) return;
     // Not React.lazy: that holds back what it loaded for 300 ms. A failure means the server has moved on to another build.
     let current = true;
-    Promise.all([import('./Rack3D'), warmGraphics()])
+    Promise.all([
+      import('./Rack3D'),
+      probeGraphics().then(found => {
+        if (found) studioGate.learn(found);
+      }),
+    ])
       .then(([{ Rack3D }]) => {
         if (current) setView(() => Rack3D);
       })
@@ -76,7 +85,10 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     return () => {
       current = false;
     };
-  }, [wanted]);
+  }, [wanted, held]);
+  useEffect(() => {
+    if (held) setProgress(0);
+  }, [held]);
   useEffect(() => {
     if (wanted) return;
     if (visible) {
@@ -92,7 +104,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     return () => cancelIdleCallback(request);
   }, [visible, wanted]);
 
-  const ready = progress >= 1 && !problem,
+  const ready = progress >= 1 && !problem && !held,
     three = useRef<RackScene | null>(null);
   const phase = useFolding(
     visible ? 'rack' : 'plan',
@@ -109,6 +121,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
   useEffect(() => {
     if (!opening) endStartScreen();
   }, [opening]);
+  useFirstFrames(shown, frameMs => studioGate.learn({ frameMs }));
   // Until the first picture there is nothing the controls could be about. Keys work all the time.
   useEffect(() => {
     document.documentElement.toggleAttribute('data-opening', opening);
@@ -125,7 +138,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           {children}
         </div>
       )}
-      {View && (
+      {View && !held && (
         <div
           className={`rack3d-layer${shown ? ' rack3d-layer--shown' : ''}`}
           data-folding={folding || undefined}
@@ -168,6 +181,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           onAction={retry}
         />
       )}
+      {opening && <OpeningWayOut />}
       {/* While the page opens, the start screen says how far it is. */}
       {visible && !shown && !problem && !opening && <LoadingHint fraction={progress} />}
     </>

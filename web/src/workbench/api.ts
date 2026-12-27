@@ -145,7 +145,13 @@ export type ChangeAbout = {
   arrived?: readonly string[];
 };
 
-export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
+export type Notice = {
+  text: string;
+  tone?: 'plain' | 'problem';
+  action?: { label: string; run(): void };
+  /** It waits until it is acted on or dismissed. */
+  stays?: boolean;
+};
 
 export type Wiring = {
   project: Project;
