@@ -5,9 +5,10 @@ export type Profile = Awaited<ReturnType<typeof openProfile>>;
 
 /**
  * The user's own switches under Display. A runner draws 3D without a graphics chip, where the room around the rack and
- * a swaying cable cost more than half a minute of shaders and frames, so both are off.
+ * a swaying cable cost more than half a minute of shaders and frames, so both are off. The app would keep 3D shut on such
+ * a computer, so it has been asked for already.
  */
-const PLAIN = { animations: false, studioEnvironment: false };
+const PLAIN = { animations: false, studioEnvironment: false, slow3D: true };
 
 /** While a runner's processor still draws 3D, the page can go more than half a minute without giving a new frame. */
 const PATIENCE_MS = 120_000;
