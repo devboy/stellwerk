@@ -1,14 +1,18 @@
 /**
- * The one list of what can be done to a rack and its desk. It is data and types only and imports nothing.
+ * The one list of what can be done to a rack and its desk. It is data and types only and takes nothing of the app along,
+ * so that the agent bridge can make its tools from it.
  */
+import { NAME_LENGTH } from '../limits.ts';
 
 type Described = { readonly description: string };
 export type Field =
-  | (Described & { readonly kind: 'string' | 'boolean' | 'value' })
+  | (Described & { readonly kind: 'boolean' })
+  /** `max`: the most characters a text may have, and the most entries a list may. */
+  | (Described & { readonly kind: 'string' | 'value'; readonly max: number })
   | (Described & { readonly kind: 'number' | 'integer'; readonly min?: number })
   | (Described & { readonly kind: 'enum'; readonly values: readonly string[] })
   | (Described & { readonly kind: 'optional'; readonly of: Field })
-  | (Described & { readonly kind: 'list'; readonly of: Field })
+  | (Described & { readonly kind: 'list'; readonly of: Field; readonly max: number })
   | (Described & {
       readonly kind: 'object';
       readonly fields: Shape;
@@ -23,6 +27,8 @@ export type JsonSchema = {
   minimum?: number;
   items?: JsonSchema;
   minItems?: number;
+  maxItems?: number;
+  maxLength?: number;
   properties?: Record<string, JsonSchema>;
   required?: readonly string[];
   anyOf?: readonly JsonSchema[];
@@ -50,10 +56,14 @@ type Fielded<S> = { [K in keyof S as S[K] extends { kind: 'optional' } ? never :
   [K in keyof S as S[K] extends { kind: 'optional' } ? K : never]?: ValueOf<S[K]>;
 };
 
-const string = (description: string) => ({ kind: 'string', description }) as const;
+/** Ids, and the words of a search. The longest of the library is about 50. */
+const SHORT = 200;
+const MANY = 500;
+
+const string = (description: string, max = SHORT) => ({ kind: 'string', description, max }) as const;
 const integer = (description: string, min?: number) => ({ kind: 'integer', description, min }) as const;
 const optional = <F extends Field>(of: F) => ({ kind: 'optional', description: of.description, of }) as const;
-const list = <F extends Field>(description: string, of: F) => ({ kind: 'list', description, of }) as const;
+const list = <F extends Field>(description: string, of: F) => ({ kind: 'list', description, of, max: MANY }) as const;
 
 const jack = <D extends string>(description: D) =>
   ({
@@ -76,7 +86,7 @@ const cables = list('Ids of the cables.', string('Id of a cable.'));
 const query = string('Words to look for.');
 const limit = optional(integer('At most this many answers.', 1));
 const turned = optional({ kind: 'boolean', description: 'Turn by 180 degrees.' } as const);
-const color = string('Colour as #rrggbb.');
+const color = string('Colour as #rrggbb.', 7);
 const knobOn = {
   instance: optional(string('Id of the module, for a control of a rack. Give this or thing.')),
   thing: optional(string('Id of the device on the desk, for a control of gear. Give this or instance.')),
@@ -193,12 +203,12 @@ export const EDITS = [
     title: 'Tag cables',
     description: 'Puts tags on cables, of a rack or between things; a tag there is none of yet is made.',
     reads: false,
-    params: { cables, tags: list('Names of the tags.', string('Name of a tag.')) },
+    params: { cables, tags: list('Names of the tags.', string('Name of a tag.', NAME_LENGTH)) },
   },
   {
     name: 'untag_cable',
     title: 'Take a tag off cables',
-    description: 'Takes a tag off cables of a rack.',
+    description: 'Takes a tag off cables, of a rack or between things.',
     reads: false,
     params: { cables, tag: string('Id or name of the tag.') },
   },
@@ -209,7 +219,11 @@ export const EDITS = [
     reads: false,
     params: {
       ...knobOn,
-      value: { kind: 'value', description: 'A number on the range of the control, one of its options, or on/off.' },
+      value: {
+        kind: 'value',
+        description: 'A number on the range of the control, one of its options, or on/off.',
+        max: SHORT,
+      },
     },
     exactlyOne: ['instance', 'thing'],
   },
@@ -256,7 +270,7 @@ function fieldSchema(field: Field): JsonSchema {
     case 'optional':
       return fieldSchema(field.of);
     case 'list':
-      return { type: 'array', description, items: fieldSchema(field.of), minItems: 1 };
+      return { type: 'array', description, items: fieldSchema(field.of), minItems: 1, maxItems: field.max };
     case 'object':
       return {
         ...jsonSchemaOf(field.fields),
@@ -266,10 +280,12 @@ function fieldSchema(field: Field): JsonSchema {
     case 'enum':
       return { type: 'string', description, enum: field.values };
     case 'value':
-      return { type: ['string', 'number', 'boolean'], description };
+      return { type: ['string', 'number', 'boolean'], description, maxLength: field.max };
     case 'number':
     case 'integer':
       return { type: kind, description, ...(field.min !== undefined && { minimum: field.min }) };
+    case 'string':
+      return { type: kind, description, maxLength: field.max };
     default:
       return { type: kind, description };
   }
@@ -278,13 +294,16 @@ function fieldSchema(field: Field): JsonSchema {
 const isRecord = (given: unknown): given is Record<string, unknown> =>
   typeof given === 'object' && given !== null && !Array.isArray(given);
 
+const tooLong = (text: string, max: number, at: string) =>
+  text.length > max ? `${at} has at most ${max} characters` : null;
+
 /** What is wrong with a value for a field, or null. */
 function fault(field: Field, given: unknown, at: string): string | null {
   switch (field.kind) {
     case 'optional':
       return fault(field.of, given, at);
     case 'string':
-      return typeof given === 'string' ? null : `${at} has to be text`;
+      return typeof given === 'string' ? tooLong(given, field.max, at) : `${at} has to be text`;
     case 'boolean':
       return typeof given === 'boolean' ? null : `${at} has to be true or false`;
     case 'number':
@@ -295,7 +314,8 @@ function fault(field: Field, given: unknown, at: string): string | null {
       return field.min !== undefined && given < field.min ? `${at} has to be at least ${field.min}` : null;
     }
     case 'value':
-      return typeof given === 'string' || typeof given === 'boolean' || Number.isFinite(given)
+      if (typeof given === 'string') return tooLong(given, field.max, at);
+      return typeof given === 'boolean' || Number.isFinite(given)
         ? null
         : `${at} has to be text, a number, or true or false`;
     case 'enum':
@@ -303,6 +323,7 @@ function fault(field: Field, given: unknown, at: string): string | null {
     case 'list': {
       if (!Array.isArray(given)) return `${at} has to be a list`;
       if (!given.length) return `${at} must not be empty`;
+      if (given.length > field.max) return `${at} has at most ${field.max} entries`;
       for (const [index, item] of given.entries()) {
         const wrong = fault(field.of, item, `${at}[${index}]`);
         if (wrong) return wrong;

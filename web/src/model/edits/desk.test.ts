@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cable, patched } from '../testProject.ts';
 import { whyNotNow } from './allowed.ts';
-import { box, done, planned, refused, snapshot, things } from './testSnapshot.ts';
+import { readDesk } from './reading.ts';
+import { box, done, planned, refused, secondRack, snapshot, things } from './testSnapshot.ts';
 
 const plugged = snapshot({
   project: patched(cable('c1', 'a.out1', 'b.in1')),
@@ -118,6 +119,38 @@ test('the catalogues are searched by words and cut at the limit', () => {
   assert.equal((done(planned('find_modules', { text: 'maker', limit: 2 })).value as unknown[]).length, 2);
 });
 
+test('tags of one name are read as one, whichever rack or desk keeps them, and come off under its id', () => {
+  const tag = (id: string, label: string, connectionIds: string[]) => ({
+    id,
+    label,
+    annotation: '',
+    color: '#333333',
+    connectionIds,
+  });
+  const withTag = (cableId: string, id: string, label: string) => {
+    const project = patched(cable(cableId, 'a.out1', 'b.in1'));
+    return { ...project, patch: { ...project.patch, paths: [tag(id, label, [cableId])] } };
+  };
+  const on = snapshot({
+    project: withTag('c1', 'p1', 'Audio'),
+    other: withTag('c2', 'p2', 'audio'),
+    desk: {
+      cables: [
+        {
+          id: 'd1',
+          from: { thing: 'main', instance: 'a', port: 'out1' },
+          to: { thing: 'box-1', port: 'line' },
+          color: '#111111',
+          tags: ['t1'],
+        },
+      ],
+      tags: [{ id: 't1', label: 'AUDIO', annotation: '', color: '#444444' }],
+    },
+  });
+  const { tags } = readDesk({}, on).value as { tags: unknown[] };
+  assert.deepEqual(tags, [{ id: 'p1', name: 'Audio', color: '#333333', cables: ['c1', 'd1', 'c2'] }]);
+});
+
 test('why nothing may be changed, first what is being opened', () => {
   const free = { opening: null, visit: false, shown: false, needsReload: false, recovering: false };
   assert.equal(whyNotNow(free), null);
@@ -126,4 +159,24 @@ test('why nothing may be changed, first what is being opened', () => {
   assert.equal(whyNotNow({ ...free, shown: true }), 'This is only a look at another state');
   assert.equal(whyNotNow({ ...free, needsReload: true, recovering: true }), 'The project has to be loaded again first');
   assert.equal(whyNotNow({ ...free, recovering: true }), 'An unsaved change is waiting');
+});
+
+test('a cable end whose rack is deleted is read without jack or module names', () => {
+  const desk = {
+    cables: [
+      {
+        id: 'd9',
+        from: { thing: 'other-thing', instance: 'aa', port: 'out1' },
+        to: { thing: 'box-1', port: 'line' },
+        color: '#111111',
+      },
+    ],
+  };
+  const read = (deleted: string[]) => {
+    const on = { ...snapshot({ other: secondRack(), desk }), deleted: new Set(deleted) };
+    const { cables } = readDesk({}, on).value as { cables: { id: string; from: { name: string } }[] };
+    return cables.find(({ id }) => id === 'd9')!.from.name;
+  };
+  assert.match(read([]), / · /);
+  assert.equal(read(['other']), 'a jack that is gone');
 });

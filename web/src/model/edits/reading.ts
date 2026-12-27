@@ -2,6 +2,7 @@
 import { SPEAKERS, type Control, type Port } from '../../generated/contracts.ts';
 import { gearControls, gearPorts } from '../../hardware/gearFace.ts';
 import { endName, SPEAKER_JACKS } from '../desk/cables.ts';
+import { present } from '../desk/layout.ts';
 import { soughtGear } from '../desk/gearWords.ts';
 import { controlDisplayLabel } from '../libraryDraft.ts';
 import { createNames } from '../names.ts';
@@ -10,7 +11,7 @@ import { getSceneModules } from '../projectIndex.ts';
 import { findModules, freeStretches } from '../searchTerms.ts';
 import { tagsOfCable } from '../tags.ts';
 import { taggedTogether } from '../desk/cableTags.ts';
-import { deskEnd, deskParts, deskThings, openRacks } from './desk.ts';
+import { allTags, deskEnd, deskParts, deskThings, openRacks } from './desk.ts';
 import type { ParamsOf } from './list.ts';
 import type { Planned, Snapshot } from './plan.ts';
 
@@ -38,10 +39,10 @@ const knobsOf = (controls: readonly Control[], values: Readonly<Record<string, u
 export function readDesk(_: ParamsOf<'read_desk'>, snapshot: Snapshot): Planned {
   const racks = openRacks(snapshot),
     things = deskThings(snapshot),
-    parts = deskParts(snapshot),
+    // A deleted rack has no names to give, though its patch may still be read.
+    parts = { ...deskParts(snapshot), things: present(things, snapshot.rack, snapshot.deleted) },
     // The tags of the rack at hand and of the cables between things are one list.
-    [atHand, ...others] = racks,
-    tagged = taggedTogether(atHand!.project, snapshot.desk);
+    tagged = taggedTogether(racks[0]!.project, snapshot.desk);
   const between = snapshot.desk.cables.map(({ id, from, to, color, annotation }) => ({
     id,
     from: { ...from, name: endName(parts, from) },
@@ -121,15 +122,12 @@ export function readDesk(_: ParamsOf<'read_desk'>, snapshot: Snapshot): Planned 
       { thing: SPEAKERS, name: 'Speakers', sockets: jacksOf(SPEAKER_JACKS), controls: [] },
     ],
     cables: [...inRacks, ...between],
-    tags: [{ id: atHand!.id, project: tagged }, ...others].flatMap(({ id: rack, project }) =>
-      project.patch.paths.map(({ id, label, color, connectionIds }) => ({
-        id,
-        name: label,
-        color,
-        rack,
-        cables: connectionIds,
-      })),
-    ),
+    tags: allTags(snapshot).map(({ id, label, color, connectionIds }) => ({
+      id,
+      name: label,
+      color,
+      cables: connectionIds,
+    })),
   });
 }
 
