@@ -24,6 +24,8 @@ export type SpeakerJacks = {
   arrange(layout: WorkspaceLayout): void;
   /** Takes the jacks of speakers that are out of the picture along. Returns whether that changed any. */
   hide(gone: readonly boolean[]): boolean;
+  /** While they are not shown they have no jacks either. */
+  show(shown: boolean): void;
   panels(): PickPanel[];
   collectAnchors(anchors: Map<string, CableAnchor>): void;
   dispose(): void;
@@ -67,6 +69,9 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
   return {
     object,
     batches,
+    show(shown) {
+      object.visible = shown;
+    },
     arrange({ speakers }) {
       // The plate lies on the curved front, turned as that is where it sits.
       const front = speakerFront(SPEAKER_PLATE.x);
@@ -94,7 +99,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
       return changed;
     },
     panels: () =>
-      jacks.map(({ group, sites, outlines }) => ({
+      (object.visible ? jacks : []).map(({ group, sites, outlines }) => ({
         instanceId: SPEAKERS,
         object: group,
         width: SPEAKER_PLATE.width,
@@ -104,7 +109,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
         movable: false,
       })),
     collectAnchors(anchors) {
-      for (const { port, group, sites } of jacks) {
+      for (const { port, group, sites } of object.visible ? jacks : []) {
         collectSiteAnchors(anchors, SPEAKERS, group, sites);
         const anchor = anchors.get(endpointKey({ instanceId: SPEAKERS, portId: port.id }));
         if (anchor) anchor.socket = port.socket;
