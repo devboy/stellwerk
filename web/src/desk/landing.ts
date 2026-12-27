@@ -1,6 +1,7 @@
 /** A rack that was asked for from a desk, new or from a file, comes to stand on that desk. */
 import type { TogetherStep } from '../client/desk/racks.ts';
 import type { Desk, DeskOp, Thing } from '../generated/contracts.ts';
+import { aThing } from '../model/desk/thingWords.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import type { Size } from '../model/desk/outline.ts';
 import { inSteps, obstaclesOf, type Standing } from './layout.ts';
@@ -31,7 +32,7 @@ export function landing(from: Asked, rack: string, name: string, size: Size, id:
   const put: Thing[] = [...alone, { id: id(), rack, place: inSteps(place) }];
   return {
     desk: from.desk?.id ?? { ownOf: from.rack },
-    title: `Added ${name}`,
+    title: `Added ${aThing(name, { rack })}`,
     ops: [
       ...put.map((thing): DeskOp => ({ put: { thing } })),
       ...givingWay(from.studio, [...from.standing, { thing: put.at(-1)!, name, size, beside: [], place }]),

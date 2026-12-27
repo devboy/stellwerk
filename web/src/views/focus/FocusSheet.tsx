@@ -14,6 +14,7 @@ import type { Workbench } from '../../workbench/api';
 import { useSavedText } from '../useSavedText';
 import type { FollowsModule, ModuleInPicture } from './followModule';
 import { definitionSheet } from '../../workbench/api';
+import { jackWords } from '../../model/blankPanel';
 import { MissingModule } from './MissingModule';
 import { PanelChoice } from './PanelChoice';
 import { jackLines, type JackLine } from './jackLines';
@@ -105,7 +106,7 @@ export function FocusSheet({
     definition.passive && 'passive',
     instance.rotationDeg === 180 && 'turned',
     instance.locked && 'locked',
-    `${free} free ${free === 1 ? 'jack' : 'jacks'}`,
+    jackWords(definition, free),
   ]
     .filter(Boolean)
     .join(' · ');

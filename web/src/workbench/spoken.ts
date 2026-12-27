@@ -7,12 +7,13 @@ import { placeName, placeOf } from '../model/place.ts';
 import { equalEndpoints, indexProject } from '../model/projectIndex.ts';
 import { jackStack } from '../model/stacks.ts';
 import type { Workbench } from './api.ts';
+import { rackCablesWords } from '../model/cableCount.ts';
 import { counted } from '../model/counted.ts';
 import { connectionWords } from '../model/commands.ts';
 
 /** What the rack holds, for someone who can't see it. */
 export function rackSummary(project: Project): string {
-  return `${counted(project.case.placements.length, 'module')} in ${counted(project.case.rows.length, 'row')}, ${counted(project.patch.connections.length, 'cable')}. Enter selects the first module, the arrow keys go on from there, J goes through its jacks, Escape leaves.`;
+  return `${counted(project.case.placements.length, 'module')} in ${counted(project.case.rows.length, 'row')}, ${rackCablesWords(project.patch.connections.length)}. Enter selects the first module, the arrow keys go on from there, J goes through its jacks, Escape leaves.`;
 }
 
 /** As a sentence of its own: a reason comes with its full stop, a few words come without. */

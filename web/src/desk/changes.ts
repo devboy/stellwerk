@@ -1,5 +1,6 @@
 /** The changes of a desk the studio makes, each with what it is called. */
 import type { DeskCable, DeskOp, Gear } from '../generated/contracts.ts';
+import { aThing } from '../model/desk/thingWords.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import type { Size } from '../model/desk/outline.ts';
 import { inSteps, obstaclesOf, type Standing } from './layout.ts';
@@ -24,7 +25,10 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
     const id = crypto.randomUUID();
     const added = { id, ...thing, place: inSteps(place) },
       there = { thing: added, name, size, beside: [], place };
-    const done = await change([{ put: { thing: added } }, ...makeWay([...standing, there])], `Added the ${name}`);
+    const done = await change(
+      [{ put: { thing: added } }, ...makeWay([...standing, there])],
+      `Added ${aThing(name, thing)}`,
+    );
     return done ? id : null;
   }
   return {
@@ -40,7 +44,7 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
       return item
         ? change(
             [{ takeAway: { thing: id } }, ...makeWay(standing.filter(other => other !== item))],
-            `Took the ${item.name} off the desk`,
+            `Took ${aThing(item.name, item.thing)} off the desk`,
           )
         : Promise.resolve(false);
     },

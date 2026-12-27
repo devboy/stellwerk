@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { aThing } from '../model/desk/thingWords.ts';
 import { DESK_GRID, type DeskOp, type Place } from '../generated/contracts.ts';
 import type { Point } from '../model/desk/outline.ts';
 import { turnedBy } from '../model/desk/place.ts';
@@ -69,7 +70,7 @@ export function useThingHand(
               { place: { thing: now.thing.id, place } },
               ...makeWay(things.map(item => (item.thing.id === now.thing.id ? now : item))),
             ],
-        `${turned ? 'Turned' : 'Moved'} the ${now.name}`,
+        `${turned ? 'Turned' : 'Moved'} ${aThing(now.name, now.thing)}`,
       );
       setHeld(current => (current?.thing === now.thing.id ? null : current));
     },
