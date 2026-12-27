@@ -16,7 +16,7 @@
   },
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit && tsc -p tsconfig.test.json && tsc -p smoke",
+    "check": "tsc --noEmit && tsc -p tsconfig.test.json && tsc -p smoke && tsc -p bridge",
     "build": "vite build"
   },
   "dependencies": {
@@ -25,17 +25,22 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24.19.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.180.0",
+    "@types/ws": "8.18.2",
     "fontkit": "^3.1.1",
     "playwright-core": "^1.66.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
+    "rolldown": "1.6.0",
     "sharp": "^0.35.6",
     "typescript": "~7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "ws": "8.23.4"
   }
 }

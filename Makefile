@@ -1,4 +1,8 @@
-.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
+.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk
+
+# The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
+bridge: web/node_modules
+	node --experimental-strip-types web/bridge/pack.ts build/bridge
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the first example
@@ -52,7 +56,7 @@ check-types: web/node_modules
 	npm --prefix web run check
 
 check-node: web/node_modules
-	node --experimental-strip-types --test $$(find web/src tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
+	node --experimental-strip-types --test $$(find web/src web/bridge tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
 
 check-format: web/node_modules
 	$(PRETTIER) --check
