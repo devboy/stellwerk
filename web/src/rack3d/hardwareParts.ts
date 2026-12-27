@@ -56,6 +56,8 @@ export type PanelSite =
       y: number;
       base: number;
       seat: number;
+      /** What it takes, where that is not a 3.5 mm plug. */
+      socket?: Port['socket'];
       volume: SiteVolume | null;
     }
   | {
@@ -1290,7 +1292,15 @@ export function describePanelHardware(
     const diameter = portRadius(definition, port, concentric) * 2;
     const depth = ground(x, y),
       first = parts.length;
-    const site = { kind: 'port', id: port.id, x, y, base: PANEL_FRONT_Z - depth, seat: JACK_SEAT - depth } as const;
+    const site = {
+      kind: 'port',
+      id: port.id,
+      x,
+      y,
+      base: PANEL_FRONT_Z - depth,
+      seat: JACK_SEAT - depth,
+      ...(port.socket && { socket: port.socket }),
+    } as const;
     if (diameter <= 0) {
       sites.push({ ...site, volume: null });
       continue;

@@ -272,7 +272,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
 
 const seated = new WeakMap<THREE.Object3D, { at: THREE.Matrix4; anchors: [string, CableAnchor][] }>();
 
-/** Adds the seat position and outward direction of every jack on a panel. Its world matrix must be current. Only a panel that has moved is worked out anew. */
+/** Adds the seat position, outward direction and socket of every jack on a panel. Its world matrix must be current. Only a panel that has moved is worked out anew. */
 export function collectSiteAnchors(
   anchors: Map<string, CableAnchor>,
   instanceId: string,
@@ -293,6 +293,7 @@ export function collectSiteAnchors(
                 {
                   position: new THREE.Vector3(site.x, site.y, site.seat).applyMatrix4(host.matrixWorld),
                   normal,
+                  ...(site.socket && { socket: site.socket }),
                 },
               ],
             ],

@@ -10,7 +10,6 @@ import { createHardwareBatches } from '../hardwareBatches.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 import type { CableAnchor } from '../cableRoute.ts';
-import { endpointKey } from '../cableSeats.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
 import { panelSize } from '../faceplates.ts';
 import type { PickPanel } from '../picker.ts';
@@ -85,10 +84,6 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
     /** Where its jacks are now, for the plugs and cables that are in them. */
     collectAnchors(anchors: Map<string, CableAnchor>) {
       collectSiteAnchors(anchors, thing, side.group, side.sites);
-      for (const { id, socket } of side.definition.ports) {
-        const anchor = anchors.get(endpointKey({ instanceId: thing, portId: id }));
-        if (anchor) anchor.socket = socket;
-      }
     },
     /** Neither coming up nor going down. */
     get still() {
