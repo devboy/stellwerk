@@ -79,7 +79,8 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         const first = step.members[0]!,
           listed = workspace.versions.find(version => version.id === first);
         await show({ id: first, name: added.get(first) ?? listed!.name, createdAt: '' });
-        latest.current.camera({ to: 'desk' });
+        // Seen as it will be after a reload.
+        latest.current.camera({ to: 'rack' });
         say(`${name} ${members.length > 1 ? 'are' : 'is'} here`, changes ? () => latest.current.undo() : undefined);
         return true;
       }),
