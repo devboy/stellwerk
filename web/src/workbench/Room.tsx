@@ -124,6 +124,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         text: '3D is slow on this computer. You are in 2D.',
         action: { label: 'Try 3D anyway', run: () => workbench.setView('3D') },
         stays: true,
+        uninvited: true,
       });
   }, [view.display.flatForSpeed]);
 
