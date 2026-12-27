@@ -1,0 +1,489 @@
+{
+  "id": "tesseract-modular/tex-mix-4-mono-channels",
+  "manufacturer": "Tesseract Modular",
+  "model": "Tex Mix 4 Mono Channels",
+  "aliases": ["Texmix 4 Mono", "Tex Mix - 4 Mono", "TEX MIX - 4 Mono Channels"],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "Four mono channels for the expandable Tex Mix mixer, each with a level CV input, two aux sends, pan, volume and a switch that routes it to the master or cue bus. It needs the Tex Mix Master Section, which powers it and sums the buses.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 13,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tesseractmodular.com/eurorack-modules/tex-mix-4-mono-channels",
+    "label": "Maker page, power: 13 mA +12V, 8 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "ch1In",
+      "label": "IN 1",
+      "xMm": 7.5,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch1Cv",
+      "label": "CV IN 1",
+      "xMm": 7.5,
+      "yMm": 24.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch2In",
+      "label": "IN 2",
+      "xMm": 22.65,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch2Cv",
+      "label": "CV IN 2",
+      "xMm": 22.65,
+      "yMm": 24.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch3In",
+      "label": "IN 3",
+      "xMm": 37.9,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch3Cv",
+      "label": "CV IN 3",
+      "xMm": 37.9,
+      "yMm": 24.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch4In",
+      "label": "IN 4",
+      "xMm": 53.1,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "ch4Cv",
+      "label": "CV IN 4",
+      "xMm": 53.1,
+      "yMm": 24.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1PrePost",
+      "label": "PRE/POST 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 7.5,
+      "yMm": 35.3,
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "turnDeg": 30
+    },
+    {
+      "id": "ch1SendA",
+      "label": "SEND A 1",
+      "kind": "knob",
+      "xMm": 7.5,
+      "yMm": 47.3,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch1SendB",
+      "label": "SEND B 1",
+      "kind": "knob",
+      "xMm": 7.5,
+      "yMm": 62.4,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch1Pan",
+      "label": "PAN 1",
+      "kind": "knob",
+      "xMm": 7.5,
+      "yMm": 77.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch1Volume",
+      "label": "Volume 1",
+      "kind": "knob",
+      "xMm": 7.5,
+      "yMm": 96.3,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch1Mode",
+      "label": "ON/OFF/CUE 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 7.5,
+      "yMm": 113.8,
+      "options": [
+        "CUE",
+        "OFF",
+        "ON"
+      ],
+      "default": "CUE",
+      "diameterMm": 7.6,
+      "turnDeg": 18
+    },
+    {
+      "id": "ch2PrePost",
+      "label": "PRE/POST 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 22.65,
+      "yMm": 35.3,
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "turnDeg": 30
+    },
+    {
+      "id": "ch2SendA",
+      "label": "SEND A 2",
+      "kind": "knob",
+      "xMm": 22.65,
+      "yMm": 47.3,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch2SendB",
+      "label": "SEND B 2",
+      "kind": "knob",
+      "xMm": 22.65,
+      "yMm": 62.4,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch2Pan",
+      "label": "PAN 2",
+      "kind": "knob",
+      "xMm": 22.65,
+      "yMm": 77.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch2Volume",
+      "label": "Volume 2",
+      "kind": "knob",
+      "xMm": 22.65,
+      "yMm": 96.3,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch2Mode",
+      "label": "ON/OFF/CUE 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 22.65,
+      "yMm": 113.8,
+      "options": [
+        "CUE",
+        "OFF",
+        "ON"
+      ],
+      "default": "CUE",
+      "diameterMm": 7.6,
+      "turnDeg": 18
+    },
+    {
+      "id": "ch3PrePost",
+      "label": "PRE/POST 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 37.9,
+      "yMm": 35.3,
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "turnDeg": 30
+    },
+    {
+      "id": "ch3SendA",
+      "label": "SEND A 3",
+      "kind": "knob",
+      "xMm": 37.9,
+      "yMm": 47.3,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch3SendB",
+      "label": "SEND B 3",
+      "kind": "knob",
+      "xMm": 37.9,
+      "yMm": 62.4,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch3Pan",
+      "label": "PAN 3",
+      "kind": "knob",
+      "xMm": 37.9,
+      "yMm": 77.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch3Volume",
+      "label": "Volume 3",
+      "kind": "knob",
+      "xMm": 37.9,
+      "yMm": 96.3,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch3Mode",
+      "label": "ON/OFF/CUE 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 37.9,
+      "yMm": 113.8,
+      "options": [
+        "CUE",
+        "OFF",
+        "ON"
+      ],
+      "default": "CUE",
+      "diameterMm": 7.6,
+      "turnDeg": 18
+    },
+    {
+      "id": "ch4PrePost",
+      "label": "PRE/POST 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 53.1,
+      "yMm": 35.3,
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "turnDeg": 30
+    },
+    {
+      "id": "ch4SendA",
+      "label": "SEND A 4",
+      "kind": "knob",
+      "xMm": 53.1,
+      "yMm": 47.3,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch4SendB",
+      "label": "SEND B 4",
+      "kind": "knob",
+      "xMm": 53.1,
+      "yMm": 62.4,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch4Pan",
+      "label": "PAN 4",
+      "kind": "knob",
+      "xMm": 53.1,
+      "yMm": 77.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch4Volume",
+      "label": "Volume 4",
+      "kind": "knob",
+      "xMm": 53.1,
+      "yMm": 96.3,
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "smooth"
+    },
+    {
+      "id": "ch4Mode",
+      "label": "ON/OFF/CUE 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 53.1,
+      "yMm": 113.8,
+      "options": [
+        "CUE",
+        "OFF",
+        "ON"
+      ],
+      "default": "CUE",
+      "diameterMm": 7.6,
+      "turnDeg": 18
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tesseractmodular.com/eurorack-modules/tex-mix-4-mono-channels",
+      "label": "Maker product page: 12 HP, power, functions; front photo for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

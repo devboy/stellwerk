@@ -2,7 +2,7 @@
   {
     "why": "a plain word for what the module is",
     "names": ["Mult", "Multiple"],
-    "modules": ["2hp/mult", "after-later-audio/mult", "intellijel/mult", "make-noise/mult", "mosaic/multiple", "pittsburgh-modular/multiple", "plum-audio/mult", "pulp-logic/mult"]
+    "modules": ["2hp/mult", "after-later-audio/mult", "antumbra/mult", "intellijel/mult", "make-noise/mult", "mosaic/multiple", "pittsburgh-modular/multiple", "plum-audio/mult", "pulp-logic/mult"]
   },
   {
     "why": "a plain word for what the module is",
@@ -67,7 +67,7 @@
   {
     "why": "a plain word for what the module is",
     "names": ["SVF"],
-    "modules": ["intellijel/svf-1u", "mosaic/state-variable-filter"]
+    "modules": ["intellijel/svf-1u", "mosaic/state-variable-filter", "zlob/svf"]
   },
   {
     "why": "a plain word for what the module is",

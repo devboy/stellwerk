@@ -1,0 +1,250 @@
+{
+  "id": "tesseract-modular/tex-mix-master-section",
+  "manufacturer": "Tesseract Modular",
+  "model": "Tex Mix Master Section",
+  "aliases": ["Texmix Master Section", "Tex Mix - Master Section", "TexMix Master"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "The core of the expandable Tex Mix mixer: it sums the master, cue and two send buses of the channel modules and powers them. It adds two stereo aux returns, master and monitor outputs and a headphone output with its own level.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 32,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tesseractmodular.com/eurorack-modules/tex-mix-master-section",
+    "label": "Maker page, power: 32 mA +12V, 32 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "returnAL",
+      "label": "RETURN A 1",
+      "xMm": 24.7,
+      "yMm": 21.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "returnAR",
+      "label": "RETURN A 2",
+      "xMm": 34.8,
+      "yMm": 21.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "returnBL",
+      "label": "RETURN B 1",
+      "xMm": 24.7,
+      "yMm": 39.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "returnBR",
+      "label": "RETURN B 2",
+      "xMm": 34.8,
+      "yMm": 39.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "sendA",
+      "label": "SEND A",
+      "xMm": 24.7,
+      "yMm": 57.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "sendB",
+      "label": "SEND B",
+      "xMm": 34.8,
+      "yMm": 57.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "masterL",
+      "label": "MASTER 1",
+      "xMm": 24.7,
+      "yMm": 75.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "masterR",
+      "label": "MASTER 2",
+      "xMm": 34.8,
+      "yMm": 75.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "monitorL",
+      "label": "MONITOR 1",
+      "xMm": 24.7,
+      "yMm": 93.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "monitorR",
+      "label": "MONITOR 2",
+      "xMm": 34.8,
+      "yMm": 93.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#d8c47c",
+      "sleeveColor": "#c4c6c9"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "xMm": 30,
+      "yMm": 111.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "returnALevel",
+      "label": "RETURN A",
+      "kind": "knob",
+      "xMm": 9.1,
+      "yMm": 18.8,
+      "default": 0,
+      "diameterMm": 13.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "scalloped",
+      "flutes": 10
+    },
+    {
+      "id": "returnBLevel",
+      "label": "RETURN B",
+      "kind": "knob",
+      "xMm": 9.1,
+      "yMm": 41,
+      "default": 0,
+      "diameterMm": 13.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "scalloped",
+      "flutes": 10
+    },
+    {
+      "id": "masterLevel",
+      "label": "MASTER",
+      "kind": "knob",
+      "xMm": 9.1,
+      "yMm": 62.6,
+      "default": 0,
+      "diameterMm": 13.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "scalloped",
+      "flutes": 10
+    },
+    {
+      "id": "cueMaster",
+      "label": "CUE/MSTR",
+      "kind": "knob",
+      "xMm": 9.1,
+      "yMm": 83.8,
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "scalloped",
+      "flutes": 10
+    },
+    {
+      "id": "phonesLevel",
+      "label": "PHONES",
+      "kind": "knob",
+      "xMm": 9.1,
+      "yMm": 106,
+      "default": 0,
+      "diameterMm": 13.4,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "mark": "line",
+      "markColor": "#f2f1ee",
+      "grip": "scalloped",
+      "flutes": 10
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tesseractmodular.com/eurorack-modules/tex-mix-master-section",
+      "label": "Maker product page: 8 HP, power, functions; front photo for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
