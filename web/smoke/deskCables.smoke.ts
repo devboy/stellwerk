@@ -145,7 +145,12 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
       page,
       async () => {
         const now = await report(page);
-        seen = `at rest ${now.atRest}, cable in hand ${now.holding}`;
+        seen = `at rest ${now.atRest}, ${await page.evaluate(() => {
+          const { hand, selection, part, sheet, menuCableId } = (
+            window as unknown as { __stellwerkTest: { studio(): Record<string, unknown> } }
+          ).__stellwerkTest.studio();
+          return JSON.stringify({ hand, selection, part, sheet, menuCableId });
+        })}, cable menus ${await page.getByTestId('cable-menu').count()}`;
         return (off = apart((await jackNow(thing, port))!.world, resting.world)) < 1;
       },
       () =>
