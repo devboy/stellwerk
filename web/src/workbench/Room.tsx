@@ -31,7 +31,6 @@ import './workbench.css';
 import { LookCard } from './LookCard';
 import { Welcome } from '../welcome/Welcome';
 import { useWelcomePending } from '../welcome/useWelcome';
-import { useNewRackInSight } from '../welcome/inSight';
 import { rackSummary, spokenState } from './spoken';
 import { useFirstSteps } from './useFirstSteps';
 
@@ -86,7 +85,6 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       .flatMap(feature => feature.actions)
       .find(action => action.id === id)
       ?.run();
-  const newRackInSight = useNewRackInSight();
   useTestHook(workbench, scene, actions, busy);
 
   const focused = focusOf(workbench),
@@ -185,15 +183,6 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             <ProjectBar
               workbench={workbench}
               desk={view.desk.bar}
-              onNewRack={
-                newRackInSight && !visit
-                  ? () => {
-                      // It stands beside the +, so what it makes comes to the desk, also beside a rack alone.
-                      view.desk.choice.askForRack();
-                      run('planning.new');
-                    }
-                  : undefined
-              }
               title={features.find(({ title }) => title)?.title}
               state={state}
               actions={offered([...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files])}

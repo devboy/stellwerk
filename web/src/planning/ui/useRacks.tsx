@@ -1,5 +1,5 @@
 import { messageOf } from '../../loading/parts.ts';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Case } from '../../generated/contracts';
 import { shapeOf } from '../../model/caseChange';
 import type { MenuEntry } from '../../design';
@@ -13,6 +13,7 @@ import { useVersionProject } from '../store/useVersionProject';
 import type { Planner } from '../usePlanner';
 import { DeleteQuestion } from './DeleteQuestion';
 import { NewRackSheet } from './NewRackSheet';
+import { startRack } from './startRack';
 import { cablesInto } from '../../model/desk/around';
 import { keptDesks } from '../store/planningClient';
 import { RacksSheet } from './RacksSheet';
@@ -82,6 +83,8 @@ export function useRacks(
     if (!choosingCase) setComing(null);
     else if (coming && previews) workbench.camera({ to: 'rack' });
   }, [choosingCase, coming && shapeOf(coming)]);
+  const latest = useRef(planner);
+  latest.current = planner;
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
 
   const { open, families, workspace } = planner,
@@ -127,6 +130,12 @@ export function useRacks(
       .sort((a, b) => lately(a.id) - lately(b.id))
       .slice(0, OTHERS_NAMED)
       .map(({ id }) => id);
+  /** The one way to a desk of its own, from the menu and from the welcome. */
+  const startNewDesk = () => {
+    workbench.putNextRackOnDesk(false);
+    openSheet(NEW_RACK);
+  };
+
   const actions: Action[] = [
     {
       id: 'planning.racks',
@@ -136,6 +145,13 @@ export function useRacks(
       group: 'Plan',
       keys: ['b'],
       run: () => showScreen(),
+    },
+    {
+      id: 'planning.new-desk',
+      title: 'New desk…',
+      words: 'studio start fresh empty rack',
+      group: 'Plan',
+      run: startNewDesk,
     },
     {
       id: 'planning.new',
@@ -263,16 +279,24 @@ export function useRacks(
       <NewRackSheet
         open={workbench.project.case}
         rack={open.name}
-        proposal={freeAmong('New rack', versions(workspace))}
+        propose={wanted => freeAmong(wanted, versions(workspace))}
         forDesk={workbench.rackForDesk}
         onLook={setComing}
         onStart={(name, inCase) =>
-          planner.newRack(name, inCase).then(done => {
+          startRack(
+            workbench,
+            () => latest.current!,
+            () => planner.newRack(name, inCase),
+          ).then(done => {
             if (done) openSheet(null);
           })
         }
         onImport={onImport}
-        onClose={() => openSheet(null)}
+        onClose={() => {
+          // Given up: what is asked for later is not meant for that desk any more.
+          workbench.putNextRackOnDesk(false);
+          openSheet(null);
+        }}
       />
     ) : null,
     question: doomed ? (

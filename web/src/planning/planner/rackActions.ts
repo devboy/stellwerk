@@ -83,18 +83,28 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
-    newRack: (name, inCase) =>
-      attempt(async () => {
+    newRack: async (name, inCase) => {
+      let made: string | null = null;
+      await attempt(async () => {
         await settle(openId);
         const id = await store.empty(openId, name, inCase);
-        return show({ id });
-      }),
-    importRack: (name, inCase, csv, choices) =>
-      attempt(async () => {
+        if (!(await show({ id }))) return false;
+        made = id;
+        return true;
+      });
+      return made;
+    },
+    importRack: async (name, inCase, csv, choices) => {
+      let made: string | null = null;
+      await attempt(async () => {
         await settle(openId);
         const id = await store.imported(openId, name, inCase, csv, choices);
-        return show({ id });
-      }),
+        if (!(await show({ id }))) return false;
+        made = id;
+        return true;
+      });
+      return made;
+    },
     addFile: async file => {
       let made: RackVersion | null = null;
       await attempt(async () => {
