@@ -78,6 +78,40 @@ function seenMiddle(points: readonly THREE.Vector3[], right: THREE.Vector3, up: 
   return center;
 }
 
+/**
+ * The pose that looks at a box or at points from a direction, in a picture of this shape, backed off until all of it
+ * fits in the free part.
+ */
+export function framePoints(
+  bounds: THREE.Box3 | readonly THREE.Vector3[],
+  { yaw, pitch, margin }: { yaw: number; pitch: number; margin: number },
+  aspect: number,
+  free: FreeArea = { width: 1, height: 1 },
+): CameraPose {
+  const { toward, right, up } = pictureAxes({ yaw, pitch });
+  const points = bounds instanceof THREE.Box3 ? boxCorners(bounds) : bounds,
+    center = seenMiddle(points, right, up);
+  const tanVertical = Math.tan(THREE.MathUtils.degToRad(RACK_FOV / 2)),
+    tanHorizontal = tanVertical * Math.max(aspect, 0.1);
+  const corners: { across: number; along: number; depth: number }[] = [];
+  for (const point of points) {
+    const corner = point.clone().sub(center);
+    corners.push({ across: corner.dot(right), along: corner.dot(up), depth: corner.dot(toward) });
+  }
+  const required = Math.max(
+    ...corners.map(
+      ({ across, along, depth }) =>
+        depth +
+        Math.max(Math.abs(across) / (tanHorizontal * free.width), Math.abs(along) / (tanVertical * free.height)),
+    ),
+  );
+  const distance = Math.max(DISTANCE.min, required * margin);
+  center
+    .addScaledVector(right, sidestep(corners, distance, tanHorizontal, free.aside ?? 0))
+    .addScaledVector(up, -(free.raise ?? 0) * 2 * tanVertical * distance);
+  return { target: center, yaw, pitch, distance, fov: RACK_FOV };
+}
+
 export function createCameraRig(onChange: () => void): CameraRig {
   const camera = new THREE.PerspectiveCamera(RACK_FOV, 1, 20, 14000);
   let current: CameraPose = { target: new THREE.Vector3(), yaw: 0.34, pitch: 0.28, distance: 1220, fov: RACK_FOV };
@@ -125,30 +159,7 @@ export function createCameraRig(onChange: () => void): CameraRig {
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
     },
-    framing(bounds, { yaw, pitch, margin }, free: FreeArea = { width: 1, height: 1 }) {
-      const { toward, right, up } = pictureAxes({ yaw, pitch });
-      const points = bounds instanceof THREE.Box3 ? boxCorners(bounds) : bounds,
-        center = seenMiddle(points, right, up);
-      const tanVertical = Math.tan(THREE.MathUtils.degToRad(RACK_FOV / 2)),
-        tanHorizontal = tanVertical * Math.max(camera.aspect, 0.1);
-      const corners: { across: number; along: number; depth: number }[] = [];
-      for (const point of points) {
-        const corner = point.clone().sub(center);
-        corners.push({ across: corner.dot(right), along: corner.dot(up), depth: corner.dot(toward) });
-      }
-      const required = Math.max(
-        ...corners.map(
-          ({ across, along, depth }) =>
-            depth +
-            Math.max(Math.abs(across) / (tanHorizontal * free.width), Math.abs(along) / (tanVertical * free.height)),
-        ),
-      );
-      const distance = Math.max(DISTANCE.min, required * margin);
-      center
-        .addScaledVector(right, sidestep(corners, distance, tanHorizontal, free.aside ?? 0))
-        .addScaledVector(up, -(free.raise ?? 0) * 2 * tanVertical * distance);
-      return { target: center, yaw, pitch, distance, fov: RACK_FOV };
-    },
+    framing: (bounds, view, free) => framePoints(bounds, view, camera.aspect, free),
     makeRoom(pose, from, to, shape) {
       const { toward, right, up } = pictureAxes(pose);
       const tanVertical = Math.tan(THREE.MathUtils.degToRad(pose.fov / 2)),

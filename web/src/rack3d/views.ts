@@ -21,7 +21,10 @@ export type Framing =
   | { kind: 'jacks'; jacks: readonly Endpoint[] }
   | { kind: 'found' };
 
-/** The rack with the cable holder beside it and the modules on the desk: where everything begins, and where the camera comes home to. */
+/**
+ * The rack with the cable holder beside it, the modules on the desk and what stands next to it: where everything begins,
+ * and where the camera comes home to.
+ */
 export const HOME_VIEW = { yaw: 0.2, pitch: 0.26, margin: 1.04 };
 /** The whole desk is looked down on, so that what stands further back is seen too. */
 export const DESK_VIEW = { yaw: 0.12, pitch: 0.55, margin: 1.06 };
