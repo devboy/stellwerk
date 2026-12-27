@@ -48,8 +48,8 @@ function holderRoom(standing: readonly Standing[]): Outline[] {
 const VIEW_MM = 80;
 
 /**
- * The strip before each rack and device, up to the front of the desk. One sits there, so nothing of the studio stands
- * in it.
+ * The strip before each rack and device, up to the front of the desk. One sits there, so no place that is chosen for a
+ * thing of the studio is in it; what the user puts there by hand stays.
  */
 const fronts = (standing: readonly Standing[], desk: Rect): Outline[] =>
   standing.map(item => {
@@ -57,21 +57,16 @@ const fronts = (standing: readonly Standing[], desk: Rect): Outline[] =>
     return cornersOf({ minX: minX - VIEW_MM, maxX: maxX + VIEW_MM, minZ: maxZ, maxZ: desk.maxZ });
   });
 
-/** The thing it would hide from whoever sits at the desk, or undefined. */
-export function hides(wanted: Standing, standing: readonly Standing[]): Standing | undefined {
-  const things = standing.filter(item => !('studio' in item));
-  if (!things.length) return undefined;
-  const own = outlinesOf(wanted)[0]!,
-    strips = fronts(things, deskUnder(things.flatMap(outlinesOf)));
-  return things.find((_, at) => !fits(own, strips[at]!, 0));
-}
-
 /** What each of them keeps from the edges of the desk. */
 const EDGE_MM = 20;
 
+/** Whether all of it is on the desk that racks and gear make. */
+export const onDesk = (item: Standing, standing: readonly Standing[]) =>
+  within(outlinesOf(item)[0]!, deskUnder(standing.flatMap(outlinesOf)));
+
 /**
- * Every one that is on, wholly on the desk: where the desk says or at its starting place, and on the nearest free place
- * where the desk has moved from under that or something lies there. The desk fits itself to racks and gear alone.
+ * Every one that is on, wholly on the desk: where the desk says, else at its starting place, and on the nearest free
+ * place where the desk has moved from under that or something lies there. The desk fits itself to racks and gear alone.
  */
 export function studioStanding(standing: readonly Standing[], kept: readonly StudioThing[]): StudioStanding[] {
   if (!standing.length) return [];
@@ -82,7 +77,8 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, middleOf(desk).x, set) };
   const surface = insetBy(desk, EDGE_MM),
-    taken = [...outlines, ...holderRoom(standing), ...fronts(standing, desk)],
+    taken = [...outlines, ...holderRoom(standing)],
+    views = fronts(standing, desk),
     studio: StudioStanding[] = [];
   for (const kind of STUDIO_KINDS) {
     const at = where[kind],
@@ -93,8 +89,12 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
       wanted: Place = { x: snapped(at.x), z: snapped(at.z), ...(turn !== undefined && { turn }) },
       size = { width, depth };
     const own = outlineAt(size, wanted),
-      stays = at.onDesk && within(own, surface) && taken.every(other => fits(own, other, 0)),
-      place = stays ? wanted : nearestFree(size, wanted, surface, taken);
+      clear = (others: readonly Outline[]) => others.every(other => fits(own, other, 0)),
+      // What the desk says is a place; one that is chosen here keeps the view and the edge as well.
+      stays = mine?.place
+        ? within(own, desk) && clear(taken)
+        : at.onDesk && within(own, surface) && clear([...taken, ...views]),
+      place = stays ? wanted : nearestFree(size, wanted, surface, [...taken, ...views]);
     // Only a desk with no room left on it keeps one off.
     if (!place) continue;
     taken.push(outlineAt(size, place));
@@ -160,14 +160,18 @@ function nearestFree(size: Size, wanted: Place, surface: Rect, taken: readonly O
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[]): DeskOp[] {
   const own = after.flatMap(outlinesOf),
     desk = deskUnder(own),
-    things = [...own, ...holderRoom(after), ...fronts(after, desk)],
-    surface = insetBy(desk, EDGE_MM),
+    things = [...own, ...holderRoom(after)],
+    views = fronts(after, desk),
     now = [...studio];
   return studio.flatMap((item, index) => {
     // Something is put on it, or the desk has moved away from under it.
-    const covered = outlinesOf(item).some(own => !within(own, surface) || things.some(other => !fits(own, other, 0)));
+    const covered = outlinesOf(item).some(
+      own => !within(own, desk) || [...things, ...(item.placed ? [] : views)].some(other => !fits(own, other, 0)),
+    );
     const others = now.filter((_, at) => at !== index).flatMap(outlinesOf),
-      aside = covered ? nearestFree(item.size, item.place, surface, [...things, ...others]) : null;
+      aside = covered
+        ? nearestFree(item.size, item.place, insetBy(desk, EDGE_MM), [...things, ...views, ...others])
+        : null;
     if (aside) now[index] = { ...item, place: aside };
     return item.placed && !item.moved && !aside
       ? []
