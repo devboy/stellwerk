@@ -13,7 +13,6 @@ export type Choices = Record<string, Choice>;
 export type Picked = { name: string; inCase: Case; choices: Choices };
 
 type Props = {
-  /** The case of the open rack. */ open: Case;
   /** Null until a file is chosen. */ sheet: Sheet | null;
   fileName: string | null;
   proposal: string;
@@ -85,7 +84,6 @@ function suited({ formats, widestHp }: Sheet): number {
 const UNFOLDED = 8;
 
 function Review({
-  open,
   sheet,
   proposal,
   onLook,
@@ -106,7 +104,7 @@ function Review({
   }, []);
   const entry = CASES[chosen]!,
     size = sizes[chosen]!,
-    inCase = useMemo(() => caseFor(open, entry, size, sheet.formats), [open, entry, size, sheet]),
+    inCase = useMemo(() => caseFor(entry, size, sheet.formats), [entry, size, sheet]),
     shallow = sheet.formats.some(row => row.format);
   useEffect(() => onLook(inCase, choices), [inCase, choices]);
   useEffect(() => onName(name), [name]);

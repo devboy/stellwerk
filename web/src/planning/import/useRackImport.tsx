@@ -14,7 +14,6 @@ export const RACK_IMPORT = 'planning.import';
 type Chosen = {
   file: File;
   text: string;
-  /** The case of the rack that was open before any of this was shown. */ open: Case;
   sheet: Sheet | null;
   problem: string;
 };
@@ -30,9 +29,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   const [typed, setTyped] = useState('');
   const choose = async (brought: File) => {
     const file = await asUtf8Sheet(brought);
-    // While a rack to come is shown, the workbench holds that one.
-    const open = isOpen && chosen ? chosen.open : workbench.project.case;
-    const next = { file, open, text: '', sheet: null, problem: '' };
+    const next = { file, text: '', sheet: null, problem: '' };
     setChosen(next);
     setWanted(null);
     setPreview(null);
@@ -95,7 +92,6 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     choose,
     sheet: workbench.sheet === RACK_IMPORT && (
       <ImportRackSheet
-        open={chosen?.open ?? workbench.project.case}
         fileName={chosen?.file.name ?? null}
         sheet={chosen?.sheet ?? null}
         problem={chosen?.problem ?? ''}

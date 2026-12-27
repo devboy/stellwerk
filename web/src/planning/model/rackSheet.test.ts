@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Item } from '../../generated/contracts';
-import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from '../../model/libraryCases.ts';
+import { CASES, DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from '../../model/libraryCases.ts';
 import { caseFor, onDesk, proposedSize } from './rackSheet.ts';
 
 test('the case offered holds the widest row and every row, and what it cannot hold is counted', () => {
@@ -22,7 +22,7 @@ test('the case offered holds the widest row and every row, and what it cannot ho
     [LAKE_CASE, 6, 3],
   ] as const) {
     const size = proposedSize(entry, sheet),
-      into = caseFor(LAKE_BUILT, entry, size, formats);
+      into = caseFor(entry, size, formats);
     assert.equal(size.hp, 104);
     assert.equal(into.rows.length, rows);
     assert.equal(onDesk(sheet, into), desk);
@@ -31,7 +31,7 @@ test('the case offered holds the widest row and every row, and what it cannot ho
 
 test('an odd number of rows leaves the last row of a folding case empty, as both halves are alike', () => {
   const formats = [{}, {}, {}];
-  const into = caseFor(LAKE_BUILT, FOLD_CASE, proposedSize(FOLD_CASE, { formats, widestHp: 90 }), formats);
+  const into = caseFor(FOLD_CASE, proposedSize(FOLD_CASE, { formats, widestHp: 90 }), formats);
   assert.deepEqual(
     into.rows.map(({ label, capacityHp }) => [label, capacityHp]),
     [
@@ -45,10 +45,21 @@ test('an odd number of rows leaves the last row of a folding case empty, as both
 
 test('a file with a 1U row is offered a case with that row, where the file has it', () => {
   const formats = [{}, { format: '1u-pulplogic' as const }, {}];
-  const into = caseFor(LAKE_BUILT, DOEPFER_CASE, proposedSize(DOEPFER_CASE, { formats, widestHp: 84 }), formats);
+  const into = caseFor(DOEPFER_CASE, proposedSize(DOEPFER_CASE, { formats, widestHp: 84 }), formats);
   assert.deepEqual(
     into.rows.map(({ format }) => format),
     [undefined, '1u-pulplogic', undefined],
   );
   assert.equal(into.name, 'Own case');
+});
+
+test('a new case has nothing but what its kind says', () => {
+  for (const entry of CASES) {
+    const into = caseFor(entry, entry.usual, []);
+    assert.equal(into.name, entry.name);
+    assert.deepEqual(into.placements, []);
+    assert.equal(into.otherLimits, undefined);
+    // Only the maker of a kind has something to note about it.
+    assert.deepEqual(into.sourceNotes, entry === LAKE_CASE ? LAKE_BUILT.sourceNotes : []);
+  }
 });

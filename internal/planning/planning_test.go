@@ -646,7 +646,11 @@ func TestAPIServesVersionsLikeTheRack(t *testing.T) {
 
 func TestNewRackIsEmptyWithTheSameLibraryAndCase(t *testing.T) {
 	s := newFolder(t).start(t)
-	source, _, _, _ := s.Rack().Snapshot()
+	source, _, saved, _ := s.Rack().Snapshot()
+	source.Case.SourceNotes = []string{"Bought second hand"}
+	if _, _, err := s.Rack().SaveIfMatch(source, saved); err != nil {
+		t.Fatal(err)
+	}
 	_, revision, err := s.Snapshot()
 	if err != nil {
 		t.Fatal(err)
@@ -666,6 +670,9 @@ func TestNewRackIsEmptyWithTheSameLibraryAndCase(t *testing.T) {
 	}
 	if len(got.Instances) != 0 || len(got.Case.Placements) != 0 || len(got.Patch.Connections) != 0 || added.FromID != "" {
 		t.Fatalf("not empty: %+v", got)
+	}
+	if got.Name != "New" || len(got.Case.SourceNotes) != 0 {
+		t.Errorf("something of the other rack came along: %q, %q", got.Name, got.Case.SourceNotes)
 	}
 	if !reflect.DeepEqual(got.Definitions, source.Definitions) || !reflect.DeepEqual(got.Case.Rows, source.Case.Rows) {
 		t.Fatal("library or case differ")
