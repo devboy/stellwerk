@@ -30,13 +30,16 @@ const linkedDesk = "linked"
 
 // IsDesk reports whether a code is that of a desk.
 func IsDesk(code string) bool {
-	return slices.ContainsFunc([]int{deskFormat, taggedFormat}, func(format int) bool {
+	return slices.ContainsFunc([]int{deskFormat, taggedFormat, holderFormat}, func(format int) bool {
 		return strings.HasPrefix(code, fmt.Sprintf("%d.", format))
 	})
 }
 
 // tableFormat is the oldest format that can say all of a desk.
 func tableFormat(d desk.Desk) int {
+	if d.Holder != nil {
+		return holderFormat
+	}
 	if len(d.Tags) > 0 {
 		return taggedFormat
 	}
