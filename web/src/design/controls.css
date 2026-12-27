@@ -92,3 +92,4 @@ button.k-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5
 .k-radios--cards input:checked + .k-card { border-color: var(--light); background: var(--lit-more); }
 .k-radios--cards input:checked + .k-card::after { content: '✓'; position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; background: var(--light); color: var(--ink); font-weight: 700; }
 .k-radios--cards input:focus-visible + .k-card { outline: 2px solid var(--light); outline-offset: 3px; }
+.k-radios--cards .k-card i:not([aria-hidden]) { display: grid; place-items: center; font-size: var(--text-s); font-style: normal; color: var(--light-2); }

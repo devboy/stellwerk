@@ -1,3 +1,4 @@
+import { askForReload, loadPart } from '../release/parts';
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '../design';
 import { useFolding } from '../spatial/flat/useFolding';
@@ -63,11 +64,13 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     [opening, setOpening] = useState(visible);
   useEffect(() => {
     if (!wanted) return;
-    // Not React.lazy: that holds back what it loaded for 300 ms. A failure means the server has moved on to another build.
+    // Not React.lazy: that holds back what it loaded for 300 ms.
     let current = true;
-    Promise.all([import('./Rack3D'), warmGraphics()])
-      .then(([{ Rack3D }]) => {
-        if (current) setView(() => Rack3D);
+    Promise.all([loadPart(() => import('./Rack3D')), warmGraphics()])
+      .then(([part]) => {
+        if (!current) return;
+        if (part) setView(() => part.Rack3D);
+        else setProblem('outdated');
       })
       .catch(error => {
         console.error(error);
@@ -157,7 +160,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           title="New version available"
           text="Reload the page to use the 3D view."
           action="Reload"
-          onAction={() => window.location.reload()}
+          onAction={askForReload}
         />
       )}
       {visible && problem === 'failed' && (
