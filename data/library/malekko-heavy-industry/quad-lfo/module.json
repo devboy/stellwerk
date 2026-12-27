@@ -1,0 +1,360 @@
+{
+  "id": "malekko-heavy-industry/quad-lfo",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Quad LFO",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Four low-frequency oscillators with morphing shape, three kinds of distortion and a sixteen-step recorder for slider moves. Each can be restarted by a gate, run once like an envelope or follow the first one for phase-shifted modulation.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/2020/https://malekkoheavyindustry.com/product/quad-lfo/",
+    "label": "Maker product page (web archive): +12V 100mA, -12V 30mA; the manual v1.0.1 gives 85mA and 17mA."
+  },
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 6.8,
+      "yMm": 17.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 18.5,
+      "yMm": 17.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 30.4,
+      "yMm": 17.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 42.25,
+      "yMm": 17.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 54.1,
+      "yMm": 17.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 6.8,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "gate1",
+      "label": "Gate In 1",
+      "xMm": 18.5,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate In 2",
+      "xMm": 30.4,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate In 3",
+      "xMm": 42.25,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate In 4",
+      "xMm": 54.1,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "voltage": "0 to 5 V"
+    }
+  ],
+  "controls": [
+    {
+      "id": "direction",
+      "label": "FOR/REV/PEN/RAN",
+      "xMm": 6.85,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RAN",
+        "PEN",
+        "REV",
+        "FOR"
+      ],
+      "default": "FOR",
+      "diameterMm": 4,
+      "travelMm": 13.6,
+      "capWidthMm": 4,
+      "capLengthMm": 5,
+      "color": "#151517"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 33.7,
+      "yMm": 44.6,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5.4,
+      "color": "#1b1b1e",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "phase",
+      "label": "PHASE",
+      "xMm": 33.7,
+      "yMm": 54.8,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5.4,
+      "color": "#1b1b1e",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 33.7,
+      "yMm": 65,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5.4,
+      "color": "#1b1b1e",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "distort",
+      "label": "DISTORT",
+      "xMm": 33.7,
+      "yMm": 75.2,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5.4,
+      "color": "#1b1b1e",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 33.7,
+      "yMm": 85.4,
+      "kind": "fader",
+      "default": 0,
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "travelMm": 27.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5.4,
+      "color": "#1b1b1e",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 6.85,
+      "yMm": 98.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "follow",
+      "label": "FOLLOW",
+      "xMm": 18.6,
+      "yMm": 98.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 30.3,
+      "yMm": 98.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "speed",
+      "label": "F/S/T",
+      "xMm": 48.1,
+      "yMm": 97.9,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "F",
+        "S",
+        "T"
+      ],
+      "default": "F",
+      "diameterMm": 3,
+      "travelMm": 8,
+      "capWidthMm": 3,
+      "capLengthMm": 3,
+      "color": "#151517"
+    },
+    {
+      "id": "record",
+      "label": "RECORD",
+      "xMm": 6.85,
+      "yMm": 112.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "lfo1",
+      "label": "1",
+      "xMm": 18.5,
+      "yMm": 112.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "lfo2",
+      "label": "2",
+      "xMm": 30.4,
+      "yMm": 112.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "lfo3",
+      "label": "3",
+      "xMm": 42.25,
+      "yMm": 112.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    },
+    {
+      "id": "lfo4",
+      "label": "4",
+      "xMm": 54.1,
+      "yMm": 112.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#e4e6ea",
+      "bezel": "#bfc1c4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/2020/https://malekkoheavyindustry.com/product/quad-lfo/",
+      "label": "Malekko product page (web archive): 12 HP, power, functions, picture of the silver panel"
+    },
+    {
+      "url": "https://web.archive.org/web/2020/https://malekkoheavyindustry.com/content/uploads/2019/05/Malekko-Quad-LFO-Manual-v1.0.1.pdf",
+      "label": "Malekko manual v1.0.1 (web archive): depth 26 mm, jacks, controls, voltages"
+    },
+    {
+      "url": "https://schneidersladen.de/en/malekko-heavy-industry-quad-lfo",
+      "label": "Dealer photo of the black panel, which placed the parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

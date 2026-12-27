@@ -1087,6 +1087,9 @@
 		"3a6e6a86f42feec7",
 		"de2f40776b45e59a"
 	],
+	"doepfer/a-124-2se": [
+		"ce678f381e2d181d"
+	],
 	"doepfer/a-130-1": [
 		"255e455a76b0b76a",
 		"bb0afedaec8907ee"
@@ -2585,6 +2588,9 @@
 		"0c79b94b5c01ff6d",
 		"16bae434703722a7"
 	],
+	"malekko-heavy-industry/quad-lfo": [
+		"a1450f464a0e17c3"
+	],
 	"malekko-heavy-industry/richter-dual-borg": [
 		"0b47bf902ceca2b7",
 		"7413f7dabb2c80d0"
@@ -2990,6 +2996,7 @@
 	],
 	"noise-engineering/desmodus-versio": [
 		"31a73baf2ebabf22",
+		"38a0f129c46c89e3",
 		"560fc3a12b53f5df",
 		"760c5967fa6e41c7"
 	],
@@ -3000,6 +3007,9 @@
 	"noise-engineering/imitor-versio": [
 		"0aa024eef88d3839",
 		"142acf7e3fbbfcab"
+	],
+	"noise-engineering/kith-ruina": [
+		"d1c3e0e8899828e4"
 	],
 	"noise-engineering/lapsus-os": [
 		"245451c45ba0afd9",
@@ -3027,6 +3037,9 @@
 		"5f389d6bd9db2e14",
 		"8d13c8290bdbefdc",
 		"a03c579005318f90"
+	],
+	"noise-engineering/polydactyl-versio": [
+		"bce20d2aeb5d77ae"
 	],
 	"noise-engineering/ruina-versio": [
 		"36c6869848d8316c",
