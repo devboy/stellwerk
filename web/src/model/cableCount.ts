@@ -1,6 +1,6 @@
 /**
- * The cables of a patch as they are counted and said: those of the rack at hand, and those of the desk, which have no
- * tags. Every total of cables is said here, so that it names what it counts.
+ * The cables of a patch as they are counted and said: those of the rack at hand, and those of the desk. Every
+ * total of cables is said here, so that it names what it counts.
  */
 import type { Project } from '../generated/contracts.ts';
 import { counted } from './counted.ts';

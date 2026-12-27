@@ -248,6 +248,7 @@ export interface Workbench {
   /** Brings these cables forward while something in a layer points at them. Null ends it. */
   showCables(ids: ReadonlySet<string> | null): void;
   cablesShown: CablesShown;
+  /** The tags of all cables one can tag: those of the rack at hand and those between things on the desk. */
   tags: Tagging;
   tagFilter: TagFilter;
   /** Puts these modules and jacks into the light. Null ends it, and so does closing the sheet. */

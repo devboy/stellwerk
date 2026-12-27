@@ -102,7 +102,7 @@ const patching: Film = {
   mood: 'studio',
   plan({ scene, project }, { aspect, seconds, among, of }) {
     const whole = wholeOf(scene, project, of),
-      between = whole.wide && !among ? (scene.table()?.cables.map(({ id }) => id) ?? []) : [];
+      between = whole.wide ? (scene.table()?.cables.map(({ id }) => id) ?? []) : [];
     const byTag = new Set(project.patch.paths.flatMap(({ connectionIds }) => connectionIds)),
       puppets = scene.cables();
     const order = [...new Set([...byTag, ...project.patch.connections.map(({ id }) => id), ...between])].filter(
@@ -188,7 +188,7 @@ const signal: Film = {
   plan({ scene, project, props }, { aspect, seconds, among, of }) {
     const puppets = scene.cables(),
       whole = wholeOf(scene, project, of),
-      overDesk = whole.wide && !among ? deskRoute(scene, SIGNAL.stations) : [],
+      overDesk = whole.wide ? deskRoute(scene, among, SIGNAL.stations) : [],
       path = overDesk.length ? overDesk : rackRoute(scene, project, among, SIGNAL.stations);
     if (!path.length) return null;
     const travel = seconds - SIGNAL.before - SIGNAL.after - SIGNAL.through * (path.length - 1);

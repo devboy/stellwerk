@@ -35,6 +35,7 @@ export function useEditing(
         commit: store.commit,
         changeDesk: store.changeDesk,
         changeBoth: store.changeBoth,
+        changeTags: store.changeTags,
         changeTogether: store.changeTogether,
         upcoming: store.upcoming,
         undo: store.undo,
@@ -46,6 +47,7 @@ export function useEditing(
         store.commit,
         store.changeDesk,
         store.changeBoth,
+        store.changeTags,
         store.changeTogether,
         store.upcoming,
         store.undo,
@@ -81,7 +83,7 @@ export function useEditing(
 
   type Operations = Pick<
     typeof store,
-    'commit' | 'changeDesk' | 'changeBoth' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
   >;
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
@@ -138,6 +140,9 @@ export function useEditing(
     canChange,
     change,
     changeDesk,
+    /** A change of tags reaches the cables of the rack and those of its desk alike. */
+    changeTags: (edit: (tagged: Project) => Project, title?: string) =>
+      changeDesk(operations => operations.changeTags(edit, title)),
     refuse,
     /** Set while the modules of the rack at hand have to stay where they are; it says why. */
     refuseLocked: locked?.rack === here ? refuseLocked : null,

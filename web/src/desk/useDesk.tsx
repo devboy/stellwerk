@@ -85,7 +85,8 @@ export function useDesk(options: Options) {
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
   const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
-  const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
+  const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]),
+    tags = useMemo(() => desk?.tags ?? [], [desk?.tags]);
   const studio = useMemo(() => studioStanding(standing, desk?.studio ?? []), [standing, desk?.studio]);
   /** What can be taken in hand. */
   const handled = useMemo(() => [...standing, ...studio], [standing, studio]);
@@ -98,6 +99,7 @@ export function useDesk(options: Options) {
     project,
     parts,
     cables,
+    tags,
     atHand,
     change,
     changeBoth: (work: (current: Project) => Project, ops, title) =>
@@ -116,9 +118,7 @@ export function useDesk(options: Options) {
   /** The device the pointer has come to with a cable. */
   const [pointed, setPointed] = useState<string | null>(null),
     [hovered, setHovered] = useState<string | null>(null);
-  /** The desk cable whose note is being written. */
-  const [noting, setNoting] = useState<string | null>(null),
-    framedRack = useRef(false);
+  const framedRack = useRef(false);
   /** There is a desk to show: something stands or is plugged beside the rack. */
   const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
@@ -260,11 +260,12 @@ export function useDesk(options: Options) {
             thing: atHand,
             things: parts.things,
             cables,
+            tags,
             parts,
             nameOf: id => (id === SPEAKERS ? 'Speakers' : standing.find(item => item.thing.id === id)?.name),
           }
         : null,
-    [!project, atHand, cables, parts, standing],
+    [!project, atHand, cables, tags, parts, standing],
   );
   /** What of the studio is moved shows where it is aimed. */
   const furnished = useMemo(() => {
@@ -281,9 +282,11 @@ export function useDesk(options: Options) {
           things: views,
           atHand,
           cables: lines,
+          tags,
           studio: furnished,
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
-          selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
+          // One that has left the desk for a rack is chosen no more.
+          selectedCable: chosenCable?.id ?? null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
           pointedBack: pointed,
           closeUp,
@@ -376,7 +379,6 @@ export function useDesk(options: Options) {
         removeCable(id);
       },
       color: (id, color) => void changes.styleCable(id, { color }),
-      note: setNoting,
       turnControl: turning.nudge,
       forgetControl: turning.forget,
       frame() {
@@ -395,7 +397,6 @@ export function useDesk(options: Options) {
     focusedId,
     available: empty && !lookOnly && options.canChange,
     camera,
-    notify,
     changeTogether: step => changeDesk(operations => operations.changeTogether(step)),
   });
 
@@ -407,18 +408,23 @@ export function useDesk(options: Options) {
       ? name(cable.plugged)
       : null;
 
+  /** What is chosen shows what can be done with it. */
+  const hasMenu = shown && empty && !sheet;
   return {
     around,
     scene,
+    /** The chosen cable, while its menu is up. */
+    menuCableId: (hasMenu && chosenCable?.id) || null,
     /** The desk is still being looked for, or something on it is still being read. */
     coming: !store.deskSought || (!!desk && state.coming),
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
     plusNear,
     plus: quiet ? <DeskPlus onClick={openChoice} onNear={setPlusNear} /> : null,
-    menu:
-      !shown || !empty || sheet ? null : (
+    menu: (workbench: Workbench) =>
+      !hasMenu ? null : (
         <DeskMenus
+          workbench={workbench}
           cable={lines.find(({ id }) => id === chosenCable?.id)}
           thing={
             chosen?.on === 'thing' && chosenThing
@@ -426,8 +432,7 @@ export function useDesk(options: Options) {
               : undefined
           }
           name={name}
-          writing={!!noting && noting === chosenCable?.id}
-          onWriting={setNoting}
+          field={selected.menuField}
           onStyle={changes.styleCable}
           onUnplug={(item, side) => cable.pull(item, side)}
           onRemoveCable={removeCable}

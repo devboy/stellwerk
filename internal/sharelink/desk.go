@@ -29,7 +29,19 @@ type Table struct {
 const linkedDesk = "linked"
 
 // IsDesk reports whether a code is that of a desk.
-func IsDesk(code string) bool { return strings.HasPrefix(code, fmt.Sprintf("%d.", deskFormat)) }
+func IsDesk(code string) bool {
+	return slices.ContainsFunc([]int{deskFormat, taggedFormat}, func(format int) bool {
+		return strings.HasPrefix(code, fmt.Sprintf("%d.", format))
+	})
+}
+
+// tableFormat is the oldest format that can say all of a desk.
+func tableFormat(d desk.Desk) int {
+	if len(d.Tags) > 0 {
+		return taggedFormat
+	}
+	return deskFormat
+}
 
 // EncodeDesk writes a desk as the code of a link. racks are those it names, by these names. Gear goes by its name only:
 // whoever opens the link has it from the page.
@@ -45,6 +57,15 @@ func EncodeDesk(d desk.Desk, racks map[string]project.Project, published library
 			thing.Rack = names[thing.Rack]
 		}
 		out.Desk.Things = append(out.Desk.Things, thing)
+	}
+	tags := map[string]string{}
+	for i, tag := range d.Tags {
+		tags[tag.ID] = fmt.Sprintf("g%d", i+1)
+		tag.ID = tags[tag.ID]
+		if !notes {
+			tag.Annotation = ""
+		}
+		out.Desk.Tags = append(out.Desk.Tags, tag)
 	}
 	// The jacks of each rack that cables of the desk end in.
 	outside := map[string]map[string][]string{}
@@ -97,6 +118,10 @@ func EncodeDesk(d desk.Desk, racks map[string]project.Project, published library
 		if !notes {
 			cable.Annotation = ""
 		}
+		cable.Tags = slices.Clone(cable.Tags)
+		for at, tag := range cable.Tags {
+			cable.Tags[at] = tags[tag]
+		}
 		kept := true
 		for _, end := range []*desk.DeskEnd{&cable.From, &cable.To} {
 			if thing, ok := d.Thing(end.Thing); ok && thing.Rack != "" {
@@ -109,7 +134,7 @@ func EncodeDesk(d desk.Desk, racks map[string]project.Project, published library
 			out.Desk.Cables = append(out.Desk.Cables, cable)
 		}
 	}
-	code, err = seal(deskFormat, out)
+	code, err = seal(tableFormat(d), out)
 	if err != nil {
 		return "", nil, err
 	}
@@ -138,7 +163,7 @@ func unpackTable(code string) (table, error) {
 	if err != nil {
 		return out, err
 	}
-	if format != deskFormat {
+	if format < deskFormat {
 		return out, ErrBroken
 	}
 	if err := read(data, &out); err != nil {
