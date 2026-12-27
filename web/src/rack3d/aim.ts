@@ -43,7 +43,8 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
   const ring = cableInHand && seen(picker.ring(ray)),
     site = ring || (found?.exact || !(cableInHand && dragged) ? found : null);
   const front = Math.min(surface?.distance ?? Infinity, picker.blockerDistance(ray));
-  const loose = world.holder(ray, front);
+  // A jack that is wanted also goes before the cables that hang in the holder.
+  const loose = ring ? null : world.holder(ray, front);
   if (loose)
     return {
       target: { on: 'holder', color: loose.color },
