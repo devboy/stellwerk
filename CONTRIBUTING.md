@@ -78,7 +78,7 @@ A 1U module is entered like any other, and its panel height says which of the tw
 
 ## A release
 
-A push to `main` is checked by GitHub and published only if all of it is green. `make quick` is the check before a push of one's own. Where several branches are joined first: `tools/release/check.sh <worktree>` on the joined head, then `tools/release/publish.sh <commit> "<message>"` from a clean checkout of `main`, which merges, pushes and waits for the run.
+A change goes into `main` as a pull request, and everything on `main` is published. [tools/release/README.md](tools/release/README.md) says how. `make quick` is the check before a push of one's own.
 
 ## Style
 
