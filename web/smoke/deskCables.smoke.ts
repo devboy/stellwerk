@@ -18,6 +18,8 @@ type World = readonly number[];
 type Studio = {
   /** Nothing is being saved and nothing in the picture is still moving. */
   atRest: boolean;
+  /** No back of a device is coming up or going down. */
+  backsStill: boolean;
   hand: { kind: string };
   jacks(): { key: string; at: { x: number; y: number } | null; world: World }[];
   lines(): { id: string | null; ends: [World, World] }[];
@@ -26,10 +28,10 @@ const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a
 
 const report = (page: Page) =>
   page.evaluate(() => {
-    const { jacks, lines, hand, atRest } = (
+    const { jacks, lines, hand, atRest, backsStill } = (
       window as unknown as { __stellwerkTest: { studio(): Studio } }
     ).__stellwerkTest.studio();
-    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable', atRest };
+    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable', atRest, backsStill };
   });
 
 async function until<Result>(
@@ -80,20 +82,28 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   const jackNow = async (owner: string, port: string) =>
     (await jacks())?.find(j => j.thing === owner && j.port === port);
   /**
-   * A jack once nothing moves any more and it is in sight, as far as `is` says it has got: where it is seen and where
-   * it stands are only worth clicking and comparing then.
+   * A jack in sight once the backs are still, as far as `is` says it has got: where it is seen and where it stands are
+   * only worth clicking and comparing then.
    */
   const settled = (owner: string, name: string, what: string, is: (world: World) => boolean = () => true) =>
     until(
       page,
       async () => {
-        const jack = (await report(page)).atRest && (await jackNow(owner, name));
+        const jack = (await report(page)).backsStill && (await jackNow(owner, name));
         return jack && jack.at && is(jack.world) ? jack : null;
       },
       what,
     );
-  /** Where the jack of the device rests, and where it is seen. */
-  const atRest = () => settled(thing, port, 'the desk does not come to rest');
+  /**
+   * Where the jack of the device rests, and where it is seen, once nothing at all moves. Only for an empty hand: a
+   * cable in it swings for minutes where 3D is drawn slowly.
+   */
+  const atRest = () =>
+    until(
+      page,
+      async () => (await report(page)).atRest && (await settled(thing, port, 'the jack of the device is not in sight')),
+      'the desk does not come to rest',
+    );
   let resting = await atRest();
   const inHand = async () => (await report(page)).lines.find(line => line.id === null);
   const plugged = async (end: World) =>
