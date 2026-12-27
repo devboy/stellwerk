@@ -79,10 +79,14 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
   const session = () => hub.atHand() as Session | null;
   const deskDocument = () => deskDocuments.get(onDesk.get(rackAtHand()) ?? '') ?? null;
 
-  /** From now on the desk and its racks share one order of undo. */
+  /**
+   * From now on the desk and its racks share one order of undo. Each of them is known to stand on it, so that taking
+   * another one to hand finds the desk at once and shows the same desk all along.
+   */
   function join(key: string, rack: string, members: readonly (string | undefined)[]) {
-    onDesk.set(rack, key);
-    hub.share(key, [key, rack, ...members.filter(member => member !== undefined && member !== rack)] as string[]);
+    const racks = [rack, ...members.filter(member => member !== undefined && member !== rack)] as string[];
+    for (const member of racks) onDesk.set(member, key);
+    hub.share(key, [key, ...racks]);
   }
   /** The desk is not there for this rack any more: from now on each of its racks undoes on its own. */
   function leave(key: string) {

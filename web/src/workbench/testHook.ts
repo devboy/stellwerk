@@ -29,6 +29,8 @@ export type WorkbenchReport = {
   /** In 3D: every jack in client pixels and in the scene, and the ends of every drawn cable. */
   jacks(): { key: string; at: { x: number; y: number } | null; world: readonly number[] }[];
   lines(): { id: string | null; ends: readonly (readonly number[])[] }[];
+  /** In 3D: how many times a cable has been worked out so far. */
+  hung(): number;
 };
 
 declare global {
@@ -101,6 +103,7 @@ export function useTestHook(
             world,
           })),
         lines: () => facts?.lines() ?? [],
+        hung: () => facts?.hung() ?? 0,
         place(kind, id = '', detail = '') {
           if (kind === 'grip') return centre(document.querySelectorAll('.grip button')[detail === 'to' ? 1 : 0]);
           const edge = kind === 'holder' && centre(document.querySelector(`.edge-holder [data-color="${id}"]`));

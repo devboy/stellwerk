@@ -1,3 +1,4 @@
+import { arrangementOf } from '../cableFrames.ts';
 import * as THREE from 'three';
 import { frameAt, middleOf, type Point, type Rect } from '../../model/desk/outline.ts';
 import type { DeskScene } from '../../views/desk.ts';
@@ -35,7 +36,7 @@ export type Surroundings = {
   follow(): void;
   /** Takes the jacks of faded speakers out of the picture with them. */
   hideSpeakers(gone: readonly boolean[]): void;
-  /** Names what stands around: the desk, what is on it and what of the studio, but not where the things stand. */
+  /** Names what stands around, as far as a thing's own cables care; see `arrangementOf`. */
   readonly arranged: string;
   /** What cables must not go through: the things, the desk and the cable holder. */
   readonly obstacles: readonly Obstacle[];
@@ -136,7 +137,10 @@ export function createSurroundings({
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);
-        arranged = JSON.stringify([next.desk.topY, shown?.studio, all.map(({ unit }) => unit.key)]);
+        arranged = arrangementOf(
+          next.desk.topY,
+          all.map(({ unit }) => unit.key),
+        );
         obstacles = [
           ...all.flatMap(({ unit }) => unit.solids()),
           tabletop(next.desk, next.desk.topY),

@@ -23,6 +23,8 @@ type Studio = {
   hand: { kind: string };
   jacks(): { key: string; at: { x: number; y: number } | null; world: World }[];
   lines(): { id: string | null; ends: [World, World] }[];
+  /** How many times a cable has been worked out so far. */
+  hung(): number;
 };
 const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
@@ -215,4 +217,14 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     await until(page, () => plugged(resting.world), `${order}: the end did not fold with its jack`);
     await app.undo();
   }
+
+  // Left alone, the page does nothing: no cable is worked out again and again.
+  await atRest();
+  const hung = () =>
+    page.evaluate(() =>
+      (window as unknown as { __stellwerkTest: { studio(): Studio } }).__stellwerkTest.studio().hung(),
+    );
+  const rested = await hung();
+  await page.waitForTimeout(3000);
+  assert.equal(await hung(), rested, 'cables are still being worked out at rest');
 });
