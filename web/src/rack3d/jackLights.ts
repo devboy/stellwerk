@@ -36,7 +36,7 @@ void main() {
   gl_Position = projectionMatrix * seen;
 }`;
 /** An output's ring is broken into this many pieces, which fill this much of the circle. */
-const SEGMENTS = 12,
+const SEGMENTS = 8,
   FILLED = 0.67;
 
 /**
@@ -50,8 +50,6 @@ varying vec4 ringKind;
 varying float perPixel, radius;
 float stroke( float away, float width, float soft ) { return 1.0 - smoothstep( width, width + soft, away ); }
 void main() {
-  // From far away the rings would only be noise.
-  float near = smoothstep( 1.6, 3.4, radius / perPixel );
   float out_ = ringKind.x, strong = ringKind.y, stacked = ringKind.z, elsewhere = ringKind.w;
   float width = max( 0.2, perPixel * 0.34 ), away = abs( length( at ) - radius );
   float pieces = 1.0;
@@ -64,12 +62,16 @@ void main() {
     pieces = mix( ${FILLED}, pieces, smoothstep( 3.0, 5.0, step_ * radius / pixel ) );
   }
   float line = stroke( away, width, perPixel ) * pieces;
-  // Rings that are only a few pixels wide would be a white carpet on a full rack, so they are quieter from further off.
-  float quiet = mix( 0.55, 1.0, smoothstep( 6.0, 18.0, radius / perPixel ) ) * mix( 1.0, 0.45, elsewhere );
+  // Rings that are only a few pixels wide would be a white carpet on a full desk, so they fade from far off: those of
+  // the rack at hand only so far that its options still show from the first view.
+  float near = smoothstep( mix( 0.6, 1.6, elsewhere ), mix( 2.2, 3.4, elsewhere ), radius / perPixel );
+  // Another rack may be all free jacks, so from far off its rings only hint at them. Blending is in linear light,
+  // where a little alpha already shows as much.
+  float quiet = mix( mix( 0.85, 0.05, elsewhere ), mix( 1.0, 0.5, elsewhere ), smoothstep( 6.0, 18.0, radius / perPixel ) );
   // The plug in a jack already says that it is taken, so its ring only steps back.
   quiet *= mix( 1.0, 0.55, stacked );
-  float rim = ( 1.0 - smoothstep( width + perPixel, width + perPixel * 2.2, away ) ) * 0.3 * strong * pieces;
-  float alpha = max( line * mix( 0.58, 0.8, strong ), rim ) * near * quiet;
+  float rim = ( 1.0 - smoothstep( width + perPixel, width + perPixel * 2.2, away ) ) * 0.3 * strong * pieces * ( 1.0 - elsewhere );
+  float alpha = max( line * mix( 0.46, 0.9, strong ), rim ) * near * quiet;
   if ( alpha < 0.01 ) discard;
   gl_FragColor = vec4( mix( vec3( 0.0 ), vec3( 0.98, 0.98, 0.96 ), line ), alpha );
 }`;

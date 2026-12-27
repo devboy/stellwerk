@@ -7,7 +7,7 @@ import { jackFinder } from './plugs';
 
 const RING_MM = 5;
 /** An output's ring is broken as in 3D: into this many pieces, which fill this much of the circle. */
-const SEGMENTS = 12,
+const SEGMENTS = 8,
   FILLED = 0.67;
 
 const opacity = ({ strength, stacked, elsewhere }: JackRing) =>
