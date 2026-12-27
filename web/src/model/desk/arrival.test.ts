@@ -85,3 +85,31 @@ test('where the studio stands comes along, and a desk that says nothing of it le
   ]);
   assert.deepEqual(deskOps(mine, asHere(desk('t', [rack('a', 'rack')]), mine, 'x', here)), []);
 });
+
+test('the tags of the cables come along, are told, and are put on once every cable is plugged in', () => {
+  const said = (id: string, label: string) => ({ id, label, annotation: '', color: '#fff' }),
+    things = [rack('a', 'low-end'), gear('g', 9)],
+    tagged = (cable: DeskCable, ...tags: string[]) => ({ ...cable, tags });
+  const mine: Desk = {
+      ...desk('mine', things, [tagged(cable('c', 'a', 'g'), 'old', 'both'), tagged(cable('e', 'g', 'a'), 'both')]),
+      tags: [said('old', 'Old'), said('both', 'Both')],
+    },
+    next: Desk = {
+      ...desk('mine', things, [tagged(cable('c', 'a', 'g'), 'both'), tagged(cable('d', 'g', 'speakers'), 'new')]),
+      tags: [said('both', 'Both'), said('new', 'New')],
+    };
+  assert.deepEqual(deskOps(mine, next), [
+    { disconnect: { cable: 'e' } },
+    { connect: { cable: cable('d', 'g', 'speakers') } },
+    { dropTag: { tag: 'old' } },
+    { tag: { tag: { ...said('new', 'New'), connectionIds: ['d'] } } },
+  ]);
+  assert.deepEqual(
+    deskDifferences(mine, next).map(({ kind }) => kind),
+    ['plugged', 'unplugged', 'retagged'],
+  );
+  // The same cable plugged in elsewhere comes back without its tags, so they are put on again.
+  const moved: Desk = { ...next, cables: [next.cables[0]!, tagged(cable('d', 'a', 'speakers'), 'new')] };
+  assert.deepEqual(deskOps(next, moved).at(-1), { tag: { tag: { ...said('new', 'New'), connectionIds: ['d'] } } });
+  assert.deepEqual(deskOps(mine, mine), []);
+});

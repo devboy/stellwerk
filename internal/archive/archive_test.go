@@ -49,13 +49,50 @@ func TestOnlyAFileWithWhatOldVersionsCannotReadNeedsANewerReader(t *testing.T) {
 	}
 }
 
-func TestADeskThatSaysWhereTheStudioStandsNeedsItsOwnFormat(t *testing.T) {
-	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}}, Cables: []desk.DeskCable{},
-		Studio: []desk.StudioThing{{Kind: desk.Lamp, Off: true}}}
-	data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: d, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
-	if err != nil {
-		t.Fatal(err)
+func TestADeskNeedsTheReaderThatKnowsAllOfIt(t *testing.T) {
+	plain := desk.Desk{Format: 1, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}, {ID: "ot", Gear: "maker/box"}},
+		Cables: []desk.DeskCable{{ID: "c", From: desk.DeskEnd{Thing: "ot", Port: "out"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: "left"}}}}
+	furnished := plain
+	furnished.Format, furnished.Studio = 2, []desk.StudioThing{{Kind: desk.Lamp, Off: true}}
+	tagged := furnished
+	tagged.Format, tagged.Tags = 3, []desk.DeskTag{{ID: "mix", Label: "Mix", Color: "#e7bb68"}}
+	tagged.Cables = []desk.DeskCable{plain.Cables[0]}
+	tagged.Cables[0].Tags = []string{"mix"}
+	for says, c := range map[string]struct {
+		desk   desk.Desk
+		format int
+	}{"as ever": {plain, 3}, "the lamp is off": {furnished, 5}, "a cable has a tag": {tagged, 6}} {
+		data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: c.desk, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := formatIn(t, data); got != c.format {
+			t.Errorf("%s: format %d", says, got)
+		}
+		read, err := Read(data)
+		if err != nil || read.Table == nil || !reflect.DeepEqual(read.Table.Desk, c.desk) {
+			t.Errorf("%s: %+v, %v", says, read.Table, err)
+		}
 	}
+}
+
+func TestATagOnACableOfASavedPatchAsksForTheNewestReader(t *testing.T) {
+	kept := func(tags ...desk.DeskTag) Archive {
+		return Archive{Kind: KindEverything, Everything: planning.Everything{Away: map[string]planning.KeptAway{"p": {Cables: []planning.AwayCable{{ID: "c", Tags: tags}}}}}}
+	}
+	for format, a := range map[int]Archive{4: kept(), 6: kept(desk.DeskTag{ID: "mix", Label: "Mix"})} {
+		data, _, err := Write(a, time.Time{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := formatIn(t, data); got != format {
+			t.Errorf("format %d instead of %d", got, format)
+		}
+	}
+}
+
+func formatIn(t *testing.T, data []byte) int {
+	t.Helper()
 	zipped, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
 		t.Fatal(err)
@@ -67,11 +104,8 @@ func TestADeskThatSaysWhereTheStudioStandsNeedsItsOwnFormat(t *testing.T) {
 	var said struct {
 		Format int `json:"format"`
 	}
-	if err := json.NewDecoder(file).Decode(&said); err != nil || said.Format != 5 {
-		t.Fatalf("format %d, %v", said.Format, err)
+	if err := json.NewDecoder(file).Decode(&said); err != nil {
+		t.Fatal(err)
 	}
-	read, err := Read(data)
-	if err != nil || read.Table == nil || !reflect.DeepEqual(read.Table.Desk.Studio, d.Studio) {
-		t.Fatalf("%+v, %v", read.Table, err)
-	}
+	return said.Format
 }

@@ -1,5 +1,5 @@
 /** What stands around the rack at hand, as far as its cables reach. */
-import type { Desk, DeskCable, Thing } from '../../generated/contracts.ts';
+import type { Desk, DeskCable, DeskTag, Thing } from '../../generated/contracts.ts';
 import type { DeskParts } from './cables.ts';
 
 export type Around = {
@@ -7,6 +7,8 @@ export type Around = {
   thing: string;
   things: readonly Thing[];
   cables: readonly DeskCable[];
+  /** The tags the cables name. */
+  tags: readonly DeskTag[];
   parts: DeskParts;
   /** What a thing is called, or undefined if it is not there to see. */
   nameOf(thing: string): string | undefined;

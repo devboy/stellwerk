@@ -48,7 +48,7 @@ export function usePhotoMode(workbench: Workbench) {
   const { kind, of, format, mood, highlight, addedPictures, captioned, title, detail, film, seconds, soft } = settings;
   const size = formatOf(format).size,
     aspect = aspectOf(size),
-    tags = project.patch.paths;
+    { paths: tags } = workbench.tags.project.patch;
   const among = useMemo(() => (highlight === 'all' ? null : new Set(tags[highlight]?.connectionIds)), [highlight]);
   const caption = useMemo<CaptionText | null>(
     () => (captioned && title.trim() ? { title, detail } : null),

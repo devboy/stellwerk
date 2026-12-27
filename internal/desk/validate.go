@@ -72,7 +72,10 @@ func (d Desk) Validate() error {
 	if err := d.validateStudio(); err != nil {
 		return err
 	}
-	return d.validateCables()
+	if err := d.validateCables(); err != nil {
+		return err
+	}
+	return d.validateTags()
 }
 
 func (d Desk) validateThings() error {

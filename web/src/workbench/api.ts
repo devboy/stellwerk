@@ -24,6 +24,9 @@ import type { Selection } from '../model/selection.ts';
 import type { TagFilter } from './useTagFilter.ts';
 import type { Tagging } from './useTagging.ts';
 
+/** The sheet under which the signal world is open. */
+export const SIGNAL_SHEET = 'signal';
+
 export type View = '2D' | '3D';
 
 /** The sheet of case mode. Who opens it gets the case on the desk to work on. */
@@ -248,6 +251,7 @@ export interface Workbench {
   /** Brings these cables forward while something in a layer points at them. Null ends it. */
   showCables(ids: ReadonlySet<string> | null): void;
   cablesShown: CablesShown;
+  /** The tags of all cables one can tag: those of the rack at hand and those between things on the desk. */
   tags: Tagging;
   tagFilter: TagFilter;
   /** Puts these modules and jacks into the light. Null ends it, and so does closing the sheet. */

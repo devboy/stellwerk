@@ -22,12 +22,13 @@ import (
 )
 
 // Format is the newest version of what a link says. A link begins with the oldest one that can say all of it, so that
-// only a rack with 1U rows, or a desk, needs a reader that knows them.
+// only a rack with 1U rows, a desk, or a desk with tags on its cables, needs a reader that knows them.
 const (
-	Format      = 3
-	deskFormat  = 3
-	rackFormat  = 2
-	plainFormat = 1
+	Format       = 4
+	taggedFormat = 4
+	deskFormat   = 3
+	rackFormat   = 2
+	plainFormat  = 1
 )
 
 // Limits of a link that is read. They are far above any rack and far below what would hurt.
@@ -342,7 +343,7 @@ func unpack(code string) (content, error) {
 	if err != nil {
 		return out, err
 	}
-	if format == deskFormat {
+	if format >= deskFormat {
 		return out, ErrBroken
 	}
 	return out, read(data, &out)

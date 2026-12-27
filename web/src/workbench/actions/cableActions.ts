@@ -12,7 +12,7 @@ import type { Chosen } from './chosen.ts';
 /** Taking, plugging, colouring, following and removing cables. */
 export function cableActions(
   w: WorkbenchInside,
-  { empty, primary, cables, cable, jack, carriesCable, change }: Chosen,
+  { empty, primary, cables, marked, cable, jack, carriesCable, change }: Chosen,
 ): Action[] {
   const { project, hand } = w,
     names = createNames(project);
@@ -85,7 +85,7 @@ export function cableActions(
       words: 'label mark group',
       group: 'Cables',
       keys: ['s'],
-      when: () => cables.length > 0,
+      when: () => marked.length > 0,
       run: () => w.editMenu('tags'),
       hint: { label: 'Tag', rank: 4 },
     },
@@ -94,7 +94,7 @@ export function cableActions(
       title: 'Write a note on the cable',
       group: 'Cables',
       keys: ['n'],
-      when: () => !!cable,
+      when: () => marked.length === 1,
       run: () => w.editMenu('note'),
     },
     ...(cable
@@ -150,12 +150,12 @@ export function cableActions(
       },
       hint: { label: 'Remove', rank: 5 },
     },
-    ...project.patch.paths.map((tag): Action => ({
+    ...w.tags.project.patch.paths.map((tag): Action => ({
       id: `cable.tag.${tag.id}`,
       title: `Tag ${theCables} ${tag.label}`,
       group: 'Cables',
-      when: () => cables.some(id => !tag.connectionIds.includes(id)),
-      run: () => w.tags.add(cables, [tag.label]),
+      when: () => marked.some(id => !tag.connectionIds.includes(id)),
+      run: () => w.tags.add(marked, [tag.label]),
     })),
   ];
 }

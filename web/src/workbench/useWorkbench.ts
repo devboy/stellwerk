@@ -26,6 +26,7 @@ import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
 import { useLookedAtDesk } from '../desk/useLookedAtDesk';
 import { visitBar } from '../desk/visitBar';
+import { taggedTogether } from '../model/desk/cableTags';
 import { deskPatch, otherRackOf } from '../model/desk/wiring';
 
 /** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
@@ -131,13 +132,17 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
             rackOf: id => (table ? otherRackOf(table, id) : undefined),
           }
         : null,
-    [saved, table?.things, table?.cables, table?.atHand],
+    [saved, table?.things, table?.cables, table?.tags, table?.atHand],
   );
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
-  const tagging = useTagging(project, change),
-    tagFilter = useTagFilter(project);
+  const tagged = useMemo(
+    () => project && (table ? taggedTogether(project, table) : project),
+    [project, table?.cables, table?.tags],
+  );
+  const tagging = useTagging(tagged, editing.changeTags),
+    tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
   const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);
   /** What the hand holds, on the desk or in the rack. */
@@ -260,7 +265,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         light: showing.light,
         cablesShown,
         setCablesShown: display.setCablesShown,
-        tags: tagging,
+        tags: { ...tagging, project: tagged ?? saved },
         tagFilter,
         view,
         setView: display.setView,
@@ -278,6 +283,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         animations,
         scene3D: reports.scene3D,
         menuCableId,
+        deskCableId: desk.menuCableId,
         followed,
         back,
         lost,
