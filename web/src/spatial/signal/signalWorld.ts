@@ -13,6 +13,7 @@ import { frameOf, type Pose } from '../motion/pose.ts';
 import { cascade, glide } from '../motion/travel.ts';
 import { placeIn, vantage } from '../motion/vantage.ts';
 import { arrangeSignals, type Arrangement } from './arrangement.ts';
+import { kept } from './kept.ts';
 import { createJackGlow } from './jackGlow.ts';
 import { shortName } from './shortName.ts';
 import { readSignals, type SignalGraph } from './signalGraph.ts';
@@ -116,6 +117,9 @@ export function createSignalWorld({
     layout: Layout = { modules: new Map() };
   let forward: ReadonlySet<string> | null = null,
     dressed = false;
+  // Both are slow to find for a large patch, and hold while nothing they are found from has changed.
+  const arrangements = kept<Arrangement>(),
+    ways = kept<ReturnType<typeof streamLine>[]>();
   const bounds = new THREE.Box3(),
     caseMiddle = new THREE.Vector3(),
     size = new THREE.Vector3(),
@@ -227,13 +231,19 @@ export function createSignalWorld({
     const frames = new Map(
       [...layout.modules].map(([id, pose]) => [id, frameOf(new THREE.Matrix4(), pose, rack.size(id)!)]),
     );
-    for (const cable of cables.all()) {
+    const laid = [...cables.all()].flatMap(cable => {
       const [start, end] = cable.away.map((jack, side) => {
         const id = cable.instanceIds[side]!,
           frame = frames.get(id);
         return frame && plugTail(anchorIn(jack, rack.asSeen(id, frame)));
       });
-      if (!start || !end) continue;
+      return start && end ? [{ cable, start, end }] : [];
+    });
+    // Finding the ways is the heavy part, and they hold as long as the plugs and what stands between them do.
+    const found = [obstructions, laid.map(({ cable, start, end }) => [cable.id, start, end])];
+    const lines = ways(found, () => laid.map(findWay));
+    laid.forEach(({ cable }, index) => cables.shape(cable.id, lines[index]!));
+    function findWay({ cable, start, end }: (typeof laid)[number]) {
       const from = seen(start.position),
         to = seen(end.position),
         corners = routeStream(
@@ -250,14 +260,11 @@ export function createSignalWorld({
         along.push(
           along[index - 1]! + Math.hypot(way[index]!.x - way[index - 1]!.x, way[index]!.y - way[index - 1]!.y),
         );
-      cables.shape(
-        cable.id,
-        streamLine(
-          start,
-          end,
-          corners.map(({ x, y }, index) =>
-            placeIn(SIGNAL_VIEW, x, y, THREE.MathUtils.lerp(near, far, along[index + 1]! / Math.max(1, along.at(-1)!))),
-          ),
+      return streamLine(
+        start,
+        end,
+        corners.map(({ x, y }, index) =>
+          placeIn(SIGNAL_VIEW, x, y, THREE.MathUtils.lerp(near, far, along[index + 1]! / Math.max(1, along.at(-1)!))),
         ),
       );
     }
@@ -340,15 +347,12 @@ export function createSignalWorld({
       project = next;
       graph = readSignals(project);
       // A large device stands a little smaller among the modules, and the speakers are where it all ends.
-      arrangement = arrangeSignals(
-        graph,
-        id => {
-          const panel = rack.size(id),
-            shrink = rack.shrink(id);
-          return panel && { width: panel.width * shrink, height: panel.height * shrink };
-        },
-        SPEAKERS,
-      );
+      const sizeOf = (id: string) => {
+        const panel = rack.size(id),
+          shrink = rack.shrink(id);
+        return panel && { width: panel.width * shrink, height: panel.height * shrink };
+      };
+      arrangement = arrangements([graph, graph.moduleIds.map(sizeOf)], () => arrangeSignals(graph, sizeOf, SPEAKERS));
       caseBounds.getCenter(caseMiddle).setZ(caseBounds.max.z);
       caseBounds.getCenter(rackPlace.center);
       // The desk it stands on stays dark.
