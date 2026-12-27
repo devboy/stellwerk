@@ -104,3 +104,13 @@ test('from the side, scrolling closer brings the camera round to the front', () 
     `${side.yaw} ${last.yaw} ${last.distance}`,
   );
 });
+
+test('the camera is where its pose says before anybody has set one, as a module may be held while the view still loads', () => {
+  let changes = 0;
+  const { camera, pose, setPose } = createCameraRig(() => (changes += 1)),
+    seen = camera.matrixWorld.clone();
+  assert.equal(changes, 0);
+  assert.ok(Math.abs(camera.position.distanceTo(pose().target) - pose().distance) < 1e-6);
+  setPose(pose());
+  assert.deepEqual(camera.matrixWorld.toArray(), seen.toArray());
+});
