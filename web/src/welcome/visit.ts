@@ -1,5 +1,5 @@
 /** What the page found when it loaded, read before the app writes anything of its own. */
-import { linkCode } from '../share/link/address';
+import { askedFor } from '../share/link/address';
 
 function keptBefore() {
   try {
@@ -13,5 +13,5 @@ function keptBefore() {
 export const ARRIVED_WITH = {
   publicPage: import.meta.env.MODE === 'static',
   visitedBefore: keptBefore(),
-  link: linkCode(window.location.hash) !== null,
+  link: askedFor(window.location.hash) !== null,
 };

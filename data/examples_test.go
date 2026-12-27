@@ -3,6 +3,7 @@ package data
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"testing"
 
@@ -90,6 +91,9 @@ func TestEarlierVisitorsKeepTheRackTheyHad(t *testing.T) {
 	examples, _ := shippedExamples(t)
 	if earlier := examples.Begin.Earlier; earlier.Name != "night-shift" || earlier.Desk != nil || len(earlier.Racks) != 1 {
 		t.Errorf("they would find %s", earlier.Name)
+	}
+	if list := examples.Begin.Earlier.List(); !reflect.DeepEqual(list, planning.NewWorkspace()) {
+		t.Errorf("their list would say %+v", list)
 	}
 }
 

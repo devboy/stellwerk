@@ -52,6 +52,13 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
   );
 }
 
+/** The bar while something else is looked at in place of the desk. */
+export const onlyAtHand = (things: BarThings): BarThings => ({
+  ...things,
+  racks: things.racks.filter(rack => rack.atHand),
+  gear: [],
+});
+
 /** What stands on the desk: the racks, the gear, and the way to more. The rack at hand brings its own menu. */
 export function DeskBar({
   racks,

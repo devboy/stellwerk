@@ -2,9 +2,8 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
-import earlier from '../../data/examples/night-shift/rack.json' with { type: 'json' };
-import desk from '../../data/examples/vile-tensor/desk.json' with { type: 'json' };
-import begun from '../../data/examples/vile-tensor/rack.json' with { type: 'json' };
+import desk from '../../data/examples/night-shift/desk.json' with { type: 'json' };
+import begun from '../../data/examples/night-shift/rack.json' with { type: 'json' };
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
@@ -42,11 +41,11 @@ scenario(
       .waitFor();
 
     // The first change keeps all of it, the desk as well.
-    const { to } = await app.moveElsewhere('3x-mia');
+    const { to } = await app.moveElsewhere('grit');
     await app.seeAllLoaded();
     await quiet();
     await page.reload();
-    await app.standsAt('3x-mia', to);
+    await app.standsAt('grit', to);
     assert.deepEqual(await app.modulesShown(), idsOf(begun));
     // The devices follow the rack.
     await app
@@ -66,23 +65,25 @@ scenario(
     await keptSomething(first.page);
     await first.page.goto(site.url);
     await app.see2D();
-    assert.deepEqual(await app.modulesShown(), idsOf(earlier));
+    // The same rack as somebody new finds, but nothing beside it.
+    assert.deepEqual(await app.modulesShown(), idsOf(begun));
+    assert.equal(await app.gearOnDesk().count(), 0);
 
-    const { from, to } = await app.moveElsewhere('pam');
+    const { from, to } = await app.moveElsewhere('grit');
     assert.notDeepEqual(to, from);
     await app.undo();
-    await app.standsAt('pam', from);
+    await app.standsAt('grit', from);
     await app.redo();
-    await app.standsAt('pam', to);
+    await app.standsAt('grit', to);
 
     await app.seeAllLoaded();
     await first.quiet();
     await first.page.reload();
-    await app.standsAt('pam', to);
+    await app.standsAt('grit', to);
 
     await app.addModule('Steppy');
     const rack = await app.rack();
-    assert.equal(rack.modules.length, earlier.instances.length + 1);
+    assert.equal(rack.modules.length, begun.instances.length + 1);
 
     // Looking in 2D at once is enough: the other scenario has seen 3D.
     const link = await app.copyLink(),
