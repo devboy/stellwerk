@@ -9,9 +9,13 @@ export const SPEAKER_MM = { width: 132, height: 184, jack: { x: 20, y: 163 } };
 const { width: WIDTH_MM, height: HEIGHT_MM, jack } = SPEAKER_MM,
   CLEAR_MM = 50;
 
-/** A desk without a cable for its speakers looks as if it had none. */
-export const speakersWanted = ({ cables, cableInHand }: DeskScene) =>
-  !!cableInHand || cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS);
+/**
+ * Whether the flat view shows the speakers: while they matter, with a cable in one of them or with one in the hand that
+ * could go there. Otherwise it draws racks and devices only.
+ */
+export const speakersShown = ({ cables, cableInHand, invites }: DeskScene) =>
+  cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS) ||
+  (!!cableInHand && SPEAKER_JACKS.some(({ id }) => invites({ thing: SPEAKERS, port: id })));
 
 const plate = (port: (typeof SPEAKER_JACKS)[number]): Definition => ({
   id: `${SPEAKERS}.${port.id}`,

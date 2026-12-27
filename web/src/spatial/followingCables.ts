@@ -37,6 +37,8 @@ export type FollowingCables = {
   shape(id: string, line: readonly THREE.Vector3[] | null): void;
   /** Draws a cable where its modules are now: as it hangs at 0, along its own line at 1. World matrices must be current. */
   draw(cable: FollowingCable, freed: number): void;
+  /** All of them are on their way, or have arrived. */
+  pass(on: boolean): void;
   /** Hangs all of them back as they were. */
   rest(): void;
 };
@@ -125,6 +127,7 @@ export function createFollowingCables(rack: MovableRack, cables: CableLayer): Fo
       }
       puppet.pose(points, seats);
     },
+    pass: cables.pass,
     rest() {
       for (const { puppet } of known.values()) puppet.rest();
     },

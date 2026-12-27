@@ -185,7 +185,8 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               actions={[...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files]}
             />
             <ViewBar workbench={workbench} />
-            {!workbench.shown && !view.holderSeen && !workbench.focusedId && !sheet && (
+            {/* The flat view has no holder of its own in the picture, from the first frame on the way there. */}
+            {!workbench.shown && (workbench.view === '2D' || !view.holderSeen) && !workbench.focusedId && !sheet && (
               <EdgeHolder
                 covers={workbench.view === '2D' && !!scene.desk}
                 color={view.color}
