@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { freePlace } from '../model/desk/freePlace.ts';
+import { freePlace } from './freePlace.ts';
 import { inMillimetres, lieLoose, inSteps, obstaclesOf, outlinesOf, placeAt, whyNot, type Standing } from './layout.ts';
-import { fits } from '../model/desk/fit.ts';
-import { planRack } from '../rack3d/workspaceLayout.ts';
+import { fits } from './fit.ts';
+import { planRack } from '../../rack3d/workspaceLayout.ts';
 
 const standing = (id: string, x: number, z = 0): Standing => ({
   thing: { id, gear: 'a/b', place: { x: 0, z: 0 } },

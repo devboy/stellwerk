@@ -16,7 +16,7 @@ func TestStudioThingsAreMovedTakenOffAndTakenBackInOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if moved.Bare() || moved.Format != Format {
+	if moved.Bare() || moved.Format != formatStudio {
 		t.Fatalf("a desk that says where the plant stands is kept, as a newer one: %+v", moved)
 	}
 	off, undoOff, err := moved.Apply(studio(Lamp, nil, true))
@@ -56,7 +56,7 @@ func TestADeskFromBeforeReadsAndANewerOneSaysSo(t *testing.T) {
 	if err != nil || old.Studio != nil {
 		t.Fatalf("%+v, %v", old, err)
 	}
-	if _, err := Decode([]byte(`{"format":3,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
+	if _, err := Decode([]byte(`{"format":4,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
 		t.Fatalf("%v", err)
 	}
 }

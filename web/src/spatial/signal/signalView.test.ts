@@ -51,7 +51,7 @@ function view() {
     }
     return { wanted, drawn };
   };
-  return { signal, rack, run, shown };
+  return { signal, rack, run, shown, pose: () => pose };
 }
 
 test('the light keeps asking for frames as long as the world is open, and stops once it has closed', () => {
@@ -72,4 +72,17 @@ test('without animations it stands still', () => {
   run(1, false);
   assert.deepEqual(run(2, false), { wanted: 0, drawn: 0 });
   assert.ok(shown.every(seconds => seconds === 0));
+});
+
+test('choosing cables moves nothing: the picture is framed the same with and without', () => {
+  const { signal, rack, run, pose } = view();
+  signal.enter(rack, false);
+  run(2, false);
+  const whole = pose();
+  signal.bringForward(new Set(['one']));
+  run(2, false);
+  assert.deepEqual(pose(), whole);
+  signal.bringForward(null);
+  run(2, false);
+  assert.deepEqual(pose(), whole);
 });

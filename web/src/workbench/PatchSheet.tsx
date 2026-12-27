@@ -4,9 +4,9 @@ import { Button, Empty, IconButton, ListRow, Sheet, Swatch, TextField } from '..
 import { allCablesWords, countCables } from '../model/cableCount';
 import { createNames, freeName } from '../model/names';
 import { oneCable } from '../model/selection';
-import { addTag, findTag, namesOnCable, newTagColor } from '../model/tags';
+import { addTag, findTag, namesOnCable, newTagColor, newTagId } from '../model/tags';
 import type { Feature, Workbench } from './api';
-import { TagList } from './TagList';
+import { TagList, type DeskLine } from './TagList';
 import { connectionWords } from '../model/commands';
 
 /** The whole patch: its tags, and the cables they leave. Pointing at a line lights up its cables in the rack; choosing a cable goes there. */
@@ -18,32 +18,34 @@ export function PatchSheet({
   workbench: Workbench;
   /** Where the patch is kept. */ keep?: Feature['forPatch'];
   /** The cables between things on the desk. */
-  between: readonly { id: string; color: string; title: string; detail: string; choose(): void }[];
+  between: readonly (DeskLine & { detail: string; choose(): void })[];
 }) {
-  const { project, change, showCables, select, camera, openSheet, tagFilter } = workbench,
-    { connections, paths: tags } = project.patch,
+  const { project, tags: tagging, showCables, select, camera, openSheet, tagFilter } = workbench,
+    { connections } = project.patch,
+    { paths: tags } = tagging.project.patch,
     names = createNames(project);
   const [filter, setFilter] = useState(''),
     [editing, setEditing] = useState<string | null>(null),
     list = useRef<HTMLDivElement>(null);
+  const tagsOn = (cableId: string) => namesOnCable(tagging.project, cableId).join(', ');
   const words = filter.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const wanted = (cable: Connection) => {
     const text =
-      `${cable.annotation ?? ''} ${names.inFull(cable.from)} ${names.inFull(cable.to)} ${namesOnCable(project, cable.id).join(' ')}`.toLocaleLowerCase();
+      `${cable.annotation ?? ''} ${names.inFull(cable.from)} ${names.inFull(cable.to)} ${tagsOn(cable.id)}`.toLocaleLowerCase();
     return words.every(word => text.includes(word));
   };
   const listed = connections.filter(cable => (!tagFilter.cables || tagFilter.cables.has(cable.id)) && wanted(cable));
   const across = between.filter(
     ({ id, title, detail }) =>
       (!tagFilter.cables || tagFilter.cables.has(id)) &&
-      words.every(word => `${title} ${detail}`.toLocaleLowerCase().includes(word)),
+      words.every(word => `${title} ${detail} ${tagsOn(id)}`.toLocaleLowerCase().includes(word)),
   );
   const row = (cable: Connection) => (
     <ListRow
       key={cable.id}
       title={`${names.module(cable.from.instanceId)} → ${names.module(cable.to.instanceId)}`}
       detail={[
-        namesOnCable(project, cable.id).join(', '),
+        tagsOn(cable.id),
         `${names.jack(cable.from)} → ${names.jack(cable.to)}`,
         connectionWords(project, cable),
         cable.annotation,
@@ -65,18 +67,20 @@ export function PatchSheet({
     all[Math.max(0, Math.min(all.length - 1, at + by))]?.focus();
   };
   const create = () => {
-    const id = `path-${crypto.randomUUID()}`;
-    void change(current =>
-      addTag(current, {
-        id,
-        label: freeName('New tag', name => !!findTag(current, name)),
-        annotation: '',
-        color: newTagColor(current),
-        connectionIds: [],
-      }),
-    ).then(done => {
-      if (done) setEditing(id);
-    });
+    const id = newTagId();
+    void tagging
+      .change(current =>
+        addTag(current, {
+          id,
+          label: freeName('New tag', name => !!findTag(current, name)),
+          annotation: '',
+          color: newTagColor(current),
+          connectionIds: [],
+        }),
+      )
+      .then(done => {
+        if (done) setEditing(id);
+      });
   };
   return (
     <Sheet
@@ -126,7 +130,7 @@ export function PatchSheet({
             <header>
               <h3 className="k-heading">Tags</h3>
             </header>
-            <TagList workbench={workbench} editing={editing} onEdit={setEditing} />
+            <TagList workbench={workbench} between={between} editing={editing} onEdit={setEditing} />
           </section>
         )}
         {listed.length > 0 && (
@@ -148,7 +152,7 @@ export function PatchSheet({
               <ListRow
                 key={cable.id}
                 title={cable.title}
-                detail={cable.detail}
+                detail={[tagsOn(cable.id), cable.detail].filter(Boolean).join(' · ')}
                 picture={<Swatch color={cable.color} name="" />}
                 onClick={cable.choose}
               />

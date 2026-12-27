@@ -2,7 +2,10 @@ import type { Path, Project } from '../generated/contracts.ts';
 import { changeSome } from './commands.ts';
 import { PALETTE } from './cableColor.ts';
 
-/** A word on any number of cables, with a colour and a note of its own. It is stored as one of the patch's paths. */
+/**
+ * A word on any number of cables, with a colour and a note of its own. A rack stores it as one of its patch's paths; how
+ * the desk stores those of its cables, and how the two are read and changed as one, is in `desk/cableTags.ts`.
+ */
 export type Tag = Path;
 /** A tag that at least one of some cables carries; `all` says whether every one of them does. */
 export type CarriedTag = { tag: Tag; all: boolean };
@@ -13,9 +16,43 @@ const fold = (name: string) => name.trim().toLocaleLowerCase();
 const withTags = (project: Project, paths: Tag[]): Project =>
   paths === project.patch.paths ? project : { ...project, patch: { ...project.patch, paths } };
 
-/** Upper and lower case make no difference. */
+export const newTagId = () => `path-${crypto.randomUUID()}`;
+
+/** Whether these two are one tag. Upper and lower case make no difference. */
+export const sameName = (a: string, b: string) => fold(a) === fold(b);
 export const findTag = ({ patch: { paths } }: Project, name: string, besides?: string): Tag | undefined =>
-  paths.find(({ id, label }) => id !== besides && fold(label) === fold(name));
+  paths.find(({ id, label }) => id !== besides && sameName(label, name));
+
+/**
+ * These tags with others from elsewhere among them. One that is called like one of these is that one: it gives its cables
+ * and leaves the colour and the note as they are.
+ */
+export function amongTags(tags: readonly Tag[], others: readonly Tag[]): Tag[] {
+  return others.reduce(
+    (all, other) => {
+      const at = all.findIndex(({ label }) => sameName(label, other.label));
+      if (at >= 0)
+        return other.connectionIds.length
+          ? all.with(at, { ...all[at]!, connectionIds: [...all[at]!.connectionIds, ...other.connectionIds] })
+          : all;
+      let { id } = other;
+      while (all.some(tag => tag.id === id)) id += '.2';
+      return [...all, { ...other, id }];
+    },
+    [...tags],
+  );
+}
+
+/** These tags as one cable brings them along to wherever it is plugged in. */
+export const onCable = (tags: readonly Omit<Tag, 'connectionIds'>[], cableId: string): Tag[] =>
+  tags.map(tag => ({ ...tag, connectionIds: [cableId] }));
+
+/**
+ * Tags that come along with cables, on those their `connectionIds` name. One that is not known here is made. Every way a
+ * cable is copied or moved goes through this; for a cable of the desk within `tagStep`, which says where the tag is kept.
+ */
+export const bringTags = (project: Project, tags: readonly Tag[]): Project =>
+  tags.length ? withTags(project, amongTags(project.patch.paths, tags)) : project;
 
 /** The colour of the palette that the fewest tags have, the first of them if several do. */
 export function newTagColor({ patch: { paths } }: Project): string {
@@ -80,7 +117,7 @@ export function tagCables(
   project: Project,
   cableIds: readonly string[],
   names: readonly string[],
-  newId = () => `path-${crypto.randomUUID()}`,
+  newId = newTagId,
 ): Project {
   return names.reduce((next, name) => {
     const known = findTag(next, name);

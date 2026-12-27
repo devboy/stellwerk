@@ -24,6 +24,8 @@ export function chosenOf(w: WorkbenchInside) {
     empty,
     primary,
     cables,
+    /** The cables a tag or a note goes onto: the selected ones of the rack, or the chosen one of the desk. */
+    marked: w.deskCableId ? [w.deskCableId] : cables,
     carriesCable: hand.kind === 'cable',
     carriesModules: hand.kind === 'modules',
     oneOrMore: empty && ids.length > 0,

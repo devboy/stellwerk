@@ -1,7 +1,7 @@
 /** What can be done on the desk right now, by what is chosen and what is in the hands. */
 import { SPEAKERS, type DeskCable, type DeskEnd, type Port } from '../generated/contracts.ts';
 import type { DeskDoings } from './deskActions.ts';
-import type { Standing } from './layout.ts';
+import type { Standing } from '../model/desk/layout.ts';
 import type { Chosen } from './useChosen.ts';
 
 export type Situation = {
@@ -46,7 +46,6 @@ export type Acts = {
   removeCable(id: string): void;
   dropMoving(id: string): void;
   color(cable: string, color: string): void;
-  note(cable: string): void;
   turnControl(at: { thing: string; control: string }, notches: number): void;
   forgetControl(at: { thing: string; control: string }): void;
   frame(): void;
@@ -112,7 +111,6 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
             ? () => acts.removeCable(chosenCable.id)
             : null,
       color: empty && chosenCable ? color => acts.color(chosenCable.id, color) : null,
-      note: empty && chosenCable ? () => acts.note(chosenCable.id) : null,
     },
     control:
       empty && control

@@ -1,16 +1,19 @@
 import type { DeskCableView } from '../views/desk.ts';
 import type { DeskEnd } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
+import type { Workbench } from '../workbench/api.ts';
+import type { MenuField } from '../workbench/useSelection.ts';
 import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
 
 type Props = {
+  workbench: Workbench;
   cable: DeskCableView | undefined;
   /** `leaves` is false for what has to stay. */
   thing: { id: string; name: string; leaves: boolean } | undefined;
   name(end: DeskEnd): string;
-  writing: boolean;
-  onWriting(cable: string | null): void;
-  onStyle(cable: string, style: { color?: string; annotation?: string }): Promise<boolean>;
+  field: { field: MenuField; serial: number } | null;
+  onColor(cable: string, color: string): void;
+  onNote(cable: string, annotation: string): Promise<boolean>;
   onUnplug(cable: DeskCableView, side: CableSide): void;
   onRemoveCable(cable: string): void;
   onTake(thing: string): void;
@@ -18,20 +21,20 @@ type Props = {
 };
 
 /** What belongs beside what is chosen on the desk. */
-export function DeskMenus({ cable, thing, name, writing, onWriting, onStyle, ...on }: Props) {
+export function DeskMenus({ workbench, cable, thing, name, field, onColor, onNote, ...on }: Props) {
   if (cable)
     return (
       <DeskCableMenu
         key={cable.id}
+        workbench={workbench}
         cable={cable}
         from={name(cable.from)}
         to={name(cable.to)}
-        onColor={color => void onStyle(cable.id, { color })}
-        onNote={annotation => onStyle(cable.id, { annotation })}
+        onColor={color => onColor(cable.id, color)}
+        onNote={annotation => onNote(cable.id, annotation)}
         onUnplug={side => on.onUnplug(cable, side)}
         onRemove={() => on.onRemoveCable(cable.id)}
-        writing={writing}
-        onWriting={next => onWriting(next ? cable.id : null)}
+        field={field}
       />
     );
   return thing ? (

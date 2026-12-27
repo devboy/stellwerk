@@ -7,6 +7,8 @@ import type { TogetherStep } from '../client/desk/racks';
  *
  * and is listed in `features.ts`. Keys, hints, search and the overview of keys all read the same actions.
  */
+import type { CarryOptions } from '../client/edits/createEdits';
+import type { Edit, Outcome } from '../model/edits/list';
 import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
@@ -23,6 +25,9 @@ import type { RowReport } from '../casing/places.ts';
 import type { Selection } from '../model/selection.ts';
 import type { TagFilter } from './useTagFilter.ts';
 import type { Tagging } from './useTagging.ts';
+
+/** The sheet under which the signal world is open. */
+export const SIGNAL_SHEET = 'signal';
 
 export type View = '2D' | '3D';
 
@@ -171,6 +176,8 @@ export interface Workbench {
   wiring: Wiring;
   /** Saves one change, which is also one undo. Resolves to false if nothing was saved. Changes run one after another. `about` names it where its effect alone wouldn't say what was done. */
   change(change: (project: Project) => Project, lead?: ReadonlySet<string>, about?: ChangeAbout): Promise<boolean>;
+  /** A click as one of the edits of model/edits, which is one change and one undo like `change`. */
+  carryOut(edit: Edit, options?: CarryOptions): Promise<Outcome>;
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   /** Whether modules and case of the open rack are locked, as far as the workbench has heard. */
@@ -248,6 +255,7 @@ export interface Workbench {
   /** Brings these cables forward while something in a layer points at them. Null ends it. */
   showCables(ids: ReadonlySet<string> | null): void;
   cablesShown: CablesShown;
+  /** The tags of all cables one can tag: those of the rack at hand and those between things on the desk. */
   tags: Tagging;
   tagFilter: TagFilter;
   /** Puts these modules and jacks into the light. Null ends it, and so does closing the sheet. */

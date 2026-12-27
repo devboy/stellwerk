@@ -1,6 +1,6 @@
 import type { Definition } from '../generated/contracts.ts';
 import { formatOf } from '../model/rowFormat.ts';
-import { matchModule } from './moduleMatch.ts';
+import { matchModule } from '../model/moduleMatch.ts';
 
 /** Widths people think in: a utility, a small voice or effect, a full voice, a centrepiece. */
 export const WIDTHS = [

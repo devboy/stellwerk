@@ -1,4 +1,4 @@
-import { canRotateInstance, lockModules, parkModules, removeModule, rotateModules } from '../../model/commands.ts';
+import { canRotateInstance, lockModules, parkModules, rotateModules } from '../../model/commands.ts';
 import { PALETTE } from '../../model/cableColor.ts';
 import type { Point } from '../../model/moduleInHand.ts';
 import { moduleRights } from '../../model/moduleRights.ts';
@@ -7,7 +7,7 @@ import { canMove } from '../../model/placement.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import { tagsOfCable } from '../../model/tags.ts';
 import { panelActions } from '../../views/focus/panelActions.ts';
-import { moduleOf } from '../../views/rackGesture.ts';
+import { cableUnder, moduleOf } from '../../views/rackGesture.ts';
 import type { Action } from '../api.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 import type { Chosen } from './chosen.ts';
@@ -65,14 +65,12 @@ export function moduleActions(
       return;
     }
     const target = w.pointed()?.target,
-      original =
-        target && (target.on === 'cable' || target.on === 'plug')
-          ? project.patch.connections.find(({ id }) => id === target.cableId)
-          : undefined;
+      cableId = target && cableUnder(target),
+      original = cableId ? w.wiring.project.patch.connections.find(({ id }) => id === cableId) : undefined;
     if (original) {
       w.takeCopy({
         color: original.color ?? PALETTE[0]!,
-        tagIds: tagsOfCable(project, original.id).map(({ id }) => id),
+        tags: tagsOfCable(w.tags.project, original.id),
       });
       return;
     }
@@ -216,7 +214,7 @@ export function moduleActions(
       group: 'Modules',
       keys: ['delete', 'backspace'],
       when: () => oneOrMore && rights.remove && !w.focusedId,
-      run: free(() => change(current => ids.reduce(removeModule, current))),
+      run: free(() => void w.carryOut({ name: 'remove_module', params: { instances: ids } })),
       hint: { label: 'Remove', rank: 2.6 },
     },
   ];

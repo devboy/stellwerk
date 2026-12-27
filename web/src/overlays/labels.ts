@@ -6,7 +6,8 @@ import { createNames } from '../model/names.ts';
 import { joinedOutputs, jackStack, stackName, withCables } from '../model/stacks.ts';
 import { deskPatch } from '../model/desk/wiring.ts';
 import { SPEAKERS, type Endpoint } from '../generated/contracts.ts';
-import type { DeskScene } from '../views/desk.ts';
+import { otherSide, type CableSide } from '../model/cableInHand.ts';
+import type { DeskScene, DeskTarget } from '../views/desk.ts';
 import { pointedDeskJack } from '../views/deskJacks.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { type SceneProps } from '../views/scene.ts';
@@ -56,48 +57,63 @@ function jackLabel(patch: Project, jack: Endpoint, named: boolean): Label {
 const deskJackLabel = (project: Project, desk: DeskScene, jack: Endpoint) =>
   jackLabel(deskPatch(project, desk), jack, false);
 
+type CableFact = (cableId: string) => string | undefined;
+
+/** A cable, or with `side` its plug there, with what is known of it. `patch` has the cable and both its ends. */
+function cableLabel(patch: Project, cableId: string, side: CableSide | null, cableFact?: CableFact): Label | null {
+  const cable = patch.patch.connections.find(({ id }) => id === cableId);
+  if (!cable) return null;
+  const names = createNames(patch),
+    warning = joinedOutputs(patch)(cable.from),
+    kind = cableFact?.(cable.id);
+  const tags = namesOnCable(patch, cable.id)
+    .filter(name => name !== kind)
+    .join(', ');
+  const plugs = connectionWords(patch, cable);
+  const detail = (...facts: (string | false)[]) =>
+    [kind, ...facts, plugs, tags].filter(Boolean).join(' · ') || undefined;
+  // A plug is named by the jack it is in, so that it is clear which end comes out.
+  if (side)
+    return {
+      title: stackName(patch, cable[side]),
+      detail: detail(`${side === 'from' ? 'to' : 'from'} ${names.place(cable[otherSide(side)])}`, warning && JOINED),
+      warning,
+    };
+  return { title: `${names.place(cable.from)} → ${names.place(cable.to)}`, detail: detail(warning && JOINED), warning };
+}
+
+/** A cable between things. One with an end out of its jack says so in its menu, which also names the chosen one. */
+function deskCableLabel(
+  project: Project,
+  desk: DeskScene,
+  at: Extract<DeskTarget, { cable: string }>,
+  cableFact?: CableFact,
+): Label | null {
+  const cable = desk.cables.find(({ id }) => id === at.cable);
+  if (!cable || cable.loose.from || cable.loose.to || (at.on === 'cable' && at.cable === desk.selectedCable))
+    return null;
+  return cableLabel(deskPatch(project, desk), at.cable, at.on === 'plug' ? at.side : null, cableFact);
+}
+
 /** What has the pointer on it, spelled out. `named` says that the module's name is written already, so it isn't written again. */
 function pointedLabel(
   project: Project,
   target: RackTarget,
   named: boolean,
-  cableFact?: (cableId: string) => string | undefined,
+  cableFact?: CableFact,
   desk?: DeskScene | null,
 ): Label | null {
   if (target.on === 'nothing') return null;
   if (target.on === 'desk') {
-    const jack = desk && pointedDeskJack(desk, target.at);
+    if (!desk) return null;
+    const { at } = target;
+    if (at.on === 'cable' || at.on === 'plug') return deskCableLabel(project, desk, at, cableFact);
+    const jack = pointedDeskJack(desk, at);
     return jack ? deskJackLabel(project, desk, jack) : null;
   }
   if (target.on === 'holder') return { title: 'Take a cable', detail: 'C' };
-  if (target.on === 'cable' || target.on === 'plug') {
-    const cable = project.patch.connections.find(({ id }) => id === target.cableId);
-    if (!cable) return null;
-    const names = createNames(project),
-      warning = joinedOutputs(project)(cable.from),
-      kind = cableFact?.(cable.id);
-    const tags = namesOnCable(project, cable.id)
-      .filter(name => name !== kind)
-      .join(', ');
-    const plugs = connectionWords(project, cable);
-    const detail = (...facts: (string | false)[]) =>
-      [kind, ...facts, plugs, tags].filter(Boolean).join(' · ') || undefined;
-    // A plug is named by the jack it is in, so that it is clear which end comes out.
-    if (target.on === 'plug')
-      return {
-        title: stackName(project, cable[target.side]),
-        detail: detail(
-          `${target.side === 'from' ? 'to' : 'from'} ${names.place(cable[target.side === 'from' ? 'to' : 'from'])}`,
-          warning && JOINED,
-        ),
-        warning,
-      };
-    return {
-      title: `${names.place(cable.from)} → ${names.place(cable.to)}`,
-      detail: detail(warning && JOINED),
-      warning,
-    };
-  }
+  if (target.on === 'cable' || target.on === 'plug')
+    return cableLabel(project, target.cableId, target.on === 'plug' ? target.side : null, cableFact);
   const found = moduleAt(project, target.instanceId);
   if (!found) return target.on === 'jack' && desk ? deskJackLabel(project, desk, jackOf(target)!) : null;
   if (target.on === 'jack') return jackLabel(project, jackOf(target)!, named);

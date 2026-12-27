@@ -8,7 +8,7 @@ import { NOTHING, oneModule } from '../model/selection';
 import { jackStack } from '../model/stacks';
 import type { Action, Workbench } from './api';
 import { keyNames } from './keys';
-import { LOOSE, matchRank } from './searchTerms';
+import { LOOSE, matchRank } from '../model/searchTerms';
 import { searchPlace } from '../views/searchPlace';
 
 type Found = Result & {
@@ -21,7 +21,7 @@ const MOST = 60,
 
 /** One search for everything: what can be done, modules, jacks, tags and cables. With a cable in hand, picking a jack plugs it in. */
 export function CommandSearch({ workbench, actions }: { workbench: Workbench; actions: readonly Action[] }) {
-  const { project, hand, openSheet, select, camera, plugIn, light, tagFilter } = workbench,
+  const { project, hand, openSheet, select, camera, plugIn, light, tags, tagFilter } = workbench,
     holding = hand.kind === 'cable';
   const show = (instanceId: string) => camera({ to: 'modules', instanceIds: [instanceId] });
   const goToJack = (jack: Endpoint) => {
@@ -76,7 +76,7 @@ export function CommandSearch({ workbench, actions }: { workbench: Workbench; ac
             pick: () => goToJack(jack),
           });
         }
-      for (const { key, group, title, detail, selection, tagId } of findItems(project, query)) {
+      for (const { key, group, title, detail, selection, tagId } of findItems(tags.project, query)) {
         const at = rank(title, query) ?? LOOSE;
         found.push({
           key,

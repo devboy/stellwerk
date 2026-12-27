@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Action, Feature, Workbench } from '../workbench/api';
+import { SIGNAL_SHEET, type Action, type Feature, type Workbench } from '../workbench/api';
 import { keyNames } from '../workbench/keys';
 import { jackOf } from '../views/rackGesture';
 import type { SignalPort } from '../rack3d/view/specialViews';
@@ -11,7 +11,6 @@ import { readSignals } from './signal/signalGraph';
 import { streamTags } from './signal/streamTags';
 
 /** The signal world is open while the workbench shows it as its sheet. */
-const SIGNAL_SHEET = 'signal';
 
 const STEPS: readonly [key: string, step: Step, title: string][] = [
   ['arrowright', 'onwards', 'Follow the signal'],
