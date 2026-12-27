@@ -8,7 +8,6 @@ import script from './files/page.js?raw';
 import style from './files/page.css?raw';
 import { privateParts } from './privateParts.ts';
 import { publicPatch, type PublicChoice } from './publicPatch.ts';
-import { loadPart } from '../../release/parts.ts';
 import { pageRenderer } from './renderer.ts';
 import { SharePage } from './SharePage.tsx';
 import type { PageCamera, PageFile, PageProgress } from './shootPage.ts';
@@ -42,7 +41,7 @@ async function faceplate(definition: Definition): Promise<Blob> {
 
 async function pageText(order: PageOrder, project: Project, turn: number) {
   const { patch, faceplates } = publicPatch(project, order);
-  const renderer = await loadPart(pageRenderer);
+  const renderer = await pageRenderer();
   if (!renderer) throw new Error('Reload Stellwerk to make this page.');
   const { renderToStaticMarkup } = renderer;
   return {

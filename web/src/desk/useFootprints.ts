@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Project } from '../generated/contracts.ts';
-import { loadPart } from '../release/parts.ts';
+import { loadPart } from '../loading/parts.ts';
 import { sizeOf } from '../model/desk/outline.ts';
 import type { Measured } from './layout.ts';
 

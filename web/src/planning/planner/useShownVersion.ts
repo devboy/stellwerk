@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import type { PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api';
@@ -14,7 +15,7 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
     try {
       return (await work()) !== false;
     } catch (cause) {
-      latest.current.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+      latest.current.notify({ text: messageOf(cause), tone: 'problem' });
       return false;
     }
   }, []);

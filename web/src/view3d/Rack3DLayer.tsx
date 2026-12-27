@@ -1,4 +1,4 @@
-import { askForReload, loadPart } from '../release/parts';
+import { askForReload, loadPart } from '../loading/parts';
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '../design';
 import { useFolding } from '../spatial/flat/useFolding';

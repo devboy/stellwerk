@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useState } from 'react';
 import type { Project } from '../../generated/contracts';
 import { loadVersion } from './planningClient';
@@ -18,7 +19,7 @@ export function useVersionProject(
         if (current) setLoaded({ id, project, problem: null });
       },
       cause => {
-        if (current) setLoaded({ id, project: null, problem: String((cause as Error).message ?? cause) });
+        if (current) setLoaded({ id, project: null, problem: messageOf(cause) });
       },
     );
     return () => {

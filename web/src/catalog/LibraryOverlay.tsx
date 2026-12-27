@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadModules, moduleInFull, useArrivals, useListed } from '../client/library';
 import { Button } from '../design';
@@ -59,7 +60,7 @@ export function LibraryOverlay({
     let left = false;
     loadModules(wanted).catch((cause: Error) => {
       if (left) return;
-      setNotice(cause.message);
+      setNotice(messageOf(cause));
       if (editor.waitingId && wanted.includes(editor.waitingId)) editor.keepCurrent();
       else editor.close();
     });
@@ -78,7 +79,7 @@ export function LibraryOverlay({
         async () => {
           if (openNow.current) await create(duplicateDefinition(named(id)!, freeID(id, listed)));
         },
-        (cause: Error) => setNotice(cause.message),
+        (cause: Error) => setNotice(messageOf(cause)),
       )
       .finally(() => (copying.current = false));
   };
@@ -101,9 +102,7 @@ export function LibraryOverlay({
   };
   const save = (ids?: string[], name?: string) => {
     setNotice('');
-    void exportBundle(rack, ids, name).catch((error: unknown) =>
-      setNotice(error instanceof Error ? error.message : String(error)),
-    );
+    void exportBundle(rack, ids, name).catch((error: unknown) => setNotice(messageOf(error)));
   };
   const title = definition
     ? `${definition.manufacturer} ${definition.model}`
