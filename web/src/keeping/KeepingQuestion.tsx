@@ -12,6 +12,8 @@ type Props = {
   storage: StorageAdvice;
   /** Asks the browser to keep the work, where that takes a press of the user. */
   onKeep?(): void;
+  /** Whether a reminder may show now. */
+  mayRemind: boolean;
   /** Leads to the page that saves a file. */
   onSaveFile(): void;
   onCancel(): void;
@@ -24,6 +26,7 @@ export function KeepingQuestion({
   files,
   storage: { said, kept, dismiss },
   onKeep,
+  mayRemind,
   onSaveFile,
   onCancel,
 }: Props) {
@@ -54,7 +57,7 @@ export function KeepingQuestion({
         </Button>
       </Ask>
     );
-  if (!said) return null;
+  if (!said || !mayRemind) return null;
   const text = {
     full: 'Soon nothing more can be saved. Save everything to a file, then free some space.',
     forgets: 'Safari deletes what a page keeps after seven days without a visit.',

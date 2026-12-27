@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
@@ -28,6 +28,7 @@ import { ViewBar } from './ViewBar';
 import './workbench.css';
 import { LookCard } from './LookCard';
 import { Welcome } from '../welcome/Welcome';
+import { useWelcomePending } from '../welcome/useWelcome';
 import { useNewRackInSight } from '../welcome/inSight';
 import { rackSummary, spokenState } from './spoken';
 import { useFirstSteps } from './useFirstSteps';
@@ -60,9 +61,12 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const { display } = view,
     { lookOnly } = display;
   const steps = useFirstSteps(workbench, display.sounds);
-  const guide = steps.lesson && !workbench.focusedId && !workbench.shown && (
+  // One help at a time: the first steps wait for the welcome to be answered.
+  const welcoming = useWelcomePending();
+  const guide = steps.lesson && !welcoming && !workbench.focusedId && !workbench.shown && (
     <FirstSteps
       lesson={steps.lesson}
+      view={workbench.view}
       did={steps.did}
       calmer={display.movesAgainstWish ? () => display.setAnimations(false) : null}
       turnSoundOn={() => display.setSounds(true)}
@@ -113,6 +117,15 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         : saveState === 'rejected'
           ? { text: 'Not saved', problem: true }
           : null;
+
+  useEffect(() => {
+    if (view.display.flatForSpeed)
+      notify({
+        text: '3D is slow on this computer. You are in 2D.',
+        action: { label: 'Try 3D anyway', run: () => workbench.setView('3D') },
+        stays: true,
+      });
+  }, [view.display.flatForSpeed]);
 
   const unavailable = () => {
     const needs = features.find(({ needs3D }) => needs3D)?.needs3D;

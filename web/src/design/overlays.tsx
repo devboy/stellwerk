@@ -116,8 +116,8 @@ export function Ask({
   title: string;
   text: string;
   /**
-   * One question is shown at a time: what takes something away comes `first`, a reminder `later`. A reminder stays for
-   * as long as one likes, so it stands below, where the rack makes room for it.
+   * One question is shown at a time: what takes something away comes `first`, a reminder `later`. A reminder stands
+   * below, where notices are, and leaves the picture as it is.
    */
   turn?: 'first' | 'later';
   children: ReactNode;
@@ -127,7 +127,7 @@ export function Ask({
       className="k-ask k-solid k-ui"
       aria-label={title}
       data-turn={turn}
-      data-covers={turn === 'later' ? 'bottom' : 'top'}
+      data-covers={turn === 'later' ? undefined : 'top'}
     >
       <div>
         <h2 className="k-heading">{title}</h2>

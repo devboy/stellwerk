@@ -23,11 +23,13 @@
       #start i { width: 140px; height: 1px; margin-top: 4px; background: rgb(251 250 246 / .14); opacity: 0; animation: start-late .4s 1s forwards; }
       #start i::after { content: ''; display: block; height: 1px; background: var(--light); transform-origin: left; transform: scaleX(var(--progress, 0)); transition: transform .3s ease-out; }
       #start[data-gone] { opacity: 0; pointer-events: none; }
+      /* Never silent: a wait that lasts says what it is. */
+      #start .wait { font-size: 14px; opacity: 0; animation: start-late .4s 3s forwards; }
       @keyframes start-late { to { opacity: 1; } }
       /* The way out stays a transition, only too short to see: the screen is removed when it ends. */
       @media (prefers-reduced-motion: reduce) {
         #start { transition: opacity 1ms; }
-        #start img, #start i { animation-duration: 1ms; }
+        #start img, #start i, #start .wait { animation-duration: 1ms; }
         #start i::after { transition: none; }
       }
     </style>
@@ -37,6 +39,7 @@
       <div class="lockup" role="img" aria-label="Stellwerk"><!-- logo --></div>
       <p><!-- description --></p>
       <i></i>
+      <p class="wait" role="status">Loading the studio…</p>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

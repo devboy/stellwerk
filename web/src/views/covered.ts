@@ -1,15 +1,29 @@
+/**
+ * What of the app lies over the picture. An overlay says so itself:
+ *
+ * - `data-covers="left"`, `"right"`, `"top"` or `"bottom"` names the edge it takes; side sheets need no word.
+ * - `data-home` beside it: only the view at home keeps clear of it, and it never moves the camera by itself.
+ * - `data-passing` beside it: views make room when it comes, and stay where they are when it goes.
+ */
+
 /** The parts of the picture that something lies over, in pixels from each edge. */
 export type Covered = { left: number; right: number; top: number; bottom: number };
 
 const COVERS = '.k-sheet--side, .k-sheet--beside, [data-covers]';
 /** What stays beside the rack, so that the views make room for it. The bars at the top and the lists to pick from don't count. */
-const LASTING = '.k-sheet--side, .k-sheet--beside, [data-covers]:not([data-covers="top"], .search-column)';
+const LASTING = '.k-sheet--side, .k-sheet--beside, [data-covers]:not([data-covers="top"], [data-home], .search-column)';
 
-/** Calls `changed` whenever something that stays beside the rack comes or goes. Returns how to stop. */
+/** Calls `changed` whenever something that stays beside the rack comes, or goes for good. Returns how to stop. */
 export function watchCovering(changed: () => void): () => void {
-  const covers = (node: Node) => node instanceof Element && (node.matches(LASTING) || !!node.querySelector(LASTING));
+  const covers = (node: Node, what: string) =>
+    node instanceof Element && (node.matches(what) || !!node.querySelector(what));
   const observer = new MutationObserver(records => {
-    if (records.some(({ addedNodes, removedNodes }) => [...addedNodes, ...removedNodes].some(covers))) changed();
+    const moves = records.some(
+      ({ addedNodes, removedNodes }) =>
+        [...addedNodes].some(node => covers(node, LASTING)) ||
+        [...removedNodes].some(node => covers(node, LASTING) && !covers(node, '[data-passing]')),
+    );
+    if (moves) changed();
   });
   observer.observe(document.body, { childList: true, subtree: true });
   return () => observer.disconnect();
@@ -23,11 +37,12 @@ function atRest(element: Element): DOMRect {
   return new DOMRect(box.x - m41, box.y - m42, box.width, box.height);
 }
 
-/** Measures side sheets and everything marked with `data-covers="left"`, `"right"`, `"top"` or `"bottom"`. */
-export function coveredEdges(picture: Element): Covered {
+/** Measures what lies over the picture, for the view at home with what only that one keeps clear of. */
+export function coveredEdges(picture: Element, home = false): Covered {
   const box = picture.getBoundingClientRect(),
     covered: Covered = { left: 0, right: 0, top: 0, bottom: 0 };
   for (const element of document.querySelectorAll<HTMLElement>(COVERS)) {
+    if (!home && element.dataset.home !== undefined) continue;
     const over = atRest(element),
       edge = element.dataset.covers ?? (element.matches('.k-sheet--beside') ? 'left' : 'right');
     if (!over.width || !over.height) continue;

@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { setMotion, type InterfaceSize } from '../design';
 import type { FrameRate } from '../frames/pace';
 import { pictureFrames } from '../frames/pictureFrames';
 import type { Sharpness } from '../rack3d/sharpness';
 import { useSoundSwitch } from '../sound';
+import { studioGate, useStudioHeld } from '../view3d/studioGate';
 import type { CablesShown } from '../views/scene';
 import type { View } from './api';
 import { usePreference } from '../client/preferences';
@@ -13,7 +14,16 @@ export const useInterfaceSize = () => usePreference<InterfaceSize>('interfaceSiz
 
 /** How the rack is shown. Every one of these is the user's own choice for this browser and changes nothing in the project. */
 export function useDisplay() {
-  const [view, setView] = usePreference<View>('view', '3D');
+  const [chosenView, chooseView] = usePreference<View>('view', '3D');
+  const held = useStudioHeld(),
+    view: View = held ? '2D' : chosenView;
+  const setView = useCallback(
+    (next: View) => {
+      if (next === '3D') studioGate.open();
+      chooseView(next);
+    },
+    [chooseView],
+  );
   const [cablesShown, setCablesShown] = usePreference<CablesShown>('cables', 'all');
   const [animations, setAnimations] = usePreference('animations', true);
   const [studioEnvironment, setStudioEnvironment] = usePreference('studioEnvironment', true);
@@ -33,6 +43,8 @@ export function useDisplay() {
   return {
     view,
     setView,
+    /** 3D was asked for, and this computer is too slow for it. */
+    flatForSpeed: held === 'slow' && chosenView === '3D',
     cablesShown,
     setCablesShown,
     animations,

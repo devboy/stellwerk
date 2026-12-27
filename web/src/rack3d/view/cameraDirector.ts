@@ -25,6 +25,7 @@ import {
 } from '../cameraLimits.ts';
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
 import { pointBox } from '../highlights.ts';
+import { homeFraming } from '../homeFraming.ts';
 import type { PickPanel } from '../picker.ts';
 import { SPEAKER, speakerMiddle } from '../scenery/speakers.ts';
 import { speakersInUse } from './deskCamera.ts';
@@ -157,16 +158,21 @@ export function createCameraDirector({
 
   /** Whether the camera is with the module in focus. */
   const atModule = () => framing?.kind === 'module' && framing.id === props().focusedId;
-  /** The part of the picture that nothing lies over. */
-  const uncovered = (): FreeArea => {
-    const { left, right, bottom } = coveredEdges(host),
+  /**
+   * The part of the picture that nothing lies over. The view at home also keeps clear of the bars at the top and the
+   * bottom; the others let those lie over their edges.
+   */
+  const uncovered = (home = false): FreeArea => {
+    const covered = coveredEdges(host, home),
+      { left, right, bottom } = covered,
+      top = home ? covered.top : 0,
       width = Math.max(1, host.clientWidth),
       height = Math.max(1, host.clientHeight);
     return {
       width: 1 - (left + right) / width,
-      height: 1 - bottom / height,
+      height: 1 - (top + bottom) / height,
       aside: (right - left) / width,
-      raise: bottom / 2 / height,
+      raise: (bottom - top) / 2 / height,
     };
   };
   /** The free part the camera was last placed for. */
@@ -197,21 +203,18 @@ export function createCameraDirector({
       return taken.max.x > bounds.min.x && taken.min.x < bounds.max.x && taken.max.z > bounds.max.z;
     });
   };
-  /** The corners of all that belongs to the rack: the case, the cable holder and what lies on the desk. */
-  const setUp = (): THREE.Vector3[] => {
+  /** The corners of the rack as it is by itself: the case, the cable holder and its modules on the desk. */
+  const ownSetUp = (): THREE.Vector3[] => {
     const { project, modulesInHand } = props(),
       { placements } = indexProject(project),
       inHand = new Set(modulesInHand?.ids);
     const onDesk = [...model.panels.values()].filter(
       ({ instanceId }) => !placements.has(instanceId) && !inHand.has(instanceId),
     );
-    return [
-      ...caseCorners(),
-      ...boxCorners(surroundings.holderBounds()),
-      ...onDesk.flatMap(panelCorners),
-      ...inFront().flatMap(corners),
-    ];
+    return [...caseCorners(), ...boxCorners(surroundings.holderBounds()), ...onDesk.flatMap(panelCorners)];
   };
+  /** The same with what stands in front of it. */
+  const setUp = (): THREE.Vector3[] => [...ownSetUp(), ...inFront().flatMap(corners)];
   /** The corners of the speakers, while they have a part in what is done. */
   const speakers = (): THREE.Vector3[] =>
     speakersInUse(props().desk)
@@ -330,8 +333,12 @@ export function createCameraDirector({
     if (next.kind === 'studio') return studioPose(surroundings.layout, rig.camera.aspect);
     if (next.kind === 'home') {
       // Next to words the rack counts, not what stands around it, which would keep it away from them.
-      const free = uncovered();
-      return rig.framing(free.width < 1 ? caseCorners() : setUp(), facing(viewOf(props().project, HOME_VIEW)), free);
+      const free = uncovered(true),
+        view = facing(viewOf(props().project, HOME_VIEW));
+      if (free.width < 1) return rig.framing(caseCorners(), view, free);
+      const rack = things.hand(),
+        beside = things.standing().filter(thing => thing.unit !== rack);
+      return homeFraming(ownSetUp(), beside.map(corners), view, rig.camera.aspect, free);
     }
     if (next.kind === 'rack') {
       const view = RACK_VIEWS[next.view];

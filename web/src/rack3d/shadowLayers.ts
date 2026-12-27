@@ -1,3 +1,4 @@
+import { programsReady } from './programsReady.ts';
 import * as THREE from 'three';
 import { shaderBuilt } from './gpuFence.ts';
 import { createShadowCasters } from './shadowCasters.ts';
@@ -69,7 +70,7 @@ export function createShadowLayers(renderer: THREE.WebGLRenderer, size: number, 
     compile() {
       // Shaders differ by whether they draw to the screen, so a layer has to be in place.
       renderer.setRenderTarget(targets[0]!.target);
-      const compiled = renderer.compileAsync(casters.scene, new THREE.PerspectiveCamera());
+      const compiled = programsReady(renderer, casters.scene, new THREE.PerspectiveCamera());
       renderer.setRenderTarget(null);
       return compiled.then(() => shaderBuilt(gl));
     },
