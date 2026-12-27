@@ -17,6 +17,5 @@ scenario('pointer: a copied desk cable keeps its tag', startServer, async (serve
   await plug.hover();
   await page.keyboard.press('q');
   await app.patch(['maths', 'out3'], ['vca', 'in4']);
-  await app.plugAt('vca', 'in4').click();
   await app.cableMenu.getByRole('button', { name: 'Remove Outbound' }).waitFor();
 });
