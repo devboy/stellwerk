@@ -41,6 +41,7 @@ files > generated
 files > model
 files > planning
 files > planning/model
+files > share
 files > workbench
 gearPage > .
 gearPage > backend
@@ -123,6 +124,7 @@ sound > workbench
 spatial > .
 spatial > design
 spatial > generated
+spatial > hardware
 spatial > model
 spatial > rack2d
 spatial > rack3d
