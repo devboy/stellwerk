@@ -1,0 +1,197 @@
+{
+  "id": "doepfer/a-124-2se",
+  "manufacturer": "Doepfer",
+  "model": "A-124-2SE",
+  "aliases": ["A-124-2 SE", "A-124-2 Wasp Filter SE", "A-124-2 VCF 5", "A-124-2", "A-124-2 Wasp Filter"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Slim special edition of the Wasp-style twelve-decibel multimode filter, in black with yellow print. It has a low-to-high-pass mix output, a band-pass output and one further output set by jumper to low-pass or high-pass, and it does not self-oscillate.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1242.htm",
+    "label": "Maker page, power: +40mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "In",
+      "xMm": 5.2,
+      "yMm": 89.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 145,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix",
+      "xMm": 15.2,
+      "yMm": 89.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lpHpOut",
+      "label": "L/H",
+      "xMm": 5.2,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bpOut",
+      "label": "BP",
+      "xMm": 15.2,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 5.2,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 105,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 15.2,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frq",
+      "label": "Frequ",
+      "xMm": 8.4,
+      "yMm": 18.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.8,
+      "color": "#e39446",
+      "bodyColor": "#c67f38",
+      "grip": "notched",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#17181a"
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV2",
+      "xMm": 8.4,
+      "yMm": 33.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.8,
+      "color": "#e39446",
+      "bodyColor": "#c67f38",
+      "grip": "notched",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#17181a"
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "xMm": 8.4,
+      "yMm": 48.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.8,
+      "color": "#e39446",
+      "bodyColor": "#c67f38",
+      "grip": "notched",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#17181a"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 8.4,
+      "yMm": 63.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#202022",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "lev",
+      "label": "Input Level",
+      "xMm": 8.4,
+      "yMm": 76.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 7,
+      "color": "#202022",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1242.htm",
+      "label": "Doepfer product page: 4 HP, depth 45 mm, power, jacks, controls, special edition; its picture placed the parts"
+    },
+    {
+      "url": "https://doepfer.de/a124.htm",
+      "label": "Doepfer A-124 page: the circuit the slim version shares"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "variants": {
-    "noise-engineering/desmodus-versio/black": {"panel":"#0e0e10","ink":"#f4f3ee","knob":"#0b0c0e","lamp":"#8f8e8a","finish":"anodised"}
+    "noise-engineering/desmodus-versio/black": {"panel":"#0e0e10","ink":"#f4f3ee","knob":"#0b0c0e","lamp":"#8f8e8a","finish":"anodised"},
+    "noise-engineering/desmodus-versio/silver": {"panel":"#d6d7d9","ink":"#141416","knob":"#d6d7d9","lamp":"#8f8e8a","finish":"brushed"}
   },
   "maker": "Noise Engineering",
   "screwStyle": "hole",
@@ -38,7 +39,7 @@
     {"shape":[[47.05,11.87],[49.02,11.87],[47.74,13.58]],"fill":"$ink"},
     {"line":[[43.64,10.16],[42.87,9.39],[41.93,9.48],[41.67,10.16],[41.93,10.85],[42.87,10.93],[43.64,10.16],[44.41,9.39],[45.35,9.48],[45.6,10.16],[45.35,10.85],[44.41,10.93],[43.64,10.16]],"weight":0.55},
     {"dot":[43.64,11.53],"r":0.26},
-    {"text":"0","at":[38.43,22.97],"cap":1.88,"length":1.02},
+    {"text":"0","at":[38.1,23.6],"cap":1.88,"length":1.02},
     {"line":[[48.42,24.08],[49.1,24.08],[49.44,21.69],[50.13,21.52]],"weight":0.5},
     {"line":[[19.13,32.79],[20.84,33.22],[22.12,34.76],[23.4,35.44]],"weight":0.6},
     {"line":[[31.43,32.79],[29.63,33.22],[28.27,34.76],[26.9,35.44]],"weight":0.6},

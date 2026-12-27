@@ -1,0 +1,74 @@
+{
+ "variants": {
+  "other-unknown/mutated-diy-passive-multiple": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "finish": "brushed"
+  }
+ },
+ "maker": "DIY",
+ "name": "MULT",
+ "title": {
+  "text": "MULT",
+  "at": [
+   5.1,
+   8.8
+  ],
+  "cap": 2.2,
+  "length": 7.4
+ },
+ "sign": {
+  "text": "DIY",
+  "at": [
+   5.1,
+   121.3
+  ],
+  "cap": 1.8,
+  "length": 4.6
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     5.1,
+     17
+    ],
+    [
+     5.1,
+     56
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     5.1,
+     74
+    ],
+    [
+     5.1,
+     113
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     1.5,
+     65
+    ],
+    [
+     8.7,
+     65
+    ]
+   ],
+   "weight": 0.4
+  }
+ ]
+}

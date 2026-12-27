@@ -1,0 +1,176 @@
+{
+  "id": "zlob/svf",
+  "manufacturer": "Złob",
+  "model": "SVF",
+  "aliases": ["SVF (B/W)"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 46,
+  "description": "A 12 dB state variable filter with high-pass, band-pass and low-pass outputs and two inputs, one of which can be set by jumper to be pinged. Resonance behaviour, from clean to self-oscillating, is also chosen with jumpers.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://zlobmodular.com/product/svf",
+    "label": "Maker page, power: +12v: 15mA max, -12v: 15mA max"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 5.3,
+      "yMm": 76.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "acv",
+      "label": "ACV",
+      "xMm": 15.1,
+      "yMm": 76.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.3,
+      "yMm": 87.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "png",
+      "label": "PNG",
+      "xMm": 15.1,
+      "yMm": 87.8,
+      "direction": "in",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 10.1,
+      "yMm": 100.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 5.3,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 15.1,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "kind": "knob",
+      "xMm": 10.1,
+      "yMm": 14.4,
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#101012",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "resonance",
+      "label": "REZ",
+      "kind": "knob",
+      "xMm": 10.1,
+      "yMm": 37.7,
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#101012",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "attvert",
+      "label": "ATTVERT",
+      "kind": "knob",
+      "xMm": 10.1,
+      "yMm": 61.8,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#101012",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://zlobmodular.com/product/svf",
+      "label": "Maker product page: 4 HP, depth, current, functions; photos of both sides of the panel for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.5
+    }
+  ],
+  "screwColor": "#3c3c3e",
+  "variants": [
+    {
+      "id": "classic",
+      "name": "Classic (black and white)"
+    },
+    {
+      "id": "soulless",
+      "name": "Soulless",
+      "screws": [
+        {
+          "x": 12.5,
+          "y": 3
+        },
+        {
+          "x": 12.5,
+          "y": 125.5
+        }
+      ]
+    }
+  ],
+  "defaultVariant": "classic"
+}

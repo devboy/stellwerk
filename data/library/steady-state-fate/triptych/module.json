@@ -1,0 +1,408 @@
+{
+  "id": "steady-state-fate/triptych",
+  "manufacturer": "Steady State Fate",
+  "model": "Triptych",
+  "aliases": ["BII Triptych", "BII Electronics x SSF Triptych", "SSF Triptych"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "description": "An analog effects voice that chains distortion, a bucket-brigade flanger and comb, and a multimode filter between input and output VCAs, with the order of the stages switchable. It takes drums or synth lines from mild grit to self-oscillating chaos.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 119,
+    "minus12Ma": 95,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-triptych-manual.pdf",
+    "label": "Maker manual: Power Consumption: +119mA, -95mA"
+  },
+  "ports": [
+    {
+      "id": "inLvl",
+      "label": "IN LVL",
+      "xMm": 6,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "loHiCv",
+      "label": "LO-HI",
+      "xMm": 18,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cutoffCv",
+      "label": "CUTOFF",
+      "xMm": 29.8,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "resCv",
+      "label": "RES",
+      "xMm": 41.6,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "invNrmCv",
+      "label": "INV-NRM",
+      "xMm": 53.4,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "outLvl",
+      "label": "OUT LVL",
+      "xMm": 65.5,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 6,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "sweepCv",
+      "label": "SWEEP",
+      "xMm": 18,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "dryWetCv",
+      "label": "DRY-WET",
+      "xMm": 29.8,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "distCv",
+      "label": "DIST",
+      "xMm": 41.6,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "regenCv",
+      "label": "REGEN",
+      "xMm": 53.4,
+      "yMm": 111.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 65.5,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "inputLevel",
+      "label": "INPUT",
+      "xMm": 9.7,
+      "yMm": 16.5,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "outputLevel",
+      "label": "OUTPUT",
+      "xMm": 61.7,
+      "yMm": 17.3,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 15.2,
+      "yMm": 37.7,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "xMm": 56.5,
+      "yMm": 37.9,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "distortion",
+      "label": "DISTORTION",
+      "xMm": 35.7,
+      "yMm": 49.5,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "sweep",
+      "label": "SWEEP",
+      "xMm": 10.2,
+      "yMm": 59.2,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "regen",
+      "label": "REGEN",
+      "xMm": 62,
+      "yMm": 59.4,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY-WET",
+      "xMm": 35.7,
+      "yMm": 72.3,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f4f4f2",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "sweepAtt",
+      "label": "SWEEP CV",
+      "xMm": 7.8,
+      "yMm": 83.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "cutoffAtt",
+      "label": "CUTOFF CV",
+      "xMm": 22.2,
+      "yMm": 83.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "distAtt",
+      "label": "DISTORTION CV",
+      "xMm": 49.5,
+      "yMm": 83.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "regenAtt",
+      "label": "REGEN CV",
+      "xMm": 63.9,
+      "yMm": 83.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "vcfRoute",
+      "label": "PRE/POST VCF",
+      "xMm": 27.3,
+      "yMm": 15.1,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "physicalType": "pushbutton",
+      "color": "#8c8a82"
+    },
+    {
+      "id": "fxRoute",
+      "label": "DST/CMB FX",
+      "xMm": 44,
+      "yMm": 15.1,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "physicalType": "pushbutton",
+      "color": "#8c8a82"
+    },
+    {
+      "id": "vcfType",
+      "label": "LP/BP/HP",
+      "xMm": 35.5,
+      "yMm": 25,
+      "kind": "switch",
+      "diameterMm": 3.4,
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "axis": "horizontal",
+      "travelMm": 7.2,
+      "capWidthMm": 2.6,
+      "capLengthMm": 3,
+      "color": "#141415"
+    },
+    {
+      "id": "distType",
+      "label": "I/II",
+      "xMm": 35.5,
+      "yMm": 34.4,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "physicalType": "pushbutton",
+      "color": "#8c8a82"
+    },
+    {
+      "id": "range",
+      "label": "LO/HI",
+      "xMm": 21.7,
+      "yMm": 68.3,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "physicalType": "pushbutton",
+      "color": "#8c8a82"
+    },
+    {
+      "id": "feedbackType",
+      "label": "INV/NRM",
+      "xMm": 49.4,
+      "yMm": 68.4,
+      "kind": "button",
+      "diameterMm": 4.8,
+      "physicalType": "pushbutton",
+      "color": "#8c8a82"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://steadystatefate.com/products/triptych",
+      "label": "Steady State Fate product page: description, front photo"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-triptych-manual.pdf",
+      "label": "Maker manual: jacks, controls, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

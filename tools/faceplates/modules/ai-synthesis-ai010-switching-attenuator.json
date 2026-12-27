@@ -1,0 +1,126 @@
+{
+ "variants": {
+  "ai-synthesis/ai010-switching-attenuator/black": {
+   "panel": "#22241f",
+   "ink": "#e4ecee",
+   "line": "#b39b55",
+   "finish": "satin"
+  },
+  "ai-synthesis/ai010-switching-attenuator/silver": {
+   "panel": "#c4c4c0",
+   "ink": "#151515",
+   "line": "#151515",
+   "finish": "brushed"
+  }
+ },
+ "maker": "AI",
+ "name": "AI010",
+ "screwStyle": "oval",
+ "title": {
+  "text": "AI010",
+  "at": [
+   5.3,
+   8.8
+  ],
+  "cap": 2.5,
+  "length": 5.4
+ },
+ "sign": {
+  "text": "AI",
+  "at": [
+   5.3,
+   120.2
+  ],
+  "cap": 1.9,
+  "length": 2.2
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     5.3,
+     16
+    ],
+    [
+     5.3,
+     43.6
+    ]
+   ],
+   "color": "$line",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     5.3,
+     57.4
+    ],
+    [
+     5.3,
+     71
+    ]
+   ],
+   "color": "$line",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     5.3,
+     85
+    ],
+    [
+     5.3,
+     112.3
+    ]
+   ],
+   "color": "$line",
+   "weight": 0.4
+  },
+  {
+   "shape": [
+    [
+     4.15,
+     49.900000000000006
+    ],
+    [
+     6.45,
+     49.900000000000006
+    ],
+    [
+     5.3,
+     51.6
+    ]
+   ],
+   "fill": "$line"
+  },
+  {
+   "shape": [
+    [
+     4.15,
+     77.2
+    ],
+    [
+     6.45,
+     77.2
+    ],
+    [
+     5.3,
+     78.9
+    ]
+   ],
+   "fill": "$line"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 400
+  }
+ }
+}

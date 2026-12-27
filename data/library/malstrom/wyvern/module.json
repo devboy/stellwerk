@@ -1,0 +1,353 @@
+{
+  "id": "malstrom/wyvern",
+  "manufacturer": "Malstrom Audio",
+  "model": "Wyvern",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo saturator that shapes the spectrum with an equaliser before the distortion stage, then filters and blends the result with the dry signal. It adds anything from gentle warmth to hard clipping, on single voices or a whole mix.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 165,
+    "minus12Ma": 150,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.signalsounds.com/Malstrom-Wyvern-Eurorack-Stereo-Saturation-Module",
+    "label": "Dealer Signal Sounds, technical spec: Power: 165 mA +12V / 150 mA -12V (the maker's site is closed to automated reading)"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 4.7,
+      "yMm": 15.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 4.7,
+      "yMm": 28.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE CV",
+      "xMm": 4.4,
+      "yMm": 63.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "resonanceCv",
+      "label": "RESONANCE CV",
+      "xMm": 56.1,
+      "yMm": 63.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "levelCv",
+      "label": "LEVEL CV",
+      "xMm": 56.1,
+      "yMm": 76.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "inL",
+      "label": "LEFT IN",
+      "xMm": 4.4,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "inR",
+      "label": "RIGHT IN",
+      "xMm": 14.7,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "hpCv",
+      "label": "HP",
+      "xMm": 25.5,
+      "yMm": 112.3,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "lpCv",
+      "label": "LP",
+      "xMm": 35.7,
+      "yMm": 112.3,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "outL",
+      "label": "LEFT OUT",
+      "xMm": 45.6,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "outR",
+      "label": "RIGHT OUT",
+      "xMm": 56,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 26.6,
+      "yMm": 28.1,
+      "kind": "knob",
+      "diameterMm": 23,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "none",
+      "markColor": "#161618",
+      "default": 5,
+      "skirt": {
+        "color": "#e4e4e2",
+        "knob": 0.5,
+        "dot": "#161618",
+        "sign": "triangle"
+      }
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 51.9,
+      "yMm": 21.8,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 5
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM amount",
+      "xMm": 7.1,
+      "yMm": 46.1,
+      "kind": "knob",
+      "diameterMm": 8.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 48.6,
+      "yMm": 45.7,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 0
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 20.1,
+      "yMm": 58.1,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 0
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 40.8,
+      "yMm": 69.8,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 10
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 9.3,
+      "yMm": 94.8,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 0
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 30.1,
+      "yMm": 94.8,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 10
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 51.1,
+      "yMm": 94.4,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#dcdcda",
+      "bodyColor": "#c4c4c2",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#161618",
+      "default": 10
+    },
+    {
+      "id": "fType",
+      "label": "F-TYPE",
+      "xMm": 34.3,
+      "yMm": 51.9,
+      "kind": "switch",
+      "diameterMm": 4.6,
+      "physicalType": "toggle",
+      "nut": "round",
+      "options": [
+        "Low shelf",
+        "High shelf",
+        "Bell"
+      ]
+    },
+    {
+      "id": "boost",
+      "label": "BOOST",
+      "xMm": 14.7,
+      "yMm": 76,
+      "kind": "switch",
+      "diameterMm": 4.6,
+      "physicalType": "toggle",
+      "nut": "round",
+      "options": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "id": "sType",
+      "label": "S-TYPE",
+      "xMm": 25.2,
+      "yMm": 76,
+      "kind": "switch",
+      "diameterMm": 4.6,
+      "physicalType": "toggle",
+      "nut": "round",
+      "options": [
+        "Soft",
+        "Hard",
+        "Allpass"
+      ]
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.6,
+      "y": 3
+    },
+    {
+      "x": 55,
+      "y": 3
+    },
+    {
+      "x": 5.6,
+      "y": 125.7
+    },
+    {
+      "x": 55,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.signalsounds.com/Malstrom-Wyvern-Eurorack-Stereo-Saturation-Module",
+      "label": "Dealer Signal Sounds: description, width, depth, current, front photo; jacks and controls read from the photo, their directions partly inferred"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate, read from a dealer's page and photo: the maker's page and manual could not be read. Signal directions are partly inferred, and the order of the positions of the three switches is not known."
+}

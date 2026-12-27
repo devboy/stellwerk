@@ -1,0 +1,381 @@
+{
+  "id": "avalon-harmonics/cvmod4",
+  "manufacturer": "Avalon Harmonics",
+  "model": "CVMod4",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four channels that each attenuvert an incoming voltage and add an offset from a slider, or serve as a fixed voltage source. Switches pass a channel's output on to the next one, turning them into a CV mixer.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 57,
+    "minus12Ma": 52,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://avalon-harmonics.com/module/CVMod4",
+    "label": "Maker product page: +12V: 57mA, -12V: 52mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "CH1 OUT",
+      "xMm": 6.4,
+      "yMm": 16.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "in1",
+      "label": "CH1 IN",
+      "xMm": 6.4,
+      "yMm": 27.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#141416",
+      "nutColor": "#141416",
+      "sleeveColor": "#d8d6d0"
+    },
+    {
+      "id": "out2",
+      "label": "CH2 OUT",
+      "xMm": 19.05,
+      "yMm": 16.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in2",
+      "label": "CH2 IN",
+      "xMm": 19.05,
+      "yMm": 27.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#141416",
+      "nutColor": "#141416",
+      "sleeveColor": "#d8d6d0"
+    },
+    {
+      "id": "out3",
+      "label": "CH3 OUT",
+      "xMm": 31.7,
+      "yMm": 16.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "in3",
+      "label": "CH3 IN",
+      "xMm": 31.7,
+      "yMm": 27.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#141416",
+      "nutColor": "#141416",
+      "sleeveColor": "#d8d6d0"
+    },
+    {
+      "id": "out4",
+      "label": "CH4 OUT",
+      "xMm": 44.4,
+      "yMm": 16.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "in4",
+      "label": "CH4 IN",
+      "xMm": 44.4,
+      "yMm": 27.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#141416",
+      "nutColor": "#141416",
+      "sleeveColor": "#d8d6d0"
+    }
+  ],
+  "controls": [
+    {
+      "id": "forward1",
+      "label": "CH1 forward",
+      "kind": "switch",
+      "xMm": 9.5,
+      "yMm": 36.8,
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "att1",
+      "label": "CH1",
+      "kind": "knob",
+      "xMm": 6.4,
+      "yMm": 55.1,
+      "default": 5,
+      "diameterMm": 8.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "offset1",
+      "label": "CH1 offset",
+      "kind": "fader",
+      "xMm": 6.4,
+      "yMm": 89.2,
+      "default": 5,
+      "travelMm": 36.3,
+      "diameterMm": 1.9,
+      "capWidthMm": 6.8,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "markColor": "#f4f4f2",
+      "grip": "rounded"
+    },
+    {
+      "id": "polarity1",
+      "label": "CH1 ± / +",
+      "kind": "switch",
+      "xMm": 6.4,
+      "yMm": 116.3,
+      "options": [
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "axis": "horizontal",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "forward2",
+      "label": "CH2 forward",
+      "kind": "switch",
+      "xMm": 22.15,
+      "yMm": 36.8,
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "att2",
+      "label": "CH2",
+      "kind": "knob",
+      "xMm": 19.05,
+      "yMm": 55.1,
+      "default": 5,
+      "diameterMm": 8.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "offset2",
+      "label": "CH2 offset",
+      "kind": "fader",
+      "xMm": 19.05,
+      "yMm": 89.2,
+      "default": 5,
+      "travelMm": 36.3,
+      "diameterMm": 1.9,
+      "capWidthMm": 6.8,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "markColor": "#f4f4f2",
+      "grip": "rounded"
+    },
+    {
+      "id": "polarity2",
+      "label": "CH2 ± / +",
+      "kind": "switch",
+      "xMm": 19.05,
+      "yMm": 116.3,
+      "options": [
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "axis": "horizontal",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "forward3",
+      "label": "CH3 forward",
+      "kind": "switch",
+      "xMm": 34.8,
+      "yMm": 36.8,
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "att3",
+      "label": "CH3",
+      "kind": "knob",
+      "xMm": 31.7,
+      "yMm": 55.1,
+      "default": 5,
+      "diameterMm": 8.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "offset3",
+      "label": "CH3 offset",
+      "kind": "fader",
+      "xMm": 31.7,
+      "yMm": 89.2,
+      "default": 5,
+      "travelMm": 36.3,
+      "diameterMm": 1.9,
+      "capWidthMm": 6.8,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "markColor": "#f4f4f2",
+      "grip": "rounded"
+    },
+    {
+      "id": "polarity3",
+      "label": "CH3 ± / +",
+      "kind": "switch",
+      "xMm": 31.7,
+      "yMm": 116.3,
+      "options": [
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "axis": "horizontal",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "att4",
+      "label": "CH4",
+      "kind": "knob",
+      "xMm": 44.4,
+      "yMm": 55.1,
+      "default": 5,
+      "diameterMm": 8.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "offset4",
+      "label": "CH4 offset",
+      "kind": "fader",
+      "xMm": 44.4,
+      "yMm": 89.2,
+      "default": 5,
+      "travelMm": 36.3,
+      "diameterMm": 1.9,
+      "capWidthMm": 6.8,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "markColor": "#f4f4f2",
+      "grip": "rounded"
+    },
+    {
+      "id": "polarity4",
+      "label": "CH4 ± / +",
+      "kind": "switch",
+      "xMm": 44.4,
+      "yMm": 116.3,
+      "options": [
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "axis": "horizontal",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.8
+    },
+    {
+      "x": 43.15,
+      "y": 2.8
+    },
+    {
+      "x": 7.45,
+      "y": 125.6
+    },
+    {
+      "x": 43.15,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 12.8,
+      "y": 64.5,
+      "diameterMm": 3.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 37.95,
+      "y": 64.5,
+      "diameterMm": 3.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://avalon-harmonics.com/module/CVMod4",
+      "label": "Maker product page: 10 HP, depth 25 mm, current, function, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

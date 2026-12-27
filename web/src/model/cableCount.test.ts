@@ -3,7 +3,15 @@ import { test } from 'node:test';
 import desked from '../../../data/examples/vile-tensor/desk.json' with { type: 'json' };
 import begun from '../../../data/examples/vile-tensor/rack.json' with { type: 'json' };
 import type { DeskCable, Project } from '../generated/contracts.ts';
-import { allCablesWords, countCables, countEverywhere, shownCablesWords, TO_THE_DESK } from './cableCount.ts';
+import {
+  allCablesWords,
+  countCables,
+  countEverywhere,
+  shownCablesWords,
+  stepWords,
+  TO_THE_DESK,
+  heldWords,
+} from './cableCount.ts';
 import { cablesAt } from './desk/around.ts';
 import { deskConnections } from './desk/wiring.ts';
 
@@ -42,4 +50,14 @@ test('the patch panel, the patch guide and the saved patches agree on the projec
   assert.equal(allCablesWords(guide), allCablesWords(panel));
   // Only the desk's cables with an end in the rack are kept with its patches.
   assert.equal(allCablesWords(saved, TO_THE_DESK), '129 in the rack · 3 to the desk');
+});
+
+test('a rack that is to go and a step of the guide are said with their cables', () => {
+  assert.equal(`It has ${heldWords(53, { rack: 129, desk: 0 })}.`, 'It has 53 modules and 129 cables.');
+  assert.equal(heldWords(53, { rack: 129, desk: 3 }), '53 modules, 129 cables and 3 cables to the desk');
+  assert.equal(
+    stepWords(0, 136, { rack: 129, desk: 7, others: 0 }),
+    'step 1 of 136 cables: 129 in the rack · 7 on the desk',
+  );
+  assert.equal(stepWords(1, 129, { rack: 129, desk: 0 }), 'step 2 of 129 cables');
 });

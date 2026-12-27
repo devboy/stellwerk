@@ -1,0 +1,139 @@
+{
+  "id": "noise-engineering/kith-ruina",
+  "manufacturer": "Noise Engineering",
+  "model": "Kith Ruina",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.3,
+  "description": "Analog overdrive followed by a simple two-band shelving EQ, each with its own input and output. Good for adding grit and shaping tone, in series as normalled or as two separate tools.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/kith-ruina/",
+    "label": "Maker manual, power: +12 V 20 mA, -12 V 20 mA."
+  },
+  "ports": [
+    {
+      "id": "driveIn",
+      "label": "Drive In",
+      "xMm": 5.3,
+      "yMm": 88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "driveOut",
+      "label": "Drive Out",
+      "xMm": 15.3,
+      "yMm": 91.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "toneIn",
+      "label": "Tone In",
+      "xMm": 5.3,
+      "yMm": 106,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "toneOut",
+      "label": "Tone Out",
+      "xMm": 15.3,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "Drive",
+      "xMm": 7.6,
+      "yMm": 16.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "high",
+      "label": "High",
+      "xMm": 13,
+      "yMm": 37.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "mid",
+      "label": "Mid",
+      "xMm": 4.8,
+      "yMm": 48.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "200 Hz",
+        "800 Hz"
+      ],
+      "default": "800 Hz",
+      "diameterMm": 6.6,
+      "turnDeg": 0
+    },
+    {
+      "id": "low",
+      "label": "Low",
+      "xMm": 13,
+      "yMm": 58.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/kith-ruina/",
+      "label": "Noise Engineering product page: identity, HP, power; its picture placed the parts"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/kith-ruina/",
+      "label": "Noise Engineering manual: depth, power, jacks, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}
