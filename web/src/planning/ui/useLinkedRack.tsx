@@ -2,13 +2,18 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { backend } from '../../backend';
 import { useGear } from '../../client/gear';
 import { knownDesk } from '../../model/desk/knownDesk';
+import { deskOfOne } from '../../model/desk/ownDesk';
 import { Ask, Button } from '../../design';
 import { linkCode, withoutLink } from '../../share/link/address';
 import type { LinkedTable, Project } from '../../generated/contracts';
 import type { Feature, Workbench } from '../../workbench/api';
+import { RACK_ID } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 
 type Linked = { code: string; project: Project; standIns: string[]; table?: LinkedTable };
+
+/** A rack that came without a desk stands on one of its own: nothing of one's own is beside it. */
+const alone = (project: Project): LinkedTable => ({ desk: deskOfOne(RACK_ID), racks: { [RACK_ID]: project } });
 
 /** A rack that came as a link: it is shown to look at, and becomes one's own on asking. */
 export function useLinkedRack(
@@ -38,7 +43,7 @@ export function useLinkedRack(
         ({ project, standIns, table }) => {
           if (!current) return;
           latest.current.openSheet(null);
-          latest.current.show({ project, marks: [], name: project.name, table });
+          latest.current.show({ project, marks: [], name: project.name, table: table ?? alone(project) });
           setLinked({ code, project, standIns, table });
         },
         (cause: unknown) => {

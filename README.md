@@ -10,7 +10,7 @@ Several racks and the gear beside them stand on one desk, with cables between al
 
 ![A patched rack, an empty skiff and two drum machines on one desk, in 3D](docs/screenshot.jpg)
 
-1. Open it: a patched rack is there to turn and try.
+1. Open it: a patched rack with gear beside it is there to turn and try.
 2. Start your own rack by picking a case, or bring yours from ModularGrid as a CSV.
 3. Press A to add a module and C to take a cable.
 
