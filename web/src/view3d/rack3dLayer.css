@@ -1,8 +1,9 @@
 .rack3d-layer, .rack3d-layer__below { grid-area: 1 / 1; display: grid; min-width: 0; min-height: 0; }
-.rack3d-layer { visibility: hidden; opacity: 0; z-index: 1; transition: opacity var(--quick) ease-out, visibility 0s var(--quick); }
+/* One view fades into the other also with animations off, when every other duration is nothing. */
+.rack3d-layer { --fade: 170ms; visibility: hidden; opacity: 0; z-index: 1; transition: opacity var(--fade) ease-out, visibility 0s var(--fade); }
 /* While the rack folds out, nothing that is written beside its parts would find its place. */
 .rack3d-layer[data-folding] .rack3d > :not(.rack3d__canvas) { visibility: hidden !important; }
-.rack3d-layer--shown { visibility: visible; opacity: 1; transition: opacity var(--quick) ease-out; }
+.rack3d-layer--shown { visibility: visible; opacity: 1; transition: opacity var(--fade) ease-out; }
 .rack3d-layer__hint { position: absolute; z-index: 3; top: 40%; left: 50%; display: grid; justify-items: center; gap: var(--gap-3); padding: var(--gap-4); translate: -50%; }
 .rack3d-layer__notice { position: absolute; z-index: 3; top: 38%; left: 50%; display: grid; justify-items: start; gap: var(--gap-2); max-width: 420px; padding: var(--gap-4); translate: -50%; }
 .rack3d-layer__notice > .k-button { margin-top: var(--gap-3); }
