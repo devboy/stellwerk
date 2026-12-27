@@ -12,6 +12,12 @@ const ANSWERING = ['files.load', 'planning.new-rack', 'planning.import'];
 /** Puts the welcome up again for who asks. */
 export const showWelcomeAgain = () => changePreference<Answer>(KEY, null, () => 'open');
 
+/** Whether the welcome still waits to be answered; other help holds back meanwhile. */
+export function useWelcomePending(): boolean {
+  const [answer] = usePreference<Answer>(KEY, null);
+  return welcomeDue({ ...ARRIVED_WITH, answer, lookOnly: false });
+}
+
 /** The welcome is up while `open`, until it is answered here or by opening a file or a shared link. */
 export function useWelcome(lookOnly: boolean, sheet: string | null): { open: boolean; answer(): void } {
   const [answer, keep] = usePreference<Answer>(KEY, null),
