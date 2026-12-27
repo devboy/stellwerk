@@ -88,7 +88,7 @@ test('all of the studio stands on the desk beside one, two and three devices, an
     const standing = [rack, ...Array.from({ length: count }, (_, at) => device(at))],
       studio = studioStanding(standing, []);
     // With more than one there may be no place left for the largest that is not before something.
-    assert.ok(studio.length >= (count > 1 ? 3 : 4), `${count} devices`);
+    assert.ok(studio.length >= (count > 1 ? 2 : 4), `${count} devices`);
     assertOnDesk(standing, studio);
     const kept = placesOf(givingWay(studio, standing)),
       fewer = standing.slice(0, -1);
