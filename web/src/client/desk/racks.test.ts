@@ -6,6 +6,8 @@ import type { KeptHistory } from '../historyStore.ts';
 import type { HeldRack, Racks } from '../session.ts';
 import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
+import { tagsOfDesk } from '../../model/desk/cableTags.ts';
+import { namesOnCable, tagCables } from '../../model/tags.ts';
 import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
 
 const project = (name: string): Project => ({
@@ -17,7 +19,7 @@ const project = (name: string): Project => ({
   patch: { connections: [], paths: [] },
 });
 
-/** Desks as the core keeps them, for the two operations these tests need, and what is kept beside them. */
+/** Desks as the core keeps them, for the few operations these tests need, and what is kept beside them. */
 function deskShelf(): DeskKeeping {
   const desks = new Map<string, Desk>(),
     records = new Map<string, unknown>();
@@ -33,7 +35,11 @@ function deskShelf(): DeskKeeping {
         if (base !== (desks.has(id) ? revision(before) : '')) throw new BackendError({ kind: 'conflict', error: 'no' });
         const next = structuredClone(before),
           back: DeskOp[] = [];
-        for (const { put, takeAway } of ops) {
+        const wear = (id: string, on: readonly string[]) => {
+          for (const cable of next.cables)
+            cable.tags = [...(cable.tags ?? []).filter(tag => tag !== id), ...(on.includes(cable.id) ? [id] : [])];
+        };
+        for (const { put, takeAway, connect, tag, dropTag } of ops) {
           if (put) {
             next.things.push(put.thing);
             back.unshift({ takeAway: { thing: put.thing.id } });
@@ -41,6 +47,19 @@ function deskShelf(): DeskKeeping {
             const thing = next.things.find(item => item.id === takeAway.thing)!;
             next.things = next.things.filter(item => item !== thing);
             back.unshift({ put: { thing } });
+          } else if (connect) {
+            next.cables.push(connect.cable);
+            back.unshift({ disconnect: { cable: connect.cable.id } });
+          } else if (tag) {
+            const { connectionIds, ...said } = tag.tag,
+              was = tagsOfDesk(next).find(({ id }) => id === said.id);
+            back.unshift(was ? { tag: { tag: was } } : { dropTag: { tag: said.id } });
+            next.tags = [...(next.tags ?? []).filter(({ id }) => id !== said.id), said];
+            wear(said.id, connectionIds);
+          } else if (dropTag) {
+            back.unshift({ tag: { tag: tagsOfDesk(next).find(({ id }) => id === dropTag.tag)! } });
+            wear(dropTag.tag, []);
+            next.tags = next.tags!.filter(({ id }) => id !== dropTag.tag);
           }
         }
         // As the core does: a desk left with a rack by itself is not kept, and is made anew by what takes that back.
@@ -463,4 +482,56 @@ test('taking another rack of the desk to hand never leaves the desk, not even th
     seen.filter(things => things !== 2),
     [],
   );
+});
+
+test('tagging a cable of the rack and one of the desk is one step, taken back and made again as one', async () => {
+  const stored = new Map([
+    [
+      'rack',
+      {
+        project: {
+          ...project('rack 0'),
+          patch: {
+            connections: [{ id: 'r', from: { instanceId: 'a', portId: 'out' }, to: { instanceId: 'b', portId: 'in' } }],
+            paths: [],
+          },
+        },
+        revision: 0,
+      },
+    ],
+  ]);
+  const { racks, take } = open(deskShelf(), stored);
+  await take('rack');
+  const place = { x: 0, z: 0 },
+    end = (port: string) => ({ thing: 'box', port });
+  await racks.changeDesk(
+    [
+      { put: { thing: { id: 'box', gear: 'maker/box', place } } },
+      { connect: { cable: { id: 'd', from: end('out'), to: end('in') } } },
+    ],
+    'Added a box',
+  );
+  const labels = () => [
+    namesOnCable(racks.state().snapshot!.project, 'r'),
+    tagsOfDesk(racks.desk()!.desk).map(({ label, connectionIds }) => [label, connectionIds]),
+  ];
+  const both = [['Gate'], [['Gate', ['d']]]],
+    none = [[], []];
+  assert.equal(await racks.changeTags(now => tagCables(now, ['r', 'd'], ['Gate'])), true);
+  assert.deepEqual(labels(), both);
+  assert.equal(racks.state().lastChange?.title, 'Tagged 2 cables Gate');
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual(labels(), none);
+  assert.equal(await racks.redo(), true);
+  assert.deepEqual(labels(), both);
+
+  // Two changes sent off at once are made one after the other, on what the first one left.
+  await Promise.all([
+    racks.changeTags(now => tagCables(now, ['d'], ['Low'])),
+    racks.changeTags(now => tagCables(now, ['r'], ['High'])),
+  ]);
+  assert.equal(racks.desk()!.desk.things.length, 2);
+  await racks.undo();
+  await racks.undo();
+  assert.deepEqual(labels(), both);
 });

@@ -7,7 +7,7 @@ import { canMove } from '../../model/placement.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import { tagsOfCable } from '../../model/tags.ts';
 import { panelActions } from '../../views/focus/panelActions.ts';
-import { moduleOf } from '../../views/rackGesture.ts';
+import { cableUnder, moduleOf } from '../../views/rackGesture.ts';
 import type { Action } from '../api.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 import type { Chosen } from './chosen.ts';
@@ -65,14 +65,12 @@ export function moduleActions(
       return;
     }
     const target = w.pointed()?.target,
-      original =
-        target && (target.on === 'cable' || target.on === 'plug')
-          ? project.patch.connections.find(({ id }) => id === target.cableId)
-          : undefined;
+      cableId = target && cableUnder(target),
+      original = cableId ? w.wiring.project.patch.connections.find(({ id }) => id === cableId) : undefined;
     if (original) {
       w.takeCopy({
         color: original.color ?? PALETTE[0]!,
-        tagIds: tagsOfCable(project, original.id).map(({ id }) => id),
+        tags: tagsOfCable(w.tags.project, original.id),
       });
       return;
     }

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { DeskCable, DeskEnd, DeskOp, Endpoint, Project } from '../generated/contracts.ts';
+import type { DeskCable, DeskEnd, DeskOp, DeskTag, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
-import { addCable, removeCables } from '../model/commands.ts';
 import { unpluggable } from '../model/cableWords.ts';
-import { cableHome, endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
+import { taggedTogether } from '../model/desk/cableTags.ts';
+import { plugStep } from '../model/desk/plugging.ts';
+import { tagsOfCable } from '../model/tags.ts';
+import { endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {
@@ -11,6 +13,7 @@ type Options = {
   project: Project | undefined;
   parts: DeskParts;
   cables: readonly DeskCable[];
+  tags: readonly DeskTag[];
   /** The thing that is the rack at hand. */
   atHand: string;
   change(ops: DeskOp[], title: string): Promise<boolean>;
@@ -34,6 +37,7 @@ export function useDeskCable({
   project,
   parts,
   cables,
+  tags,
   atHand,
   change,
   changeBoth,
@@ -64,11 +68,24 @@ export function useDeskCable({
           ? rackEnd(rackCable[pluggedSide(carried as Extract<typeof carried, { kind: 'replug' }>)])
           : null));
   const color = !carried ? hand.color : (carried.color ?? rackCable?.color ?? away?.moving?.color ?? hand.color);
+  /** The cable that is being moved, and where it is kept. */
+  const was = away?.moving
+    ? { id: away.moving.id, home: 'desk' as const }
+    : rackCable
+      ? { id: rackCable.id, home: 'rack' as const }
+      : null;
+  /** The tags the cable in hand has, or a new one is to get. */
+  const carriedTags = (rack: Project) =>
+    was
+      ? tagsOfCable(taggedTogether(rack, { cables, tags }), was.id)
+      : carried && carried.kind !== 'replug'
+        ? (carried.tags ?? [])
+        : [];
   const named = (end: DeskEnd): DeskEnd => ({ ...end, was: endName(parts, end) });
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
-    if (!carried) return;
+    if (!carried || !project) return;
     if (!plugged) {
       setAway({ plugged: to, moving: null });
       return;
@@ -91,34 +108,22 @@ export function useDeskCable({
       notify(why);
       return;
     }
-    const home = cableHome(parts.things, plugged, to),
-      id = moving?.id ?? rackCable?.id ?? crypto.randomUUID(),
-      annotation = moving?.annotation ?? rackCable?.annotation;
-    const title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`;
-    const ops: DeskOp[] = [];
-    if (moving) ops.push({ disconnect: { cable: moving.id } });
-    if (home === 'desk')
-      ops.push({ connect: { cable: { id, from: named(plugged), to: named(to), color, annotation } } });
-    const inRack =
-      home !== 'desk' || rackCable
-        ? (current: Project) => {
-            const without = rackCable ? removeCables(current, [rackCable.id]) : current;
-            if (home === 'desk') return without;
-            return addCable(
-              without,
-              { instanceId: plugged.instance!, portId: plugged.port },
-              { instanceId: to.instance!, portId: to.port },
-              color,
-            );
-          }
-        : null;
+    const title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`,
+      { rack, ops, onDesk } = plugStep({
+        rack: project,
+        desk: { things: parts.things, cables, tags },
+        from: named(plugged),
+        to: named(to),
+        like: { color, annotation: (moving ?? rackCable)?.annotation, tags: carriedTags(project) },
+        was,
+      });
     hand.putBack();
-    const done = await (inRack && ops.length
-      ? changeBoth(inRack, ops, title)
-      : inRack
-        ? changeRack(inRack, title)
+    const done = await (rack && ops.length
+      ? changeBoth(rack, ops, title)
+      : rack
+        ? changeRack(rack, title)
         : change(ops, title));
-    if (done && home === 'desk') onPlugged(id);
+    if (done && onDesk) onPlugged(onDesk);
   }
 
   return {

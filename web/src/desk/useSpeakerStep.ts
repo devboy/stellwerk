@@ -15,20 +15,21 @@ type Options = {
   /** Nothing is in the hand and the rack can be changed. */
   available: boolean;
   camera: Workbench['camera'];
-  notify: Workbench['notify'];
   changeTogether(step: TogetherStep): Promise<boolean>;
 };
 
 /** "Use the speakers" for a chosen stereo monitor of the rack at hand. */
 export function useSpeakerStep(options: Options): Action[] {
-  const { project, desk, rack, rackName, selection, focusedId, available, camera, notify } = options;
+  const { project, desk, rack, rackName, selection, focusedId, available, camera } = options;
 
   const stepFor = (ids: readonly string[]) => {
     if (!available || !project) return null;
     const stands = desk?.things.find(thing => thing.rack === rack),
       // The rack at hand goes by its own id until it stands on a desk.
       thing = stands?.id ?? rack;
-    const step = speakerStep(project, ids, { thing, cables: desk?.cables ?? [] }, () => crypto.randomUUID());
+    const step = speakerStep(project, ids, { thing, cables: desk?.cables ?? [], tags: desk?.tags }, () =>
+      crypto.randomUUID(),
+    );
     if (!step) return null;
     const ops: DeskOp[] = stands ? step.ops : [{ put: { thing: deskOfOne(rack).things[0]! } }, ...step.ops];
     return async () => {
@@ -39,12 +40,7 @@ export function useSpeakerStep(options: Options): Action[] {
         members: [rack, ...(desk?.things.flatMap(other => other.rack ?? []) ?? [])],
         racks: [{ id: rack, change: step.rack, arrived: [] }],
       });
-      if (!done) return;
-      camera({ to: 'desk' });
-      if (step.untagged.length)
-        notify({
-          text: `Only cables in the rack have tags: ${step.untagged.join(', ')} no longer lead to the speakers`,
-        });
+      if (done) camera({ to: 'desk' });
     };
   };
 

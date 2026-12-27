@@ -29,20 +29,15 @@ function HomeTagLine(props: Props) {
 function FlowTagLine(props: Props) {
   const bar = useRef<HTMLDivElement>(null),
     slot = useRowPlace(bar, '[data-flow-showing]'),
-    { project, tagFilter } = props.workbench;
+    { clear } = props.workbench.tagFilter;
   return (
     <>
       <Words {...props} bar={bar} />
       {slot &&
         createPortal(
           <span className="tag-line__folded">
-            <small>
-              {shownCablesWords(
-                countCables(project, props.between, tagFilter.cables),
-                countCables(project, props.between),
-              )}
-            </small>
-            <Button onClick={tagFilter.clear}>Show all</Button>
+            <small>{countWords(props)}</small>
+            <Button onClick={clear}>Show all</Button>
           </span>,
           slot,
         )}
@@ -50,8 +45,12 @@ function FlowTagLine(props: Props) {
   );
 }
 
-function Words({ workbench: { project, tagFilter }, between, bar }: Props & { bar: RefObject<HTMLDivElement | null> }) {
-  const tags = project.patch.paths.filter(({ id }) => tagFilter.ids.includes(id));
+const countWords = ({ workbench: { project, tagFilter }, between }: Props) =>
+  shownCablesWords(countCables(project, between, tagFilter.cables), countCables(project, between));
+
+function Words({ bar, ...props }: Props & { bar: RefObject<HTMLDivElement | null> }) {
+  const { tags: tagging, tagFilter } = props.workbench,
+    tags = tagging.project.patch.paths.filter(({ id }) => tagFilter.ids.includes(id));
   return (
     <div ref={bar} className="tag-line k-solid k-ui" role="status">
       <span>Showing</span>
@@ -68,7 +67,7 @@ function Words({ workbench: { project, tagFilter }, between, bar }: Props & { ba
           {tagFilter.narrowed.label}
         </span>
       )}
-      <small>{shownCablesWords(countCables(project, between, tagFilter.cables), countCables(project, between))}</small>
+      <small>{countWords(props)}</small>
       <Button onClick={tagFilter.clear}>Show all</Button>
     </div>
   );

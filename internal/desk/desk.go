@@ -11,16 +11,19 @@ import (
 )
 
 // Format counts the changes that an older reader would get wrong. A newer one is not read. A desk says the oldest one
-// that can say all of it: the second only once it says where something of the studio stands.
+// that can say all of it: the second only once it says where something of the studio stands, the third only once its
+// cables have tags.
 const (
-	Format      = 2
-	FormatPlain = 1
+	Format       = 3
+	formatStudio = 2
+	FormatPlain  = 1
 )
 
 const (
 	MaxRacks  = 8
 	MaxThings = 24
 	MaxCables = 512
+	MaxTags   = 500
 
 	// GridMM is a step of a place, TurnStepDeg one of a turn.
 	GridMM      = 25
@@ -44,6 +47,8 @@ type Desk struct {
 	ID     string      `json:"id"`
 	Things []Thing     `json:"things"`
 	Cables []DeskCable `json:"cables"`
+	// Tags are the words on the cables; each cable says which of them it carries. One may be on none.
+	Tags []DeskTag `json:"tags,omitempty"`
 	// Studio says by kind where each thing of the studio on the desk stands, or that it is off. Without a word about
 	// one it stands at its starting place, which the client writes down with the first change that could move it.
 	Studio []StudioThing `json:"studio,omitempty"`
@@ -111,6 +116,17 @@ type DeskCable struct {
 	To         DeskEnd `json:"to"`
 	Color      string  `json:"color,omitempty"`
 	Annotation string  `json:"annotation,omitempty"`
+	// Tags are those of the desk it carries, by their ids.
+	Tags []string `json:"tags,omitempty"`
+}
+
+// DeskTag is a word on any number of the desk's cables, with a colour and a note of its own, as project.Path is one on
+// those of a rack. The two are one tag to whoever reads them if they are called the same.
+type DeskTag struct {
+	ID         string `json:"id"`
+	Label      string `json:"label"`
+	Annotation string `json:"annotation"`
+	Color      string `json:"color"`
 }
 
 // DeskEnd names a jack. Whether it is still there only shows with the rack at hand, so a cable without one stays.
@@ -130,13 +146,17 @@ func Empty(id string) Desk {
 
 // format is the oldest one that can say all of the desk.
 func (d Desk) format() int {
-	if len(d.Studio) > 0 {
+	if len(d.Tags) > 0 {
 		return Format
+	}
+	if len(d.Studio) > 0 {
+		return formatStudio
 	}
 	return FormatPlain
 }
 
-// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none.
+// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none. Tags that are on no cable
+// are no reason to keep it.
 func (d Desk) Bare() bool {
 	alone := len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
 	return alone && len(d.Studio) == 0
@@ -165,9 +185,13 @@ func (d Desk) cable(id string) int {
 	return slices.IndexFunc(d.Cables, func(c DeskCable) bool { return c.ID == id })
 }
 
-// clone can be changed without changing d. Sizes and supports are replaced, never written into.
+func (d Desk) tag(id string) int {
+	return slices.IndexFunc(d.Tags, func(t DeskTag) bool { return t.ID == id })
+}
+
+// clone can be changed without changing d. The tags of a cable are replaced, never written into.
 func (d Desk) clone() Desk {
-	d.Things, d.Cables, d.Studio = slices.Clone(d.Things), slices.Clone(d.Cables), slices.Clone(d.Studio)
+	d.Things, d.Cables, d.Tags, d.Studio = slices.Clone(d.Things), slices.Clone(d.Cables), slices.Clone(d.Tags), slices.Clone(d.Studio)
 	for i := range d.Things {
 		d.Things[i].Values = maps.Clone(d.Things[i].Values)
 	}
