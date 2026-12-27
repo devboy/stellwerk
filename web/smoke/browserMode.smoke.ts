@@ -43,6 +43,7 @@ scenario(
 
     // The first change keeps all of it, the desk as well.
     const { to } = await app.moveElsewhere('3x-mia');
+    await app.seeAllLoaded();
     await quiet();
     await page.reload();
     await app.standsAt('3x-mia', to);
@@ -74,6 +75,7 @@ scenario(
     await app.redo();
     await app.standsAt('pam', to);
 
+    await app.seeAllLoaded();
     await first.quiet();
     await first.page.reload();
     await app.standsAt('pam', to);
@@ -97,6 +99,7 @@ scenario(
     await app.gearOnDesk().waitFor({ state: 'detached' });
     await app.redo();
     await app.gearOnDesk().waitFor();
+    await app.seeAllLoaded();
     await first.quiet();
     await first.page.reload();
     await app.gearOnDesk().waitFor();
