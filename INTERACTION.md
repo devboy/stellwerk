@@ -140,7 +140,7 @@ Escape puts everything back. Putting something back where it was saves nothing. 
 
 One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. With the second thing on it the desk is there; there is nothing to set up.
 
-- The + on the desk, "Add gear or a rack…" in the rack menu and in the bar, Shift+A and a way over from "Add a module" offer the gear, each with its outline to scale; search finds it by name, as in "octa". A chosen device goes to the next free place; no question is asked.
+- The + on the desk, "Add gear or a rack…" in the rack menu and in the bar, Shift+A and a way over from "Add a module" offer the gear, each with its outline to scale; search finds it by name, as in "octa", and the devices added last are on top once more. A rack comes from "New rack…", "From a file…" or "One of your racks…", which lists those that are not on this desk. A chosen device goes to the next free place; no question is asked.
 - A click on a device chooses it and shows its grip. The grip or G takes it in the hand: the pointer or the arrows move it (25 mm, with Shift 100 mm), R turns it by 15 degrees (Shift+R back), a click or Enter puts it down, Escape puts it back, Delete takes it off the desk. Where it would stand on another thing or beyond the desk, the bar says why and it stays in the hand. The rack stays where it is. Cables from a thing to itself travel with it exactly as they hang; those that lead elsewhere follow with their ends and hang anew once it is down.
 - A device's back lies flat behind it until it is needed, and then folds up so that its jacks can be reached from the front: with a cable in the hand, on the device the pointer comes to (it stays up while the pointer travels to it and over it; by keys, on the device of the chosen jack); while a jack on it is the chosen one, as J goes through them with an empty hand; while a cable plugged into that back is the chosen one; and while the patch guide shows a step with an end on it. Pointing at a device, choosing, moving or framing it leaves it flat.
 - A jack of a device or a speaker is marked and named like one of a module ("BeatStep Pro · CV 1 - 1 cable", "Left speaker · Input"), and a cable in hand rings every one it may go into.
@@ -149,6 +149,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
 - Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
+- A selected module offers "On the desk" (D) and "Remove" (Delete). Only one that is owned can lie on the desk. A locked module or rack refuses both and offers to unlock.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
 - A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is not chosen or moved, it hangs at its rack; plant, lamp, cactus and headphones have no action, and a click chooses them.
 
@@ -270,7 +271,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | Shift+left, right | with modules in hand: next place they fit |
 | R, L, D | turn, lock, put on the desk |
 | S, N | tags of the selected cables, note of the cable |
-| Delete, Backspace | remove the selected cables, or modules on the desk; for modules in the rack it says that they have to go on the desk first |
+| Delete, Backspace | remove the selected cables or modules, each module with its cables, in the rack or on the desk; one Undo brings them back |
 | K | cables: all, only of what is selected (with nothing selected, of what is pointed at), none |
 | P | the whole patch |
 | V | 2D or 3D |

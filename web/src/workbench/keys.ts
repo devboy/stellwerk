@@ -61,7 +61,7 @@ export function actionFor(actions: readonly Action[], event: Pressed): Action | 
 
 /** How many hints are offered at most. Selected modules have more that can be done with them. */
 const HINTS = 4,
-  HINTS_ON_MODULES = 6;
+  HINTS_ON_MODULES = 8;
 
 /** What the hint line offers now, in a fixed order. Where there is no room, the line drops the last ones. */
 export const hintsOf = (actions: readonly Action[], selected: Selection['kind'] = 'nothing') =>

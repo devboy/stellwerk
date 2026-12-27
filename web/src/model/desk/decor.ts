@@ -4,12 +4,8 @@ import { railFront } from './deskFrame.ts';
 import { fits } from './fit.ts';
 import { cornersOf, middleOf, rectAround, type Point, type Rect } from './outline.ts';
 
-/**
- * The speakers stand this far from the middle, further out for what needs the room, and no further in from the ends of a
- * grown desk than `inset`.
- */
-/** `aside` is how much further out the right one stands, which frees the wall for the pictures beside the rack. */
-const SPEAKER = { spread: 700, inset: 300, behind: 215, aside: 320 };
+/** Each speaker stands this far beyond its end of the desk, its foot clear of the leg, and this far behind the back edge. */
+const SPEAKER = { beyond: 280, behind: 215 };
 /** From the back left corner of the desk, with the square each takes. */
 // `leaves` is what it keeps clear of beyond its pot: its own spread, and the cable holder that hangs by a case.
 const PLANT = { x: 200, z: 240, width: 200, leaves: 130 },
@@ -58,15 +54,13 @@ const taken = (set: StudioSet): Rect[] =>
     at === 'off' ? [] : [rectAround(squareAt(at, STUDIO_SIZE[kind].width))],
   );
 
-/** Left and right behind the desk's back edge. Where they stand follows from the size of the desk and nothing else. */
-export function speakerPlaces(desk: Rect, centre = 0): Point[] {
-  return [-1, 1].map(side => {
-    const end = side < 0 ? centre - desk.minX : desk.maxX - centre;
-    return {
-      x: centre + side * Math.max(SPEAKER.spread, end - SPEAKER.inset) + (side > 0 ? SPEAKER.aside : 0),
-      z: desk.minZ - SPEAKER.behind,
-    };
-  });
+/** One at each end of the desk, so that nothing on it is ever before them. They follow from the size of the desk alone. */
+export function speakerPlaces(desk: Rect): Point[] {
+  const z = desk.minZ - SPEAKER.behind;
+  return [
+    { x: desk.minX - SPEAKER.beyond, z },
+    { x: desk.maxX + SPEAKER.beyond, z },
+  ];
 }
 
 const squareAt = ({ x, z }: Point, width: number) =>

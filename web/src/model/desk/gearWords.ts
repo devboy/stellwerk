@@ -25,13 +25,16 @@ export const gearWords = ({ manufacturer, model, description, kind = [] }: Gear)
 /** Without what nobody types: "tr8" finds the TR-8S. */
 const plain = (text: string) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '');
 
-export function soughtGear(gear: readonly Gear[], sought: string): Gear[] {
-  const words = plain(sought).split(/\s+/).filter(Boolean);
-  return gear.filter(device => {
-    const text = plain(gearWords(device));
-    return words.every(word => text.includes(word));
-  });
+/** Whether every word that is sought is somewhere in the text. */
+export function matches(text: string, sought: string): boolean {
+  const all = plain(text);
+  return plain(sought)
+    .split(/\s+/)
+    .every(word => all.includes(word));
 }
+
+export const soughtGear = (gear: readonly Gear[], sought: string): Gear[] =>
+  gear.filter(device => matches(gearWords(device), sought));
 
 const byName = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true });
 

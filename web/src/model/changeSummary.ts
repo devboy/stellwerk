@@ -54,7 +54,8 @@ function describeModules(before: Project, after: Project, lead: ReadonlySet<stri
   const removed = before.instances.filter(({ id }) => !now.instances.has(id));
   if (removed.length) {
     const cables = before.patch.connections.length - after.patch.connections.length;
-    return `Removed ${named(removed.map(({ id }) => id))}${cables > 0 ? ` and ${counted(cables, 'cable')}` : ''}`;
+    const its = removed.length === 1 ? 'its' : 'their';
+    return `Removed ${named(removed.map(({ id }) => id))}${cables > 0 ? ` and ${its} ${counted(cables, 'cable')}` : ''}`;
   }
   const added = ids.filter(id => !old.instances.has(id));
   if (added.length) {

@@ -89,3 +89,10 @@ test('a picture that no free stretch holds with its air is left off', () => {
   const [spot] = wallRow(planWorkspace(cabinet.bounds), [{ width: 2000, wall: 'right' }]);
   assert.equal(spot, undefined);
 });
+
+// What hangs where follows from the room and the pictures alone: there is nothing to tell it of a window.
+const inputs: Parameters<typeof wallRow>['length'] = 2;
+
+test('the walls take no window into account', () => {
+  assert.equal(wallRow.length, inputs);
+});

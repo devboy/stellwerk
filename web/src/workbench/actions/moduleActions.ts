@@ -1,6 +1,7 @@
 import { canRotateInstance, lockModules, parkModules, removeModule, rotateModules } from '../../model/commands.ts';
 import { PALETTE } from '../../model/cableColor.ts';
 import type { Point } from '../../model/moduleInHand.ts';
+import { moduleRights } from '../../model/moduleRights.ts';
 import { createNames } from '../../model/names.ts';
 import { canMove } from '../../model/placement.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
@@ -20,6 +21,19 @@ export function moduleActions(
     names = createNames(project);
   const chosen = ids.flatMap(id => instances.get(id) ?? []),
     many = ids.length > 1 ? `${ids.length} modules` : 'the module';
+  const rights = moduleRights(project, ids, w.modulesLocked);
+  /** Does it unless a lock holds them; then that is said, with the way out. */
+  const free = (work: () => void) => () => {
+    if (rights.held === 'rack') w.refusesRebuild();
+    else if (rights.held === 'modules') {
+      const locked = chosen.filter(item => item.locked).map(({ id }) => id);
+      w.notify({
+        text: `${locked.length === 1 ? `${names.module(locked[0]!)} is` : `${locked.length} modules are`} locked. Unlock to change.`,
+        tone: 'problem',
+        action: { label: 'Unlock', run: () => change(current => lockModules(current, locked, false)) },
+      });
+    } else work();
+  };
   /** The selected module the pointer is on, else the last chosen one, and where the pointer holds it. */
   const holding = (): [leader: string, grip: Point | null] => {
     const pointed = w.pointed(),
@@ -179,8 +193,9 @@ export function moduleActions(
       words: 'remove from rack park',
       group: 'Modules',
       keys: ['d'],
-      when: () => oneOrMore && ids.every(id => placements.has(id)) && !chosen.some(({ locked }) => locked),
-      run: () => change(current => parkModules(current, ids)),
+      when: () => oneOrMore && rights.park,
+      run: free(() => change(current => parkModules(current, ids))),
+      hint: { label: 'On the desk', rank: 2.5 },
     },
     {
       id: 'hand.desk',
@@ -196,23 +211,13 @@ export function moduleActions(
     ...(empty ? panelActions(w, ids) : []),
     {
       id: 'module.remove',
-      title: `Remove ${many} from the project`,
+      title: `Remove ${many}`,
       words: 'delete',
       group: 'Modules',
       keys: ['delete', 'backspace'],
-      when: () => oneOrMore && !w.focusedId,
-      run: () => {
-        const placed = ids.filter(id => placements.has(id));
-        if (placed.length)
-          w.notify({
-            text: `${placed.length === 1 ? `${names.module(placed[0]!)} is` : `${placed.length} modules are`} still in the rack. Only modules on the desk can be removed.`,
-            tone: 'problem',
-            action: chosen.some(({ locked }) => locked)
-              ? undefined
-              : { label: 'Put on the desk', run: () => change(current => parkModules(current, placed)) },
-          });
-        else change(current => ids.reduce(removeModule, current));
-      },
+      when: () => oneOrMore && rights.remove && !w.focusedId,
+      run: free(() => change(current => ids.reduce(removeModule, current))),
+      hint: { label: 'Remove', rank: 2.6 },
     },
   ];
 }
