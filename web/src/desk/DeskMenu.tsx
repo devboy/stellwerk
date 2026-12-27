@@ -4,15 +4,33 @@ import { useSavedText } from '../views/useSavedText.ts';
 import { ColorRow } from '../workbench/ColorRow.tsx';
 import './desk.css';
 
+/** A way the cable holder can be put up that it is not now. */
+export type HolderWay = { id: string; label: string; title: string; run(): void };
+
+type ThingMenuProps = {
+  name: string;
+  /** None for what is screwed to a rack and goes where that goes. */
+  onTake?: () => void;
+  onRemove?: () => void;
+  ways?: readonly HolderWay[];
+};
+
 /** What a thing on the desk offers, beside it. */
-export function ThingMenu({ name, onTake, onRemove }: { name: string; onTake(): void; onRemove?: () => void }) {
+export function ThingMenu({ name, onTake, onRemove, ways = [] }: ThingMenuProps) {
   return (
     <div className="cable-menu k-solid k-ui" role="group" aria-label={name} data-testid="thing-menu">
       <p className="cable-menu__name">{name}</p>
       <div className="cable-menu__row cable-menu__foot">
-        <Button keys={['G']} onClick={onTake}>
-          Move
-        </Button>
+        {onTake && (
+          <Button keys={['G']} onClick={onTake}>
+            Move
+          </Button>
+        )}
+        {ways.map(way => (
+          <Button key={way.id} onClick={way.run}>
+            {way.label}
+          </Button>
+        ))}
         {onRemove && (
           <Button look="remove" keys={['⌫']} onClick={onRemove}>
             Take off the desk

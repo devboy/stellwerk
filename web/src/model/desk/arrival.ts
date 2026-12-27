@@ -57,6 +57,7 @@ export function asHere(theirs: Desk, mine: Desk | null, id: string, rackHere: (t
     cables: theirs.cables.map(cable => ({ ...cable, from: end(cable.from), to: end(cable.to) })),
     // A desk that says nothing about the studio leaves one's own as it is.
     studio: theirs.studio ?? mine?.studio,
+    holder: theirs.holder ?? mine?.holder,
   };
 }
 
@@ -136,6 +137,7 @@ export function deskOps(before: Desk, after: Desk): DeskOp[] {
       style: { cable: cable.id, color: cable.color, annotation: cable.annotation },
     })),
     ...studioOps(before, after),
+    ...(JSON.stringify(before.holder) === JSON.stringify(after.holder) ? [] : [{ holder: after.holder ?? {} }]),
   ];
 }
 

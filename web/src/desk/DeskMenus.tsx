@@ -1,12 +1,12 @@
 import type { DeskCableView } from '../views/desk.ts';
 import type { DeskEnd } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
-import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
+import { DeskCableMenu, ThingMenu, type HolderWay } from './DeskMenu.tsx';
 
 type Props = {
   cable: DeskCableView | undefined;
-  /** `leaves` is false for what has to stay. */
-  thing: { id: string; name: string; leaves: boolean } | undefined;
+  /** `leaves` is false for what has to stay, `moves` for what goes with its rack. */
+  thing: { id: string; name: string; leaves: boolean; moves?: boolean; ways?: readonly HolderWay[] } | undefined;
   name(end: DeskEnd): string;
   writing: boolean;
   onWriting(cable: string | null): void;
@@ -37,7 +37,8 @@ export function DeskMenus({ cable, thing, name, writing, onWriting, onStyle, ...
   return thing ? (
     <ThingMenu
       name={thing.name}
-      onTake={() => on.onTake(thing.id)}
+      onTake={thing.moves === false ? undefined : () => on.onTake(thing.id)}
+      ways={thing.ways}
       onRemove={thing.leaves ? () => on.onTakeAway(thing.id) : undefined}
     />
   ) : null;

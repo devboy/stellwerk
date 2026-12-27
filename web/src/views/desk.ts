@@ -2,7 +2,7 @@
  * What both views get of a desk and what they ask of it. Lengths are millimetres of the desk's top, counted from the
  * middle of the first thing: x to the right, z towards the listener. A scene without a desk is one rack, as ever.
  */
-import type { DeskCable, DeskEnd, Gear, Place, Project, StudioThing } from '../generated/contracts';
+import type { DeskCable, DeskEnd, Gear, Place, Project, Holder, StudioThing } from '../generated/contracts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Footprint, Point } from '../model/desk/outline.ts';
 import type { Turn } from './rackGesture.ts';
@@ -70,6 +70,8 @@ export type DeskState = {
    * `{ on: 'thing', thing: studioId(kind) }`.
    */
   studio: readonly StudioThing[];
+  /** Where the cable holder is, if not at the left side of the first rack. */
+  holder?: Holder;
   /** The chosen thing, which shows its grip. */
   selectedThing: string | null;
   /** The thing whose body is pointed at, which is named. */
