@@ -77,7 +77,7 @@ type Scene = {
   update(next: Partial<RackSceneProps>): void;
   run(seconds: number): void;
   /** Modules stand elsewhere in the project from now on. */
-  move(id: string, x: number): void;
+  move(id: string, x: number, opened?: string): void;
   orbit(): void;
   resize(): void;
 };
@@ -291,10 +291,10 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
         frame.prepare(now);
       }
     },
-    move(id, x) {
+    move(id, x, opened = props.opened) {
       home(id, x, bounds.max.y - 260);
       project = { ...project };
-      this.update({ project });
+      this.update({ project, opened });
     },
     orbit() {
       director.userTakes();
@@ -459,3 +459,13 @@ for (const animations of [true, false]) {
         }
       });
 }
+
+test('a module moved within its rack travels there; one of another rack with the same id is simply there', () => {
+  const scene = createScene(true, new THREE.Matrix4());
+  scene.run(SETTLE);
+  scene.move('rack', CABINET.bounds.min.x + 400);
+  assert.equal(scene.views.away(), true);
+  scene.run(SETTLE);
+  scene.move('rack', CABINET.bounds.min.x + 60, 'another rack');
+  assert.equal(scene.views.away(), false);
+});

@@ -19,6 +19,7 @@ function sync(
   /** What a cable is called in the scene just now, and what it is whatever it is called. */
   called = (id: string) => id,
   project = (id: string) => id,
+  desk = 'desk',
 ) {
   const named = connections.map(item => ({ ...item, id: called(item.id) }));
   const own = new Set(thing?.ids),
@@ -39,6 +40,7 @@ function sync(
   layer.sync({
     connections: named,
     frame: ({ from, to }) => (own.has(from.instanceId) && own.has(to.instanceId) ? frame : null),
+    desk,
     identity: id => project(id.replace(/^(other|new)\//, '')),
     stretched: new Set(
       thing?.carried
@@ -147,5 +149,27 @@ test('another rack at hand hangs nothing anew, though every cable is called diff
   );
   layer.hang(Infinity);
   assert.equal(hungSoFar(), before + 1 + connections.length);
+  layer.dispose();
+});
+
+test('another desk that calls everything the same takes nothing over from the one before', () => {
+  const layer = createCableLayer(),
+    ids = ['one', 'two'],
+    standing = { ids, matrix: new THREE.Matrix4(), carried: false };
+  sync(layer, places, standing);
+  layer.hang(Infinity);
+  const drawn = [...layer.pickable()].map(({ id }) => id),
+    before = layer.stats().hung;
+  const other = { ids, matrix: new THREE.Matrix4().makeTranslation(300, 0, 0), carried: false };
+  sync(layer, places, other, undefined, undefined, undefined, 'another');
+  // None of the new ones is drawn until it has its own line, and none of the old ones any more.
+  assert.deepEqual([...layer.pickable()], []);
+  layer.hang(Infinity);
+  assert.equal(layer.stats().hung, before + connections.length);
+  assert.deepEqual(
+    [...layer.pickable()].map(({ id }) => id),
+    drawn,
+  );
+  assert.equal(layer.animate(performance.now() + 1, { sways: false, arrives: true }), false);
   layer.dispose();
 });

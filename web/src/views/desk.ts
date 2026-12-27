@@ -18,7 +18,11 @@ export type ThingView = {
   /** What it takes of the desk's top, not turned. */
   footprint: Footprint;
 } & (
-  | { kind: 'rack'; /** The rack at hand is also the scene's own project. */ project: Project }
+  | {
+      kind: 'rack';
+      /** Which of one's racks it is; none before there is a desk to read it from. */ rack: string;
+      /** The rack at hand is also the scene's own project. */ project: Project;
+    }
   | {
       kind: 'gear';
       gear: Gear;

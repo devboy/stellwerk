@@ -19,7 +19,7 @@ type Options = {
 
 /** Where every module is to be seen: in the rack, on the stage of the focus, or following the hand that carries it. */
 export function useCarrying({ latest, layout, store, onStage }: Options) {
-  const { project, modulesInHand, drop, focusedId, animations } = latest.current!;
+  const { project, opened, modulesInHand, drop, focusedId, animations } = latest.current!;
   const [air, setAir] = useState<Point>({ x: 0, y: 0 });
   const carrying = useMemo(
     (): Carrying | null => modulesInHand && drop && { project, layout, hand: modulesInHand, drop },
@@ -41,6 +41,7 @@ export function useCarrying({ latest, layout, store, onStage }: Options) {
     places,
     useMemo(() => (inAir ? new Set(modulesInHand!.ids) : NONE), [inAir, modulesInHand]),
     animations,
+    opened,
   );
 
   /** Lets the modules in hand follow the pointer at this place in the window, wherever the camera has gone meanwhile. */
