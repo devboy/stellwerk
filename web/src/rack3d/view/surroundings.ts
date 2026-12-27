@@ -2,6 +2,8 @@ import { arrangementOf } from '../cableFrames.ts';
 import * as THREE from 'three';
 import { frameAt, middleOf, type Point, type Rect } from '../../model/desk/outline.ts';
 import type { DeskScene } from '../../views/desk.ts';
+import { DESK_GRID } from '../../generated/contracts.ts';
+import { yawOf } from '../../model/desk/place.ts';
 import type { CableStand } from '../cableStand.ts';
 import { furnitureBlockers } from '../deskGear.ts';
 import { solidAt, tabletop, type Obstacle } from '../obstacles.ts';
@@ -101,11 +103,24 @@ export function createSurroundings({
       unit.object.scale.setScalar(1);
       unit.object.updateMatrixWorld(true);
     }
-    const rack = all.find(item => item.kind === 'rack')!.unit;
-    holder.position.copy(rack.object.position);
-    holder.quaternion.copy(rack.object.quaternion);
+    putUpHolder(all);
+  };
+
+  /** The frame the holder hangs or stands in: that of the first rack, or of the spot on the desk its stand was put on. */
+  const putUpHolder = (all: readonly Standing[]) => {
+    const rack = all.find(item => item.kind === 'rack')!.unit,
+      stand = desk()?.holder?.stand;
+    if (stand) {
+      holder.position.set(origin.x + stand.x * DESK_GRID.stepMm, 0, origin.z + stand.z * DESK_GRID.stepMm);
+      holder.rotation.set(0, yawOf(stand.turn), 0);
+    } else {
+      holder.position.copy(rack.object.position);
+      holder.quaternion.copy(rack.object.quaternion);
+    }
     holder.updateMatrixWorld(true);
   };
+
+  const setup = () => ({ right: desk()?.holder?.right, apart: !!desk()?.holder?.stand });
 
   return {
     *arrange() {
@@ -126,7 +141,12 @@ export function createSurroundings({
         ]),
         studioSet(shown?.studio, origin),
       );
-      const nextKey = JSON.stringify([next.desk, shown?.studio, ...all.map(({ unit, place }) => [unit.key, place])]);
+      const nextKey = JSON.stringify([
+        next.desk,
+        shown?.studio,
+        shown?.holder,
+        ...all.map(({ unit, place }) => [unit.key, place]),
+      ]);
       // While a thing is moved, cables go on resting on what they did; all of them hang anew once it is down.
       if (!layout || (nextKey !== key && !shown?.inHand)) {
         key = nextKey;
@@ -136,7 +156,7 @@ export function createSurroundings({
           others.map(({ case: taken }) => taken),
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
-        stand.arrange(rack.cabinet, next.desk.topY);
+        stand.arrange(rack.cabinet, next.desk.topY, setup());
         arranged = arrangementOf(
           next.desk.topY,
           all.map(({ unit }) => unit.key),
@@ -189,7 +209,10 @@ export function createSurroundings({
       }
       return moved;
     },
-    studio: () => (desk() && layout && studioVisible() ? studioBodies(layout, room.studioThing) : []),
+    studio: () =>
+      desk() && layout && studioVisible()
+        ? studioBodies(layout, room.studioThing, stand.frame().applyMatrix4(holder.matrixWorld))
+        : [],
     holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {

@@ -58,10 +58,12 @@ func TestADeskNeedsTheReaderThatKnowsAllOfIt(t *testing.T) {
 	tagged.Format, tagged.Tags = 3, []desk.DeskTag{{ID: "mix", Label: "Mix", Color: "#e7bb68"}}
 	tagged.Cables = []desk.DeskCable{plain.Cables[0]}
 	tagged.Cables[0].Tags = []string{"mix"}
+	held := tagged
+	held.Format, held.Holder = 4, &desk.Holder{Right: true}
 	for says, c := range map[string]struct {
 		desk   desk.Desk
 		format int
-	}{"as ever": {plain, 3}, "the lamp is off": {furnished, 5}, "a cable has a tag": {tagged, 6}} {
+	}{"as ever": {plain, 3}, "the lamp is off": {furnished, 5}, "a cable has a tag": {tagged, 6}, "the holder hangs right": {held, 7}} {
 		data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: c.desk, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
 		if err != nil {
 			t.Fatal(err)

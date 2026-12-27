@@ -22,7 +22,7 @@ export function useFootprints(racks: ReadonlyMap<string, Project>): ReadonlyMap<
         measure
           ? [...racks].map(([id, project]) => {
               const own = measure.of(project);
-              return [id, { size: sizeOf(own.case), beside: [], loose: own.loose }] as const;
+              return [id, { size: sizeOf(own.case), beside: [], loose: own.loose, hangs: own.hangs }] as const;
             })
           : [],
       ),

@@ -35,7 +35,11 @@ export function landing(from: Asked, rack: string, name: string, size: Size, id:
     title: `Added ${aThing(name, { rack })}`,
     ops: [
       ...put.map((thing): DeskOp => ({ put: { thing } })),
-      ...givingWay(from.studio, [...from.standing, { thing: put.at(-1)!, name, size, beside: [], place }]),
+      ...givingWay(
+        from.studio,
+        [...from.standing, { thing: put.at(-1)!, name, size, beside: [], place }],
+        from.desk?.holder,
+      ),
     ],
     members: [...things, ...put].flatMap(thing => thing.rack ?? []),
     racks: [],

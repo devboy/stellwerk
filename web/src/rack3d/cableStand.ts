@@ -11,11 +11,17 @@ import { createPlugShapes, PLUG_TAIL, type PlugShapes } from './plugShapes.ts';
 import { disposeMeshes, mesh } from './scenery/sceneryParts.ts';
 import { standard } from './surfaceMaterial.ts';
 
-/** The holder on the left side of the case: a folded steel comb with patch cables hanging in it by colour. */
+/**
+ * How the holder is put up: screwed to the right side of the case rather than the left, or standing by itself about the
+ * middle of its own frame.
+ */
+export type HolderSetup = { right?: boolean; apart?: boolean };
+
+/** The holder of the cables: a folded steel comb with patch cables hanging in it by colour. */
 export type CableStand = {
   object: THREE.Group;
-  /** Screws it to the side of the case. When the case changes it glides there. */
-  arrange(cabinet: Cabinet, deskY: number): void;
+  /** Puts it up by the case or on its post. When that changes it glides there. */
+  arrange(cabinet: Cabinet, deskY: number, setup?: HolderSetup): void;
   /** The colour whose cables the ray meets before `limit`, with the distance to them. */
   pick(ray: THREE.Ray, limit: number): { color: string; distance: number } | null;
   /** The plug of the front cable of a colour. */
@@ -25,7 +31,9 @@ export type CableStand = {
   /** Lets the holder get to its place and the cables lift and swing out. Returns false once everything is still. */
   step(seconds: number, animated: boolean): boolean;
   bounds(): THREE.Box3;
-  /** It stands on its own post beside the case, so a picture of the case alone would cut it. */
+  /** Its steel, which holds no cable: comb, flange and post. */
+  frame(): THREE.Box3;
+  /** It stands on its own post, so a picture of the case alone would cut it. */
   apart(): boolean;
   obstacle(): Obstacle;
   dispose(): void;
@@ -56,6 +64,14 @@ const PENDULUM: Spring = { response: 0.64, damping: 0.17 };
 /** The push a cable gets when it is pulled out or hung up, and what the next ones feel of it. */
 const PUSH = { own: 4, next: 0.45 };
 const STILL = 100;
+
+/** From the shoulder of the upper plug to the tip of the lower one, of the longest cable. */
+const LONGEST_MM = HANG_MM.longest + PLUG_TAIL.straight.up * 2;
+
+/** Whether the case is high enough to hang the holder on its side, its cables clear of a desk at `deskY`. */
+export const canHang = (cabinet: Cabinet, deskY: number) =>
+  Math.max(...cabinet.outlines.flatMap(({ points }) => points.map(point => point.y))) - HEADROOM_MM >=
+  deskY + LONGEST_MM + POST.clear;
 
 /** Differs from cable to cable but not from visit to visit. */
 const vary = (seed: number) => {
@@ -267,13 +283,12 @@ export function createCableStand(colors: readonly string[]): CableStand {
   base.position.copy(post.position);
 
   const plugs = createPlugShapes(),
-    seatY = SHOULDER_MM + 0.4,
-    longest = HANG_MM.longest + PLUG_TAIL.straight.up * 2;
+    seatY = SHOULDER_MM + 0.4;
   const rowZ = (row: number) => PLATE.slotEnd + 2.5 + row * ROW_MM;
   /** The two meshes of what hangs, and what swings them both. */
   const hangs = ({ colored, metal }: { colored: THREE.BufferGeometry; metal: THREE.BufferGeometry }, combY: number) => {
     const meshes = [mesh(colored, jacket), mesh(metal, plugMetal)],
-      swings = [swinging(colored, combY, longest), swinging(metal, combY, longest)];
+      swings = [swinging(colored, combY, LONGEST_MM), swinging(metal, combY, LONGEST_MM)];
     return {
       meshes,
       swing: (sideways: number, forwards: number) => {
@@ -323,7 +338,7 @@ export function createCableStand(colors: readonly string[]): CableStand {
     object.updateMatrixWorld(true);
   };
   const around = new THREE.Box3(
-    new THREE.Vector3(-width / 2, -longest, 0),
+    new THREE.Vector3(-width / 2, -LONGEST_MM, 0),
     new THREE.Vector3(width / 2, seatY + 16, PLATE.depth + 10),
   );
   let pointed: string | null = null,
@@ -353,15 +368,16 @@ export function createCableStand(colors: readonly string[]): CableStand {
 
   return {
     object,
-    arrange(cabinet, deskY) {
-      const parts = cabinet.outlines.map(({ points, minX }) => ({
+    arrange(cabinet, deskY, { right = false, apart = false } = {}) {
+      const parts = cabinet.outlines.map(({ points, minX, maxX }) => ({
         minX,
+        maxX,
         low: Math.min(...points.map(point => point.y)),
         high: Math.max(...points.map(point => point.y)),
       }));
       const top = Math.max(...parts.map(({ high }) => high)) - HEADROOM_MM,
-        lowest = deskY + longest + POST.clear,
-        standing = top < lowest;
+        lowest = deskY + LONGEST_MM + POST.clear,
+        standing = apart || !canHang(cabinet, deskY);
       // At its height, but never above the case, and above any wider part its flange would reach into.
       let y = standing ? lowest : Math.min(deskY + HEIGHT_MM, top);
       if (!standing)
@@ -371,19 +387,26 @@ export function createCableStand(colors: readonly string[]): CableStand {
       const front = standing
         ? Math.max(...cabinet.outlines.flatMap(({ points }) => points.map(point => point.z)))
         : caseFrontAt(cabinet, y);
-      const gap = standing ? POST.base : 0;
-      place.set(
-        Math.min(...beside.map(({ minX }) => minX)) - width / 2 - gap,
-        y,
-        front - BEHIND_FRONT_MM - PLATE.depth,
-      );
+      const out = width / 2 + (standing ? POST.base : 0);
+      // Put somewhere by itself, its own frame says where.
+      if (apart) place.set(0, y, -PLATE.depth / 2);
+      else
+        place.set(
+          right ? Math.max(...beside.map(({ maxX }) => maxX)) + out : Math.min(...beside.map(({ minX }) => minX)) - out,
+          y,
+          front - BEHIND_FRONT_MM - PLATE.depth,
+        );
+      // Its flange and post are made for the left side; on the right it is the other way round.
+      object.scale.x = right && !apart ? -1 : 1;
       if (standing) object.add(post, base);
       else object.remove(post, base);
       post.scale.y = y - deskY;
       base.position.y = deskY - y;
       way.to({ x: place.x, y: place.y, z: place.z });
       moveTo(way.shown());
-      box.copy(extent).translate(place);
+      box.copy(extent);
+      if (object.scale.x < 0) [box.min.x, box.max.x] = [-box.max.x, -box.min.x];
+      box.translate(place);
       if (standing) box.min.y = deskY;
     },
     pick(ray, limit) {
@@ -444,6 +467,15 @@ export function createCableStand(colors: readonly string[]): CableStand {
       return moving || travels;
     },
     bounds: () => box.clone(),
+    frame() {
+      const { x, y, z } = place;
+      const steel = new THREE.Box3(
+        new THREE.Vector3(x - width / 2, y - FLANGE.height, z),
+        new THREE.Vector3(x + width / 2, y + FLANGE.thickness, z + PLATE.depth),
+      );
+      if (post.parent === object) steel.min.y -= post.scale.y - FLANGE.height;
+      return steel;
+    },
     apart: () => post.parent === object,
     obstacle() {
       const { x, y, z } = place;

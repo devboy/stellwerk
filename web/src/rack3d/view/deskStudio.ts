@@ -32,14 +32,15 @@ export const withStudio = (before: WorkspaceLayout, now: WorkspaceLayout): Works
 });
 
 /**
- * What the pointer chooses by a click. Only what a click has no other use for: the cable holder gives a cable, so it is
- * not among them, and stays at its rack.
+ * What the pointer chooses by a click. A click on a cable in the holder takes that cable, which the pointer asks before
+ * any of this; its steel, `holder`, chooses it.
  */
 export function studioBodies(
   layout: WorkspaceLayout,
   shapeOf: (kind: StudioDecor) => THREE.Object3D | null,
+  holder: THREE.Box3,
 ): StudioBody[] {
-  return KINDS.flatMap(kind => {
+  const small = KINDS.flatMap(kind => {
     const at = layout[AT[kind]];
     if (!at) return [];
     const { width, depth, height } = STUDIO_SIZE[kind];
@@ -54,4 +55,5 @@ export function studioBodies(
       },
     ];
   });
+  return [...small, { thing: studioId('holder'), shape: null, box: holder }];
 }

@@ -1614,6 +1614,76 @@
           }
         }
       ]
+    },
+    {
+      "says": "the cable holder hung on the right",
+      "ops": [
+        {
+          "holder": {
+            "right": true
+          }
+        }
+      ],
+      "desk": {
+        "format": 4,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ],
+        "holder": {
+          "right": true
+        }
+      },
+      "back": [
+        {
+          "holder": {}
+        }
+      ]
     }
   ]
 }
