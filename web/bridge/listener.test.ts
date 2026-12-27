@@ -70,7 +70,7 @@ test('an upgrade takes an allowed origin, the right host and the right path', ()
     'https://devboy.github.io/',
     'http://localhost.evil.example',
     'http://127.0.0.1.evil.example:80',
-    'http://localhost:5173@evil.example',
+    'http://localhost:5173@example.com',
     'https://localhost:5173',
     'file://',
   ])
