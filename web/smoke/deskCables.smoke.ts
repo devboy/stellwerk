@@ -7,12 +7,19 @@ import { scenario } from './scenario.ts';
 
 /** A cable leaves its jack through a plug, so its line starts this close to it at most. */
 const PLUG_MM = 40;
+/**
+ * A runner draws 3D in software, at a frame or so a second, and a back or a cable takes many frames to come to rest: this
+ * much for one of those to happen, far more than it needs, so that only something that never happens fails.
+ */
+const HAPPENS_MS = 240_000;
 
 type World = readonly number[];
 /** What the test build of the app answers, as far as this asks. */
 type Studio = {
   /** Nothing is being saved and nothing in the picture is still moving. */
   atRest: boolean;
+  /** No back of a device is coming up or going down. */
+  backsStill: boolean;
   hand: { kind: string };
   jacks(): { key: string; at: { x: number; y: number } | null; world: World }[];
   lines(): { id: string | null; ends: [World, World] }[];
@@ -21,10 +28,10 @@ const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a
 
 const report = (page: Page) =>
   page.evaluate(() => {
-    const { jacks, lines, hand, atRest } = (
+    const { jacks, lines, hand, atRest, backsStill } = (
       window as unknown as { __stellwerkTest: { studio(): Studio } }
     ).__stellwerkTest.studio();
-    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable', atRest };
+    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable', atRest, backsStill };
   });
 
 async function until<Result>(
@@ -32,7 +39,7 @@ async function until<Result>(
   read: () => Promise<Result | null | undefined | false>,
   what: string | (() => string),
 ) {
-  const end = Date.now() + 90_000;
+  const end = Date.now() + HAPPENS_MS;
   for (;;) {
     const found = await read();
     if (found) return found;
@@ -49,6 +56,10 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   await app.putOnDesk('BeatStep Pro');
   await page.keyboard.press('v');
   await app.seeIn3D();
+  // How 3D opens depends on whether it was built before the device came: ask for the whole desk, as one does by the key
+  // that goes from the desk to the rack and back.
+  await page.keyboard.press('0');
+  await page.keyboard.press('0');
 
   /** A free jack of the rack or of the device, as it is now. */
   const jacks = async () => {
@@ -72,16 +83,40 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     'no device jacks',
   );
   const { thing, port } = device[0]!;
+  await until(
+    page,
+    async () =>
+      (await jacks())?.every(jack => jack.thing !== thing || (jack.at && jack.at.x < page.viewportSize()!.width - 20)),
+    'the whole device is not in view',
+  );
   const jackNow = async (owner: string, port: string) =>
     (await jacks())?.find(j => j.thing === owner && j.port === port);
-  /** Where the jack of the device rests, and where it is seen, once nothing moves any more. */
-  const atRest = () =>
+  /**
+   * A jack in sight once the backs are still, as far as `is` says it has got: where it is seen and where it stands are
+   * only worth clicking and comparing then.
+   */
+  const settled = (
+    owner: string,
+    name: string,
+    what: string | (() => string),
+    is: (world: World) => boolean = () => true,
+  ) =>
     until(
       page,
       async () => {
-        const now = (await report(page)).atRest && (await jackNow(thing, port));
-        return now && now.at && now;
+        const jack = (await report(page)).backsStill && (await jackNow(owner, name));
+        return jack && jack.at && is(jack.world) ? jack : null;
       },
+      what,
+    );
+  /**
+   * Where the jack of the device rests, and where it is seen, once nothing at all moves. Only for an empty hand: a
+   * cable in it swings for minutes where 3D is drawn slowly.
+   */
+  const atRest = () =>
+    until(
+      page,
+      async () => (await report(page)).atRest && (await settled(thing, port, 'the jack of the device is not in sight')),
       'the desk does not come to rest',
     );
   let resting = await atRest();
@@ -90,17 +125,25 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     (await report(page)).lines.find(line => line.id !== null && line.ends.some(at => apart(at, end) < PLUG_MM));
 
   /** Points at the device until its back stands, and says where the jack is then. */
-  const raise = async () => {
-    const at = resting.at!;
-    await page.mouse.move(at.x, at.y + 24, { steps: 6 });
-    return until(
-      page,
-      async () => {
-        const now = await jackNow(thing, port);
-        return now && apart(now.world, resting.world) > 10 ? now : null;
+  const raise = async (order: string) => {
+    // Where it is seen now, with the cable in the hand: the view may have moved since the desk was at rest.
+    const aimed = (await settled(thing, port, `${order}: the jack of the device is not in sight`)).at!;
+    await page.mouse.move(aimed.x, aimed.y + 24, { steps: 6 });
+    let last = 'never looked at';
+    return settled(
+      thing,
+      port,
+      () => `${order}: the back did not rise; pointed below ${aimed.x.toFixed()},${aimed.y.toFixed()}, ${last}`,
+      world => {
+        last = `the jack has moved ${apart(world, resting.world).toFixed(1)} mm`;
+        return apart(world, resting.world) > 10;
       },
-      'the back did not rise',
-    );
+    ).catch(async (error: Error) => {
+      const { jacks: all, atRest, backsStill } = await report(page),
+        seen = all.find(jack => jack.key === `${thing}\u0000${port}`)?.at;
+      error.message += `; now seen at ${seen ? `${seen.x.toFixed()},${seen.y.toFixed()}` : 'no place in sight'}, at rest ${atRest}, backs still ${backsStill}`;
+      throw error;
+    });
   };
   let rose = 0;
   /** Looks away, so that the back folds down again. */
@@ -112,7 +155,12 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
       page,
       async () => {
         const now = await report(page);
-        seen = `at rest ${now.atRest}, cable in hand ${now.holding}`;
+        seen = `at rest ${now.atRest}, ${await page.evaluate(() => {
+          const { hand, selection, part, sheet, menuCableId } = (
+            window as unknown as { __stellwerkTest: { studio(): Record<string, unknown> } }
+          ).__stellwerkTest.studio();
+          return JSON.stringify({ hand, selection, part, sheet, menuCableId });
+        })}, cable menus ${await page.getByTestId('cable-menu').count()}`;
         return (off = apart((await jackNow(thing, port))!.world, resting.world)) < 1;
       },
       () =>
@@ -121,13 +169,26 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
   };
 
   for (const order of ['device first', 'rack first'] as const) {
-    const rack = rackJacks[order === 'device first' ? 0 : 1]!;
+    const chosen = rackJacks[order === 'device first' ? 0 : 1]!,
+      /** Read anew each time: the desk may have moved since the first look. */
+      rackJack = () => settled(chosen.thing, chosen.port, `${order}: the jack of the rack is not in sight`);
     resting = await atRest();
+    let rack = await rackJack();
     await page.keyboard.press('c');
-    if (order === 'rack first') await page.mouse.click(rack.at!.x, rack.at!.y);
-    const risen = await raise();
+    // The picture learns of the cable a moment after the key: only then does a click or the pointer mean it.
+    await until(page, async () => (await report(page)).holding, `${order}: no cable in the hand`);
+    if (order === 'rack first') {
+      await page.mouse.click(rack.at!.x, rack.at!.y);
+      await until(
+        page,
+        async () => (await inHand())?.ends.some(at => apart(at, rack.world) < PLUG_MM),
+        `${order}: no cable from the jack of the rack`,
+      );
+    }
+    const risen = await raise(order);
     rose = apart(risen.world, resting.world);
     await page.mouse.click(risen.at!.x, risen.at!.y);
+    rack = await rackJack();
     if (order === 'device first') {
       // The cable runs from the jack one clicked to the pointer.
       await page.mouse.move(rack.at!.x, rack.at!.y, { steps: 8 });

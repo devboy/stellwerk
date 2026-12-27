@@ -127,6 +127,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     },
     /** The fronts of the folded-up backs. */
     panels: () => [...flaps.values()].map(flap => flap.panel),
+    /** Whether every back has got where it is going. */
+    backsStill: () => [...flaps.values()].every(flap => flap.still),
     /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */
     collectAnchors(anchors: Map<string, CableAnchor>) {
       for (const flap of flaps.values()) flap.collectAnchors(anchors);
