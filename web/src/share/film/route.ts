@@ -41,8 +41,8 @@ export function rackRoute(scene: LentScene, project: Project, among: ReadonlySet
   }));
 }
 
-/** Along the longest way over the desk, from thing to thing. Empty where no cable joins two things. */
-export function deskRoute(scene: LentScene, most: number): Leg[] {
+/** Along the longest way over the desk, from thing to thing. Empty where none of these cables joins two things. */
+export function deskRoute(scene: LentScene, among: ReadonlySet<string> | null, most: number): Leg[] {
   const table = scene.table();
   if (!table) return [];
   const things = new Map(table.things.map(thing => [thing.id, thing])),
@@ -54,7 +54,7 @@ export function deskRoute(scene: LentScene, most: number): Leg[] {
       from: { instanceId: cable.from, portId: '' },
       to: { instanceId: cable.to, portId: '' },
     }));
-  return longestPath({ patch: { connections } }, null)
+  return longestPath({ patch: { connections } }, among)
     .slice(0, most)
     .map(({ id, color, from, to, names }) => {
       // The speakers are no thing that stands among the others.

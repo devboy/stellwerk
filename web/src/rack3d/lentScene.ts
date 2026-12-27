@@ -46,6 +46,7 @@ export type LentDeskCable = {
   color?: string;
   /** What its two ends are plugged into. */
   names: readonly [string, string];
+  tags: readonly string[];
 };
 /** The desk with all on it, as it is when the scene is lent. */
 export type LentTable = {

@@ -9,13 +9,16 @@ import {
   type Definition,
   type DeskCable,
   type DeskEnd,
+  type DeskTag,
   type Endpoint,
   type Gear,
   type Instance,
   type Project,
 } from '../../generated/contracts.ts';
 import { gearPorts } from '../../hardware/gearFace.ts';
+import { amongTags } from '../tags.ts';
 import { SPEAKER_JACKS } from './cables.ts';
+import { tagsOfDesk } from './cableTags.ts';
 import { scoped, unscoped } from './ends.ts';
 
 /** What of a desk the wiring is read from. */
@@ -27,6 +30,8 @@ export type WiredDesk = {
   ))[];
   /** The cables between things. `loose` marks an end whose jack is gone. */
   cables: readonly (DeskCable & { loose: Readonly<{ from: boolean; to: boolean }> })[];
+  /** The tags its cables name. */
+  tags?: readonly DeskTag[];
   /** Its end is in the hand, so it is not to be read as plugged. */
   cableInHand?: { cable: string | null } | null;
 };
@@ -96,8 +101,9 @@ const whole = (id: string, manufacturer: string, model: string, ports: Definitio
 /** The desk as one patch. The rack at hand keeps its ids; what belongs to another rack carries that rack's id. */
 export function deskPatch(hand: Project, desk: WiredDesk): Project {
   const definitions = [...hand.definitions],
-    instances = [...hand.instances],
-    paths = [...hand.patch.paths];
+    instances = [...hand.instances];
+  // A tag of the same name is the same tag on a desk.
+  let paths = amongTags(hand.patch.paths, tagsOfDesk(desk));
   for (const thing of desk.things) {
     if (thing.kind === 'gear') {
       const { gear } = thing,
@@ -115,13 +121,14 @@ export function deskPatch(hand: Project, desk: WiredDesk): Project {
           id: scoped(thing.id, instance.id),
           definitionId: scoped(thing.id, instance.definitionId),
         });
-      for (const path of project.patch.paths) {
-        const connectionIds = path.connectionIds.map(id => scoped(thing.id, id)),
-          // A tag of the same name is the same tag on a desk.
-          at = paths.findIndex(({ label }) => label === path.label);
-        if (at < 0) paths.push({ ...path, id: scoped(thing.id, path.id), connectionIds });
-        else paths[at] = { ...paths[at]!, connectionIds: [...paths[at]!.connectionIds, ...connectionIds] };
-      }
+      paths = amongTags(
+        paths,
+        project.patch.paths.map(path => ({
+          ...path,
+          id: scoped(thing.id, path.id),
+          connectionIds: path.connectionIds.map(id => scoped(thing.id, id)),
+        })),
+      );
     }
   }
   const speakers = whole(SPEAKERS, '', 'Speakers', [...SPEAKER_JACKS], 0);

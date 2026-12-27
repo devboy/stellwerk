@@ -104,7 +104,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
         : null,
     plus: lookOnly || alone ? null : view.desk.plus,
-    deskMenu: view.desk.menu,
+    deskMenu: view.desk.menu(workbench),
   };
   const parts = {
     ...scene,

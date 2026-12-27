@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { DeskCable, DeskEnd, DeskOp, Endpoint, Project } from '../generated/contracts.ts';
+import type { DeskCable, DeskEnd, DeskOp, DeskTag, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { addCable, removeCables } from '../model/commands.ts';
 import { unpluggable } from '../model/cableWords.ts';
+import { bringTagsToDesk, taggedTogether } from '../model/desk/cableTags.ts';
+import { bringTags, tagsOfCable } from '../model/tags.ts';
 import { cableHome, endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
@@ -11,6 +13,7 @@ type Options = {
   project: Project | undefined;
   parts: DeskParts;
   cables: readonly DeskCable[];
+  tags: readonly DeskTag[];
   /** The thing that is the rack at hand. */
   atHand: string;
   change(ops: DeskOp[], title: string): Promise<boolean>;
@@ -34,6 +37,7 @@ export function useDeskCable({
   project,
   parts,
   cables,
+  tags,
   atHand,
   change,
   changeBoth,
@@ -64,6 +68,15 @@ export function useDeskCable({
           ? rackEnd(rackCable[pluggedSide(carried as Extract<typeof carried, { kind: 'replug' }>)])
           : null));
   const color = !carried ? hand.color : (carried.color ?? rackCable?.color ?? away?.moving?.color ?? hand.color);
+  /** The tags the cable in hand has, or is to get, each on the cable it becomes. */
+  const tagsFor = (cableId: string) => {
+    if (!carried || !project) return [];
+    const tagged = taggedTogether(project, { cables, tags }),
+      kept = away?.moving?.id ?? rackCable?.id,
+      asked = 'tagIds' in carried ? (carried.tagIds ?? []) : [];
+    const worn = kept ? tagsOfCable(tagged, kept) : tagged.patch.paths.filter(({ id }) => asked.includes(id));
+    return worn.map(tag => ({ ...tag, connectionIds: [cableId] }));
+  };
   const named = (end: DeskEnd): DeskEnd => ({ ...end, was: endName(parts, end) });
 
   /** Plugs the held end in here. */
@@ -98,18 +111,22 @@ export function useDeskCable({
     const ops: DeskOp[] = [];
     if (moving) ops.push({ disconnect: { cable: moving.id } });
     if (home === 'desk')
-      ops.push({ connect: { cable: { id, from: named(plugged), to: named(to), color, annotation } } });
+      ops.push(
+        { connect: { cable: { id, from: named(plugged), to: named(to), color, annotation, tags: moving?.tags } } },
+        ...(moving ? [] : bringTagsToDesk({ cables, tags }, tagsFor(id))),
+      );
     const inRack =
       home !== 'desk' || rackCable
         ? (current: Project) => {
             const without = rackCable ? removeCables(current, [rackCable.id]) : current;
             if (home === 'desk') return without;
-            return addCable(
+            const plugs = addCable(
               without,
               { instanceId: plugged.instance!, portId: plugged.port },
               { instanceId: to.instance!, portId: to.port },
               color,
             );
+            return bringTags(plugs, tagsFor(plugs.patch.connections.at(-1)!.id));
           }
         : null;
     hand.putBack();
