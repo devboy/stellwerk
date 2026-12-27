@@ -75,7 +75,10 @@ func (d Desk) Validate() error {
 	if h := d.Holder; h != nil && (*h == (Holder{}) || h.Right && h.Stand != nil || h.Stand != nil && !h.Stand.valid()) {
 		return errors.New("invalid place of the cable holder")
 	}
-	return d.validateCables()
+	if err := d.validateCables(); err != nil {
+		return err
+	}
+	return d.validateTags()
 }
 
 func (d Desk) validateThings() error {

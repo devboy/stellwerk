@@ -7,9 +7,9 @@ import type { Workbench } from './api';
 const OFFERED = 3,
   LISTED = 8;
 
-/** The tags of one or several cables as chips, and the field that adds more. */
+/** The tags of one or several cables, of the rack or of the desk, as chips, and the field that adds more. */
 export function CableTags({
-  workbench: { project, tags, canChange },
+  workbench: { tags, canChange },
   cableIds,
   open,
   onOpen,
@@ -19,7 +19,8 @@ export function CableTags({
   open: boolean;
   onOpen(open: boolean): void;
 }) {
-  const [text, setText] = useState('');
+  const [text, setText] = useState(''),
+    { project } = tags;
   const carried = tagsOnCables(project, cableIds),
     before = tags.offered(cableIds);
   const onAll = new Set(carried.filter(({ all }) => all).map(({ tag }) => tag.id));

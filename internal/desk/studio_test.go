@@ -56,7 +56,7 @@ func TestADeskFromBeforeReadsAndANewerOneSaysSo(t *testing.T) {
 	if err != nil || old.Studio != nil {
 		t.Fatalf("%+v, %v", old, err)
 	}
-	if _, err := Decode([]byte(`{"format":4,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
+	if _, err := Decode([]byte(`{"format":5,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
 		t.Fatalf("%v", err)
 	}
 }

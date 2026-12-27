@@ -512,6 +512,12 @@ export type FarEnd = {
   name: string;
   was?: string;
 };
+export type DeskTag = {
+  id: string;
+  label: string;
+  annotation: string;
+  color: string;
+};
 export type AwayCable = {
   id: string;
   color?: string;
@@ -519,6 +525,7 @@ export type AwayCable = {
   jack: Endpoint;
   into?: boolean;
   far: FarEnd;
+  tags?: DeskTag[];
 };
 export type SavedPatch = {
   id: string;
@@ -588,6 +595,7 @@ export type DeskCable = {
   to: DeskEnd;
   color?: string;
   annotation?: string;
+  tags?: string[];
 };
 export type StudioThing = {
   kind: string;
@@ -603,6 +611,7 @@ export type Desk = {
   id: string;
   things: Thing[];
   cables: DeskCable[];
+  tags?: DeskTag[];
   studio?: StudioThing[];
   holder?: Holder;
 };
@@ -647,6 +656,13 @@ export type StyleCable = {
   color?: string;
   annotation?: string;
 };
+export type PutTag = {
+  tag: Path;
+  at?: number;
+};
+export type DropTag = {
+  tag: string;
+};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -656,6 +672,8 @@ export type DeskOp = {
   connect?: ConnectCable;
   disconnect?: DisconnectCable;
   style?: StyleCable;
+  tag?: PutTag;
+  dropTag?: DropTag;
   studio?: StudioThing;
   holder?: Holder;
 };

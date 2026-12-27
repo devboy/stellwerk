@@ -166,7 +166,7 @@ func TestAHostileOrBrokenLinkIsRefused(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	for _, code := range []string{"4." + good[2:], "17.x"} {
+	for _, code := range []string{"5." + good[2:], "17.x"} {
 		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrNewer) {
 			t.Errorf("%s: %v", code[:3], err)
 		}
@@ -270,5 +270,44 @@ func TestADeskGoesIntoALinkAndComesBackWired(t *testing.T) {
 	// A rack's own link is read as before, and no desk's link as a rack's.
 	if _, _, err := sharelink.Decode(code, nil); err == nil {
 		t.Fatal("a desk was read as one rack")
+	}
+}
+
+func TestTheTagsOfADeskGoIntoItsLinkAndAskForANewerReader(t *testing.T) {
+	d := desk.Desk{Format: 3, ID: "on-rack", Things: []desk.Thing{
+		{ID: "thing-a", Rack: "version-a"}, {ID: "thing-b", Gear: "maker/box", Place: desk.Place{X: -20}},
+	}, Cables: []desk.DeskCable{
+		{ID: "left", From: desk.DeskEnd{Thing: "thing-b", Port: "mainLeft"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: "left"}, Tags: []string{"path-mix", "path-low"}},
+		{ID: "right", From: desk.DeskEnd{Thing: "thing-b", Port: "mainRight"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: "right"}, Tags: []string{"path-mix"}},
+	}, Tags: []desk.DeskTag{{ID: "path-mix", Label: "Mix", Color: "#e7bb68", Annotation: "private"}, {ID: "path-low", Label: "Low end", Color: "#83bbff"}}}
+	for notes, note := range map[bool]string{false: "", true: "private"} {
+		code, _, err := sharelink.EncodeDesk(d, map[string]project.Project{"version-a": rack()}, nil, notes)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.HasPrefix(code, "4.") || !sharelink.IsDesk(code) {
+			t.Errorf("an older Stellwerk would call it broken instead of newer: %.10s", code)
+		}
+		got, _, err := sharelink.DecodeDesk(code, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		worn := func(cable desk.DeskCable) (labels []string) {
+			for _, id := range cable.Tags {
+				at := slices.IndexFunc(got.Desk.Tags, func(tag desk.DeskTag) bool { return tag.ID == id })
+				labels = append(labels, got.Desk.Tags[at].Label)
+			}
+			return labels
+		}
+		if !slices.Equal(worn(got.Desk.Cables[0]), []string{"Mix", "Low end"}) || !slices.Equal(worn(got.Desk.Cables[1]), []string{"Mix"}) ||
+			got.Desk.Tags[0].Color != "#e7bb68" || got.Desk.Tags[0].Annotation != note {
+			t.Errorf("with notes %v: %+v", notes, got.Desk)
+		}
+		if _, _, err := sharelink.Decode(code, nil); err == nil {
+			t.Error("a desk was read as one rack")
+		}
+	}
+	if d.Cables[0].Tags[0] != "path-mix" {
+		t.Error("the desk itself was changed")
 	}
 }

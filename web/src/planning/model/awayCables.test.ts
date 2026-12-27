@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { DeskCable, DeskOp, Project, Thing } from '../../generated/contracts.ts';
+import type { DeskCable, DeskOp, DeskTag, Project, Thing } from '../../generated/contracts.ts';
 import type { Around } from '../../model/desk/around.ts';
 import { cable, patched } from '../../model/testProject.ts';
 import { capturePatch, clearPatch, hasUnsavedCables, isOpenPatch, openPatchOf, placePatch } from './savedPatch.ts';
@@ -21,11 +21,17 @@ const names: Record<string, string> = {
   speakers: 'Speakers',
 };
 
-function around(things: Thing[], cables: DeskCable[] = [], projects: Record<string, Project> = {}): Around {
+function around(
+  things: Thing[],
+  cables: DeskCable[] = [],
+  projects: Record<string, Project> = {},
+  tags: DeskTag[] = [],
+): Around {
   return {
     thing: 'me',
     things,
     cables,
+    tags,
     parts: {
       things,
       project: id => (id === 'rack' ? rack : projects[id]),
@@ -148,4 +154,33 @@ test('a patch saved with none on the desk takes the desk cables of the rack out'
   const bare = capturePatch(rack, around(all));
   assert.ok(!isOpenPatch(rack, bare, here), 'so that it is asked about before they go');
   assert.deepEqual(after(here.cables, placePatch(rack, bare, here).ops), ['low.a.out2 speakers.left']);
+});
+
+test('a patch keeps the tags of the cables that leave its rack, and brings them back', () => {
+  const said = (id: string, label: string) => ({ id, label, annotation: '', color: '#83bbff' }),
+    mix = said('mix', 'Mix'),
+    tagged = around([me, box], [{ ...out, tags: ['mix'] }, back], {}, [mix]),
+    kept = JSON.parse(JSON.stringify(capturePatch(rack, tagged)));
+  assert.deepEqual(kept.away[0].tags, [mix]);
+  assert.ok(!('tags' in kept.away[1]));
+  assert.ok(isOpenPatch(rack, kept, tagged));
+
+  // Without the tag it is another patch, and opening the saved one puts it on again.
+  const bare = around([me, box], [out, back]);
+  assert.ok(!isOpenPatch(rack, kept, bare));
+  const [put] = placePatch(rack, kept, bare).ops.flatMap(op => op.tag?.tag ?? []);
+  assert.deepEqual([put!.label, put!.connectionIds], ['Mix', ['out']]);
+
+  // What only the cables that go had goes with them; a tag of that name is not made twice.
+  const other = around(
+      [me, box],
+      [
+        { ...out, tags: ['old'] },
+        { ...back, tags: ['here'] },
+      ],
+      {},
+      [said('old', 'Old'), said('here', 'mix')],
+    ),
+    { ops } = placePatch(rack, { ...kept, away: [kept.away[0]] }, other);
+  assert.deepEqual(ops.flatMap(op => op.dropTag?.tag ?? []).sort(), ['here', 'old']);
 });

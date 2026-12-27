@@ -3,6 +3,7 @@ package planning
 import (
 	"slices"
 
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
@@ -16,6 +17,8 @@ type AwayCable struct {
 	// Into means that the cable runs into that jack rather than out of it.
 	Into bool   `json:"into,omitempty"`
 	Far  FarEnd `json:"far"`
+	// Tags are those it had on the desk, whole, as another desk may not have them.
+	Tags []desk.DeskTag `json:"tags,omitempty"`
 }
 
 // FarEnd is a jack outside the rack. Name and Was say what it was once it is gone.

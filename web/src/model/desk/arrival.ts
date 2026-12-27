@@ -11,6 +11,7 @@ import {
   type Thing,
 } from '../../generated/contracts.ts';
 import { portAt, sameEnd, type DeskParts } from './cables.ts';
+import { tagsOfDesk } from './cableTags.ts';
 
 /** Of one's desks the one that holds most of the racks theirs are here; theirs meets none if none holds any. */
 export function meetingDesk(desks: readonly Desk[], racks: ReadonlySet<string>): Desk | null {
@@ -75,7 +76,9 @@ export type DeskDifference =
   | { kind: 'set'; thing: Thing; before: Thing }
   | { kind: 'plugged'; cable: DeskCable }
   | { kind: 'unplugged'; cable: DeskCable }
-  | { kind: 'restyled'; cable: DeskCable };
+  | { kind: 'restyled'; cable: DeskCable }
+  /** The tags, or which cables carry them. */
+  | { kind: 'retagged' };
 
 export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
   const found: DeskDifference[] = [];
@@ -106,6 +109,7 @@ export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
     found.push({ kind: 'plugged', cable });
   }
   for (const cable of plugged.values()) found.push({ kind: 'unplugged', cable });
+  if (tagOps(before, after).length) found.push({ kind: 'retagged' });
   return found;
 }
 
@@ -132,12 +136,28 @@ export function deskOps(before: Desk, after: Desk): DeskOp[] {
     })),
     ...of('set').map(set),
     ...of('added').map(({ thing }): DeskOp => ({ put: { thing } })),
-    ...of('plugged').map(({ cable }): DeskOp => ({ connect: { cable } })),
+    ...of('plugged').map(({ cable: { tags: _, ...cable } }): DeskOp => ({ connect: { cable } })),
     ...of('restyled').map(({ cable }): DeskOp => ({
       style: { cable: cable.id, color: cable.color, annotation: cable.annotation },
     })),
+    // Once all cables are plugged in, so that a new one gets its tags too.
+    ...tagOps(before, after),
     ...studioOps(before, after),
     ...(JSON.stringify(before.holder) === JSON.stringify(after.holder) ? [] : [{ holder: after.holder ?? {} }]),
+  ];
+}
+
+/** What makes the tags of one desk those of the other, each with the cables it is on there. */
+function tagOps(before: Desk, after: Desk): DeskOp[] {
+  const stands = new Map(after.cables.map(cable => [cable.id, cable])),
+    // One that is pulled out has lost its tags by then, also where it is plugged in again elsewhere.
+    left = before.cables.filter(cable => stands.has(cable.id) && sameWay(cable, stands.get(cable.id)!)),
+    were = new Map(tagsOfDesk({ ...before, cables: left }).map(tag => [tag.id, JSON.stringify(tag)])),
+    are = tagsOfDesk(after),
+    stays = new Set(are.map(({ id }) => id));
+  return [
+    ...[...were.keys()].filter(id => !stays.has(id)).map((tag): DeskOp => ({ dropTag: { tag } })),
+    ...are.filter(tag => were.get(tag.id) !== JSON.stringify(tag)).map((tag): DeskOp => ({ tag: { tag } })),
   ];
 }
 
@@ -178,6 +198,8 @@ export function deskWords(
         return `Cable gone: ${way(item.cable)}`;
       case 'restyled':
         return `Another colour or note: ${way(item.cable)}`;
+      case 'retagged':
+        return 'The cables on the desk have other tags';
     }
   });
 }

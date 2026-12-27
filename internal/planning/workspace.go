@@ -19,6 +19,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
@@ -244,6 +245,9 @@ func (p SavedPatch) validate() error {
 		if cable.ID == "" || cables[cable.ID] || cable.Jack.InstanceID == "" || cable.Jack.PortID == "" || cable.Far.Thing == "" || cable.Far.Port == "" ||
 			cable.Far.Gear != "" && cable.Far.Rack != "" || !project.ValidColor(cable.Color) {
 			return fmt.Errorf("patch %q has an invalid cable to the desk", p.Name)
+		}
+		if slices.ContainsFunc(cable.Tags, func(tag desk.DeskTag) bool { return !project.ValidColor(tag.Color) }) {
+			return fmt.Errorf("patch %q has an invalid tag", p.Name)
 		}
 		cables[cable.ID] = true
 	}

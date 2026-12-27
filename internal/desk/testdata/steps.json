@@ -1228,11 +1228,75 @@
       ]
     },
     {
-      "says": "the cable holder hung on the right",
+      "says": "a device back with cables, and tags on them",
       "ops": [
         {
-          "holder": {
-            "right": true
+          "put": {
+            "thing": {
+              "id": "ot",
+              "gear": "elektron/octatrack-mkii",
+              "place": {
+                "x": 30,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "connect": {
+            "cable": {
+              "id": "l",
+              "from": {
+                "thing": "ot",
+                "port": "mainLeft"
+              },
+              "to": {
+                "thing": "speakers",
+                "port": "left"
+              }
+            }
+          }
+        },
+        {
+          "connect": {
+            "cable": {
+              "id": "r",
+              "from": {
+                "thing": "ot",
+                "port": "mainRight"
+              },
+              "to": {
+                "thing": "speakers",
+                "port": "right"
+              }
+            }
+          }
+        },
+        {
+          "tag": {
+            "tag": {
+              "id": "mix",
+              "label": "Mix",
+              "annotation": "",
+              "color": "#e7bb68",
+              "connectionIds": [
+                "l",
+                "r"
+              ]
+            }
+          }
+        },
+        {
+          "tag": {
+            "tag": {
+              "id": "low",
+              "label": "Low end",
+              "annotation": "below 100 Hz",
+              "color": "#83bbff",
+              "connectionIds": [
+                "l"
+              ]
+            }
           }
         }
       ],
@@ -1247,9 +1311,361 @@
               "x": -4,
               "z": 0
             }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
           }
         ],
-        "cables": [],
+        "cables": [
+          {
+            "id": "l",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            },
+            "tags": [
+              "mix",
+              "low"
+            ]
+          },
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            },
+            "tags": [
+              "mix"
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "id": "mix",
+            "label": "Mix",
+            "annotation": "",
+            "color": "#e7bb68"
+          },
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "dropTag": {
+            "tag": "low"
+          }
+        },
+        {
+          "dropTag": {
+            "tag": "mix"
+          }
+        },
+        {
+          "disconnect": {
+            "cable": "r"
+          }
+        },
+        {
+          "disconnect": {
+            "cable": "l"
+          }
+        },
+        {
+          "takeAway": {
+            "thing": "ot"
+          }
+        }
+      ]
+    },
+    {
+      "says": "a tag called otherwise and taken off a cable",
+      "ops": [
+        {
+          "tag": {
+            "tag": {
+              "id": "mix",
+              "label": "Main mix",
+              "annotation": "",
+              "color": "#e7bb68",
+              "connectionIds": [
+                "r"
+              ]
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 3,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "l",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            },
+            "tags": [
+              "low"
+            ]
+          },
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            },
+            "tags": [
+              "mix"
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "id": "mix",
+            "label": "Main mix",
+            "annotation": "",
+            "color": "#e7bb68"
+          },
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "tag": {
+            "tag": {
+              "id": "mix",
+              "label": "Mix",
+              "annotation": "",
+              "color": "#e7bb68",
+              "connectionIds": [
+                "l",
+                "r"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "says": "a tag away and a tagged cable out",
+      "ops": [
+        {
+          "dropTag": {
+            "tag": "mix"
+          }
+        },
+        {
+          "disconnect": {
+            "cable": "l"
+          }
+        }
+      ],
+      "desk": {
+        "format": 3,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "connect": {
+            "cable": {
+              "id": "l",
+              "from": {
+                "thing": "ot",
+                "port": "mainLeft"
+              },
+              "to": {
+                "thing": "speakers",
+                "port": "left"
+              },
+              "tags": [
+                "low"
+              ]
+            },
+            "at": 0
+          }
+        },
+        {
+          "tag": {
+            "tag": {
+              "id": "mix",
+              "label": "Main mix",
+              "annotation": "",
+              "color": "#e7bb68",
+              "connectionIds": [
+                "r"
+              ]
+            },
+            "at": 0
+          }
+        }
+      ]
+    },
+    {
+      "says": "the cable holder hung on the right",
+      "ops": [
+        {
+          "holder": {
+            "right": true
+          }
+        }
+      ],
+      "desk": {
+        "format": 4,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
         "studio": [
           {
             "kind": "plant",

@@ -26,6 +26,8 @@ type DeskOp struct {
 	Connect    *ConnectCable    `json:"connect,omitempty"`
 	Disconnect *DisconnectCable `json:"disconnect,omitempty"`
 	Style      *StyleCable      `json:"style,omitempty"`
+	Tag        *PutTag          `json:"tag,omitempty"`
+	DropTag    *DropTag         `json:"dropTag,omitempty"`
 	// Studio says where a thing of the studio stands or that it is off; with neither it stands as it always does.
 	Studio *StudioThing `json:"studio,omitempty"`
 	// Holder says where the cable holder is; an empty one puts it back where it always is.
@@ -99,6 +101,8 @@ func (o DeskOp) step() (step, error) {
 	add(o.Connect != nil, o.Connect)
 	add(o.Disconnect != nil, o.Disconnect)
 	add(o.Style != nil, o.Style)
+	add(o.Tag != nil, o.Tag)
+	add(o.DropTag != nil, o.DropTag)
 	add(o.Studio != nil, o.Studio)
 	add(o.Holder != nil, o.Holder)
 	if len(found) != 1 {
@@ -115,6 +119,9 @@ func (d Desk) build() []DeskOp {
 	}
 	for _, cable := range d.Cables {
 		ops = append(ops, DeskOp{Connect: &ConnectCable{Cable: cable}})
+	}
+	for _, tag := range d.Tags {
+		ops = append(ops, DeskOp{Tag: &PutTag{Tag: d.whole(tag)}})
 	}
 	for _, thing := range d.Studio {
 		ops = append(ops, DeskOp{Studio: &thing})

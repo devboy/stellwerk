@@ -137,6 +137,12 @@ export function jackOf(target: RackTarget): Endpoint | null {
   return target.on === 'jack' ? { instanceId: target.instanceId, portId: target.id } : null;
 }
 
+/** The cable a target belongs to, if any: one of the rack at hand, or one between things on the desk. */
+export function cableUnder(target: RackTarget): string | null {
+  if (target.on === 'desk') return target.at.on === 'cable' || target.at.on === 'plug' ? target.at.cable : null;
+  return target.on === 'cable' || target.on === 'plug' ? target.cableId : null;
+}
+
 /** The module a target is on, if any. */
 export function moduleOf(target: RackTarget): string | null {
   return target.on === 'plug' ? target.endpoint.instanceId : 'instanceId' in target ? target.instanceId : null;

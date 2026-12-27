@@ -2,7 +2,7 @@
  * What both views get of a desk and what they ask of it. Lengths are millimetres of the desk's top, counted from the
  * middle of the first thing: x to the right, z towards the listener. A scene without a desk is one rack, as ever.
  */
-import type { DeskCable, DeskEnd, Gear, Place, Project, Holder, StudioThing } from '../generated/contracts';
+import type { DeskCable, DeskEnd, DeskTag, Gear, Holder, Place, Project, StudioThing } from '../generated/contracts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Footprint, Point } from '../model/desk/outline.ts';
 import type { Turn } from './rackGesture.ts';
@@ -64,6 +64,8 @@ export type DeskState = {
   /** The id of the thing that is the rack at hand. */
   atHand: string;
   cables: readonly DeskCableView[];
+  /** The tags the cables name. */
+  tags: readonly DeskTag[];
   /**
    * What of the studio on the desk was moved (`place`, in the steps of the grid) or taken off. Without an entry a thing
    * of the studio stands where it always does and steps aside by itself. A click on one reports

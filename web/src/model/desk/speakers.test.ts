@@ -51,9 +51,10 @@ test('the cables of the monitor go to the speakers with colour and note, and the
       ['Gate', ['voice']],
     ],
   );
-  assert.deepEqual(step.untagged, ['Audio']);
   assert.deepEqual(
-    step.ops.map(op => op.connect!.cable).map(({ from, to, color, annotation }) => ({ from, to, color, annotation })),
+    step.ops
+      .flatMap(op => op.connect?.cable ?? [])
+      .map(({ from, to, color, annotation }) => ({ from, to, color, annotation })),
     [
       {
         from: { thing: 'rack', instance: 'a', port: 'out1', was: 'A · OUT1' },
@@ -69,6 +70,19 @@ test('the cables of the monitor go to the speakers with colour and note, and the
       },
     ],
   );
+});
+
+test('the cables keep their tags at the speakers, and join a tag of that name on the desk', () => {
+  const project = firstVersionRack(),
+    tagsOf = (step: ReturnType<typeof speakerStep>) => step!.ops.flatMap(op => op.tag?.tag ?? []);
+  const fresh = tagsOf(speakerStep(project, ['m'], onDesk, ids()));
+  assert.deepEqual(
+    fresh.map(({ label, color, connectionIds }) => [label, color, connectionIds]),
+    [['Audio', '#83bbff', ['new-1', 'new-2']]],
+  );
+  const tags = [{ id: 'mix', label: 'audio', annotation: '', color: '#ffffff' }],
+    [joined, ...more] = tagsOf(speakerStep(project, ['m'], { ...onDesk, tags }, ids()));
+  assert.deepEqual([joined!.id, joined!.color, more], ['mix', '#ffffff', []]);
 });
 
 test('a saved patch still opens afterwards and names the two cables that are with the speakers now', () => {
@@ -90,7 +104,10 @@ test('a variation keeps its own monitor until it takes the step itself', () => {
   const rack = firstVersionRack(),
     variation = firstVersionRack();
   speakerStep(rack, ['m'], onDesk, ids())!.rack(rack);
-  assert.equal(speakerStep(variation, ['m'], { thing: 'variation', cables: [] }, ids())!.ops.length, 2);
+  assert.equal(
+    speakerStep(variation, ['m'], { thing: 'variation', cables: [] }, ids())!.ops.filter(op => op.connect).length,
+    2,
+  );
 });
 
 test('a monitor in a row leaves it, and a cable that is at the speakers already is not put twice', () => {
@@ -98,7 +115,7 @@ test('a monitor in a row leaves it, and a cable that is at the speakers already 
   project.case.placements.push({ instanceId: 'm', rowId: 'r', xHp: 40 });
   const [first] = speakerStep(project, ['m'], onDesk, ids())!.ops;
   const step = speakerStep(project, ['m'], { thing: 'rack', cables: [first!.connect!.cable] }, ids())!;
-  assert.equal(step.ops.length, 1);
+  assert.equal(step.ops.filter(op => op.connect).length, 1);
   assert.ok(!step.rack(project).case.placements.some(({ instanceId }) => instanceId === 'm'));
 });
 

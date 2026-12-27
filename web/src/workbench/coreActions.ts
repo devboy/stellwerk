@@ -11,6 +11,8 @@ import type { Action, Workbench } from './api.ts';
 export type WorkbenchInside = Workbench & {
   /** The cable the small menu belongs to. */
   menuCableId: string | null;
+  /** The chosen cable between things on the desk, while its menu is up. */
+  deskCableId: string | null;
   color(color: string): void;
   turnHand(): void;
   /** Moves the modules in hand by HP and rows, or to the next place they fit. */
