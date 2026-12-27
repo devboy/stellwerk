@@ -45,7 +45,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     concurrency:
       group: ci-${{ github.ref }}-build
       cancel-in-progress: true
@@ -59,7 +59,7 @@ jobs:
           # The desk scenario asks the app about jacks and cables, which only such a build answers. It is not published.
           target: build VITE_TEST_HOOKS=1
       - run: xvfb-run -a make smoke-server
-      - run: xvfb-run -a make smoke-desk
+      - run: for n in $(seq 10); do echo "try $n"; xvfb-run -a make smoke-desk || exit 1; done
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
