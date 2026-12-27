@@ -90,6 +90,7 @@
 .cable-tags__take { color: var(--light-3); }
 /* Its place is measured, see useBarPlace; there it wraps rather than go under anything. */
 .tag-line { position: absolute; z-index: var(--over-labels); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--gap-2); width: fit-content; margin-inline: auto; padding: 4px 4px 4px var(--gap-3); font-size: var(--text-s); white-space: nowrap; }
+.tag-line[data-row] { flex-wrap: nowrap; }
 .tag-line__tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 .tag-line__tag i { color: var(--light-3); font-style: normal; font-weight: 400; }
 .tag-line small { color: var(--light-3); }
@@ -170,3 +171,4 @@
 .other-colour[data-chosen]::-webkit-color-swatch { opacity: 1; }
 .other-colour[data-chosen]::-moz-color-swatch { opacity: 1; }
 .other-colour:is([data-chosen], :focus-visible) { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--light); outline: none; }
+.tag-line__folded { display: flex; align-items: center; gap: var(--gap-2); padding-left: var(--gap-2); white-space: nowrap; }

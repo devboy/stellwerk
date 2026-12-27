@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DeskOp, StudioThing } from '../generated/contracts.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
+import { STUDIO_SIZE } from '../model/desk/decor.ts';
 import { fits } from '../model/desk/fit.ts';
+import { outlineAt } from '../model/desk/outline.ts';
+import { sightOf } from '../model/desk/sight.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import { inMillimetres, inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { arrangement, givingWay, studioStanding } from './studio.ts';
@@ -168,4 +171,14 @@ test('one that something lands on steps aside, and not into the front', () => {
     aside = placesOf(givingWay(studioStanding([rack], kept), [rack, other])).find(item => item.kind === 'cactus')!,
     cactus = studioStanding([rack, other], [aside]).find(item => item.studio === 'cactus')!;
   assert.ok(!before(cactus, [rack, other]));
+});
+
+test('the leaves of the plant, not its pot, keep off the racks and out of their sight', () => {
+  const rack = rackAt(0, 0),
+    standing = [rack, rackAt(48, 0, 'other')],
+    plant = studioStanding(standing, []).find(item => item.studio === 'plant');
+  if (!plant) return;
+  const { crown } = STUDIO_SIZE.plant,
+    leaves = outlineAt({ width: 2 * crown, depth: 2 * crown }, plant.place);
+  for (const thing of standing) assert.ok(fits(leaves, sightOf(outlinesOf(thing)[0]!), 0), thing.thing.id);
 });

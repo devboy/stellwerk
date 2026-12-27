@@ -7,17 +7,9 @@ import { DESK_GRID, DESK_LIMITS, type DeskOp, type Place, type StudioThing } fro
 import { lampAndPlant, smallThings, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { studioSet } from '../model/desk/decor.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
+import { sightOf } from '../model/desk/sight.ts';
 import { fits } from '../model/desk/fit.ts';
-import {
-  cornersOf,
-  middleOf,
-  outlineAt,
-  outlinesAt,
-  rectAround,
-  type Outline,
-  type Rect,
-  type Size,
-} from '../model/desk/outline.ts';
+import { middleOf, outlineAt, outlinesAt, rectAround, type Outline, type Rect } from '../model/desk/outline.ts';
 import { snapped } from '../model/desk/place.ts';
 import { studioId } from '../views/desk.ts';
 import { inSteps, outlinesOf, type Standing } from './layout.ts';
@@ -44,18 +36,17 @@ function holderRoom(standing: readonly Standing[]): Outline[] {
   return outlinesAt({ size: rack.size, beside: [strip] }, rack.place).slice(1);
 }
 
-/** How far beside its front a thing is still in the way of seeing it. */
-const VIEW_MM = 80;
-
 /**
- * The strip before each rack and device, up to the front of the desk. One sits there, so no place that is chosen for a
- * thing of the studio is in it; what the user puts there by hand stays.
+ * From where each rack and device is seen. No place chosen for a thing of the studio lets any of it reach in there; what
+ * the user puts there by hand stays.
  */
-const fronts = (standing: readonly Standing[], desk: Rect): Outline[] =>
-  standing.map(item => {
-    const { minX, maxX, maxZ } = rectAround(outlinesOf(item)[0]!);
-    return cornersOf({ minX: minX - VIEW_MM, maxX: maxX + VIEW_MM, minZ: maxZ, maxZ: desk.maxZ });
-  });
+const sights = (standing: readonly Standing[]): Outline[] => standing.map(item => sightOf(outlinesOf(item)[0]!));
+
+/** All the room it takes at any height, around its middle. */
+const crownAt = (kind: StudioDecor, place: Place): Outline => {
+  const across = 2 * STUDIO_SIZE[kind].crown;
+  return outlineAt({ width: across, depth: across }, place);
+};
 
 /** What each of them keeps from the edges of the desk. */
 const EDGE_MM = 20;
@@ -78,7 +69,7 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
     where = { ...corners, ...smallThings(desk, rects, corners, middleOf(desk).x, set) };
   const surface = insetBy(desk, EDGE_MM),
     taken = [...outlines, ...holderRoom(standing)],
-    views = fronts(standing, desk),
+    views = sights(standing),
     studio: StudioStanding[] = [];
   for (const kind of STUDIO_KINDS) {
     const at = where[kind],
@@ -89,12 +80,11 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
       wanted: Place = { x: snapped(at.x), z: snapped(at.z), ...(turn !== undefined && { turn }) },
       size = { width, depth };
     const own = outlineAt(size, wanted),
-      clear = (others: readonly Outline[]) => others.every(other => fits(own, other, 0)),
-      // What the desk says is a place; one that is chosen here keeps the view and the edge as well.
+      // What the desk says is a place; one that is chosen here keeps out of sight and off the edge as well.
       stays = mine?.place
-        ? within(own, desk) && clear(taken)
-        : at.onDesk && within(own, surface) && clear([...taken, ...views]),
-      place = stays ? wanted : nearestFree(size, wanted, surface, [...taken, ...views]);
+        ? within(own, desk) && free(own, taken)
+        : at.onDesk && within(own, surface) && free(crownAt(kind, wanted), [...taken, ...views]),
+      place = stays ? wanted : nearestFree(kind, wanted, surface, [...taken, ...views]);
     // Only a desk with no room left on it keeps one off.
     if (!place) continue;
     taken.push(outlineAt(size, place));
@@ -144,11 +134,13 @@ const insetBy = ({ minX, maxX, minZ, maxZ }: Rect, by: number): Rect => ({
 const within = (outline: Outline, { minX, maxX, minZ, maxZ }: Rect) =>
   outline.every(({ x, z }) => x >= minX && x <= maxX && z >= minZ && z <= maxZ);
 
-/** The free place nearest to the wanted one. */
-function nearestFree(size: Size, wanted: Place, surface: Rect, taken: readonly Outline[]): Place | null {
+const free = (own: Outline, taken: readonly Outline[]) => taken.every(other => fits(own, other, 0));
+
+/** The free place nearest to the wanted one: its foot on the surface, and nothing of it in what is taken. */
+function nearestFree(kind: StudioDecor, wanted: Place, surface: Rect, taken: readonly Outline[]): Place | null {
   for (const at of around(wanted)) {
-    const outline = outlineAt(size, { ...wanted, ...at });
-    if (within(outline, surface) && taken.every(other => fits(outline, other))) return { ...wanted, ...at };
+    const place = { ...wanted, ...at };
+    if (within(outlineAt(STUDIO_SIZE[kind], place), surface) && free(crownAt(kind, place), taken)) return place;
   }
   return null;
 }
@@ -161,16 +153,16 @@ export function givingWay(studio: readonly StudioStanding[], after: readonly Sta
   const own = after.flatMap(outlinesOf),
     desk = deskUnder(own),
     things = [...own, ...holderRoom(after)],
-    views = fronts(after, desk),
+    views = sights(after),
     now = [...studio];
   return studio.flatMap((item, index) => {
     // Something is put on it, or the desk has moved away from under it.
-    const covered = outlinesOf(item).some(
-      own => !within(own, desk) || [...things, ...(item.placed ? [] : views)].some(other => !fits(own, other, 0)),
-    );
+    const covered =
+      !outlinesOf(item).every(own => within(own, desk) && free(own, things)) ||
+      (!item.placed && !free(crownAt(item.studio, item.place), [...things, ...views]));
     const others = now.filter((_, at) => at !== index).flatMap(outlinesOf),
       aside = covered
-        ? nearestFree(item.size, item.place, insetBy(desk, EDGE_MM), [...things, ...views, ...others])
+        ? nearestFree(item.studio, item.place, insetBy(desk, EDGE_MM), [...things, ...views, ...others])
         : null;
     if (aside) now[index] = { ...item, place: aside };
     return item.placed && !item.moved && !aside
