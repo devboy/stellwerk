@@ -7,6 +7,11 @@ import { scenario } from './scenario.ts';
 
 /** A cable leaves its jack through a plug, so its line starts this close to it at most. */
 const PLUG_MM = 40;
+/**
+ * A runner draws 3D in software, at a frame or so a second, and a back or a cable takes many frames to come to rest: this
+ * much for one of those to happen, far more than it needs, so that only something that never happens fails.
+ */
+const HAPPENS_MS = 240_000;
 
 type World = readonly number[];
 /** What the test build of the app answers, as far as this asks. */
@@ -32,7 +37,7 @@ async function until<Result>(
   read: () => Promise<Result | null | undefined | false>,
   what: string | (() => string),
 ) {
-  const end = Date.now() + 90_000;
+  const end = Date.now() + HAPPENS_MS;
   for (;;) {
     const found = await read();
     if (found) return found;
@@ -125,7 +130,16 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     resting = await atRest();
     let rack = await rackJack();
     await page.keyboard.press('c');
-    if (order === 'rack first') await page.mouse.click(rack.at!.x, rack.at!.y);
+    // The picture learns of the cable a moment after the key: only then does a click or the pointer mean it.
+    await until(page, async () => (await report(page)).holding, `${order}: no cable in the hand`);
+    if (order === 'rack first') {
+      await page.mouse.click(rack.at!.x, rack.at!.y);
+      await until(
+        page,
+        async () => (await inHand())?.ends.some(at => apart(at, rack.world) < PLUG_MM),
+        `${order}: no cable from the jack of the rack`,
+      );
+    }
     const risen = await raise();
     rose = apart(risen.world, resting.world);
     await page.mouse.click(risen.at!.x, risen.at!.y);
