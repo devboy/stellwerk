@@ -8,7 +8,7 @@ import { lampAndPlant, smallThings, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor 
 import { studioSet } from '../model/desk/decor.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import { middleOf, outlineAt, rectAround, type Outline, type Rect } from '../model/desk/outline.ts';
+import { middleOf, outlineAt, rectAround, type Outline, type Rect, type Size } from '../model/desk/outline.ts';
 import { snapped } from '../model/desk/place.ts';
 import { studioId } from '../views/desk.ts';
 import { inSteps, outlinesOf, type Standing } from './layout.ts';
@@ -19,46 +19,54 @@ export type StudioStanding = Standing & {
   studio: StudioDecor;
   /** The desk says where it is. */
   placed: boolean;
+  /** It can't be where the desk says, and stands somewhere else for now. */
+  moved: boolean;
 };
 
-/** Every one that is on the desk, where the desk says or at its starting place. */
+/** What each of them keeps from the edges of the desk. */
+const EDGE_MM = 20;
+
+/**
+ * Every one that is on, wholly on the desk: where the desk says or at its starting place, and on the nearest free place
+ * where the desk has moved from under that or something lies there. The desk fits itself to racks and gear alone.
+ */
 export function studioStanding(standing: readonly Standing[], kept: readonly StudioThing[]): StudioStanding[] {
   if (!standing.length) return [];
   const outlines = standing.flatMap(outlinesOf),
     desk = deskUnder(outlines),
     rects = outlines.map(rectAround),
-    centre = middleOf(desk).x,
     set = studioSet(kept);
   const corners = lampAndPlant(desk, rects, set),
-    where = { ...corners, ...smallThings(desk, rects, corners, centre, set) };
-  const studio: StudioStanding[] = STUDIO_KINDS.flatMap(kind => {
+    where = { ...corners, ...smallThings(desk, rects, corners, middleOf(desk).x, set) };
+  const surface = insetBy(desk, EDGE_MM),
+    taken = [...outlines],
+    studio: StudioStanding[] = [];
+  for (const kind of STUDIO_KINDS) {
     const at = where[kind],
       mine = kept.find(item => item.kind === kind);
-    // One that found no room on the desk stands on the floor, and is not on the desk to be taken.
-    if (!at?.onDesk) return [];
+    if (!at) continue;
     const { width, depth } = STUDIO_SIZE[kind],
       turn = mine?.place?.turn,
-      place: Place = { x: snapped(at.x), z: snapped(at.z), ...(turn !== undefined && { turn }) };
-    return [
-      {
-        thing: { id: studioId(kind), place: inSteps(place) },
-        name: STUDIO_NAMES[kind],
-        size: { width, depth },
-        beside: [],
-        place,
-        studio: kind,
-        placed: !!mine?.place,
-      },
-    ];
-  });
-  // A module laid on the desk may come to where one of them stands; it is aside for as long as that lies there.
-  const lying = standing.flatMap(item => outlinesOf(item).slice(1));
-  return studio.map(item => {
-    if (!outlinesOf(item).some(own => lying.some(module => !fits(own, module, 0)))) return item;
-    const others = studio.filter(other => other !== item).flatMap(outlinesOf),
-      aside = nearestFree(item, desk, [...outlines, ...others]);
-    return aside ? { ...item, place: aside } : item;
-  });
+      wanted: Place = { x: snapped(at.x), z: snapped(at.z), ...(turn !== undefined && { turn }) },
+      size = { width, depth };
+    const own = outlineAt(size, wanted),
+      stays = at.onDesk && within(own, surface) && taken.every(other => fits(own, other, 0)),
+      place = stays ? wanted : nearestFree(size, wanted, surface, taken);
+    // Only a desk with no room left on it keeps one off.
+    if (!place) continue;
+    taken.push(outlineAt(size, place));
+    studio.push({
+      thing: { id: studioId(kind), place: inSteps(place) },
+      name: STUDIO_NAMES[kind],
+      size,
+      beside: [],
+      place,
+      studio: kind,
+      placed: !!mine?.place,
+      moved: !!mine?.place && !stays,
+    });
+  }
+  return studio;
 }
 
 /** What the views are to draw: every one where it is, and which are off. */
@@ -79,14 +87,21 @@ function* around({ x, z }: Place) {
   }
 }
 
+const insetBy = ({ minX, maxX, minZ, maxZ }: Rect, by: number): Rect => ({
+  minX: minX + by,
+  maxX: maxX - by,
+  minZ: minZ + by,
+  maxZ: maxZ - by,
+});
+
 const within = (outline: Outline, { minX, maxX, minZ, maxZ }: Rect) =>
   outline.every(({ x, z }) => x >= minX && x <= maxX && z >= minZ && z <= maxZ);
 
-/** The free place on the desk nearest to where it stands. The desk does not grow for what is of the studio. */
-function nearestFree(item: StudioStanding, surface: Rect, taken: readonly Outline[]): Place | null {
-  for (const at of around(item.place)) {
-    const outline = outlineAt(item.size, { ...item.place, ...at });
-    if (within(outline, surface) && taken.every(other => fits(outline, other))) return { ...item.place, ...at };
+/** The free place nearest to the wanted one. */
+function nearestFree(size: Size, wanted: Place, surface: Rect, taken: readonly Outline[]): Place | null {
+  for (const at of around(wanted)) {
+    const outline = outlineAt(size, { ...wanted, ...at });
+    if (within(outline, surface) && taken.every(other => fits(outline, other))) return { ...wanted, ...at };
   }
   return null;
 }
@@ -97,14 +112,16 @@ function nearestFree(item: StudioStanding, surface: Rect, taken: readonly Outlin
  */
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[]): DeskOp[] {
   const things = after.flatMap(outlinesOf),
-    surface = deskUnder(things),
+    surface = insetBy(deskUnder(things), EDGE_MM),
     now = [...studio];
   return studio.flatMap((item, index) => {
     // Something is put on it, or the desk has moved away from under it.
     const covered = outlinesOf(item).some(own => !within(own, surface) || things.some(other => !fits(own, other, 0)));
     const others = now.filter((_, at) => at !== index).flatMap(outlinesOf),
-      aside = covered ? nearestFree(item, surface, [...things, ...others]) : null;
+      aside = covered ? nearestFree(item.size, item.place, surface, [...things, ...others]) : null;
     if (aside) now[index] = { ...item, place: aside };
-    return item.placed && !aside ? [] : [{ studio: { kind: item.studio, place: inSteps(aside ?? item.place) } }];
+    return item.placed && !item.moved && !aside
+      ? []
+      : [{ studio: { kind: item.studio, place: inSteps(aside ?? item.place) } }];
   });
 }

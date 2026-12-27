@@ -7,6 +7,7 @@ import { createClickCounter, type Turn } from '../../views/rackGesture.ts';
 import { PICK_SLOP_PX, SNAP_PX } from '../aim.ts';
 import { pickCables, type PickCable } from '../cablePicker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
+import { DEPTH_TOLERANCE_MM, deskUnder, type Met } from '../pickOrder.ts';
 import { pointedDeskJack } from '../../views/deskJacks.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
@@ -22,8 +23,6 @@ import type { Surroundings } from './surroundings.ts';
 
 /** A press that goes further than this is a drag. */
 const DRAG_PX = 5;
-/** Cables lie on panels and on each other; this much in front of one doesn't hide it. */
-const DEPTH_TOLERANCE_MM = 4;
 
 export type DeskPointerParts = {
   canvas: HTMLCanvasElement;
@@ -69,8 +68,6 @@ export type DeskPointer = {
   /** Gives up a press that has turned out to be something else, as the first of two fingers. */
   cancel(): void;
 };
-
-type Hit = { target: DeskTarget; distance: number };
 
 type Press = {
   pointerId: number;
@@ -118,7 +115,7 @@ export function createDeskPointer({
   /** As on the rack, with a cable in the hand it snaps to jacks from further off. */
   const jackReach = () => (cableInHand() ? rig.pixelReach(scaled(SNAP_PX), canvas.clientHeight) : reach());
 
-  const panelTarget = (shown: DeskScene, ray: THREE.Ray): Hit | null => {
+  const panelTarget = (shown: DeskScene, ray: THREE.Ray): Met | null => {
     const picked = others.pick(ray, jackReach(), cableInHand() ? 'jacks' : 'all'),
       met = (cableInHand() ? others.ring(ray) : null) ?? picked.site,
       found = met ?? picked.surface;
@@ -153,7 +150,7 @@ export function createDeskPointer({
       },
     };
   };
-  const cableTarget = (shown: DeskScene, ray: THREE.Ray, front: number): Hit | null => {
+  const cableTarget = (shown: DeskScene, ray: THREE.Ray, front: number): Met | null => {
     const { between, all } = theirs(shown),
       { plug, cable } = pickCables(
         ray,
@@ -173,24 +170,28 @@ export function createDeskPointer({
   };
 
   /** What of the desk the ray meets before anything of the rack at hand. */
-  const hit = (ray: THREE.Ray): Hit | null => {
+  const hit = (ray: THREE.Ray): Met | null => {
     const shown = desk();
     if (!shown) return null;
     const raised = overlay.pick(ray, jackReach());
     if (raised) return raised;
-    const rack = picker.pick(ray, reach(), cableInHand() ? 'jacks' : 'all'),
+    const holding = cableInHand(),
+      rack = picker.pick(ray, jackReach(), holding ? 'jacks' : 'all'),
       own = Math.min(rack.surface?.distance ?? Infinity, rack.site?.distance ?? Infinity),
-      panel = panelTarget(shown, ray),
-      cable = cableTarget(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray))),
-      // A jack or a knob is small and wanted; a cable goes before the face it lies on.
-      found = panel && panel.target.on !== 'thing' ? panel : (cable ?? panel);
-    if (found && found.target.on !== 'thing') return found.distance <= own + DEPTH_TOLERANCE_MM ? found : null;
-    // Every side of a thing is that thing, also where nothing is printed; the case at hand hides what is behind it.
-    const near = bodies.hit(ray, distance => reach() * distance),
-      body: Hit | null = near && { target: { on: 'thing', thing: near.thing }, distance: near.distance },
-      nearest = body && (!found || body.distance < found.distance) ? body : found,
-      front = Math.min(own, picker.blockerDistance(ray));
-    return nearest && nearest.distance <= front + DEPTH_TOLERANCE_MM ? nearest : null;
+      jack = holding ? (picker.ring(ray) ?? rack.site) : null,
+      panel = panelTarget(shown, ray);
+    return deskUnder({
+      holding,
+      ownJack: jack?.distance ?? null,
+      own,
+      panel,
+      cable: cableTarget(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray))),
+      body() {
+        const near = bodies.hit(ray, distance => reach() * distance);
+        return near && { target: { on: 'thing', thing: near.thing }, distance: near.distance };
+      },
+      blocker: () => picker.blockerDistance(ray),
+    });
   };
   /** Whether the ray meets nothing of the rack at hand either. */
   const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;

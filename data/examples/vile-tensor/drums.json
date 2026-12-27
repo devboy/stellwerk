@@ -4,284 +4,290 @@
   "modules": [],
   "instances": [
     {
-      "id": "clutch",
+      "id": "drums-clutch",
       "definitionId": "wmd/clutch",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "archers-rig",
+      "id": "drums-archers-rig",
       "definitionId": "shakmat/archers-rig",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "elster",
+      "id": "drums-elster",
       "definitionId": "lpzw-modules/elster",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "panmix-jr",
+      "id": "drums-panmix-jr",
       "definitionId": "happy-nerding/panmix-jr",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mfx",
+      "id": "drums-mfx",
       "definitionId": "alm-busy-circuits/mfx",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "krait",
+      "id": "drums-krait",
       "definitionId": "dnipro-modular/krait",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "qpm-1",
+      "id": "drums-qpm-1",
       "definitionId": "rides-in-the-storm/qpm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mutated-diy-passive-multiple",
+      "id": "drums-mutated-diy-passive-multiple",
       "definitionId": "other-unknown/mutated-diy-passive-multiple",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "echo-cinematic",
+      "id": "drums-echo-cinematic",
       "definitionId": "knobula/echo-cinematic",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "desmodus-versio",
+      "id": "drums-desmodus-versio",
       "definitionId": "noise-engineering/desmodus-versio",
-      "status": "owned",
-      "values": {},
-      "variant": "silver"
-    },
-    {
-      "id": "ai010-switching-attenuator-1",
-      "definitionId": "ai-synthesis/ai010-switching-attenuator",
+      "variant": "silver",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "bohm-performer",
+      "id": "drums-ai010-switching-attenuator-1",
+      "definitionId": "ai-synthesis/ai010-switching-attenuator",
+      "variant": "black",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "drums-bohm-performer",
       "definitionId": "ohmforce/bohm-performer",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "bohm",
+      "id": "drums-bohm",
       "definitionId": "ohmforce/bohm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "bohm-groove",
+      "id": "drums-bohm-groove",
       "definitionId": "ohmforce/bohm-groove",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "vhikk-x",
+      "id": "drums-vhikk-x",
       "definitionId": "forge-tme/vhikk-x",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "qpas",
+      "id": "drums-qpas",
       "definitionId": "make-noise/qpas",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "tex-mix-4-mono-channels",
+      "id": "drums-tex-mix-4-mono-channels",
       "definitionId": "tesseract-modular/tex-mix-4-mono-channels",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "tex-mix-4-stereo-channels",
+      "id": "drums-tex-mix-4-stereo-channels",
       "definitionId": "tesseract-modular/tex-mix-4-stereo-channels",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "tex-mix-master-section",
+      "id": "drums-tex-mix-master-section",
       "definitionId": "tesseract-modular/tex-mix-master-section",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "stmix",
+      "id": "drums-stmix",
       "definitionId": "befaco/stmix",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "wyvern",
+      "id": "drums-wyvern",
       "definitionId": "malstrom/wyvern",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "polydactyl-versio",
+      "id": "drums-polydactyl-versio",
       "definitionId": "noise-engineering/polydactyl-versio",
+      "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "hipass",
+      "id": "drums-hipass",
       "definitionId": "shakmat/hipass",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "b2-kick-drum-bass-voice",
+      "id": "drums-b2-kick-drum-bass-voice",
       "definitionId": "weston-precision-audio/b2-kick-drum-bass-voice",
       "variant": "2025",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "ghost",
+      "id": "drums-ghost",
       "definitionId": "endorphin-es/ghost",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "plonk",
+      "id": "drums-plonk",
       "definitionId": "intellijel/plonk",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-124-2se",
+      "id": "drums-a-124-2se",
       "definitionId": "doepfer/a-124-2se",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "ai010-switching-attenuator-2",
+      "id": "drums-ai010-switching-attenuator-2",
       "definitionId": "ai-synthesis/ai010-switching-attenuator",
+      "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "rample",
+      "id": "drums-rample",
       "definitionId": "squarp-instruments/rample",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "svf",
+      "id": "drums-svf",
       "definitionId": "zlob/svf",
+      "variant": "classic",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "kith-ruina",
+      "id": "drums-kith-ruina",
       "definitionId": "noise-engineering/kith-ruina",
+      "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "entity-ultra-perc",
+      "id": "drums-entity-ultra-perc",
       "definitionId": "steady-state-fate/entity-ultra-perc",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "triptych",
+      "id": "drums-triptych",
       "definitionId": "steady-state-fate/triptych",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "c3-mkii",
+      "id": "drums-c3-mkii",
       "definitionId": "flame/c3-mkii",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "oxi-pipe",
+      "id": "drums-oxi-pipe",
       "definitionId": "oxi-instruments/oxi-pipe",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "midi-thing-v2",
+      "id": "drums-midi-thing-v2",
       "definitionId": "befaco/midi-thing-v2",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "cvmod4-1",
+      "id": "drums-cvmod4-1",
       "definitionId": "avalon-harmonics/cvmod4",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "cvmod4-2",
+      "id": "drums-cvmod4-2",
       "definitionId": "avalon-harmonics/cvmod4",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "cvmod4-3",
+      "id": "drums-cvmod4-3",
       "definitionId": "avalon-harmonics/cvmod4",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "4tten",
+      "id": "drums-4tten",
       "definitionId": "wmd/4tten",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "qpm-2",
+      "id": "drums-qpm-2",
       "definitionId": "rides-in-the-storm/qpm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mult",
+      "id": "drums-mult",
       "definitionId": "antumbra/mult",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "3x-mia",
+      "id": "drums-3x-mia",
       "definitionId": "happy-nerding/3x-mia",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "percall",
+      "id": "drums-percall",
       "definitionId": "befaco/percall",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "voltage-block",
+      "id": "drums-voltage-block",
       "definitionId": "malekko-heavy-industry/voltage-block",
+      "variant": "black",
       "status": "owned",
-      "values": {},
-      "variant": "black"
+      "values": {}
     },
     {
-      "id": "quad-lfo",
+      "id": "drums-quad-lfo",
       "definitionId": "malekko-heavy-industry/quad-lfo",
+      "variant": "black",
       "status": "owned",
       "values": {}
     }
@@ -343,240 +349,240 @@
         "offsetMm": 133.35
       }
     ],
+    "sourceNotes": [],
+    "geometryConfidence": "A generic case in two halves with the proportions of common ones. No maker's figures.",
     "placements": [
       {
-        "instanceId": "clutch",
+        "instanceId": "drums-clutch",
         "rowId": "row-2",
         "xHp": 0
       },
       {
-        "instanceId": "archers-rig",
+        "instanceId": "drums-archers-rig",
         "rowId": "row-2",
         "xHp": 8
       },
       {
-        "instanceId": "elster",
+        "instanceId": "drums-elster",
         "rowId": "row-2",
         "xHp": 16
       },
       {
-        "instanceId": "panmix-jr",
+        "instanceId": "drums-panmix-jr",
         "rowId": "row-2",
         "xHp": 20
       },
       {
-        "instanceId": "mfx",
+        "instanceId": "drums-mfx",
         "rowId": "row-2",
         "xHp": 26
       },
       {
-        "instanceId": "krait",
+        "instanceId": "drums-krait",
         "rowId": "row-2",
         "xHp": 32
       },
       {
-        "instanceId": "qpm-1",
+        "instanceId": "drums-qpm-1",
         "rowId": "row-2",
         "xHp": 38
       },
       {
-        "instanceId": "mutated-diy-passive-multiple",
+        "instanceId": "drums-mutated-diy-passive-multiple",
         "rowId": "row-2",
         "xHp": 42
       },
       {
-        "instanceId": "echo-cinematic",
+        "instanceId": "drums-echo-cinematic",
         "rowId": "row-2",
         "xHp": 44
       },
       {
-        "instanceId": "desmodus-versio",
+        "instanceId": "drums-desmodus-versio",
         "rowId": "row-2",
         "xHp": 56
       },
       {
-        "instanceId": "ai010-switching-attenuator-1",
+        "instanceId": "drums-ai010-switching-attenuator-1",
         "rowId": "row-2",
         "xHp": 66
       },
       {
-        "instanceId": "bohm-performer",
+        "instanceId": "drums-bohm-performer",
         "rowId": "row-2",
         "xHp": 68
       },
       {
-        "instanceId": "bohm",
+        "instanceId": "drums-bohm",
         "rowId": "row-2",
         "xHp": 76
       },
       {
-        "instanceId": "bohm-groove",
+        "instanceId": "drums-bohm-groove",
         "rowId": "row-2",
         "xHp": 94
       },
       {
-        "instanceId": "vhikk-x",
+        "instanceId": "drums-vhikk-x",
         "rowId": "row-3",
         "xHp": 0
       },
       {
-        "instanceId": "qpas",
+        "instanceId": "drums-qpas",
         "rowId": "row-3",
         "xHp": 24
       },
       {
-        "instanceId": "tex-mix-4-mono-channels",
+        "instanceId": "drums-tex-mix-4-mono-channels",
         "rowId": "row-3",
         "xHp": 42
       },
       {
-        "instanceId": "tex-mix-4-stereo-channels",
+        "instanceId": "drums-tex-mix-4-stereo-channels",
         "rowId": "row-3",
         "xHp": 54
       },
       {
-        "instanceId": "tex-mix-master-section",
+        "instanceId": "drums-tex-mix-master-section",
         "rowId": "row-3",
         "xHp": 66
       },
       {
-        "instanceId": "stmix",
+        "instanceId": "drums-stmix",
         "rowId": "row-3",
         "xHp": 74
       },
       {
-        "instanceId": "wyvern",
+        "instanceId": "drums-wyvern",
         "rowId": "row-3",
         "xHp": 80
       },
       {
-        "instanceId": "polydactyl-versio",
+        "instanceId": "drums-polydactyl-versio",
         "rowId": "row-3",
         "xHp": 92
       },
       {
-        "instanceId": "hipass",
+        "instanceId": "drums-hipass",
         "rowId": "row-3",
         "xHp": 102
       },
       {
-        "instanceId": "b2-kick-drum-bass-voice",
+        "instanceId": "drums-b2-kick-drum-bass-voice",
         "rowId": "row-4",
         "xHp": 0
       },
       {
-        "instanceId": "ghost",
+        "instanceId": "drums-ghost",
         "rowId": "row-4",
         "xHp": 14
       },
       {
-        "instanceId": "plonk",
+        "instanceId": "drums-plonk",
         "rowId": "row-4",
         "xHp": 30
       },
       {
-        "instanceId": "a-124-2se",
+        "instanceId": "drums-a-124-2se",
         "rowId": "row-4",
         "xHp": 42
       },
       {
-        "instanceId": "ai010-switching-attenuator-2",
+        "instanceId": "drums-ai010-switching-attenuator-2",
         "rowId": "row-4",
         "xHp": 46
       },
       {
-        "instanceId": "rample",
+        "instanceId": "drums-rample",
         "rowId": "row-4",
         "xHp": 48
       },
       {
-        "instanceId": "svf",
+        "instanceId": "drums-svf",
         "rowId": "row-4",
         "xHp": 62
       },
       {
-        "instanceId": "kith-ruina",
+        "instanceId": "drums-kith-ruina",
         "rowId": "row-4",
         "xHp": 66
       },
       {
-        "instanceId": "entity-ultra-perc",
+        "instanceId": "drums-entity-ultra-perc",
         "rowId": "row-4",
         "xHp": 70
       },
       {
-        "instanceId": "triptych",
+        "instanceId": "drums-triptych",
         "rowId": "row-4",
         "xHp": 84
       },
       {
-        "instanceId": "c3-mkii",
+        "instanceId": "drums-c3-mkii",
         "rowId": "row-4",
         "xHp": 98
       },
       {
-        "instanceId": "oxi-pipe",
+        "instanceId": "drums-oxi-pipe",
         "rowId": "row-5",
         "xHp": 0
       },
       {
-        "instanceId": "midi-thing-v2",
+        "instanceId": "drums-midi-thing-v2",
         "rowId": "row-5",
         "xHp": 6
       },
       {
-        "instanceId": "cvmod4-1",
+        "instanceId": "drums-cvmod4-1",
         "rowId": "row-5",
         "xHp": 12
       },
       {
-        "instanceId": "cvmod4-2",
+        "instanceId": "drums-cvmod4-2",
         "rowId": "row-5",
         "xHp": 22
       },
       {
-        "instanceId": "cvmod4-3",
+        "instanceId": "drums-cvmod4-3",
         "rowId": "row-5",
         "xHp": 32
       },
       {
-        "instanceId": "4tten",
+        "instanceId": "drums-4tten",
         "rowId": "row-5",
         "xHp": 42
       },
       {
-        "instanceId": "qpm-2",
+        "instanceId": "drums-qpm-2",
         "rowId": "row-5",
         "xHp": 46
       },
       {
-        "instanceId": "mult",
+        "instanceId": "drums-mult",
         "rowId": "row-5",
         "xHp": 50
       },
       {
-        "instanceId": "3x-mia",
+        "instanceId": "drums-3x-mia",
         "rowId": "row-5",
         "xHp": 54
       },
       {
-        "instanceId": "percall",
+        "instanceId": "drums-percall",
         "rowId": "row-5",
         "xHp": 60
       },
       {
-        "instanceId": "voltage-block",
+        "instanceId": "drums-voltage-block",
         "rowId": "row-5",
         "xHp": 72
       },
       {
-        "instanceId": "quad-lfo",
+        "instanceId": "drums-quad-lfo",
         "rowId": "row-5",
         "xHp": 92
       }
-    ],
-    "sourceNotes": [],
-    "geometryConfidence": "A generic case in two halves with the proportions of common ones. No maker's figures."
+    ]
   },
   "patch": {
     "connections": [],

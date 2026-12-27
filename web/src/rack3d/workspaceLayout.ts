@@ -37,6 +37,8 @@ export type WorkspaceLayout = {
   floorY: number;
   /** How high the cases reach. */
   caseTop: number;
+  /** What each rack and device takes of the air over the desk. */
+  content: Bounds3[];
   desk: SurfaceRect & { topY: number; thickness: number };
   rug: SurfaceRect & { thickness: number };
   listener: Point3;
@@ -68,6 +70,8 @@ export const BACK_PIERS = { offset: 1950, width: 520, depth: 190 };
 /** How far proud of the back wall the pictures on it hang. */
 export const ON_THE_PANELS = 64;
 const TWEETER_HEIGHT = 1200;
+/** How high a device on the desk is taken to stand. */
+const DEVICE_HEIGHT = 100;
 const LISTENER_DISTANCE = 1500;
 
 /**
@@ -179,6 +183,14 @@ export function planWorkspace(
   return {
     floorY,
     caseTop: Math.max(first.max.y, ...others.map(({ max }) => max.y)),
+    content: [
+      first,
+      ...others,
+      ...lying.map(({ minX, maxX, minZ, maxZ }) => ({
+        min: { x: minX, y: topY, z: minZ },
+        max: { x: maxX, y: topY, z: maxZ },
+      })),
+    ].map(({ min, max }) => ({ min, max: { ...max, y: Math.max(max.y, topY + DEVICE_HEIGHT) } })),
     desk,
     rug,
     listener,

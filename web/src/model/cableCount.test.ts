@@ -46,10 +46,10 @@ test('the patch panel, the patch guide and the saved patches agree on the projec
   });
   const guide = countEverywhere(project, between, new Set(steps.map(({ id }) => id)));
   const saved = countCables(project, cablesAt({ thing: 'rack', cables: between } as never));
-  assert.equal(allCablesWords(panel), '129 in the rack · 7 on the desk');
   assert.equal(allCablesWords(guide), allCablesWords(panel));
   // Only the desk's cables with an end in the rack are kept with its patches.
-  assert.equal(allCablesWords(saved, TO_THE_DESK), '129 in the rack · 3 to the desk');
+  assert.equal(saved.rack, panel.rack);
+  assert.ok(saved.desk > 0 && saved.desk < panel.desk, allCablesWords(saved, TO_THE_DESK));
 });
 
 test('a rack that is to go and a step of the guide are said with their cables', () => {

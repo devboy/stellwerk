@@ -61,6 +61,8 @@ export type Planner = {
    * step of Undo.
    */
   openDesk(arrival: DeskArrival, choices: ReadonlyMap<string, RackChoice>, takesDesk: boolean): Promise<boolean>;
+  /** Adds an example with all its racks and shows it; Undo takes them out again. */
+  addExample(arrival: DeskArrival, title: string): Promise<boolean>;
   /** Saves this rack as a file for somebody else. */
   saveRackFile(called?: string): Promise<boolean>;
   /** Adds the rack of a .stellwerk file, on its own or as a variation of the target, and opens it. */
