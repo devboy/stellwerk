@@ -26,5 +26,9 @@ build base "$base"
 build head "$head"
 
 make -C "$repo" web/node_modules >/dev/null
-rm -rf "${work:?}/out"
-exec node --experimental-strip-types "$repo/web/tools/pictures/run.ts" "$work/base/site" "$work/head/site" "$work/out" "$@"
+pictures=$repo/web/tools/pictures
+for side in base head; do
+  echo "pictures of $side"
+  node --experimental-strip-types "$pictures/take.ts" "$work/$side/site" "$work/$side/pictures" "$@"
+done
+exec node --experimental-strip-types "$pictures/report.ts" "$work/base/pictures" "$work/head/pictures" "$work/out"
