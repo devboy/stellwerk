@@ -44,6 +44,7 @@ A phone or small tablet (coarse pointer in a narrow or low window) gets the pict
 
 ## The bar at the top left
 
+- A rack or a device named in the bar comes to hand or is chosen, and the camera goes to that one thing, also when it was at hand already.
 - The logo says who this is and does nothing.
 - The name of the rack in view opens all racks, to switch between them, then "New rack…", "Open…" and what belongs to the open one: rename, save it to a file, duplicate as a variation, compare, case, space and power, lock, delete. Before the name stands "Variation" if it is one, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
 - Behind the name stands a word only when there is something to say: Saving, Not saved, Unsaved change, Reload needed.
@@ -144,7 +145,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A device's back lies flat behind it until it is needed, and then folds up so that its jacks can be reached from the front: with a cable in the hand, on the device the pointer comes to (it stays up while the pointer travels to it and over it; by keys, on the device of the chosen jack); while a jack on it is the chosen one, as J goes through them with an empty hand; while a cable plugged into that back is the chosen one; and while the patch guide shows a step with an end on it. Pointing at a device, choosing, moving or framing it leaves it flat.
 - A jack of a device or a speaker is marked and named like one of a module ("BeatStep Pro · CV 1 - 1 cable", "Left speaker · Input"), and a cable in hand rings every one it may go into.
 - Y goes from thing to thing and to the speakers, J through the jacks of the chosen one, C takes a cable from that jack and Enter plugs the one in hand into it.
-- A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. Only USB into something else is refused.
+- A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. The plug at each end is that of the socket it is in, on a module as on a device, and a plug of digital data (USB, HDMI, optical) only goes into its own kind, in a rack as between things.
 - A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
 - Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
@@ -232,6 +233,8 @@ One rule for 2D and 3D: `views/stageLight.ts`. At rest, and with something selec
 - Words are found in names first, then in makers, then in descriptions, where only the beginning of a word counts and VCF, VCO and VCA also stand for filter, oscillator and amplifier; with several words, each may be found in another of these. A module listed for its description shows that part of it. Notes about how an entry was imported are not descriptions. Labels of jacks only count while nothing else fits.
 
 Everything that lies over the picture and covers part of it carries `data-covers`, and the camera leaves that part free.
+
+Switching between 2D and 3D is one movement of everything the flat view draws: every rack's modules, the devices and their cables go from where they stand to where they lie on the picture and back, while the rest of the studio, the speakers with it, sinks into the dark. In 2D the speakers are drawn only while a cable is in one of them or the cable in the hand could go there. With animations off one view fades into the other.
 
 The switch "Animations" under Display alone decides what moves, including the sway of the cables. It is on by default whatever the system says, on purpose. Whoever has "Reduce motion" set is offered the calmer way once, in the first step. Switched off, everything arrives at once in the same end state.
 

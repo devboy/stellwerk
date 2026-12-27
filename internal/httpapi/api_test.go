@@ -82,10 +82,11 @@ func TestProjectGetPutResponseShape(t *testing.T) {
 		t.Fatalf("GET missing ETag: %q", w.Header().Get("ETag"))
 	}
 	var body struct {
+		Name     string          `json:"name"`
 		Project  project.Project `json:"project"`
 		Warnings []string        `json:"warnings"`
 	}
-	if e := json.Unmarshal(w.Body.Bytes(), &body); e != nil || body.Project.Name != "x" || len(body.Warnings) != 1 {
+	if e := json.Unmarshal(w.Body.Bytes(), &body); e != nil || body.Name != "x" || len(body.Warnings) != 1 {
 		t.Fatalf("bad GET response: %s (%v)", w.Body.String(), e)
 	}
 	encoded, _ := json.Marshal(f.p)

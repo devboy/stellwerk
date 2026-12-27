@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { TIMES } from '../../design/motion';
 import { photosReady } from '../../rack2d/photosReady';
 import { flatViewNow } from '../../rack2d/useRackCamera';
 import type { RackScene } from '../../rack3d/rackScene';
@@ -27,7 +28,8 @@ export function useFolding(
     before.current = wanted;
     // An earlier movement may have left the scene folded out.
     if (!smooth && wanted === 'rack') scene()?.views.stand();
-    setPhase(smooth ? 'folding' : covers && wanted === 'plan' ? 'changing' : wanted);
+    // Without the movement one picture fades into the other, so both are there for that long.
+    setPhase(smooth ? 'folding' : covers ? 'changing' : wanted);
   }, [wanted]);
   useEffect(() => {
     if (phase !== 'folding') return;
@@ -36,12 +38,16 @@ export function useFolding(
   }, [phase, wanted]);
   useEffect(() => {
     if (phase !== 'changing') return;
+    if (wanted === 'rack') {
+      const timer = window.setTimeout(setPhase, TIMES.quick, 'rack');
+      return () => window.clearTimeout(timer);
+    }
     const latest = performance.now() + READY_WITHIN_MS;
     let request = requestAnimationFrame(function look(now) {
       if (photosReady() || now > latest) request = requestAnimationFrame(() => setPhase('plan'));
       else request = requestAnimationFrame(look);
     });
     return () => cancelAnimationFrame(request);
-  }, [phase]);
+  }, [phase, wanted]);
   return phase;
 }

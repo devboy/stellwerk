@@ -12,17 +12,13 @@ import { useVersionProject } from '../store/useVersionProject';
 import type { Planner } from '../usePlanner';
 import { DeleteQuestion } from './DeleteQuestion';
 import { NewRackSheet } from './NewRackSheet';
+import { cablesInto } from '../../model/desk/around';
+import { keptDesks } from '../store/planningClient';
 import { RacksSheet } from './RacksSheet';
 import { allCables, useRested, useScenery } from './useScenery';
 
 export const RACKS = 'planning.racks';
 const NEW_RACK = 'planning.new-rack';
-
-/** How many cables of the desk end in one of these racks. */
-function cablesInto(desk: Workbench['desk'], racks: readonly { id: string }[]) {
-  const things = new Set(desk?.things.filter(thing => racks.some(({ id }) => id === thing.rack)).map(({ id }) => id));
-  return desk?.cables.filter(({ from, to }) => things.has(from.thing) || things.has(to.thing)).length ?? 0;
-}
 
 /** So many other racks are named in the menu of the one at hand; the rest are under All racks. */
 const OTHERS_NAMED = 4;
@@ -39,7 +35,8 @@ export function useRacks(
 ) {
   const [naming, setNaming] = useState<string | null>(null),
     [renaming, setRenaming] = useState<string | null>(null),
-    [doomed, setDoomed] = useState<string | null>(null),
+    /** The rack that is asked about before it is deleted, with the desk cables that go with it. */
+    [doomed, setDoomed] = useState<{ id: string; between: number } | null>(null),
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false),
     [coming, setComing] = useState<Case | null>(null);
@@ -51,9 +48,12 @@ export function useRacks(
     seen = planner?.versions.find(({ id }) => id === wanted && id !== planner.open.id);
   const { project } = useVersionProject(isOpen && seen ? seen.id : null, null);
   const shown = useMemo(
-    () => (project && seen ? { project, marks: [], name: seen.name } : null),
+    () => (project && seen ? { project, marks: [], name: seen.name, giveWay: () => setHere(null) } : null),
     [project, seen?.name],
   );
+  // A rack that goes or comes back was not pointed at again, so nothing is looked at.
+  const listed = planner?.versions.map(({ id }) => id).join();
+  useEffect(() => setHere(null), [listed]);
   useScenery(workbench, isOpen, {
     shown,
     cables: isOpen ? allCables(shown?.project ?? workbench.project) : null,
@@ -109,7 +109,10 @@ export function useRacks(
       return;
     }
     sizes.read([id]);
-    setDoomed(id);
+    void keptDesks().then(
+      desks => setDoomed({ id, between: cablesInto(desks, goesWith(workspace, id)) }),
+      cause => workbench.notify({ text: (cause as Error).message, tone: 'problem' }),
+    );
   };
 
   const during = { during: RACKS, group: 'Plan', when: () => !renaming && !doomed } as const;
@@ -268,11 +271,11 @@ export function useRacks(
       <DeleteQuestion
         planner={planner}
         sizes={sizes}
-        id={doomed}
-        between={cablesInto(workbench.desk, goesWith(workspace, doomed))}
+        id={doomed.id}
+        between={doomed.between}
         onDelete={() => {
           setDoomed(null);
-          void planner.remove(doomed);
+          void planner.remove(doomed.id);
         }}
         onCancel={() => setDoomed(null)}
       />

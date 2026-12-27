@@ -146,7 +146,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
       },
     ]),
   );
-  const cables = { puppets: () => puppets, emphasise: () => false, hang: () => false, animate: () => false };
+  const cables = { puppets: () => puppets, emphasise: () => false, hang: () => false, animate: () => false, pass() {} };
   const rig = createCameraRig(() => {});
   rig.setAspect(WIDTH / HEIGHT);
   const host = {

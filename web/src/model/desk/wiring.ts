@@ -47,6 +47,15 @@ const within = (thing: string, { id, from, to, color }: Connection): Connection 
   to: { instanceId: scoped(thing, to.instanceId), portId: to.portId },
 });
 
+/**
+ * Which cable this id of the scene means, whatever rack is at hand. Those of the rack at hand go by their own ids and
+ * those of the others carry their rack's, so an id alone changes with the rack at hand; this does not.
+ */
+export function cableIdentity(hand: Project, desk: WiredDesk) {
+  const own = new Set(hand.patch.connections.map(({ id }) => id));
+  return (id: string) => (own.has(id) ? scoped(desk.atHand, id) : id);
+}
+
 /** All cables of the desk: those of the rack at hand, of the other racks, and between things. */
 export function deskConnections(hand: Project, desk: WiredDesk): Connection[] {
   const racks = desk.things.flatMap(thing =>

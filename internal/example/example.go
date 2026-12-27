@@ -44,13 +44,18 @@ func (b Beginning) For(kept bool) Example {
 	return b.New
 }
 
-// List is the list of its racks. For one rack it is the list of someone who has none, in which a rack is called as it says
-// itself.
+// AsOnceFound is what people had of an example before a desk came with it: the rack alone, under the name that the list of
+// somebody new has for it.
+func (e Example) AsOnceFound() Example {
+	rack := e.Racks[planning.RackID]
+	rack.Name = planning.NewWorkspace().Versions[0].Name
+	e.Racks, e.Desk = map[string]library.Rack{planning.RackID: rack}, nil
+	return e
+}
+
+// List is the list of its racks, in which each is called as it says itself.
 func (e Example) List() planning.PlanningWorkspace {
 	list := planning.NewWorkspace()
-	if len(e.Racks) == 1 {
-		return list
-	}
 	list.Versions[0].Name = e.Racks[planning.RackID].Name
 	for _, id := range slices.Sorted(maps.Keys(e.Racks)) {
 		if id != planning.RackID {

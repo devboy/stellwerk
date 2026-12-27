@@ -54,7 +54,7 @@ func recordsOf(e example.Example) (map[string][]byte, error) {
 		}
 		values[name] = State{Rack: rack, Own: library.Library{}}
 	}
-	// The list of someone with one rack needs no record.
+	// The list of someone new needs no record.
 	if list := e.List(); !reflect.DeepEqual(list, planning.NewWorkspace()) {
 		values[listRecord] = list
 	}

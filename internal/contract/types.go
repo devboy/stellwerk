@@ -38,6 +38,8 @@ type RackQuery struct {
 
 // RackState is a rack as it is stored, with the revision the next save has to name.
 type RackState struct {
+	// Name is what the list calls the rack. Project does not say it again.
+	Name     string          `json:"name"`
 	Project  project.Project `json:"project"`
 	Warnings []string        `json:"warnings"`
 	Revision string          `json:"-" wire:"revision"`
@@ -180,6 +182,8 @@ type Example struct {
 	Devices     int    `json:"devices"`
 	// IsDefault marks the one a new user begins with.
 	IsDefault bool `json:"isDefault,omitempty"`
+	// Link is what shows it as a link does: the part of an address behind "#r=".
+	Link string `json:"link"`
 }
 
 type ExampleList struct {

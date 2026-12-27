@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { SPEAKER_PORTS, SPEAKERS, type Gear, type Project } from '../../generated/contracts.ts';
 import { gearFace, topDepthMm } from '../../hardware/gearFace.ts';
+import { SPEAKER_JACKS } from '../../model/desk/cables.ts';
 import { scoped } from '../../model/desk/ends.ts';
 import { deskPatch } from '../../model/desk/wiring.ts';
 import type { Values } from '../../views/desk.ts';
@@ -81,10 +82,11 @@ export function createSignalDesk({
       visiting: true,
       awayJack(port) {
         const site = back.find(({ id, kind }) => kind === 'port' && id === port);
-        return site
+        return site?.kind === 'port'
           ? {
               position: new THREE.Vector3(site.x, site.y, SEAT_MM).applyMatrix4(panel),
               normal: new THREE.Vector3(0, 1, 0),
+              socket: site.socket,
             }
           : null;
       },
@@ -132,8 +134,11 @@ export function createSignalDesk({
       face: panel,
       visiting: true,
       awayJack(port) {
-        const at = jacks[SPEAKER_PORTS.indexOf(port as (typeof SPEAKER_PORTS)[number])];
-        return at ? { position: at.clone(), normal: new THREE.Vector3(0, 0, 1) } : null;
+        const index = SPEAKER_PORTS.indexOf(port as (typeof SPEAKER_PORTS)[number]),
+          at = jacks[index];
+        return at
+          ? { position: at.clone(), normal: new THREE.Vector3(0, 0, 1), socket: SPEAKER_JACKS[index]!.socket }
+          : null;
       },
       place(seen) {
         standAt(object, seen.multiply(panel.clone().invert()));

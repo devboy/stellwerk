@@ -80,6 +80,8 @@ export type FoundModules = {
 
 /** What both views show. */
 export type SceneState = {
+  /** Names what is shown: what a view remembers, such as where its camera was, holds for that alone. */
+  opened: string;
   /** With whatever is in the user's hand already in it. */
   project: Project;
   selectedInstanceId: string | null;

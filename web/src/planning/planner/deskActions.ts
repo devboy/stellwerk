@@ -27,8 +27,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         const { file, members } = arrival,
           name = deskName(arrival, rack => workspace.versions.find(({ id }) => id === rack)?.name);
         /** The racks that came in, and the versions the desk's racks are by now. */
-        const came = new Map<string, string>(),
-          added = new Map<string, string>();
+        const came = new Map<string, string>();
         let step = deskStep(arrival, takesDesk, came, ''),
           changes = false;
         const opened = await allOrNothing(async did => {
@@ -41,7 +40,6 @@ export function deskFileActions(context: PlannerContext): DeskActions {
               const version = await store.receive(file, relation === 'new' ? 'new' : 'variation', target ?? '', id);
               did(() => store.change(current => deleteVersions(current, [version.id])));
               came.set(id, version.id);
-              added.set(version.id, version.name);
             } else if (relation === 'same') await noteFile(file, target!, id);
             else if (choice === 'take')
               taken.push({
@@ -63,7 +61,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
               edited = rack;
               return current;
             };
-            racks.push({ id, name: rack, change, arrived });
+            racks.push({ id, change, arrived });
           }
           changes = step.ops.length > 0 || racks.length > 0;
           if (!changes) return true;
@@ -76,9 +74,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           return done;
         });
         if (!opened) return false;
-        const first = step.members[0]!,
-          listed = workspace.versions.find(version => version.id === first);
-        await show({ id: first, name: added.get(first) ?? listed!.name, createdAt: '' });
+        await show({ id: step.members[0]! });
         // Seen as it will be after a reload.
         latest.current.camera({ to: 'rack' });
         say(`${name} ${members.length > 1 ? 'are' : 'is'} here`, changes ? () => latest.current.undo() : undefined);

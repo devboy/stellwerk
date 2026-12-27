@@ -52,6 +52,13 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
   );
 }
 
+/** The bar while something else is looked at in place of the desk. */
+export const onlyAtHand = (things: BarThings): BarThings => ({
+  ...things,
+  racks: things.racks.filter(rack => rack.atHand),
+  gear: [],
+});
+
 /** What stands on the desk: the racks, the gear, and the way to more. The rack at hand brings its own menu. */
 export function DeskBar({
   racks,
@@ -72,7 +79,14 @@ export function DeskBar({
         racks.map(rack =>
           rack.atHand ? (
             // Beside another name it has to be seen which of the two is at hand.
-            <span key={rack.id} className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}>
+            // Its name opens its menu, and choosing it brings the camera to it as any name does.
+            <span
+              key={rack.id}
+              className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}
+              onClick={event => {
+                if ((event.target as Element).closest('[aria-haspopup]')) rack.go();
+              }}
+            >
               {atHand}
             </span>
           ) : (

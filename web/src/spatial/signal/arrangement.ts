@@ -277,6 +277,14 @@ function passesOver(
   middle: { x: number; y: number },
   { width, height }: PanelSize,
 ): boolean {
+  // Most modules are nowhere near the way, which its ends already tell; this runs for every cable and module.
+  if (
+    Math.max(a.x, b.x) < middle.x - width / 2 ||
+    Math.min(a.x, b.x) > middle.x + width / 2 ||
+    Math.max(a.y, b.y) < middle.y - height / 2 ||
+    Math.min(a.y, b.y) > middle.y + height / 2
+  )
+    return false;
   let near = 0,
     far = 1;
   for (const [start, way, low, high] of [

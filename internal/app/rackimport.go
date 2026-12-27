@@ -137,7 +137,7 @@ func (a App) BuildRackSheet(_ context.Context, q contract.RackSheetBuild) (contr
 	if err != nil {
 		return none, contract.Because(contract.Invalid, err)
 	}
-	return contract.RackPreview{Project: p}, nil
+	return contract.RackPreview{Project: unnamed(p)}, nil
 }
 
 func (a App) StandInUpgrades(_ context.Context, q contract.RackQuery) (contract.Upgrades, error) {

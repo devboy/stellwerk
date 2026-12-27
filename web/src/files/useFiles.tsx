@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { backend } from '../backend';
+import { linkTo } from '../share/link/address';
+import { pageOfLinks } from '../share/link/page';
 import type { Feature, Saving, Workbench } from '../workbench/api';
 import { addExample, exampleItems, type ExampleItem } from './exampleList';
 import { otherFormats } from './formats';
@@ -117,6 +119,16 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
       adding.current = false;
     }
   };
+  const copyLink = async (example: string) => {
+    const address = linkTo(pageOfLinks(), { example });
+    try {
+      await navigator.clipboard.writeText(address);
+      return true;
+    } catch {
+      workbench.notify({ text: `The browser did not let the app copy. The link is ${address}`, tone: 'problem' });
+      return false;
+    }
+  };
   const close = () => {
     setFiles([]);
     waiting.current = false;
@@ -166,6 +178,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
           onOpen={looked => void open(looked)}
           examples={examples}
           onExample={name => void choose(name)}
+          onCopyExample={copyLink}
           onRacks={() =>
             latest.current.features
               .flatMap(f => f.actions)

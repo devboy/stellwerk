@@ -86,7 +86,7 @@ func Examples(modules library.Library) (*example.Shipped, error) {
 			shipped.Begin.New = *e
 		}
 		if e.Name == index.Earlier {
-			shipped.Begin.Earlier = *e
+			shipped.Begin.Earlier = e.AsOnceFound()
 		}
 	}
 	if shipped.Begin.New.Name == "" || shipped.Begin.Earlier.Name == "" {
