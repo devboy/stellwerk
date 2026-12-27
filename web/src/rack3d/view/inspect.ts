@@ -26,6 +26,8 @@ export type RackFacts = {
   backsStill(): boolean;
   /** Both ends of every cable line that is drawn; the one in the hand has no id. */
   lines(): { id: string | null; ends: [WorldPoint, WorldPoint] }[];
+  /** How many times a cable has been worked out so far. */
+  hung(): number;
 };
 
 type Inspected = {
@@ -51,6 +53,7 @@ export function inspectRack(scene: Inspected): RackFacts {
   return {
     jacks: () => [...anchors].map(([key, { position }]) => ({ key, at: at(position), world: world(position) })),
     backsStill: () => overlay.backsStill(),
+    hung: () => cables.stats().hung,
     lines() {
       const drawn = [
         ...[...cables.pickable()].map(({ id, centers }) => ({ id: id as string | null, line: centers })),
