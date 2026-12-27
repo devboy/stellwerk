@@ -1,4 +1,4 @@
-import { canRotateInstance, lockModules, parkModules, removeModule, rotateModules } from '../../model/commands.ts';
+import { canRotateInstance, lockModules, parkModules, rotateModules } from '../../model/commands.ts';
 import { PALETTE } from '../../model/cableColor.ts';
 import type { Point } from '../../model/moduleInHand.ts';
 import { moduleRights } from '../../model/moduleRights.ts';
@@ -214,7 +214,7 @@ export function moduleActions(
       group: 'Modules',
       keys: ['delete', 'backspace'],
       when: () => oneOrMore && rights.remove && !w.focusedId,
-      run: free(() => change(current => ids.reduce(removeModule, current))),
+      run: free(() => void w.carryOut({ name: 'remove_module', params: { instances: ids } })),
       hint: { label: 'Remove', rank: 2.6 },
     },
   ];

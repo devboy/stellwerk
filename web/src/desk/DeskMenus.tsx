@@ -12,7 +12,8 @@ type Props = {
   thing: { id: string; name: string; leaves: boolean } | undefined;
   name(end: DeskEnd): string;
   field: { field: MenuField; serial: number } | null;
-  onStyle(cable: string, style: { color?: string; annotation?: string }): Promise<boolean>;
+  onColor(cable: string, color: string): void;
+  onNote(cable: string, annotation: string): Promise<boolean>;
   onUnplug(cable: DeskCableView, side: CableSide): void;
   onRemoveCable(cable: string): void;
   onTake(thing: string): void;
@@ -20,7 +21,7 @@ type Props = {
 };
 
 /** What belongs beside what is chosen on the desk. */
-export function DeskMenus({ workbench, cable, thing, name, field, onStyle, ...on }: Props) {
+export function DeskMenus({ workbench, cable, thing, name, field, onColor, onNote, ...on }: Props) {
   if (cable)
     return (
       <DeskCableMenu
@@ -29,8 +30,8 @@ export function DeskMenus({ workbench, cable, thing, name, field, onStyle, ...on
         cable={cable}
         from={name(cable.from)}
         to={name(cable.to)}
-        onColor={color => void onStyle(cable.id, { color })}
-        onNote={annotation => onStyle(cable.id, { annotation })}
+        onColor={color => onColor(cable.id, color)}
+        onNote={annotation => onNote(cable.id, annotation)}
         onUnplug={side => on.onUnplug(cable, side)}
         onRemove={() => on.onRemoveCable(cable.id)}
         field={field}

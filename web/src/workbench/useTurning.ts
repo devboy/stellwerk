@@ -18,12 +18,12 @@ const applied = (project: Project, { instanceId, controlId, value }: Draft) =>
  * Turning knobs, pulling sliders and clicking switches. The picture follows at once; the project changes once, when the
  * turn is over, so that one turn is one undo.
  */
-export function useTurning(project: Project | undefined, change: Workbench['change']) {
+export function useTurning(project: Project | undefined, carryOut: Workbench['carryOut']) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const now = useRef<Draft | null>(null),
     rest = useRef<number>(undefined),
-    latest = useRef({ project, change });
-  latest.current = { project, change };
+    latest = useRef({ project, carryOut });
+  latest.current = { project, carryOut };
   const hold = (next: Draft | null) => {
     now.current = next;
     setDraft(next);
@@ -33,8 +33,13 @@ export function useTurning(project: Project | undefined, change: Workbench['chan
     rest.current = undefined;
     const turn = now.current;
     if (!turn) return;
+    const { instanceId: instance, controlId: control, value } = turn;
     void latest.current
-      .change(current => applied(current, turn))
+      .carryOut(
+        value === undefined
+          ? { name: 'forget_knob', params: { instance, control } }
+          : { name: 'set_knob', params: { instance, control, value } },
+      )
       .then(() => {
         if (now.current === turn) hold(null);
       });

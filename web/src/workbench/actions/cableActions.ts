@@ -1,4 +1,3 @@
-import { recolorCables, removeCables } from '../../model/commands.ts';
 import { colorKey, colorName, PALETTE } from '../../model/cableColor.ts';
 import { createNames } from '../../model/names.ts';
 import { NOTHING } from '../../model/selection.ts';
@@ -65,7 +64,7 @@ export function cableActions(
       keys: [colorKey(index)],
       when: () => carriesCable || cables.length > 0,
       run: () => {
-        if (cables.length) change(current => recolorCables(current, cables, color));
+        if (cables.length) void w.carryOut({ name: 'color_cable', params: { cables, color } });
         else w.color(color);
       },
     })),
@@ -124,11 +123,9 @@ export function cableActions(
       keys: ['delete', 'backspace'],
       when: () => cables.length > 0,
       run: () => {
-        void w
-          .change(current => removeCables(current, cables))
-          .then(done => {
-            if (done) w.select(NOTHING);
-          });
+        void w.carryOut({ name: 'unplug_cable', params: { cables } }).then(({ done }) => {
+          if (done) w.select(NOTHING);
+        });
       },
       hint: { label: 'Remove', rank: 5 },
     },
@@ -141,11 +138,9 @@ export function cableActions(
       run: () => {
         if (hand.kind === 'cable' && hand.cable.kind === 'replug') {
           const { cableId: id } = hand.cable;
-          void w
-            .change(current => removeCables(current, [id]))
-            .then(done => {
-              if (done) w.putBack();
-            });
+          void w.carryOut({ name: 'unplug_cable', params: { cables: [id] } }).then(({ done }) => {
+            if (done) w.putBack();
+          });
         }
       },
       hint: { label: 'Remove', rank: 5 },

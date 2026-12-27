@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inMillimetres, present, type Standing } from './layout.ts';
+import { inMillimetres, present, type Standing } from '../model/desk/layout.ts';
 import { landing } from './landing.ts';
 
 const standing = (id: string, rack: string): Standing => ({

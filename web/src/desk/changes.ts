@@ -1,23 +1,22 @@
-/** The changes of a desk the studio makes, each with what it is called. */
-import type { DeskCable, DeskOp, Gear } from '../generated/contracts.ts';
+/** The changes of a desk that are no edits: racks, and the notes of its cables. */
+import type { DeskCable, DeskOp } from '../generated/contracts.ts';
 import { aThing, withItsCables } from '../model/desk/thingWords.ts';
 import { nextPlace } from '../model/desk/nextPlace.ts';
 import type { Size } from '../model/desk/outline.ts';
-import { inSteps, obstaclesOf, type Standing } from './layout.ts';
+import { inSteps, obstaclesOf, type Standing } from '../model/desk/layout.ts';
 
 type Options = {
   change(ops: DeskOp[], title: string): Promise<boolean>;
   standing: readonly Standing[];
   makeWay(after: readonly Standing[]): DeskOp[];
   cables: readonly DeskCable[];
-  gear: ReadonlyMap<string, Gear>;
   say(text: string): void;
 };
 
-export function deskChanges({ change, standing, makeWay, cables, gear, say }: Options) {
-  /** Puts a new thing on the next free place and gives its id; no question is asked. */
-  async function put(thing: { gear: string } | { rack: string }, name: string, size: Size): Promise<string | null> {
-    const place = nextPlace(size, 'rack' in thing, obstaclesOf(standing));
+export function deskChanges({ change, standing, makeWay, cables, say }: Options) {
+  /** Puts a rack on the next free place and gives its thing's id; no question is asked. */
+  async function put(thing: { rack: string }, name: string, size: Size): Promise<string | null> {
+    const place = nextPlace(size, true, obstaclesOf(standing));
     if (!place) {
       say('There is no room left on the desk');
       return null;
@@ -33,12 +32,6 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
   }
   return {
     put,
-    putGear(id: string) {
-      const device = gear.get(id);
-      return device
-        ? put({ gear: id }, device.model, { width: device.size.widthMm, depth: device.size.depthMm })
-        : Promise.resolve(null);
-    },
     takeAway(id: string) {
       const item = standing.find(other => other.thing.id === id);
       return item
@@ -51,14 +44,10 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
           )
         : Promise.resolve(false);
     },
-    removeCable: (id: string) => change([{ disconnect: { cable: id } }], 'Removed the cable'),
-    styleCable(id: string, style: { color?: string; annotation?: string }) {
+    noteCable(id: string, annotation: string) {
       const held = cables.find(cable => cable.id === id);
       return held
-        ? change(
-            [{ style: { cable: id, color: held.color, annotation: held.annotation, ...style } }],
-            style.color ? 'Coloured the cable' : 'Changed the note of the cable',
-          )
+        ? change([{ style: { cable: id, color: held.color, annotation } }], 'Changed the note of the cable')
         : Promise.resolve(false);
     },
   };
