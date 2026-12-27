@@ -18,3 +18,4 @@
 @media (prefers-reduced-motion: reduce) { .desk-plus button { transition: none; } }
 .desk-plus button::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
 .desk-bar__new-rack { font-size: var(--text-s); color: var(--light-2); }
+.desk-bar__new-rack[hidden] { display: none; }

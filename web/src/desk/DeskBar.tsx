@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { useGivingWay } from '../views/useGivingWay';
 import { Count, IconButton, MenuButton, type MenuEntry } from '../design';
 import { counted } from '../model/counted.ts';
 import { useMedia } from '../workbench/useMedia';
@@ -107,11 +108,18 @@ export function DeskBar({
             </>
           )}
       <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
-      {onNewRack && (
-        <button type="button" className="k-menu-trigger desk-bar__new-rack" onClick={onNewRack}>
-          New rack
-        </button>
-      )}
+      {onNewRack && <NewRackWords onClick={onNewRack} />}
     </>
+  );
+}
+
+/** The way to a new rack in words, beside the +; a panel that reaches it leaves the + alone to say it. */
+function NewRackWords({ onClick }: { onClick(): void }) {
+  const button = useRef<HTMLButtonElement>(null);
+  useGivingWay(button);
+  return (
+    <button ref={button} type="button" className="k-menu-trigger desk-bar__new-rack" onClick={onClick}>
+      New rack
+    </button>
   );
 }
