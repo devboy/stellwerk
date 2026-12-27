@@ -38,17 +38,25 @@ export function routeStream(
       );
   }
 
+  // A* rather than plain shortest way: no stretch costs less than its length, so what lies off the way is never tried.
   const cost = spots.map((_, index) => (index === 0 ? 0 : Infinity)),
+    ahead = spots.map(spot => distance(spot, to)),
     before = spots.map(() => -1),
     done = spots.map(() => false);
   for (;;) {
-    let nearest = -1;
+    let nearest = -1,
+      least = Infinity;
     for (let index = 0; index < spots.length; index += 1)
-      if (!done[index] && cost[index]! < (nearest < 0 ? Infinity : cost[nearest]!)) nearest = index;
+      if (!done[index] && cost[index]! + ahead[index]! < least) {
+        nearest = index;
+        least = cost[index]! + ahead[index]!;
+      }
     if (nearest < 0 || nearest === 1) break;
     done[nearest] = true;
     for (let index = 1; index < spots.length; index += 1) {
-      if (done[index]) continue;
+      // What a stretch leads across only makes it dearer, so it is looked at only where its length alone would do.
+      if (done[index] || cost[nearest]! + distance(spots[nearest]!, spots[index]!) + CORNER_COST >= cost[index]!)
+        continue;
       const next = cost[nearest]! + stretchCost(spots[nearest]!, spots[index]!, owners, modules) + CORNER_COST;
       if (next < cost[index]!) {
         cost[index] = next;
@@ -61,11 +69,13 @@ export function routeStream(
   return way;
 }
 
+const distance = (a: Spot, b: Spot) => Math.hypot(b.x - a.x, b.y - a.y);
+
 const inside = ({ x, y }: Spot, { left, right, bottom, top }: Obstruction) =>
   x > left && x < right && y > bottom && y < top;
 
 function stretchCost(a: Spot, b: Spot, owners: readonly string[], modules: readonly Obstruction[]): number {
-  const length = Math.hypot(b.x - a.x, b.y - a.y);
+  const length = distance(a, b);
   let cost = length;
   for (const module of modules) {
     const part = partInside(a, b, module);
@@ -78,6 +88,14 @@ function stretchCost(a: Spot, b: Spot, owners: readonly string[], modules: reado
 
 /** How much of a stretch lies inside a module, from 0 to 1. */
 function partInside(a: Spot, b: Spot, { left, right, bottom, top }: Obstruction): number {
+  // Most modules are nowhere near a stretch, which its ends already tell.
+  if (
+    (a.x <= left && b.x <= left) ||
+    (a.x >= right && b.x >= right) ||
+    (a.y <= bottom && b.y <= bottom) ||
+    (a.y >= top && b.y >= top)
+  )
+    return 0;
   let near = 0,
     far = 1;
   for (const [start, way, low, high] of [
