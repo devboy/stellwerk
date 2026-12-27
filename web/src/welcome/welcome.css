@@ -8,6 +8,7 @@
   gap: var(--gap-2);
   box-sizing: border-box;
   width: min(860px, calc(100% - 32px));
+  --narrowest: 480px;
   padding: var(--gap-3) var(--gap-4);
   animation: k-rise var(--move) var(--settle) backwards;
 }
@@ -40,4 +41,8 @@
   .welcome {
     animation: none;
   }
+}
+/* One help at a time: without room beside it, what stands in a corner waits. */
+:root:has(.welcome[data-alone]) [data-corner] {
+  visibility: hidden;
 }
