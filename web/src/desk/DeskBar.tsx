@@ -72,7 +72,14 @@ export function DeskBar({
         racks.map(rack =>
           rack.atHand ? (
             // Beside another name it has to be seen which of the two is at hand.
-            <span key={rack.id} className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}>
+            // Its name opens its menu, and choosing it brings the camera to it as any name does.
+            <span
+              key={rack.id}
+              className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}
+              onClick={event => {
+                if ((event.target as Element).closest('[aria-haspopup]')) rack.go();
+              }}
+            >
               {atHand}
             </span>
           ) : (

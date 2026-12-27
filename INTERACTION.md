@@ -44,6 +44,7 @@ A phone or small tablet (coarse pointer in a narrow or low window) gets the pict
 
 ## The bar at the top left
 
+- A rack or a device named in the bar comes to hand or is chosen, and the camera goes to that one thing, also when it was at hand already.
 - The logo says who this is and does nothing.
 - The name of the rack in view opens all racks, to switch between them, then "New rack…", "Open…" and what belongs to the open one: rename, save it to a file, duplicate as a variation, compare, case, space and power, lock, delete. Before the name stands "Variation" if it is one, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
 - Behind the name stands a word only when there is something to say: Saving, Not saved, Unsaved change, Reload needed.
