@@ -13,6 +13,7 @@ import { DepthFacts } from './DepthFacts';
 import { Rows } from './parts';
 import { PowerFacts } from './PowerFacts';
 import { useScenery } from './useScenery';
+import { rackCablesWords } from '../../model/cableCount';
 import { counted } from '../../model/counted.ts';
 
 const FACTS = 'planning.facts';
@@ -91,7 +92,7 @@ export function useFactsSheet(workbench: Workbench) {
       <Sheet
         size="beside"
         title="Space and power"
-        detail={`${facts.freeHp} of ${facts.capacityHp} HP are free. ${counted(facts.installed, 'module')} installed, ${counted(facts.cables, 'cable')} plugged in.`}
+        detail={`${facts.freeHp} of ${facts.capacityHp} HP are free. ${counted(facts.installed, 'module')} installed, ${rackCablesWords(facts.cables)}.`}
         onClose={() => openSheet(null)}
       >
         <div data-testid="planning-facts">
