@@ -1226,6 +1226,48 @@
           }
         }
       ]
+    },
+    {
+      "says": "the cable holder hung on the right",
+      "ops": [
+        {
+          "holder": {
+            "right": true
+          }
+        }
+      ],
+      "desk": {
+        "format": 3,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ],
+        "holder": {
+          "right": true
+        }
+      },
+      "back": [
+        {
+          "holder": {}
+        }
+      ]
     }
   ]
 }

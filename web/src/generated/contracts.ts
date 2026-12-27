@@ -594,12 +594,17 @@ export type StudioThing = {
   place?: Place;
   off?: boolean;
 };
+export type Holder = {
+  right?: boolean;
+  stand?: Place;
+};
 export type Desk = {
   format: number;
   id: string;
   things: Thing[];
   cables: DeskCable[];
   studio?: StudioThing[];
+  holder?: Holder;
 };
 export type DeskState = {
   desk: Desk;
@@ -652,6 +657,7 @@ export type DeskOp = {
   disconnect?: DisconnectCable;
   style?: StyleCable;
   studio?: StudioThing;
+  holder?: Holder;
 };
 export type DeskChange = {
   id: string;

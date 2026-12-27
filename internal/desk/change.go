@@ -28,6 +28,8 @@ type DeskOp struct {
 	Style      *StyleCable      `json:"style,omitempty"`
 	// Studio says where a thing of the studio stands or that it is off; with neither it stands as it always does.
 	Studio *StudioThing `json:"studio,omitempty"`
+	// Holder says where the cable holder is; an empty one puts it back where it always is.
+	Holder *Holder `json:"holder,omitempty"`
 }
 
 // PutThing puts a thing on the desk, with the cables it had if it comes back. At is its index among the things; without
@@ -98,6 +100,7 @@ func (o DeskOp) step() (step, error) {
 	add(o.Disconnect != nil, o.Disconnect)
 	add(o.Style != nil, o.Style)
 	add(o.Studio != nil, o.Studio)
+	add(o.Holder != nil, o.Holder)
 	if len(found) != 1 {
 		return nil, fmt.Errorf("an operation does one thing, not %d", len(found))
 	}
@@ -115,6 +118,9 @@ func (d Desk) build() []DeskOp {
 	}
 	for _, thing := range d.Studio {
 		ops = append(ops, DeskOp{Studio: &thing})
+	}
+	if d.Holder != nil {
+		ops = append(ops, DeskOp{Holder: d.Holder})
 	}
 	return ops
 }
@@ -275,6 +281,18 @@ func (o StyleCable) apply(d *Desk) (DeskOp, error) {
 	back := StyleCable{o.Cable, cable.Color, cable.Annotation}
 	cable.Color, cable.Annotation = o.Color, o.Annotation
 	return DeskOp{Style: &back}, nil
+}
+
+func (o Holder) apply(d *Desk) (DeskOp, error) {
+	back := Holder{}
+	if d.Holder != nil {
+		back = *d.Holder
+	}
+	// Where it always is, nothing is written.
+	if d.Holder = nil; o != (Holder{}) {
+		d.Holder = &o
+	}
+	return DeskOp{Holder: &back}, nil
 }
 
 func (o StudioThing) apply(d *Desk) (DeskOp, error) {

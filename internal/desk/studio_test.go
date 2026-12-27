@@ -16,7 +16,7 @@ func TestStudioThingsAreMovedTakenOffAndTakenBackInOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if moved.Bare() || moved.Format != Format {
+	if moved.Bare() || moved.Format != FormatStudio {
 		t.Fatalf("a desk that says where the plant stands is kept, as a newer one: %+v", moved)
 	}
 	off, undoOff, err := moved.Apply(studio(Lamp, nil, true))
@@ -56,7 +56,7 @@ func TestADeskFromBeforeReadsAndANewerOneSaysSo(t *testing.T) {
 	if err != nil || old.Studio != nil {
 		t.Fatalf("%+v, %v", old, err)
 	}
-	if _, err := Decode([]byte(`{"format":3,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
+	if _, err := Decode([]byte(`{"format":4,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
 		t.Fatalf("%v", err)
 	}
 }
@@ -65,5 +65,21 @@ func TestAMovedHolderIsPassedOver(t *testing.T) {
 	d, err := Decode([]byte(`{"format":2,"id":"d","things":[],"cables":[],"studio":[{"kind":"holder","place":{"x":1,"z":2}}]}`))
 	if err != nil || d.Studio != nil {
 		t.Fatalf("%+v %v", d.Studio, err)
+	}
+}
+
+func TestWhereTheCableHolderIs(t *testing.T) {
+	alone := Empty("on-rack")
+	right, undo, err := alone.Apply([]DeskOp{{Holder: &Holder{Right: true}}})
+	if err != nil || right.Format != Format || right.Bare() {
+		t.Fatalf("%+v %v", right, err)
+	}
+	back, _, err := right.Apply(undo)
+	if err != nil {
+		t.Fatal(err)
+	}
+	equal(t, "where it always is, nothing is written", back, alone)
+	if _, _, err := alone.Apply([]DeskOp{{Holder: &Holder{Right: true, Stand: &Place{}}}}); err == nil {
+		t.Fatal("it cannot hang and stand")
 	}
 }

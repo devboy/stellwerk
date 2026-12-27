@@ -50,7 +50,7 @@ func TestOnlyAFileWithWhatOldVersionsCannotReadNeedsANewerReader(t *testing.T) {
 }
 
 func TestADeskThatSaysWhereTheStudioStandsNeedsItsOwnFormat(t *testing.T) {
-	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}}, Cables: []desk.DeskCable{},
+	d := desk.Desk{Format: desk.FormatStudio, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}}, Cables: []desk.DeskCable{},
 		Studio: []desk.StudioThing{{Kind: desk.Lamp, Off: true}}}
 	data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: d, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
 	if err != nil {

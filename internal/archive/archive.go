@@ -30,6 +30,8 @@ const (
 	formatAway  = 4
 	// formatStudio is that of a desk that says where something of the studio stands.
 	formatStudio = 5
+	// formatHolder is that of a desk that says where the cable holder is.
+	formatHolder = 6
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -119,6 +121,10 @@ func hasCables(away map[string]planning.KeptAway) bool {
 // formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
 // the rest newer.
 func formatOf(a Archive) int {
+	held := func(d desk.Desk) bool { return d.Holder != nil }
+	if a.Table != nil && held(a.Table.Desk) || slices.ContainsFunc(a.Desks, held) {
+		return formatHolder
+	}
 	furnished := func(d desk.Desk) bool { return len(d.Studio) > 0 }
 	if a.Table != nil && furnished(a.Table.Desk) || slices.ContainsFunc(a.Desks, furnished) {
 		return formatStudio
