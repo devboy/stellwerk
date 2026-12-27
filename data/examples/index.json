@@ -5,10 +5,7 @@
     {
       "name": "vile-tensor",
       "title": "Vile Tensor",
-      "description": "A 15U live case with four voices, played from a NerdSEQ and wired to an Octatrack and a BOUM.",
-      "names": {
-        "rack": "Dominic"
-      }
+      "description": "A 15U live case with four voices, played from a NerdSEQ and wired to an Octatrack and a BOUM."
     },
     {
       "name": "night-shift",

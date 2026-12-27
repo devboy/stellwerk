@@ -51,7 +51,7 @@ func (a App) LoadExample(_ context.Context, q contract.ExampleQuery) (contract.F
 	}
 	racks, projects := map[string]archive.Rack{}, []project.Project{}
 	for id, p := range all.Racks {
-		racks[id] = archive.Rack{Name: e.RackName(id), Project: p}
+		racks[id] = archive.Rack{Name: p.Name, Project: p}
 		projects = append(projects, p)
 	}
 	file := archive.Archive{Kind: archive.KindDesk}

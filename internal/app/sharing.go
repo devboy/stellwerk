@@ -1,10 +1,12 @@
 package app
 
 import (
+	"cmp"
 	"context"
 
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/library"
+	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/sharelink"
 	"github.com/devboy/stellwerk/internal/sharepage"
@@ -19,6 +21,21 @@ func (a App) shown(id string) (project.Project, error) {
 	p, _, _, err := rack.Snapshot()
 	if err != nil {
 		return project.Project{}, classify(err)
+	}
+	return p, nil
+}
+
+// handedOut is a rack as it leaves by any way: under the name it has in the list, which is where it is renamed.
+func (a App) handedOut(id string) (project.Project, error) {
+	p, err := a.shown(id)
+	if err != nil || a.ports.Versions == nil {
+		return p, err
+	}
+	// With a damaged list the rack still goes by what it says itself.
+	if list, _, err := a.ports.Versions.Snapshot(); err == nil {
+		if version, ok := list.Version(cmp.Or(id, planning.RackID)); ok {
+			p.Name = version.Name
+		}
 	}
 	return p, nil
 }
@@ -80,7 +97,7 @@ func (a App) MakeLink(_ context.Context, q contract.LinkOrder) (contract.Link, e
 }
 
 func (a App) rackLink(id string, notes bool) (string, []string, error) {
-	p, err := a.shown(id)
+	p, err := a.handedOut(id)
 	if err != nil {
 		return "", nil, err
 	}
@@ -105,7 +122,7 @@ func (a App) deskLink(id string, notes bool) (string, []string, error) {
 		if thing.Rack == "" {
 			continue
 		}
-		p, err := a.shown(thing.Rack)
+		p, err := a.handedOut(thing.Rack)
 		if err != nil {
 			return "", nil, err
 		}

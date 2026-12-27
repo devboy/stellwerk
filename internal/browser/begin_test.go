@@ -27,7 +27,7 @@ func begins(t *testing.T) browser.Core {
 		{ID: "right", Rack: "second", Place: desk.Place{X: 40}},
 		{ID: "ot", Gear: octatrack, Place: desk.Place{X: 80}},
 	}
-	core.Begin.New = example.Example{Name: "two", Names: map[string]string{planning.RackID: "Mine"}, Desk: &table,
+	core.Begin.New = example.Example{Name: "two", Desk: &table,
 		Racks: map[string]library.Rack{planning.RackID: called(rack, "New"), "second": called(rack, "Second")}}
 	core.Begin.Earlier.Racks = map[string]library.Rack{planning.RackID: called(rack, "Earlier")}
 	return core
@@ -42,7 +42,7 @@ func TestANewUserFindsTheWholeExample(t *testing.T) {
 		t.Errorf("the second rack is %q", got)
 	}
 	versions := list(t, core, k).Workspace.Versions
-	if len(versions) != 2 || versions[0].Name != "Mine" || versions[1].Name != "Second" {
+	if len(versions) != 2 || versions[0].Name != "New" || versions[1].Name != "Second" {
 		t.Errorf("the list is %+v", versions)
 	}
 	desks := must[contract.DeskList](t, core, k, "loadDesks", contract.None{}, nil)
