@@ -339,6 +339,7 @@ export type Project = {
   patch: Patch;
 };
 export type RackState = {
+  name: string;
   project: Project;
   warnings: string[];
   revision: string;

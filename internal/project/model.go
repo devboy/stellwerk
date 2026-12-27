@@ -374,7 +374,9 @@ type Patch struct {
 }
 
 type Project struct {
-	Version     int          `json:"version" yaml:"version"`
+	Version int `json:"version" yaml:"version"`
+	// Name is for whoever has nothing but this content: a file, a link or an older Stellwerk. The rack of a list is called
+	// what the list says, and this is written from there with every save.
 	Name        string       `json:"name" yaml:"name"`
 	Definitions []Definition `json:"definitions" yaml:"definitions"`
 	Instances   []Instance   `json:"instances" yaml:"instances"`

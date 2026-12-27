@@ -79,7 +79,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         if (id === openId) await settle(openId);
         const name = duplicateName(version(id).name, versions(workspace)),
           copy = await store.copy(id, name);
-        if (await show({ id: copy, name, createdAt: '' })) made = copy;
+        if (await show({ id: copy })) made = copy;
       });
       return made;
     },
@@ -87,13 +87,13 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       attempt(async () => {
         await settle(openId);
         const id = await store.empty(openId, name, inCase);
-        return show({ id, name, createdAt: '' });
+        return show({ id });
       }),
     importRack: (name, inCase, csv, choices) =>
       attempt(async () => {
         await settle(openId);
         const id = await store.imported(openId, name, inCase, csv, choices);
-        return show({ id, name, createdAt: '' });
+        return show({ id });
       }),
     addFile: async file => {
       let made: RackVersion | null = null;
@@ -158,7 +158,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       attempt(async () => {
         const wanted = freeName(name),
           id = await store.adopt(link, wanted);
-        if (!(await show({ id, name: wanted, createdAt: '' }))) return false;
+        if (!(await show({ id }))) return false;
         say(`${wanted} is in your racks now`);
         return true;
       }),
@@ -191,7 +191,6 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     rename: (id, name) =>
       attempt(async () => {
         await store.change(current => renameVersion(current, id, name));
-        if (id === openId && id !== RACK_ID) await show({ ...version(id), name });
       }),
     remove: id =>
       attempt(async () => {

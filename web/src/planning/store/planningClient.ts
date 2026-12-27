@@ -1,4 +1,5 @@
 import { backend } from '../../backend';
+import { learnRackNames } from '../../client/rackNames';
 import type { Case, Choice, FileOpening, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
 import { RACK_ID } from '../model/workspace';
 
@@ -10,7 +11,11 @@ export const AS_LOCKED = 'locked';
 /** The rack a version is, as operations name it. Undefined stands for the current rack itself, as in the workbench. */
 export const rackOfVersion = (id: string): string | undefined => (id === RACK_ID ? undefined : id);
 
-const revised = ({ workspace, revision }: PlanningState): Revised => ({ workspace, etag: revision });
+/** Every answer with the list goes through here, so that a rename is known everywhere at once. */
+const revised = ({ workspace, revision }: PlanningState): Revised => {
+  learnRackNames(workspace.versions);
+  return { workspace, etag: revision };
+};
 
 /** All desks as they are kept, also those of racks that are not open. */
 export const keptDesks = async () => (await backend().loadDesks()).desks.map(({ desk }) => desk);

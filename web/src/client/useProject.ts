@@ -4,14 +4,21 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
-import { deletedOnes, deleteVersions, restoreVersions } from '../planning/model/workspace';
+import { deletedOnes, deleteVersions, RACK_ID, restoreVersions } from '../planning/model/workspace';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
+import { learnRackNames } from './rackNames';
 import { lastRack, rememberRack } from './lastRack';
 
 export type { LastChange } from './session';
 
-const HISTORIES = { read: readHistory, keep: keepHistory };
+/** What an earlier Stellwerk kept says a name in every step, which nothing here does any more. */
+async function readUnnamed(rack: string | undefined) {
+  const kept = await readHistory(rack);
+  if (kept) for (const state of [kept.project, ...kept.past, ...kept.future]) state.name = '';
+  return kept;
+}
+const HISTORIES = { read: readUnnamed, keep: keepHistory };
 
 /** The project at hand and what can be done with it. */
 export function useProject() {
@@ -21,7 +28,9 @@ export function useProject() {
         // What earlier versions saved as a setting is read as a position, or else kept in the module's note.
         loadRack: async request => {
           const loaded = await backend().loadRack(request);
-          return { ...loaded, project: withPositionsRead(loaded.project) };
+          learnRackNames([{ id: request.rack ?? RACK_ID, name: loaded.name }]);
+          const { name: _, ...held } = loaded;
+          return { ...held, project: withPositionsRead(held.project) };
         },
         saveRack: request => backend().saveRack(request),
         importModules: request => backend().importModules(request),

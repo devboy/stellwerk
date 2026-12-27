@@ -37,7 +37,7 @@ export function useSpeakerStep(options: Options): Action[] {
         title: 'Used the speakers instead of the stereo monitor',
         ops,
         members: [rack, ...(desk?.things.flatMap(other => other.rack ?? []) ?? [])],
-        racks: [{ id: rack, name: rackName, change: step.rack, arrived: [] }],
+        racks: [{ id: rack, change: step.rack, arrived: [] }],
       });
       if (!done) return;
       camera({ to: 'desk' });

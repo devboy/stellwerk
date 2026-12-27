@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
+import { rackNameOf } from '../client/rackNames';
 import { RACK_ID } from '../planning/model/workspace';
 import type { useProject } from '../client/useProject';
 import type { Locked, Workbench } from './api';
@@ -86,7 +87,7 @@ export function useEditing(
     return queue(operations => {
       if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
       notify({
-        text: `That change was not made, because ${operations.document?.name ?? 'your rack'} is open now`,
+        text: `That change was not made, because ${rackNameOf(operations.document?.rack ?? RACK_ID)} is open now`,
         tone: 'problem',
       });
       return Promise.resolve(false);
@@ -141,7 +142,7 @@ export function useEditing(
     undo: () => step('undo'),
     redo: () => step('redo'),
     open(next: Workbench['document']): Promise<boolean> {
-      const request = (opens.current = { name: next?.name ?? 'your rack' });
+      const request = (opens.current = { name: rackNameOf(next?.rack ?? RACK_ID) });
       setOpening(request.name);
       return queue(async ({ open }) => {
         // Only the last one asked for is opened.
