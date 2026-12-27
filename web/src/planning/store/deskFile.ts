@@ -3,7 +3,8 @@ import { backend } from '../../backend';
 import type { Desk, DeskEnd, FileContent, Gear, Project } from '../../generated/contracts';
 import { lostCables } from '../../model/desk/arrival';
 import { endName } from '../../model/desk/cables';
-import { asks, type DeskArrival } from '../model/deskArrival';
+import { sameContent } from '../../model/preserveProjectReferences';
+import { asks, racksOfTwin, type DeskArrival } from '../model/deskArrival';
 import { loadVersion, readFile } from './planningClient';
 
 const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
@@ -18,6 +19,25 @@ export async function readDeskFile(file: File, found: FileContent): Promise<Desk
   );
   const [{ desks }, gear] = await Promise.all([backend().loadDesks(), gearById()]);
   return { file, desk: found.desk!, members, desks: desks.map(({ desk }) => desk), gear };
+}
+
+/** The first rack of a desk that is here just as this file would bring it, though nothing says that it came from there. */
+export async function twinOf(
+  { file, desk, desks }: DeskArrival,
+  isHere: (rack: string) => boolean,
+): Promise<string | null> {
+  for (const mine of desks) {
+    const racks = racksOfTwin(desk, mine);
+    if (!racks || ![...racks.values()].every(isHere)) continue;
+    const same = await Promise.all(
+      [...racks].map(async ([theirs, own]) => {
+        const [{ taken }, now] = await Promise.all([readFile(file, own, theirs), loadVersion(own)]);
+        return sameContent(taken!, now);
+      }),
+    );
+    if (same.every(Boolean)) return [...racks.values()][0]!;
+  }
+  return null;
 }
 
 /**

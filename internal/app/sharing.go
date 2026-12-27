@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"github.com/devboy/stellwerk/internal/contract"
-	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/sharelink"
@@ -94,10 +93,6 @@ func (a App) rackLink(id string, notes bool) (string, []string, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	return a.rackCode(p, notes)
-}
-
-func (a App) rackCode(p project.Project, notes bool) (string, []string, error) {
 	published, err := a.published(library.Used(p.Instances))
 	if err != nil {
 		return "", nil, err
@@ -114,7 +109,7 @@ func (a App) deskLink(id string, notes bool) (string, []string, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	racks := map[string]project.Project{}
+	racks, used := map[string]project.Project{}, []project.Instance{}
 	for _, thing := range d.Things {
 		if thing.Rack == "" {
 			continue
@@ -123,15 +118,7 @@ func (a App) deskLink(id string, notes bool) (string, []string, error) {
 		if err != nil {
 			return "", nil, err
 		}
-		racks[thing.Rack] = p
-	}
-	return a.deskCode(d, racks, notes)
-}
-
-func (a App) deskCode(d desk.Desk, racks map[string]project.Project, notes bool) (string, []string, error) {
-	used := []project.Instance{}
-	for _, p := range racks {
-		used = append(used, p.Instances...)
+		racks[thing.Rack], used = p, append(used, p.Instances...)
 	}
 	published, err := a.published(library.Used(used))
 	if err != nil {

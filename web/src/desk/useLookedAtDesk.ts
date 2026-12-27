@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useGear } from '../client/gear.ts';
 import { knownDesk } from '../model/desk/knownDesk.ts';
-import type { LinkedTable } from '../generated/contracts.ts';
+import type { Gear } from '../generated/contracts.ts';
+import type { Visit } from '../model/marks.ts';
 import type { DeskScene } from '../views/desk.ts';
 import { partsOf, standingOf } from './layout.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
@@ -9,18 +10,25 @@ import { useFootprints } from './useFootprints.ts';
 
 const nothing = () => {};
 
-/** The desk of somebody else, to look at: it shows everything and lets nothing be done. Null while there is none. */
-export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | null {
+/**
+ * The desk of somebody else, to look at: it shows everything and lets nothing be done. There is no scene while there is
+ * none, or while its gear is still being read.
+ */
+export function useLookedAtDesk(visit: Visit | undefined): {
+  scene: DeskScene | null;
+  gear: ReadonlyMap<string, Gear>;
+} {
+  const { table, rack: near } = visit ?? {};
   const wantsGear = !!table?.desk.things.some(thing => thing.gear),
     catalog = useGear(wantsGear);
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
   const racks = useMemo(() => new Map(Object.entries(table?.racks ?? {})), [table]);
   const footprints = useFootprints(racks);
-  return useMemo(() => {
+  const scene = useMemo(() => {
     if (!table || (wantsGear && !catalog.length)) return null;
     const { things, cables } = knownDesk(table.desk, new Set(gear.keys())).desk,
       standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
-      atHand = standing.find(({ thing }) => thing.rack);
+      atHand = standing.find(({ thing }) => thing.rack === near);
     // Somebody else's desk is shown whole or not at all.
     if (!atHand || standing.length < things.length) return null;
     const views = thingViews({
@@ -57,5 +65,6 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       onPutThing: nothing,
       onPutBackThing: nothing,
     };
-  }, [table, wantsGear, catalog, gear, racks, footprints]);
+  }, [table, near, wantsGear, catalog, gear, racks, footprints]);
+  return { scene, gear };
 }

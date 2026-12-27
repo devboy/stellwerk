@@ -8,6 +8,8 @@
 .top-left .k-logo { padding: 0 6px; }
 .top-left .k-menu-button > .k-menu { top: calc(100% + 10px); }
 .studio:has(.k-sheet--beside) .top-left { z-index: calc(var(--over-sheet) + 1); }
+/* An open menu of the bar lies over everything that stands below the bar, also over the card of a link. */
+.studio .top-left:has([aria-expanded='true']) { z-index: calc(var(--over-notice) + 1); }
 .top-right { right: calc(var(--edge) - 6px); }
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
 .desk-bar__name { color: var(--light-3); font: inherit; }
@@ -18,7 +20,6 @@
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }
-  .top-left:has([aria-expanded='true']) { z-index: calc(var(--over-sheet) + 1); }
 }
 .rack-naming { box-sizing: border-box; width: 240px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--round-2); background: var(--lit-more); color: var(--light); font: inherit; }
 .rack-mark { padding: 1px 7px; border-radius: var(--round); background: var(--light); color: var(--ink); font-size: var(--text-s); font-weight: 600; }
