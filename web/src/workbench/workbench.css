@@ -53,11 +53,11 @@
 .notice-place > :not(.k-notice--passing) { pointer-events: auto; }
 .search-place { position: absolute; z-index: var(--over-search); inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: start; align-items: start; padding: min(15vh, 150px) 0 96px var(--list-left); background: linear-gradient(90deg, rgb(6 6 7 / .9) 0 38%, rgb(6 6 7 / .62) 62%); animation: dusk-falls var(--move) ease-out; }
 /* In 3D the light in the room does this. The dark behind the list ends with it, because the modules begin right there. */
-.rack-surface:has(.rack3d-layer--shown) ~ .search-place { background: linear-gradient(90deg, rgb(6 6 7 / .86) calc(var(--list-left) + var(--list-width) * .7), transparent calc(var(--list-left) + var(--list-width))); }
+.studio:has(.rack3d-layer--shown) .search-place { background: linear-gradient(90deg, rgb(6 6 7 / .86) calc(var(--list-left) + var(--list-width) * .7), transparent calc(var(--list-left) + var(--list-width))); }
 /* Nothing stands beside this list, and names of the flat rack would shine through it. */
 .studio .search-place[data-testid='command-search'] { background: linear-gradient(90deg, rgb(6 6 7 / .9) calc(var(--list-left) + var(--list-width)), transparent calc(var(--list-left) + var(--list-width) + 120px)); }
 /* The row of found modules is there to be used: the pointer reaches it wherever the list and the hints are not. */
-.rack-surface:has(.rack3d-layer--shown) ~ .search-place[data-testid='module-search'] { pointer-events: none; }
+.studio:has(.rack3d-layer--shown) .search-place[data-testid='module-search'] { pointer-events: none; }
 .search-place[data-testid='module-search'] > :is(.search-column, .hint-place) { pointer-events: auto; }
 .search-place > .k-search { width: var(--list-width); max-height: 100%; }
 @keyframes dusk-falls { from { background: transparent; } }
