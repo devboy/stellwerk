@@ -17,6 +17,11 @@ export const BENDING = [
 /** Short cables have short segments, over which the same jacket bends more easily. */
 export const FULLY_STIFF_SEGMENT = 5;
 export const SHORTEST = 48;
+/** The stretches of a cable, in bend radii, over which it is kept from bending more tightly than that radius. */
+/** How much of a bend radius the jacket goes straight out of a plug before it bends. */
+export const STRAIGHT_LEAD = 0.6;
+/** The stretches of a cable, in bend radii, over which it is kept from bending more tightly than that radius. */
+export const BEND_ARCS = [0.5, 1, 2] as const;
 /** What hangs from a plug whose other end is free. */
 export const HANGING_LENGTH = 210;
 export const PAY_OUT = 14,

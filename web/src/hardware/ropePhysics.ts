@@ -1,4 +1,4 @@
-import { BENDING, FRICTION, GRAVITY, PASSES, ROPE_POINTS, STEP_S } from './ropeSettings.ts';
+import { BEND_ARCS, BENDING, FRICTION, GRAVITY, PASSES, ROPE_POINTS, STEP_S } from './ropeSettings.ts';
 import type { Point3, RopeEnd } from './rope.ts';
 
 const LAST = ROPE_POINTS - 1;
@@ -82,9 +82,22 @@ function separate(
   }
 }
 
-/** The jacket resists bending, and neighbours keep the length of a segment between them. */
-export function relax(body: Body, segment: number, stiffness: number): void {
+/** How far apart two points this many segments away from each other are, at the least, on a bend of this radius. */
+const widest = (segment: number, bendRadius: number) =>
+  BEND_ARCS.map(arc => {
+    const over = Math.max(2, Math.round((arc * bendRadius) / segment));
+    return [over, 2 * bendRadius * Math.sin(Math.min(Math.PI, (over * segment) / bendRadius) / 2)] as const;
+  });
+
+/**
+ * The jacket resists bending and never bends more tightly than its radius, and neighbours keep the length of a segment
+ * between them.
+ */
+export function relax(body: Body, segment: number, stiffness: number, bendRadius = 0): void {
+  const bends = bendRadius ? widest(segment, bendRadius) : [];
   for (let pass = 0; pass < PASSES; pass += 1) {
+    for (const [over, apart] of bends)
+      for (let index = 0; index + over < ROPE_POINTS; index += 1) separate(body, index, index + over, apart, 1, true);
     for (let kind = 0; kind < BENDING.length; kind += 1)
       for (
         let index = 0, over = BENDING[kind]![0], strength = BENDING[kind]![1];

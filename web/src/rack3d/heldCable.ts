@@ -62,6 +62,8 @@ const FALL_S = 0.3;
 /** The project follows a click within this time, or the cable is still in the hand. */
 const LONGEST_WAIT_S = 1.2;
 const START_LIFT = 9;
+/** A patch cable doesn't bend more tightly than this, in millimetres. */
+const BEND_RADIUS = 16;
 /** The cable in the hand shines a little in its own colour. */
 const HELD_GLOW = 0.35;
 const NUDGE = { seconds: 0.28, turns: 2, millimetres: 4 };
@@ -182,6 +184,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       end: ropeEnd(loose, loose.lift),
       from: points,
       swings: animated,
+      bendRadius: BEND_RADIUS,
       pushOut,
     });
     const other = { endpoint: cable.plugged, anchor: anchor ?? plugAtStart(rope.points), lift };
