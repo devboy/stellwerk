@@ -252,6 +252,7 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 	if err != nil {
 		return none, err
 	}
+	taken = unnamed(taken)
 	found.Taken, found.Replaced = &taken, replaced
 	return found, nil
 }

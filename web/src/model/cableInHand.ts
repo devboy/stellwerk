@@ -1,5 +1,6 @@
 import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { addCable, endpointInfo, recolorCables, repatchCable } from './commands.ts';
+import { unpluggable } from './cableWords.ts';
 import { equalEndpoints } from './projectIndex.ts';
 import { assignTag } from './tags.ts';
 
@@ -78,11 +79,19 @@ export function invites(project: Project, hand: CableInHand, endpoint: Endpoint)
     : makesSense(project, hand, endpoint);
 }
 
-/** Whether a cable from the held one's other end to this jack is the usual thing to do. Everything else still works. */
+/** Why the held end cannot go into this jack, as its plug does not fit, or null. */
+export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: Endpoint): string | null {
+  const plugged = heldCable(project, hand)?.plugged,
+    from = plugged && endpointInfo(project, plugged).port,
+    to = endpointInfo(project, endpoint).port;
+  return from && to ? unpluggable(from, to) : null;
+}
+
+/** Whether a cable from the held one's other end to this jack is the usual thing to do. Unusual pairs still work. */
 export function makesSense(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
   const plugged = heldCable(project, hand)?.plugged;
   if (!plugged) return true;
-  if (equalEndpoints(plugged, endpoint)) return false;
+  if (equalEndpoints(plugged, endpoint) || whyUnpluggable(project, hand, endpoint)) return false;
   const here = endpointInfo(project, endpoint).port?.direction,
     there = endpointInfo(project, plugged).port?.direction;
   return !(here === there && (here === 'in' || here === 'out'));

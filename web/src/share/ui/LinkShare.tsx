@@ -4,14 +4,8 @@ import { Button, Choice, Toggle } from '../../design';
 import type { Link } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api.ts';
 import { linkTo, LONGEST_SENSIBLE } from '../link/address.ts';
+import { pageOfLinks, publicHost } from '../link/page.ts';
 import { download } from './save.ts';
-
-/** Set at build time: where the page without a server is published. */
-declare const __PUBLIC_PAGE__: string;
-
-/** A server on one's own computer can't be linked to, so its links open on the published page. */
-const pageOfLinks = () =>
-  backend().computer ? __PUBLIC_PAGE__ : `${window.location.origin}${window.location.pathname}`;
 
 /** The rack as a link that carries it. */
 export function LinkShare({ workbench }: { workbench: Workbench }) {
@@ -43,7 +37,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
     };
   }, [rack, desk, notes, project]);
 
-  const address = link && linkTo(pageOfLinks(), link.code),
+  const address = link && linkTo(pageOfLinks(), link),
     long = !!address && address.length > LONGEST_SENSIBLE;
   const copy = async () => {
     try {
@@ -81,7 +75,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
       <p className="k-small">
         Whoever opens it sees the {desk ? 'desk' : 'rack'} and can keep it. It travels in the address itself; nothing is
         uploaded.
-        {backend().computer && ` It opens at ${new URL(__PUBLIC_PAGE__).host}.`}
+        {backend().computer && ` It opens at ${publicHost()}.`}
       </p>
       <div className="link-share__row">
         <input

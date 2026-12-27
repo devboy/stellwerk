@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { HP_MM, SPEAKERS, type Definition } from '../../generated/contracts.ts';
 import { SPEAKER_JACKS } from '../../model/desk/cables.ts';
 import type { CableAnchor } from '../cableRoute.ts';
-import { endpointKey } from '../cableSeats.ts';
 import { createHardwareBatches, type HardwareBatches } from '../hardwareBatches.ts';
 import { describePanelHardware } from '../hardwareParts.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
@@ -63,7 +62,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
     group.add(face);
     object.add(group);
     batches.set(port.id, group, parts);
-    return { port: placed, group, sites, outlines };
+    return { port, group, sites, outlines };
   });
 
   return {
@@ -109,11 +108,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
         movable: false,
       })),
     collectAnchors(anchors) {
-      for (const { port, group, sites } of object.visible ? jacks : []) {
-        collectSiteAnchors(anchors, SPEAKERS, group, sites);
-        const anchor = anchors.get(endpointKey({ instanceId: SPEAKERS, portId: port.id }));
-        if (anchor) anchor.socket = port.socket;
-      }
+      for (const { group, sites } of object.visible ? jacks : []) collectSiteAnchors(anchors, SPEAKERS, group, sites);
     },
     dispose() {
       batches.dispose();

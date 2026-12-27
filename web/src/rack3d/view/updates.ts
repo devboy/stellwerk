@@ -28,6 +28,7 @@ type Ask = 'rack' | 'search' | 'hand' | 'look';
 
 /** Every prop but the handlers, so that a new one can't be forgotten. Null where it has its own rule below or is only read when needed. */
 const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
+  opened: 'rack',
   project: 'rack',
   presentation: 'rack',
   studioEnvironment: 'rack',

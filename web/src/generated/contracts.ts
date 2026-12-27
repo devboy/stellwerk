@@ -339,6 +339,7 @@ export type Project = {
   patch: Patch;
 };
 export type RackState = {
+  name: string;
   project: Project;
   warnings: string[];
   revision: string;
@@ -721,6 +722,7 @@ export type Example = {
   modules: number;
   devices: number;
   isDefault?: boolean;
+  link: string;
 };
 export type ExampleList = {
   examples: Example[];

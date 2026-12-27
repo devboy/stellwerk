@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
-import { patchName } from '../model/patchName';
+import { useRackName } from '../client/rackNames';
+import { RACK_ID } from '../planning/model/workspace';
 import type { Action, Feature, Workbench } from './api';
 import { menuEntries, rackMenu, STUDIO_MENU } from './projectMenus';
 import { DeskBar, type BarThings } from '../desk/DeskBar';
@@ -33,6 +34,7 @@ export function ProjectBar({
   state: SaveState | null;
   actions: readonly Action[];
 }) {
+  const rackName = useRackName(document?.rack ?? RACK_ID);
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>
       <Logo />
@@ -45,10 +47,10 @@ export function ProjectBar({
             <RackName key={title.text} name={title.text} {...title.naming} />
           ) : (
             <RackMenu
-              {...(title ?? { text: document?.name ?? patchName(project.name) })}
+              {...(title ?? { text: rackName })}
               entries={menuEntries(
                 rackMenu(
-                  headingOf(title?.text ?? document?.name ?? project.name, project),
+                  headingOf(title?.text ?? rackName, project),
                   actions.some(({ id }) => id === 'desk.rack.takeoff'),
                   actions.flatMap(({ id, inMenu }) => (id.startsWith('planning.open.') && inMenu ? [id] : [])),
                 ),

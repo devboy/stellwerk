@@ -23,7 +23,7 @@ const NO_INSETS: Insets = { left: 0, right: 0, top: 0, bottom: 0 };
 
 /** The view outlives the canvas, which is taken down while the 3D view covers it. */
 let lastView: {
-  projectName: string;
+  opened: string;
   camera: Camera;
   size: Size;
   framed: Framed | null;
@@ -46,7 +46,7 @@ export type RackCamera = {
 export function useRackCamera(
   canvas: RefObject<HTMLElement | null>,
   layout: RackLayout,
-  projectName: string,
+  opened: string,
   animated: boolean,
   stageOf: (view: Size) => FlatStage | null,
   focusedId: string | null,
@@ -128,7 +128,7 @@ export function useRackCamera(
       store.flush();
     };
     measure();
-    const known = lastView?.projectName === projectName ? lastView : null;
+    const known = lastView?.opened === opened ? lastView : null;
     if (known && known.size.width === corner.width && known.size.height === corner.height) {
       framed.current = known.framed;
       store.jumpTo(known.camera);
@@ -147,7 +147,7 @@ export function useRackCamera(
       if (shown === store) shown = null;
       const { width, height } = store.stage.view;
       lastView = {
-        projectName,
+        opened,
         camera: store.camera,
         size: { width, height },
         framed: framed.current,
@@ -156,7 +156,7 @@ export function useRackCamera(
       };
       store.dispose();
     };
-  }, [store, projectName]);
+  }, [store, opened]);
 
   const whole = useRef(layout.content);
   useEffect(() => {

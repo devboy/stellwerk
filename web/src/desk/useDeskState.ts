@@ -57,7 +57,7 @@ export function useDeskState(
       lieLoose(
         standingOf(present(onDesk, rack, deleted), gear, footprints, id =>
           // A rack is called what the list calls it, which also tells two variations apart.
-          id === rack ? rackName : (own.find(other => other.id === id)?.name ?? racks.get(id)?.name ?? ''),
+          id === rack ? rackName : (own.find(other => other.id === id)?.name ?? ''),
         ),
       ),
     [onDesk, deleted, gear, footprints, racks, own, rack, rackName],

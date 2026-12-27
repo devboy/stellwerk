@@ -6,7 +6,7 @@ import type { PlugTarget } from '../../model/patchTarget.ts';
 import { cableFloors } from '../deskGear.ts';
 import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
-import { deskConnections, LOOSE } from '../../model/desk/wiring.ts';
+import { cableIdentity, deskConnections, LOOSE } from '../../model/desk/wiring.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
@@ -235,6 +235,7 @@ export function createPatching({
       };
       cables.sync({
         connections,
+        identity: desk ? cableIdentity(project, desk) : id => id,
         frame: ({ from, to }) => sharedFrame(frameAt(from), frameAt(to)),
         stretched,
         seats: atHome

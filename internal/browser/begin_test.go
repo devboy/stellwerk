@@ -1,6 +1,7 @@
 package browser_test
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/devboy/stellwerk/internal/browser"
@@ -35,10 +36,10 @@ func begins(t *testing.T) browser.Core {
 
 func TestANewUserFindsTheWholeExample(t *testing.T) {
 	core, k := begins(t), newKept()
-	if got := load(t, core, k, "").Project.Name; got != "New" {
+	if got := load(t, core, k, "").Name; got != "New" {
 		t.Errorf("the rack is %q", got)
 	}
-	if got := load(t, core, k, "second").Project.Name; got != "Second" {
+	if got := load(t, core, k, "second").Name; got != "Second" {
 		t.Errorf("the second rack is %q", got)
 	}
 	versions := list(t, core, k).Workspace.Versions
@@ -61,8 +62,8 @@ func TestTheFirstChangeKeepsTheExampleWhateverTheSiteBeginsWithLater(t *testing.
 	must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "one", Desk: "d", Base: base, Ops: put(desk.Thing{ID: "ot2", Gear: octatrack, Place: desk.Place{X: 120}})}, nil)
 
 	core.Begin = example.Beginning{New: core.Begin.Earlier, Earlier: core.Begin.Earlier}
-	if after := load(t, core, k, ""); after.Project.Name != "New" || after.Revision != before.Revision {
-		t.Errorf("the rack is %q now", after.Project.Name)
+	if after := load(t, core, k, ""); after.Name != "New" || after.Revision != before.Revision {
+		t.Errorf("the rack is %q now", after.Name)
 	}
 	if after := list(t, core, k); after.Revision != planned.Revision {
 		t.Error("the list is another one")
@@ -81,11 +82,40 @@ func TestWhoeverHasKeptSomethingWithoutARackFindsTheEarlierOne(t *testing.T) {
 	made := must[contract.ChangedDesk](t, before, k, "changeDesk", desk.DeskChange{ID: "one", Desk: "own", Ops: put(desk.Thing{ID: "ot", Gear: octatrack})}, nil)
 	delete(k.records, "rack")
 
-	if got := load(t, site, k, "").Project.Name; got != "Earlier" {
+	if got := load(t, site, k, "").Name; got != "Earlier" {
 		t.Errorf("their rack became %q", got)
 	}
 	desks := must[contract.DeskList](t, site, k, "loadDesks", contract.None{}, nil)
 	if len(desks.Desks) != 1 || desks.Desks[0].Revision != made.Revision {
 		t.Errorf("their desk is %+v", desks)
+	}
+}
+
+// What the site has begun with, one after the other: the rack alone, two racks with gear, and what it begins with now.
+func TestNothingAnybodyKeptChangesWithWhatTheSiteBeginsWithNow(t *testing.T) {
+	now := begins(t)
+	now.Begin.New = example.Example{Name: "now", Desk: now.Begin.New.Desk, Racks: map[string]library.Rack{
+		planning.RackID: called(now.Begin.New.Racks["second"], "Now"), "second": now.Begin.New.Racks["second"]}}
+	alone, together := begins(t), begins(t)
+	alone.Begin.New = alone.Begin.Earlier
+
+	for name, then := range map[string]browser.Core{"the rack alone": alone, "racks with gear": together} {
+		for _, kept := range []bool{true, false} {
+			k := newKept()
+			if kept {
+				must[contract.RackState](t, then, k, "saveRack", moved(load(t, then, k, ""), 4), nil)
+			}
+			rack, planned := load(t, then, k, ""), list(t, then, k)
+			desks := must[contract.DeskList](t, then, k, "loadDesks", contract.None{}, nil)
+
+			same := reflect.DeepEqual(load(t, now, k, ""), rack) && reflect.DeepEqual(list(t, now, k), planned) &&
+				reflect.DeepEqual(must[contract.DeskList](t, now, k, "loadDesks", contract.None{}, nil), desks)
+			if kept && !same {
+				t.Errorf("%s: something they kept is another one now", name)
+			}
+			if found := load(t, now, k, "").Name; !kept && found != "Now" {
+				t.Errorf("%s: who only looked finds %q", name, found)
+			}
+		}
 	}
 }

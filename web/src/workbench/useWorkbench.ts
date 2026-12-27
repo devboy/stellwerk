@@ -3,7 +3,8 @@ import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
 import type { SceneProps } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
-import { patchName } from '../model/patchName';
+import { useRackName } from '../client/rackNames';
+import { RACK_ID } from '../planning/model/workspace';
 import { useProject } from '../client/useProject';
 import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
 import type { WorkbenchInside } from './coreActions';
@@ -30,6 +31,7 @@ import { deskPatch, otherRackOf } from '../model/desk/wiring';
 export function useWorkbench(store: ReturnType<typeof useProject>) {
   const { load, document } = store;
   const saved = store.project;
+  const rackName = useRackName(document?.rack ?? RACK_ID);
   const { notice, notify, dismiss } = useNotices();
   // What was said before an undo or redo no longer holds after it.
   const { lastChange } = store;
@@ -46,7 +48,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const selected = useSelection(saved),
     { selection, part, select, box, menuField, editMenu } = selected;
   const [followed, setFollowed] = useState<string | null>(null);
-  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify }),
+  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify, dismiss }),
     { canChange, change, refuse, refuseLocked } = editing;
   const hand = useHand({
     project: saved,
@@ -182,7 +184,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         document,
         deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
-        patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
+        patchName: shown?.name ?? pluggedIn ?? rackName,
         desk: store.desk?.revision ? store.desk.desk : null,
         putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
         moduleFile,
@@ -292,6 +294,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const scene =
     workbench && project
       ? sceneState({
+          rack: document?.rack ?? RACK_ID,
           project,
           shown,
           casing,

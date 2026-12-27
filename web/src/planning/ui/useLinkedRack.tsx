@@ -4,23 +4,31 @@ import { useGear } from '../../client/gear';
 import { knownDesk } from '../../model/desk/knownDesk';
 import { deskOfOne } from '../../model/desk/ownDesk';
 import { Ask, Button } from '../../design';
-import { linkCode, withoutLink } from '../../share/link/address';
+import { askedFor, withoutLink, type Asked } from '../../share/link/address';
 import type { LinkedTable, Project } from '../../generated/contracts';
 import type { Feature, Workbench } from '../../workbench/api';
 import { RACK_ID } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 
-type Linked = { code: string; project: Project; standIns: string[]; table?: LinkedTable };
+type Linked = { code: string; about: string; project: Project; standIns: string[]; table?: LinkedTable };
 
 /** A rack that came without a desk stands on one of its own: nothing of one's own is beside it. */
 const alone = (project: Project): LinkedTable => ({ desk: deskOfOne(RACK_ID), racks: { [RACK_ID]: project } });
+
+/** An example is looked at and kept like whatever else comes as a link; null if there is none of that name. */
+async function find(asked: Asked) {
+  if ('code' in asked) return { code: asked.code };
+  const { examples } = await backend().loadExamples(),
+    example = examples.find(({ name }) => name === asked.example);
+  return example ? { code: example.link, example } : null;
+}
 
 /** A rack that came as a link: it is shown to look at, and becomes one's own on asking. */
 export function useLinkedRack(
   workbench: Workbench,
   planner: Planner | null,
 ): { card: ReactNode; title?: Feature['title'] } {
-  const [code, setCode] = useState(() => linkCode(window.location.hash)),
+  const [asked, setAsked] = useState(() => askedFor(window.location.hash)),
     [linked, setLinked] = useState<Linked | null>(null),
     [keeping, setKeeping] = useState(false);
   const catalog = useGear(!!linked?.table);
@@ -30,32 +38,46 @@ export function useLinkedRack(
     isShown = !!linked && workbench.shown?.project === linked.project;
 
   useEffect(() => {
-    const paste = () => setCode(linkCode(window.location.hash));
+    const paste = () => setAsked(askedFor(window.location.hash));
     window.addEventListener('hashchange', paste);
     return () => window.removeEventListener('hashchange', paste);
   }, []);
   useEffect(() => {
-    if (!ready || !code) return;
+    if (!ready || !asked) return;
     let current = true;
-    backend()
-      .readLink({ code })
+    find(asked)
+      .then(async link => link && { ...link, ...(await backend().readLink({ code: link.code })) })
       .then(
-        ({ project, standIns, table }) => {
+        found => {
           if (!current) return;
+          if (!found) {
+            latest.current.notify({ text: 'There is no example of that name' });
+            return withoutLink();
+          }
+          const { code, example, project, standIns, table } = found,
+            about = example?.description ?? `A ${table ? 'desk' : 'rack'} from a link, to look at.`;
           latest.current.openSheet(null);
-          latest.current.show({ project, marks: [], name: project.name, table: table ?? alone(project) });
-          setLinked({ code, project, standIns, table });
+          latest.current.show({
+            project,
+            marks: [],
+            name: example?.title ?? project.name,
+            table: table ?? alone(project),
+          });
+          setLinked({ code, about, project, standIns, table });
         },
         (cause: unknown) => {
           if (!current) return;
-          latest.current.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+          latest.current.notify({
+            text: cause instanceof Error ? cause.message : String(cause),
+            tone: 'code' in asked ? 'problem' : 'plain',
+          });
           withoutLink();
         },
       );
     return () => {
       current = false;
     };
-  }, [ready, code]);
+  }, [ready, asked]);
   // Framed once the card is there, so that the views leave its place free.
   useEffect(() => {
     if (isShown) latest.current.camera({ to: linked?.table ? 'desk' : 'rack' });
@@ -65,7 +87,7 @@ export function useLinkedRack(
   useEffect(() => {
     if (wasShown.current && !isShown) {
       setLinked(null);
-      setCode(null);
+      setAsked(null);
       withoutLink();
     }
     wasShown.current = isShown;
@@ -91,7 +113,7 @@ export function useLinkedRack(
   const unknown = known?.unknown.length
     ? ` This page does not know ${known.unknown.join(' or ')}: it is left out, with its cables.`
     : '';
-  const about = `A ${linked.table ? 'desk' : 'rack'} from a link, to look at.${missing}${unknown}`,
+  const about = `${linked.about}${missing}${unknown}`,
     name = workbench.shown!.name;
   return {
     title: { mark: 'Link', text: name, about },
