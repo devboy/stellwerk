@@ -104,7 +104,16 @@ const MODULE_MARGIN = 1.65;
 const AROUND_JACK = new THREE.Vector3(120, 90, 90),
   JACK_VIEW = { yaw: 0.1, pitch: 0.55, margin: 1.15 };
 /** What asks to see more than one module, which in focus means the module as a whole. */
-const OVERVIEWS: readonly CameraRequest['to'][] = ['rack', 'front', 'side', 'studio', 'holder', 'desk', 'thing'];
+const OVERVIEWS: readonly CameraRequest['to'][] = [
+  'rack',
+  'front',
+  'side',
+  'studio',
+  'holder',
+  'desk',
+  'thing',
+  'added',
+];
 const ZOOM_STEP = 1.3,
   TURN_STEP = { yaw: 0.35, pitch: 0.28 };
 /** From further away the rack is too small to do anything with. */
@@ -319,6 +328,23 @@ export function createCameraDirector({
       uncovered(),
     );
   };
+  /** It and the one next to it, so that one sees where it came. */
+  const added = (id: string): CameraPose | null => {
+    const item = things.of(id);
+    if (!item) return null;
+    const own = new THREE.Box3().setFromPoints(corners(item)),
+      from = own.getCenter(new THREE.Vector3()),
+      [nearest] = things
+        .standing()
+        .filter(other => other !== item)
+        .map(other => corners(other))
+        .sort(
+          (one, other) =>
+            from.distanceTo(new THREE.Box3().setFromPoints(one).getCenter(new THREE.Vector3())) -
+            from.distanceTo(new THREE.Box3().setFromPoints(other).getCenter(new THREE.Vector3())),
+        );
+    return rig.framing([...corners(item), ...(nearest ?? [])], facing(HOME_VIEW), uncovered(true));
+  };
   /** A rack of the desk by itself, seen as at home, or a device closely. */
   const thing = (id: string): CameraPose | null => {
     if (things.of(id)?.unit !== things.hand()) return device(id);
@@ -369,6 +395,7 @@ export function createCameraDirector({
     instruments.updateMatrixWorld(true);
     if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
     if (next.kind === 'thing') return thing(next.id);
+    if (next.kind === 'added') return added(next.id);
     if (next.kind === 'jacks') return jacks(next.jacks);
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
@@ -423,7 +450,7 @@ export function createCameraDirector({
   const request = (wanted: CameraRequest) => {
     if (atModule() && OVERVIEWS.includes(wanted.to)) return frame(framing!);
     if (
-      ['rack', 'front', 'side', 'studio', 'desk', 'thing', 'jacks'].includes(wanted.to) &&
+      ['rack', 'front', 'side', 'studio', 'desk', 'thing', 'added', 'jacks'].includes(wanted.to) &&
       views.overview(props().animations)
     )
       return;
@@ -444,6 +471,8 @@ export function createCameraDirector({
         return frame({ kind: wanted.to });
       case 'thing':
         return frame({ kind: 'thing', id: wanted.thing });
+      case 'added':
+        return frame({ kind: 'added', id: wanted.thing });
       case 'jacks':
         return frame({ kind: 'jacks', jacks: wanted.jacks });
       case 'modules':

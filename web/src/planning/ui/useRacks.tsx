@@ -71,14 +71,16 @@ export function useRacks(
         },
       [coming],
     );
-  useScenery(workbench, choosingCase, {
+  // One that comes to a desk takes no other rack's place, not even while its case is chosen.
+  const previews = choosingCase && !workbench.rackForDesk;
+  useScenery(workbench, previews, {
     shown: empty,
-    cables: choosingCase ? [] : null,
+    cables: previews ? [] : null,
     light: { look: 'choose', instanceIds: [] },
   });
   useEffect(() => {
     if (!choosingCase) setComing(null);
-    else if (coming) workbench.camera({ to: 'rack' });
+    else if (coming && previews) workbench.camera({ to: 'rack' });
   }, [choosingCase, coming && shapeOf(coming)]);
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
 
@@ -101,6 +103,7 @@ export function useRacks(
   };
   const duplicate = (id: string) => {
     openSheet(null);
+    if (workbench.desk) workbench.putNextRackOnDesk(true);
     void planner.duplicate(id).then(setNaming);
   };
   const askToDelete = (id: string) => {
@@ -139,7 +142,11 @@ export function useRacks(
       title: 'New rack…',
       words: 'empty case start',
       group: 'Plan',
-      run: () => openSheet(NEW_RACK),
+      run: () => {
+        // Where there is a desk, a new rack comes to it.
+        if (workbench.desk) workbench.putNextRackOnDesk(true);
+        openSheet(NEW_RACK);
+      },
     },
     {
       id: 'planning.rename',

@@ -17,6 +17,8 @@ export type Framing =
   | { kind: 'desk' }
   /** One thing on the desk, from its own front. */
   | { kind: 'thing'; id: string }
+  /** Something that arrived on the desk, with its nearest neighbour. */
+  | { kind: 'added'; id: string }
   /** Jacks anywhere on the desk. */
   | { kind: 'jacks'; jacks: readonly Endpoint[] }
   | { kind: 'found' };

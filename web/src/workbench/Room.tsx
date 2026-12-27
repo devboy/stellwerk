@@ -185,7 +185,15 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             <ProjectBar
               workbench={workbench}
               desk={view.desk.bar}
-              onNewRack={newRackInSight && !visit ? () => run('planning.new') : undefined}
+              onNewRack={
+                newRackInSight && !visit
+                  ? () => {
+                      // It stands beside the +, so what it makes comes to the desk, also beside a rack alone.
+                      view.desk.choice.askForRack();
+                      run('planning.new');
+                    }
+                  : undefined
+              }
               title={features.find(({ title }) => title)?.title}
               state={state}
               actions={offered([...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files])}
