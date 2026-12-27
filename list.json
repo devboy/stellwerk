@@ -1,9 +1,9 @@
 [
-  { "file": "m4k1nas-2026-10-23.webp", "width": 380, "wall": "right", "group": "own-gigs" },
+  { "file": "m4k1nas-2026-10-23.webp", "width": 380, "wall": "back", "place": 2, "ours": true },
   { "file": "tresor-25-front.webp", "width": 400, "wall": "right", "group": "tresor-25" },
   { "file": "tresor-25-lineup.webp", "width": 400, "wall": "right", "group": "tresor-25" },
   { "file": "berghain-2019-04-cover.webp", "width": 500, "wall": "left", "group": "berghain-2019-04" },
   { "file": "berghain-2019-04-lineup.webp", "width": 400, "wall": "left", "group": "berghain-2019-04" },
-  { "file": "berghain-2018-01-cover.webp", "width": 340, "wall": "back" },
-  { "file": "berghain-2016-04-cover.webp", "width": 340, "wall": "back" }
+  { "file": "berghain-2018-01-cover.webp", "width": 340, "wall": "back", "place": 1 },
+  { "file": "berghain-2016-04-cover.webp", "width": 340, "wall": "back", "place": 3 }
 ]
