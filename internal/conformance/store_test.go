@@ -11,15 +11,18 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"testing"
 
+	"github.com/devboy/stellwerk/data"
 	"github.com/devboy/stellwerk/internal/app"
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/example"
 	"github.com/devboy/stellwerk/internal/filestore"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -32,6 +35,18 @@ type host interface {
 	// stored gives what is kept of "list", "rack" or "desk/<id>", and damage puts something else there.
 	stored(t *testing.T, what string) []byte
 	damage(t *testing.T, what string, with []byte)
+	// reopen reads what is kept anew, as a start of the program would.
+	reopen(t *testing.T)
+}
+
+// shippedGear is the gear the program ships with, which both hosts know as the program does.
+func shippedGear(t *testing.T) gear.List {
+	t.Helper()
+	devices, err := data.Gear()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return devices
 }
 
 var beginning = func() (lib library.Library, begin example.Beginning) {
@@ -75,10 +90,14 @@ func (r *records) call(operation string, params []byte) (any, error) {
 func (r *records) stored(_ *testing.T, what string) []byte       { return r.kept[what] }
 func (r *records) damage(_ *testing.T, what string, with []byte) { r.kept[what] = with }
 
+// reopen does nothing: the records are read anew by every call.
+func (r *records) reopen(*testing.T) {}
+
 // files is the program on a computer, composed as `cmd/stellwerk` composes it.
 type files struct {
-	dir string
-	api app.App
+	dir     string
+	devices gear.List
+	api     app.App
 }
 
 func (f *files) path(what string) string {
@@ -102,7 +121,7 @@ func (f *files) open(t *testing.T) {
 	planned := filepath.Join(f.dir, "planning")
 	desks := filestore.OpenDesks(filestore.DesksIn(planned))
 	versions := filestore.OpenPlanning(planned, rack, lib, desks)
-	f.api = app.New(app.Ports{Library: lib, Versions: versions, Desks: desks, Rack: func(id string) (app.Rack, error) {
+	f.api = app.New(app.Ports{Library: lib, Versions: versions, Desks: desks, Gear: f.devices, Rack: func(id string) (app.Rack, error) {
 		if id == "" {
 			return versions.Rack(), nil
 		}
@@ -116,6 +135,11 @@ func (f *files) open(t *testing.T) {
 
 func (f *files) call(operation string, params []byte) (any, error) {
 	return contract.Dispatch(context.Background(), f.api, operation, params, nil)
+}
+
+func (f *files) reopen(t *testing.T) {
+	t.Helper()
+	f.open(t)
 }
 
 func (f *files) stored(t *testing.T, what string) []byte {
@@ -142,11 +166,11 @@ func (f *files) damage(t *testing.T, what string, with []byte) {
 var hosts = map[string]func(t *testing.T) host{
 	"records": func(t *testing.T) host {
 		lib, begin := beginning()
-		return &records{core: browser.Core{Library: lib, Begin: begin}, kept: map[string][]byte{}}
+		return &records{core: browser.Core{Library: lib, Begin: begin, Gear: shippedGear(t)}, kept: map[string][]byte{}}
 	},
 	"files": func(t *testing.T) host {
 		lib, begin := beginning()
-		f := &files{dir: t.TempDir()}
+		f := &files{dir: t.TempDir(), devices: shippedGear(t)}
 		first := func(bool) (planning.Everything, error) { return begin.New.Everything(lib) }
 		if err := filestore.Start(f.path("rack"), filepath.Join(f.dir, "planning"), first); err != nil {
 			t.Fatal(err)
@@ -270,6 +294,59 @@ func TestADeskNeedsTheRevisionItStartedFrom(t *testing.T) {
 		kept := must[contract.DeskList](t, h, "loadDesks", contract.None{})
 		if len(kept.Desks) != 1 || kept.Desks[0].Revision != made.Revision {
 			t.Fatalf("%+v", kept)
+		}
+	})
+}
+
+// A desk of gear only is kept from its first device, and a rack can come to it later.
+func TestADeskOfGearOnlyIsKeptChangedEmptiedAndBroughtBack(t *testing.T) {
+	const box, bee = "1010music/blackbox", "1010music/bluebox"
+	each(t, func(t *testing.T, h host) {
+		listed := func() []contract.DeskState {
+			t.Helper()
+			return must[contract.DeskList](t, h, "loadDesks", contract.None{}).Desks
+		}
+		put := func(thing desk.Thing) desk.DeskOp { return desk.DeskOp{Put: &desk.PutThing{Thing: thing}} }
+		cable := desk.DeskCable{ID: "link", From: desk.DeskEnd{Thing: "box", Port: "out1"}, To: desk.DeskEnd{Thing: "bee", Port: "in1"}}
+
+		first := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "one", Desk: "d", Ops: []desk.DeskOp{put(desk.Thing{ID: "box", Gear: box})}})
+		if kept := listed(); len(kept) != 1 || kept[0].Revision != first.Revision {
+			t.Fatalf("%+v", kept)
+		}
+		h.reopen(t)
+		if kept := listed(); len(kept) != 1 || kept[0].Revision != first.Revision {
+			t.Fatalf("after a fresh read: %+v", kept)
+		}
+
+		second := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "two", Desk: "d", Base: first.Revision, Ops: []desk.DeskOp{
+			put(desk.Thing{ID: "bee", Gear: bee}),
+			{Connect: &desk.ConnectCable{Cable: cable}},
+		}})
+		if kept := listed(); len(kept) != 1 || kept[0].Revision != second.Revision || len(kept[0].Desk.Things) != 2 || len(kept[0].Desk.Cables) != 1 {
+			t.Fatalf("%+v", kept)
+		}
+
+		gone := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "three", Desk: "d", Base: second.Revision, Ops: []desk.DeskOp{
+			{TakeAway: &desk.TakeAway{Thing: "box"}},
+		}})
+		emptied := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "four", Desk: "d", Base: gone.Revision, Ops: []desk.DeskOp{
+			{TakeAway: &desk.TakeAway{Thing: "bee"}},
+		}})
+		if kept := listed(); len(kept) != 0 {
+			t.Fatalf("an emptied desk is still kept: %+v", kept)
+		}
+
+		back := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "five", Desk: "d", Base: emptied.Revision, Ops: emptied.Back})
+		whole := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "six", Desk: "d", Base: back.Revision, Ops: gone.Back})
+		if whole.Revision != second.Revision || !reflect.DeepEqual(whole.Desk, second.Desk) {
+			t.Fatalf("brought back %+v, made %+v", whole.Desk, second.Desk)
+		}
+
+		racked := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "seven", Desk: "d", Base: whole.Revision, Ops: []desk.DeskOp{
+			put(desk.Thing{ID: "left", Rack: planning.RackID}),
+		}})
+		if kept := listed(); len(kept) != 1 || kept[0].Desk.ID != "d" || kept[0].Revision != racked.Revision {
+			t.Fatalf("a rack taken later: %+v", kept)
 		}
 	})
 }

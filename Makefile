@@ -1,4 +1,4 @@
-.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk smoke-pointer
+.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the first example
@@ -94,7 +94,7 @@ gear-page: web/node_modules
 smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
-	$(MAKE) smoke-browser smoke-server smoke-desk smoke-pointer
+	$(MAKE) smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
@@ -108,6 +108,10 @@ smoke-desk:
 # What the author of a change shows with the pointer, one file each: CONTRIBUTING.md says how. The same build.
 smoke-pointer:
 	node --experimental-strip-types --test --test-concurrency 1 $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/pointer/*.smoke.ts
+
+# Needs no build: renders the app's sounds from their source.
+smoke-sounds:
+	node --experimental-strip-types --test web/smoke/sounds.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

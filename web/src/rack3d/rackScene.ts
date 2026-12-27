@@ -19,6 +19,7 @@ import { createCameraDirector } from './view/cameraDirector.ts';
 import { createDeskPointer } from './view/deskPointer.ts';
 import { createDeskCamera } from './view/deskCamera.ts';
 import { createDeskReveal } from './view/deskReveal.ts';
+import { createFilmCamera, type FilmCamera } from './view/filmCamera.ts';
 import { createFrame, type Due } from './view/frame.ts';
 import { inspectRack, type RackFacts } from './view/inspect.ts';
 import { createCostume, createLending } from './view/lending.ts';
@@ -56,8 +57,9 @@ export type RackScene = {
   pictureFacts(): { pixelRatio: number; drawCalls: number; gpuMs: number | null };
   /** Whether the picture is complete and nothing moves. */
   atRest(): boolean;
-  /** Only in a build for browser tests. */
+  /** Both only in a build for browser tests. */
   inspect?: RackFacts;
+  filmCamera?: FilmCamera;
   dispose(): void;
 };
 
@@ -607,6 +609,7 @@ export function createRackScene(
         panels: () => model.panels,
         seats: patching.seats,
       }),
+      filmCamera: createFilmCamera(rig, director),
     }),
     dispose() {
       disposed = true;
