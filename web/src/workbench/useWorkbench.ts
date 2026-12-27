@@ -233,6 +233,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         part,
         select,
         pointed: reports.pointed,
+        onPointed: reports.onPointed,
         showCables: showing.showCables,
         light: showing.light,
         cablesShown,

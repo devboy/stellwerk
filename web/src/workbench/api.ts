@@ -236,6 +236,8 @@ export interface Workbench {
   select(selection: Selection, part?: ModulePart | null): void;
   /** What the pointer is over right now. Read it when acting; it does not cause a render. */
   pointed(): Pointed | null;
+  /** Calls back when that changes. Returns how to stop. */
+  onPointed(listener: () => void): () => void;
   /** Brings these cables forward while something in a layer points at them. Null ends it. */
   showCables(ids: ReadonlySet<string> | null): void;
   cablesShown: CablesShown;

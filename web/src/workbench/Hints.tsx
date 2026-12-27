@@ -12,6 +12,8 @@ import type { WorkbenchInside } from './coreActions';
 import { hintsOf, keyNames } from './keys';
 import { roomFor, type Room } from './noRoom';
 import type { DeskControl } from '../desk/useDesk';
+import { Refusal, refusalAt } from './CableInHandRefusal';
+import { usePointedModule } from './usePointedModule';
 import './workbench.css';
 
 /** With something in the hand, only what can be done with it is offered. */
@@ -123,6 +125,8 @@ export function Hints({
     carried = hand.kind === 'modules' ? hand.modules : null;
   const room = useMemo((): Room | null => carried && roomFor(shown, carried), [shown, carried]);
   const stuck = room?.room === false ? room : null;
+  const pointed = usePointedModule(workbench),
+    refusal = hand.kind === 'cable' ? refusalAt(shown, pointed) : null;
   const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown, hand.modules, hand.drop) : null;
   const offeredPlace = useMemo(
     () =>
@@ -148,6 +152,8 @@ export function Hints({
       {drop.detail && <span>{drop.detail}</span>}
       {offeredPlace && <AddRowWay workbench={workbench} place={offeredPlace} />}
     </span>
+  ) : refusal ? (
+    <Refusal why={refusal} />
   ) : hand.kind === 'cable' ? (
     <CableInHandLead workbench={workbench} elsewhere={desk.cableFrom} />
   ) : (

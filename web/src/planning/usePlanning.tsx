@@ -103,7 +103,7 @@ export function usePlanning(workbench: Workbench): Feature {
     actions: [guide, compare, racks, imported, file, patches, facts].flatMap(part => part.actions),
     locked,
     patchName: planner.openPatch?.name,
-    title: linked.title ?? racks.title,
+    title: linked.title ?? imported.title ?? racks.title,
     forPatch: patches.forPatch,
     opens: file.opens,
     saves: file.saves,

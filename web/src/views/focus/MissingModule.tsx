@@ -4,6 +4,8 @@ import { Button } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api';
 import { replaceModule, standsInFor } from '../../model/replaceModule';
+import { CopyMissing } from '../../missing/CopyMissing';
+import { missingOf } from '../../missing/missingList';
 
 /** What can be done about a module that is not in the library. */
 export function MissingModule({
@@ -34,6 +36,7 @@ export function MissingModule({
           gets its real look by itself once the library has it.
         </p>
         <Button onClick={() => openSheet('library')}>Look in the library</Button>
+        <CopyMissing modules={missingOf(project)} />
       </section>
     );
   return (
