@@ -104,22 +104,15 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
   });
   assets.wallPictures((map, pixels, picture, index, count) => {
     total = count + 1;
-    hang(
-      index + 1,
-      map,
-      picture.wall === 'back'
-        ? ofHeight(pixels, ROW_HEIGHT)
-        : printSize(pixels, picture.width),
-      {
-        name: picture.name,
-        own: picture.own,
-        seen: likeness(pixels),
-        wall: picture.wall ?? 'right',
-        group: picture.group,
-        place: picture.place,
-        ours: picture.ours,
-      },
-    );
+    hang(index + 1, map, picture.wall === 'back' ? ofHeight(pixels, ROW_HEIGHT) : printSize(pixels, picture.width), {
+      name: picture.name,
+      own: picture.own,
+      seen: likeness(pixels),
+      wall: picture.wall ?? 'right',
+      group: picture.group,
+      place: picture.place,
+      ours: picture.ours,
+    });
   });
 
   return {
