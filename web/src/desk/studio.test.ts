@@ -109,3 +109,22 @@ test('one at the end of the desk is brought in when the desk moves from under it
     undefined,
   );
 });
+
+test('a place kept just off the desk, or where the cable holder hangs, is left on load', () => {
+  const rack = rackAt(0, 0),
+    desk = deskUnder(outlinesOf(rack)),
+    off = Math.round((desk.minX + 40) / 25) - 3,
+    atHolder = -Math.round((rack.size.width / 2 + 60) / 25);
+  for (const kind of ['plant', 'lamp', 'cactus', 'headphones'] as const)
+    for (const x of [off, atHolder]) {
+      const studio = studioStanding([rack], [{ kind, place: { x, z: 0 } }]),
+        item = studio.find(found => found.studio === kind)!;
+      assert.ok(item.moved, `${kind} at ${x}`);
+      assertOnDesk([rack], studio);
+      assert.ok(
+        outlinesOf(item)[0]!.every(
+          corner => corner.x >= -rack.size.width / 2 - 1 || corner.x < -rack.size.width / 2 - 129,
+        ),
+      );
+    }
+});

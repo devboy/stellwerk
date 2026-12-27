@@ -8,7 +8,15 @@ import { lampAndPlant, smallThings, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor 
 import { studioSet } from '../model/desk/decor.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import { middleOf, outlineAt, rectAround, type Outline, type Rect, type Size } from '../model/desk/outline.ts';
+import {
+  middleOf,
+  outlineAt,
+  outlinesAt,
+  rectAround,
+  type Outline,
+  type Rect,
+  type Size,
+} from '../model/desk/outline.ts';
 import { snapped } from '../model/desk/place.ts';
 import { studioId } from '../views/desk.ts';
 import { inSteps, outlinesOf, type Standing } from './layout.ts';
@@ -22,6 +30,18 @@ export type StudioStanding = Standing & {
   /** It can't be where the desk says, and stands somewhere else for now. */
   moved: boolean;
 };
+
+/** How far the holder of the cables hangs out from the left side of the first rack. */
+const HOLDER_MM = 130;
+
+/** Where that holder is: nothing of the studio stands there, though it is no thing of the desk. */
+function holderRoom(standing: readonly Standing[]): Outline[] {
+  const rack = standing.find(item => item.thing.rack);
+  if (!rack) return [];
+  const { width, depth } = rack.size,
+    strip = { id: 'holder', minX: -width / 2 - HOLDER_MM, maxX: -width / 2, minZ: -depth / 2, maxZ: depth / 2 };
+  return outlinesAt({ size: rack.size, beside: [strip] }, rack.place).slice(1);
+}
 
 /** What each of them keeps from the edges of the desk. */
 const EDGE_MM = 20;
@@ -39,7 +59,7 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, middleOf(desk).x, set) };
   const surface = insetBy(desk, EDGE_MM),
-    taken = [...outlines],
+    taken = [...outlines, ...holderRoom(standing)],
     studio: StudioStanding[] = [];
   for (const kind of STUDIO_KINDS) {
     const at = where[kind],
@@ -111,8 +131,9 @@ function nearestFree(size: Size, wanted: Place, surface: Rect, taken: readonly O
  * stand. Every one gets its place written down, and one that something is put on steps aside.
  */
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[]): DeskOp[] {
-  const things = after.flatMap(outlinesOf),
-    surface = insetBy(deskUnder(things), EDGE_MM),
+  const own = after.flatMap(outlinesOf),
+    things = [...own, ...holderRoom(after)],
+    surface = insetBy(deskUnder(own), EDGE_MM),
     now = [...studio];
   return studio.flatMap((item, index) => {
     // Something is put on it, or the desk has moved away from under it.
