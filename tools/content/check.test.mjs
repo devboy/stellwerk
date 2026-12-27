@@ -116,8 +116,8 @@ test('a committed picture of the app may only have been drawn with the own wall 
   const problems = beside =>
     checkContent(repository({ [picture]: 'drawn', ...beside })).filter(line => line.startsWith('renderings')).length;
   const drawn = text => ({ [`${picture}.drawn.json`]: text });
-  assert.equal(problems(drawn(record(now, { file: 'ours.webp', group: 'own-gigs' }))), 0);
-  assert.equal(problems(drawn(record(now, { file: 'theirs.webp', group: 'club' }))), 1);
+  assert.equal(problems(drawn(record(now, { file: 'ours.webp', ours: true }))), 0);
+  assert.equal(problems(drawn(record(now, { file: 'theirs.webp', ours: false }))), 1);
   assert.equal(problems(drawn(record(now, { file: 'theirs.webp' }))), 1);
   assert.equal(problems(drawn(record('0', ...[]))), 1);
   assert.equal(problems({}), 1);

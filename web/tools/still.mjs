@@ -158,7 +158,7 @@ try {
   // Beside each picture, for the content check: none of others' flyers may be in a committed one.
   const listed = join(site, 'studio/wall/list.json');
   const list = existsSync(listed) ? JSON.parse(readFileSync(listed, 'utf8')) : [];
-  const wall = [...hung].sort().map(file => ({ file, group: list.find(entry => entry.file === file)?.group }));
+  const wall = [...hung].sort().map(file => ({ file, ours: !!list.find(entry => entry.file === file)?.ours }));
   for (const file of [out, linked]) {
     const sha256 = createHash('sha256').update(readFileSync(file)).digest('hex');
     writeFileSync(`${file}.drawn.json`, `${JSON.stringify({ sha256, wall }, null, 2)}\n`);

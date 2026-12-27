@@ -6,8 +6,8 @@ import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
 import { frameSize, type PrintSize } from './frameSizes.ts';
 import { fades } from './roomFade.ts';
 import { likeness, samePicture, type Likeness } from './pictureLikeness.ts';
-import { ALONE, FRONT_GROUP, PAIR_HEIGHT, wallRow, type Hung } from './wallRow.ts';
-import { listedInGroup } from '../../backend/wallPictures.ts';
+import { ALONE, ROW_HEIGHT, wallRow, type Hung } from './wallRow.ts';
+import { listedOnBack } from '../../backend/wallPictures.ts';
 import { litAtTheWalls } from './wallLamps.ts';
 
 /** The group that holds the user's own pictures, so that what they publish can leave them out. */
@@ -34,6 +34,9 @@ const ofHeight = ({ width, height }: PrintSize, wanted: number): PrintSize => ({
   height: wanted,
 });
 
+/** Where the poster of the first show stands in the back wall's row, among the places the list states. */
+const FIRST_SHOW_PLACE = 4;
+
 /** The poster of the first show, and the pictures of a list and of the user's folder, framed on the walls. */
 export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): WallPictures {
   const object = new THREE.Group();
@@ -48,8 +51,8 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
   let current = layout,
     narrow = false,
     total = 1;
-  // With others of its group beside it, it and they are smaller.
-  const paired = listedInGroup(FRONT_GROUP);
+  // With others beside it in the row, it and they are smaller.
+  const inARow = listedOnBack();
 
   const place = () => {
     const arrived = hung.filter(Boolean);
@@ -81,7 +84,7 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
     index: number,
     map: THREE.Texture,
     size: PrintSize,
-    picture: Pick<Picture, 'name' | 'own' | 'seen' | 'wall' | 'group'>,
+    picture: Pick<Picture, 'name' | 'own' | 'seen' | 'wall' | 'group' | 'place' | 'ours'>,
   ) => {
     const frame = new THREE.Group();
     frame.add(framed(printPaper(map, true), size, finishes, true));
@@ -92,28 +95,24 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
     place();
   };
 
-  hang(0, assets.texture('poster', 'color', { width: 1 }), paired ? ofHeight(ALONE, PAIR_HEIGHT) : ALONE, {
+  hang(0, assets.texture('poster', 'color', { width: 1 }), inARow ? ofHeight(ALONE, ROW_HEIGHT) : ALONE, {
     name: 'the poster of the first show',
     own: false,
-    wall: 'right',
-    group: FRONT_GROUP,
+    wall: 'back',
+    place: FIRST_SHOW_PLACE,
+    ours: true,
   });
   assets.wallPictures((map, pixels, picture, index, count) => {
     total = count + 1;
-    hang(
-      index + 1,
-      map,
-      picture.group === FRONT_GROUP || picture.wall === 'back'
-        ? ofHeight(pixels, PAIR_HEIGHT)
-        : printSize(pixels, picture.width),
-      {
-        name: picture.name,
-        own: picture.own,
-        seen: likeness(pixels),
-        wall: picture.wall ?? 'right',
-        group: picture.group,
-      },
-    );
+    hang(index + 1, map, picture.wall === 'back' ? ofHeight(pixels, ROW_HEIGHT) : printSize(pixels, picture.width), {
+      name: picture.name,
+      own: picture.own,
+      seen: likeness(pixels),
+      wall: picture.wall ?? 'right',
+      group: picture.group,
+      place: picture.place,
+      ours: picture.ours,
+    });
   });
 
   return {

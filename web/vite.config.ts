@@ -31,7 +31,7 @@ function wallPictures() {
   const list = join(root, 'studio/wall/list.json');
   const listed = existsSync(list) ? readFileSync(list, 'utf8') : '[]';
   if (!process.env.OWN_WALL_ONLY) return listed;
-  return JSON.stringify((JSON.parse(listed) as { group?: string }[]).filter(({ group }) => group === 'own-gigs'));
+  return JSON.stringify((JSON.parse(listed) as { ours?: boolean }[]).filter(({ ours }) => ours));
 }
 
 /** The commit that is built, so that the source offered is the source that runs; empty in a copy without history. */
