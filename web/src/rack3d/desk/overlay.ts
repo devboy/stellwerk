@@ -51,7 +51,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
   onDesk.add(grid.object, footprint.object);
   let last: number | null = null,
     changed = false,
-    /** How far up each back was when the cables were last told. */
+    /** How far up each back was when the cable ends were last hung on it. */
     hung = '',
     /** Where the devices are, while there is a cable that could go into one of them. */
     patched: THREE.Box3 | null = null;
@@ -62,6 +62,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     flap.dispose();
     flaps.delete(id);
   };
+
+  const stance = () => [...flaps].map(([id, flap]) => `${id}:${flap.up}`).join();
 
   const backs = (state: DeskState, raised: readonly string[], moves: boolean) => {
     const things = new Map(state.things.map(thing => [thing.id, thing]));
@@ -128,14 +130,13 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */
     collectAnchors(anchors: Map<string, CableAnchor>) {
       for (const flap of flaps.values()) flap.collectAnchors(anchors);
+      hung = stance();
     },
-    /** Whether a back has come, gone or moved since this was last asked: its cable ends go with it. */
-    backsMoved(): boolean {
-      const now = [...flaps].map(([id, flap]) => `${id}:${flap.up}`).join();
-      if (now === hung) return false;
-      hung = now;
-      return true;
-    },
+    /**
+     * Whether the backs stand otherwise than when the cable ends were hung. Not than when this was last asked: a back
+     * can come up, be hung on and be gone again between two frames, and its ends would be left in the air.
+     */
+    backsMoved: () => stance() !== hung,
     /** How far above the desk a thing is just now; what draws the things lifts them by it. */
     liftOf: (thing: string) => lift.of(thing),
     /** Moves what is under way on to `now`. True as long as the picture has to be drawn again. */
