@@ -20,6 +20,7 @@ type Props = {
   onOpen(looked: Looked): void;
   examples: readonly ExampleItem[];
   onExample(name: string): void;
+  onCopyExample(name: string): Promise<boolean>;
   onRacks(): void;
   onClose(): void;
 };
@@ -51,7 +52,7 @@ function Found({ looked: { file, found, problem }, main, onOpen }: { looked: Loo
 
 /** The one way in: drop anything here or choose it, and it says what it found. */
 export function OpenPage(props: Props) {
-  const { files, where, examples, onWhere, onFiles, onOpen, onExample, onRacks, onClose } = props;
+  const { files, where, examples, onWhere, onFiles, onOpen, onExample, onCopyExample, onRacks, onClose } = props;
   const input = useRef<HTMLInputElement>(null),
     [over, setOver] = useState(false);
   const bringsRack = files.some(({ found }) => found && KINDS[found.kind].rack);
@@ -102,7 +103,7 @@ export function OpenPage(props: Props) {
             />
           </div>
         )}
-        <Examples items={examples} onChoose={onExample} />
+        <Examples items={examples} onChoose={onExample} onCopy={onCopyExample} />
         <footer className="files-more">
           <p className="k-small">
             From ModularGrid: open the rack’s data sheet, export it as CSV, and open that file here.

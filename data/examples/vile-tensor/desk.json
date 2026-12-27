@@ -11,6 +11,14 @@
       }
     },
     {
+      "id": "drums",
+      "rack": "drums",
+      "place": {
+        "x": 37,
+        "z": 16
+      }
+    },
+    {
       "id": "octatrack-mkii",
       "gear": "elektron/octatrack-mkii",
       "place": {
@@ -150,7 +158,7 @@
       "kind": "cactus",
       "place": {
         "x": 34,
-        "z": 5
+        "z": 4
       }
     },
     {
@@ -164,8 +172,8 @@
     {
       "kind": "plant",
       "place": {
-        "x": -33,
-        "z": 5
+        "x": -20,
+        "z": 3
       }
     }
   ]

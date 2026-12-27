@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { changePreference, usePreference } from '../client/preferences';
-import { linkCode } from '../share/link/address';
+import { askedFor } from '../share/link/address';
 import { welcomeDue, type Answer } from './due';
 import { ARRIVED_WITH } from './visit';
 
@@ -33,7 +33,7 @@ export function useWelcome(lookOnly: boolean, sheet: string | null): { open: boo
   }, [open, turnedAway]);
   useEffect(() => {
     const pasted = () => {
-      if (open && linkCode(window.location.hash) !== null) keep('done');
+      if (open && askedFor(window.location.hash) !== null) keep('done');
     };
     window.addEventListener('hashchange', pasted);
     return () => window.removeEventListener('hashchange', pasted);

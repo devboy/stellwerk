@@ -182,6 +182,8 @@ type Example struct {
 	Devices     int    `json:"devices"`
 	// IsDefault marks the one a new user begins with.
 	IsDefault bool `json:"isDefault,omitempty"`
+	// Link is what shows it as a link does: the part of an address behind "#r=".
+	Link string `json:"link"`
 }
 
 type ExampleList struct {

@@ -1,3 +1,4 @@
+import { onlyAtHand } from '../desk/DeskBar';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
@@ -176,7 +177,8 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           <>
             <ProjectBar
               workbench={workbench}
-              desk={view.desk.bar}
+              // What came with a link stands on a desk of its own, so nothing of one's own is named then.
+              desk={workbench.shown?.table ? onlyAtHand(view.desk.bar) : view.desk.bar}
               onNewRack={newRackInSight ? () => run('planning.new') : undefined}
               title={features.find(({ title }) => title)?.title}
               state={state}

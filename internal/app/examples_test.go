@@ -13,6 +13,7 @@ import (
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
+	"github.com/devboy/stellwerk/internal/sharelink"
 )
 
 func TestAnExampleIsAFileLikeTheOnesPeopleSave(t *testing.T) {
@@ -57,5 +58,10 @@ func TestAnExampleIsAFileLikeTheOnesPeopleSave(t *testing.T) {
 	}
 	if _, err := api.LoadExample(context.Background(), contract.ExampleQuery{Name: "none"}); err == nil {
 		t.Error("an example that is not there was given")
+	}
+	for i, onDesk := range []bool{false, true} {
+		if link := list.Examples[i].Link; link == "" || sharelink.IsDesk(link) != onDesk {
+			t.Errorf("the link of %s is %q", list.Examples[i].Name, link)
+		}
 	}
 }

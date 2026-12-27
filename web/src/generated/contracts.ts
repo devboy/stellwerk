@@ -722,6 +722,7 @@ export type Example = {
   modules: number;
   devices: number;
   isDefault?: boolean;
+  link: string;
 };
 export type ExampleList = {
   examples: Example[];

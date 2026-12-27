@@ -11,15 +11,15 @@ scenario('server mode', startServer, async (server, newProfile) => {
 
   await profile.page.goto(server.url);
   await app.see2D();
-  const { from, to } = await app.moveElsewhere('3x-mia');
+  const { from, to } = await app.moveElsewhere('grit');
   assert.notDeepEqual(to, from);
 
   await app.seeAllLoaded();
   await profile.quiet();
   await profile.page.reload();
-  await app.standsAt('3x-mia', to);
+  await app.standsAt('grit', to);
   const { instanceId, ...written } = (await server.project()).case.placements.find(
-    ({ instanceId }) => instanceId === '3x-mia',
+    ({ instanceId }) => instanceId === 'grit',
   )!;
   assert.deepEqual(written, to);
 });
