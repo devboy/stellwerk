@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DeskOp, StudioThing } from '../generated/contracts.ts';
+import { deskUnder } from '../model/desk/deskSize.ts';
+import { fits } from '../model/desk/fit.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
-import { inMillimetres, inSteps, obstaclesOf, type Standing } from './layout.ts';
+import { inMillimetres, inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { arrangement, givingWay, studioStanding } from './studio.ts';
 
 const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
@@ -64,4 +66,46 @@ test('a new thing lands where it would without a cactus there, and the cactus st
     studio = studioStanding([rack], [{ kind: 'cactus', place: added }]),
     ops = givingWay(studio, [rack, rackAt(added.x, added.z, 'other')]);
   assert.notDeepEqual(ops.find(op => op.studio!.kind === 'cactus')!.studio!.place, added);
+});
+
+/** Each is wholly on the desk the racks and gear make, and on top of nothing. */
+function assertOnDesk(standing: readonly Standing[], studio: ReturnType<typeof studioStanding>) {
+  const things = standing.flatMap(outlinesOf),
+    desk = deskUnder(things),
+    all = studio.map(item => outlinesOf(item)[0]!);
+  for (const [index, own] of all.entries()) {
+    for (const { x, z } of own)
+      assert.ok(x > desk.minX && x < desk.maxX && z > desk.minZ && z < desk.maxZ, studio[index]!.name);
+    for (const other of [...things, ...all.slice(index + 1)]) assert.ok(fits(own, other, 0), studio[index]!.name);
+  }
+}
+
+test('all of the studio stands on the desk beside one, two and three devices, and after one is gone', () => {
+  const rack = rackAt(0, 0),
+    device = (at: number): Standing => ({ ...rackAt(18 + 18 * at, 0, `gear-${at}`), size: { width: 420, depth: 260 } });
+  for (const count of [1, 2, 3]) {
+    const standing = [rack, ...Array.from({ length: count }, (_, at) => device(at))],
+      studio = studioStanding(standing, []);
+    assert.equal(studio.length, 4, `${count} devices`);
+    assertOnDesk(standing, studio);
+    const kept = placesOf(givingWay(studio, standing)),
+      fewer = standing.slice(0, -1);
+    assertOnDesk(fewer, studioStanding(fewer, kept));
+  }
+});
+
+test('one at the end of the desk is brought in when the desk moves from under it, and that is written', () => {
+  const rack = rackAt(0, 0),
+    wide = [rack, rackAt(48, 0, 'other')],
+    kept: StudioThing[] = [{ kind: 'cactus', place: { x: 60, z: 4 } }],
+    there = studioStanding(wide, kept).find(item => item.studio === 'cactus')!;
+  assert.equal(there.moved, false);
+  const studio = studioStanding([rack], kept);
+  assertOnDesk([rack], studio);
+  const written = placesOf(givingWay(studio, [rack])).find(item => item.kind === 'cactus')!;
+  assert.notDeepEqual(written.place, kept[0]!.place);
+  assert.notEqual(
+    givingWay(studioStanding(wide, kept), [rack]).find(op => op.studio!.kind === 'cactus'),
+    undefined,
+  );
 });
