@@ -24,7 +24,7 @@ const thing = (id: string, x: number, width: number, depth: number) => ({
   id,
   name: id,
   place: { x, z: 0 },
-  footprint: { size: { width, depth }, beside: null },
+  footprint: { size: { width, depth }, beside: [] },
 });
 const things: ThingView[] = [
   { ...thing('rack', 0, 540, 300), kind: 'rack', project },
