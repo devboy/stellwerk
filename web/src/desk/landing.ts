@@ -2,7 +2,7 @@
 import type { TogetherStep } from '../client/desk/racks.ts';
 import type { Desk, DeskOp, Thing } from '../generated/contracts.ts';
 import { aThing } from '../model/desk/thingWords.ts';
-import { freePlace } from '../model/desk/freePlace.ts';
+import { nextPlace } from '../model/desk/nextPlace.ts';
 import type { Size } from '../model/desk/outline.ts';
 import { inSteps, obstaclesOf, type Standing } from './layout.ts';
 import { givingWay, type StudioStanding } from './studio.ts';
@@ -20,7 +20,7 @@ export type Asked = {
 
 /** The step that puts it there, or null without room. */
 export function landing(from: Asked, rack: string, name: string, size: Size, id: () => string): TogetherStep | null {
-  const place = freePlace(size, true, obstaclesOf(from.standing));
+  const place = nextPlace(size, true, obstaclesOf(from.standing));
   if (!place) return null;
   const things: readonly Thing[] = from.desk?.things ?? [],
     alone = things.some(thing => thing.rack === from.rack)

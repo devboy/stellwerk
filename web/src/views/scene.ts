@@ -41,6 +41,8 @@ export type CameraRequest = { serial: number } & (
     }
   | { to: 'modules'; instanceIds: readonly string[] }
   | { to: 'thing'; thing: string }
+  /** What has just arrived on the desk, together with what stands nearest to it. */
+  | { to: 'added'; thing: string }
   /** Close to these jacks, wherever on the desk they are; a device's back stands up to show the ones it has there. */
   | { to: 'jacks'; jacks: readonly Endpoint[] }
   /** Makes sure that this stretch of a row can be seen; does nothing if it can already. */
