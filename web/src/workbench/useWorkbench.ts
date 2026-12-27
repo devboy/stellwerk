@@ -46,7 +46,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const selected = useSelection(saved),
     { selection, part, select, box, menuField, editMenu } = selected;
   const [followed, setFollowed] = useState<string | null>(null);
-  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify }),
+  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify, dismiss }),
     { canChange, change, refuse, refuseLocked } = editing;
   const hand = useHand({
     project: saved,

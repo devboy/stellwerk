@@ -431,6 +431,9 @@ test('a deletion is undone and redone before anything older, also after a reload
   await third.racks.redo();
   assert.deepEqual(await gone(), ['b']);
   await third.racks.undo();
+  assert.deepEqual(await gone(), [], 'delete, undo, redo, undo: it goes and comes as often as asked');
+  await third.racks.redo();
+  await third.racks.undo();
   await third.racks.undo();
   assert.deepEqual([await gone(), third.name('rack')], [[], 'rack 0'], 'then the steps before it');
   await desks.setDeleted(['b'], true);

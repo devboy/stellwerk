@@ -12,6 +12,8 @@ export const rackOfVersion = (id: string): string | undefined => (id === RACK_ID
 
 const revised = ({ workspace, revision }: PlanningState): Revised => ({ workspace, etag: revision });
 
+/** All desks as they are kept, also those of racks that are not open. */
+export const keptDesks = async () => (await backend().loadDesks()).desks.map(({ desk }) => desk);
 export const loadWorkspace = async () => revised(await backend().loadPlanning());
 export const saveWorkspace = async (workspace: PlanningWorkspace, etag: string) =>
   revised(await backend().savePlanning({ workspace, revision: etag }));
