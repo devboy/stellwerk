@@ -16,7 +16,11 @@ function sync(
   thing?: { ids: readonly string[]; matrix: THREE.Matrix4; carried: boolean },
   /** Cables at modules that are on their way. */
   swinging: ReadonlySet<string> = new Set(),
+  /** What a cable is called in the scene just now, and what it is whatever it is called. */
+  called = (id: string) => id,
+  project = (id: string) => id,
 ) {
+  const named = connections.map(item => ({ ...item, id: called(item.id) }));
   const own = new Set(thing?.ids),
     identity = new THREE.Matrix4();
   const frame = { key: 'rack', matrix: thing?.matrix ?? identity, shape: '1' };
@@ -33,14 +37,15 @@ function sync(
     }),
   );
   layer.sync({
-    connections,
+    connections: named,
     frame: ({ from, to }) => (own.has(from.instanceId) && own.has(to.instanceId) ? frame : null),
+    identity: id => project(id.replace(/^(other|new)\//, '')),
     stretched: new Set(
       thing?.carried
-        ? connections.filter(({ from, to }) => own.has(from.instanceId) || own.has(to.instanceId)).map(({ id }) => id)
+        ? named.filter(({ from, to }) => own.has(from.instanceId) || own.has(to.instanceId)).map(({ id }) => id)
         : [],
     ),
-    seats: seatCables(connections, jacks),
+    seats: seatCables(named, jacks),
     obstacles,
     floors: [],
     inHand: null,
@@ -106,5 +111,41 @@ test('a cable that someone moved and put back while it waited is drawn again, al
   sync(layer, moved);
   layer.hang(Infinity);
   assert.ok([...layer.pickable()].some(({ id }) => id === 'a'));
+  layer.dispose();
+});
+
+test('another rack at hand hangs nothing anew, though every cable is called differently then', () => {
+  const layer = createCableLayer(),
+    ids = ['one', 'two'],
+    standing = { ids, matrix: new THREE.Matrix4(), carried: false };
+  const hungSoFar = () => layer.stats().hung;
+  sync(layer, places, standing);
+  layer.hang(Infinity);
+  const before = hungSoFar(),
+    lines = connections.map(({ id }) => layer.line(id));
+  // The cables of the rack that was at hand now carry its name, and the other way round.
+  sync(layer, places, standing, undefined, id => `other/${id}`);
+  layer.hang(Infinity);
+  assert.equal(hungSoFar(), before);
+  assert.deepEqual(
+    connections.map(({ id }) => layer.line(`other/${id}`)),
+    lines,
+  );
+  // A thing that is moved takes its own along; only the one that leaves it hangs anew.
+  const moved = { ids, matrix: new THREE.Matrix4().makeTranslation(120, 0, 0), carried: false };
+  sync(layer, places, moved, undefined, id => `other/${id}`);
+  layer.hang(Infinity);
+  assert.equal(hungSoFar(), before + 1);
+  // Another project: none of them is one that was there.
+  sync(
+    layer,
+    places,
+    moved,
+    undefined,
+    id => `new/${id}`,
+    id => `new/${id}`,
+  );
+  layer.hang(Infinity);
+  assert.equal(hungSoFar(), before + 1 + connections.length);
   layer.dispose();
 });

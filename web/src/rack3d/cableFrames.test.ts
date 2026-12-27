@@ -28,6 +28,7 @@ function studio() {
     layer.sync({
       connections: rack(name),
       frame: () => frame,
+      identity: id => id,
       stretched: new Set(),
       seats: seatCables(rack(name), jacks(name)),
       obstacles,

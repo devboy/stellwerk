@@ -439,3 +439,25 @@ test('a deletion is undone and redone before anything older, also after a reload
   await third.racks.undo();
   assert.deepEqual([await gone(), third.name('rack')], [['b'], 'rack 0'], 'anything done since comes first');
 });
+
+test('taking another rack of the desk to hand never leaves the desk, not even the first time after a load', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const before = open(desks, stored, kept);
+  await before.take('rack');
+  await before.racks.changeDesk([beside('b')], 'Put b on the desk');
+  const { racks, take } = open(desks, stored, kept);
+  await take('rack');
+  await settled();
+  const seen: number[] = [];
+  const unheard = racks.subscribe(() => seen.push(racks.desk()?.desk.things.length ?? 0));
+  await take('b');
+  await settled();
+  unheard();
+  assert.ok(seen.length > 0);
+  assert.deepEqual(
+    seen.filter(things => things !== 2),
+    [],
+  );
+});
