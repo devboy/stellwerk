@@ -141,7 +141,7 @@ test('without selected modules the line offers no more than before', () => {
 test('copying takes the selection wherever the pointer is, and without one what is under it', () => {
   const copied: unknown[] = [];
   const overD: Pointed = {
-    target: { on: 'module', instanceId: 'd' },
+    target: { on: 'panel', instanceId: 'd' },
     gripOn: id => (id === 'd' ? { x: 1, y: 2 } : null),
   };
   const known = {

@@ -26,9 +26,10 @@ test('provides dual C-012 channel order and edge-selection markings', () => {
     style.markings.filter(({ text }) => text === 'A' || text === 'B').map(({ text }) => text),
     ['A', 'B'],
   );
+  const { markings } = style;
   for (const channel of [0, 1]) {
     const offset = channel * 51.4;
-    const sequence = style.markings.filter(
+    const sequence = markings.filter(
       ({ text, yMm }) =>
         ['IN', 'TIME', 'UP  BOTH  DOWN', 'OUT'].includes(text) && yMm >= offset + 10 && yMm < offset + 61,
     );

@@ -73,9 +73,9 @@ test('the cables of the monitor go to the speakers with colour and note, and the
 
 test('a saved patch still opens afterwards and names the two cables that are with the speakers now', () => {
   const project = firstVersionRack(),
-    saved = capturePatch(project),
+    saved = capturePatch(project, null),
     rack = speakerStep(project, ['m'], onDesk, ids())!.rack(project);
-  const { project: opened, missing } = placePatch(rack, saved);
+  const { project: opened, missing } = placePatch(rack, saved, null);
   assert.deepEqual(
     missing.map(({ cable }) => cable.id),
     ['left', 'right'],

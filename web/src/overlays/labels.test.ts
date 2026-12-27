@@ -16,6 +16,7 @@ const rest: Parameters<typeof overlayContent>[0] = {
   modulesInHand: null,
   marks: [],
   reportCase: null,
+  part: null,
 };
 const knob: RackTarget = { on: 'control', instanceId: 'a', id: 'level' };
 const picked = { selectedInstanceId: 'a', selectedIds: new Set(['a']) };

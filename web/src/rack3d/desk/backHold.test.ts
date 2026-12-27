@@ -52,7 +52,7 @@ const device = (id: string, gear: Gear, x: number, z: number, turn = 0): ThingVi
   gear,
   values: {},
   place: { x, z, turn },
-  footprint: { width: gear.size.widthMm, depth: gear.size.depthMm },
+  footprint: { size: { width: gear.size.widthMm, depth: gear.size.depthMm }, beside: [] },
 });
 
 function world(things: readonly (ThingView & { kind: 'gear' })[], yaw = 0.12) {

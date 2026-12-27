@@ -35,6 +35,38 @@ const imports = readdirSync(root, { recursive: true, encoding: 'utf8' })
     })),
   );
 
+/** A file's folder as the layers know folders: the one in `src`, or the named one it is in. */
+const folderOf = (path: string) =>
+  LAYERS.flat().find(folder => within(path, [folder.split('/').join(sep)])) ??
+  (path.includes(sep) ? path.slice(0, path.indexOf(sep)) : '.');
+/** Who imports from whom, folder to folder: "from > to". */
+const edges = () =>
+  [
+    ...new Set(
+      imports
+        .filter(({ target }) => !target.startsWith('..'))
+        .map(({ file, target }) => [folderOf(file), folderOf(target)])
+        .filter(([from, to]) => from !== to)
+        .map(([from, to]) => `${from} > ${to}`.replaceAll(sep, '/')),
+    ),
+  ].sort();
+
+// A ratchet over what there is today: the list in layers.edges.txt only ever gets shorter.
+test('no folder imports from one it did not import from before', () => {
+  const recorded = readFileSync(join(root, 'layers.edges.txt'), 'utf8').split('\n').filter(Boolean);
+  const now = edges();
+  assert.deepEqual(
+    now.filter(edge => !recorded.includes(edge)),
+    [],
+    'a new dependency between folders: put the code where it needs no new one',
+  );
+  assert.deepEqual(
+    recorded.filter(edge => !now.includes(edge)),
+    [],
+    'a dependency is gone: delete its line from layers.edges.txt, so that it stays gone',
+  );
+});
+
 test('nothing imports from a layer above its own', () => {
   assert.ok(imports.length);
   // What is outside src, such as the data, is below everything.

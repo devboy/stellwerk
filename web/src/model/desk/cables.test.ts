@@ -4,7 +4,14 @@ import type { Gear, Port, Thing } from '../../generated/contracts.ts';
 import { cableWords, unpluggable } from '../cableWords.ts';
 import { cableHome, endName, portAt, type DeskParts } from './cables.ts';
 
-const port = (id: string, socket?: string): Port => ({ id, label: 'In A', xMm: 0, yMm: 0, direction: 'in', socket });
+const port = (id: string, socket?: Port['socket']): Port => ({
+  id,
+  label: 'In A',
+  xMm: 0,
+  yMm: 0,
+  direction: 'in',
+  socket,
+});
 const things: Thing[] = [
   { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } },
   { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 500, z: 0 } },

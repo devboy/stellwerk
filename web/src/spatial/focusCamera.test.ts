@@ -220,6 +220,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
     } as never,
     instruments: rack,
     views: views.camera,
+    anchors: () => new Map(),
     arrival: { running: () => false, end() {}, aim() {} } as never,
     props: () => props as never,
     loaded: () => true,

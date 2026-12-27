@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addExample, exampleItems } from './exampleList.ts';
 
-const example = { description: 'Two voices.', racks: 1, modules: 12, devices: 0 };
+const example = {
+  link: '',
+  description: 'Two voices.',
+  racks: 1,
+  modules: 12,
+  devices: 0,
+};
 
 test('an example says how much it holds, by its devices where it has a desk', () => {
   assert.deepEqual(

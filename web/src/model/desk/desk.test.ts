@@ -173,13 +173,14 @@ test('moving a thing over shifts the desk under it, beyond its room makes it wid
 test('lamp and plant leave a corner that is taken, and the desk if both are', () => {
   const desk = deskFor(case104, []),
     free = lampAndPlant(desk, [case104]);
-  assert.ok(free.lamp.onDesk && free.plant.onDesk && free.lamp.x < 0 && free.plant.x < 0);
+  assert.ok(free.lamp!.onDesk && free.plant!.onDesk && free.lamp!.x < 0 && free.plant!.x < 0);
   const left = rect(500, 300, desk.minX + 250, desk.minZ + 150),
     moved = lampAndPlant(desk, [case104, left]);
-  assert.ok(moved.lamp.onDesk && moved.plant.onDesk && moved.lamp.x > 0 && moved.plant.x > 0);
+  assert.ok(moved.lamp!.onDesk && moved.plant!.onDesk && moved.lamp!.x > 0 && moved.plant!.x > 0);
   const right = rect(500, 300, desk.maxX - 250, desk.minZ + 150),
     gone = lampAndPlant(desk, [case104, left, right]);
-  for (const place of [gone.lamp, gone.plant]) assert.ok(!place.onDesk && (place.x < desk.minX || place.x > desk.maxX));
+  for (const place of [gone.lamp!, gone.plant!])
+    assert.ok(!place.onDesk && (place.x < desk.minX || place.x > desk.maxX));
 });
 
 test('speakers stand by the size of the desk alone', () => {
@@ -198,13 +199,13 @@ test('the cactus and the headphones are on top of nothing, and leave the desk on
   const desk = deskFor(case104, []);
   const decor = lampAndPlant(desk, [case104]);
   const bare = smallThings(desk, [case104], decor);
-  assert.ok(bare.cactus.onDesk && bare.headphones.onDesk);
+  assert.ok(bare.cactus!.onDesk && bare.headphones!.onDesk);
   // Devices are put down right of the case; nothing of the decor is in their way there.
-  assert.ok(bare.headphones.x < case104.minX);
-  const device = rect(200, 120, bare.cactus.x, bare.cactus.z);
-  assert.notDeepEqual(smallThings(desk, [case104, device], decor).cactus, bare.cactus);
+  assert.ok(bare.headphones!.x < case104.minX);
+  const device = rect(200, 120, bare.cactus!.x, bare.cactus!.z);
+  assert.notDeepEqual(smallThings(desk, [case104, device], decor).cactus, bare.cactus!);
   const full = smallThings(desk, [desk], decor);
-  assert.ok(!full.cactus.onDesk && !full.headphones.onDesk);
+  assert.ok(!full.cactus!.onDesk && !full.headphones!.onDesk);
 });
 
 test('what of the studio was put somewhere stays there, what was taken off is gone, and the rest keep clear', () => {

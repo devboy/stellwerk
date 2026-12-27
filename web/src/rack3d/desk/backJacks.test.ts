@@ -28,7 +28,8 @@ test('a plug that is in shows in its jack, but not the one in the hand', () => {
       to: { thing: 'b', port: 'x' },
       color: '#ff0000',
       loose: { from: false, to: false },
-      plugs: null,
+      words: null,
+      hint: null,
     };
   const at = backJacks(face, width, 'a', [cable], null).find(({ port }) => port.id === first!.id)!;
   assert.deepEqual(at.plug, { cable: 'c', side: 'from', color: '#ff0000' });
