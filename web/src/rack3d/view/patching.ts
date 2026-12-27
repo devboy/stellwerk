@@ -188,7 +188,7 @@ export function createPatching({
     panelOfJack: (instanceId, portId) => jacks().get(endpointKey({ instanceId, portId }))?.panel,
     hang(atHome) {
       listed = null;
-      const { project, presentation, cableInHand, resizingCase, animations, desk } = props(),
+      const { project, opened, presentation, cableInHand, resizingCase, animations, desk } = props(),
         connections = desk ? deskConnections(project, desk) : project.patch.connections;
       anchors.clear();
       model.modules.collectAnchors(anchors);
@@ -234,6 +234,8 @@ export function createPatching({
         return frame;
       };
       cables.sync({
+        // A desk is told apart by its first rack, which stays the first whichever rack is at hand.
+        desk: desk?.things.find(thing => thing.kind === 'rack')?.rack ?? opened,
         connections,
         identity: desk ? cableIdentity(project, desk) : id => id,
         frame: ({ from, to }) => sharedFrame(frameAt(from), frameAt(to)),

@@ -14,11 +14,16 @@ const onTheWay = (from: Bounds, to: Bounds, way: number): Bounds => ({
   height: from.height + (to.height - from.height) * way,
 });
 
-/** Shows panels on their way when their places change, starting from where they are seen now. `follows` are at the pointer and never lag. */
-export function useGliding(places: Places, follows: ReadonlySet<string>, animated: boolean): Places {
+/**
+ * Shows panels on their way when their places change, starting from where they are seen now. `follows` are at the pointer
+ * and never lag. `opened` names what the panels' ids speak of: those of anything else are simply where they are.
+ */
+export function useGliding(places: Places, follows: ReadonlySet<string>, animated: boolean, opened: string): Places {
   const shown = useRef(places),
+    openedBefore = useRef(opened),
     [, draw] = useState(0);
-  if (!animated) shown.current = places;
+  if (!animated || openedBefore.current !== opened) shown.current = places;
+  openedBefore.current = opened;
   const target = useRef(places);
   if (target.current !== places) {
     target.current = places;
