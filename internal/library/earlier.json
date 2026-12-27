@@ -2389,6 +2389,9 @@
 		"794243b23cc5b026",
 		"a0c02ffb2f42d681"
 	],
+	"knobula/echo-cinematic": [
+		"7744883928f4f79a"
+	],
 	"knobula/poly-cinematic": [
 		"96c360fa5099f2ca",
 		"9bcb8dd941139448",
@@ -2594,6 +2597,9 @@
 	],
 	"malekko-heavy-industry/voltage-block": [
 		"916f70f3b7c94425"
+	],
+	"malstrom/wyvern": [
+		"4fea68d0c74220e7"
 	],
 	"manhattan-analog/cvp": [
 		"a18f8b313f100948"
@@ -3636,6 +3642,9 @@
 		"0389e264442deaac",
 		"8ff4cf5ab6f64427"
 	],
+	"steady-state-fate/triptych": [
+		"6ea982c3ca9cc463"
+	],
 	"steady-state-fate/ultra-random-analog": [
 		"52906a310016f590"
 	],
@@ -4006,6 +4015,9 @@
 	],
 	"wmd/chimera": [
 		"aef75e2cdc7f928c"
+	],
+	"wmd/clutch": [
+		"7a1904abdd592831"
 	],
 	"wmd/crater": [
 		"3754d6a4b6ec4a81"

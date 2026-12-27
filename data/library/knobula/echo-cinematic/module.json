@@ -1,0 +1,424 @@
+{
+  "id": "knobula/echo-cinematic",
+  "manufacturer": "Knobula",
+  "model": "Echo Cinematic",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "A stereo delay and reverb with a resonant equaliser that can sit in the feedback loop, on the echoes or across the whole signal. It suits dub-style echo throws, and it can record knob movements and play them back.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.knobula.com/_files/ugd/b7233e_87a75156fb0d4c08ac59f63aee2a0ec1.pdf",
+    "label": "Maker quick start guide: +12V=90mA, -12V=5mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "Input L",
+      "xMm": 8,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inR",
+      "label": "Input R",
+      "xMm": 8,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "playReset",
+      "label": "Play / Reset",
+      "xMm": 24.3,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 24.3,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 36.6,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 36.6,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "Output L",
+      "xMm": 52.5,
+      "yMm": 101.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "Output R",
+      "xMm": 52.5,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "dryEffect",
+      "label": "Dry • Effect",
+      "xMm": 9.2,
+      "yMm": 20,
+      "kind": "knob",
+      "diameterMm": 8,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#a9abad",
+      "bodyColor": "#96989a",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "delayTime",
+      "label": "Delay Time",
+      "xMm": 30.2,
+      "yMm": 18.5,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#b4b6b8",
+      "bodyColor": "#17171a",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "reverbMix",
+      "label": "Reverb Mix",
+      "xMm": 9.2,
+      "yMm": 38.5,
+      "kind": "knob",
+      "diameterMm": 8,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#a9abad",
+      "bodyColor": "#96989a",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "reverbSize",
+      "label": "Reverb Size",
+      "xMm": 51.2,
+      "yMm": 38.5,
+      "kind": "knob",
+      "diameterMm": 8,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#a9abad",
+      "bodyColor": "#96989a",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 30.3,
+      "yMm": 52.9,
+      "kind": "knob",
+      "diameterMm": 13,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#3a3b3e",
+      "bodyColor": "#17171a",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "lfoDepth",
+      "label": "LFO Depth",
+      "xMm": 9.2,
+      "yMm": 57.4,
+      "kind": "knob",
+      "diameterMm": 8,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#eeeeec",
+      "bodyColor": "#e2e2e0",
+      "markColor": "#333336"
+    },
+    {
+      "id": "lfoSpeed",
+      "label": "LFO Speed",
+      "xMm": 51.2,
+      "yMm": 57.4,
+      "kind": "knob",
+      "diameterMm": 8,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#eeeeec",
+      "bodyColor": "#e2e2e0",
+      "markColor": "#333336"
+    },
+    {
+      "id": "gain",
+      "label": "Cut • Boost Gain",
+      "xMm": 9.1,
+      "yMm": 73.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 51.3,
+      "yMm": 73.2,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#17171a",
+      "bodyColor": "#141416",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "eqFreq",
+      "label": "Eq Frequency",
+      "xMm": 30.2,
+      "yMm": 80.5,
+      "kind": "knob",
+      "diameterMm": 16.6,
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "default": 5,
+      "color": "#ebc3cd",
+      "bodyColor": "#17171a",
+      "markColor": "#55555a"
+    },
+    {
+      "id": "tapPlay",
+      "label": "Tap / Play",
+      "xMm": 30.2,
+      "yMm": 36.9,
+      "kind": "button",
+      "diameterMm": 9.4,
+      "physicalType": "pushbutton",
+      "color": "#f4f4f2",
+      "bezel": "#c9c9c7"
+    },
+    {
+      "id": "knobRecord",
+      "label": "Knob Record",
+      "xMm": 51.2,
+      "yMm": 21.1,
+      "kind": "switch",
+      "diameterMm": 7.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Record",
+        "Play",
+        "Loop"
+      ],
+      "default": "Loop"
+    },
+    {
+      "id": "patch",
+      "label": "Patch",
+      "xMm": 11.9,
+      "yMm": 87.9,
+      "kind": "switch",
+      "diameterMm": 7.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Fback",
+        "Delay",
+        "All"
+      ],
+      "default": "Fback"
+    },
+    {
+      "id": "eqType",
+      "label": "Type",
+      "xMm": 48.9,
+      "yMm": 87.9,
+      "kind": "switch",
+      "diameterMm": 7.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Shelf",
+        "Peak",
+        "Comb"
+      ],
+      "default": "Comb"
+    },
+    {
+      "id": "snapping",
+      "label": "Snapping",
+      "xMm": 43.7,
+      "yMm": 30.5,
+      "kind": "switch",
+      "diameterMm": 2.4,
+      "physicalType": "slide",
+      "travelMm": 5.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.4,
+      "color": "#1a1a1c",
+      "options": [
+        "free",
+        "snap"
+      ],
+      "default": "free"
+    },
+    {
+      "id": "leftDelay",
+      "label": "Left Delay",
+      "xMm": 18.5,
+      "yMm": 30.3,
+      "kind": "switch",
+      "diameterMm": 2.4,
+      "physicalType": "slide",
+      "travelMm": 5.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.4,
+      "color": "#1a1a1c",
+      "options": [
+        "lock",
+        "R"
+      ],
+      "default": "lock"
+    },
+    {
+      "id": "lfoSelect",
+      "label": "LFO",
+      "xMm": 21.1,
+      "yMm": 67.2,
+      "kind": "switch",
+      "diameterMm": 2.4,
+      "physicalType": "slide",
+      "travelMm": 5.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.4,
+      "color": "#1a1a1c",
+      "options": [
+        "Eq",
+        "Delay"
+      ],
+      "default": "Eq"
+    },
+    {
+      "id": "pan",
+      "label": "Pan",
+      "xMm": 39.4,
+      "yMm": 67.2,
+      "kind": "switch",
+      "diameterMm": 2.4,
+      "physicalType": "slide",
+      "travelMm": 5.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.4,
+      "color": "#1a1a1c",
+      "options": [
+        "ping-pong",
+        "straight"
+      ],
+      "default": "ping-pong"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.3
+    },
+    {
+      "x": 52.7,
+      "y": 3.3
+    },
+    {
+      "x": 7.5,
+      "y": 125.1
+    },
+    {
+      "x": 52.9,
+      "y": 125.1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.knobula.com/products/echo-cinematic",
+      "label": "Knobula product page: functions, front photo"
+    },
+    {
+      "url": "https://www.knobula.com/_files/ugd/b7233e_87a75156fb0d4c08ac59f63aee2a0ec1.pdf",
+      "label": "Maker quick start guide: panel art, jacks, controls, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
