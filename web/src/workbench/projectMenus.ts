@@ -22,7 +22,7 @@ export const visitMenu = (heading: string): MenuPlan => [[heading, ['visit.keep'
 export const STUDIO_MENU: MenuPlan = [
   ['Patch', ['planning.guide', 'signal.open', 'planning.patches', 'planning.print']],
   ['Show', ['share.photo', 'share.page']],
-  ['Racks', ['planning.racks', 'files.load', 'files.save']],
+  ['Racks', ['planning.new-desk', 'planning.racks', 'files.load', 'files.save']],
   ['', ['library', 'display', 'about']],
 ];
 

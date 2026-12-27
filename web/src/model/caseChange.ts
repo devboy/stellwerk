@@ -289,3 +289,9 @@ export function lockedOut(project: Project, next: Case): string[] {
     return instance?.locked ? [definitionOf(id)?.model ?? id] : [];
   });
 }
+
+/** What a new rack in this case is called until somebody names it: kind, height and width. */
+export function caseName(value: Case): string {
+  const entry = entryOf(value);
+  return entry ? `${entry.name} ${heightWords(value)} ${sizeOf(value)!.hp} HP` : value.name;
+}

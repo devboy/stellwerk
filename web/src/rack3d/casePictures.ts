@@ -58,7 +58,7 @@ function tone(material: THREE.Material, light: number): [number, number, number]
 }
 
 /** One drawing per case, in their order. */
-export function drawCases(cases: readonly Case[], width = 384, height = 240): Drawing[] {
+export function drawCases(cases: readonly Case[], width = 384, height = 192): Drawing[] {
   const kit = createCaseKit(),
     built = cases.map(value => buildCabinet({ case: value }, kit));
   // What each takes of the picture plane, in millimetres.

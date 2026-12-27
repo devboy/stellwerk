@@ -1,5 +1,5 @@
 import { messageOf } from '../../loading/parts.ts';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
 import { freeAmong, versions } from '../model/workspace';
@@ -8,6 +8,7 @@ import { asUtf8Sheet } from '../../files/sheetText';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
 import { useScenery } from '../ui/useScenery';
+import { startRack } from '../ui/startRack';
 import { ImportRackSheet, type Choices } from './ImportRackSheet';
 
 export const RACK_IMPORT = 'planning.import';
@@ -83,6 +84,8 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     setPreview(null);
     openSheet(RACK_IMPORT);
   };
+  const latest = useRef(planner);
+  latest.current = planner;
   if (!planner) return { actions: [], sheet: null, start, choose };
 
   // While the rack to come is shown, the bar names that one and not the open one.
@@ -105,7 +108,12 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
         onLook={(inCase, choices) => setWanted({ inCase, choices })}
         onName={setTyped}
         onStart={async ({ name, inCase, choices }) => {
-          if (await planner.importRack(name, inCase, chosen!.text, choices)) openSheet(null);
+          const done = await startRack(
+            workbench,
+            () => latest.current!,
+            () => planner.importRack(name, inCase, chosen!.text, choices),
+          );
+          if (done) openSheet(null);
         }}
         onClose={() => openSheet(null)}
       />

@@ -49,9 +49,9 @@ export type Planner = {
   /** Opens a copy of this as a new variation, and gives back its id. */
   duplicate(id: string): Promise<string | null>;
   /** Starts an empty rack in this case, with the module library of the open one. */
-  newRack(name: string, inCase: Case): Promise<boolean>;
+  newRack(name: string, inCase: Case): Promise<string | null>;
   /** Starts a rack with the modules of a ModularGrid file in this case. */
-  importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<boolean>;
+  importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<string | null>;
   /** Adds the rack of a project file and opens it, and gives it back as listed. */
   addFile(file: File): Promise<RackVersion | null>;
   /** Saves a desk with its racks as a file for somebody else. */
