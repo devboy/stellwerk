@@ -35,6 +35,8 @@ export type Surroundings = {
   follow(): void;
   /** Takes the jacks of faded speakers out of the picture with them. */
   hideSpeakers(gone: readonly boolean[]): void;
+  /** Names what stands around: the desk, what is on it and what of the studio, but not where the things stand. */
+  readonly arranged: string;
   /** What cables must not go through: the things, the desk and the cable holder. */
   readonly obstacles: readonly Obstacle[];
   /** What cables hang over while nothing moves: all obstacles and the knobs. */
@@ -82,7 +84,8 @@ export function createSurroundings({
     key = '',
     origin: Point = { x: 0, z: 0 },
     lit: Lit,
-    obstacles: Obstacle[] = [];
+    obstacles: Obstacle[] = [],
+    arranged = '';
   let resting: { key: string; solids: Obstacle[] } = { key: '', solids: [] };
 
   /** The world is the frame of the first thing; all are turned about their middle and put where their place says. */
@@ -133,6 +136,7 @@ export function createSurroundings({
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);
+        arranged = JSON.stringify([next.desk.topY, shown?.studio, all.map(({ unit }) => unit.key)]);
         obstacles = [
           ...all.flatMap(({ unit }) => unit.solids()),
           tabletop(next.desk, next.desk.topY),
@@ -186,6 +190,9 @@ export function createSurroundings({
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {
       return obstacles;
+    },
+    get arranged() {
+      return arranged;
     },
     restingObstacles() {
       const panels = things.standing().flatMap(({ unit }) => [...unit.panels.values()]);

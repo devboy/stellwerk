@@ -11,7 +11,7 @@ export type CableFrame = {
   key: string;
   /** Where the thing is now. */
   matrix: THREE.Matrix4;
-  /** What of the thing cables rest on, as seen from itself. Its cables hang anew once this is another. */
+  /** What its cables rest on: the thing as seen from itself, and what surrounds it. They hang anew once this is another. */
   shape: string;
 };
 
@@ -26,12 +26,16 @@ export type FramedThing = {
 const SAME_MM = 0.05;
 
 export type CableFrames = {
-  /** The frame of this thing. While `settled` says no, things are on their way and its shape is the last one known. */
-  of(thing: FramedThing, settled: boolean): CableFrame;
+  /**
+   * The frame of this thing among what `arranged` names, which says nothing about where things stand: moving one changes
+   * neither. While `settled` says no, things are on their way and its shape is the last one known.
+   */
+  of(thing: FramedThing, settled: boolean, arranged: string): CableFrame;
 };
 
 export function createCableFrames(): CableFrames {
   const known = new WeakMap<THREE.Object3D, { key: string; panels: number[]; version: number }>();
+  const around = new WeakMap<THREE.Object3D, string>();
   const panelsWithin = ({ object, panels }: FramedThing) => {
     const inverse = object.matrixWorld.clone().invert(),
       local = new THREE.Matrix4();
@@ -40,8 +44,9 @@ export function createCableFrames(): CableFrames {
     ]);
   };
   return {
-    of(thing, settled) {
+    of(thing, settled, arranged) {
       const { object, key } = thing;
+      if (settled || !around.has(object)) around.set(object, arranged);
       let seen = known.get(object);
       if (!seen || settled) {
         const panels = panelsWithin(thing);
@@ -51,7 +56,7 @@ export function createCableFrames(): CableFrames {
           panels.every((value, index) => Math.abs(value - seen!.panels[index]!) < SAME_MM);
         if (!same) known.set(object, (seen = { key, panels, version: (seen?.version ?? 0) + 1 }));
       }
-      return { key: object.uuid, matrix: object.matrixWorld, shape: `${seen!.version}` };
+      return { key: object.uuid, matrix: object.matrixWorld, shape: `${seen!.version} ${around.get(object)}` };
     },
   };
 }
