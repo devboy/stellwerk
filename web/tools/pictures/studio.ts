@@ -2,6 +2,7 @@
 import type { Browser, Page } from 'playwright-core';
 
 export type Desk = 'first' | 'vile';
+const LOOK_MS = 900;
 
 const REPORT = () => (window as unknown as { __stellwerkTest?: { studio(): Report } }).__stellwerkTest?.studio();
 type Report = { atRest: boolean; backsStill: boolean; view: '2D' | '3D'; hung(): number };
@@ -31,13 +32,17 @@ export async function openStudio(
   await page.locator('.rack3d-layer[data-ready]').waitFor({ state: 'attached', timeout: 180_000 });
   const studio = { page, faults, press, still, close: () => context.close() };
 
-  /** The picture once nothing is being loaded or moved and two looks at it, a moment apart, are the same. */
+  /**
+   * The picture once nothing is being loaded or moved and three looks at it, a moment apart, are the same: sharper
+   * faces arrive after the picture has first come to rest.
+   */
   async function still(): Promise<Buffer> {
     const end = Date.now() + 120_000;
     let before: Buffer | null = null,
+      same = 0,
       cables = -1;
     for (;;) {
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(LOOK_MS);
       const state = await page.evaluate(report => {
         const now = new Function(`return (${report})()`)() as Report | undefined;
         return now && { rest: now.atRest && now.backsStill, cables: now.hung() };
@@ -45,7 +50,8 @@ export async function openStudio(
       const settled = state?.rest && !pending.size && state.cables === cables;
       cables = state?.cables ?? -1;
       const now = settled ? await page.screenshot({ animations: 'disabled', caret: 'hide' }) : null;
-      if (now && before?.equals(now)) return now;
+      same = now && before?.equals(now) ? same + 1 : 0;
+      if (now && same === 2) return now;
       before = now;
       if (Date.now() > end) throw new Error('the picture does not hold still');
     }

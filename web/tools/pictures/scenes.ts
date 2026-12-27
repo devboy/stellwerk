@@ -50,6 +50,14 @@ export const SCENES: readonly Scene[] = [
   { name: 'guide', desk: 'first', go: keys('t') },
   { name: 'patch', desk: 'first', go: keys('p') },
   { name: 'space-power', desk: 'first', go: keys('w') },
-  { name: 'add-module', desk: 'first', go: keys('a') },
+  // One module found: with many in the row, which of them ends up drawn sharply differs from visit to visit.
+  {
+    name: 'add-module',
+    desk: 'first',
+    go: async studio => {
+      await studio.press('a');
+      await studio.page.keyboard.type('maths');
+    },
+  },
   { name: 'racks', desk: 'vile', go: keys('b') },
 ];
