@@ -5,7 +5,7 @@
  */
 import type { DeskOp, DeskTag, Project } from '../../generated/contracts.ts';
 import { describeChange } from '../changeSummary.ts';
-import { amongTags, findTag, newTagId, sameName, type Tag } from '../tags.ts';
+import { amongTags, bringTags, findTag, newTagId, type Tag } from '../tags.ts';
 
 /** What of a desk says how its cables are tagged. */
 export type TaggedDesk = {
@@ -78,11 +78,7 @@ export function tagStep(
       rackHasIt = !!own || here.length > 0 || !(there.length || theirs.length);
     if (rackHasIt) inRack.push(own ? halfOf(own, was!, tag, here) : { ...tag, connectionIds: here });
     if (there.length || !rackHasIt)
-      onDesk.push(
-        theirs[0]
-          ? halfOf(theirs[0], was!, tag, there)
-          : { ...tag, id: rackHasIt ? newId() : tag.id, connectionIds: there },
-      );
+      onDesk.push(theirs[0] ? halfOf(theirs[0], was!, tag, there) : { ...tag, id: newId(), connectionIds: there });
   }
   const stays = new Set(onDesk.map(({ id }) => id)),
     { paths } = rack.patch;
@@ -99,22 +95,9 @@ export function tagStep(
   };
 }
 
-/** What puts tags from elsewhere on cables of the desk: `connectionIds` are the cables each comes onto. */
-export function bringTagsToDesk(desk: TaggedDesk, tags: readonly Tag[], newId = newTagId): DeskOp[] {
-  const own = tagsOfDesk(desk);
-  return amongTags([], tags)
-    .filter(({ connectionIds }) => connectionIds.length)
-    .map(tag => {
-      const known = own.find(({ label }) => sameName(label, tag.label));
-      return {
-        tag: {
-          tag: known
-            ? { ...known, connectionIds: [...known.connectionIds, ...tag.connectionIds] }
-            : { ...tag, id: newId() },
-        },
-      };
-    });
-}
+/** What puts tags that come along with cables of the desk on them, as `bringTags` does. `desk` has the cables already. */
+export const bringTagsToDesk = (rack: Project, desk: TaggedDesk, tags: readonly Tag[], newId = newTagId): DeskOp[] =>
+  tagStep(rack, desk, all => bringTags(all, tags), newId).ops;
 
 /** The desk without these cables and the tags that no other carries, and what makes it so. */
 export function withoutCables(desk: TaggedDesk, ids: ReadonlySet<string>): { desk: TaggedDesk; ops: DeskOp[] } {

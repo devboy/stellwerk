@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { DeskOp, DeskTag, Project } from '../../generated/contracts.ts';
+import type { DeskOp, Project } from '../../generated/contracts.ts';
 import { assignTag, cablesWithAll, changeTag, findTag, joinTags, namesOnCable, removeTag, tagCables } from '../tags.ts';
 import { cable, patched } from '../testProject.ts';
+import { deskAfter as after } from './testDesk.ts';
 import { bringTagsToDesk, taggedTogether, tagsOfDesk, tagStep, withoutCables, type TaggedDesk } from './cableTags.ts';
 
 // The rack has one tag, "Audio" on cable 1, and the desk two cables.
@@ -13,25 +14,6 @@ const ids = () => {
   return () => `new-${++made}`;
 };
 
-/** The desk after these operations, as the core makes them. */
-function after(desk: TaggedDesk, ops: readonly DeskOp[]): TaggedDesk {
-  let cables = desk.cables.map(({ id, tags = [] }) => ({ id, tags: [...tags] })),
-    tags: DeskTag[] = [...(desk.tags ?? [])];
-  for (const { tag: put, dropTag, disconnect } of ops) {
-    if (disconnect) cables = cables.filter(({ id }) => id !== disconnect.cable);
-    const id = put?.tag.id ?? dropTag?.tag;
-    if (id === undefined) continue;
-    for (const item of cables) {
-      item.tags = item.tags.filter(tag => tag !== id);
-      if (put?.tag.connectionIds.includes(item.id)) item.tags.push(id);
-    }
-    const { connectionIds: _, ...said } = put?.tag ?? { connectionIds: [], id, label: '', annotation: '', color: '' };
-    const at = tags.findIndex(tag => tag.id === id);
-    if (dropTag) tags = tags.filter(tag => tag.id !== id);
-    else tags = at < 0 ? [...tags, said] : tags.with(at, said);
-  }
-  return { cables, tags };
-}
 type Both = { rack: Project; desk: TaggedDesk };
 /** One change of tags on both, as the app makes it. */
 function change({ rack, desk }: Both, edit: (tagged: Project) => Project): Both & { ops: DeskOp[]; title: string } {
@@ -141,11 +123,16 @@ test('a tag stays when its last cable loses it, once', () => {
 
 test('tags that come with a cable join those of the desk by name', () => {
   const desk: TaggedDesk = {
-      cables: [{ id: 'x', tags: ['t'] }],
+      cables: [{ id: 'x', tags: ['t'] }, { id: 'y' }, { id: 'z' }],
       tags: [{ id: 't', label: 'Audio', annotation: '', color: '#000000' }],
     },
     tag = (label: string, on: string) => ({ id: 'r', label, annotation: '', color: '#ffffff', connectionIds: [on] });
-  const ops = bringTagsToDesk(desk, [tag('audio', 'y'), tag('Gate', 'y'), tag('gate', 'z')], ids());
+  const ops = bringTagsToDesk(
+    removeTag(rack, 'audio'),
+    desk,
+    [tag('audio', 'y'), tag('Gate', 'y'), tag('gate', 'z')],
+    ids(),
+  );
   assert.deepEqual(
     ops.map(op => op.tag!.tag),
     [

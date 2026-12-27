@@ -195,6 +195,6 @@ test('the chosen cable of the desk is tagged, noted and copied by the same actio
   );
   const can = (id: string) => actions.filter(action => action.id === id && action.when!());
   for (const id of ['cable.tag', 'cable.note', 'cable.tag.low', 'copy']) can(id)[0]!.run();
-  assert.deepEqual(done, ['tags', 'note', [['desk'], ['Low']], { color: '#123456', tagIds: ['mix'] }]);
+  assert.deepEqual(done, ['tags', 'note', [['desk'], ['Low']], { color: '#123456', tags: [tagged.patch.paths[0]] }]);
   assert.deepEqual([can('cable.tag.mix'), can('cable.remove')], [[], []], 'it has that one, and goes by the desk');
 });

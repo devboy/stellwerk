@@ -13,7 +13,7 @@ import {
 import { cablesAt, type Around } from '../../model/desk/around.ts';
 import { endName, portAt, sameEnd } from '../../model/desk/cables.ts';
 import { bringTagsToDesk, withoutCables } from '../../model/desk/cableTags.ts';
-import { sameName, type Tag } from '../../model/tags.ts';
+import { onCable, sameName, type Tag } from '../../model/tags.ts';
 import { createPlaces } from './places.ts';
 
 const wornBy = ({ tags = [] }: DeskCable, all: readonly DeskTag[]) => all.filter(({ id }) => tags.includes(id));
@@ -142,13 +142,21 @@ export function placeAway(
   }
   const taken = new Set(others.map(({ id }) => id)),
     cleared = withoutCables(around ?? { cables: [] }, new Set([...unwanted].map(({ id }) => id))),
-    plugged: DeskOp[] = [],
+    plugged: DeskCable[] = [],
     brought: Tag[] = [];
   for (const { cable, tags } of wanted) {
     const id = taken.has(cable.id) ? crypto.randomUUID() : cable.id;
     taken.add(id);
-    plugged.push({ connect: { cable: { ...cable, id } } });
-    brought.push(...tags.map(tag => ({ ...tag, connectionIds: [id] })));
+    plugged.push({ ...cable, id });
+    brought.push(...onCable(tags, id));
   }
-  return { ops: [...cleared.ops, ...plugged, ...bringTagsToDesk(cleared.desk, brought)], missing };
+  const desk = { ...cleared.desk, cables: [...cleared.desk.cables, ...plugged] };
+  return {
+    ops: [
+      ...cleared.ops,
+      ...plugged.map((cable): DeskOp => ({ connect: { cable } })),
+      ...bringTagsToDesk(project, desk, brought),
+    ],
+    missing,
+  };
 }

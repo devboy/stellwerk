@@ -43,7 +43,14 @@ export function amongTags(tags: readonly Tag[], others: readonly Tag[]): Tag[] {
   );
 }
 
-/** Tags from elsewhere come onto the cables their `connectionIds` name. */
+/** These tags as one cable brings them along to wherever it is plugged in. */
+export const onCable = (tags: readonly Omit<Tag, 'connectionIds'>[], cableId: string): Tag[] =>
+  tags.map(tag => ({ ...tag, connectionIds: [cableId] }));
+
+/**
+ * Tags that come along with cables, on those their `connectionIds` name. One that is not known here is made. Every way a
+ * cable is copied or moved goes through this; for a cable of the desk within `tagStep`, which says where the tag is kept.
+ */
 export const bringTags = (project: Project, tags: readonly Tag[]): Project =>
   tags.length ? withTags(project, amongTags(project.patch.paths, tags)) : project;
 
