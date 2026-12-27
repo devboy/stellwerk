@@ -56,8 +56,10 @@ jobs:
       - uses: ./.github/actions/toolchain
       - uses: ./.github/actions/make-with-faces
         with:
-          target: build
+          # The desk scenario asks the app about jacks and cables, which only such a build answers. It is not published.
+          target: build VITE_TEST_HOOKS=1
       - run: xvfb-run -a make smoke-server
+      - run: xvfb-run -a make smoke-desk
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
