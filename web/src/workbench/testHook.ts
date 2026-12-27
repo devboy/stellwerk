@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { CableSide } from '../model/cableInHand';
 import type { SceneProps } from '../views/scene';
+import type { FilmCamera } from '../rack3d/view/filmCamera';
 import type { Action, Workbench } from './api';
 
 export type WorkbenchReport = {
@@ -35,7 +36,11 @@ export type WorkbenchReport = {
 
 declare global {
   interface Window {
-    __stellwerkTest?: { studio(): WorkbenchReport };
+    __stellwerkTest?: {
+      studio(): WorkbenchReport;
+      /** For a script that films the app; null outside 3D. */
+      camera(): FilmCamera | null;
+    };
   }
 }
 
@@ -46,7 +51,7 @@ const centre = (element: Element | null | undefined) => {
     : null;
 };
 
-/** Lets browser tests see what the studio is doing, in a build made with VITE_TEST_HOOKS. It only reads. */
+/** Lets browser tests see what the studio is doing, in a build made with VITE_TEST_HOOKS. It only reads, but for the camera it lends to a film. */
 export function useTestHook(
   workbench: Workbench,
   scene: Pick<SceneProps, 'menuCableId'>,
@@ -136,7 +141,7 @@ export function useTestHook(
         },
       };
     };
-    window.__stellwerkTest = { studio };
+    window.__stellwerkTest = { studio, camera: () => latest.current.workbench.scene3D()?.filmCamera ?? null };
     return () => {
       delete window.__stellwerkTest;
     };
