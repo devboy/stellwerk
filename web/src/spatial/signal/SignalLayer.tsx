@@ -55,7 +55,8 @@ function standApart(
     const place = places[index],
       width = (element.firstElementChild as HTMLElement).offsetWidth;
     element.style.visibility = place ? 'visible' : 'hidden';
-    if (place) element.style.transform = `translate(${Math.round(place.left + width / 2)}px, ${Math.round(place.top)}px)`;
+    if (place)
+      element.style.transform = `translate(${Math.round(place.left + width / 2)}px, ${Math.round(place.top)}px)`;
   });
 }
 
