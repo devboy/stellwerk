@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Project } from '../generated/contracts.ts';
-import { allCablesWords, countCables, shownCablesWords } from './cableCount.ts';
+import desked from '../../../data/examples/vile-tensor/desk.json' with { type: 'json' };
+import begun from '../../../data/examples/vile-tensor/rack.json' with { type: 'json' };
+import type { DeskCable, Project } from '../generated/contracts.ts';
+import { allCablesWords, countCables, countEverywhere, shownCablesWords, TO_THE_DESK } from './cableCount.ts';
+import { cablesAt } from './desk/around.ts';
+import { deskConnections } from './desk/wiring.ts';
 
 const cables = (...ids: string[]) => ids.map(id => ({ id }));
 const rack = { patch: { connections: cables('a', 'b', 'c'), paths: [] } } as unknown as Project;
@@ -21,4 +25,21 @@ test('what is shown is counted against the same cables', () => {
   // A kind of signal reaches onto the desk, and into other racks, which are not counted here.
   assert.equal(words(['a', 'x', 'elsewhere']), '1 of 3 rack cables · 1 of 2 on the desk');
   assert.equal(words([]), 'No cables');
+});
+
+test('the patch panel, the patch guide and the saved patches agree on the project a visitor begins with', () => {
+  const project = begun as unknown as Project,
+    between = desked.cables as unknown as DeskCable[];
+  const panel = countCables(project, between);
+  const steps = deskConnections(project, {
+    atHand: 'rack',
+    things: [],
+    cables: between.map(cable => ({ ...cable, loose: { from: false, to: false } })),
+  });
+  const guide = countEverywhere(project, between, new Set(steps.map(({ id }) => id)));
+  const saved = countCables(project, cablesAt({ thing: 'rack', cables: between } as never));
+  assert.equal(allCablesWords(panel), '129 in the rack · 7 on the desk');
+  assert.equal(allCablesWords(guide), allCablesWords(panel));
+  // Only the desk's cables with an end in the rack are kept with its patches.
+  assert.equal(allCablesWords(saved, TO_THE_DESK), '129 in the rack · 3 to the desk');
 });

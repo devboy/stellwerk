@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { IconButton, Swatch } from '../../design';
 import type { Action, Workbench } from '../../workbench/api';
-import { cableCount, placePatch } from '../model/savedPatch';
+import { countCables } from '../../model/cableCount';
+import { cablesAt } from '../../model/desk/around';
+import { placePatch } from '../model/savedPatch';
 import { deletedOnes } from '../model/workspace';
 import type { Leftovers, Planner } from '../usePlanner';
 import { PatchesSheet } from './PatchesSheet';
@@ -84,7 +86,8 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     { openSheet } = workbench,
     deleted = deletedOnes(planner.workspace).patches;
   const chosen = patches.find(({ id }) => id === here) ?? openPatch ?? patches[0],
-    cables = cableCount(project, around);
+    count = countCables(project, cablesAt(around)),
+    cables = count.rack + count.desk;
   const show = (next: Asking) => {
     if (!isOpen) {
       setHere(null);
