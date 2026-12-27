@@ -1,3 +1,4 @@
+import { programsReady } from './programsReady.ts';
 import * as THREE from 'three';
 import type { Pieces } from './backgroundWork.ts';
 import { DRAWN_TOGETHER } from './cableBody.ts';
@@ -71,7 +72,7 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
         // Shaders differ by what they draw into, so the target has to be in place.
         const known = renderer.info.programs?.length;
         renderer.setRenderTarget(target);
-        compiled.push(renderer.compileAsync(mesh, camera, scene));
+        compiled.push(programsReady(renderer, mesh, camera, scene));
         renderer.setRenderTarget(null);
         yield renderer.info.programs?.length === known ? undefined : shaderBuilt(gl);
       }

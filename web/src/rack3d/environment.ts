@@ -1,3 +1,4 @@
+import { programsReady } from './programsReady.ts';
 import * as THREE from 'three';
 import { gpuCaughtUp } from './gpuFence.ts';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -74,7 +75,7 @@ export function createEnvironmentMaps(renderer: THREE.WebGLRenderer): Environmen
         toneMapping = renderer.toneMapping;
       renderer.toneMapping = THREE.NoToneMapping;
       renderer.setRenderTarget(probe);
-      const compiled = renderer.compileAsync(scene, new THREE.PerspectiveCamera());
+      const compiled = programsReady(renderer, scene, new THREE.PerspectiveCamera());
       renderer.setRenderTarget(null);
       renderer.toneMapping = toneMapping;
       // Where the driver compiles side by side, a program can report itself ready before the card has all of it.
