@@ -4,100 +4,101 @@
   "modules": [],
   "instances": [
     {
-      "id": "sm-1",
+      "id": "synths-sm-1",
       "definitionId": "cwejman/sm-1",
       "variant": "battleship-grey",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "cizzle",
+      "id": "synths-cizzle",
       "definitionId": "alm-busy-circuits/cizzle",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "plasma-voice",
+      "id": "synths-plasma-voice",
       "definitionId": "gamechanger-audio/plasma-voice",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "ripples",
+      "id": "synths-ripples",
       "definitionId": "mutable-instruments/ripples",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "ujove",
+      "id": "synths-ujove",
       "definitionId": "plum-audio/ujove",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "3x-mia",
+      "id": "synths-3x-mia",
       "definitionId": "happy-nerding/3x-mia",
+      "variant": "silver",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-148v-1",
+      "id": "synths-a-148v-1",
       "definitionId": "doepfer/a-148v",
       "variant": "vintage",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-148v-2",
+      "id": "synths-a-148v-2",
       "definitionId": "doepfer/a-148v",
       "variant": "vintage",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-171-4",
+      "id": "synths-a-171-4",
       "definitionId": "doepfer/a-171-4",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "qpm-1",
+      "id": "synths-qpm-1",
       "definitionId": "rides-in-the-storm/qpm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "warp",
-      "definitionId": "neuzeit-instruments/warp",
-      "status": "owned",
-      "values": {}
-    },
-    {
-      "id": "4tten-1",
+      "id": "synths-4tten-1",
       "definitionId": "wmd/4tten",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "belgrad",
-      "definitionId": "xaoc-devices/belgrad",
-      "status": "owned",
-      "values": {}
-    },
-    {
-      "id": "dual-dagger",
+      "id": "synths-dual-dagger",
       "definitionId": "shakmat/dual-dagger",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "perkons-voice",
+      "id": "synths-warp",
+      "definitionId": "neuzeit-instruments/warp",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "synths-belgrad",
+      "definitionId": "xaoc-devices/belgrad",
+      "status": "owned",
+      "values": {}
+    },
+    {
+      "id": "synths-perkons-voice",
       "definitionId": "erica-synths/perkons-voice",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "dual-xfade-1",
+      "id": "synths-dual-xfade-1",
       "definitionId": "happy-nerding/dual-xfade",
       "variant": "black",
       "status": "owned",
@@ -107,39 +108,48 @@
       }
     },
     {
-      "id": "zlin",
+      "id": "synths-zlin",
       "definitionId": "xaoc-devices/zlin",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "dual-xfade-2",
+      "id": "synths-dual-xfade-2",
       "definitionId": "happy-nerding/dual-xfade",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "dual-xfade-3",
+      "id": "synths-dual-xfade-3",
       "definitionId": "happy-nerding/dual-xfade",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "disting-ex-1",
+      "id": "synths-disting-ex-1",
       "definitionId": "expert-sleepers/disting-ex",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "disting-ex-2",
+      "id": "synths-disting-ex-2",
       "definitionId": "expert-sleepers/disting-ex",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "lapsus-os",
+      "id": "synths-quad-vca",
+      "definitionId": "intellijel/quad-vca",
+      "status": "owned",
+      "values": {
+        "vca1Boost": "off",
+        "vca1Level": 0
+      }
+    },
+    {
+      "id": "synths-lapsus-os",
       "definitionId": "noise-engineering/lapsus-os",
       "variant": "black",
       "status": "owned",
@@ -151,208 +161,201 @@
       }
     },
     {
-      "id": "quadrax",
+      "id": "synths-quadrax",
       "definitionId": "intellijel/quadrax",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "4tten-2",
+      "id": "synths-4tten-2",
       "definitionId": "wmd/4tten",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-182-2-1",
+      "id": "synths-a-182-2-1",
       "definitionId": "doepfer/a-182-2",
       "variant": "slim-line",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "morphader",
+      "id": "synths-morphader",
       "definitionId": "befaco/morphader",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "vnicursal-vca",
+      "id": "synths-vnicursal-vca",
       "definitionId": "zlob/vnicursal-vca",
       "variant": "classic",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "random8",
+      "id": "synths-random8",
       "definitionId": "mylar-melodies/random8",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "the-godfather",
+      "id": "synths-the-godfather",
       "definitionId": "enjoy-electronics/the-godfather",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "geminis-path",
+      "id": "synths-geminis-path",
       "definitionId": "shakmat/geminis-path",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mix-1",
+      "id": "synths-mix-1",
       "definitionId": "2hp/mix",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mix-2",
+      "id": "synths-mix-2",
       "definitionId": "2hp/mix",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mix-3",
+      "id": "synths-mix-3",
       "definitionId": "2hp/mix",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "mix-4",
+      "id": "synths-mix-4",
       "definitionId": "2hp/mix",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-182-2-2",
+      "id": "synths-a-182-2-2",
       "definitionId": "doepfer/a-182-2",
       "variant": "slim-line",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "qpm-2",
+      "id": "synths-qpm-2",
       "definitionId": "rides-in-the-storm/qpm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "addac507-random-bezier-waves",
+      "id": "synths-addac507-random-bezier-waves",
       "definitionId": "addac-system/addac507-random-bezier-waves",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "pamelas-new-workout",
+      "id": "synths-pamelas-new-workout",
       "definitionId": "alm-busy-circuits/pamelas-new-workout",
+      "variant": "silver",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "system-100-173",
+      "id": "synths-system-100-173",
       "definitionId": "behringer/system-100-173",
       "status": "owned",
       "values": {},
       "rotationDeg": 180
     },
     {
-      "id": "qam",
+      "id": "synths-qam",
       "definitionId": "rides-in-the-storm/qam",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "ballista-blast",
+      "id": "synths-ballista-blast",
       "definitionId": "shakmat/ballista-blast",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "100-grit",
+      "id": "synths-100-grit",
       "definitionId": "schlappi-engineering/100-grit",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "quadrantid-swarm",
+      "id": "synths-quadrantid-swarm",
       "definitionId": "eowave/quadrantid-swarm",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "nerdseq-trs-a-midi-expander",
+      "id": "synths-nerdseq-trs-a-midi-expander",
       "definitionId": "xor-electronics/nerdseq-trs-a-midi-expander",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "steppy",
+      "id": "synths-steppy",
       "definitionId": "intellijel/steppy",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "nerdseq",
+      "id": "synths-nerdseq",
       "definitionId": "xor-electronics/nerdseq",
+      "variant": "grey-black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "a-182-4-1",
+      "id": "synths-a-182-4-1",
       "definitionId": "doepfer/a-182-4",
       "status": "owned",
       "values": {},
       "rotationDeg": 180
     },
     {
-      "id": "a-182-4-2",
+      "id": "synths-a-182-4-2",
       "definitionId": "doepfer/a-182-4",
       "status": "owned",
       "values": {},
       "rotationDeg": 180
     },
     {
-      "id": "a-182-4-3",
+      "id": "synths-a-182-4-3",
       "definitionId": "doepfer/a-182-4",
       "status": "owned",
       "values": {},
       "rotationDeg": 180
     },
     {
-      "id": "a-182-4-4",
+      "id": "synths-a-182-4-4",
       "definitionId": "doepfer/a-182-4",
       "status": "owned",
       "values": {},
       "rotationDeg": 180
     },
     {
-      "id": "metropolix-1",
+      "id": "synths-metropolix-1",
       "definitionId": "intellijel/metropolix",
       "variant": "black",
       "status": "owned",
       "values": {}
     },
     {
-      "id": "metropolix-2",
+      "id": "synths-metropolix-2",
       "definitionId": "intellijel/metropolix",
       "variant": "silver",
       "status": "owned",
       "values": {}
-    },
-    {
-      "id": "quad-vca",
-      "definitionId": "intellijel/quad-vca",
-      "status": "owned",
-      "values": {
-        "vca1Boost": "off",
-        "vca1Level": 0
-      }
     }
   ],
   "case": {
@@ -462,2180 +465,2201 @@
     },
     "placements": [
       {
-        "instanceId": "cizzle",
+        "instanceId": "synths-sm-1",
+        "rowId": "row-1",
+        "xHp": 16
+      },
+      {
+        "instanceId": "synths-cizzle",
         "rowId": "row-1",
         "xHp": 72
       },
       {
-        "instanceId": "plasma-voice",
+        "instanceId": "synths-plasma-voice",
         "rowId": "row-1",
         "xHp": 88
       },
       {
-        "instanceId": "ripples",
+        "instanceId": "synths-ripples",
         "rowId": "row-1",
         "xHp": 104
       },
       {
-        "instanceId": "ujove",
+        "instanceId": "synths-ujove",
         "rowId": "row-1",
         "xHp": 112
       },
       {
-        "instanceId": "3x-mia",
+        "instanceId": "synths-3x-mia",
         "rowId": "row-1",
         "xHp": 120
       },
       {
-        "instanceId": "lapsus-os",
-        "rowId": "row-3",
-        "xHp": 0
-      },
-      {
-        "instanceId": "quadrax",
-        "rowId": "row-3",
-        "xHp": 10
-      },
-      {
-        "instanceId": "4tten-2",
-        "rowId": "row-3",
-        "xHp": 24
-      },
-      {
-        "instanceId": "a-182-2-1",
-        "rowId": "row-3",
-        "xHp": 28
-      },
-      {
-        "instanceId": "morphader",
-        "rowId": "row-3",
-        "xHp": 32
-      },
-      {
-        "instanceId": "vnicursal-vca",
-        "rowId": "row-3",
-        "xHp": 44
-      },
-      {
-        "instanceId": "random8",
-        "rowId": "row-3",
-        "xHp": 52
-      },
-      {
-        "instanceId": "the-godfather",
-        "rowId": "row-3",
-        "xHp": 60
-      },
-      {
-        "instanceId": "geminis-path",
-        "rowId": "row-3",
-        "xHp": 120
-      },
-      {
-        "instanceId": "mix-1",
-        "rowId": "row-4",
-        "xHp": 0
-      },
-      {
-        "instanceId": "mix-2",
-        "rowId": "row-4",
-        "xHp": 2
-      },
-      {
-        "instanceId": "mix-3",
-        "rowId": "row-4",
-        "xHp": 4
-      },
-      {
-        "instanceId": "mix-4",
-        "rowId": "row-4",
-        "xHp": 6
-      },
-      {
-        "instanceId": "a-182-2-2",
-        "rowId": "row-4",
-        "xHp": 8
-      },
-      {
-        "instanceId": "qpm-2",
-        "rowId": "row-4",
-        "xHp": 12
-      },
-      {
-        "instanceId": "addac507-random-bezier-waves",
-        "rowId": "row-4",
-        "xHp": 16
-      },
-      {
-        "instanceId": "pamelas-new-workout",
-        "rowId": "row-4",
-        "xHp": 26
-      },
-      {
-        "instanceId": "system-100-173",
-        "rowId": "row-4",
-        "xHp": 34
-      },
-      {
-        "instanceId": "qam",
-        "rowId": "row-4",
-        "xHp": 50
-      },
-      {
-        "instanceId": "ballista-blast",
-        "rowId": "row-4",
-        "xHp": 59
-      },
-      {
-        "instanceId": "100-grit",
-        "rowId": "row-4",
-        "xHp": 71
-      },
-      {
-        "instanceId": "quadrantid-swarm",
-        "rowId": "row-4",
-        "xHp": 85
-      },
-      {
-        "instanceId": "nerdseq-trs-a-midi-expander",
-        "rowId": "row-5",
-        "xHp": 0
-      },
-      {
-        "instanceId": "steppy",
-        "rowId": "row-5",
-        "xHp": 2
-      },
-      {
-        "instanceId": "nerdseq",
-        "rowId": "row-5",
-        "xHp": 10
-      },
-      {
-        "instanceId": "a-182-4-1",
-        "rowId": "row-5",
-        "xHp": 42
-      },
-      {
-        "instanceId": "a-182-4-2",
-        "rowId": "row-5",
-        "xHp": 46
-      },
-      {
-        "instanceId": "a-182-4-3",
-        "rowId": "row-5",
-        "xHp": 50
-      },
-      {
-        "instanceId": "a-182-4-4",
-        "rowId": "row-5",
-        "xHp": 54
-      },
-      {
-        "instanceId": "metropolix-1",
-        "rowId": "row-5",
-        "xHp": 58
-      },
-      {
-        "instanceId": "metropolix-2",
-        "rowId": "row-5",
-        "xHp": 92
-      },
-      {
-        "instanceId": "sm-1",
-        "rowId": "row-1",
-        "xHp": 16
-      },
-      {
-        "instanceId": "quad-vca",
-        "rowId": "row-2",
-        "xHp": 114
-      },
-      {
-        "instanceId": "a-148v-1",
+        "instanceId": "synths-a-148v-1",
         "rowId": "row-2",
         "xHp": 5
       },
       {
-        "instanceId": "a-148v-2",
+        "instanceId": "synths-a-148v-2",
         "rowId": "row-2",
         "xHp": 9
       },
       {
-        "instanceId": "a-171-4",
+        "instanceId": "synths-a-171-4",
         "rowId": "row-2",
         "xHp": 13
       },
       {
-        "instanceId": "qpm-1",
+        "instanceId": "synths-qpm-1",
         "rowId": "row-2",
         "xHp": 17
       },
       {
-        "instanceId": "4tten-1",
+        "instanceId": "synths-4tten-1",
         "rowId": "row-2",
         "xHp": 21
       },
       {
-        "instanceId": "dual-dagger",
+        "instanceId": "synths-dual-dagger",
         "rowId": "row-2",
         "xHp": 25
       },
       {
-        "instanceId": "warp",
+        "instanceId": "synths-warp",
         "rowId": "row-2",
         "xHp": 31
       },
       {
-        "instanceId": "belgrad",
+        "instanceId": "synths-belgrad",
         "rowId": "row-2",
         "xHp": 55
       },
       {
-        "instanceId": "perkons-voice",
+        "instanceId": "synths-perkons-voice",
         "rowId": "row-2",
         "xHp": 69
       },
       {
-        "instanceId": "dual-xfade-1",
+        "instanceId": "synths-dual-xfade-1",
         "rowId": "row-2",
         "xHp": 83
       },
       {
-        "instanceId": "zlin",
+        "instanceId": "synths-zlin",
         "rowId": "row-2",
         "xHp": 87
       },
       {
-        "instanceId": "dual-xfade-2",
+        "instanceId": "synths-dual-xfade-2",
         "rowId": "row-2",
         "xHp": 90
       },
       {
-        "instanceId": "dual-xfade-3",
+        "instanceId": "synths-dual-xfade-3",
         "rowId": "row-2",
         "xHp": 94
       },
       {
-        "instanceId": "disting-ex-1",
+        "instanceId": "synths-disting-ex-1",
         "rowId": "row-2",
         "xHp": 98
       },
       {
-        "instanceId": "disting-ex-2",
+        "instanceId": "synths-disting-ex-2",
         "rowId": "row-2",
         "xHp": 106
+      },
+      {
+        "instanceId": "synths-quad-vca",
+        "rowId": "row-2",
+        "xHp": 114
+      },
+      {
+        "instanceId": "synths-lapsus-os",
+        "rowId": "row-3",
+        "xHp": 0
+      },
+      {
+        "instanceId": "synths-quadrax",
+        "rowId": "row-3",
+        "xHp": 10
+      },
+      {
+        "instanceId": "synths-4tten-2",
+        "rowId": "row-3",
+        "xHp": 24
+      },
+      {
+        "instanceId": "synths-a-182-2-1",
+        "rowId": "row-3",
+        "xHp": 28
+      },
+      {
+        "instanceId": "synths-morphader",
+        "rowId": "row-3",
+        "xHp": 32
+      },
+      {
+        "instanceId": "synths-vnicursal-vca",
+        "rowId": "row-3",
+        "xHp": 44
+      },
+      {
+        "instanceId": "synths-random8",
+        "rowId": "row-3",
+        "xHp": 52
+      },
+      {
+        "instanceId": "synths-the-godfather",
+        "rowId": "row-3",
+        "xHp": 60
+      },
+      {
+        "instanceId": "synths-geminis-path",
+        "rowId": "row-3",
+        "xHp": 120
+      },
+      {
+        "instanceId": "synths-mix-1",
+        "rowId": "row-4",
+        "xHp": 0
+      },
+      {
+        "instanceId": "synths-mix-2",
+        "rowId": "row-4",
+        "xHp": 2
+      },
+      {
+        "instanceId": "synths-mix-3",
+        "rowId": "row-4",
+        "xHp": 4
+      },
+      {
+        "instanceId": "synths-mix-4",
+        "rowId": "row-4",
+        "xHp": 6
+      },
+      {
+        "instanceId": "synths-a-182-2-2",
+        "rowId": "row-4",
+        "xHp": 8
+      },
+      {
+        "instanceId": "synths-qpm-2",
+        "rowId": "row-4",
+        "xHp": 12
+      },
+      {
+        "instanceId": "synths-addac507-random-bezier-waves",
+        "rowId": "row-4",
+        "xHp": 16
+      },
+      {
+        "instanceId": "synths-pamelas-new-workout",
+        "rowId": "row-4",
+        "xHp": 26
+      },
+      {
+        "instanceId": "synths-system-100-173",
+        "rowId": "row-4",
+        "xHp": 34
+      },
+      {
+        "instanceId": "synths-qam",
+        "rowId": "row-4",
+        "xHp": 50
+      },
+      {
+        "instanceId": "synths-ballista-blast",
+        "rowId": "row-4",
+        "xHp": 59
+      },
+      {
+        "instanceId": "synths-100-grit",
+        "rowId": "row-4",
+        "xHp": 71
+      },
+      {
+        "instanceId": "synths-quadrantid-swarm",
+        "rowId": "row-4",
+        "xHp": 85
+      },
+      {
+        "instanceId": "synths-nerdseq-trs-a-midi-expander",
+        "rowId": "row-5",
+        "xHp": 0
+      },
+      {
+        "instanceId": "synths-steppy",
+        "rowId": "row-5",
+        "xHp": 2
+      },
+      {
+        "instanceId": "synths-nerdseq",
+        "rowId": "row-5",
+        "xHp": 10
+      },
+      {
+        "instanceId": "synths-a-182-4-1",
+        "rowId": "row-5",
+        "xHp": 42
+      },
+      {
+        "instanceId": "synths-a-182-4-2",
+        "rowId": "row-5",
+        "xHp": 46
+      },
+      {
+        "instanceId": "synths-a-182-4-3",
+        "rowId": "row-5",
+        "xHp": 50
+      },
+      {
+        "instanceId": "synths-a-182-4-4",
+        "rowId": "row-5",
+        "xHp": 54
+      },
+      {
+        "instanceId": "synths-metropolix-1",
+        "rowId": "row-5",
+        "xHp": 58
+      },
+      {
+        "instanceId": "synths-metropolix-2",
+        "rowId": "row-5",
+        "xHp": 92
       }
     ]
   },
   "patch": {
     "connections": [
       {
-        "id": "cable-1",
+        "id": "synths-cable-1",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track1Cv1"
         },
         "to": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "b4"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-2",
+        "id": "synths-cable-2",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track2Cv"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "b4"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-3",
+        "id": "synths-cable-3",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track3Cv"
         },
         "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "b4"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-4",
+        "id": "synths-cable-4",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track4Cv"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "b4"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-5",
+        "id": "synths-cable-5",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "a4"
         },
         "to": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "trigger1"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-6",
+        "id": "synths-cable-6",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "trigger2"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "a4"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-7",
+        "id": "synths-cable-7",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "trigger3"
         },
         "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "a4"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-8",
+        "id": "synths-cable-8",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "trigger4"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "a4"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-9",
+        "id": "synths-cable-9",
         "from": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "pitch1"
         },
         "to": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "cIn"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-10",
+        "id": "synths-cable-10",
         "from": {
-          "instanceId": "metropolix-2",
+          "instanceId": "synths-metropolix-2",
           "portId": "pitch1"
         },
         "to": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "dIn"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-11",
+        "id": "synths-cable-11",
         "from": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "gate1"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "a2"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-12",
+        "id": "synths-cable-12",
         "from": {
-          "instanceId": "metropolix-2",
+          "instanceId": "synths-metropolix-2",
           "portId": "gate1"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "a1"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-13",
+        "id": "synths-cable-13",
         "from": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "a2"
         },
         "to": {
-          "instanceId": "a-182-4-4",
-          "portId": "a2"
-        },
-        "color": "#fd985f"
-      },
-      {
-        "id": "cable-14",
-        "from": {
-          "instanceId": "a-182-4-2",
-          "portId": "a2"
-        },
-        "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-4",
           "portId": "a2"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-15",
+        "id": "synths-cable-14",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-2",
           "portId": "a2"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-3",
           "portId": "a2"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-16",
+        "id": "synths-cable-15",
         "from": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-1",
+          "portId": "a2"
+        },
+        "to": {
+          "instanceId": "synths-a-182-4-2",
+          "portId": "a2"
+        },
+        "color": "#fd985f"
+      },
+      {
+        "id": "synths-cable-16",
+        "from": {
+          "instanceId": "synths-a-182-4-3",
           "portId": "a1"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "a1"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-17",
+        "id": "synths-cable-17",
         "from": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "a1"
         },
         "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "a1"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-18",
+        "id": "synths-cable-18",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "a1"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "a1"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-19",
+        "id": "synths-cable-19",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "cOut1"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "b2"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-20",
+        "id": "synths-cable-20",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "cOut2"
         },
         "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "b2"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-21",
+        "id": "synths-cable-21",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "cOut3"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "b2"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-22",
+        "id": "synths-cable-22",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "b2"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "b2"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-23",
+        "id": "synths-cable-23",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "dOut1"
         },
         "to": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "b1"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-24",
+        "id": "synths-cable-24",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "dOut2"
         },
         "to": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "b1"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-25",
+        "id": "synths-cable-25",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "dOut3"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "b1"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-26",
+        "id": "synths-cable-26",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "b1"
         },
         "to": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "b1"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-27",
+        "id": "synths-cable-27",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "clock"
         },
         "to": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "clockIn"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-28",
+        "id": "synths-cable-28",
         "from": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "clockOut"
         },
         "to": {
-          "instanceId": "metropolix-2",
+          "instanceId": "synths-metropolix-2",
           "portId": "clockIn"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-29",
+        "id": "synths-cable-29",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "reset"
         },
         "to": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "reset"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-30",
+        "id": "synths-cable-30",
         "from": {
-          "instanceId": "metropolix-2",
+          "instanceId": "synths-metropolix-2",
           "portId": "reset"
         },
         "to": {
-          "instanceId": "metropolix-1",
+          "instanceId": "synths-metropolix-1",
           "portId": "reset"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-31",
+        "id": "synths-cable-31",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "reset"
         },
         "to": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "rst"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-32",
+        "id": "synths-cable-32",
         "from": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "rst"
         },
         "to": {
-          "instanceId": "pamelas-new-workout",
+          "instanceId": "synths-pamelas-new-workout",
           "portId": "runIn"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-33",
+        "id": "synths-cable-33",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "trigger6"
         },
         "to": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "clk"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-34",
+        "id": "synths-cable-34",
         "from": {
-          "instanceId": "pamelas-new-workout",
+          "instanceId": "synths-pamelas-new-workout",
           "portId": "clockIn"
         },
         "to": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "clk"
         },
         "color": "#83bbff"
       },
       {
-        "id": "cable-35",
+        "id": "synths-cable-35",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "aCommon"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch1GateIn"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-36",
+        "id": "synths-cable-36",
         "from": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "aCommon"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch2GateIn"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-37",
+        "id": "synths-cable-37",
         "from": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "aCommon"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch3GateIn"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-38",
+        "id": "synths-cable-38",
         "from": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "aCommon"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch4GateIn"
         },
         "color": "#fd985f"
       },
       {
-        "id": "cable-39",
+        "id": "synths-cable-39",
         "from": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "outA"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch1GateCvInverted"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-40",
+        "id": "synths-cable-40",
         "from": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "outB"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch2GateCvInverted"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-41",
+        "id": "synths-cable-41",
         "from": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "outC"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch3GateCvInverted"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-42",
+        "id": "synths-cable-42",
         "from": {
-          "instanceId": "steppy",
+          "instanceId": "synths-steppy",
           "portId": "outD"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch4GateCvInverted"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-43",
+        "id": "synths-cable-43",
         "from": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "ch1AudioIn"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-44",
+        "id": "synths-cable-44",
         "from": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "ch2AudioIn"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-45",
+        "id": "synths-cable-45",
         "from": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "out3"
         },
         "to": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "ch3AudioIn"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-46",
+        "id": "synths-cable-46",
         "from": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "out4"
         },
         "to": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "ch4AudioIn"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-47",
+        "id": "synths-cable-47",
         "from": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "out1L"
         },
         "to": {
-          "instanceId": "geminis-path",
+          "instanceId": "synths-geminis-path",
           "portId": "audioIn1"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-48",
+        "id": "synths-cable-48",
         "from": {
-          "instanceId": "the-godfather",
+          "instanceId": "synths-the-godfather",
           "portId": "out2R"
         },
         "to": {
-          "instanceId": "geminis-path",
+          "instanceId": "synths-geminis-path",
           "portId": "audioIn2"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-49",
+        "id": "synths-cable-49",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch1GateOut"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMultA"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-50",
+        "id": "synths-cable-50",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch2GateOut"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult2A"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-51",
+        "id": "synths-cable-51",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch3GateOut"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult3A"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-52",
+        "id": "synths-cable-52",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "ch4GateOut"
         },
         "to": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult4A"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-53",
+        "id": "synths-cable-53",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMultD"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "ch1Trig"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-54",
+        "id": "synths-cable-54",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult2D"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "trig2"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-55",
+        "id": "synths-cable-55",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult3D"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "trig3"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-56",
+        "id": "synths-cable-56",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult4D"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "trig4"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-57",
+        "id": "synths-cable-57",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track1Mod1"
         },
         "to": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "upperSampleIn"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-58",
+        "id": "synths-cable-58",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMultC"
         },
         "to": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "upperTrigIn"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-59",
+        "id": "synths-cable-59",
         "from": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "upperSampleHoldOut"
         },
         "to": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "in1"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-60",
+        "id": "synths-cable-60",
         "from": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "cvA"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-61",
+        "id": "synths-cable-61",
         "from": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "ch1Out"
         },
         "to": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch1XIn"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-62",
+        "id": "synths-cable-62",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch1CvOut1"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "cv1"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-63",
+        "id": "synths-cable-63",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track2Mod"
         },
         "to": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "lowerSampleIn"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-64",
+        "id": "synths-cable-64",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult2C"
         },
         "to": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "lowerTrigIn"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-65",
+        "id": "synths-cable-65",
         "from": {
-          "instanceId": "a-148v-1",
+          "instanceId": "synths-a-148v-1",
           "portId": "lowerSampleHoldOut"
         },
         "to": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "in2"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-66",
+        "id": "synths-cable-66",
         "from": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "cvB"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-67",
+        "id": "synths-cable-67",
         "from": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch2XIn"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-68",
+        "id": "synths-cable-68",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch2CvOut1"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "cv2"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-69",
+        "id": "synths-cable-69",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track3Mod"
         },
         "to": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "upperSampleIn"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-70",
+        "id": "synths-cable-70",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult3C"
         },
         "to": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "upperTrigIn"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-71",
+        "id": "synths-cable-71",
         "from": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "upperSampleHoldOut"
         },
         "to": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "in3"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-72",
+        "id": "synths-cable-72",
         "from": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "out3"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "cvC"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-73",
+        "id": "synths-cable-73",
         "from": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "out3"
         },
         "to": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch3XIn"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-74",
+        "id": "synths-cable-74",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch3CvOut1"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "cv3"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-75",
+        "id": "synths-cable-75",
         "from": {
-          "instanceId": "nerdseq",
+          "instanceId": "synths-nerdseq",
           "portId": "track4Mod"
         },
         "to": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "lowerSampleIn"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-76",
+        "id": "synths-cable-76",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult4C"
         },
         "to": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "lowerTrigIn"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-77",
+        "id": "synths-cable-77",
         "from": {
-          "instanceId": "a-148v-2",
+          "instanceId": "synths-a-148v-2",
           "portId": "lowerSampleHoldOut"
         },
         "to": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "in4"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-78",
+        "id": "synths-cable-78",
         "from": {
-          "instanceId": "a-171-4",
+          "instanceId": "synths-a-171-4",
           "portId": "out4"
         },
         "to": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "cvD"
         },
         "color": "#e7bb68"
       },
       {
-        "id": "cable-79",
+        "id": "synths-cable-79",
         "from": {
-          "instanceId": "quadrax",
+          "instanceId": "synths-quadrax",
           "portId": "out4"
         },
         "to": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch4XIn"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-80",
+        "id": "synths-cable-80",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch4CvOut1"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "cv4"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-81",
+        "id": "synths-cable-81",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch3CvOut2"
         },
         "to": {
-          "instanceId": "belgrad",
+          "instanceId": "synths-belgrad",
           "portId": "fm"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-82",
+        "id": "synths-cable-82",
         "from": {
-          "instanceId": "a-182-4-1",
+          "instanceId": "synths-a-182-4-1",
           "portId": "bCommon"
         },
         "to": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "aIn"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-83",
+        "id": "synths-cable-83",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "aOut1"
         },
         "to": {
-          "instanceId": "ballista-blast",
+          "instanceId": "synths-ballista-blast",
           "portId": "v-oct"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-84",
+        "id": "synths-cable-84",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "aOut2"
         },
         "to": {
-          "instanceId": "quadrantid-swarm",
+          "instanceId": "synths-quadrantid-swarm",
           "portId": "vco-cv-in"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-85",
+        "id": "synths-cable-85",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMultB"
         },
         "to": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "aIn1"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-86",
+        "id": "synths-cable-86",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "aIn2"
         },
         "to": {
-          "instanceId": "ballista-blast",
+          "instanceId": "synths-ballista-blast",
           "portId": "gate"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-87",
+        "id": "synths-cable-87",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "aIn3"
         },
         "to": {
-          "instanceId": "quadrantid-swarm",
+          "instanceId": "synths-quadrantid-swarm",
           "portId": "trigger"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-88",
+        "id": "synths-cable-88",
         "from": {
-          "instanceId": "ballista-blast",
+          "instanceId": "synths-ballista-blast",
           "portId": "out"
         },
         "to": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "a1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-89",
+        "id": "synths-cable-89",
         "from": {
-          "instanceId": "quadrantid-swarm",
+          "instanceId": "synths-quadrantid-swarm",
           "portId": "vca-out"
         },
         "to": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "b1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-90",
+        "id": "synths-cable-90",
         "from": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "bIn1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-91",
+        "id": "synths-cable-91",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "bIn2"
         },
         "to": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "a2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-92",
+        "id": "synths-cable-92",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "bIn3"
         },
         "to": {
-          "instanceId": "disting-ex-1",
+          "instanceId": "synths-disting-ex-1",
           "portId": "in1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-93",
+        "id": "synths-cable-93",
         "from": {
-          "instanceId": "disting-ex-1",
+          "instanceId": "synths-disting-ex-1",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "b2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-94",
+        "id": "synths-cable-94",
         "from": {
-          "instanceId": "dual-xfade-1",
+          "instanceId": "synths-dual-xfade-1",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "in1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-95",
+        "id": "synths-cable-95",
         "from": {
-          "instanceId": "a-182-4-2",
+          "instanceId": "synths-a-182-4-2",
           "portId": "bCommon"
         },
         "to": {
-          "instanceId": "sm-1",
+          "instanceId": "synths-sm-1",
           "portId": "tune"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-96",
+        "id": "synths-cable-96",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult2B"
         },
         "to": {
-          "instanceId": "sm-1",
+          "instanceId": "synths-sm-1",
           "portId": "gate1"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-97",
+        "id": "synths-cable-97",
         "from": {
-          "instanceId": "sm-1",
+          "instanceId": "synths-sm-1",
           "portId": "voiceOutput"
         },
         "to": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "cIn1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-98",
+        "id": "synths-cable-98",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "cIn2"
         },
         "to": {
-          "instanceId": "zlin",
+          "instanceId": "synths-zlin",
           "portId": "input-a"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-99",
+        "id": "synths-cable-99",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "cIn3"
         },
         "to": {
-          "instanceId": "disting-ex-1",
+          "instanceId": "synths-disting-ex-1",
           "portId": "in3"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-100",
+        "id": "synths-cable-100",
         "from": {
-          "instanceId": "disting-ex-1",
+          "instanceId": "synths-disting-ex-1",
           "portId": "out3"
         },
         "to": {
-          "instanceId": "zlin",
+          "instanceId": "synths-zlin",
           "portId": "input-b"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-101",
+        "id": "synths-cable-101",
         "from": {
-          "instanceId": "zlin",
+          "instanceId": "synths-zlin",
           "portId": "output"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "in2"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-102",
+        "id": "synths-cable-102",
         "from": {
-          "instanceId": "a-182-4-3",
+          "instanceId": "synths-a-182-4-3",
           "portId": "bCommon"
         },
         "to": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "bIn"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-103",
+        "id": "synths-cable-103",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "bOut1"
         },
         "to": {
-          "instanceId": "warp",
+          "instanceId": "synths-warp",
           "portId": "v-oct"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-104",
+        "id": "synths-cable-104",
         "from": {
-          "instanceId": "qam",
+          "instanceId": "synths-qam",
           "portId": "bOut2"
         },
         "to": {
-          "instanceId": "perkons-voice",
+          "instanceId": "synths-perkons-voice",
           "portId": "tuneCv"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-105",
+        "id": "synths-cable-105",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult3B"
         },
         "to": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "aIn1"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-106",
+        "id": "synths-cable-106",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "aIn2"
         },
         "to": {
-          "instanceId": "warp",
+          "instanceId": "synths-warp",
           "portId": "trig"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-107",
+        "id": "synths-cable-107",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "aIn3"
         },
         "to": {
-          "instanceId": "perkons-voice",
+          "instanceId": "synths-perkons-voice",
           "portId": "trig"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-108",
+        "id": "synths-cable-108",
         "from": {
-          "instanceId": "warp",
+          "instanceId": "synths-warp",
           "portId": "out-1"
         },
         "to": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "a1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-109",
+        "id": "synths-cable-109",
         "from": {
-          "instanceId": "perkons-voice",
+          "instanceId": "synths-perkons-voice",
           "portId": "out"
         },
         "to": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "b1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-110",
+        "id": "synths-cable-110",
         "from": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "bIn1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-111",
+        "id": "synths-cable-111",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "bIn2"
         },
         "to": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "a2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-112",
+        "id": "synths-cable-112",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "bIn3"
         },
         "to": {
-          "instanceId": "disting-ex-2",
+          "instanceId": "synths-disting-ex-2",
           "portId": "in1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-113",
+        "id": "synths-cable-113",
         "from": {
-          "instanceId": "disting-ex-2",
+          "instanceId": "synths-disting-ex-2",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "b2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-114",
+        "id": "synths-cable-114",
         "from": {
-          "instanceId": "dual-xfade-2",
+          "instanceId": "synths-dual-xfade-2",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "belgrad",
+          "instanceId": "synths-belgrad",
           "portId": "input"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-115",
+        "id": "synths-cable-115",
         "from": {
-          "instanceId": "belgrad",
+          "instanceId": "synths-belgrad",
           "portId": "output"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "in3"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-116",
+        "id": "synths-cable-116",
         "from": {
-          "instanceId": "a-182-4-4",
+          "instanceId": "synths-a-182-4-4",
           "portId": "bCommon"
         },
         "to": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "dIn1"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-117",
+        "id": "synths-cable-117",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "dIn2"
         },
         "to": {
-          "instanceId": "cizzle",
+          "instanceId": "synths-cizzle",
           "portId": "osc-a-v-oct"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-118",
+        "id": "synths-cable-118",
         "from": {
-          "instanceId": "qpm-1",
+          "instanceId": "synths-qpm-1",
           "portId": "dIn3"
         },
         "to": {
-          "instanceId": "plasma-voice",
+          "instanceId": "synths-plasma-voice",
           "portId": "pitch-cv"
         },
         "color": "#75e1ba"
       },
       {
-        "id": "cable-119",
+        "id": "synths-cable-119",
         "from": {
-          "instanceId": "system-100-173",
+          "instanceId": "synths-system-100-173",
           "portId": "triggerMult4B"
         },
         "to": {
-          "instanceId": "plasma-voice",
+          "instanceId": "synths-plasma-voice",
           "portId": "trigger"
         },
         "color": "#c6a3fb"
       },
       {
-        "id": "cable-120",
+        "id": "synths-cable-120",
         "from": {
-          "instanceId": "cizzle",
+          "instanceId": "synths-cizzle",
           "portId": "out-a"
         },
         "to": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "a1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-121",
+        "id": "synths-cable-121",
         "from": {
-          "instanceId": "plasma-voice",
+          "instanceId": "synths-plasma-voice",
           "portId": "out"
         },
         "to": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "b1In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-122",
+        "id": "synths-cable-122",
         "from": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "out1"
         },
         "to": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "cIn1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-123",
+        "id": "synths-cable-123",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "cIn2"
         },
         "to": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "a2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-124",
+        "id": "synths-cable-124",
         "from": {
-          "instanceId": "qpm-2",
+          "instanceId": "synths-qpm-2",
           "portId": "cIn3"
         },
         "to": {
-          "instanceId": "disting-ex-2",
+          "instanceId": "synths-disting-ex-2",
           "portId": "in3"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-125",
+        "id": "synths-cable-125",
         "from": {
-          "instanceId": "disting-ex-2",
+          "instanceId": "synths-disting-ex-2",
           "portId": "out3"
         },
         "to": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "b2In"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-126",
+        "id": "synths-cable-126",
         "from": {
-          "instanceId": "dual-xfade-3",
+          "instanceId": "synths-dual-xfade-3",
           "portId": "out2"
         },
         "to": {
-          "instanceId": "ujove",
+          "instanceId": "synths-ujove",
           "portId": "in1"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-127",
+        "id": "synths-cable-127",
         "from": {
-          "instanceId": "ripples",
+          "instanceId": "synths-ripples",
           "portId": "lpOut"
         },
         "to": {
-          "instanceId": "quad-vca",
+          "instanceId": "synths-quad-vca",
           "portId": "in4"
         },
         "color": "#fa82a2"
       },
       {
-        "id": "cable-128",
+        "id": "synths-cable-128",
         "from": {
-          "instanceId": "lapsus-os",
+          "instanceId": "synths-lapsus-os",
           "portId": "ch4CvOut2"
         },
         "to": {
-          "instanceId": "ripples",
+          "instanceId": "synths-ripples",
           "portId": "fm"
         },
         "color": "#7fd8e8"
       },
       {
-        "id": "cable-129",
+        "id": "synths-cable-129",
         "from": {
-          "instanceId": "ujove",
+          "instanceId": "synths-ujove",
           "portId": "out"
         },
         "to": {
-          "instanceId": "ripples",
+          "instanceId": "synths-ripples",
           "portId": "in1"
         },
         "color": "#fa82a2"
+      },
+      {
+        "id": "synths-cable-130",
+        "from": {
+          "instanceId": "synths-nerdseq-trs-a-midi-expander",
+          "portId": "midiOut"
+        },
+        "to": {
+          "instanceId": "synths-the-godfather",
+          "portId": "midiIn"
+        },
+        "color": "#f2eee2"
       }
     ],
     "paths": [
       {
-        "id": "tag-pitch",
+        "id": "synths-tag-pitch",
         "label": "Pitch",
         "annotation": "",
         "color": "#75e1ba",
         "connectionIds": [
-          "cable-1",
-          "cable-2",
-          "cable-3",
-          "cable-4",
-          "cable-9",
-          "cable-10",
-          "cable-19",
-          "cable-20",
-          "cable-21",
-          "cable-22",
-          "cable-23",
-          "cable-24",
-          "cable-25",
-          "cable-26",
-          "cable-82",
-          "cable-83",
-          "cable-84",
-          "cable-95",
-          "cable-102",
-          "cable-103",
-          "cable-104",
-          "cable-116",
-          "cable-117",
-          "cable-118"
+          "synths-cable-1",
+          "synths-cable-2",
+          "synths-cable-3",
+          "synths-cable-4",
+          "synths-cable-9",
+          "synths-cable-10",
+          "synths-cable-19",
+          "synths-cable-20",
+          "synths-cable-21",
+          "synths-cable-22",
+          "synths-cable-23",
+          "synths-cable-24",
+          "synths-cable-25",
+          "synths-cable-26",
+          "synths-cable-82",
+          "synths-cable-83",
+          "synths-cable-84",
+          "synths-cable-95",
+          "synths-cable-102",
+          "synths-cable-103",
+          "synths-cable-104",
+          "synths-cable-116",
+          "synths-cable-117",
+          "synths-cable-118"
         ]
       },
       {
-        "id": "tag-voice-a",
+        "id": "synths-tag-voice-a",
         "label": "Voice A",
         "annotation": "",
         "color": "#fd985f",
         "connectionIds": [
-          "cable-1",
-          "cable-5",
-          "cable-35",
-          "cable-39",
-          "cable-43",
-          "cable-49",
-          "cable-53",
-          "cable-57",
-          "cable-58",
-          "cable-59",
-          "cable-60",
-          "cable-61",
-          "cable-62",
-          "cable-82",
-          "cable-83",
-          "cable-84",
-          "cable-85",
-          "cable-86",
-          "cable-87",
-          "cable-88",
-          "cable-89",
-          "cable-90",
-          "cable-91",
-          "cable-92",
-          "cable-93",
-          "cable-94"
+          "synths-cable-1",
+          "synths-cable-5",
+          "synths-cable-35",
+          "synths-cable-39",
+          "synths-cable-43",
+          "synths-cable-49",
+          "synths-cable-53",
+          "synths-cable-57",
+          "synths-cable-58",
+          "synths-cable-59",
+          "synths-cable-60",
+          "synths-cable-61",
+          "synths-cable-62",
+          "synths-cable-82",
+          "synths-cable-83",
+          "synths-cable-84",
+          "synths-cable-85",
+          "synths-cable-86",
+          "synths-cable-87",
+          "synths-cable-88",
+          "synths-cable-89",
+          "synths-cable-90",
+          "synths-cable-91",
+          "synths-cable-92",
+          "synths-cable-93",
+          "synths-cable-94"
         ]
       },
       {
-        "id": "tag-voice-b",
+        "id": "synths-tag-voice-b",
         "label": "Voice B",
         "annotation": "",
         "color": "#83bbff",
         "connectionIds": [
-          "cable-2",
-          "cable-6",
-          "cable-36",
-          "cable-40",
-          "cable-44",
-          "cable-50",
-          "cable-54",
-          "cable-63",
-          "cable-64",
-          "cable-65",
-          "cable-66",
-          "cable-67",
-          "cable-68",
-          "cable-95",
-          "cable-96",
-          "cable-97",
-          "cable-98",
-          "cable-99",
-          "cable-100",
-          "cable-101"
+          "synths-cable-2",
+          "synths-cable-6",
+          "synths-cable-36",
+          "synths-cable-40",
+          "synths-cable-44",
+          "synths-cable-50",
+          "synths-cable-54",
+          "synths-cable-63",
+          "synths-cable-64",
+          "synths-cable-65",
+          "synths-cable-66",
+          "synths-cable-67",
+          "synths-cable-68",
+          "synths-cable-95",
+          "synths-cable-96",
+          "synths-cable-97",
+          "synths-cable-98",
+          "synths-cable-99",
+          "synths-cable-100",
+          "synths-cable-101"
         ]
       },
       {
-        "id": "tag-voice-c",
+        "id": "synths-tag-voice-c",
         "label": "Voice C",
         "annotation": "",
         "color": "#e7bb68",
         "connectionIds": [
-          "cable-3",
-          "cable-7",
-          "cable-37",
-          "cable-41",
-          "cable-45",
-          "cable-51",
-          "cable-55",
-          "cable-69",
-          "cable-70",
-          "cable-71",
-          "cable-72",
-          "cable-73",
-          "cable-74",
-          "cable-81",
-          "cable-102",
-          "cable-103",
-          "cable-104",
-          "cable-105",
-          "cable-106",
-          "cable-107",
-          "cable-108",
-          "cable-109",
-          "cable-110",
-          "cable-111",
-          "cable-112",
-          "cable-113",
-          "cable-114",
-          "cable-115"
+          "synths-cable-3",
+          "synths-cable-7",
+          "synths-cable-37",
+          "synths-cable-41",
+          "synths-cable-45",
+          "synths-cable-51",
+          "synths-cable-55",
+          "synths-cable-69",
+          "synths-cable-70",
+          "synths-cable-71",
+          "synths-cable-72",
+          "synths-cable-73",
+          "synths-cable-74",
+          "synths-cable-81",
+          "synths-cable-102",
+          "synths-cable-103",
+          "synths-cable-104",
+          "synths-cable-105",
+          "synths-cable-106",
+          "synths-cable-107",
+          "synths-cable-108",
+          "synths-cable-109",
+          "synths-cable-110",
+          "synths-cable-111",
+          "synths-cable-112",
+          "synths-cable-113",
+          "synths-cable-114",
+          "synths-cable-115"
         ]
       },
       {
-        "id": "tag-voice-d",
+        "id": "synths-tag-voice-d",
         "label": "Voice D",
         "annotation": "",
         "color": "#c6a3fb",
         "connectionIds": [
-          "cable-4",
-          "cable-8",
-          "cable-38",
-          "cable-42",
-          "cable-46",
-          "cable-52",
-          "cable-56",
-          "cable-75",
-          "cable-76",
-          "cable-77",
-          "cable-78",
-          "cable-79",
-          "cable-80",
-          "cable-116",
-          "cable-117",
-          "cable-118",
-          "cable-119",
-          "cable-120",
-          "cable-121",
-          "cable-122",
-          "cable-123",
-          "cable-124",
-          "cable-125",
-          "cable-126",
-          "cable-127",
-          "cable-128",
-          "cable-129"
+          "synths-cable-4",
+          "synths-cable-8",
+          "synths-cable-38",
+          "synths-cable-42",
+          "synths-cable-46",
+          "synths-cable-52",
+          "synths-cable-56",
+          "synths-cable-75",
+          "synths-cable-76",
+          "synths-cable-77",
+          "synths-cable-78",
+          "synths-cable-79",
+          "synths-cable-80",
+          "synths-cable-116",
+          "synths-cable-117",
+          "synths-cable-118",
+          "synths-cable-119",
+          "synths-cable-120",
+          "synths-cable-121",
+          "synths-cable-122",
+          "synths-cable-123",
+          "synths-cable-124",
+          "synths-cable-125",
+          "synths-cable-126",
+          "synths-cable-127",
+          "synths-cable-128",
+          "synths-cable-129"
         ]
       },
       {
-        "id": "tag-gate",
+        "id": "synths-tag-gate",
         "label": "Gate",
         "annotation": "",
         "color": "#fa82a2",
         "connectionIds": [
-          "cable-5",
-          "cable-6",
-          "cable-7",
-          "cable-8",
-          "cable-11",
-          "cable-12",
-          "cable-13",
-          "cable-14",
-          "cable-15",
-          "cable-16",
-          "cable-17",
-          "cable-18",
-          "cable-35",
-          "cable-36",
-          "cable-37",
-          "cable-38",
-          "cable-39",
-          "cable-40",
-          "cable-41",
-          "cable-42",
-          "cable-49",
-          "cable-50",
-          "cable-51",
-          "cable-52",
-          "cable-53",
-          "cable-54",
-          "cable-55",
-          "cable-56",
-          "cable-58",
-          "cable-64",
-          "cable-70",
-          "cable-76",
-          "cable-85",
-          "cable-86",
-          "cable-87",
-          "cable-96",
-          "cable-105",
-          "cable-106",
-          "cable-107",
-          "cable-119"
+          "synths-cable-5",
+          "synths-cable-6",
+          "synths-cable-7",
+          "synths-cable-8",
+          "synths-cable-11",
+          "synths-cable-12",
+          "synths-cable-13",
+          "synths-cable-14",
+          "synths-cable-15",
+          "synths-cable-16",
+          "synths-cable-17",
+          "synths-cable-18",
+          "synths-cable-35",
+          "synths-cable-36",
+          "synths-cable-37",
+          "synths-cable-38",
+          "synths-cable-39",
+          "synths-cable-40",
+          "synths-cable-41",
+          "synths-cable-42",
+          "synths-cable-49",
+          "synths-cable-50",
+          "synths-cable-51",
+          "synths-cable-52",
+          "synths-cable-53",
+          "synths-cable-54",
+          "synths-cable-55",
+          "synths-cable-56",
+          "synths-cable-58",
+          "synths-cable-64",
+          "synths-cable-70",
+          "synths-cable-76",
+          "synths-cable-85",
+          "synths-cable-86",
+          "synths-cable-87",
+          "synths-cable-96",
+          "synths-cable-105",
+          "synths-cable-106",
+          "synths-cable-107",
+          "synths-cable-119"
         ]
       },
       {
-        "id": "tag-clock",
+        "id": "synths-tag-clock",
         "label": "Clock",
         "annotation": "",
         "color": "#7fd8e8",
         "connectionIds": [
-          "cable-27",
-          "cable-28",
-          "cable-33",
-          "cable-34"
+          "synths-cable-27",
+          "synths-cable-28",
+          "synths-cable-33",
+          "synths-cable-34"
         ]
       },
       {
-        "id": "tag-reset",
+        "id": "synths-tag-reset",
         "label": "Reset",
         "annotation": "",
         "color": "#75e1ba",
         "connectionIds": [
-          "cable-29",
-          "cable-30",
-          "cable-31",
-          "cable-32"
+          "synths-cable-29",
+          "synths-cable-30",
+          "synths-cable-31",
+          "synths-cable-32"
         ]
       },
       {
-        "id": "tag-mute",
+        "id": "synths-tag-mute",
         "label": "Mute",
         "annotation": "",
         "color": "#fd985f",
         "connectionIds": [
-          "cable-39",
-          "cable-40",
-          "cable-41",
-          "cable-42"
+          "synths-cable-39",
+          "synths-cable-40",
+          "synths-cable-41",
+          "synths-cable-42"
         ]
       },
       {
-        "id": "tag-audio",
+        "id": "synths-tag-audio",
         "label": "Audio",
         "annotation": "",
         "color": "#83bbff",
         "connectionIds": [
-          "cable-43",
-          "cable-44",
-          "cable-45",
-          "cable-46",
-          "cable-47",
-          "cable-48",
-          "cable-88",
-          "cable-89",
-          "cable-90",
-          "cable-91",
-          "cable-92",
-          "cable-93",
-          "cable-94",
-          "cable-97",
-          "cable-98",
-          "cable-99",
-          "cable-100",
-          "cable-101",
-          "cable-108",
-          "cable-109",
-          "cable-110",
-          "cable-111",
-          "cable-112",
-          "cable-113",
-          "cable-114",
-          "cable-115",
-          "cable-120",
-          "cable-121",
-          "cable-122",
-          "cable-123",
-          "cable-124",
-          "cable-125",
-          "cable-126",
-          "cable-127",
-          "cable-129"
+          "synths-cable-43",
+          "synths-cable-44",
+          "synths-cable-45",
+          "synths-cable-46",
+          "synths-cable-47",
+          "synths-cable-48",
+          "synths-cable-88",
+          "synths-cable-89",
+          "synths-cable-90",
+          "synths-cable-91",
+          "synths-cable-92",
+          "synths-cable-93",
+          "synths-cable-94",
+          "synths-cable-97",
+          "synths-cable-98",
+          "synths-cable-99",
+          "synths-cable-100",
+          "synths-cable-101",
+          "synths-cable-108",
+          "synths-cable-109",
+          "synths-cable-110",
+          "synths-cable-111",
+          "synths-cable-112",
+          "synths-cable-113",
+          "synths-cable-114",
+          "synths-cable-115",
+          "synths-cable-120",
+          "synths-cable-121",
+          "synths-cable-122",
+          "synths-cable-123",
+          "synths-cable-124",
+          "synths-cable-125",
+          "synths-cable-126",
+          "synths-cable-127",
+          "synths-cable-129"
         ]
       },
       {
-        "id": "tag-mix",
+        "id": "synths-tag-mix",
         "label": "Mix",
         "annotation": "",
         "color": "#e7bb68",
         "connectionIds": [
-          "cable-47",
-          "cable-48"
+          "synths-cable-47",
+          "synths-cable-48"
         ]
       },
       {
-        "id": "tag-left",
+        "id": "synths-tag-left",
         "label": "Left",
         "annotation": "",
         "color": "#c6a3fb",
         "connectionIds": [
-          "cable-47"
+          "synths-cable-47"
         ]
       },
       {
-        "id": "tag-right",
+        "id": "synths-tag-right",
         "label": "Right",
         "annotation": "",
         "color": "#fa82a2",
         "connectionIds": [
-          "cable-48"
+          "synths-cable-48"
         ]
       },
       {
-        "id": "tag-envelope",
+        "id": "synths-tag-envelope",
         "label": "Envelope",
         "annotation": "",
         "color": "#7fd8e8",
         "connectionIds": [
-          "cable-61",
-          "cable-62",
-          "cable-67",
-          "cable-68",
-          "cable-73",
-          "cable-74",
-          "cable-79",
-          "cable-80",
-          "cable-81",
-          "cable-128"
+          "synths-cable-61",
+          "synths-cable-62",
+          "synths-cable-67",
+          "synths-cable-68",
+          "synths-cable-73",
+          "synths-cable-74",
+          "synths-cable-79",
+          "synths-cable-80",
+          "synths-cable-81",
+          "synths-cable-128"
         ]
       },
       {
-        "id": "tag-velocity",
+        "id": "synths-tag-velocity",
         "label": "Velocity",
         "annotation": "",
         "color": "#75e1ba",
         "connectionIds": [
-          "cable-57",
-          "cable-59",
-          "cable-60",
-          "cable-63",
-          "cable-65",
-          "cable-66",
-          "cable-69",
-          "cable-71",
-          "cable-72",
-          "cable-75",
-          "cable-77",
-          "cable-78"
+          "synths-cable-57",
+          "synths-cable-59",
+          "synths-cable-60",
+          "synths-cable-63",
+          "synths-cable-65",
+          "synths-cable-66",
+          "synths-cable-69",
+          "synths-cable-71",
+          "synths-cable-72",
+          "synths-cable-75",
+          "synths-cable-77",
+          "synths-cable-78"
+        ]
+      },
+      {
+        "id": "synths-tag-midi",
+        "label": "MIDI",
+        "annotation": "",
+        "color": "#f2eee2",
+        "connectionIds": [
+          "synths-cable-130"
         ]
       }
     ]
