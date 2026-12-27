@@ -163,7 +163,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           </Rack3DLayer>
         </ErrorBoundary>
         <p id="rack-summary" className="k-unseen">
-          {rackSummary(scene.project)}
+          {rackSummary(scene.project, workbench.shown?.told)}
         </p>
         <p className="k-unseen" role="status">
           {view.desk.spoken ?? spokenState(scene.project, workbench)}
