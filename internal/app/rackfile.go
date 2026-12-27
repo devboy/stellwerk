@@ -85,6 +85,7 @@ func (a App) leaving(id string) (archive.Rack, error) {
 	if err != nil {
 		return archive.Rack{}, classifyPlanning(err)
 	}
+	content.Name = version.Name
 	return archive.Rack{Name: version.Name, Project: content, Passport: passport}, nil
 }
 

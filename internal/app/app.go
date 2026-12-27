@@ -23,7 +23,6 @@ type Rack interface {
 	Snapshot() (project.Project, []string, string, error)
 	SaveIfMatch(project.Project, string) ([]string, string, error)
 	SaveAdapted(p, sent project.Project, etag string) ([]string, string, error)
-	ExportYAML() ([]byte, error)
 }
 
 // Versions is the planning of a rack. *planning.Store is one.
@@ -197,11 +196,11 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 }
 
 func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File, error) {
-	rack, err := a.rack(q.Rack)
+	p, err := a.handedOut(q.Rack)
 	if err != nil {
 		return contract.File{}, err
 	}
-	data, err := rack.ExportYAML()
+	data, err := project.EncodeYAML(p)
 	if err != nil {
 		return contract.File{}, classify(err)
 	}

@@ -143,11 +143,11 @@ function tagLines(project: Project, names: Names): string[] {
 }
 
 /** Build a plain-text, source-honest summary suitable for copying into another tool. */
-export function formatPatchRecall(project: Project): string {
+export function formatPatchRecall(project: Project, name: string): string {
   const index = indexProject(project),
     names = namesIn(index);
   return [
-    `Patch recall: ${project.name}`,
+    `Patch recall: ${name}`,
     `Case: ${project.case.name}`,
     '',
     ...caseLines(project),

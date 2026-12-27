@@ -41,7 +41,6 @@ func (f *fake) Save(p project.Project) ([]string, error) {
 	f.p = p
 	return f.warnings, nil
 }
-func (f *fake) ExportYAML() ([]byte, error) { return []byte("version: 1\n"), nil }
 func TestConditionalWritePreconditions(t *testing.T) {
 	f := &fake{p: project.Project{Version: 1, Name: "x"}}
 	h := newHandler(t, f)

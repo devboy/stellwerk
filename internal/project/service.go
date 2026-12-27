@@ -216,12 +216,3 @@ func (s *Service) Replace(p Project) error {
 	_, _, err := s.change(p, func() ([]string, error) { return valid(p) }, s.takeOver)
 	return err
 }
-
-func (s *Service) ExportYAML() ([]byte, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if err := s.refresh(); err != nil {
-		return nil, err
-	}
-	return EncodeYAML(s.current)
-}

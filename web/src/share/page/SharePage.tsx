@@ -12,8 +12,8 @@ export type PageProps = {
 };
 
 const PREVIEW = { file: 'preview.jpg', width: 1200, height: 630 } as const;
-const factsOf = ({ modules, cables }: PublicPatch) =>
-  `${counted(modules.length, 'module')}, ${counted(cables.length, 'cable')}`;
+const factsOf = ({ moduleCount, cables }: PublicPatch) =>
+  `${counted(moduleCount, 'module')}, ${counted(cables.length, 'cable')}`;
 /** Used where no description was written. */
 export const descriptionOf = (patch: PublicPatch) =>
   patch.text || `A modular synthesizer patch with ${factsOf(patch).replace(', ', ' and ')}.`;

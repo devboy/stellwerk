@@ -21,7 +21,9 @@ export type PublicPatch = {
   title: string;
   text: string;
   rack: PublicRack;
-  /** Only modules that have a cable. */
+  /** All that the picture of the rack shows, also those without a cable. */
+  moduleCount: number;
+  /** Each kind that has a cable, once. */
   modules: { maker: string; model: string }[];
   cables: PublicCable[];
   groups: PublicGroup[];
@@ -240,6 +242,7 @@ export function publicPatch(project: Project, choice: PublicChoice): PublicExpor
         desk: onDesk ? boxOf(layout.deskBounds) : null,
         panels,
       },
+      moduleCount: panels.length,
       modules: [...modules.values()],
       cables: plugged.map(({ cable, from, to }) => ({
         from: jackOf(cable.from),

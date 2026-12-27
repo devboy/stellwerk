@@ -2,7 +2,6 @@
 package example
 
 import (
-	"cmp"
 	"fmt"
 	"maps"
 	"slices"
@@ -18,9 +17,7 @@ type Example struct {
 	Name        string `json:"name"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
-	// Names are what its racks are called, for those that are not called as their project is.
-	Names map[string]string `json:"names,omitempty"`
-	// Racks by the names a desk has for them; the current one, planning.RackID, is always there.
+	// Racks by the ids a desk has for them, each with its own name; the current one, planning.RackID, is always there.
 	Racks map[string]library.Rack `json:"racks,omitempty"`
 	Desk  *desk.Desk              `json:"desk,omitempty"`
 }
@@ -47,18 +44,17 @@ func (b Beginning) For(kept bool) Example {
 	return b.New
 }
 
-// RackName is what a rack of the example is called.
-func (e Example) RackName(id string) string { return cmp.Or(e.Names[id], e.Racks[id].Name) }
-
-// List is the list of its racks. For one rack without a name of its own it is the list of someone who has none.
+// List is the list of its racks. For one rack it is the list of someone who has none, in which a rack is called as it says
+// itself.
 func (e Example) List() planning.PlanningWorkspace {
 	list := planning.NewWorkspace()
-	if name := e.Names[planning.RackID]; name != "" {
-		list.Versions[0].Name = name
+	if len(e.Racks) == 1 {
+		return list
 	}
+	list.Versions[0].Name = e.Racks[planning.RackID].Name
 	for _, id := range slices.Sorted(maps.Keys(e.Racks)) {
 		if id != planning.RackID {
-			list.Versions = append(list.Versions, planning.RackVersion{ID: id, Name: e.RackName(id)})
+			list.Versions = append(list.Versions, planning.RackVersion{ID: id, Name: e.Racks[id].Name})
 		}
 	}
 	return list

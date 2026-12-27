@@ -6,7 +6,7 @@ import { download } from '../workbench/fileActions.ts';
 
 export type Format = { id: string; title: string; run(): void };
 
-export function otherFormats({ project, document, notify }: Workbench): readonly Format[] {
+export function otherFormats({ project, document, patchName, notify }: Workbench): readonly Format[] {
   const exportYAML = async () => {
     try {
       const { name, content } = await backend().exportRack({ rack: document?.rack });
@@ -23,7 +23,7 @@ export function otherFormats({ project, document, notify }: Workbench): readonly
       run: () =>
         void download({
           name: 'stellwerk-patch-recall.txt',
-          content: new Blob([formatPatchRecall(project)], { type: 'text/plain;charset=utf-8' }),
+          content: new Blob([formatPatchRecall(project, patchName)], { type: 'text/plain;charset=utf-8' }),
         }),
     },
     { id: 'export', title: 'This rack as YAML', run: () => void exportYAML() },
