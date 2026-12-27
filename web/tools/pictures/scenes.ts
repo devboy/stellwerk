@@ -50,14 +50,7 @@ export const SCENES: readonly Scene[] = [
   { name: 'guide', desk: 'first', go: keys('t') },
   { name: 'patch', desk: 'first', go: keys('p') },
   { name: 'space-power', desk: 'first', go: keys('w') },
-  // One module found: with many in the row, which of them ends up drawn sharply differs from visit to visit.
-  {
-    name: 'add-module',
-    desk: 'first',
-    go: async studio => {
-      await studio.press('a');
-      await studio.page.keyboard.type('maths');
-    },
-  },
+  // In the flat view: the 3D row of found modules comes to rest in one of two ways, from one visit to the next.
+  { name: 'add-module', desk: 'first', go: keys('v', 'a') },
   { name: 'racks', desk: 'vile', go: keys('b') },
 ];
