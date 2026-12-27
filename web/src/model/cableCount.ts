@@ -38,6 +38,20 @@ export const allCablesWords = ({ rack, desk, others }: CableCount, deskWords = '
         .join(' · ')
     : counted(rack, 'cable');
 
+/** What a rack that is to go holds, as in "53 modules, 129 cables and 3 cables to the desk". */
+export const heldWords = (modules: number, { rack, desk }: CableCount): string =>
+  new Intl.ListFormat('en-GB').format([
+    counted(modules, 'module'),
+    counted(rack, 'cable'),
+    ...(desk ? [`${counted(desk, 'cable')} ${TO_THE_DESK}`] : []),
+  ]);
+
+/** Where the patch guide is, for someone who does not see the rack fill up; `total` is the number of its steps. */
+export const stepWords = (index: number, total: number, count: CableCount): string =>
+  count.desk || count.others
+    ? `step ${index + 1} of ${counted(total, 'cable')}: ${allCablesWords(count)}`
+    : `step ${index + 1} of ${counted(total, 'cable')}`;
+
 /** Where only the rack is counted and nothing around says so. */
 export const rackCablesWords = (rack: number): string => `${counted(rack, 'cable')} in the rack`;
 

@@ -11,9 +11,9 @@ import { rackCablesWords } from '../model/cableCount.ts';
 import { counted } from '../model/counted.ts';
 import { connectionWords } from '../model/commands.ts';
 
-/** What the rack holds, for someone who can't see it. */
-export function rackSummary(project: Project): string {
-  return `${counted(project.case.placements.length, 'module')} in ${counted(project.case.rows.length, 'row')}, ${rackCablesWords(project.patch.connections.length)}. Enter selects the first module, the arrow keys go on from there, J goes through its jacks, Escape leaves.`;
+/** What the rack holds, for someone who can't see it. `told` says of its cables what a look at it has to say instead. */
+export function rackSummary(project: Project, told?: string): string {
+  return `${counted(project.case.placements.length, 'module')} in ${counted(project.case.rows.length, 'row')}, ${told ?? rackCablesWords(project.patch.connections.length)}. Enter selects the first module, the arrow keys go on from there, J goes through its jacks, Escape leaves.`;
 }
 
 /** As a sentence of its own: a reason comes with its full stop, a few words come without. */

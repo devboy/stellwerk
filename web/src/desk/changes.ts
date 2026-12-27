@@ -1,6 +1,6 @@
 /** The changes of a desk the studio makes, each with what it is called. */
 import type { DeskCable, DeskOp, Gear } from '../generated/contracts.ts';
-import { aThing } from '../model/desk/thingWords.ts';
+import { aThing, withItsCables } from '../model/desk/thingWords.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import type { Size } from '../model/desk/outline.ts';
 import { inSteps, obstaclesOf, type Standing } from './layout.ts';
@@ -44,7 +44,10 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
       return item
         ? change(
             [{ takeAway: { thing: id } }, ...makeWay(standing.filter(other => other !== item))],
-            `Took ${aThing(item.name, item.thing)} off the desk`,
+            `Took ${withItsCables(
+              aThing(item.name, item.thing),
+              cables.filter(({ from, to }) => from.thing === id || to.thing === id).length,
+            )} off the desk`,
           )
         : Promise.resolve(false);
     },

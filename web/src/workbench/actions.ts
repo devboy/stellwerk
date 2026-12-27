@@ -1,6 +1,7 @@
 import type { Action, Feature } from './api.ts';
 
-const ALWAYS = new Set(['back']);
+/** What a sheet does not take away: the way back, and taking the last step back, as the notice beside it offers. */
+const ALWAYS = new Set(['back', 'undo', 'redo']);
 
 /**
  * All actions there are, in the order in which they take keys, each possible only where it belongs: the ones of a sheet

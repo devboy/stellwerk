@@ -2,8 +2,8 @@ import { makersWord } from './caseChange.ts';
 import { notedPositions } from './knobPosition.ts';
 import { drawWords } from './power.ts';
 import { indexProject } from './projectIndex.ts';
-import type { Connection, Endpoint, Instance, Project } from '../generated/contracts';
-import { namesOnCable, tagsOfCable } from './tags';
+import type { Connection, Endpoint, Instance, Project } from '../generated/contracts.ts';
+import { namesOnCable, tagsOfCable } from './tags.ts';
 import { connectionWords } from './commands.ts';
 
 type ProjectIndex = ReturnType<typeof indexProject>;
@@ -121,6 +121,21 @@ function cableLines(project: Project, names: Names): string[] {
   return lines;
 }
 
+/** A cable between things of the desk, as the printed sheet names its ends. */
+export type DeskCableText = { from: string; to: string; plugs?: string; color?: string; note?: string };
+
+export function deskLines(cables: readonly DeskCableText[]): string[] {
+  if (!cables.length) return [];
+  return [
+    `On the desk (${cables.length}):`,
+    ...cables.map(
+      ({ from, to, plugs, color, note }) =>
+        `  - ${from} → ${to}${plugs ? `, ${plugs}` : ''}${color ? ` [${color}]` : ''}${note ? ` — ${note}` : ''}.`,
+    ),
+    '',
+  ];
+}
+
 function tagLines(project: Project, names: Names): string[] {
   const { connections, paths } = project.patch;
   const lines = [`Tags (${paths.length}):`];
@@ -143,7 +158,7 @@ function tagLines(project: Project, names: Names): string[] {
 }
 
 /** Build a plain-text, source-honest summary suitable for copying into another tool. */
-export function formatPatchRecall(project: Project, name: string): string {
+export function formatPatchRecall(project: Project, name: string, onDesk: readonly DeskCableText[] = []): string {
   const index = indexProject(project),
     names = namesIn(index);
   return [
@@ -156,6 +171,7 @@ export function formatPatchRecall(project: Project, name: string): string {
     '',
     ...cableLines(project, names),
     '',
+    ...deskLines(onDesk),
     ...tagLines(project, names),
   ].join('\n');
 }
