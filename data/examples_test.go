@@ -16,7 +16,10 @@ import (
 
 // unstated are the active modules in an example for which the maker gives no currents that we could find. A module of an
 // example that is not named here has to say what it draws, unless it is passive.
-var unstated = map[string]bool{}
+var unstated = map[string]bool{
+	"plum-audio/ujove": true,
+	"xor-electronics/nerdseq-trs-a-midi-expander": true,
+}
 
 func shippedExamples(t *testing.T) (*example.Shipped, library.Library) {
 	t.Helper()

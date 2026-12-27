@@ -1,3 +1,4 @@
+import { askForReload, loadPart } from '../release/parts';
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '../design';
 import { useFolding } from '../spatial/flat/useFolding';
@@ -27,20 +28,40 @@ function Notice({ title, text, action, onAction }: { title: string; text: string
   );
 }
 
-/** Says how far the 3D view is, but only if there is a wait worth mentioning. */
-function LoadingHint({ fraction }: { fraction: number }) {
-  const [due, setDue] = useState(false);
+/** Says how far the 3D view is, but only if there is a wait worth mentioning, and offers to leave it. */
+function LoadingHint({ fraction, atOnce }: { fraction: number; atOnce: boolean }) {
+  const [due, setDue] = useState(atOnce);
   useEffect(() => {
     const timer = window.setTimeout(() => setDue(true), HINT_AFTER_MS);
     return () => window.clearTimeout(timer);
   }, []);
   if (!due) return null;
   return (
-    <div className="rack3d-layer__hint k-shade k-ui" role="status">
-      Setting up the studio
+    <div className="rack3d-layer__hint k-solid k-ui" role="status">
+      Loading the studio…
       <progress max={1} value={fraction} />
+      <Button onClick={studioGate.leave}>Stay in 2D</Button>
     </div>
   );
+}
+
+/**
+ * Whether the studio may be built: not while it is held back, and only once what says that it is coming has been painted,
+ * as building it can keep the page from painting for a long time.
+ */
+function useAfterPaint(held: boolean, atOnce: boolean) {
+  const [painted, setPainted] = useState(atOnce);
+  useEffect(() => {
+    if (held) {
+      setPainted(false);
+      return;
+    }
+    let request = requestAnimationFrame(() => {
+      request = requestAnimationFrame(() => setPainted(true));
+    });
+    return () => cancelAnimationFrame(request);
+  }, [held]);
+  return painted && !held;
 }
 
 export type Rack3DLayerProps = Scene3DProps & {
@@ -64,19 +85,25 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
   const [problem, setProblem] = useState<'outdated' | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0),
     [opening, setOpening] = useState(visible);
-  const held = useStudioHeld();
+  const held = useStudioHeld(),
+    mayBuild = useAfterPaint(!!held, visible),
+    // Somebody who was shown the flat view for this computer's sake waits long for the other.
+    wasHeld = useRef(false);
+  wasHeld.current ||= !!held;
   useEffect(() => {
     if (!wanted || held) return;
-    // Not React.lazy: that holds back what it loaded for 300 ms. A failure means the server has moved on to another build.
+    // Not React.lazy: that holds back what it loaded for 300 ms.
     let current = true;
     Promise.all([
-      import('./Rack3D'),
+      loadPart(() => import('./Rack3D')),
       probeGraphics().then(found => {
         if (found) studioGate.learn(found);
       }),
     ])
-      .then(([{ Rack3D }]) => {
-        if (current) setView(() => Rack3D);
+      .then(([part]) => {
+        if (!current) return;
+        if (part) setView(() => part.Rack3D);
+        else setProblem('outdated');
       })
       .catch(error => {
         console.error(error);
@@ -138,7 +165,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           {children}
         </div>
       )}
-      {View && !held && (
+      {View && mayBuild && (
         <div
           className={`rack3d-layer${shown ? ' rack3d-layer--shown' : ''}`}
           data-folding={folding || undefined}
@@ -170,7 +197,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           title="New version available"
           text="Reload the page to use the 3D view."
           action="Reload"
-          onAction={() => window.location.reload()}
+          onAction={askForReload}
         />
       )}
       {visible && problem === 'failed' && (
@@ -183,7 +210,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
       )}
       {opening && <OpeningWayOut />}
       {/* While the page opens, the start screen says how far it is. */}
-      {visible && !shown && !problem && !opening && <LoadingHint fraction={progress} />}
+      {visible && !shown && !problem && !opening && <LoadingHint fraction={progress} atOnce={wasHeld.current} />}
     </>
   );
 }

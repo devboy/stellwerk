@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { loadPart } from '../release/parts.ts';
 import { pageRenderer } from './page/renderer.ts';
 
 /** The parts of sharing that are loaded apart from the app, because most visits never open them. */
@@ -10,12 +11,12 @@ const SETTLED_MS = 5000;
 
 /**
  * Fetches them all a little after the start. A new version takes the old files off the server, and a page that is still
- * open then has everything it will ask for. One that fails here is asked for again when it is opened.
+ * open then has everything it will ask for.
  */
 export function usePartsAtHand() {
   useEffect(() => {
     const timer = setTimeout(() => {
-      for (const part of [photoMode, pageDesk, pageRenderer]) part().catch(() => undefined);
+      for (const part of [photoMode, pageDesk, pageRenderer]) void loadPart<unknown>(part);
     }, SETTLED_MS);
     return () => clearTimeout(timer);
   }, []);

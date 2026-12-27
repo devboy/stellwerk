@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from './app.ts';
-import { startServer } from './builtServer.ts';
+import { startEarlierServer } from './builtServer.ts';
 import { scenario } from './scenario.ts';
 
 /** A cable leaves its jack through a plug, so its line starts this close to it at most. */
@@ -35,7 +35,7 @@ async function until<Result>(page: Page, read: () => Promise<Result | null | und
   }
 }
 
-scenario('cables between rack and desk', startServer, async (server, newProfile) => {
+scenario('cables between rack and desk', startEarlierServer, async (server, newProfile) => {
   const { page } = await newProfile({ view: '2D' }),
     app = studio(page);
   await page.goto(server.url);

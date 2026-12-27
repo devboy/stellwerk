@@ -144,7 +144,8 @@ export function createSurroundings({
       overlay.updateMatrixWorld(true);
       yield* room.arrange(layout, lit, studioVisible(), opened());
       // The speakers can be patched once there is a desk.
-      speakers.object.visible = !!shown;
+      // The speakers are part of the surroundings: without those there is nothing their jacks would be on.
+      speakers.show(!!shown && studioVisible());
       speakers.arrange(layout);
       picker.setBlockers([
         ...all.flatMap(({ unit }) => unit.blockers()),

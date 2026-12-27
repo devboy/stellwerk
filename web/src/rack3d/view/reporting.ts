@@ -72,7 +72,7 @@ export type Seen = {
 const NO_HANDLES = { thing: null, plus: null, cable: null };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
-const HOLDER_SEEN_PX = 60;
+const HOLDER_SEEN_PX = 40;
 
 export function createReporting(seen: Seen, reports: Reports): { report(): void; dispose(): void } {
   const { host, camera, cables, holderBounds, rows, props } = seen;

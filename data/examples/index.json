@@ -1,7 +1,15 @@
 {
-  "new": "night-shift",
+  "new": "vile-tensor",
   "earlier": "night-shift",
   "examples": [
+    {
+      "name": "vile-tensor",
+      "title": "Vile Tensor",
+      "description": "A 15U live case with four voices, played from a NerdSEQ and wired to an Octatrack and a BOUM.",
+      "names": {
+        "rack": "Dominic"
+      }
+    },
     {
       "name": "night-shift",
       "title": "Night Shift: bass & pluck",

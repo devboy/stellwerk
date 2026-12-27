@@ -87,6 +87,9 @@ jobs:
           name: smoke-browser
           path: build/smoke
           if-no-files-found: ignore
+      # A page left open over this release still finds the parts it has not loaded yet.
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: node tools/release/keepPreviousAssets.mjs build/site
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
