@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import {
   frame,
   heldBack,
+  inSight,
   keepInView,
   movedInto,
   sameCamera,
@@ -10,6 +11,7 @@ import {
   type Insets,
   type Size,
 } from './camera';
+import { SPEAKERS } from '../generated/contracts';
 import { watchCovering } from '../views/covered';
 import { cameraFraming, coveredStage, openBelow, type Framed } from './cameraFraming';
 import { createRoomMaker, sameMeasures } from '../views/makingRoom';
@@ -175,6 +177,7 @@ export function useRackCamera(
     store.flyTo(framed.current.camera, animated);
   }, [store, layout]);
 
+  useSpeakerFit(store, framing, layout, animated);
   // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
   useCloseFlight(store, framing, latest, closeUp, animated, focusedNow);
@@ -210,6 +213,31 @@ function useRoomMaker(store: CameraStore) {
     }, sameCamera),
   );
   return makeRoom;
+}
+
+/**
+ * Whatever is drawn is inside the picture: speakers that come up where they would be cut off are taken into it, and once
+ * they are gone the view is back where it was, unless it has been moved since.
+ */
+function useSpeakerFit(
+  store: CameraStore,
+  framing: ReturnType<typeof cameraFraming>,
+  layout: RackLayout,
+  animated: boolean,
+) {
+  const moved = useRef<{ from: Camera; to: Camera } | null>(null),
+    speakers = layout.things?.get(SPEAKERS);
+  useEffect(() => {
+    if (speakers) {
+      if (store.stage.focus || inSight(store.destination, speakers, store.limits)) return;
+      moved.current = { from: moved.current?.from ?? store.destination, to: framing.over(layout.content) };
+      store.flyTo(moved.current.to, animated);
+    } else if (moved.current) {
+      const { from, to } = moved.current;
+      moved.current = null;
+      if (sameCamera(store.destination, to)) store.flyTo(from, animated);
+    }
+  }, [speakers?.x, speakers?.y, speakers?.width]);
 }
 
 /** Flies close to a device and back to where the camera was before. */

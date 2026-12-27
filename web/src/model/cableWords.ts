@@ -24,7 +24,9 @@ const PLUGS: Readonly<Record<Socket, string>> = {
 };
 /** Plugs whose cable carries its own kind of data, so that nothing else goes into them. */
 const ALONE: readonly string[] = ['USB', 'HDMI', 'optical'];
-export const plugOf = ({ socket }: Port) => (socket ? PLUGS[socket] : '3.5');
+/** The plug of a port that says no socket: the 3.5 mm one of the rack, of modules and devices alike. */
+export const DEFAULT_PLUG = '3.5';
+export const plugOf = ({ socket }: Port) => (socket ? PLUGS[socket] : DEFAULT_PLUG);
 
 /** Which of the many USB plugs an end takes. */
 const USB_ENDS: Readonly<Partial<Record<Socket, string>>> = {

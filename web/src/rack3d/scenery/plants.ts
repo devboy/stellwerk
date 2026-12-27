@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { DRAW_ORDER } from '../drawOrder.ts';
 import { standingHeight, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
+import { studioShape } from '../view/deskStudio.ts';
 import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { shared, standard } from '../surfaceMaterial.ts';
 import { litAtTheWalls } from './wallLamps.ts';
@@ -113,6 +114,7 @@ export function buildPlants(layout: WorkspaceLayout, assets: StudioAssets): Scen
   // Each plant stands on its own spot; its pot and leaves are placed from there.
   const floorSpot = new THREE.Group(),
     deskSpot = new THREE.Group();
+  deskSpot.name = studioShape('plant');
   object.add(floorSpot, deskSpot);
   fades(floorSpot, { sight: true });
   const floorBase = new THREE.Group();

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { keepNewRackInSight } from './inSight';
 import { useClearOfCorner } from './useClearOfCorner';
 import { useOpening } from './useSettled';
 import { useWelcome } from './useWelcome';
@@ -10,7 +9,7 @@ declare const __APP_DESCRIPTION__: string;
 
 /** What each choice leads to; looking around leads nowhere else. */
 const WAYS: Record<WelcomeChoice, { action?: string; sheet?: string }> = {
-  new: { action: 'planning.new' },
+  new: { action: 'planning.new-desk' },
   import: { sheet: 'planning.import' },
   look: {},
 };
@@ -35,7 +34,6 @@ export function Welcome({ lookOnly, sheet, looking, ready, run, openSheet }: Pro
       onChoose={choice => {
         const { action, sheet } = WAYS[choice];
         answer();
-        if (choice === 'look') keepNewRackInSight();
         if (action) run(action);
         if (sheet) openSheet(sheet);
       }}

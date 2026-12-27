@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { rowsShown, SizeField, Stepper } from '../../casing/SizeControls';
 import { Button, RadioChoice, ListRow, Sheet, TextField } from '../../design';
 import type { Case } from '../../generated/contracts';
-import { entryOf, newCase, sizeOf } from '../../model/caseChange';
+import { caseName, entryOf, newCase, sizeOf } from '../../model/caseChange';
 import type { CaseSize } from '../../model/caseSizes';
 import { CASES } from '../../model/libraryCases';
 import { useCasePictures } from './useCasePictures';
@@ -14,7 +14,7 @@ const LIKE = 'like';
 export function NewRackSheet({
   open,
   rack,
-  proposal,
+  propose,
   forDesk,
   onLook,
   onStart,
@@ -23,7 +23,7 @@ export function NewRackSheet({
 }: {
   /** The case of the open rack. */ open: Case;
   /** The name of the open rack. */ rack: string;
-  proposal: string;
+  /** The name a rack gets that wants this one. */ propose(wanted: string): string;
   /** Whether the new rack comes to stand on a desk. */ forDesk: boolean;
   /** The choice changed: the case to come looks different. */ onLook(inCase: Case): void;
   /** Resolves once the rack is there, or could not be started. */ onStart(
@@ -40,7 +40,7 @@ export function NewRackSheet({
     [sizes, setSizes] = useState<Record<string, Pick<CaseSize, 'hp' | 'rows'>>>(() =>
       Object.fromEntries(CASES.map(entry => [entry.name, entry.usual])),
     ),
-    [name, setName] = useState(proposal),
+    [typed, setTyped] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     id = useId();
   const offers = useMemo(
@@ -58,7 +58,8 @@ export function NewRackSheet({
   const pictures = useCasePictures(offers.map(offer => offer.inCase)),
     { inCase } = offers.find(offer => offer.value === chosen)!,
     entry = CASES.find(candidate => candidate.name === chosen),
-    size = sizeOf(inCase);
+    size = sizeOf(inCase),
+    name = typed ?? propose(caseName(inCase));
   const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
     setSizes(all => ({ ...all, [chosen]: { ...all[chosen]!, ...part } }));
   useEffect(() => onLook(inCase), [inCase]);
@@ -71,7 +72,9 @@ export function NewRackSheet({
   return (
     <Sheet
       size="beside"
-      title="New rack"
+      // A rack that joins no desk starts one of its own.
+      title={forDesk ? 'New rack' : 'New desk'}
+      detail={forDesk ? undefined : 'The desk you see stays under All racks.'}
       // The name is filled in, so it stays with the button: one may just press it.
       foot={
         <div className="planning-new-foot">
@@ -82,10 +85,10 @@ export function NewRackSheet({
             maxLength={200}
             autoComplete="off"
             form={id}
-            onChange={setName}
+            onChange={setTyped}
           />
           <Button look="main" submit form={id} disabled={busy || !name.trim()}>
-            {forDesk ? 'Put it on the desk' : 'Create rack'}
+            {forDesk ? 'Put it on the desk' : 'Start the new desk'}
           </Button>
         </div>
       }

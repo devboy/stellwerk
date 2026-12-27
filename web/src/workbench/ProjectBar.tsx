@@ -26,11 +26,9 @@ export function ProjectBar({
   state,
   actions,
   desk,
-  onNewRack,
 }: {
   workbench: Workbench;
   desk: BarThings;
-  /** Given while the way to a new rack is to be named beside the +. */ onNewRack?(): void;
   title: Feature['title'];
   state: SaveState | null;
   actions: readonly Action[];
@@ -44,7 +42,6 @@ export function ProjectBar({
       <i />
       <DeskBar
         {...desk}
-        onNewRack={onNewRack}
         atHand={
           title.naming ? (
             <RackName key={title.text} name={title.text} {...title.naming} />

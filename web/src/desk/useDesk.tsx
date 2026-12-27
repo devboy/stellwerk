@@ -11,6 +11,7 @@ import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
+import { nextPlace } from '../model/desk/nextPlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
@@ -145,7 +146,8 @@ export function useDesk(options: Options) {
     if (from.known.has(rack)) return;
     const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
     if (!step) return say(`No room left on the desk: ${landed.name} is open by itself`);
-    void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
+    const thing = step.ops.flatMap(op => (op.put?.thing.rack === rack ? [op.put.thing.id] : []))[0]!;
+    void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'added', thing }));
   }, [rack, !!landed, options.canChange]);
   /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
   const openRack = (thing: string) => {
@@ -190,7 +192,7 @@ export function useDesk(options: Options) {
     void made.then(id => {
       if (!id) return;
       choose({ on: 'thing', thing: id });
-      camera({ to: 'desk' });
+      camera({ to: 'added', thing: id });
     });
   const putGear = (id: string) => {
     changePreference<string[]>(RECENT_GEAR, [], used => [id, ...used.filter(other => other !== id)].slice(0, RECENT));
@@ -512,7 +514,7 @@ export function useDesk(options: Options) {
        */
       roomForRack(byItself: () => void): boolean {
         const size = standing.find(item => item.thing.rack === rack)?.size;
-        if (!size || freePlace(size, true, obstaclesOf(standing))) return true;
+        if (!size || nextPlace(size, true, obstaclesOf(standing))) return true;
         notify({
           text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
           action: { label: 'Open it by itself', run: byItself },

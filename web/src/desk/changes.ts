@@ -1,7 +1,7 @@
 /** The changes of a desk the studio makes, each with what it is called. */
 import type { DeskCable, DeskOp, Gear } from '../generated/contracts.ts';
 import { aThing, withItsCables } from '../model/desk/thingWords.ts';
-import { freePlace } from '../model/desk/freePlace.ts';
+import { nextPlace } from '../model/desk/nextPlace.ts';
 import type { Size } from '../model/desk/outline.ts';
 import { inSteps, obstaclesOf, type Standing } from './layout.ts';
 
@@ -17,7 +17,7 @@ type Options = {
 export function deskChanges({ change, standing, makeWay, cables, gear, say }: Options) {
   /** Puts a new thing on the next free place and gives its id; no question is asked. */
   async function put(thing: { gear: string } | { rack: string }, name: string, size: Size): Promise<string | null> {
-    const place = freePlace(size, 'rack' in thing, obstaclesOf(standing));
+    const place = nextPlace(size, 'rack' in thing, obstaclesOf(standing));
     if (!place) {
       say('There is no room left on the desk');
       return null;

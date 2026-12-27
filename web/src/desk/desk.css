@@ -18,5 +18,3 @@
 .rack3d .desk-plus button, .rack3d .desk-plus button:hover { color: transparent; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .desk-plus button { transition: none; } }
 .desk-plus button::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
-.desk-bar__new-rack { font-size: var(--text-s); color: var(--light-2); }
-.desk-bar__new-rack[hidden] { display: none; }

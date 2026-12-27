@@ -284,6 +284,8 @@ export function createRackScene(
     things,
     speakers,
     cables,
+    // In focus it stands in the dark, where a click means stepping back.
+    holder: ray => (views.closeUp() ? null : stand.pick(ray, Infinity)),
     overlay,
     surroundings,
     desk: () => (active && !costume.worn() ? (props().desk ?? null) : null),
