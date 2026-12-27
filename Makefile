@@ -1,4 +1,4 @@
-.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk
+.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -99,6 +99,8 @@ smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
 	$(MAKE) smoke-browser smoke-server smoke-desk
+	$(MAKE) site BASE=/stellwerk/ VITE_AGENT=1
+	$(MAKE) smoke-agent
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
@@ -107,6 +109,12 @@ smoke-browser:
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 smoke-desk:
 	node --experimental-strip-types --test web/smoke/deskCables.smoke.ts
+
+# Needs a page that offers to connect an agent: `make site VITE_AGENT=1`. Packs the bridge itself, and takes its port.
+# Beside a live agent: four ports, as `VITE_AGENT=1 VITE_TEST_HOOKS=1 VITE_AGENT_PORTS=61891,61892,61893,61894` for `make site`
+# and `STELLWERK_AGENT_PORTS=61891,61892,61893,61894` for `make smoke-agent`.
+smoke-agent: bridge
+	node --experimental-strip-types --test web/smoke/agent.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts
