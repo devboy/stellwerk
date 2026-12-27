@@ -60,17 +60,18 @@ export function frameAt(own: Rect, place: Place, origin: Point) {
   return { x: origin.x + place.x - middle.x, z: origin.z + place.z - middle.z, yaw };
 }
 
-/** What a thing takes of the desk: itself about its middle, and for a rack the strip beside it, counted from that middle. */
-export type Footprint = { size: Size; beside: Rect | null };
+/** What a thing takes of the desk: itself about its middle, and for a rack the modules that lie beside it. */
+/** `beside` is what lies around a rack, and `around` what that keeps clear of; both counted from its middle. */
+export type Footprint = { size: Size; beside: readonly (Rect & { id: string })[]; around?: readonly Outline[] };
 
-/** All that a thing takes where it stands: itself first, then what lies beside it. Both turn with it. */
+/** All that a thing takes where it stands: itself first, then each that lies beside it. All turn with it. */
 export function outlinesAt({ size, beside }: Footprint, place: Place): Outline[] {
-  const own = outlineAt(size, place);
-  if (!beside) return [own];
   const yaw = yawOf(place.turn);
-  const strip = cornersOf(beside).map(corner => {
-    const { x, z } = turnedPoint(corner, yaw);
-    return { x: x + place.x, z: z + place.z };
-  });
-  return [own, strip];
+  const lying = beside.map(rect =>
+    cornersOf(rect).map(corner => {
+      const { x, z } = turnedPoint(corner, yaw);
+      return { x: x + place.x, z: z + place.z };
+    }),
+  );
+  return [outlineAt(size, place), ...lying];
 }

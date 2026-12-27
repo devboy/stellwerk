@@ -7,7 +7,7 @@ const standing = (id: string, rack: string): Standing => ({
   thing: { id, rack, place: { x: 0, z: 0 } },
   name: rack,
   size: { width: 500, depth: 300 },
-  beside: null,
+  beside: [],
   place: inMillimetres({ x: 0, z: 0 }),
 });
 const ids = () => {

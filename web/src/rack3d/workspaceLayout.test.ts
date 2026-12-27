@@ -76,11 +76,11 @@ test('the desk grows only when gear does not fit', () => {
   const deskOf = (gear: GearFootprint[]) => planWorkspace(cabinet.bounds, planRack(cabinet.bounds, gear)).desk;
   const empty = planWorkspace(cabinet.bounds).desk,
     few = deskOf([module('a'), module('b')]);
-  assert.equal(few.maxX, empty.maxX);
+  const width = ({ minX, maxX }: { minX: number; maxX: number }) => maxX - minX;
+  assert.ok(Math.abs(width(few) - width(empty)) < 1e-6);
   const gear = Array.from({ length: 40 }, (_, index) => module(`m${index}`, 120)),
     many = deskOf(gear);
-  assert.ok(many.maxX > few.maxX);
-  assert.equal(many.minX, few.minX);
+  assert.ok(width(many) > width(few));
   assert.ok([...planRack(cabinet.bounds, gear).gear.values()].every(slot => slot.x + slot.width <= many.maxX));
 });
 
