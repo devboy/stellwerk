@@ -1,5 +1,5 @@
 import { HP_MM, type Gear } from '../generated/contracts.ts';
-import { caseSides, gearFace, type GearSide } from '../hardware/gearFace.ts';
+import { carries, caseSides, gearFace, type GearSide } from '../hardware/gearFace.ts';
 import type { Bounds } from './camera';
 
 /** The case around a face, and what parts one face from the next: the back lies above the top, as if leaned over. */
@@ -21,8 +21,11 @@ export function gearLayout(gear: Gear): GearLayout {
 function lay(gear: Gear): GearLayout {
   let y = 0;
   const across = gear.body.widthMm + 2 * RIM_MM;
-  // The raised back has every jack straight above where it really is, so left stays left.
-  const sides: GearSide[] = ['raised', ...caseSides(gear).filter(side => side !== 'back')];
+  // The raised back has every jack straight above where it really is, so left stays left. A bare side is not laid out.
+  const sides: GearSide[] = [
+    'raised',
+    ...caseSides(gear).filter(side => side !== 'back' && (side === 'top' || carries(gear[side]!))),
+  ];
   const parts = sides.map((side): GearPart => {
     const definition = gearFace(gear, side),
       panelWidth = definition.hp * HP_MM,
