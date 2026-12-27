@@ -78,6 +78,9 @@ export function createJackLights(): JackLights {
         .join('|');
       if (key === shown) return false;
       shown = key;
+      // The renderer never draws more instances than the first attributes it saw had, until the geometry is disposed.
+      // That also frees the buffers of the attributes that are replaced here.
+      geometry.dispose();
       if (jacks.length) {
         geometry.setAttribute(
           'center',
