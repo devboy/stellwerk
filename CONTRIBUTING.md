@@ -25,18 +25,24 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
 | `site`, `webp` | building the public page, small pictures |
 
-**Web** (`web/src/`), from the bottom up. A folder imports only from its own layer and those below; `layers.test.ts` holds that.
+**Web** (`web/src/`). Four layers lie at the bottom, each importing only from itself and those below. Every folder above them is a view or a feature: they may import each other, but `layers.edges.txt` lists who does today, and `layers.test.ts` refuses a new one.
 
 | | |
 | --- | --- |
-| `generated`, `hardware`, `model`, `planning/model` | the contract, the shapes of panel hardware, what a project means and how it changes |
+| `generated` | the contract, written by `cmd/contractgen` |
+| `hardware` | the shapes of panel hardware |
+| `model`, `planning/model` | what a project and a desk mean and how they change |
 | `backend`, `client` | the two ways to the contract (no other code fetches from the API), and the open project with its history |
 | `workbench` | state, actions, keys and sheets |
 | `views`, `design`, `overlays`, `frames`, `sound` | what the views share: pointer and hand, the look, names at the pointer, pacing, sounds |
 | `rack2d`, `rack3d`, `view3d` | the flat view, the 3D engine, and the React component around it |
-| `gearPage` | a page to look at a device with, built by `make gear-page` and no part of the app |
 | `spatial` | the views that rearrange the 3D rack: focus, search, signal world, history |
-| `casing`, `catalog`, `planning`, `share`, `keeping` | features: the case, the library, racks and patches, sharing and photos, data kept in the browser |
+| `desk` | what stands on the desk and how it is wired, in the app |
+| `casing`, `catalog`, `planning`, `share`, `keeping`, `files`, `welcome` | features: the case, the library, racks and patches, sharing and photos, data kept in the browser, opening and saving files, the first visit |
+| `release` | what the app does when a new version is out |
+| `gearPage` | a page to look at a device with, built by `make gear-page` and no part of the app |
+
+Within the views, `rack3d` imports nothing from `spatial` or `view3d`, and `views` and `spatial` know the workbench by its contract alone.
 
 One change, a module moved, goes through `views/pressMachine.ts`, `workbench/useHand.ts`, `model/moduleInHand.ts`, `client/session.ts`, `backend`, then `contract`, `app`, `project` and `filestore` or `browser`.
 
@@ -69,6 +75,10 @@ A 1U module is entered like any other, and its panel height says which of the tw
 `make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier, and adds the new forms of modules to `internal/library/earlier.json`: run it after changing a module, or `make check` asks for it. `make build` builds the app.
 
 `make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the two `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+
+## A release
+
+A push to `main` is checked by GitHub and published only if all of it is green. `make quick` is the check before a push of one's own. Where several branches are joined first: `tools/release/check.sh <worktree>` on the joined head, then `tools/release/publish.sh <commit> "<message>"` from a clean checkout of `main`, which merges, pushes and waits for the run.
 
 ## Style
 
