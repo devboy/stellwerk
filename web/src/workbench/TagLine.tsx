@@ -32,7 +32,7 @@ function FlowTagLine(props: Props) {
     { clear } = props.workbench.tagFilter;
   return (
     <>
-      <Words {...props} bar={bar} />
+      <Words {...props} bar={bar} row />
       {slot &&
         createPortal(
           <span className="tag-line__folded">
@@ -48,11 +48,15 @@ function FlowTagLine(props: Props) {
 const countWords = ({ workbench: { project, tagFilter }, between }: Props) =>
   shownCablesWords(countCables(project, between, tagFilter.cables), countCables(project, between));
 
-function Words({ bar, ...props }: Props & { bar: RefObject<HTMLDivElement | null> }) {
+function Words({
+  bar,
+  row,
+  ...props
+}: Props & { bar: RefObject<HTMLDivElement | null>; /** It stays in one line, or isn't there. */ row?: boolean }) {
   const { tags: tagging, tagFilter } = props.workbench,
     tags = tagging.project.patch.paths.filter(({ id }) => tagFilter.ids.includes(id));
   return (
-    <div ref={bar} className="tag-line k-solid k-ui" role="status">
+    <div ref={bar} className="tag-line k-solid k-ui" data-row={row || undefined} role="status">
       <span>Showing</span>
       {tags.map(({ id, label, color }, index) => (
         <span key={id} className="tag-line__tag">
