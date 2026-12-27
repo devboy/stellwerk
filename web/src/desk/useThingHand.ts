@@ -23,7 +23,8 @@ export function useThingHand(
     now = before ? { ...before, place: held!.place } : null,
     // Racks and gear heed only each other; what is of the studio keeps off everything.
     things = standing.filter(item => !('studio' in item)),
-    why = now && whyNot(now, 'studio' in now ? standing : things);
+    // Its loose modules find new places once it is down, so only its case has to fit.
+    why = now && whyNot({ ...now, beside: [] }, 'studio' in now ? standing : things);
   const move = (at: (place: Place) => Place) => setHeld(current => current && { ...current, place: at(current.place) });
 
   return {

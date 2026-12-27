@@ -2,6 +2,7 @@ import type { Project } from '../generated/contracts.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import type { Cabinet } from './cabinet.ts';
 import type { Floor } from './cableShading.ts';
+import { caseOutline, middleOf, type Footprint } from '../model/desk/outline.ts';
 import { panelSize } from './faceplates.ts';
 import { isParked, MODULE_DEPTH_MM } from './moduleObject.ts';
 import { boxSolid, extrudedSolid, type Obstacle } from './obstacles.ts';
@@ -22,7 +23,7 @@ const KNOB_CLEARANCE = 9;
 const GEAR_HEIGHT = MODULE_DEPTH_MM + 3;
 
 /** Footprints of everything that lies beside the case, in project order, followed by what is about to join it. */
-function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new Set()): GearFootprint[] {
+export function looseModules(project: Project, alsoParked: ReadonlySet<string> = new Set()): GearFootprint[] {
   const { drawn, placements } = indexProject(project);
   const joining = (id: string) => alsoParked.has(id) && placements.has(id);
   const ordered = [
@@ -39,14 +40,37 @@ function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new 
   });
 }
 
-/** `before` is the layout until now; gear stays where it lay, whatever comes or goes around it. */
+/** The places the desk has given them, as a layout to go on from. */
+function asGiven(bounds: Bounds3, { beside }: Footprint): Pick<RackLayout, 'gear' | 'gearOrigin'> {
+  const middle = middleOf(caseOutline(bounds));
+  return {
+    gearOrigin: { x: bounds.max.x, z: bounds.min.z },
+    gear: new Map(
+      beside.map(({ id, minX, maxX, minZ, maxZ }) => [
+        id,
+        { id, x: middle.x + minX, z: middle.z + minZ, width: maxX - minX, depth: maxZ - minZ },
+      ]),
+    ),
+  };
+}
+
+/**
+ * `before` is the layout until now; gear stays where it lay, whatever comes or goes around it. `onDesk` is what the desk
+ * says of this rack: where its modules lie, and what they keep clear of.
+ */
 export function planBeside(
   project: Project,
   cabinet: { bounds: Bounds3 },
   before?: RackLayout,
   alsoParked?: ReadonlySet<string>,
+  onDesk?: Footprint,
 ): RackLayout {
-  return planRack(cabinet.bounds, gearFootprints(project, alsoParked), before);
+  return planRack(
+    cabinet.bounds,
+    looseModules(project, alsoParked),
+    onDesk ? asGiven(cabinet.bounds, onDesk) : before,
+    onDesk?.around,
+  );
 }
 
 /** The level surfaces cables shade where they rest on them: the desk and what lies on it, both in the world. */

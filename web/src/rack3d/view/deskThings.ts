@@ -54,6 +54,7 @@ export function createDeskThings({ instruments, libraries, caseKit, props, onHan
         // The one at hand shows the project as the view has it, which can be another state of it than the stored one.
         project: () => (built === hand || built.view?.kind !== 'rack' ? props().project : built.view.project),
         faceplateOpacity: () => props().faceplateOpacity,
+        onDesk: () => built.view?.footprint,
       }),
     };
     instruments.add(built.unit.object);

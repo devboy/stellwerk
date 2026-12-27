@@ -1,8 +1,9 @@
 import type { Project } from '../generated/contracts.ts';
-import { caseOutline, cornersOf, rectAround, type Rect } from '../model/desk/outline.ts';
+import type { Loose } from '../model/desk/lying.ts';
+import { caseOutline, type Rect } from '../model/desk/outline.ts';
 import { createCaseKit } from './body/kit.ts';
 import { buildCabinet } from './cabinet.ts';
-import { planBeside } from './deskGear.ts';
+import { looseModules } from './deskGear.ts';
 import type { Bounds3 } from './workspaceLayout.ts';
 
 const known = new Map<string, Bounds3>();
@@ -23,19 +24,7 @@ function caseBounds(project: Project): Bounds3 {
   return own;
 }
 
-/**
- * What a rack takes of the desk, in its own frame: its case, and the strip from the first to the last thing that lies
- * beside it, or null while nothing lies there.
- */
-export function rackFootprint(project: Project): { case: Rect; beside: Rect | null } {
-  const bounds = caseBounds(project),
-    lying = [...planBeside(project, { bounds }).gear.values()];
-  return {
-    case: caseOutline(bounds),
-    beside: lying.length
-      ? rectAround(
-          lying.flatMap(({ x, z, width, depth }) => cornersOf({ minX: x, maxX: x + width, minZ: z, maxZ: z + depth })),
-        )
-      : null,
-  };
+/** What a rack takes of the desk: its case, in its own frame, and the modules that are not in it. */
+export function rackFootprint(project: Project): { case: Rect; loose: Loose[] } {
+  return { case: caseOutline(caseBounds(project)), loose: looseModules(project) };
 }

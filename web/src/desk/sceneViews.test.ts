@@ -37,7 +37,7 @@ test('a device that is there before the rack is measured leaves the desk unframe
     });
 
   assert.equal(views(new Map()), null);
-  const measured = views(new Map([['rack', { size: { width: 450, depth: 300 }, beside: null }]]))!;
+  const measured = views(new Map([['rack', { size: { width: 450, depth: 300 }, beside: [] }]]))!;
   const { layout } = layBoard(measured, 'rack', false, layoutRack(project));
   assert.ok(layout.content.width > layout.caseBounds.width);
 });

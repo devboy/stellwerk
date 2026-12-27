@@ -31,7 +31,7 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
     set = studioSet(kept);
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, centre, set) };
-  return STUDIO_KINDS.flatMap(kind => {
+  const studio: StudioStanding[] = STUDIO_KINDS.flatMap(kind => {
     const at = where[kind],
       mine = kept.find(item => item.kind === kind);
     // One that found no room on the desk stands on the floor, and is not on the desk to be taken.
@@ -44,12 +44,20 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
         thing: { id: studioId(kind), place: inSteps(place) },
         name: STUDIO_NAMES[kind],
         size: { width, depth },
-        beside: null,
+        beside: [],
         place,
         studio: kind,
         placed: !!mine?.place,
       },
     ];
+  });
+  // A module laid on the desk may come to where one of them stands; it is aside for as long as that lies there.
+  const lying = standing.flatMap(item => outlinesOf(item).slice(1));
+  return studio.map(item => {
+    if (!outlinesOf(item).some(own => lying.some(module => !fits(own, module, 0)))) return item;
+    const others = studio.filter(other => other !== item).flatMap(outlinesOf),
+      aside = nearestFree(item, desk, [...outlines, ...others]);
+    return aside ? { ...item, place: aside } : item;
   });
 }
 

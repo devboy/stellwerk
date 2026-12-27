@@ -1,4 +1,7 @@
 /** Where the things of a desk are, in millimetres, and whether one fits where it is wanted. */
+import { lay, type Loose } from '../model/desk/lying.ts';
+import { turnedPoint } from '../model/desk/outline.ts';
+import { yawOf } from '../model/desk/place.ts';
 import {
   DESK_GRID,
   type Gear,
@@ -29,7 +32,9 @@ export const inSteps = (place: Place): Place => ({ ...place, x: place.x / STEP, 
 
 export const placeAt = (place: Place, { x, z }: Point): Place => ({ ...place, x: snapped(x), z: snapped(z) });
 
-export type Standing = { thing: Thing; name: string; place: Place } & Footprint;
+/** `loose` are the modules of a rack that are not in its case. */
+export type Standing = { thing: Thing; name: string; place: Place; loose?: readonly Loose[] } & Footprint;
+export type Measured = Pick<Standing, 'size' | 'beside' | 'loose'>;
 
 /** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
 export const present = (things: readonly Thing[], atHand: string, deleted: ReadonlySet<string>): readonly Thing[] =>
@@ -39,13 +44,13 @@ export const present = (things: readonly Thing[], atHand: string, deleted: Reado
 export const standingOf = (
   things: readonly Thing[],
   gear: ReadonlyMap<string, Gear>,
-  footprints: ReadonlyMap<string, Footprint>,
+  footprints: ReadonlyMap<string, Measured>,
   rackName: (rack: string) => string,
 ): Standing[] =>
   things.flatMap(thing => {
     const device = thing.gear ? gear.get(thing.gear) : undefined,
       taken = device
-        ? { size: { width: device.size.widthMm, depth: device.size.depthMm }, beside: null }
+        ? { size: { width: device.size.widthMm, depth: device.size.depthMm }, beside: [] }
         : footprints.get(thing.rack ?? '');
     if (!taken) return [];
     return [{ thing, name: device?.model ?? rackName(thing.rack!), ...taken, place: inMillimetres(thing.place) }];
@@ -58,6 +63,22 @@ export const partsOf = (
 ): DeskParts => ({ things, project: id => racks.get(id), gear: id => gear.get(id) });
 
 export const outlinesOf = ({ size, beside, place }: Standing) => outlinesAt({ size, beside }, place);
+
+/** Lays the loose modules of each rack beside it, clear of all that stands there, one rack after the other. */
+export function lieLoose(standing: readonly Standing[]): Standing[] {
+  const done = [...standing];
+  for (const [index, item] of standing.entries()) {
+    if (!item.loose?.length) continue;
+    const yaw = yawOf(item.place.turn),
+      { width, depth } = item.size;
+    const around = done
+      .flatMap((other, at) => (at === index ? [] : outlinesOf(other)))
+      .map(outline => outline.map(({ x, z }) => turnedPoint({ x: x - item.place.x, z: z - item.place.z }, -yaw)));
+    const own = cornersOf({ minX: -width / 2, maxX: width / 2, minZ: -depth / 2, maxZ: depth / 2 });
+    done[index] = { ...item, around, beside: lay(own, item.loose, around) };
+  }
+  return done;
+}
 
 /** What a new thing has to keep clear of: all of it, of which only a case hides what is behind. */
 export const obstaclesOf = (standing: readonly Standing[]) =>

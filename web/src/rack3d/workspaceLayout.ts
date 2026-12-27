@@ -12,7 +12,8 @@ import {
   type StudioSet,
 } from '../model/desk/decor.ts';
 import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
-import { caseOutline, cornersOf, type Rect, middleOf } from '../model/desk/outline.ts';
+import { lay } from '../model/desk/lying.ts';
+import { caseOutline, cornersOf, middleOf, sizeOf, type Outline, type Rect } from '../model/desk/outline.ts';
 
 export type Point3 = { x: number; y: number; z: number };
 export type Bounds3 = { min: Point3; max: Point3 };
@@ -53,11 +54,8 @@ export type WorkspaceLayout = {
 
 const DESK_HEIGHT = 740;
 export const DESK_THICKNESS = 40;
-const GEAR_GAP = 16;
-const GEAR_CASE_GAP = 72;
 const DROP_CASE_GAP = 8;
 const GEAR_EDGE_MARGIN = 48;
-const DESK_GROWTH_STEP = 100;
 /** As wide as this it is under the smallest desk; under a wider one it keeps `rim` showing at the sides. */
 export const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560, rim: 600 };
 /**
@@ -71,95 +69,54 @@ export const BACK_PIERS = { offset: 1920, width: 520, depth: 190 };
 export const ON_THE_PANELS = 64;
 const TWEETER_HEIGHT = 1200;
 const LISTENER_DISTANCE = 1500;
-/** The part of the desk from its back edge that gear may lie in, two modules deep, however shallow the case is. */
-const GEAR_ROOM_DEPTH = 340;
 
-/** The free spot nearest the front of the desk, then nearest the case. */
-function freeSlot(item: GearFootprint, taken: readonly GearSlot[], area: SurfaceRect): GearSlot | null {
-  const fronts = [area.maxZ, ...taken.map(slot => slot.z - GEAR_GAP)].sort((a, b) => b - a);
-  const lefts = [area.minX, ...taken.map(slot => slot.x + slot.width + GEAR_GAP)].sort((a, b) => a - b);
-  for (const front of fronts)
-    for (const x of lefts) {
-      const z = front - item.depth;
-      if (z < area.minZ || x + item.width > area.maxX) continue;
-      if (
-        taken.every(
-          slot =>
-            x >= slot.x + slot.width + GEAR_GAP ||
-            slot.x >= x + item.width + GEAR_GAP ||
-            z >= slot.z + slot.depth + GEAR_GAP ||
-            slot.z >= z + item.depth + GEAR_GAP,
-        )
-      )
-        return { ...item, x, z };
-    }
-  return null;
-}
-
-/** Gear that already has a place keeps it. The area widens only when a newcomer does not fit in it. */
-function packGear(footprints: readonly GearFootprint[], area: SurfaceRect, kept: ReadonlyMap<string, GearSlot>) {
-  const depth = area.maxZ - area.minZ;
-  const placeable = footprints.map(item => ({ ...item, depth: Math.min(item.depth, depth) }));
-  const placed = new Map<string, GearSlot>();
-  let maxX = area.maxX;
-  for (const item of placeable) {
-    const slot = kept.get(item.id);
-    if (
-      !slot ||
-      slot.width !== item.width ||
-      slot.depth !== item.depth ||
-      slot.x < area.minX ||
-      slot.z + slot.depth > area.maxZ
-    )
-      continue;
-    placed.set(item.id, slot);
-    while (slot.x + slot.width > maxX) maxX += DESK_GROWTH_STEP;
-  }
-  for (const item of placeable) {
-    if (placed.has(item.id)) continue;
-    let slot = freeSlot(item, [...placed.values()], { ...area, maxX });
-    while (!slot) {
-      maxX += DESK_GROWTH_STEP;
-      slot = freeSlot(item, [...placed.values()], { ...area, maxX });
-    }
-    placed.set(item.id, slot);
-  }
-  return { slots: new Map(placeable.map(item => [item.id, placed.get(item.id)!])), maxX };
-}
-
-/** `before` is how things lay until now: gear keeps its place beside the case, whatever size that has become. */
+/**
+ * `before` is how things lay until now: gear keeps its place beside the case, whatever size that has become. `around` is
+ * what else stands on the desk, counted from the middle of the case.
+ */
 export function planRack(
   caseBounds: Bounds3,
   footprints: readonly GearFootprint[],
   before?: Pick<RackLayout, 'gear' | 'gearOrigin'>,
+  around: readonly Outline[] = [],
 ): RackLayout {
-  const { min, max } = caseBounds;
-  // The desk this rack would have to itself: gear lies on that, wherever else things stand.
-  const own = deskFor(caseOutline(caseBounds), []);
-  const area: SurfaceRect = {
-    minX: max.x + GEAR_CASE_GAP,
-    maxX: own.maxX - GEAR_EDGE_MARGIN,
-    minZ: own.minZ + GEAR_EDGE_MARGIN,
-    maxZ: own.maxZ - GEAR_EDGE_MARGIN,
-  };
+  const { min, max } = caseBounds,
+    outline = caseOutline(caseBounds),
+    middle = middleOf(outline),
+    { width, depth } = sizeOf(outline);
+  // The desk this rack would have to itself, which modules can be dropped on.
+  const own = deskFor(outline, []);
   const gearOrigin = { x: max.x, z: min.z };
   const kept = new Map(
     before &&
-      [...before.gear].map(([id, slot]) => [
-        id,
-        { ...slot, x: slot.x + (gearOrigin.x - before.gearOrigin.x), z: slot.z + (gearOrigin.z - before.gearOrigin.z) },
-      ]),
+      [...before.gear].map(([id, slot]) => {
+        const minX = slot.x + (gearOrigin.x - before.gearOrigin.x) - middle.x,
+          minZ = slot.z + (gearOrigin.z - before.gearOrigin.z) - middle.z;
+        return [id, { minX, maxX: minX + slot.width, minZ, maxZ: minZ + slot.depth }];
+      }),
   );
-  const packed = packGear(
+  const laid = lay(
+    cornersOf({ minX: -width / 2, maxX: width / 2, minZ: -depth / 2, maxZ: depth / 2 }),
     footprints,
-    { ...area, maxZ: Math.min(area.maxZ, Math.max(max.z, own.minZ + GEAR_ROOM_DEPTH)) },
+    around,
     kept,
+  );
+  const gear = new Map(
+    laid.map(({ id, minX, maxX, minZ, maxZ }) => [
+      id,
+      { id, x: middle.x + minX, z: middle.z + minZ, width: maxX - minX, depth: maxZ - minZ },
+    ]),
   );
   return {
     topY: min.y,
-    gear: packed.slots,
+    gear,
     gearOrigin,
-    dropArea: { minX: max.x + DROP_CASE_GAP, maxX: packed.maxX + GEAR_EDGE_MARGIN, minZ: own.minZ, maxZ: own.maxZ },
+    dropArea: {
+      minX: max.x + DROP_CASE_GAP,
+      maxX: Math.max(own.maxX, ...[...gear.values()].map(slot => slot.x + slot.width + GEAR_EDGE_MARGIN)),
+      minZ: own.minZ,
+      maxZ: own.maxZ,
+    },
   };
 }
 
@@ -169,7 +126,7 @@ export function planRack(
  */
 export function planWorkspace(
   first: Bounds3,
-  beside?: Pick<RackLayout, 'gear' | 'dropArea'>,
+  beside?: Pick<RackLayout, 'gear'>,
   others: readonly Bounds3[] = [],
   set: StudioSet = {},
 ): WorkspaceLayout {
@@ -177,10 +134,13 @@ export function planWorkspace(
   const floorY = topY - DESK_HEIGHT;
 
   const standing = [first, ...others].map(caseOutline);
-  const under = deskUnder(standing.map(cornersOf));
-  // Gear that is parked widens the desk as far as it needs to.
-  const area = { ...under, maxX: Math.max(under.maxX, beside?.dropArea.maxX ?? under.maxX) };
-  const desk = { ...area, topY, thickness: DESK_THICKNESS };
+  const lying = [...(beside?.gear.values() ?? [])].map(({ x, z, width, depth }) => ({
+    minX: x,
+    maxX: x + width,
+    minZ: z,
+    maxZ: z + depth,
+  }));
+  const desk = { ...deskUnder([...standing, ...lying].map(cornersOf)), topY, thickness: DESK_THICKNESS };
   // The room is laid out about the middle of the desk, which lies under what stands on it.
   const centerX = middleOf(desk).x;
   const deskBack = desk.minZ,
@@ -202,12 +162,6 @@ export function planWorkspace(
     maxZ: rugBack + RUG.depth,
     thickness: RUG.thickness,
   };
-  const lying = [...(beside?.gear.values() ?? [])].map(({ x, z, width, depth }) => ({
-    minX: x,
-    maxX: x + width,
-    minZ: z,
-    maxZ: z + depth,
-  }));
   const { lamp, plant } = lampAndPlant(desk, [...standing, ...lying], set);
   const { cactus, headphones } = smallThings(desk, [...standing, ...lying], { lamp, plant }, centerX, set);
   const setDown = (place: DecorPlace | null) =>
