@@ -22,6 +22,8 @@ export function scenario<Site extends Served>(
   name: string,
   serve: () => Promise<Site>,
   run: (site: Site, newProfile: (preferences?: Record<string, unknown>) => Promise<Profile>) => Promise<void>,
+  /** `chip` draws with the computer's graphics chip, for what takes too long in software; a runner has none. */
+  graphics: 'software' | 'chip' = 'software',
 ) {
   // Only against a hang: every wait inside has its own end.
   test(name, { timeout: 900_000 }, async () => {
@@ -31,7 +33,7 @@ export function scenario<Site extends Served>(
       channel: 'chrome',
       executablePath: process.env.CHROME,
       headless: !onX,
-      args: [...SOFTWARE_3D, '--ignore-gpu-blocklist'],
+      args: [...(graphics === 'chip' ? ['--enable-gpu'] : SOFTWARE_3D), '--ignore-gpu-blocklist'],
     });
     try {
       await run(site, async preferences => {

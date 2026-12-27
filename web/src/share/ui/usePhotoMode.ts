@@ -35,7 +35,10 @@ import type { ViewfinderHandle } from './Viewfinder.tsx';
 export function usePhotoMode(workbench: Workbench) {
   const project = useMemo(() => workbench.shown?.project ?? workbench.project, []),
     { animations, notify, openSheet, selection } = workbench;
-  const studio = usePhotoStudio(workbench, project),
+  const studio = usePhotoStudio(workbench, project, why => {
+      openSheet(null);
+      notify({ text: why, tone: 'problem' });
+    }),
     viewfinder = useRef<ViewfinderHandle>(null);
   const [settings, setSettings] = useState<Settings>(() => ({ ...START, title: workbench.patchName, detail: '' }));
   const [lens, setLens] = useState<Lens>({ focalMm: 50, stop: 2, focusMm: 1000 }),

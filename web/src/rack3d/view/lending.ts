@@ -149,11 +149,11 @@ export function createLending(parts: LendingParts) {
       },
     };
   };
-  return async function lend(own: () => Scene3DProps): Promise<LentScene | null> {
+  return async function lend(own: () => Scene3DProps, until: AbortSignal): Promise<LentScene | null> {
     // Whatever is away from its place in the rack goes home first.
-    while ((!parts.complete() || views.takesOver()) && !parts.disposed())
+    while ((!parts.complete() || views.takesOver()) && !parts.disposed() && !until.aborted)
       await new Promise(resolve => setTimeout(resolve, LOOK_AGAIN_MS));
-    if (parts.disposed() || costume.worn()) return null;
+    if (parts.disposed() || until.aborted || costume.worn()) return null;
     const { presentation, studioEnvironment } = own();
     look.arrival.end();
     const wear = (next: Costume | null) => {

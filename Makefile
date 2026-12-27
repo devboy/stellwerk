@@ -1,4 +1,4 @@
-.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
+.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk smoke-picture
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the first example
@@ -94,7 +94,7 @@ gear-page: web/node_modules
 smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
-	$(MAKE) smoke-browser smoke-server smoke-desk
+	$(MAKE) smoke-browser smoke-server smoke-desk smoke-picture
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
@@ -103,6 +103,10 @@ smoke-browser:
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 smoke-desk:
 	node --experimental-strip-types --test web/smoke/deskCables.smoke.ts
+
+# The share page's picture from every way into 2D; needs `site` and a graphics chip.
+smoke-picture:
+	node --experimental-strip-types --test web/smoke/sharePicture.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

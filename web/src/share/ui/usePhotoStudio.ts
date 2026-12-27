@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '../../generated/contracts.ts';
 import type { Workbench } from '../../workbench/api.ts';
+import { bounded } from '../studio/pictureWait.ts';
+import { messageOf } from '../../loading/parts.ts';
 import { openPhotoStudio, type PhotoStudio } from '../studio/photoStudio.ts';
 
 function has3D(): boolean {
@@ -9,8 +11,15 @@ function has3D(): boolean {
   return !!gl;
 }
 
-/** Borrows the rack for as long as a component is shown. Null while it is not there yet. Closes the sheet where there is no 3D to photograph. */
-export function usePhotoStudio(workbench: Workbench, project: Project): PhotoStudio | null {
+/**
+ * Borrows the rack for as long as a component is shown. Null while it is not there yet, and for good once `refused` has
+ * been told why. Closes the sheet where there is no 3D to photograph.
+ */
+export function usePhotoStudio(
+  workbench: Workbench,
+  project: Project,
+  refused: (why: string) => void,
+): PhotoStudio | null {
   const [studio, setStudio] = useState<PhotoStudio | null>(null),
     now = useRef(workbench);
   now.current = workbench;
@@ -22,14 +31,21 @@ export function usePhotoStudio(workbench: Workbench, project: Project): PhotoStu
     }
     const leaving = new AbortController();
     let opened: PhotoStudio | null = null;
-    void openPhotoStudio(() => now.current.scene3D(), project, leaving.signal).then(next => {
-      if (leaving.signal.aborted) {
-        next?.close();
-        return;
-      }
-      opened = next;
-      setStudio(next);
-    });
+    void bounded(signal => openPhotoStudio(() => now.current.scene3D(), project, signal), leaving.signal).then(
+      next => {
+        if (leaving.signal.aborted) {
+          next?.close();
+          return;
+        }
+        opened = next;
+        setStudio(next);
+      },
+      error => {
+        if (leaving.signal.aborted) return;
+        console.error(error);
+        refused(messageOf(error));
+      },
+    );
     return () => {
       leaving.abort();
       opened?.close();

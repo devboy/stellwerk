@@ -22,7 +22,7 @@ export async function openPhotoStudio(
   signal: AbortSignal,
 ): Promise<PhotoStudio | null> {
   while (!signal.aborted) {
-    const lent = await sceneNow()?.lend();
+    const lent = await sceneNow()?.lend(signal);
     if (!lent) {
       await new Promise(resolve => setTimeout(resolve, LOOK_AGAIN_MS));
       continue;
