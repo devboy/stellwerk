@@ -1,4 +1,4 @@
-.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
+.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk smoke-pointer
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the first example
@@ -94,15 +94,20 @@ gear-page: web/node_modules
 smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
-	$(MAKE) smoke-browser smoke-server smoke-desk
+	$(MAKE) smoke-browser smoke-server smoke-desk smoke-pointer
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
 	node --experimental-strip-types --test web/smoke/browserMode.smoke.ts
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
+# ONLY runs the scenarios whose name holds it.
 smoke-desk:
-	node --experimental-strip-types --test --test-concurrency=1 web/smoke/deskCables.smoke.ts web/smoke/cableStand.smoke.ts
+	node --experimental-strip-types --test $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/deskCables.smoke.ts
+
+# What the author of a change shows with the pointer, one file each: CONTRIBUTING.md says how. The same build.
+smoke-pointer:
+	node --experimental-strip-types --test --test-concurrency 1 $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/pointer/*.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

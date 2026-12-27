@@ -65,12 +65,20 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
 
-  # Patching between rack and device in 3D, which takes minutes where there is no graphics chip: beside the others.
+  # What is done with the pointer, most of it in 3D, which takes minutes where there is no graphics chip: side by side.
   desk:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: from the device, make: smoke-desk ONLY="from the device" }
+          - { name: from the rack, make: smoke-desk ONLY="from the rack" }
+          - { name: pointer, make: smoke-pointer }
+    name: desk (${{ matrix.name }})
     concurrency:
-      group: ci-${{ github.ref }}-desk
+      group: ci-${{ github.ref }}-desk-${{ matrix.name }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,13 +87,13 @@ jobs:
       - uses: ./.github/actions/toolchain
       - uses: ./.github/actions/make-with-faces
         with:
-          # The scenario asks the app about jacks and cables, which only such a build answers. It is not published.
+          # The scenarios ask the app about jacks and cables, which only such a build answers. It is not published.
           target: build VITE_TEST_HOOKS=1
-      - run: xvfb-run -a make smoke-desk
+      - run: xvfb-run -a make ${{ matrix.make }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: smoke-desk
+          name: smoke-desk-${{ matrix.name }}
           path: build/smoke
           if-no-files-found: ignore
 

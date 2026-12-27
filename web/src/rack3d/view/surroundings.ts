@@ -210,8 +210,12 @@ export function createSurroundings({
       return moved;
     },
     studio: () =>
-      desk() && layout && studioVisible()
-        ? studioBodies(layout, room.studioThing, stand.frame().applyMatrix4(holder.matrixWorld))
+      desk() && layout
+        ? studioBodies(
+            layout,
+            studioVisible() ? room.studioThing : null,
+            stand.frame().applyMatrix4(holder.matrixWorld),
+          )
         : [],
     holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),

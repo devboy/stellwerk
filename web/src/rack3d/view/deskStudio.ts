@@ -42,17 +42,18 @@ export const withStudio = (before: WorkspaceLayout, now: WorkspaceLayout): Works
  */
 export function studioBodies(
   layout: WorkspaceLayout,
-  shapeOf: (kind: StudioDecor) => THREE.Object3D | null,
+  /** Null while the room is off, with whose things only the holder stays, which hangs on the rack. */
+  shapeOf: ((kind: StudioDecor) => THREE.Object3D | null) | null,
   holder: THREE.Box3,
 ): StudioBody[] {
-  const small = KINDS.flatMap(kind => {
+  const small = (shapeOf ? KINDS : []).flatMap(kind => {
     const at = layout[AT[kind]];
     if (!at) return [];
     const { width, depth, height } = STUDIO_SIZE[kind];
     return [
       {
         thing: studioId(kind),
-        body: shapeOf(kind),
+        body: shapeOf!(kind),
         box: new THREE.Box3(
           new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
           new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
