@@ -33,6 +33,10 @@ const HALO_MM = 3,
 const ENDS_MM = 45;
 /** What is left of the colour of the jacket itself, next to its light. */
 const BODY = { lit: 0.22, dim: 0.06 };
+/** How solid the jacket of a cable stays that is only there to show what else there is. */
+const FAINT = 0.3;
+/** By how much a cable that is asked for is thicker, so that a chain of them reads from afar. */
+const HEAVIER_MM = 1.1;
 
 /** Red is light and green the place of its line across. Its smaller copies average fine detail away before it could flicker. */
 function createShape({ periodMm, shade }: KindDescription): THREE.DataTexture {
@@ -73,6 +77,9 @@ const placeVertex = 'vPlace = streamWay > 0.0 ? cableAlong : stream.z - cableAlo
 const fragment =
   'varying float vPlace;\nvec4 streamAt() { return texture( streamShape, vec2( ( vPlace - stream.y ) / stream.w, 0.5 ) ); }';
 
+/** How much of a cable is left beside others that matter more, from 0 to 1. Its jacket and its plugs go by it alike. */
+export const presenceOf = (level: number) => Math.min(1, level / 0.5);
+
 export function createStreamCoat({ color, kind, reversed, certain }: StreamLook): StreamCoat {
   const description = KINDS[kind];
   const stream = { value: new THREE.Vector4(0, 0, 1, description.periodMm) };
@@ -82,7 +89,8 @@ export function createStreamCoat({ color, kind, reversed, certain }: StreamLook)
     streamWay: { value: reversed ? -1 : 1 },
     streamLine: { value: new THREE.Vector2(description.lineMm, description.around) },
   };
-  const body = { value: 1 };
+  const body = { value: 1 },
+    weight = { value: 0 };
   const light = lightOf(color),
     core = light.clone().lerp(new THREE.Color(1, 1, 1), 0.4);
   const jacket = new THREE.MeshPhysicalMaterial({
@@ -98,10 +106,14 @@ export function createStreamCoat({ color, kind, reversed, certain }: StreamLook)
       streamLight: { value: light },
       streamCore: { value: core },
       streamBody: body,
+      streamWeight: weight,
     });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n${common}${vertex}`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>\n${placeVertex}`);
+      .replace('#include <common>', `#include <common>\n${common}${vertex}uniform float streamWeight;`)
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>\n${placeVertex}\ntransformed += objectNormal * streamWeight;`,
+      );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
@@ -160,6 +172,9 @@ export function createStreamCoat({ color, kind, reversed, certain }: StreamLook)
     show(strength, level, seconds, length) {
       stream.value.set(strength * level, certain ? travelled(description, seconds) : 0, length, description.periodMm);
       body.value = 1 + (BODY.dim + (BODY.lit - BODY.dim) * level - 1) * strength;
+      jacket.opacity = 1 - (1 - FAINT) * strength * (1 - presenceOf(level));
+      // Only what is asked for is brighter than a patch at rest.
+      weight.value = HEAVIER_MM * strength * Math.max(0, level - 0.8) * 5;
     },
     arrival: () => (certain ? description.arrival(wrap(stream.value.z - stream.value.y, description.periodMm)) : 0),
     dispose() {
