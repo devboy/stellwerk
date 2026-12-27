@@ -11,6 +11,7 @@ import type { Director, Layout } from '../motion/director.ts';
 import type { Pose } from '../motion/pose.ts';
 import { glide, type Timing } from '../motion/travel.ts';
 import type { FlatPlan } from './flatPlan.ts';
+import { flatStage } from './flatStage.ts';
 
 /**
  * The way between the rack in the room and the same rack as a flat plan. The rows fold out in front of the case while the
@@ -18,16 +19,17 @@ import type { FlatPlan } from './flatPlan.ts';
  * panel lies exactly where the flat view draws it, so that can take over unseen.
  */
 export type FlatPassage = {
-  /** Lays out the plan. Every module has to be where it belongs, and every cable has to hang. */
-  read(project: Project, plan: FlatPlan, caseBounds: THREE.Box3, cameFrom: CameraPose): void;
+  /**
+   * Lays out the plan. Every module has to be where it belongs, and every cable has to hang. `bounds` is what all of it
+   * takes, as seen from the rack.
+   */
+  read(project: Project, plan: FlatPlan, bounds: THREE.Box3, cameFrom: CameraPose): void;
   /** `progress` leads from the rack at 0 to the plan at 1. It takes the camera along. */
   show(progress: number): void;
   light(): LitScene;
   keyLight(): KeyPlace;
 };
 
-/** The plan stands in front of the case and above the desk, so that nothing is in its way. */
-const STAGE = { ahead: 70, aboveDesk: 40 };
 /** From so far away, the height of a knob shifts nothing by more than a pixel. */
 const FAR_MM = 9000;
 const ROWS_SPREAD = 0.2;
@@ -50,7 +52,8 @@ export function createFlatPassage({
   rig: CameraRig;
   updateMatrices(): void;
 }): FlatPassage {
-  let layout: Layout = { modules: new Map() },
+  let fading: ReadonlySet<string> = new Set(),
+    layout: Layout = { modules: new Map() },
     from: CameraPose | null = null,
     to: CameraPose | null = null,
     drawn = false,
@@ -68,11 +71,13 @@ export function createFlatPassage({
     key: KeyPlace = { from: new THREE.Vector3(), onto: new THREE.Vector3(), part: 0 };
 
   return {
-    read(project, plan, caseBounds, cameFrom) {
-      const z = caseBounds.max.z + STAGE.ahead,
-        top = caseBounds.min.y + STAGE.aboveDesk + plan.bottom,
-        left = (caseBounds.min.x + caseBounds.max.x) / 2 - plan.middle.x;
-      const onPlan = (x: number, y: number, ahead = 0) => new THREE.Vector3(left + x, top - y, z + ahead);
+    read(project, plan, bounds, cameFrom) {
+      // The plan stands in the world, facing the front; modules and lamps count from where the rack stands.
+      const stands = rack.stands(),
+        toRack = stands.clone().invert(),
+        unturned = new THREE.Quaternion().setFromRotationMatrix(toRack),
+        onPlan = flatStage(bounds.clone().applyMatrix4(stands), plan.extent);
+      const middle = { x: plan.extent.x + plan.extent.width / 2, y: plan.extent.y + plan.extent.height / 2 };
       const modules = new Map<string, Pose>(),
         timing = new Map<string, Timing>(),
         last = Math.max(1, plan.rows.length - 1);
@@ -80,14 +85,18 @@ export function createFlatPassage({
         for (const id of ids)
           timing.set(id, { start: (ROWS_SPREAD * row) / last, end: 1 - ROWS_SPREAD * (1 - row / last) });
       });
-      for (const [id, { x, y, width, height }] of plan.modules)
-        modules.set(id, {
-          position: onPlan(x + width / 2, y + height / 2),
-          quaternion: new THREE.Quaternion(),
-          scale: 1,
-        });
+      for (const [id, { x, y, width, height }] of plan.modules) {
+        const size = rack.size(id);
+        if (size)
+          modules.set(id, {
+            position: onPlan(x + width / 2, y + height / 2).applyMatrix4(toRack),
+            quaternion: unturned,
+            scale: width / size.width,
+          });
+      }
       layout = { modules, timing };
       cables.read(project);
+      fading = plan.fading;
       for (const cable of cables.all()) {
         const line = plan.cables.get(cable.id),
           depth = cable.jacks.map(({ position: { z: seat } }) => seat);
@@ -111,12 +120,16 @@ export function createFlatPassage({
         distance: FAR_MM,
         fov: THREE.MathUtils.radToDeg(2 * Math.atan(seen.height / 2 / FAR_MM)),
       };
-      key.onto.copy(onPlan(plan.middle.x, plan.middle.y));
-      key.from.copy(key.onto).add(new THREE.Vector3(KEY.across, KEY.up, KEY.ahead));
-      place.center.copy(key.onto);
-      halfHeight = plan.bottom / 2;
+      place.center.copy(onPlan(middle.x, middle.y));
+      key.onto.copy(place.center).applyMatrix4(toRack);
+      key.from
+        .copy(place.center)
+        .add(new THREE.Vector3(KEY.across, KEY.up, KEY.ahead))
+        .applyMatrix4(toRack);
+      halfHeight = plan.extent.height / 2;
     },
     show(progress) {
+      cables.pass(progress > 0 && progress < 1);
       if (progress > 0 && !director.busy()) director.show('takeover', layout, false);
       director.hold('takeover', progress);
       director.step(0);
@@ -134,7 +147,10 @@ export function createFlatPassage({
         return;
       }
       drawn = true;
-      for (const cable of cables.all()) cables.draw(cable, part);
+      for (const cable of cables.all()) {
+        cables.draw(cable, part);
+        if (fading.has(cable.id)) cable.puppet.fade(Math.max(0, 1 - 2 * part));
+      }
     },
     light: () => lit,
     keyLight: () => key,

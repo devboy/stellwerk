@@ -3,12 +3,18 @@ import type { Project } from '../generated/contracts.ts';
 import type { LitScene } from '../rack3d/attention.ts';
 import type { CameraPose, CameraRig } from '../rack3d/cameraRig.ts';
 import type { KeyPlace } from '../rack3d/lighting.ts';
+import type { DeskScene } from '../views/desk.ts';
 import type { FollowingCables } from './followingCables.ts';
 import type { MovableRack } from './movableRack.ts';
 import type { Director } from './motion/director.ts';
 
 /** The rack as it is in the project, with everything where it belongs. */
-export type RackAtHome = { project: Project; caseBounds: THREE.Box3 };
+export type RackAtHome = {
+  project: Project;
+  caseBounds: THREE.Box3;
+  /** Where all of a desk takes part: the project is its whole wiring then, and these are what it was read from. */
+  desk?: { atHand: Project; scene: DeskScene };
+};
 
 /** A view that takes the rack over, driven once per frame while it is active, and not at all otherwise. */
 export type TakeoverView = {

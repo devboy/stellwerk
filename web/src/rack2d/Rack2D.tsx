@@ -10,7 +10,7 @@ import { AnnotationLayer } from './AnnotationLayer';
 import type { Case } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
 import { handlersOf, handOf } from '../views/deskHandlers';
-import { speakersWanted } from './speakers';
+import { speakersShown } from './speakers';
 import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove, type Above } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
@@ -74,7 +74,7 @@ export function Rack2D(props: Rack2DProps) {
       ),
     [project, added],
   );
-  const speakers = !!desk && speakersWanted(desk);
+  const speakers = !!desk && speakersShown(desk);
   const board = useMemo(
       () => (desk ? layBoard(desk.things, desk.atHand, speakers, rack) : null),
       [desk?.things, desk?.atHand, speakers, rack],

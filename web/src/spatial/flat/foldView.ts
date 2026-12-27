@@ -31,7 +31,10 @@ export function createFoldView(kit: ViewKit): FoldView {
   const read = (rack: RackAtHome | null, view: FlatView) => {
     home = rack ?? home;
     seen = view;
-    if (home) passage.read(home.project, planFlat(home.project, view), home.caseBounds, cameFrom);
+    if (home) {
+      const { project, caseBounds, desk } = home;
+      passage.read(project, planFlat(desk?.atHand ?? project, view, desk?.scene), caseBounds, cameFrom);
+    }
     stale = true;
   };
   const go = (goal: 0 | 1, arrived: (at: 'plan' | 'rack') => void) => {

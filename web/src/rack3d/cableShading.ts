@@ -12,7 +12,8 @@ export type ShadedCable = Pick<CableBody, 'centers' | 'press' | 'revision' | 'op
 export type CableShading = {
   object: THREE.Object3D;
   /** Shades these cables as they are drawn now. Does nothing while none of them has moved. */
-  update(cables: readonly ShadedCable[], floors: readonly Floor[]): void;
+  /** `passing` while all of them are on their way, when nobody can tell what presses on what. */
+  update(cables: readonly ShadedCable[], floors: readonly Floor[], passing?: boolean): void;
   dispose(): void;
 };
 
@@ -194,7 +195,10 @@ export function createCableShading(contacts: ContactShadows): CableShading {
 
   return {
     object,
-    update(cables, floors) {
+    update(cables, floors, passing) {
+      // Cables that are all on their way only shade what lies under them. What they press on each other is found anew
+      // once they have come to rest: what is remembered of them stays as it was.
+      if (passing) return shadeFloors(cables, floors);
       const moved = new Set<ShadedCable>(),
         left: Box[] = [];
       let changed = floors !== floorsSeen || cables.length !== known.size;

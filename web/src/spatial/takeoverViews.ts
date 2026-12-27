@@ -54,6 +54,8 @@ export type TakeoverViews = {
   stand(): void;
   followNames(listener: (at: Nameplates) => void): () => void;
   signalOpen(): boolean;
+  /** Whether the view that has the rack shows all of the desk. */
+  showsDesk(): boolean;
   /** The rack is about to change. */
   remember(): void;
   /** The rack changed. Everything has to be where it belongs, and gets back to where it was shown. */
@@ -75,6 +77,7 @@ export type TakeoverHost = Omit<ViewKit, 'rack' | 'cables' | 'director'> & {
   cables: CableLayer;
   stands(): THREE.Matrix4;
   signalDesk: ViewsHost['signalDesk'];
+  props: ViewsHost['props'];
   /** Clears away what else has the rack or stands in front of it, before one of these views takes it over. */
   makeRoom(): void;
 };
@@ -85,6 +88,7 @@ export function createTakeoverViews({
   makeRoom,
   stands,
   signalDesk,
+  props,
   ...scene
 }: TakeoverHost): TakeoverViews {
   const rack = createMovableRack(function* () {
@@ -123,9 +127,15 @@ export function createTakeoverViews({
   };
   /** The signal world shows everything that is cabled, which on a desk is more than the rack. */
   const wired = (home: RackAtHome | null): RackAtHome | null => home && (signalDesk.wired() ?? home);
+  /** The flat view draws the whole desk, so all of it goes there together. */
+  const flatHome = (home: RackAtHome | null): RackAtHome | null => {
+    const { desk } = props(),
+      all = desk && home ? signalDesk.wired() : null;
+    return all ? { ...all, desk: { atHand: home!.project, scene: desk! } } : home;
+  };
   const on = () => Object.values(views).find(view => view.active());
   const foldNow = ({ to, view, arrived }: Fold) => {
-    const home = flat.active() ? null : takeOver();
+    const home = flat.active() ? null : flatHome(takeOver());
     const there = (at: 'plan' | 'rack') => {
       arrived(at);
       if (at === 'rack' && wished) takeovers.enterSignal(true, true);
@@ -150,6 +160,7 @@ export function createTakeoverViews({
     cables,
     signalWorld: signal.world,
     signalOpen: signal.active,
+    showsDesk: () => signal.active() || flat.active(),
     active: () => !!on() || homecoming.active(),
     travelling: () => on()?.travelling() ?? homecoming.active(),
     folded: flat.active,
@@ -193,7 +204,7 @@ export function createTakeoverViews({
       unread = { project, caseBounds };
       const view = on();
       // Somebody may have asked before there was anything to show.
-      if (view) view.refresh(view === signal ? wired(takeOver())! : takeOver()!, animated);
+      if (view) view.refresh(view === signal ? wired(takeOver())! : flatHome(takeOver())!, animated);
       else if (wished && !signal.aside()) takeovers.enterSignal(true, animated);
       else if (!director.busy() || homecoming.active()) {
         rack.settle();
