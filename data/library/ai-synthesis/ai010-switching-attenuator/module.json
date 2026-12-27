@@ -1,0 +1,135 @@
+{
+  "id": "ai-synthesis/ai010-switching-attenuator",
+  "manufacturer": "AI Synthesis",
+  "model": "AI010 Switching Attenuator",
+  "aliases": ["AI010 Attenuator", "AI010 Eurorack Attenuator"],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "Three small passive attenuators in 2 HP with switched jacks: the top input also feeds the second and third one until the third gets its own cable. It tames control voltages or audio, and at full level works as a multiple.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.3,
+      "yMm": 16.0,
+      "direction": "in",
+      "diameterMm": 8.1,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.3,
+      "yMm": 43.6,
+      "direction": "out",
+      "diameterMm": 8.1,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.3,
+      "yMm": 71.0,
+      "direction": "out",
+      "diameterMm": 8.1,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.3,
+      "yMm": 85.0,
+      "direction": "in",
+      "diameterMm": 8.1,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.3,
+      "yMm": 112.3,
+      "direction": "out",
+      "diameterMm": 8.1,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "kind": "knob",
+      "xMm": 5.3,
+      "yMm": 29.8,
+      "default": 10,
+      "diameterMm": 6.3,
+      "color": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "kind": "knob",
+      "xMm": 5.3,
+      "yMm": 57.4,
+      "default": 10,
+      "diameterMm": 6.3,
+      "color": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "kind": "knob",
+      "xMm": 5.3,
+      "yMm": 98.6,
+      "default": 10,
+      "diameterMm": 6.3,
+      "color": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3.0,
+      "y": 3
+    },
+    {
+      "x": 3.0,
+      "y": 125.6
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black",
+  "sources": [
+    {
+      "url": "https://aisynthesis.com/product/eurorack-attenuator",
+      "label": "Maker product page: 2 HP, passive, switched jacks, the top input normalled to the second attenuator and third input, black and silver front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

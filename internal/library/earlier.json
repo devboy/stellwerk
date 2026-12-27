@@ -315,6 +315,9 @@
 	"after-later-audio/uo-c-1u": [
 		"1b8952626b763453"
 	],
+	"ai-synthesis/ai010-switching-attenuator": [
+		"a2e90d8db59d398a"
+	],
 	"ai-synthesis/ai018-stereo-matrix-mixer": [
 		"f7bf7271b18c3324"
 	],
@@ -451,6 +454,9 @@
 		"8edd19d6f5b98019",
 		"d3a1bc9b2a5cb9aa"
 	],
+	"antumbra/mult": [
+		"6ccee33d93a837b6"
+	],
 	"arcus-audio/buffered-multiple-1u": [
 		"e83072b479da7837"
 	],
@@ -459,6 +465,9 @@
 	],
 	"arcus-audio/quad-attenumixer-1u": [
 		"39baf6a9d1feeeb4"
+	],
+	"avalon-harmonics/cvmod4": [
+		"931897d8d6afeaeb"
 	],
 	"bastl-instruments/1983": [
 		"78489b34ce474e44"
@@ -2406,6 +2415,9 @@
 		"30635761bab612ba",
 		"c9e8497b384d53af"
 	],
+	"lpzw-modules/elster": [
+		"23a43eee27a4e530"
+	],
 	"lpzw-modules/out": [
 		"6bbf6d7888f579e6"
 	],
@@ -3073,6 +3085,9 @@
 	"oscillosaurus/ornament-crime": [
 		"31a122f7d6f095d2",
 		"9f3b9b9c989516e1"
+	],
+	"other-unknown/mutated-diy-passive-multiple": [
+		"54fed09cfe34f1ab"
 	],
 	"oxi-instruments/coral": [
 		"934e2e222d30cb2e",
