@@ -66,6 +66,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const guide = steps.lesson && !welcoming && !workbench.focusedId && !workbench.shown && (
     <FirstSteps
       lesson={steps.lesson}
+      view={workbench.view}
       did={steps.did}
       calmer={display.movesAgainstWish ? () => display.setAnimations(false) : null}
       turnSoundOn={() => display.setSounds(true)}
