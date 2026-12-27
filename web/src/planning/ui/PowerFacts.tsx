@@ -1,3 +1,4 @@
+import { StillLine } from '../../design';
 import type { Rails } from '../../generated/contracts';
 import { sumWords, wholeMa, type Rail } from '../../model/power';
 import type { RackPower } from '../model/rackPower';
@@ -31,21 +32,25 @@ function Waiting({ power: { onDesk, planned, waiting, rails } }: { power: RackPo
   );
 }
 
+type Added = { name: string; draw: Rails };
+
 /** What the rack takes from each rail, how much of the supply that is, and what nobody knows yet. */
 export function PowerFacts({
   power,
   supplies,
   chosen,
+  waiting,
 }: {
   power: RackPower;
   supplies: number;
-  /** The waiting module in view. */ chosen: { name: string; draw: Rails } | null;
+  /** The waiting module in view. */ chosen: Added | null;
+  /** All that can come into view. */ waiting: readonly Added[];
 }) {
   const { inRack, rails } = power,
     supplied = rails.some(({ supplyMa }) => supplyMa !== undefined);
-  const added = (rail: Rail) => {
-    const ma = chosen?.draw[rail];
-    return chosen && ma !== 0 && ` · ${chosen.name} ${ma === undefined ? 'unknown' : `+${wholeMa(ma)}`}`;
+  const added = (rail: Rail, module: Added | null) => {
+    const ma = module?.draw[rail];
+    return module && ma !== 0 ? ` · ${module.name} ${ma === undefined ? 'unknown' : `+${wholeMa(ma)}`}` : '';
   };
   return (
     <section className="planning-power" data-testid="planning-power">
@@ -53,26 +58,31 @@ export function PowerFacts({
       <ul className="planning-space">
         {rails
           .filter(({ sum, supplyMa }) => supplyMa !== undefined || sum.ma > 0)
-          .map(({ rail, name, sum, supplyMa, load }) => (
-            <li key={rail} data-load={load}>
-              <span>{name}</span>
-              <small>
-                {supplyMa === undefined
-                  ? sumWords(sum)
-                  : `${sumWords(sum).replace(/ mA$/, '')} of ${supplyMa} mA${sum.known && supplyMa ? `, ${Math.floor((sum.ma / supplyMa) * 100)} %` : ''}`}
-                {load && HINT[load]}
-                {added(rail)}
-              </small>
-              {supplyMa !== undefined && (
-                <meter
-                  min={0}
-                  max={supplyMa || 1}
-                  value={Math.min(sum.ma, supplyMa || 1)}
-                  aria-label={`${wholeMa(sum.ma)} of ${supplyMa} mA used on ${name}`}
+          .map(({ rail, name, sum, supplyMa, load }) => {
+            const taken =
+              (supplyMa === undefined
+                ? sumWords(sum)
+                : `${sumWords(sum).replace(/ mA$/, '')} of ${supplyMa} mA${sum.known && supplyMa ? `, ${Math.floor((sum.ma / supplyMa) * 100)} %` : ''}`) +
+              (load ? HINT[load] : '');
+            return (
+              <li key={rail} data-load={load}>
+                <span>{name}</span>
+                <StillLine
+                  as="small"
+                  now={taken + added(rail, chosen)}
+                  every={[taken, ...waiting.map(module => taken + added(rail, module))]}
                 />
-              )}
-            </li>
-          ))}
+                {supplyMa !== undefined && (
+                  <meter
+                    min={0}
+                    max={supplyMa || 1}
+                    value={Math.min(sum.ma, supplyMa || 1)}
+                    aria-label={`${wholeMa(sum.ma)} of ${supplyMa} mA used on ${name}`}
+                  />
+                )}
+              </li>
+            );
+          })}
       </ul>
       <div className="planning-notes">
         {inRack.missing.length > 0 && (
