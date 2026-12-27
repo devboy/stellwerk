@@ -14,6 +14,7 @@ scenario('server mode', startServer, async (server, newProfile) => {
   const { from, to } = await app.moveElsewhere('3x-mia');
   assert.notDeepEqual(to, from);
 
+  await app.seeAllLoaded();
   await profile.quiet();
   await profile.page.reload();
   await app.standsAt('3x-mia', to);

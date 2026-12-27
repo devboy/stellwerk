@@ -18,6 +18,15 @@ export function studio(page: Page) {
 
   const see2D = () => flat.locator('.rack2d-module').first().waitFor();
 
+  /**
+   * What the page fetches by itself once it is there has come: the 3D view with its workers, and the parts fetched
+   * ahead. A reload before that would break a download off.
+   */
+  async function seeAllLoaded() {
+    await page.locator('.rack3d-layer[data-ready]').waitFor({ state: 'attached' });
+    await page.locator('html[data-parts-at-hand]').waitFor({ state: 'attached' });
+  }
+
   /** The rack a link carries replaces one's own a moment after the page is there, and says so before its name. */
   async function seeLinkedRack() {
     await page.getByTestId('rack-menu').getByText('Link', { exact: true }).waitFor();
@@ -127,6 +136,7 @@ export function studio(page: Page) {
   return {
     seeIn3D,
     see2D,
+    seeAllLoaded,
     seeLinkedRack,
     changeTo2D,
     modulesShown,
