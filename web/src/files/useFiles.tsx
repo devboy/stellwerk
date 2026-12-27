@@ -3,6 +3,7 @@ import { backend } from '../backend';
 import type { Feature, Saving, Workbench } from '../workbench/api';
 import { addExample, exampleItems, type ExampleItem } from './exampleList';
 import { otherFormats } from './formats';
+import { asUtf8Sheet } from './sheetText';
 import { OpenPage, type Looked, type Where } from './OpenPage';
 import { SavePage } from './SavePage';
 import './files.css';
@@ -29,9 +30,11 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
   const page = sheet?.split(':')[0],
     chosen = sheet?.split(':')[1];
 
-  const look = async (file: File) => {
-    const tell = (looked: Looked) => setFiles(all => all.map(item => (item.file === file ? looked : item)));
+  const look = async (brought: File) => {
+    let file = brought;
+    const tell = (looked: Looked) => setFiles(all => all.map(item => (item.file === brought ? looked : item)));
     try {
+      file = await asUtf8Sheet(brought);
       tell({ file, found: await backend().identifyFile({ file }) });
     } catch (cause) {
       tell({ file, problem: cause instanceof Error ? cause.message : String(cause) });
