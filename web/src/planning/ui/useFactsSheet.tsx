@@ -85,7 +85,11 @@ export function useFactsSheet(workbench: Workbench) {
       }}
     />
   );
-  const added = chosen ? { name: chosen.name, draw: drawOf(facts.index.definitionOf(chosen.instanceId)!) } : null;
+  const drawn = ({ instanceId, name }: WaitingModule) => ({
+      name,
+      draw: drawOf(facts.index.definitionOf(instanceId)!),
+    }),
+    added = chosen ? drawn(chosen) : null;
   return {
     actions,
     sheet: (
@@ -113,6 +117,7 @@ export function useFactsSheet(workbench: Workbench) {
             power={facts.power}
             supplies={makersWord(project.case)?.build?.powerSupplyCount ?? 0}
             chosen={added}
+            waiting={[...facts.planned, ...facts.onDesk].map(drawn)}
           />
           <DepthFacts depth={facts.depth} />
           <Rows label="Waiting modules">
