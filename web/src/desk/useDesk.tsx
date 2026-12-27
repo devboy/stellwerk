@@ -335,6 +335,7 @@ export function useDesk(options: Options) {
           studio: furnished,
           holder: stoodAt ? { stand: stoodAt } : desk?.holder,
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
+          fixedThing: holder?.hung ? holder.thing.id : undefined,
           // One that has left the desk for a rack is chosen no more.
           selectedCable: chosenCable?.id ?? null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,

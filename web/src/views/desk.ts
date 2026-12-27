@@ -76,6 +76,8 @@ export type DeskState = {
   holder?: Holder;
   /** The chosen thing, which shows its grip. */
   selectedThing: string | null;
+  /** A thing that is screwed to a rack: chosen, it has its menu and no grip. */
+  fixedThing?: string;
   /** The thing whose body is pointed at, which is named. */
   pointedThing: string | null;
   selectedCable: string | null;
