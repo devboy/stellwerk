@@ -45,7 +45,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     concurrency:
       group: ci-${{ github.ref }}-build
       cancel-in-progress: true
@@ -57,7 +57,7 @@ jobs:
       - uses: ./.github/actions/make-with-faces
         with:
           target: build
-      - run: xvfb-run -a make smoke-server
+      - run: for n in $(seq 10); do echo "try $n"; xvfb-run -a make smoke-server || exit 1; done
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
