@@ -24,7 +24,7 @@ export function deskChanges({ change, standing, makeWay, cables, gear, say }: Op
     }
     const id = crypto.randomUUID();
     const added = { id, ...thing, place: inSteps(place) },
-      there = { thing: added, name, size, beside: null, place };
+      there = { thing: added, name, size, beside: [], place };
     const done = await change(
       [{ put: { thing: added } }, ...makeWay([...standing, there])],
       `Added ${aThing(name, thing)}`,

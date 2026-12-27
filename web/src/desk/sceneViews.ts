@@ -20,12 +20,12 @@ type Things = {
 
 /** Null until the thing at hand is among them: its case is measured late, later than a device may arrive. */
 export function thingViews({ atHand, standing, gear, racks, aimed, valuesOf }: Things): ThingView[] | null {
-  const views = standing.flatMap(({ thing, name, size, beside, place }): ThingView[] => {
+  const views = standing.flatMap(({ thing, name, size, beside, around, place }): ThingView[] => {
     const base = {
       id: thing.id,
       name,
       place: aimed?.thing.id === thing.id ? aimed.place : place,
-      footprint: { size, beside },
+      footprint: { size, beside, around },
     };
     if (thing.gear) {
       const device = gear.get(thing.gear)!;

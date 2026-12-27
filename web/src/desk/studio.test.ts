@@ -9,7 +9,7 @@ const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
   thing: { id, rack: id, place: { x, z } },
   name: 'Night Shift',
   size: { width: 500, depth: 300 },
-  beside: null,
+  beside: [],
   place: inMillimetres({ x, z }),
 });
 

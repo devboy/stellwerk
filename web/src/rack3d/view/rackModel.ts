@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Footprint } from '../../model/desk/outline.ts';
 import type { Project } from '../../generated/contracts.ts';
 import { caseOutline } from '../../model/desk/outline.ts';
 import type { createCaseKit } from '../body/kit.ts';
@@ -34,11 +35,13 @@ export type ModelParts = {
   caseKit: ReturnType<typeof createCaseKit>;
   project(): Project;
   faceplateOpacity(): number;
+  /** What the desk says of this rack, if it stands on one. */
+  onDesk?(): Footprint | undefined;
 };
 
 const caseKeyOf = ({ case: { body, banks, rows } }: Project) => JSON.stringify([body, banks, rows]);
 
-export function createRackModel({ libraries, caseKit, project, faceplateOpacity }: ModelParts): RackModel {
+export function createRackModel({ libraries, caseKit, project, faceplateOpacity, onDesk }: ModelParts): RackModel {
   const object = new THREE.Group();
   object.name = 'rack-unit';
   const batches = createHardwareBatches(libraries.shapes, libraries.surfaces),
@@ -77,7 +80,7 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
         object.add(cabinet.object, meshes);
         yield;
       }
-      const next = planBeside(project(), cabinet!, layout);
+      const next = planBeside(project(), cabinet!, layout, undefined, onDesk?.());
       const nextKey = `${caseKey}${JSON.stringify([next.dropArea, ...next.gear.values()])}`;
       if (nextKey !== key) {
         key = nextKey;

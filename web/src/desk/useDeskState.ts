@@ -5,7 +5,7 @@ import { counted } from '../model/counted.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import { partsOf, present, standingOf } from './layout.ts';
+import { partsOf, present, lieLoose, standingOf } from './layout.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
 
@@ -54,9 +54,11 @@ export function useDeskState(
   );
   const standing = useMemo(
     () =>
-      standingOf(present(onDesk, rack, deleted), gear, footprints, id =>
-        // A rack is called what the list calls it, which also tells two variations apart.
-        id === rack ? rackName : (own.find(other => other.id === id)?.name ?? racks.get(id)?.name ?? ''),
+      lieLoose(
+        standingOf(present(onDesk, rack, deleted), gear, footprints, id =>
+          // A rack is called what the list calls it, which also tells two variations apart.
+          id === rack ? rackName : (own.find(other => other.id === id)?.name ?? racks.get(id)?.name ?? ''),
+        ),
       ),
     [onDesk, deleted, gear, footprints, racks, own, rack, rackName],
   );

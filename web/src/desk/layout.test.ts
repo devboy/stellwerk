@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { freePlace } from '../model/desk/freePlace.ts';
-import { inMillimetres, inSteps, obstaclesOf, outlinesOf, placeAt, whyNot, type Standing } from './layout.ts';
+import { inMillimetres, lieLoose, inSteps, obstaclesOf, outlinesOf, placeAt, whyNot, type Standing } from './layout.ts';
 import { fits } from '../model/desk/fit.ts';
+import { planRack } from '../rack3d/workspaceLayout.ts';
 
 const standing = (id: string, x: number, z = 0): Standing => ({
   thing: { id, gear: 'a/b', place: { x: 0, z: 0 } },
   name: id,
   size: { width: 300, depth: 200 },
-  beside: null,
+  beside: [],
   place: { x, z },
 });
 
@@ -30,15 +31,31 @@ test('what lies beside a case takes its place on the desk, and turns with the ra
   const rack: Standing = {
       ...standing('rack', 0),
       thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } },
-      beside: { minX: 200, maxX: 450, minZ: -100, maxZ: 100 },
+      beside: [{ id: 'lying', minX: 200, maxX: 450, minZ: -100, maxZ: 100 }],
     },
     size = { width: 300, depth: 200 };
   assert.equal(whyNot(standing('boum', 500), [rack]), 'Too close to the rack');
   const place = freePlace(size, false, obstaclesOf([rack]))!;
-  for (const taken of outlinesOf(rack)) assert.ok(fits(outlinesOf({ size, beside: null, place })[0]!, taken));
+  for (const taken of outlinesOf(rack)) assert.ok(fits(outlinesOf({ size, beside: [], place })[0]!, taken));
   const [, strip] = outlinesOf({ ...rack, place: { x: 0, z: 0, turn: 12 } });
   assert.ok(
     strip!.every(corner => corner.x < -199),
     'half a turn brings it to the left',
   );
+});
+
+test('a module put on the desk lies clear of the rack and of every device, the same for the flat view and 3D', () => {
+  const rack: Standing = { ...standing('rack', 0), thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } } },
+    module = { id: 'cizzle', width: 60, depth: 128.5 },
+    device = standing('octa', 420),
+    [laid] = lieLoose([{ ...rack, loose: [module] }, device]),
+    [, lying] = outlinesOf(laid!);
+  for (const thing of [rack, device]) assert.ok(fits(lying!, outlinesOf(thing)[0]!));
+  const flat = laid!.beside[0]!,
+    seat = {
+      min: { x: -rack.size.width / 2, y: 0, z: -rack.size.depth / 2 },
+      max: { x: rack.size.width / 2, y: 100, z: rack.size.depth / 2 },
+    },
+    slot = planRack(seat, [module], undefined, laid!.around).gear.get('cizzle')!;
+  assert.deepEqual([slot.x, slot.z], [flat.minX, flat.minZ]);
 });

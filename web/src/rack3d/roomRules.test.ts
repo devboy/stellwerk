@@ -137,11 +137,13 @@ test('at every size nothing around the case touches it or anything else, and eve
         `${name}: the cable holder is in the case at y ${part.min.y.toFixed(0)}`,
       );
     for (const slot of beside.gear.values()) {
+      const { min: from, max: to } = cabinet.bounds;
       assert.ok(
-        slot.x >= cabinet.bounds.max.x &&
+        slot.x >= desk.minX &&
           slot.x + slot.width <= desk.maxX &&
           slot.z >= desk.minZ &&
-          slot.z + slot.depth <= desk.maxZ,
+          slot.z + slot.depth <= desk.maxZ &&
+          (slot.x >= to.x || slot.x + slot.width <= from.x || slot.z >= to.z || slot.z + slot.depth <= from.z),
         `${name}: ${slot.id} is not on the desk beside the case`,
       );
     }
@@ -165,7 +167,7 @@ test('at every size nothing around the case touches it or anything else, and eve
 
 test('a fixed case keeps its arrangement', () => {
   const cabinet = buildCabinet(own, createCaseKit()),
-    layout = planWorkspace(cabinet.bounds, planRack(cabinet.bounds, gear));
+    layout = planWorkspace(cabinet.bounds);
   assert.deepEqual([layout.desk.minX, layout.desk.minZ, layout.desk.maxZ].map(Math.round), [-1000, -223, 677]);
   assert.deepEqual(
     layout.speakers.map(({ x }) => Math.round(x * 10) / 10),

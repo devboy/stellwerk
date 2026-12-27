@@ -11,8 +11,9 @@ import { cornersOf, middleOf, rectAround, type Point, type Rect } from './outlin
 /** `aside` is how much further out the right one stands, which frees the wall for the pictures beside the rack. */
 const SPEAKER = { spread: 700, inset: 300, behind: 215, aside: 320 };
 /** From the back left corner of the desk, with the square each takes. */
-const PLANT = { x: 200, z: 240, width: 200 },
-  LAMP = { x: 430, z: 105, width: 120 };
+// `leaves` is what it keeps clear of beyond its pot: its own spread, and the cable holder that hangs by a case.
+const PLANT = { x: 200, z: 240, width: 200, leaves: 130 },
+  LAMP = { x: 430, z: 105, width: 120, leaves: 0 };
 /** Where they stand on the floor, from the side of the desk and from its back. */
 const ON_FLOOR = { beside: 220, z: 300 };
 /**
@@ -72,10 +73,15 @@ const squareAt = ({ x, z }: Point, width: number) =>
   cornersOf({ minX: x - width / 2, maxX: x + width / 2, minZ: z - width / 2, maxZ: z + width / 2 });
 
 /** A back corner of the desk that is free, the left one first; the floor beside the desk where neither is. */
-function cornerFor({ x, z, width }: typeof PLANT, desk: Rect, standing: readonly Rect[], floorX: number): DecorPlace {
+function cornerFor(
+  { x, z, width, leaves }: typeof PLANT,
+  desk: Rect,
+  standing: readonly Rect[],
+  floorX: number,
+): DecorPlace {
   const free = [desk.minX + x, desk.maxX - x]
     .map(at => ({ x: at, z: desk.minZ + z }))
-    .find(at => standing.every(thing => fits(squareAt(at, width), cornersOf(thing))));
+    .find(at => standing.every(thing => fits(squareAt(at, width + 2 * leaves), cornersOf(thing))));
   return free ? { ...free, onDesk: true } : { x: floorX, z: desk.minZ + ON_FLOOR.z, onDesk: false };
 }
 
