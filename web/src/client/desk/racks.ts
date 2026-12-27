@@ -17,6 +17,7 @@ import {
   type Session,
   type SessionState,
 } from '../session.ts';
+import { rackNameOf } from '../rackNames.ts';
 import { createPage, type PageState } from '../session/page.ts';
 import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskStore } from './deskDocument.ts';
 import { createHub } from './hub.ts';
@@ -46,7 +47,7 @@ export type TogetherStep = {
   /** The racks that stand on the desk after the step; from now on they share one order of undo. */
   members: readonly string[];
   /** The racks the step changes, each with what a file brought along. */
-  racks: readonly { id: string; name: string; change: Change; arrived: readonly string[] }[];
+  racks: readonly { id: string; change: Change; arrived: readonly string[] }[];
 };
 
 /** How many racks stay open beside the one at hand, with their histories in memory. */
@@ -54,7 +55,12 @@ const WARM = 4;
 
 const DESK = 'desk/';
 
-export function createRacks(racks: Racks, histories: Histories, desks: DeskKeeping) {
+export function createRacks(
+  racks: Racks,
+  histories: Histories,
+  desks: DeskKeeping,
+  nameOf: (rack: string) => string = rackNameOf,
+) {
   const page = createPage();
   const deskDocuments = new Map<string, DeskDocument>();
   const openDesk = (key: string) => {
@@ -64,7 +70,9 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
   };
   const hub = createHub<Session | DeskDocument>({
     create: id =>
-      id.startsWith(DESK) ? openDesk(id) : createSession(id === RACK_ID ? undefined : id, racks, histories, page),
+      id.startsWith(DESK)
+        ? openDesk(id)
+        : createSession(id === RACK_ID ? undefined : id, racks, histories, page, nameOf),
     warm: WARM,
     refuse: error => page.set({ error }),
     trouble: () => page.state().error,
@@ -183,8 +191,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
         deskDocument()
           ?.state()
           .desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack ?? RACK_ID;
-      const named = (hub.document(next) as Session | null)?.name() ?? '';
-      if (!(await take(next === RACK_ID ? null : { rack: next, name: named }))) return false;
+      if (!(await take(next === RACK_ID ? null : { rack: next }))) return false;
     }
     await desks.setDeleted(racks, way === 'redo');
     await gather();
@@ -203,16 +210,14 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
   const listeners = new Set<() => void>();
   const tell = () => listeners.forEach(listener => listener());
 
-  /** The latest change of any document on the desk at hand, with where it was if that is another rack. */
+  /** The latest change of any document on the desk at hand, with the rack it was in if that is another one. */
   function latestChange(): LastChange | null {
     let latest: LastChange | null = null;
     for (const document of hub.beside()) {
       const change = document.state().lastChange;
-      if (change && change.serial > (latest?.serial ?? 0))
-        latest =
-          document === session() || document === deskDocument()
-            ? change
-            : { ...change, in: (document as Session).name() };
+      if (!change || change.serial <= (latest?.serial ?? 0)) continue;
+      const isHere = document === session() || document === deskDocument();
+      latest = isHere ? change : { ...change, in: (document as Session).rack };
     }
     return latest;
   }
@@ -326,12 +331,12 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       anew();
       const key = DESK + (typeof desk === 'string' ? desk : await deskIdOf(desk.ownOf));
       for (const rack of members) join(key, rack, members);
-      const parts = changed.map(({ id, name, change, arrived }) => ({
+      const parts = changed.map(({ id, change, arrived }) => ({
         id,
         make(held: Session | DeskDocument) {
           const rack = held as Session;
-          // One that was not at hand yet has to be told what it is called.
-          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id, name });
+          // One that was not at hand yet has to be told which it is.
+          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id });
           return rack.commit(change, undefined, { title, arrived });
         },
       }));

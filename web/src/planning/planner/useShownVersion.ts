@@ -48,10 +48,10 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
     [changeable],
   );
   /** Puts a rack on the workbench. Another one than before arrives as a whole. */
-  const show = useCallback(async (version: RackVersion) => {
+  const show = useCallback(async (version: Pick<RackVersion, 'id'>) => {
     const rack = rackOfVersion(version.id),
       isOther = latest.current.document?.rack !== rack,
-      opened = await latest.current.openDocument(rack ? { rack, name: version.name } : null);
+      opened = await latest.current.openDocument(rack ? { rack } : null);
     if (!opened) return false;
     if (isOther) latest.current.camera({ to: 'rack' });
     return true;
@@ -63,9 +63,7 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
     checked.current = true;
     const { document } = latest.current,
       open = workspace.versions.find(({ id }) => id === (document?.rack ?? RACK_ID))!;
-    // Also a rack that was renamed since is opened again, under its new name.
-    const wanted = open.deletedAt ? instead(workspace, open) : open;
-    if (wanted !== open || (document && document.name !== open.name)) void show(wanted);
+    if (open.deletedAt) void show(instead(workspace, open));
   }, [workspace, show]);
 
   return { attempt, lockShown, changeable, settle, show };

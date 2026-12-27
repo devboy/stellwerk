@@ -35,10 +35,10 @@ func begins(t *testing.T) browser.Core {
 
 func TestANewUserFindsTheWholeExample(t *testing.T) {
 	core, k := begins(t), newKept()
-	if got := load(t, core, k, "").Project.Name; got != "New" {
+	if got := load(t, core, k, "").Name; got != "New" {
 		t.Errorf("the rack is %q", got)
 	}
-	if got := load(t, core, k, "second").Project.Name; got != "Second" {
+	if got := load(t, core, k, "second").Name; got != "Second" {
 		t.Errorf("the second rack is %q", got)
 	}
 	versions := list(t, core, k).Workspace.Versions
@@ -61,8 +61,8 @@ func TestTheFirstChangeKeepsTheExampleWhateverTheSiteBeginsWithLater(t *testing.
 	must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "one", Desk: "d", Base: base, Ops: put(desk.Thing{ID: "ot2", Gear: octatrack, Place: desk.Place{X: 120}})}, nil)
 
 	core.Begin = example.Beginning{New: core.Begin.Earlier, Earlier: core.Begin.Earlier}
-	if after := load(t, core, k, ""); after.Project.Name != "New" || after.Revision != before.Revision {
-		t.Errorf("the rack is %q now", after.Project.Name)
+	if after := load(t, core, k, ""); after.Name != "New" || after.Revision != before.Revision {
+		t.Errorf("the rack is %q now", after.Name)
 	}
 	if after := list(t, core, k); after.Revision != planned.Revision {
 		t.Error("the list is another one")
@@ -81,7 +81,7 @@ func TestWhoeverHasKeptSomethingWithoutARackFindsTheEarlierOne(t *testing.T) {
 	made := must[contract.ChangedDesk](t, before, k, "changeDesk", desk.DeskChange{ID: "one", Desk: "own", Ops: put(desk.Thing{ID: "ot", Gear: octatrack})}, nil)
 	delete(k.records, "rack")
 
-	if got := load(t, site, k, "").Project.Name; got != "Earlier" {
+	if got := load(t, site, k, "").Name; got != "Earlier" {
 		t.Errorf("their rack became %q", got)
 	}
 	desks := must[contract.DeskList](t, site, k, "loadDesks", contract.None{}, nil)

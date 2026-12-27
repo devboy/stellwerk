@@ -85,7 +85,7 @@ export function Rack2D(props: Rack2DProps) {
   const camera = useRackCamera(
       canvas,
       layout,
-      desk ? 'desk' : project.name,
+      desk ? 'desk' : props.opened,
       animations,
       onStage,
       focusedId,

@@ -22,7 +22,7 @@ import (
 )
 
 // answers counts the changes of what the kept answers hold.
-const answers = 3
+const answers = 4
 
 // Options say what goes into the site.
 type Options struct {

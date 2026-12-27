@@ -1,3 +1,5 @@
+import { rackNameOf } from '../client/rackNames';
+import { RACK_ID } from '../planning/model/workspace';
 import { useMemo } from 'react';
 import { Button, NoticeLine } from '../design';
 import type { useProject } from '../client/useProject';
@@ -22,7 +24,10 @@ function Recovery({ store }: { store: Props['store'] }) {
     if (recoveryDraft)
       download({
         name: 'stellwerk-unsaved-project.json',
-        content: new Blob([JSON.stringify(recoveryDraft, null, 2)], { type: 'application/json' }),
+        content: new Blob(
+          [JSON.stringify({ ...recoveryDraft, name: rackNameOf(recoveryFrom?.rack ?? RACK_ID) }, null, 2)],
+          { type: 'application/json' },
+        ),
       });
     else if (recoveryImportFile) download({ name: recoveryImportFile.name, content: recoveryImportFile });
   };
@@ -30,7 +35,7 @@ function Recovery({ store }: { store: Props['store'] }) {
     <div className="k-notice k-solid k-ui" role="alert">
       <span>
         {error ||
-          `Saving is paused, because a change to ${recoveryFrom?.name ?? 'your rack'} was not saved. What you are typing stays.`}
+          `Saving is paused, because a change to ${rackNameOf(recoveryFrom?.rack ?? RACK_ID)} was not saved. What you are typing stays.`}
       </span>
       <Button onClick={save}>Download it</Button>
       <Button look="remove" onClick={store.discardRecoveryDraft}>
@@ -52,7 +57,7 @@ export function NoticePlace({ store, view, workbench }: Props) {
     const { how, title, before, after, lead, in: where } = lastChange,
       what = title ?? (before && describeChange(before, after, lead));
     if (how === 'done') return what;
-    return `${how === 'undone' ? 'Undone' : 'Redone'}${where ? ` in ${where}` : ''}: ${what ?? 'a detail'}`;
+    return `${how === 'undone' ? 'Undone' : 'Redone'}${where ? ` in ${rackNameOf(where)}` : ''}: ${what ?? 'a detail'}`;
   }, [lastChange]);
   const line = () => {
     if (needsReload)

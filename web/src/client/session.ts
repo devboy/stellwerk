@@ -14,15 +14,18 @@ import type {
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { Way } from './desk/journal.ts';
 import type { KeptHistory } from './historyStore';
+import { rackNameOf } from './rackNames.ts';
 import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';
 import { createSessionHistory } from './session/history.ts';
 import { createPage, type Page } from './session/page.ts';
 import { createSessionStore, messageOf } from './session/store.ts';
 import { createWrite } from './session/write.ts';
 
-/** A project somewhere else than the live rack, such as a plan: the version of the rack it is. */
-export type Document = { rack: string; name: string };
+/** A project somewhere else than the live rack, such as a plan: the version of the rack it is. What it is called is in `rackNames`. */
+export type Document = { rack: string };
 
+/** A rack as it is held here. What it is called is not among it. */
+export type HeldRack = Omit<RackState, 'name'>;
 export type Change = (project: Project) => Project;
 /** What is known about a change besides its effect. `lead` are the modules it was about. */
 export type About = { title?: string; lead?: ReadonlySet<string>; arrived?: readonly string[] };
@@ -30,7 +33,7 @@ export type About = { title?: string; lead?: ReadonlySet<string>; arrived?: read
 export type LastChange = About & {
   serial: number;
   how: 'done' | 'undone' | 'redone';
-  /** Where, if not here. */ in?: string;
+  /** The rack it is in, if not the one at hand. */ in?: string;
 } & (
     | { before: Project; after: Project }
     /** A change that is only told by its title, as one of a desk. */
@@ -41,8 +44,8 @@ export type History = { past: Project[]; future: Project[] };
 
 /** Where racks are kept. */
 export type Racks = {
-  loadRack(request: { rack?: string }): Promise<RackState>;
-  saveRack(request: RackSave): Promise<RackState>;
+  loadRack(request: { rack?: string }): Promise<HeldRack>;
+  saveRack(request: RackSave): Promise<HeldRack>;
   importModules(request: ModuleImport): Promise<ImportedModules>;
   restatePassport(request: PassportChange): Promise<void>;
 };
@@ -52,7 +55,7 @@ export type Histories = {
 };
 
 export type SessionState = History & {
-  snapshot: RackState | null;
+  snapshot: HeldRack | null;
   /** Which project the snapshot is. Both only ever change together; null is the live rack. */
   document: Document | null;
   busy: boolean;
@@ -79,7 +82,13 @@ export const START = {
 };
 
 /** The session of one rack; `rack` is undefined for the live one. */
-export function createSession(rack: string | undefined, racks: Racks, histories: Histories, page: Page = createPage()) {
+export function createSession(
+  rack: string | undefined,
+  racks: Racks,
+  histories: Histories,
+  page: Page = createPage(),
+  nameOf: (rack: string) => string = rackNameOf,
+) {
   /** Another window has changed something while this one was busy. */
   let behind = false;
   const store = createSessionStore(START, page, () => {
@@ -95,7 +104,8 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
   };
   const save = (project: Project) => (revision: string) =>
     racks.saveRack({ rack, revision, madeIn: rack ?? RACK_ID, project });
-  const name = () => store.state().document?.name ?? 'your rack';
+
+  const name = () => nameOf(rack ?? RACK_ID);
 
   const read = () =>
     store.run(async () => {
@@ -169,10 +179,12 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
   };
 
   return {
+    /** Which one it is. */
+    rack: rack ?? RACK_ID,
     subscribe: store.subscribe,
     state: store.state,
     name,
-    /** Is told which rack it is and how it is called, as it comes to hand. What was said about it before is past. */
+    /** Is told which rack it is, as it comes to hand. What was said about it before is past. */
     take(document: Document | null) {
       set({ document, lastChange: null, saveState: store.state().snapshot ? 'saved' : store.state().saveState });
     },

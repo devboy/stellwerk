@@ -102,7 +102,7 @@ func TestBundlePreviewAndApplyChoices(t *testing.T) {
 	if err = json.Unmarshal(w.Body.Bytes(), &applied); err != nil {
 		t.Fatal(err)
 	}
-	if applied.Name != "test" || len(applied.Definitions) != 1 || applied.Definitions[0].ID != "maker/module-new" || len(applied.Definitions[0].Ports) != 1 || applied.Definitions[0].Ports[0].ID != "audio-in" || len(applied.Definitions[0].Controls) != 1 || applied.Definitions[0].Controls[0].ID != "level" {
+	if applied.Name != "" || len(applied.Definitions) != 1 || applied.Definitions[0].ID != "maker/module-new" || len(applied.Definitions[0].Ports) != 1 || applied.Definitions[0].Ports[0].ID != "audio-in" || len(applied.Definitions[0].Controls) != 1 || applied.Definitions[0].Controls[0].ID != "level" {
 		t.Fatalf("unexpected plain project or rewritten nested IDs: %#v", applied)
 	}
 }

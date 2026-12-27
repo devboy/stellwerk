@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Desk, DeskOp, Project, RackState } from '../../generated/contracts.ts';
+import type { Desk, DeskOp, Project } from '../../generated/contracts.ts';
 import { BackendError } from '../../backend/errors.ts';
 import type { KeptHistory } from '../historyStore.ts';
-import type { Racks } from '../session.ts';
+import type { HeldRack, Racks } from '../session.ts';
 import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
 import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
@@ -87,7 +87,7 @@ function open(
     if (!stored.has(id)) stored.set(id, { project: project(`${id} 0`), revision: 0 });
     return stored.get(id)!;
   };
-  const answer = (rack: string | undefined): RackState => ({
+  const answer = (rack: string | undefined): HeldRack => ({
     project: structuredClone(at(rack).project),
     warnings: [],
     revision: `${at(rack).revision} ${at(rack).project.name}`,
@@ -122,7 +122,7 @@ function open(
     cutOff: () => (offline = true),
     name: (rack: string) => at(rack).project.name,
     rename: (name: string) => () => project(name),
-    take: (id: string) => racks.take(id === 'rack' ? null : { rack: id, name: id }),
+    take: (id: string) => racks.take(id === 'rack' ? null : { rack: id }),
     shown: () => racks.state().snapshot!.project.name,
   };
 }
@@ -300,8 +300,8 @@ test('a desk from a file is one step: two racks, one of them not at hand, and th
     ops: [thing('rack'), thing('b')],
     members: ['rack', 'b'],
     racks: [
-      { id: 'rack', name: 'Low End', change: rename('new low end'), arrived: [] },
-      { id: 'b', name: 'Drums', change: rename('new drums'), arrived: [] },
+      { id: 'rack', change: rename('new low end'), arrived: [] },
+      { id: 'b', change: rename('new drums'), arrived: [] },
     ],
   };
   assert.equal(await racks.changeTogether(step), true);

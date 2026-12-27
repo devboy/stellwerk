@@ -38,6 +38,8 @@ type RackQuery struct {
 
 // RackState is a rack as it is stored, with the revision the next save has to name.
 type RackState struct {
+	// Name is what the list calls the rack. Project does not say it again.
+	Name     string          `json:"name"`
 	Project  project.Project `json:"project"`
 	Warnings []string        `json:"warnings"`
 	Revision string          `json:"-" wire:"revision"`

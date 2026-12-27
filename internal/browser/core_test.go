@@ -350,6 +350,7 @@ func TestAFileWithModulesTheLibraryDoesNotKnowOpensAndAnotherFormatDoesNot(t *te
 	core, k := shipped(), newKept()
 	state := load(t, core, k, "")
 	unknown := state.Project
+	unknown.Name = state.Name
 	unknown.Definitions = append([]project.Definition(nil), unknown.Definitions...)
 	unknown.Definitions[0].ID = "old-1"
 	unknown.Instances = []project.Instance{{ID: "one", DefinitionID: "old-1", Status: "owned", Values: map[string]any{}}}
