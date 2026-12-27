@@ -100,6 +100,55 @@ export function studio(page: Page) {
     await modulesOfModel(model).nth(before).waitFor();
   }
 
+  /** Where it is seen once it stays there: the view may still be making room for something. */
+  async function restingPlace(thing: Locator) {
+    await thing.waitFor();
+    for (let last = await thing.boundingBox(); ;) {
+      await page.waitForTimeout(250);
+      const now = await thing.boundingBox();
+      if (now && last && Math.hypot(now.x - last.x, now.y - last.y) < 0.5)
+        return { x: now.x + now.width / 2, y: now.y + now.height / 2 };
+      last = now;
+    }
+  }
+
+  /** Clicks a jack by its place: the ring around one that takes the cable in hand never stands still. */
+  async function clickPort(module: string, port: string) {
+    const { x, y } = await restingPlace(flat.getByTestId(`rack-port-${module}-${port}`).first());
+    await page.mouse.move(x, y, { steps: 5 });
+    await page.mouse.click(x, y);
+  }
+
+  /**
+   * Puts the cable in hand into two jacks. The page says what is in the hand, and only then does a click mean the cable.
+   */
+  async function patch(from: [module: string, port: string], to: [module: string, port: string]) {
+    const putBack = page.getByText('Put back', { exact: true });
+    await putBack.waitFor();
+    await clickPort(...from);
+    await page.getByText('Click the other jack').waitFor();
+    await clickPort(...to);
+    await putBack.waitFor({ state: 'hidden' });
+  }
+
+  /** The uppermost plug in a jack of a module. */
+  const plugAt = (module: string, port: string) =>
+    flat.locator(`.rack2d-plug[data-jack-instance="${module}"][data-jack-port="${port}"]`).last();
+
+  /** Of the flat view: the 3D view beside it, once loaded, has the same one. */
+  const cableMenu = flat.getByTestId('cable-menu');
+
+  /** Gives the cable whose menu is open a tag, by the key its menu names. The menu stays open. */
+  async function tagChosenCable(tag: string) {
+    await cableMenu.waitFor();
+    await page.keyboard.press('s');
+    await page.getByRole('textbox', { name: 'Tag' }).fill(tag);
+    await page.keyboard.press('Enter');
+    await cableMenu.getByRole('button', { name: `Remove ${tag}` }).waitFor();
+    // The field stays open for another one.
+    await page.keyboard.press('Escape');
+  }
+
   const gearOnDesk = () => flat.locator('[data-thing-kind="gear"]');
 
   /** Puts a device on the next free place of the desk. */
@@ -146,6 +195,11 @@ export function studio(page: Page) {
     undo,
     redo,
     addModule,
+    restingPlace,
+    patch,
+    plugAt,
+    cableMenu,
+    tagChosenCable,
     gearOnDesk,
     putOnDesk,
     copyLink,
