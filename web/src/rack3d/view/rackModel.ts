@@ -48,7 +48,7 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity,
     modules = createModuleLayer(libraries.kit, batches);
   // Its instances carry where they are in the world, so it stays at the origin of the world wherever the rack stands.
   batches.object.matrixWorldAutoUpdate = false;
-  object.add(modules.object, batches.object);
+  object.add(modules.object, modules.blanks, batches.object);
 
   let cabinet: Cabinet | undefined,
     meshes: THREE.Group | undefined,

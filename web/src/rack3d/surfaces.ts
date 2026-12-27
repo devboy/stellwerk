@@ -69,13 +69,18 @@ totalEmissiveRadiance *= vColor.rgb;
   };
 }
 
-export type SurfaceLibrary = { get(finish: Finish): THREE.MeshStandardMaterial; dispose(): void };
+export type SurfaceLibrary = {
+  /** `together` for a batch of many shapes, which needs a material to itself: three.js works out the shader again whenever one goes from batch to mesh. */
+  get(finish: Finish, together?: boolean): THREE.MeshStandardMaterial;
+  dispose(): void;
+};
 
 export function createSurfaceLibrary(): SurfaceLibrary {
-  const materials = new Map<Finish, THREE.MeshStandardMaterial>();
+  const materials = new Map<string, THREE.MeshStandardMaterial>();
   return {
-    get(finish) {
-      let material = materials.get(finish);
+    get(finish, together = false) {
+      const key = `${finish}:${together}`;
+      let material = materials.get(key);
       if (!material) {
         material = litAsOne(standard(FINISHES[finish]));
         material.name = finish;
@@ -84,7 +89,7 @@ export function createSurfaceLibrary(): SurfaceLibrary {
             shader.fragmentShader = ADDS_LIGHT + shader.fragmentShader;
           };
         if (finish === 'clear') tintLight(material);
-        materials.set(finish, material);
+        materials.set(key, material);
       }
       return material;
     },

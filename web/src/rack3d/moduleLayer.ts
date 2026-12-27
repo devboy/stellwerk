@@ -6,6 +6,8 @@ import type { Cabinet } from './cabinet.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { HAND_LAYER } from './hand/shadow.ts';
 import { endpointKey } from './cableSeats.ts';
+import { DRAW_ORDER } from './drawOrder.ts';
+import { createDrawnTogether } from './drawnTogether.ts';
 import { panelSize } from './faceplates.ts';
 import type { HardwareBatches } from './hardwareBatches.ts';
 import {
@@ -39,6 +41,8 @@ export type ModuleLayerInput = {
 
 export type ModuleLayer = {
   object: THREE.Group;
+  /** The bare panels of all modules, drawn with one call. Belongs beside `object`. */
+  blanks: THREE.Object3D;
   /** Brings the modules in line with the project, yielding after each one it had to build. */
   sync(input: ModuleLayerInput): Generator<void, void>;
   get(id: string): PlacedModule | undefined;
@@ -80,8 +84,14 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
   object.name = 'parked-modules';
   const modules = new Map<
     string,
-    PlacedModule & { key: string; source: readonly [Instance, Definition]; printed: boolean }
+    PlacedModule & { key: string; source: readonly [Instance, Definition]; printed: boolean; leave(): void }
   >();
+  const blanks = createDrawnTogether(kit.surfaces.get('panelEdge', true), {
+    renderOrder: DRAW_ORDER.blank,
+    receiveShadow: true,
+    room: { meshes: 128, points: 1 << 13, corners: 1 << 13 },
+  });
+  const blankOf = (group: THREE.Group) => group.getObjectByName('module-blank') as THREE.Mesh;
   let cabinet: Cabinet | undefined;
   let deskY = 0;
   let withheld: ReadonlySet<string> = new Set();
@@ -127,6 +137,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
     const module = modules.get(id);
     if (!module) return;
     module.object.group.removeFromParent();
+    module.leave();
     batches.delete(id);
     modules.delete(id);
   };
@@ -142,6 +153,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
 
   return {
     object,
+    blanks: blanks.object,
     *sync(input) {
       cabinet = input.cabinet;
       deskY = input.layout.topY;
@@ -199,6 +211,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
           };
           modules.set(instance.id, {
             ...module,
+            leave: blanks.add(blankOf(module.object.group)),
             printed,
             source: [instance, definition],
             key: buildKey(instance, definition),
@@ -241,7 +254,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
         object: { group },
       } of modules.values()) {
         const apart = ids.has(instance.id),
-          blank = group.getObjectByName('module-blank') as THREE.Mesh;
+          blank = blankOf(group);
         if (blank.castShadow === !apart) continue;
         blank.castShadow = !apart;
         blank.layers[apart ? 'enable' : 'disable'](HAND_LAYER);
@@ -266,6 +279,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
     },
     dispose() {
       for (const id of [...modules.keys()]) remove(id);
+      blanks.dispose();
     },
   };
 }

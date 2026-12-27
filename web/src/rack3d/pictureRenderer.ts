@@ -1,7 +1,7 @@
 import { programsReady } from './programsReady.ts';
 import * as THREE from 'three';
 import type { Pieces } from './backgroundWork.ts';
-import { DRAWN_TOGETHER } from './cableBody.ts';
+import { DRAWN_TOGETHER } from './drawOrder.ts';
 import { displayFrame } from './displayRange.ts';
 import { gpuCaughtUp, shaderBuilt } from './gpuFence.ts';
 import { createGpuTimer } from './gpuTimer.ts';
@@ -96,6 +96,7 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
           ),
           mesh instanceof THREE.InstancedMesh && !!mesh.instanceColor,
           mesh instanceof THREE.InstancedMesh,
+          mesh instanceof THREE.BatchedMesh,
         ].join('|');
       };
       const drawn = new Map<string, THREE.Mesh>(),
