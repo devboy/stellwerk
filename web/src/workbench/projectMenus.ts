@@ -15,9 +15,6 @@ export const rackMenu = (heading: string, onDesk: boolean, others: readonly stri
   ...(others.length ? ([['Other racks', [...others, 'planning.racks']]] as const) : []),
 ];
 
-/** The menu of a rack that is somebody else's: what one's own rack offers comes once it is one's own. */
-export const visitMenu = (heading: string): MenuPlan => [[heading, ['visit.keep', 'visit.close']]];
-
 /** Everything else that has no place of its own on the screen. All about files is behind Open and Save. */
 export const STUDIO_MENU: MenuPlan = [
   ['Patch', ['planning.guide', 'signal.open', 'planning.patches', 'planning.print']],

@@ -78,20 +78,3 @@ export const needsAsking = (arrival: DeskArrival) => arrival.members.some(asks) 
 /** Whether nothing at all of it is new here. */
 export const isKnown = (arrival: DeskArrival) =>
   arrival.members.every(({ found }) => found.relation === 'same') && !!meets(arrival) && !onOwnDesk(arrival).length;
-
-/**
- * The racks of one's own desk that stand where the file's do, by theirs, if that desk is still as it would come from the
- * file. Whether the racks are, too, is not seen from here.
- */
-export function racksOfTwin(theirs: Desk, mine: Desk): ReadonlyMap<string, string> | null {
-  const ownRack = new Map(mine.things.map(({ id, rack }) => [id, rack])),
-    here = new Map<string, string>();
-  for (const { id, rack } of theirs.things) {
-    if (!rack) continue;
-    const own = ownRack.get(id);
-    if (!own) return null;
-    here.set(rack, own);
-  }
-  const asTheirs = asHere(theirs, mine, mine.id, rack => here.get(rack)!);
-  return deskOps(mine, asTheirs).length ? null : here;
-}

@@ -149,7 +149,6 @@ export function studio(page: Page) {
     gearOnDesk,
     putOnDesk,
     copyLink,
-    saved,
     rack,
   };
 }

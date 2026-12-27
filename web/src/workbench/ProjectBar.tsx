@@ -3,8 +3,7 @@ import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
 import { useRackName } from '../client/rackNames';
 import { RACK_ID } from '../planning/model/workspace';
 import type { Action, Feature, Workbench } from './api';
-import { rackInBar } from './visiting';
-import { menuEntries, rackMenu, STUDIO_MENU, visitMenu } from './projectMenus';
+import { menuEntries, rackMenu, STUDIO_MENU } from './projectMenus';
 import { DeskBar, type BarThings } from '../desk/DeskBar';
 import { sizeOf } from '../model/caseChange';
 import { counted } from '../model/counted';
@@ -21,8 +20,8 @@ function headingOf(name: string, { instances, case: inCase }: Workbench['project
 
 /** Who this is, what stands on the desk and in which state the rack at hand is, and the main menu. */
 export function ProjectBar({
-  workbench: { document, project: own, shown },
-  title: given,
+  workbench: { document, project },
+  title,
   state,
   actions,
   desk,
@@ -35,9 +34,7 @@ export function ProjectBar({
   state: SaveState | null;
   actions: readonly Action[];
 }) {
-  const rackName = useRackName(document?.rack ?? RACK_ID),
-    { title, project } = rackInBar({ shown, title: given, rackName, project: own }),
-    heading = headingOf(title.text, project);
+  const rackName = useRackName(document?.rack ?? RACK_ID);
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>
       <Logo />
@@ -46,21 +43,17 @@ export function ProjectBar({
         {...desk}
         onNewRack={onNewRack}
         atHand={
-          title.naming ? (
+          title?.naming ? (
             <RackName key={title.text} name={title.text} {...title.naming} />
           ) : (
             <RackMenu
-              mark={title.mark}
-              text={title.text}
-              locked={title.locked}
+              {...(title ?? { text: rackName })}
               entries={menuEntries(
-                shown?.visit
-                  ? visitMenu(heading)
-                  : rackMenu(
-                      heading,
-                      actions.some(({ id }) => id === 'desk.rack.takeoff'),
-                      actions.flatMap(({ id, inMenu }) => (id.startsWith('planning.open.') && inMenu ? [id] : [])),
-                    ),
+                rackMenu(
+                  headingOf(title?.text ?? rackName, project),
+                  actions.some(({ id }) => id === 'desk.rack.takeoff'),
+                  actions.flatMap(({ id, inMenu }) => (id.startsWith('planning.open.') && inMenu ? [id] : [])),
+                ),
                 actions,
               )}
             />
@@ -81,12 +74,7 @@ export function ProjectBar({
 }
 
 /** The name of the rack in view, which opens the racks to switch to and what can be done with this one. */
-function RackMenu({
-  mark,
-  text,
-  locked,
-  entries,
-}: Pick<NonNullable<Feature['title']>, 'mark' | 'text' | 'locked'> & { entries: readonly MenuEntry[] }) {
+function RackMenu({ mark, text, locked, entries }: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
   const words = useRef<HTMLSpanElement>(null),
     cut = useIsCut(words);
   const spoken = `${mark ? `${mark} ` : ''}${text}${locked ? ', locked' : ''}, rack menu`;
