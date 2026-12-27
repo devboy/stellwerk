@@ -23,6 +23,10 @@ export const caseSides = (gear: Gear): CaseSide[] => [
 ];
 export const gearSides = (gear: Gear): GearSide[] => [...caseSides(gear), 'raised'];
 
+/** Whether there is anything on a side to see to or to use; the slots of a vent are only its looks. */
+export const carries = ({ ports, controls, screens = [], keyboard }: GearFace): boolean =>
+  !!(ports.length || controls.length || screens.length || keyboard);
+
 /** All that can be plugged into or turned, wherever it is on the device. */
 export const gearPorts = (gear: Gear): readonly Port[] => caseSides(gear).flatMap(side => gear[side]!.ports);
 export const gearControls = (gear: Gear): readonly Control[] => caseSides(gear).flatMap(side => gear[side]!.controls);

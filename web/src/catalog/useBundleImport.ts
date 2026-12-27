@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useMemo, useState } from 'react';
 import { useListed } from '../client/library';
 import { backend } from '../backend';
@@ -52,7 +53,7 @@ export function useBundleImport(project: Project, given: File | null, onApplyBun
         ),
       );
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : String(error));
+      setNotice(messageOf(error));
     } finally {
       setWorking(false);
     }

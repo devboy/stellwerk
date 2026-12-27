@@ -1,4 +1,5 @@
 /** A rack and its patch in formats other programs and people read. */
+import { messageOf } from '../loading/parts.ts';
 import { backend } from '../backend/index.ts';
 import { formatPatchRecall } from '../model/recall.ts';
 import { patchSteps } from '../planning/model/steps.ts';
@@ -23,7 +24,7 @@ export function otherFormats({ project, document, patchName, notify, wiring, aro
       download({ name, content });
       notify({ text: 'Project exported. Your own panel pictures are not in the file.' });
     } catch (cause) {
-      notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+      notify({ text: messageOf(cause), tone: 'problem' });
     }
   };
   return [

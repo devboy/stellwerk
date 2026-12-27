@@ -2,7 +2,7 @@
 import { lazy, useEffect, useSyncExternalStore, type ComponentType } from 'react';
 import { Button, NoticeLine, Sheet } from '../design';
 import type { Workbench } from '../workbench/api';
-import { askForReload, forgetNewVersion, loadPart, onRelease, releaseState } from './parts';
+import { askForReload, forgetNewVersion, onRelease, releaseState } from '../loading/parts';
 
 export const useRelease = () => useSyncExternalStore(onRelease, releaseState);
 
@@ -39,5 +39,5 @@ function ReloadToSee({ workbench }: { workbench: Workbench }) {
 
 /** `React.lazy` for a sheet of the workbench. */
 export const lazySheet = <Props extends { workbench: Workbench }>(
-  load: () => Promise<{ default: ComponentType<Props> }>,
-) => lazy(async () => (await loadPart(load)) ?? { default: ReloadToSee as ComponentType<Props> });
+  load: () => Promise<{ default: ComponentType<Props> } | null>,
+) => lazy(async () => (await load()) ?? { default: ReloadToSee as ComponentType<Props> });

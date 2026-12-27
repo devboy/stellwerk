@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Workbench } from '../../workbench/api.ts';
 import { readAddress } from '../page/address.ts';
@@ -103,7 +104,7 @@ export function usePageDesk(workbench: Workbench) {
     } catch (error) {
       if (!gone.aborted) {
         console.error(error);
-        notify({ text: error instanceof Error ? error.message : 'The page could not be made.', tone: 'problem' });
+        notify({ text: error instanceof Error ? messageOf(error) : 'The page could not be made.', tone: 'problem' });
       }
     } finally {
       stop.current = null;

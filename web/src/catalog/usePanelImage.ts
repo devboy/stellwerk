@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useState, type ChangeEvent, type Dispatch, type SetStateAction } from 'react';
 import { panelAssetURL } from '../client/assets';
 import type { Definition, Source } from '../generated/contracts.ts';
@@ -11,8 +12,6 @@ import { usePendingPicture } from './usePendingPicture';
 import { useRegistration } from './useRegistration';
 
 export type { Permission };
-
-const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 type Options = {
   definition: Definition;

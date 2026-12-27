@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { setBackend } from './backend';
-import { loadPart } from './release/parts';
+import { loadPart, messageOf } from './loading/parts';
 import { endStartScreen } from './startScreen';
 import { ErrorBoundary } from './views/ErrorBoundary';
 import { pinchAsWheel } from './views/pinchAsWheel';
@@ -29,7 +29,7 @@ start().catch(cause => {
   root.render(
     <main className="opening k-ui">
       <h1>Stellwerk</h1>
-      <p role="alert">{cause instanceof Error ? cause.message : String(cause)}</p>
+      <p role="alert">{messageOf(cause)}</p>
     </main>,
   );
 });
