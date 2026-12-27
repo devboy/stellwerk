@@ -11,6 +11,17 @@ import { serveFolder } from './staticSite.ts';
 const idsOf = (rack: { instances: { id: string }[] }) => rack.instances.map(({ id }) => id).sort();
 const devices = desk.things.filter(({ gear }) => gear).length;
 
+/** The patch guide opens and goes on: once it took the whole app down on a rack with nothing beside it. */
+async function followGuide(page: Page) {
+  const guide = page.getByTestId('planning-guide');
+  await page.keyboard.press('t');
+  await guide.getByText(/^1 of /).waitFor();
+  await page.keyboard.press('ArrowRight');
+  await guide.getByText(/^2 of /).waitFor();
+  await page.keyboard.press('Escape');
+  await guide.waitFor({ state: 'detached' });
+}
+
 /** Leaves what someone has here who kept something, but no rack, before examples were kept with the first change. */
 const keptSomething = (page: Page) =>
   page.addInitScript(() => {
@@ -39,6 +50,7 @@ scenario(
       .gearOnDesk()
       .nth(devices - 1)
       .waitFor();
+    await followGuide(page);
 
     // The first change keeps all of it, the desk as well.
     const { to } = await app.moveElsewhere('grit');
@@ -68,6 +80,7 @@ scenario(
     // The same rack as somebody new finds, but nothing beside it.
     assert.deepEqual(await app.modulesShown(), idsOf(begun));
     assert.equal(await app.gearOnDesk().count(), 0);
+    await followGuide(first.page);
 
     const { from, to } = await app.moveElsewhere('grit');
     assert.notDeepEqual(to, from);
