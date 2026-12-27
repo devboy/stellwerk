@@ -19,7 +19,8 @@ export const openBelow = ({ covered }: Stage) => covered?.top ?? scaled(RULER_PX
 
 /** What lies over the canvas, with room for the ruler below what is at the top. */
 export function coveredStage(canvas: Element): Insets {
-  const covered = coveredEdges(canvas);
+  // The flat view keeps clear of the bars as the view at home does: nothing of the desk belongs under them.
+  const covered = coveredEdges(canvas, true);
   return {
     ...covered,
     top: scaled(RULER_PX) + (covered.top && covered.top + scaled(UNDER_BARS_PX)),
