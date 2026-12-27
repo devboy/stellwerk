@@ -14,6 +14,8 @@ function sync(
   at: ReadonlyMap<string, number>,
   /** What stands on a thing of its own, and where that thing has been moved to. */
   thing?: { ids: readonly string[]; matrix: THREE.Matrix4; carried: boolean },
+  /** Cables at modules that are on their way. */
+  swinging: ReadonlySet<string> = new Set(),
 ) {
   const own = new Set(thing?.ids),
     identity = new THREE.Matrix4();
@@ -43,7 +45,7 @@ function sync(
     floors: [],
     inHand: null,
     handed: null,
-    loose: { ids: new Set(), obstacles, swings: false },
+    loose: { ids: swinging, obstacles, swings: true },
   });
 }
 const obstacles: never[] = [];
@@ -87,5 +89,22 @@ test('a thing that is moved takes its own cables along unchanged, and those that
   });
   const end = new THREE.Vector3(200, 0, 0).applyMatrix4(moved);
   assert.ok(layer.line('c')![0]!.distanceTo(end) < 60, 'the end on the thing follows it');
+  layer.dispose();
+});
+
+test('a cable that someone moved and put back while it waited is drawn again, also if it swung meanwhile', () => {
+  const layer = createCableLayer(),
+    moved = new Map([...places, ['two', 260]]);
+  sync(layer, places);
+  layer.hang(Infinity);
+  const puppet = layer.puppets().get('a')!;
+  puppet.pose(puppet.line, [puppet.plugs.from, puppet.plugs.to]);
+  // Its module went elsewhere, as one does that is put on the desk: it waits to be hung, then swings on its way.
+  sync(layer, moved);
+  puppet.rest();
+  sync(layer, moved, undefined, new Set(['a']));
+  sync(layer, moved);
+  layer.hang(Infinity);
+  assert.ok([...layer.pickable()].some(({ id }) => id === 'a'));
   layer.dispose();
 });
