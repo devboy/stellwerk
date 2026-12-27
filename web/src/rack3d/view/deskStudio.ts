@@ -15,7 +15,13 @@ const AT = { plant: 'deskPlant', lamp: 'deskLamp', cactus: 'deskCactus', headpho
 const KINDS = Object.keys(AT) as StudioDecor[];
 
 /** `box` is the room it takes, which its grip stands at; `shape` is what of it is seen, which the pointer has to meet. */
-export type StudioBody = { thing: string; box: THREE.Box3; shape: THREE.Object3D | null };
+export type StudioBody = {
+  /** It is screwed to a rack, so it has no grip to be carried by. */
+  fixed?: boolean;
+  thing: string;
+  box: THREE.Box3;
+  shape: THREE.Object3D | null;
+};
 
 /** The name its scenery goes by. */
 export const studioShape = (kind: StudioDecor) => `studio-thing:${kind}`;
@@ -39,6 +45,7 @@ export function studioBodies(
   layout: WorkspaceLayout,
   shapeOf: (kind: StudioDecor) => THREE.Object3D | null,
   holder: THREE.Box3,
+  holderHangs = false,
 ): StudioBody[] {
   const small = KINDS.flatMap(kind => {
     const at = layout[AT[kind]];
@@ -55,5 +62,5 @@ export function studioBodies(
       },
     ];
   });
-  return [...small, { thing: studioId('holder'), shape: null, box: holder }];
+  return [...small, { thing: studioId('holder'), shape: null, box: holder, fixed: holderHangs }];
 }

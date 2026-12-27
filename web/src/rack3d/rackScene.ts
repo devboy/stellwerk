@@ -340,7 +340,9 @@ export function createRackScene(
           { x, z } = surroundings.origin;
         return {
           cable: shown && !shown.inHand ? shown.selectedCable : null,
-          thing: thing ? gripBox(thing) : (surroundings.studio().find(body => body.thing === id)?.box ?? null),
+          thing: thing
+            ? gripBox(thing)
+            : (surroundings.studio().find(body => body.thing === id && !body.fixed)?.box ?? null),
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };
       },
