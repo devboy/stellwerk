@@ -12,5 +12,7 @@
 @media (max-width: 600px) {
   .k-sheet--beside:has(.files-page) { --wide: calc(100vw - 2 * var(--edge)); top: 122px; }
 }
+/* An example's link is offered without pointing at it first. */
+.files-examples .planning-row__tools { display: flex; }
 /* What an example is, is read whole. */
 .files-examples .k-row__text > small { white-space: normal; }
