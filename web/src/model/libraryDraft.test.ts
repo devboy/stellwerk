@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { patched } from './testProject.ts';
 import test from 'node:test';
 import type { Definition, Project } from '../generated/contracts';
 import {
@@ -220,11 +221,12 @@ test('shared physical binding labels use generic referenced names and block actu
     ),
     'Stage 8',
   );
-  const project = {
+  const project: Project = {
+    ...patched(),
     definitions: [definition({ id: 'maker/module', controls })],
     instances: [],
     patch: { connections: [], paths: [] },
-  } as Project;
+  };
   assert.deepEqual(removalImpact(project, 'maker/module', 'control', 'stageButton8', controls), [
     'control cvType uses this physical binding',
   ]);
@@ -234,10 +236,11 @@ test('shared physical binding labels use generic referenced names and block actu
   assert.deepEqual(removalImpact(project, 'maker/module', 'control', 'cvType', controls), []);
 });
 test('used removals name cables and stored values affecting definition instances', () => {
-  const project = {
+  const project: Project = {
+    ...patched(),
     instances: [
-      { id: 'instance-1', definitionId: 'maker/module', values: { shared: 1 } },
-      { id: 'other', definitionId: 'another', values: {} },
+      { id: 'instance-1', definitionId: 'maker/module', status: 'owned', values: { shared: 1 } },
+      { id: 'other', definitionId: 'another', status: 'owned', values: {} },
     ],
     patch: {
       connections: [
@@ -247,8 +250,9 @@ test('used removals name cables and stored values affecting definition instances
           to: { instanceId: 'other', portId: 'in' },
         },
       ],
+      paths: [],
     },
-  } as Project;
+  };
   assert.deepEqual(removalImpact(project, 'maker/module', 'port', 'shared'), ['cable cable-1 (instance instance-1)']);
   assert.deepEqual(removalImpact(project, 'maker/module', 'control', 'shared'), ['instance instance-1']);
   assert.deepEqual(removalImpact(project, 'maker/module', 'port', 'unused'), []);

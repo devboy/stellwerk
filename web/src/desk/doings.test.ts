@@ -25,6 +25,7 @@ const situation: Situation = {
   standing,
   atHand: 'rack',
   shown: true,
+  quiet: false,
   lookOnly: false,
   closeUp: null,
   hand: 'empty',

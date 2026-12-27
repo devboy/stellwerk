@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { DropPlan, ModulesInHand } from '../model/moduleInHand.ts';
 import type { Hand } from '../workbench/api.ts';
 import { soundBetween, type Audible } from './handSounds.ts';
 
@@ -10,7 +11,8 @@ const patched = [1],
 const at = (hand: Hand, connections = patched, placements = mounted): Audible => ({ hand, connections, placements });
 const empty: Hand = { kind: 'empty' };
 const cable = (kind: string) => ({ kind: 'cable', cable: { kind } }) as Hand;
-const modules = (...added: unknown[]) => ({ kind: 'modules', modules: { added } }) as Hand;
+const modules = (...added: unknown[]) =>
+  ({ kind: 'modules', modules: { added } as unknown as ModulesInHand, drop: {} as DropPlan }) as Hand;
 
 test('every deliberate step with the hand has its own sound', () => {
   assert.equal(soundBetween(at(empty), at(cable('new'))), 'take');

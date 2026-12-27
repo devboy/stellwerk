@@ -57,8 +57,8 @@ function surroundings({ speakers, deskLamp, deskPlant, floorPlant, floorLamp, fl
       ).applyMatrix4(new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z));
       return { name: `speaker ${index}`, space: speaker };
     }),
-    { name: 'desk lamp', space: round(deskLamp.x, deskLamp.y, deskLamp.z, DESK_LAMP.base, DESK_LAMP.height) },
-    { name: 'desk plant', space: round(deskPlant.x, deskPlant.y, deskPlant.z, 150, 380) },
+    { name: 'desk lamp', space: round(deskLamp!.x, deskLamp!.y, deskLamp!.z, DESK_LAMP.base, DESK_LAMP.height) },
+    { name: 'desk plant', space: round(deskPlant!.x, deskPlant!.y, deskPlant!.z, 150, 380) },
     { name: 'floor plant', space: round(floorPlant.x, floorY, floorPlant.z, 300, floorPlant.height) },
     { name: 'floor lamp', space: round(floorLamp.x, floorY, floorLamp.z, 150, 1420) },
   ];

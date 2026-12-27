@@ -36,7 +36,7 @@ test('what lies beside a case takes its place on the desk, and turns with the ra
     size = { width: 300, depth: 200 };
   assert.equal(whyNot(standing('boum', 500), [rack]), 'Too close to the rack');
   const place = freePlace(size, false, obstaclesOf([rack]))!;
-  for (const taken of outlinesOf(rack)) assert.ok(fits(outlinesOf({ size, beside: [], place })[0]!, taken));
+  for (const taken of outlinesOf(rack)) assert.ok(fits(outlinesOf({ ...standing('boum', 0), size, place })[0]!, taken));
   const [, strip] = outlinesOf({ ...rack, place: { x: 0, z: 0, turn: 12 } });
   assert.ok(
     strip!.every(corner => corner.x < -199),

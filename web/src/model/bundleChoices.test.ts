@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { patched } from './testProject.ts';
 import test from 'node:test';
 import type { Definition, Project } from '../generated/contracts';
 import {
@@ -72,7 +73,12 @@ test('bundle update warns when retaining a binding but removing either physical 
   ];
   const incoming = definition('incoming');
   incoming.controls = [target.controls.find(control => control.id === 'cvType')!];
-  const project = { definitions: [target], instances: [], patch: { connections: [], paths: [] } } as Project;
+  const project: Project = {
+    ...patched(),
+    definitions: [target],
+    instances: [],
+    patch: { connections: [], paths: [] },
+  };
   assert.deepEqual(bundleUpdateRemovalImpacts(project, 'existing', incoming), {
     ports: [],
     controls: ['control cvType uses this physical binding'],
@@ -82,15 +88,17 @@ test('bundle update previews removals affecting cables and control values', () =
   const target = definition('existing');
   target.ports = [{ id: 'out', label: 'Output', xMm: 1, yMm: 1, direction: 'out' }];
   target.controls = [{ id: 'level', label: 'Level', xMm: 1, yMm: 2, kind: 'knob' }];
-  const project = {
+  const project: Project = {
+    ...patched(),
     definitions: [target],
-    instances: [{ id: 'instance-1', definitionId: 'existing', values: { level: 7 } }],
+    instances: [{ id: 'instance-1', definitionId: 'existing', status: 'owned', values: { level: 7 } }],
     patch: {
       connections: [
         { id: 'cable-1', from: { instanceId: 'instance-1', portId: 'out' }, to: { instanceId: 'other', portId: 'in' } },
       ],
+      paths: [],
     },
-  } as Project;
+  };
   assert.deepEqual(bundleUpdateRemovalImpacts(project, 'existing', definition('incoming')), {
     ports: ['cable cable-1 (instance instance-1)'],
     controls: ['instance instance-1'],
@@ -98,14 +106,12 @@ test('bundle update previews removals affecting cables and control values', () =
 });
 
 test('bundle apply reconciliation recognizes canonical asset paths after a lost response', () => {
-  const current = {
-    version: 1,
-    name: 'Project',
+  const current: Project = {
+    ...patched(),
     definitions: [],
     instances: [],
-    case: {},
     patch: { connections: [], paths: [] },
-  } as Project;
+  };
   const incoming = definition('source');
   incoming.panelAsset = { path: '', source: { url: 'https://maker.example/panel', label: 'Panel' } };
   const choice = { definitionId: 'source', mode: 'create' as const, targetId: 'new-module' };
@@ -126,14 +132,12 @@ test('bundle apply reconciliation recognizes canonical asset paths after a lost 
 
 test('bundle update can explicitly target any existing definition ID', () => {
   const existing = definition('existing');
-  const project = {
-    version: 1,
-    name: 'Project',
+  const project: Project = {
+    ...patched(),
     definitions: [existing],
     instances: [],
-    case: {},
     patch: { connections: [], paths: [] },
-  } as Project;
+  };
   const incoming = definition('different-source-id');
   const target = bundleTargetProject(
     project,
