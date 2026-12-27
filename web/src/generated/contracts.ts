@@ -609,6 +609,7 @@ export type Holder = {
 export type Desk = {
   format: number;
   id: string;
+  name?: string;
   things: Thing[];
   cables: DeskCable[];
   tags?: DeskTag[];
@@ -663,6 +664,9 @@ export type PutTag = {
 export type DropTag = {
   tag: string;
 };
+export type RenameDesk = {
+  name: string;
+};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -676,6 +680,7 @@ export type DeskOp = {
   dropTag?: DropTag;
   studio?: StudioThing;
   holder?: Holder;
+  rename?: RenameDesk;
 };
 export type DeskChange = {
   id: string;
