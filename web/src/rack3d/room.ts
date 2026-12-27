@@ -7,6 +7,8 @@ import { createRackLighting, type Lit, type RackLighting } from './lighting.ts';
 import { BACKDROP_COLOR, buildBackdrop } from './scenery/backdrop.ts';
 import type { SceneryPiece } from './scenery/sceneryParts.ts';
 import { buildStudio, type Studio } from './scenery/studio.ts';
+import { studioShape } from './view/deskStudio.ts';
+import type { StudioDecor } from '../model/desk/decor.ts';
 import { createStudioAssets } from './scenery/studioAssets.ts';
 import { followSetting } from './setting.ts';
 import { createShadowLayers } from './shadowLayers.ts';
@@ -22,6 +24,8 @@ export type Room = {
   arrange(layout: WorkspaceLayout, lit: Lit, studioVisible: boolean, opened: string): Generator<void, void>;
   /** The layout as far as the surroundings have got. */
   shown(): WorkspaceLayout;
+  /** The scenery of a thing of the studio, once it is built. */
+  studioThing(kind: StudioDecor): THREE.Object3D | null;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
   /** How many studio textures the first picture still waits for. */
@@ -80,6 +84,7 @@ export function createRoom(
 
   return {
     shown: () => shown(),
+    studioThing: kind => studio?.object.getObjectByName(studioShape(kind)) ?? null,
     *arrange(layout, lit, studioVisible, opened) {
       setting.to({ layout, lit }, opened);
       if (!lighting) {

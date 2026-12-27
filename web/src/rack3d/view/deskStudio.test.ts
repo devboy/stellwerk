@@ -10,12 +10,15 @@ const WITH_ACTION = [studioId('holder'), SPEAKERS];
 
 test('a thing with an action: the click does the action, so it is not among what a click chooses', () => {
   const at = { x: 0, y: 0, z: 0 };
-  const chosen = studioBodies({
-    deskPlant: at,
-    deskLamp: at,
-    deskCactus: at,
-    headphones: at,
-  } as unknown as WorkspaceLayout).map(({ thing }) => thing);
+  const chosen = studioBodies(
+    {
+      deskPlant: at,
+      deskLamp: at,
+      deskCactus: at,
+      headphones: at,
+    } as unknown as WorkspaceLayout,
+    () => null,
+  ).map(({ thing }) => thing);
   assert.deepEqual(chosen, ['studio:plant', 'studio:lamp', 'studio:cactus', 'studio:headphones']);
   assert.ok(!chosen.some(thing => WITH_ACTION.includes(thing)));
 });

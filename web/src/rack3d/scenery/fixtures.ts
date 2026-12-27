@@ -4,6 +4,7 @@ import { KEEP_SEPARATE } from '../staticMerge.ts';
 import { pierWashPoints, roomAnchor, roomForm } from './room.ts';
 import { baked, disposeMeshes, mesh, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
+import { studioShape } from '../view/deskStudio.ts';
 import { lampHalo } from './halo.ts';
 import { fading } from './roomFade.ts';
 
@@ -53,7 +54,6 @@ export function buildFixtures(layout: WorkspaceLayout): Fixtures {
   object.add(fixed.object);
 
   const globe = new THREE.Group();
-  globe.name = 'desk-lamp';
   const opal = standard(
     { color: 0x8a7d6c, roughness: 0.3, emissive: 0xffd3a0, emissiveIntensity: 1.35, side: THREE.DoubleSide },
     { glow: 'glass' },
@@ -98,6 +98,8 @@ export function buildFixtures(layout: WorkspaceLayout): Fixtures {
   halo.position.y = 157;
   const deskLampBody = new THREE.Group();
   deskLampBody.add(baked(globe), halo);
+  // The halo around it is light, which nothing is done with.
+  globe.name = studioShape('lamp');
   object.add(deskLampBody, fading(floorLampBody, { sight: true }));
 
   const arrange = (next: WorkspaceLayout) => {

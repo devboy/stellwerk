@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
+import { studioShape } from '../view/deskStudio.ts';
 
 /** A closed studio pair, by its true size: the middle of each cup from the middle, and below the top of the band. */
 const CUP = { apart: 78, below: 160, radius: 50, depth: 40 };
@@ -148,6 +149,7 @@ export function buildHeadphones(layout: WorkspaceLayout): SceneryPiece {
   object.name = 'studio-headphones';
   const spot = new THREE.Group(),
     turned = lying(createFinishes());
+  spot.name = studioShape('headphones');
   turned.rotation.y = -0.35;
   spot.add(turned);
   object.add(baked(spot));
