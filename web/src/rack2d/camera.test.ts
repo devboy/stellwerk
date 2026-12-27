@@ -12,6 +12,7 @@ import {
   zoomAt,
   type Camera,
   type Stage,
+  inSight,
 } from './camera.ts';
 
 const stage: Stage = { content: { x: -8, y: 0, width: 850, height: 760 }, view: { width: 1500, height: 912 } };
@@ -147,4 +148,14 @@ test('a panel moves a view out of its way, shrinking only a rack that would not 
   }
   const close = { x: -900, y: -700, scale: 4 };
   assert.deepEqual(movedInto(close, stage, open, sheet), { x: -1150, y: -700, scale: 4 });
+});
+
+test('speakers cut by what lies over the top are not in sight, and the fit of everything takes them in', () => {
+  const view = { width: 1440, height: 900 },
+    covered = { left: 0, right: 0, top: 64, bottom: 52 },
+    speakers = { x: -130, y: -240, width: 800, height: 184 },
+    content = { x: -130, y: -240, width: 800, height: 840 },
+    stage = { view, content, covered };
+  assert.ok(!inSight({ x: 300, y: 200, scale: 1 }, speakers, stage));
+  assert.ok(inSight(frame(content, view, covered), speakers, stage));
 });

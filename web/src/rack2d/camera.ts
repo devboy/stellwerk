@@ -41,6 +41,18 @@ export function boundsOnScreen(camera: Camera, bounds: Bounds): Bounds {
   return { ...toScreen(camera, bounds), width: bounds.width * camera.scale, height: bounds.height * camera.scale };
 }
 
+/** Whether all of this is in the part of the canvas that nothing lies over. */
+export function inSight(camera: Camera, bounds: Bounds, { view, covered = UNCOVERED }: Stage) {
+  const { x, y, width, height } = boundsOnScreen(camera, bounds),
+    slack = 0.5;
+  return (
+    x >= covered.left - slack &&
+    y >= covered.top - slack &&
+    x + width <= view.width - covered.right + slack &&
+    y + height <= view.height - covered.bottom + slack
+  );
+}
+
 function fitScale(view: Size, size: Size) {
   return Math.min(view.width / size.width, view.height / size.height);
 }
