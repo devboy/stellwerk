@@ -11,6 +11,8 @@ const PLUG_MM = 40;
 type World = readonly number[];
 /** What the test build of the app answers, as far as this asks. */
 type Studio = {
+  /** Nothing is being saved and nothing in the picture is still moving. */
+  atRest: boolean;
   hand: { kind: string };
   jacks(): { key: string; at: { x: number; y: number } | null; world: World }[];
   lines(): { id: string | null; ends: [World, World] }[];
@@ -19,18 +21,22 @@ const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a
 
 const report = (page: Page) =>
   page.evaluate(() => {
-    const { jacks, lines, hand } = (
+    const { jacks, lines, hand, atRest } = (
       window as unknown as { __stellwerkTest: { studio(): Studio } }
     ).__stellwerkTest.studio();
-    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable' };
+    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable', atRest };
   });
 
-async function until<Result>(page: Page, read: () => Promise<Result | null | undefined | false>, what: string) {
+async function until<Result>(
+  page: Page,
+  read: () => Promise<Result | null | undefined | false>,
+  what: string | (() => string),
+) {
   const end = Date.now() + 90_000;
   for (;;) {
     const found = await read();
     if (found) return found;
-    assert.ok(Date.now() < end, what);
+    if (Date.now() >= end) assert.fail(typeof what === 'string' ? what : what());
     await page.waitForTimeout(200);
   }
 }
@@ -65,10 +71,20 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     },
     'no device jacks',
   );
-  const resting = device[0]!,
-    thing = resting.thing;
+  const { thing, port } = device[0]!;
   const jackNow = async (owner: string, port: string) =>
     (await jacks())?.find(j => j.thing === owner && j.port === port);
+  /** Where the jack of the device rests, and where it is seen, once nothing moves any more. */
+  const atRest = () =>
+    until(
+      page,
+      async () => {
+        const now = (await report(page)).atRest && (await jackNow(thing, port));
+        return now && now.at && now;
+      },
+      'the desk does not come to rest',
+    );
+  let resting = await atRest();
   const inHand = async () => (await report(page)).lines.find(line => line.id === null);
   const plugged = async (end: World) =>
     (await report(page)).lines.find(line => line.id !== null && line.ends.some(at => apart(at, end) < PLUG_MM));
@@ -80,27 +96,37 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     return until(
       page,
       async () => {
-        const now = await jackNow(thing, resting.port);
+        const now = await jackNow(thing, port);
         return now && apart(now.world, resting.world) > 10 ? now : null;
       },
       'the back did not rise',
     );
   };
+  let rose = 0;
   /** Looks away, so that the back folds down again. */
   const fold = async () => {
     await page.mouse.move(20, 300, { steps: 6 });
+    let off = Infinity,
+      seen = '';
     await until(
       page,
-      async () => apart((await jackNow(thing, resting.port))!.world, resting.world) < 1,
-      'the back did not fold',
+      async () => {
+        const now = await report(page);
+        seen = `at rest ${now.atRest}, cable in hand ${now.holding}`;
+        return (off = apart((await jackNow(thing, port))!.world, resting.world)) < 1;
+      },
+      () =>
+        `the back did not fold: the jack is ${off.toFixed(1)} mm from where it rested, ${seen}; raised it was ${rose.toFixed(1)} mm from there`,
     );
   };
 
   for (const order of ['device first', 'rack first'] as const) {
     const rack = rackJacks[order === 'device first' ? 0 : 1]!;
+    resting = await atRest();
     await page.keyboard.press('c');
     if (order === 'rack first') await page.mouse.click(rack.at!.x, rack.at!.y);
     const risen = await raise();
+    rose = apart(risen.world, resting.world);
     await page.mouse.click(risen.at!.x, risen.at!.y);
     if (order === 'device first') {
       // The cable runs from the jack one clicked to the pointer.
@@ -109,7 +135,7 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
         page,
         async () => {
           const line = await inHand(),
-            back = await jackNow(thing, resting.port);
+            back = await jackNow(thing, port);
           return line && line.ends.some(at => apart(at, back!.world) < PLUG_MM) ? line : null;
         },
         `${order}: no cable from the jack to the pointer`,
