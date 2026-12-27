@@ -25,12 +25,15 @@ const AIR = 50;
 
 export type DecorPlace = Point & { onDesk: boolean };
 
-/** What of the studio stands on the desk and can be moved by hand, with the room it takes and how high it is. */
+/**
+ * What of the studio stands on the desk and can be moved by hand, with the room its foot takes and how high it is.
+ * `crown` is how far from its middle any of it reaches, as the drawn thing does: the plant's leaves go well past its pot.
+ */
 export const STUDIO_SIZE = {
-  plant: { width: PLANT.width, depth: PLANT.width, height: 260 },
-  lamp: { width: LAMP.width, depth: LAMP.width, height: 210 },
-  cactus: { width: CACTUS.width, depth: CACTUS.width, height: 220 },
-  headphones: { width: HEADPHONES.width, depth: HEADPHONES.width, height: 110 },
+  plant: { width: PLANT.width, depth: PLANT.width, height: 340, crown: 235 },
+  lamp: { width: LAMP.width, depth: LAMP.width, height: 295, crown: 80 },
+  cactus: { width: CACTUS.width, depth: CACTUS.width, height: 220, crown: 50 },
+  headphones: { width: HEADPHONES.width, depth: HEADPHONES.width, height: 110, crown: 130 },
 } as const;
 export type StudioDecor = keyof typeof STUDIO_SIZE;
 export const STUDIO_NAMES: Readonly<Record<StudioDecor, string>> = {
