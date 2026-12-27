@@ -105,6 +105,8 @@ export type CableLayer = {
   line(id: string): readonly THREE.Vector3[] | null;
   /** The cables for someone who moves them. Each has to be put to rest afterwards. */
   puppets(): ReadonlyMap<string, CablePuppet>;
+  /** Says that whoever poses the cables has all of them on their way, or has no longer. */
+  pass(on: boolean): void;
   stats(): {
     count: number;
     missing: string[];
@@ -214,13 +216,15 @@ export function createCableLayer(): CableLayer {
       };
     return cable.inWorld.centers;
   };
+  /** All of them are on their way from one view to another. */
+  let passing = false;
   /** Those that can be seen shade each other and what lies under them, frame by frame. */
   const shade = () => {
     for (const space of spaces.values()) {
       const seen: ShadedCable[] = [];
       for (const cable of cables.values())
         if (cable.space === space && cable.shown && cable.render.object.visible) seen.push(cable.render);
-      space.shading.update(seen, space.floors);
+      space.shading.update(seen, space.floors, passing);
     }
   };
   /** The same cables, found by what draws them. */
@@ -487,6 +491,9 @@ export function createCableLayer(): CableLayer {
     line(id) {
       const cable = cables.get(id);
       return cable ? inWorld(cable) : null;
+    },
+    pass(on) {
+      passing = on;
     },
     puppets: () =>
       new Map(
