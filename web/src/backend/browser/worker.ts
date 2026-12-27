@@ -1,5 +1,5 @@
 /** Runs the browser mode away from the page. */
-import type { ContractError, Gear, OperationName } from '../../generated/contracts.ts';
+import type { ContractError, ExampleList, Gear, OperationName } from '../../generated/contracts.ts';
 import { BackendError } from '../errors.ts';
 import { loadCore } from './core.ts';
 import { createShelf } from './shelf.ts';
@@ -54,6 +54,14 @@ function started(): Promise<Core> {
   return core;
 }
 
+const FRESH = { rack: 'data/state.json', planning: 'data/planning.json', desks: 'data/desks.json' };
+
+/** An example is a file like those people save. */
+async function exampleFile(name: string) {
+  const response = await get(`data/examples/${encodeURIComponent(name)}.stellwerk`);
+  return { name: `${name}.stellwerk`, mediaType: 'application/zip', content: await response.blob() };
+}
+
 let library: Promise<string> | null = null;
 const serve = browserServer({
   storage: indexedStorage,
@@ -66,7 +74,7 @@ const serve = browserServer({
           library = null;
           throw cause;
         })),
-    fresh: key => json<Kept>(key === 'rack' ? 'data/state.json' : 'data/planning.json'),
+    fresh: key => json<Kept>(FRESH[key]),
   },
   exclusive: <Result>(work: () => Promise<Result>) => navigator.locks.request('stellwerk', work) as Promise<Result>,
 });
@@ -80,6 +88,8 @@ function answer(operation: OperationName, request: object): Promise<unknown> {
       return { modules };
     });
   if (operation === 'loadGear') return gear().then(gear => ({ gear }));
+  if (operation === 'loadExamples') return json<ExampleList>('data/examples/index.json');
+  if (operation === 'loadExample') return exampleFile((request as { name: string }).name);
   return serve(operation, request);
 }
 

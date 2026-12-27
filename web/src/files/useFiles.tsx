@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { backend } from '../backend';
 import type { Feature, Saving, Workbench } from '../workbench/api';
+import { addExample, exampleItems, type ExampleItem } from './exampleList';
 import { otherFormats } from './formats';
 import { OpenPage, type Looked, type Where } from './OpenPage';
 import { SavePage } from './SavePage';
@@ -20,7 +21,8 @@ const holdsFiles = (event: DragEvent) =>
  */
 export function useFiles(workbench: Workbench, features: readonly Feature[]): Feature {
   const [files, setFiles] = useState<readonly Looked[]>([]),
-    [where, setWhere] = useState<Where>('alone');
+    [where, setWhere] = useState<Where>('alone'),
+    [examples, setExamples] = useState<readonly ExampleItem[]>([]);
   const { sheet, openSheet } = workbench,
     latest = useRef({ workbench, features });
   latest.current = { workbench, features };
@@ -63,6 +65,14 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
   useEffect(() => {
     if (page === OPEN_PAGE) setWhere(chosen === 'beside' ? 'beside' : 'alone');
   }, [sheet]);
+  const problem = (cause: unknown) =>
+    latest.current.workbench.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+  useEffect(() => {
+    if (page === OPEN_PAGE)
+      void backend()
+        .loadExamples()
+        .then(found => setExamples(exampleItems(found.examples)), problem);
+  }, [page]);
   // Of several files the others wait until the questions about one are answered.
   const waiting = useRef(false);
   useEffect(() => {
@@ -85,7 +95,23 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
     try {
       await handler(looked.file);
     } catch (cause) {
-      workbench.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+      problem(cause);
+    }
+  };
+  const adding = useRef(false);
+  const choose = async (name: string) => {
+    if (adding.current) return;
+    adding.current = true;
+    try {
+      await addExample(
+        example => backend().loadExample({ name: example }),
+        name,
+        async file => open({ file, found: await backend().identifyFile({ file }) }),
+      );
+    } catch (cause) {
+      problem(cause);
+    } finally {
+      adding.current = false;
     }
   };
   const close = () => {
@@ -135,6 +161,8 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
           onWhere={setWhere}
           onFiles={take}
           onOpen={looked => void open(looked)}
+          examples={examples}
+          onExample={name => void choose(name)}
           onRacks={() =>
             latest.current.features
               .flatMap(f => f.actions)

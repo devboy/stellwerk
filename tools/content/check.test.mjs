@@ -98,7 +98,10 @@ test('a picture with what a camera or an editor wrote into it is found', () => {
 test('a field given twice in one object of the data is found, one of two objects is not', () => {
   const twice = '{"aliases": ["a"], "ports": [{"id": "x"}, {"id": "y"}], "aliases": ["b"]}';
   const checked = checkContent(
-    repository({ 'data/library/maker/one/module.json': twice, 'data/demo.json': '{"a": "a: {", "b": {"a": 1}}' }),
+    repository({
+      'data/library/maker/one/module.json': twice,
+      'data/examples/one/rack.json': '{"a": "a: {", "b": {"a": 1}}',
+    }),
   );
   assert.deepEqual(checked, [
     'fields: data/library/maker/one/module.json: the field "aliases" is given twice in one object',

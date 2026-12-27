@@ -91,6 +91,8 @@ var Operations = []Operation{
 	operation("loadDesks", get, "desks", 0, API.LoadDesks),
 	operation("changeDesk", post, "desks/change", 4<<20, API.ChangeDesk).changes(),
 	operation("loadGear", get, "gear", 0, API.LoadGear),
+	operation("loadExamples", get, "examples", 0, API.LoadExamples),
+	operation("loadExample", post, "examples/file", MaxPayload, API.LoadExample),
 	operation("makeLink", post, "link", MaxPayload, API.MakeLink),
 	operation("readLink", post, "link/read", 1<<20, API.ReadLink),
 	operation("writePage", post, "share/page", MaxPageBytes+1<<20, API.WritePage).created().onComputer(),

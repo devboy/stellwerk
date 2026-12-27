@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { Button, Choice, Sheet } from '../design';
 import type { FileIdentity } from '../generated/contracts';
+import type { ExampleItem } from './exampleList';
+import { Examples } from './Examples';
 import { when } from '../planning/ui/parts';
 import { KINDS } from './kinds';
 
@@ -16,6 +18,8 @@ type Props = {
   onWhere(where: Where): void;
   onFiles(files: readonly File[]): void;
   onOpen(looked: Looked): void;
+  examples: readonly ExampleItem[];
+  onExample(name: string): void;
   onRacks(): void;
   onClose(): void;
 };
@@ -46,7 +50,8 @@ function Found({ looked: { file, found, problem }, main, onOpen }: { looked: Loo
 }
 
 /** The one way in: drop anything here or choose it, and it says what it found. */
-export function OpenPage({ files, where, onWhere, onFiles, onOpen, onRacks, onClose }: Props) {
+export function OpenPage(props: Props) {
+  const { files, where, examples, onWhere, onFiles, onOpen, onExample, onRacks, onClose } = props;
   const input = useRef<HTMLInputElement>(null),
     [over, setOver] = useState(false);
   const bringsRack = files.some(({ found }) => found && KINDS[found.kind].rack);
@@ -97,6 +102,7 @@ export function OpenPage({ files, where, onWhere, onFiles, onOpen, onRacks, onCl
             />
           </div>
         )}
+        <Examples items={examples} onChoose={onExample} />
         <footer className="files-more">
           <p className="k-small">
             From ModularGrid: open the rack’s data sheet, export it as CSV, and open that file here.

@@ -103,9 +103,9 @@ test('what is no position is kept in the note of the module', () => {
   assert.equal(withPositionsRead(read), read);
 });
 
-test('every value of the demonstration rack is a position', () => {
+test('every value of the first example is a position', () => {
   const read = (path: string) => JSON.parse(readFileSync(new URL(`../../../data/${path}`, import.meta.url), 'utf8'));
-  const demo = read('demo.json') as Project;
+  const demo = read('examples/night-shift/rack.json') as Project;
   const definitions = [...new Set(demo.instances.map(({ definitionId }) => definitionId))].map(id =>
     read(`library/${id}/module.json`),
   );

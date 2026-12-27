@@ -58,6 +58,13 @@ type Gear interface {
 	LoadGear(context.Context, None) (GearList, error)
 }
 
+// Examples gives the setups that Stellwerk ships.
+type Examples interface {
+	LoadExamples(context.Context, None) (ExampleList, error)
+	// LoadExample gives one as a file with a rack or a desk, to be opened as every other.
+	LoadExample(context.Context, ExampleQuery) (File, error)
+}
+
 // Sharing shows a rack to others: by a link that carries it, or by a page.
 type Sharing interface {
 	MakeLink(context.Context, LinkOrder) (Link, error)
@@ -97,6 +104,7 @@ type API interface {
 	Planning
 	Desks
 	Gear
+	Examples
 	Sharing
 	Archives
 	RackFiles

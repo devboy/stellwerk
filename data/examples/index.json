@@ -1,0 +1,11 @@
+{
+  "new": "night-shift",
+  "earlier": "night-shift",
+  "examples": [
+    {
+      "name": "night-shift",
+      "title": "Night Shift: bass & pluck",
+      "description": "A small rack with a bass and a pluck voice, patched and playing."
+    }
+  ]
+}

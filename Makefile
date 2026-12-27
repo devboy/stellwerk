@@ -1,7 +1,7 @@
 .PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
 
 # The app as plain files, without a server: build/site, to be served below BASE.
-#   PROJECT  the first rack with its modules; without one, the demonstration rack
+#   PROJECT  the first rack with its modules; without one, the first example
 BASE ?= /stellwerk/
 PROJECT ?=
 
@@ -26,21 +26,27 @@ quick: web/node_modules
 check-gofmt:
 	@files=$$(gofmt -l cmd internal data); test -z "$$files" || { echo "not gofmt-formatted:" $$files; exit 1; }
 
+# The packages that build for the browser only, and are vetted for it; all others are tested on this machine.
+WASM_PACKAGES = ./cmd/stellwerk-wasm
+
 # A changed file belongs to the nearest folder above it that holds Go code.
 check-go-changed:
 	@packages=$$({ git diff --name-only origin/main -- cmd data internal; git ls-files --others --exclude-standard cmd data internal; } \
 		| while read -r file; do folder=$$(dirname "$$file"); \
 			until ls "$$folder"/*.go >/dev/null 2>&1 || [ "$$folder" = . ]; do folder=$$(dirname "$$folder"); done; \
 			[ "$$folder" = . ] || echo "./$$folder"; done | sort -u); \
-	test -z "$$packages" || go test $$packages
+	here=$$(echo "$$packages" | grep -vxF $(addprefix -e ,$(WASM_PACKAGES))); \
+	browser=$$(echo "$$packages" | grep -xF $(addprefix -e ,$(WASM_PACKAGES))); \
+	if [ -n "$$here" ]; then go test $$here || exit; fi; \
+	test -z "$$browser" || GOOS=js GOARCH=wasm go vet $$browser
 
 check-go: check-gofmt
 	go vet ./cmd/... ./data ./internal/...
 	go run ./cmd/contractgen -check
 	go test ./cmd/... ./data ./internal/...
 	# The browser mode must go on compiling, without server code.
-	GOOS=js GOARCH=wasm go vet ./cmd/stellwerk-wasm
-	! GOOS=js GOARCH=wasm go list -deps ./cmd/stellwerk-wasm | grep -qxE 'net/http|os/exec|github.com/devboy/stellwerk/internal/(filestore|durable|panelasset|httpapi|share|site)'
+	GOOS=js GOARCH=wasm go vet $(WASM_PACKAGES)
+	! GOOS=js GOARCH=wasm go list -deps $(WASM_PACKAGES) | grep -qxE 'net/http|os/exec|github.com/devboy/stellwerk/internal/(filestore|durable|panelasset|httpapi|share|site)'
 
 check-types: web/node_modules
 	npm --prefix web run check

@@ -170,6 +170,26 @@ type GearList struct {
 	Gear []gear.Gear `json:"gear"`
 }
 
+// Example is a setup that Stellwerk ships, as a list shows it.
+type Example struct {
+	Name        string `json:"name"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Racks       int    `json:"racks"`
+	Modules     int    `json:"modules"`
+	Devices     int    `json:"devices"`
+	// IsDefault marks the one a new user begins with.
+	IsDefault bool `json:"isDefault,omitempty"`
+}
+
+type ExampleList struct {
+	Examples []Example `json:"examples"`
+}
+
+type ExampleQuery struct {
+	Name string `json:"name"`
+}
+
 type PlanningSave struct {
 	Revision  string                     `json:"revision" wire:"revision"`
 	Workspace planning.PlanningWorkspace `json:"workspace" wire:"body"`
