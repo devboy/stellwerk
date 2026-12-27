@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Ask, Button } from '../../design';
+import { allCablesWords, TO_THE_DESK } from '../../model/cableCount';
 import { counted } from '../../model/counted';
 import { goesWith } from '../model/racks';
 import type { RackSizes } from '../store/useRackSizes';
@@ -36,7 +37,7 @@ export function DeleteQuestion({
   const text = [
     size &&
       (size.modules || size.cables || between
-        ? `It has ${counted(size.modules, 'module')} and ${counted(size.cables + between, 'cable')}.`
+        ? `It has ${counted(size.modules, 'module')}. Cables: ${allCablesWords({ rack: size.cables, desk: between }, TO_THE_DESK)}.`
         : 'It is empty.'),
     variations.length === 1 && `Its variation ${variations[0]!.name} goes with it.`,
     variations.length > 1 &&

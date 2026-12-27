@@ -79,6 +79,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
       roams && item
         ? {
             name: item.name,
+            rack: item.thing.rack,
             take: () => acts.take(item.thing.id),
             takeAway: acts.canTakeAway(item.thing.id) ? () => acts.takeAway(item.thing.id) : null,
           }

@@ -150,10 +150,4 @@ export function openPatchOf<Patch extends PatchContent>(
 
 /** Whether cables are plugged in that no saved patch holds, so that taking them out would lose them. */
 export const hasUnsavedCables = (project: Project, open: PatchContent | null, around: Around | null) =>
-  open ? !open.away && cablesAt(around).length > 0 : cableCount(project, around) > 0;
-
-/** How many cables a saved patch has, those that leave the rack included. */
-export const patchSize = ({ patch, away }: PatchContent) => patch.connections.length + (away?.length ?? 0);
-/** How many cables are plugged in at the rack at hand. */
-export const cableCount = (project: Project, around: Around | null) =>
-  project.patch.connections.length + cablesAt(around).length;
+  open ? !open.away && cablesAt(around).length > 0 : project.patch.connections.length + cablesAt(around).length > 0;

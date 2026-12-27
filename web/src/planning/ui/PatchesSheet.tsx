@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Button, Empty, IconButton, ListRow, Sheet, TextArea } from '../../design';
 import { useSavedText } from '../../views/useSavedText';
-import { counted } from '../../model/counted.ts';
 import type { Project } from '../../generated/contracts';
-import { cableCount, patchSize, placePatch } from '../model/savedPatch';
+import { allCablesWords, countCables, TO_THE_DESK } from '../../model/cableCount';
+import { cablesAt } from '../../model/desk/around';
+import { placePatch } from '../model/savedPatch';
 import { deletedOnes, freeAmong } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 import { NameForm, Rows, RowWithTools, when } from './parts';
@@ -70,7 +71,9 @@ export function PatchesSheet({
   const { patches, openPatch, unsavedCables } = planner,
     deleted = deletedOnes(planner.workspace).patches,
     { around } = planner.workbench,
-    cables = cableCount(project, around);
+    count = countCables(project, cablesAt(around)),
+    cables = count.rack + count.desk,
+    pluggedIn = allCablesWords(count, TO_THE_DESK);
   const saveForm = (action: string) => (
     <NameForm
       label="Name of the patch"
@@ -83,7 +86,7 @@ export function PatchesSheet({
   const present = openPatch
     ? `${openPatch.name} is plugged in`
     : cables
-      ? `${counted(cables, 'cable')} plugged in, not saved as a patch`
+      ? `Plugged in, not saved as a patch: ${pluggedIn}`
       : 'No cables plugged in';
   return (
     <Sheet
@@ -97,8 +100,8 @@ export function PatchesSheet({
           <section className="planning-question" role="alertdialog" aria-label="Keep the present cables?">
             <p>
               {asking.id
-                ? `${patches.find(({ id }) => id === asking.id)?.name} takes the place of the ${counted(cables, 'cable')} in the rack.`
-                : `This takes out all ${counted(cables, 'cable')}.`}{' '}
+                ? `${patches.find(({ id }) => id === asking.id)?.name} takes the place of what is plugged in: ${pluggedIn}.`
+                : `This takes out all that is plugged in: ${pluggedIn}.`}{' '}
               They are not saved as a patch yet.
             </p>
             {saveForm('Save, then go on')}
@@ -183,7 +186,7 @@ export function PatchesSheet({
                   icon="cable"
                   on={patch === openPatch}
                   detail={[
-                    counted(patchSize(patch), 'cable'),
+                    `${allCablesWords(countCables(patch, patch.away ?? []), TO_THE_DESK)} in this saved patch`,
                     missing.length && `${missing.length} without a place here`,
                     when(patch.updatedAt),
                   ]

@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import { allCablesWords, countEverywhere } from '../../model/cableCount';
 import { Button, Empty, HintLine, ListRow, Sheet, Swatch } from '../../design';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
@@ -44,6 +45,17 @@ export function GuideSheet({
     from = pair
       ? `From ${nameOf(pair.before)} to ${nameOf(pair.after)}`
       : [planner.openPatch?.name, planner.open.name].filter(Boolean).join(' · ');
+  /** What the steps of a patch count; those of a rebuild are not all cables. */
+  const cables =
+    !pair && steps
+      ? allCablesWords(
+          countEverywhere(
+            workbench.project,
+            workbench.around?.cables ?? [],
+            new Set(steps.flatMap(({ cableId }) => cableId ?? [])),
+          ),
+        )
+      : null;
   const close = () => workbench.openSheet(null);
   const hints = step
     ? [
@@ -102,6 +114,7 @@ export function GuideSheet({
               <strong>
                 {index + 1} of {steps.length}
               </strong>
+              {cables && <small>{cables}</small>}
               <progress max={steps.length} value={finished} aria-label="Progress" />
               <span role="status">
                 {finished === steps.length
@@ -142,7 +155,13 @@ export function GuideSheet({
         <PrintedSteps
           printed={{
             title,
-            subtitle: `${from} · ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+            subtitle: [
+              from,
+              cables,
+              new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+            ]
+              .filter(Boolean)
+              .join(' · '),
             note: pair ? undefined : planner.openPatch?.note,
             steps,
           }}

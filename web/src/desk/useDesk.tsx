@@ -34,6 +34,7 @@ import { inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
+import { aThing } from '../model/desk/thingWords.ts';
 import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
@@ -171,7 +172,7 @@ export function useDesk(options: Options) {
     if (taken)
       return void change(
         [...makeWay(standing), { studio: { kind: taken.studio, off: true } }],
-        `Took the ${taken.name} off the desk`,
+        `Took ${aThing(taken.name)} off the desk`,
       );
     // The rack at hand leaves its desk first, and another one of that desk comes to hand.
     void changes.takeAway(id).then(done => {
@@ -495,7 +496,7 @@ export function useDesk(options: Options) {
         arrived(
           change(
             [...makeWay(standing), { studio: { kind, place: inSteps(place) } }],
-            `Added the ${STUDIO_NAMES[kind]}`,
+            `Added ${aThing(STUDIO_NAMES[kind])}`,
           ).then(done => (done ? studioId(kind) : null)),
         );
       },

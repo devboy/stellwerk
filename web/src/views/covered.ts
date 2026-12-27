@@ -30,6 +30,20 @@ export function watchCovering(changed: () => void): () => void {
   return () => observer.disconnect();
 }
 
+/** Calls `look` now and whenever what lies over the picture may have changed. Returns how to stop. */
+export function followCovered(look: () => void, ...sized: Element[]): () => void {
+  look();
+  // What covers the picture comes and goes, and changes with the window.
+  const changes = new MutationObserver(look),
+    sizes = new ResizeObserver(look);
+  changes.observe(document.body, { childList: true, subtree: true });
+  for (const element of sized) sizes.observe(element);
+  return () => {
+    changes.disconnect();
+    sizes.disconnect();
+  };
+}
+
 /** Where it comes to rest: a sheet that is still sliding in counts as if it had arrived. */
 function atRest(element: Element): DOMRect {
   const box = element.getBoundingClientRect();

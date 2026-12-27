@@ -1,4 +1,5 @@
 import type { Gear } from '../generated/contracts.ts';
+import { aThing } from '../model/desk/thingWords.ts';
 import { gearWords } from '../model/desk/gearWords.ts';
 import type { Action } from '../workbench/api.ts';
 import { colorKey, colorName, PALETTE } from '../model/cableColor.ts';
@@ -16,7 +17,7 @@ export type DeskDoings = {
   shown: boolean;
   choose: { open(): void; gear: readonly Gear[]; put(id: string): void };
   /** The chosen thing; without `takeAway` it has to stay. */
-  thing: { name: string; take(): void; takeAway: (() => void) | null } | null;
+  thing: { name: string; rack?: string; take(): void; takeAway: (() => void) | null } | null;
   /** Looks closely at the chosen device, and steps back from the one looked at. */
   look: { at: (() => void) | null; leave: (() => void) | null };
   /** To the next jack of the chosen device or of the speakers. */
@@ -76,7 +77,7 @@ export function deskActions(d: DeskDoings): Action[] {
     })),
     ...choose.gear.map((device): Action => ({
       id: `desk.put.${device.id}`,
-      title: `Add the ${device.model}`,
+      title: `Add ${aThing(device.model)}`,
       words: `${gearWords(device)} gear desk`,
       group: 'Studio',
       when: () => d.empty,
@@ -248,7 +249,7 @@ export function deskActions(d: DeskDoings): Action[] {
   if (thing)
     actions.push({
       id: 'desk.thing.take',
-      title: `Take the ${thing.name} in hand`,
+      title: `Take ${aThing(thing.name, thing)} in hand`,
       words: 'move pick up grab',
       group: 'Modules',
       keys: ['g'],
@@ -259,7 +260,7 @@ export function deskActions(d: DeskDoings): Action[] {
   if (thing?.takeAway)
     actions.push({
       id: 'desk.thing.takeoff',
-      title: `Take the ${thing.name} off the desk`,
+      title: `Take ${aThing(thing.name, thing)} off the desk`,
       words: 'delete remove',
       group: 'Modules',
       keys: ['delete', 'backspace'],
