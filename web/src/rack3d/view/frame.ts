@@ -199,7 +199,9 @@ export function createFrame(parts: FrameParts, due: Due) {
       handShadow.draw(scene, areaLight.key[0]!);
       look.attention.follow(rig.camera);
       room.showRoom(look.attention.roomSeen());
-      surroundings.hideSpeakers(room.look(rig.camera, rig.pose().target));
+      const faded = room.look(rig.camera, props().animations ? performance.now() : null);
+      surroundings.hideSpeakers(faded.gone);
+      if (faded.moving) invalidate();
       reporting.report();
       views.tellPlaces(rig.camera, host.clientWidth, host.clientHeight);
       if (whole) drawWhole();
