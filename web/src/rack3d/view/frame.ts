@@ -190,7 +190,8 @@ export function createFrame(parts: FrameParts, due: Due) {
       renderer.info.reset();
       sharpen();
       frames.follow();
-      if (!props().resizingCase) room.updateReflections(instruments);
+      // The room is only mirrored as it is at rest: what a view lights its own way must not stay in the reflections.
+      if (!props().resizingCase && !views.takesOver()) room.updateReflections(instruments);
       // Everything is where it belongs now, for all that is drawn from here on.
       scene.updateMatrixWorld();
       scene.matrixWorldAutoUpdate = false;

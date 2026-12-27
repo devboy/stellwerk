@@ -92,7 +92,9 @@ export function createSurroundings({
     for (const { unit, place } of all) {
       const { x, z, yaw } = frameAt(unit.outline(), place, origin);
       unit.object.position.set(x, first.floor - unit.floor, z);
-      unit.object.rotation.y = yaw;
+      // All of it, as a view may have a device elsewhere, smaller and tilted, and the room is measured from here.
+      unit.object.rotation.set(0, yaw, 0);
+      unit.object.scale.setScalar(1);
       unit.object.updateMatrixWorld(true);
     }
     const rack = all.find(item => item.kind === 'rack')!.unit;
