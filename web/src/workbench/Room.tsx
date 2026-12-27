@@ -195,7 +195,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} desk={view.desk} />
             )}
             {tip}
-            {workbench.tagFilter.cables && <TagLine workbench={workbench} />}
+            {workbench.tagFilter.cables && <TagLine workbench={workbench} between={view.desk.patch} />}
             {box && (
               <div
                 className="selection-box"
