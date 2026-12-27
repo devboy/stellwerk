@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../backend/index.ts';
 import { useGear } from '../client/gear.ts';
-import { counted } from '../model/counted.ts';
+import { rackLine } from '../model/desk/choice.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
@@ -10,6 +10,7 @@ import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
 
 const NO_RACKS: ReadonlyMap<string, Project> = new Map();
+const NO_THINGS: readonly Thing[] = [];
 
 /** Racks that are not on the desk, read once each, for what they would take of it. */
 function useOfferedRacks(ids: readonly string[]): ReadonlyMap<string, Project> {
@@ -35,7 +36,8 @@ export function useDeskState(
   /** The gear is wanted before there is any on the desk, to choose from. */ wantsGear: boolean,
   /** Something is being chosen to be put on the desk. */ choosing: boolean,
 ) {
-  const things: readonly Thing[] = desk?.things ?? [];
+  // One list for no desk, as all that stands on it is derived from this one and has to keep still while it does.
+  const things = desk?.things ?? NO_THINGS;
   const catalog = useGear(wantsGear || things.some(thing => thing.gear));
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
   const { racks: own, deleted } = useOwnRacks(choosing || things.some(thing => thing.rack && thing.rack !== rack)),
@@ -71,9 +73,7 @@ export function useDeskState(
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id)?.size;
     const { instances, case: inCase } = racks.get(id) ?? {};
-    return size && instances && inCase
-      ? [{ id, name, detail: counted(instances.length, 'module'), rows: inCase.rows.length, ...size }]
-      : [];
+    return size && instances && inCase ? [{ id, name, detail: rackLine(instances.length, inCase.rows), ...size }] : [];
   });
   return {
     things: onDesk,

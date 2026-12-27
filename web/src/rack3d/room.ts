@@ -24,8 +24,6 @@ export type Room = {
   shown(): WorkspaceLayout;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
-  /** Fits the surroundings to the shape of the picture. Returns whether anything moved. */
-  shape(aspect: number): boolean;
   /** How many studio textures the first picture still waits for. */
   pending(): number;
   /** How many textures and models that come after it are still on their way. */
@@ -110,7 +108,6 @@ export function createRoom(
           },
         });
         studio = yield* buildStudio(shown(), assets);
-        studio.shape(aspect);
         scene.add(studio.object);
         capture.invalidate();
       }
@@ -123,10 +120,6 @@ export function createRoom(
         : withRawLight(() => withoutAreaLight(maps.neutral));
     },
     step: setting.step,
-    shape(next) {
-      aspect = next;
-      return studio?.shape(next) ?? false;
-    },
     pending: () => assets?.pending() ?? 0,
     following: () => assets?.following() ?? 0,
     follow: () => assets?.follow(),

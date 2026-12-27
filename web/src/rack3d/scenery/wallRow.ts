@@ -21,10 +21,8 @@ export type WallSpot = { x: number; y: number; z: number; turn: number };
 /** Where pictures hang follows from the size of the room and nothing that is in it. */
 type Layout = Pick<WorkspaceLayout, 'room' | 'floorY'>;
 
-/** The height of the line above the floor, beside the rack and, above the case in a narrow picture. */
-const LINE = { wide: 1050, narrow: 1450 };
-/** In a narrow picture the case stands before the line, so only the makers' own hang left of the middle above it. */
-const NARROW_MIDDLE = -700;
+/** The height of the line above the floor. */
+const LINE = 1050;
 /** The sheet of the first show when nothing else hangs in its row. */
 export const ALONE = { width: 500, height: 707 };
 /** Those of a row are this high, so that their widths follow their proportions. */
@@ -36,30 +34,24 @@ const ON_THE_PANELS = 64;
 /** Free wall to a pier, a corner or the edge of a panel; between pictures; and between those of a group on a side wall. */
 export const AIR = { edge: 300, apart: 200, together: 40 };
 
-/** No further left than this on the back wall: beyond it a speaker would stand before a picture. */
-const BACK_FROM = -940;
-
 /** The height of the line on which all pictures hang. */
-export const lineHeight = ({ floorY }: Pick<WorkspaceLayout, 'floorY'>, narrow = false) =>
-  floorY + (narrow ? LINE.narrow : LINE.wide);
+export const lineHeight = ({ floorY }: Pick<WorkspaceLayout, 'floorY'>) => floorY + LINE;
 
 /**
  * The back wall's row ends at the right pier and runs leftwards from there, so that those missing, as in a committed
- * picture of the app, leave no gap. What would reach too far to the left gets no place. A narrow picture has the row
- * above the case, with the makers' own only.
+ * picture of the app, leave no gap. What would reach too far to the left gets no place.
  */
-function backRow(layout: Layout, frames: readonly Hung[], narrow: boolean): [number, number][] {
+function backRow(layout: Layout, frames: readonly Hung[]): [number, number][] {
   const middle = (layout.room.minX + layout.room.maxX) / 2,
     most = BACK_PIERS.offset - BACK_PIERS.width / 2 - AIR.edge,
     row = frames
-      .flatMap(({ wall, ours }, index) => (wall === 'back' && (!narrow || ours) ? [index] : []))
+      .flatMap(({ wall }, index) => (wall === 'back' ? [index] : []))
       .sort((one, two) => (frames[one]!.place ?? 0) - (frames[two]!.place ?? 0)),
-    width = row.reduce((sum, index) => sum + frames[index]!.width + AIR.apart, -AIR.apart),
     centres: [number, number][] = [];
-  let right = middle + (narrow ? Math.min(most, NARROW_MIDDLE + width / 2) : most);
+  let right = middle + most;
   for (const index of row.toReversed()) {
     const left = right - frames[index]!.width;
-    if (left < middle + (narrow ? -most - AIR.edge : BACK_FROM)) break;
+    if (left < middle - most) break;
     centres.push([index, (left + right) / 2]);
     right = left - AIR.apart;
   }
@@ -89,14 +81,13 @@ function units(frames: readonly Hung[]): number[][] {
 }
 
 /** Where each of these frames hangs, in their order; one for which no wall is left has no place. */
-export function wallRow(layout: Layout, frames: readonly Hung[], narrow = false): (WallSpot | undefined)[] {
+export function wallRow(layout: Layout, frames: readonly Hung[]): (WallSpot | undefined)[] {
   const { room } = layout,
-    y = lineHeight(layout, narrow),
+    y = lineHeight(layout),
     free = stretches(layout),
     taken = new Map<Stretch, number>(),
     spots: (WallSpot | undefined)[] = frames.map(() => undefined);
-  for (const [index, x] of backRow(layout, frames, narrow))
-    spots[index] = { x, y, z: room.minZ + ON_THE_BACK, turn: 0 };
+  for (const [index, x] of backRow(layout, frames)) spots[index] = { x, y, z: room.minZ + ON_THE_BACK, turn: 0 };
   for (const unit of units(frames)) {
     if (frames[unit[0]!]!.wall === 'back') continue;
     const width = unit.reduce((sum, index) => sum + frames[index]!.width + AIR.together, -AIR.together),
