@@ -3,6 +3,7 @@ import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
 import { freeAmong, versions } from '../model/workspace';
 import { rackNameFor } from '../model/rackSheet';
+import { asUtf8Sheet } from '../../files/sheetText';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
 import { useScenery } from '../ui/useScenery';
@@ -26,7 +27,9 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     [preview, setPreview] = useState<Project | null>(null);
   const { openSheet } = workbench,
     isOpen = workbench.sheet === RACK_IMPORT;
-  const choose = async (file: File) => {
+  const [typed, setTyped] = useState('');
+  const choose = async (brought: File) => {
+    const file = await asUtf8Sheet(brought);
     // While a rack to come is shown, the workbench holds that one.
     const open = isOpen && chosen ? chosen.open : workbench.project.case;
     const next = { file, open, text: '', sheet: null, problem: '' };
@@ -82,8 +85,12 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   };
   if (!planner) return { actions: [], sheet: null, start, choose };
 
+  // While the rack to come is shown, the bar names that one and not the open one.
+  const title =
+    isOpen && preview ? { mark: 'New', text: typed.trim() || name, about: 'A new rack beside yours' } : undefined;
   return {
     actions: [],
+    title,
     start,
     choose,
     sheet: workbench.sheet === RACK_IMPORT && (
@@ -95,6 +102,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
         proposal={chosen ? freeAmong(name, versions(planner.workspace)) : ''}
         onFile={file => void choose(file)}
         onLook={(inCase, choices) => setWanted({ inCase, choices })}
+        onName={setTyped}
         onStart={async ({ name, inCase, choices }) => {
           if (await planner.importRack(name, inCase, chosen!.text, choices)) openSheet(null);
         }}

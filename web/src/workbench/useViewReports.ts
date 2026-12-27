@@ -6,14 +6,20 @@ import type { Pointed } from '../views/scene';
 export function useViewReports() {
   const [holderSeen, setHolderSeen] = useState(false);
   const [rackInView, setRackInView] = useState(true);
-  const pointed = useRef<Pointed | null>(null),
+  const listeners = useRef(new Set<() => void>()),
+    pointed = useRef<Pointed | null>(null),
     scene3D = useRef<RackScene | null>(null);
   const heard = useMemo(
     () => ({
       pointed: () => pointed.current,
+      onPointed: (listener: () => void) => {
+        listeners.current.add(listener);
+        return () => void listeners.current.delete(listener);
+      },
       scene3D: () => scene3D.current,
       onPoint: (next: Pointed | null) => {
         pointed.current = next;
+        listeners.current.forEach(listener => listener());
       },
       onScene3D: (next: RackScene | null) => {
         scene3D.current = next;

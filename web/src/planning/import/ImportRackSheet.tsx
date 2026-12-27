@@ -5,6 +5,7 @@ import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
 import { caseFor, kinds, onDesk, proposedSize, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
+import { CopyMissing } from '../../missing/CopyMissing';
 
 export const WHERE_FROM = 'In ModularGrid, open the rack’s data sheet and export it as CSV.';
 
@@ -19,6 +20,7 @@ type Props = {
   /** Why the file cannot be read. */ problem: string;
   onFile(file: File): void;
   /** The case or a choice changed: the rack to come looks different. */ onLook(inCase: Case, choices: Choices): void;
+  /** What the new rack is to be called, as it is typed. */ onName(name: string): void;
   onStart(picked: Picked): Promise<unknown>;
   onClose(): void;
 };
@@ -48,6 +50,7 @@ export function ImportRackSheet(props: Props) {
         />
         <div className="planning-file">
           {fileName && <span className="k-small">{fileName}</span>}
+          {sheet && <span className="k-small">A new rack beside yours</span>}
           {choose}
           {!fileName && <span className="k-small">or drop it anywhere</span>}
         </div>
@@ -86,6 +89,7 @@ function Review({
   sheet,
   proposal,
   onLook,
+  onName,
   onStart,
   onFoot,
 }: Props & { sheet: Sheet; onFoot(foot: ReactNode): void }) {
@@ -105,6 +109,7 @@ function Review({
     inCase = useMemo(() => caseFor(open, entry, size, sheet.formats), [open, entry, size, sheet]),
     shallow = sheet.formats.some(row => row.format);
   useEffect(() => onLook(inCase, choices), [inCase, choices]);
+  useEffect(() => onName(name), [name]);
   const resize = (part: Partial<typeof size>) =>
     setSizes(all => all.map((value, index) => (index === chosen ? { ...value, ...part } : value)));
   const groups = useMemo(() => {
@@ -210,6 +215,9 @@ function Review({
           {groups.missing.map(kind => (
             <Entry key={kind.item.kind} kind={kind} />
           ))}
+          <li>
+            <CopyMissing modules={groups.missing.map(missingKind)} />
+          </li>
         </Group>
       )}
       {groups.left.length > 0 && (
@@ -232,6 +240,13 @@ function Review({
     </form>
   );
 }
+
+const missingKind = ({ item, count }: Kind) => ({
+  maker: item.module?.maker ?? item.maker,
+  name: item.module?.model ?? item.name,
+  hp: item.hp,
+  count,
+});
 
 function Group({
   title,
