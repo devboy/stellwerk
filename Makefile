@@ -1,4 +1,4 @@
-.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
+.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the first example
@@ -106,6 +106,12 @@ smoke-desk:
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts
+
+# The same pictures of two commits, taken on this machine, and where they differ: see tools/release/README.md.
+FROM ?= origin/main
+TO ?= HEAD
+pictures: web/node_modules
+	tools/release/pictures.sh $(FROM) $(TO) $(if $(QUICK),--quick)
 
 run: build
 	./build/stellwerk -addr 127.0.0.1:8123 -data .studio/project.json -web web/dist
