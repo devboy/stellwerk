@@ -19,8 +19,6 @@ export type Studio = {
   /** Moves everything to where the layout puts it now. */
   arrange(layout: WorkspaceLayout): void;
   prepareCapture(active: boolean): void;
-  /** Fits what hangs on the walls to the shape of the picture. Returns whether anything moved. */
-  shape(aspect: number): boolean;
   /** Leaves it out of the picture where it is too dark to be seen. Its lamps and its shadows stay as they are. */
   inPicture(seen: boolean): void;
   /** Fades what of the room is in the way of a camera at `eye` that looks at `target`; without one, nothing is. */
@@ -65,7 +63,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     add(build(layout, assets));
     yield;
   }
-  const pictures = add(buildWallPictures(layout, assets));
+  add(buildWallPictures(layout, assets));
   const fixtures = add(buildFixtures(layout));
   const lightWalls = () => {
     for (const item of pieces) if (AT_THE_WALLS.includes(item.object.name)) litAtTheWalls(item.object);
@@ -83,7 +81,6 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       object.userData.layer = undefined;
     },
     prepareCapture: fixtures.prepareCapture,
-    shape: pictures.shape,
     look(view) {
       if (view) fade.see(object, current, view.eye, view.target);
       else fade.clear(object);

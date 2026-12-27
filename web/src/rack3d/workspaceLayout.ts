@@ -147,7 +147,7 @@ export function planWorkspace(
     deskFront = desk.maxZ;
 
   const listener = { x: centerX, y: floorY + TWEETER_HEIGHT, z: deskFront + LISTENER_DISTANCE };
-  const speakers = speakerPlaces(desk, centerX).map(({ x, z }) => ({
+  const speakers = speakerPlaces(desk).map(({ x, z }) => ({
     x,
     z,
     yaw: Math.atan2(listener.x - x, listener.z - z),
@@ -183,7 +183,7 @@ export function planWorkspace(
     rug,
     listener,
     speakers,
-    floorPlant: { x: desk.minX - 460, z: deskBack - 160, height: 1450 },
+    floorPlant: { x: desk.minX - 920, z: deskBack - 160, height: 1450 },
     deskPlant: setDown(plant),
     deskLamp: setDown(lamp),
     floorLamp,

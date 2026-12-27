@@ -157,7 +157,9 @@ test('names changes to tags, cable details and stacks', () => {
     'Changed the colour of 2 cables',
   );
   const parked = parkModules(cabled, ['b']);
-  assert.equal(describeChange(parked, removeModule(parked, 'b')), 'Removed A-171-4 and 2 cables');
+  assert.equal(describeChange(parked, removeModule(parked, 'b')), 'Removed A-171-4 and its 2 cables');
+  // Straight out of the rack is the same, in one change.
+  assert.equal(describeChange(cabled, removeModule(cabled, 'b')), 'Removed A-171-4 and its 2 cables');
 });
 
 test('a jack that offers or takes the kind is nothing to check', () => {
