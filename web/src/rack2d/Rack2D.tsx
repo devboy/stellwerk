@@ -158,7 +158,7 @@ export function Rack2D(props: Rack2DProps) {
     const picked = pick(event),
       at = onRack(event);
     props.onPoint({
-      target: picked.target.on === 'desk' ? { on: 'nothing' } : picked.target,
+      target: picked.target,
       gripOn(id) {
         const bounds = modules.get(id);
         return bounds && contains(bounds, at) ? { x: at.x - bounds.x, y: at.y - bounds.y } : null;

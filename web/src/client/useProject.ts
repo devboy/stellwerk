@@ -113,6 +113,7 @@ export function useProject() {
     otherRacks,
     changeDesk: racks.changeDesk,
     changeBoth: racks.changeBoth,
+    changeTags: racks.changeTags,
     changeTogether: racks.changeTogether,
     upcoming: racks.upcoming,
     deletedRacks: racks.deleted,

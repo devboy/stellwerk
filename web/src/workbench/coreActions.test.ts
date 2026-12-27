@@ -48,6 +48,8 @@ function* states(): Generator<{ name: string; workbench: WorkbenchInside }> {
                 followed: null,
                 lost: false,
                 cablesShown: 'all',
+                tags: { project } as WorkbenchInside['tags'],
+                deskCableId: null,
                 menuCableId: hand.kind === 'empty' && selection.kind === 'cables' ? selection.ids.at(-1)! : null,
               } as Partial<WorkbenchInside>,
               { get: (known, key) => (key in known ? known[key as keyof typeof known] : nothing) },
@@ -108,6 +110,8 @@ const selected = (selection: Selection, known: Partial<WorkbenchInside> = {}): W
       lost: false,
       cablesShown: 'all',
       menuCableId: null,
+      deskCableId: null,
+      tags: { project } as WorkbenchInside['tags'],
       ...known,
     } as Partial<WorkbenchInside>,
     { get: (all, key) => (key in all ? all[key as keyof typeof all] : nothing) },
@@ -162,4 +166,35 @@ test('copying takes the selection wherever the pointer is, and without one what 
   copy({ kind: 'modules', ids: ['a', 'b'], primary: 'b' });
   copy(NOTHING);
   assert.deepEqual(copied, [[['a', 'b'], 'b', null], 'def-d']);
+});
+
+test('the chosen cable of the desk is tagged, noted and copied by the same actions as one of the rack', () => {
+  const tagged: Project = {
+      ...project,
+      patch: {
+        connections: [...project.patch.connections, { ...cable('desk', 'a.out1', 'd.in1'), color: '#123456' }],
+        paths: [
+          { id: 'mix', label: 'Mix', annotation: '', color: '#fff', connectionIds: ['desk'] },
+          { id: 'low', label: 'Low', annotation: '', color: '#fff', connectionIds: ['1'] },
+        ],
+      },
+    },
+    done: unknown[] = [];
+  const actions = coreActions(
+    selected(NOTHING, {
+      deskCableId: 'desk',
+      wiring: { project: tagged, rackOf: () => undefined },
+      tags: {
+        project: tagged,
+        add: (ids: readonly string[], names: readonly string[]) => done.push([ids, names]),
+      } as never,
+      editMenu: field => done.push(field),
+      takeCopy: like => done.push(like),
+      pointed: () => ({ target: { on: 'desk', at: { on: 'cable', cable: 'desk' } }, gripOn: () => null }),
+    }),
+  );
+  const can = (id: string) => actions.filter(action => action.id === id && action.when!());
+  for (const id of ['cable.tag', 'cable.note', 'cable.tag.low', 'copy']) can(id)[0]!.run();
+  assert.deepEqual(done, ['tags', 'note', [['desk'], ['Low']], { color: '#123456', tagIds: ['mix'] }]);
+  assert.deepEqual([can('cable.tag.mix'), can('cable.remove')], [[], []], 'it has that one, and goes by the desk');
 });

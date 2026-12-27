@@ -44,6 +44,7 @@ export function useLookedAtDesk(visit: Visit | undefined): {
       things: views,
       atHand: atHand.thing.id,
       cables: cableViews(cables, partsOf(things, racks, gear)),
+      tags: table.desk.tags ?? [],
       selectedThing: null,
       studio: table.desk.studio ?? [],
       pointedThing: null,

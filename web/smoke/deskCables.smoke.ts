@@ -211,6 +211,18 @@ scenario('cables between rack and desk', startEarlierServer, async (server, newP
     // The cable just plugged in becomes the chosen one once it is saved, and holds its back up until it is not.
     const unplug = page.getByRole('button', { name: 'at the end' });
     await unplug.waitFor();
+    if (order === 'rack first') {
+      // It is tagged like a cable of the rack, in one step.
+      await page.keyboard.press('s');
+      await page.getByRole('textbox', { name: 'Tag' }).fill('Gate');
+      await page.keyboard.press('Enter');
+      await app.saved(/^Tagged 1 cable Gate/);
+      const tag = page.getByRole('button', { name: 'Remove Gate' });
+      await tag.waitFor();
+      await page.keyboard.press('Escape');
+      await app.undo();
+      await tag.waitFor({ state: 'hidden' });
+    }
     await page.keyboard.press('Escape');
     await unplug.waitFor({ state: 'hidden' });
     await fold();

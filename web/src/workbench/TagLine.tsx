@@ -7,14 +7,14 @@ import './workbench.css';
 
 /** Says that only some cables are shown, and leads back to all of them. */
 export function TagLine({
-  workbench: { project, tagFilter },
+  workbench: { project, tags: tagging, tagFilter },
   between,
 }: {
   workbench: Workbench;
   /** The cables between things on the desk. */
   between: readonly { id: string }[];
 }) {
-  const tags = project.patch.paths.filter(({ id }) => tagFilter.ids.includes(id)),
+  const tags = tagging.project.patch.paths.filter(({ id }) => tagFilter.ids.includes(id)),
     bar = useRef<HTMLDivElement>(null);
   useBarPlace(bar);
   return (

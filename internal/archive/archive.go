@@ -23,13 +23,15 @@ import (
 const (
 	// Format is the newest version of the file. A file says the oldest one that can say all of it, and from formatKinds on
 	// also what it holds.
-	Format      = 5
+	Format      = 6
 	formatPlain = 1
 	formatKinds = 2
 	formatDesks = 3
 	formatAway  = 4
 	// formatStudio is that of a desk that says where something of the studio stands.
 	formatStudio = 5
+	// formatTags is that of a desk with tags on its cables, or of a saved patch that knows some.
+	formatTags = 6
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -107,9 +109,10 @@ type contents struct {
 	Away map[string]planning.KeptAway `json:"away,omitempty"`
 }
 
-func hasCables(away map[string]planning.KeptAway) bool {
+// keeps reports whether one of the cables beside the patches is like that.
+func keeps(away map[string]planning.KeptAway, like func(planning.AwayCable) bool) bool {
 	for _, kept := range away {
-		if len(kept.Cables) > 0 {
+		if slices.ContainsFunc(kept.Cables, like) {
 			return true
 		}
 	}
@@ -119,11 +122,22 @@ func hasCables(away map[string]planning.KeptAway) bool {
 // formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
 // the rest newer.
 func formatOf(a Archive) int {
-	furnished := func(d desk.Desk) bool { return len(d.Studio) > 0 }
-	if a.Table != nil && furnished(a.Table.Desk) || slices.ContainsFunc(a.Desks, furnished) {
+	desks := a.Desks
+	if a.Table != nil {
+		desks = []desk.Desk{a.Table.Desk}
+	}
+	away := a.Away
+	if a.Kind != KindEverything {
+		away = nil
+	}
+	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return len(d.Tags) > 0 }) ||
+		keeps(away, func(cable planning.AwayCable) bool { return len(cable.Tags) > 0 }) {
+		return formatTags
+	}
+	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return len(d.Studio) > 0 }) {
 		return formatStudio
 	}
-	if a.Kind == KindEverything && hasCables(a.Away) {
+	if keeps(away, func(planning.AwayCable) bool { return true }) {
 		return formatAway
 	}
 	if a.Kind == KindDesk || len(a.Desks) > 0 {
