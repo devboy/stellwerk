@@ -57,7 +57,8 @@ test('a thing that a rack is put on steps aside, in the same step', () => {
 test('what was taken off stays off', () => {
   const studio = studioStanding([rackAt(0, 0)], [{ kind: 'lamp', off: true }]);
   assert.ok(!studio.some(item => item.studio === 'lamp'));
-  assert.deepEqual(arrangement(studio, [{ kind: 'lamp', off: true }])[0], { kind: 'lamp', off: true });
+  const lamp = arrangement(studio, [{ kind: 'lamp', off: true }]).find(item => item.kind === 'lamp');
+  assert.deepEqual(lamp, { kind: 'lamp', off: true });
 });
 
 test('a new thing lands where it would without a cactus there, and the cactus steps aside', () => {
@@ -86,7 +87,8 @@ test('all of the studio stands on the desk beside one, two and three devices, an
   for (const count of [1, 2, 3]) {
     const standing = [rack, ...Array.from({ length: count }, (_, at) => device(at))],
       studio = studioStanding(standing, []);
-    assert.equal(studio.length, 4, `${count} devices`);
+    // With more than one there may be no place left for the largest that is not before something.
+    assert.ok(studio.length >= (count > 1 ? 2 : 4), `${count} devices`);
     assertOnDesk(standing, studio);
     const kept = placesOf(givingWay(studio, standing)),
       fewer = standing.slice(0, -1);
@@ -127,4 +129,43 @@ test('a place kept just off the desk, or where the cable holder hangs, is left o
         ),
       );
     }
+});
+
+/** Whether it stands before one of these, seen from the seat. */
+const before = (item: Standing, things: readonly Standing[]) =>
+  things.some(thing => {
+    const own = outlinesOf(item)[0]!,
+      face = outlinesOf(thing)[0]!;
+    return (
+      own.some(({ z }) => z > Math.max(...face.map(corner => corner.z))) &&
+      Math.max(...own.map(({ x }) => x)) > Math.min(...face.map(({ x }) => x)) &&
+      Math.min(...own.map(({ x }) => x)) < Math.max(...face.map(({ x }) => x))
+    );
+  });
+
+test('no place chosen for one is before a rack or a device; a place the desk says is kept there', () => {
+  const rack = rackAt(0, 0),
+    device = (at: number): Standing => ({ ...rackAt(at, 0, `gear-${at}`), size: { width: 300, depth: 200 } });
+  for (const standing of [
+    [rack, device(20), device(-20)],
+    [rack, rackAt(24, 0, 'other')],
+  ]) {
+    for (const item of studioStanding(standing, [])) assert.ok(!before(item, standing), item.name);
+    const byHand: StudioThing[] = [{ kind: 'cactus', place: { x: 0, z: 11 } }],
+      cactus = studioStanding(standing, byHand).find(item => item.studio === 'cactus')!;
+    assert.deepEqual(cactus.thing.place, byHand[0]!.place);
+    assert.ok(before(cactus, standing) && !cactus.moved);
+    // A change of the desk that lands nothing on it leaves it there too.
+    const ops = placesOf(givingWay(studioStanding(standing, byHand), standing));
+    assert.ok(!ops.some(op => op.kind === 'cactus'));
+  }
+});
+
+test('one that something lands on steps aside, and not into the front', () => {
+  const rack = rackAt(0, 0),
+    kept: StudioThing[] = [{ kind: 'cactus', place: { x: 24, z: 0 } }],
+    other = rackAt(24, 0, 'other'),
+    aside = placesOf(givingWay(studioStanding([rack], kept), [rack, other])).find(item => item.kind === 'cactus')!,
+    cactus = studioStanding([rack, other], [aside]).find(item => item.studio === 'cactus')!;
+  assert.ok(!before(cactus, [rack, other]));
 });
