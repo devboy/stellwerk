@@ -60,6 +60,7 @@ A 1U module is entered like any other, and its panel height says which of the tw
 - Every other picture is our own or one whose owner lets us redistribute it (CC0, a compatible licence, or written permission), with an entry in a `CREDITS.md` beside or above it.
 - Pictures carry no camera or editor data.
 - No file holds an absolute path of your computer, a mail address or a key.
+- A committed picture of the app shows no wall picture of others: `make still` hangs only the makers' own and records what it drew beside each picture.
 
 `make check-content` enforces this. Words of your own that must never be committed, such as the names of your racks, go into `.git/info/private-words`, one pattern per line.
 

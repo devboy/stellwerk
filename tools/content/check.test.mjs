@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { checkContent } from './rules.mjs';
 
@@ -106,4 +107,18 @@ test('a field given twice in one object of the data is found, one of two objects
   assert.deepEqual(checked, [
     'fields: data/library/maker/one/module.json: the field "aliases" is given twice in one object',
   ]);
+});
+
+test('a committed picture of the app may only have been drawn with the own wall pictures', () => {
+  const picture = 'web/tools/preview.jpg',
+    record = (sha256, ...wall) => JSON.stringify({ sha256, wall }),
+    now = createHash('sha256').update('drawn').digest('hex');
+  const problems = beside =>
+    checkContent(repository({ [picture]: 'drawn', ...beside })).filter(line => line.startsWith('renderings')).length;
+  const drawn = text => ({ [`${picture}.drawn.json`]: text });
+  assert.equal(problems(drawn(record(now, { file: 'ours.webp', group: 'own-gigs' }))), 0);
+  assert.equal(problems(drawn(record(now, { file: 'theirs.webp', group: 'club' }))), 1);
+  assert.equal(problems(drawn(record(now, { file: 'theirs.webp' }))), 1);
+  assert.equal(problems(drawn(record('0', ...[]))), 1);
+  assert.equal(problems({}), 1);
 });

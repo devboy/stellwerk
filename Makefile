@@ -79,8 +79,9 @@ site: web/node_modules wall
 	go run ./cmd/site -project "$(PROJECT)"
 
 # The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
+# They are committed, so the walls show only the makers' own pictures.
 still: web/node_modules
-	$(MAKE) site BASE=/
+	OWN_WALL_ONLY=1 $(MAKE) site BASE=/
 	node web/tools/still.mjs build/site web/tools/opening.webp web/tools/preview.jpg
 
 # A page to look at devices with, in 3D and in 2D beside their measures: build/gear/gear.html. It is no part of the app.
