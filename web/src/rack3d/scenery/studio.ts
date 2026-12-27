@@ -21,9 +21,12 @@ export type Studio = {
   prepareCapture(active: boolean): void;
   /** Leaves it out of the picture where it is too dark to be seen. Its lamps and its shadows stay as they are. */
   inPicture(seen: boolean): void;
-  /** Fades what of the room is in the way of a camera at `eye` that looks at `target`; without one, nothing is. */
+  /**
+   * Fades what of the room covers a rack or device as this camera sees it; without one, nothing does. `now` is the time,
+   * or null for no easing. Returns which speakers are out of the picture and whether anything is still on its way.
+   */
   /** Returns which speakers are out of the picture. */
-  look(view: { eye: THREE.Vector3; target: THREE.Vector3 } | null): boolean[];
+  look(view: { camera: THREE.Camera; now: number | null } | null): { gone: boolean[]; moving: boolean };
   /** Until the next look, everything that can fade is see-through. */
   fadeAll(): void;
   dispose(): void;
@@ -82,9 +85,9 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     },
     prepareCapture: fixtures.prepareCapture,
     look(view) {
-      if (view) fade.see(object, current, view.eye, view.target);
-      else fade.clear(object);
-      return speakers.gone();
+      const moving = !!view && fade.see(object, current, view.camera, view.now);
+      if (!view) fade.clear(object);
+      return { gone: speakers.gone(), moving };
     },
     fadeAll: () => fade.half(object),
     inPicture(seen) {

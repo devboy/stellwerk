@@ -1,49 +1,51 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { opacityOf, type Fading, type Surroundings } from './fadeRule.ts';
+import { covers, placedOpacity } from './fadeRule.ts';
 
 const box = (x: number, y: number, z: number, width: number, height: number, depth: number) =>
   new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, y, z), new THREE.Vector3(width, height, depth));
-const at = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+/** A camera at a place, looking at the desk. */
+function view(x: number, y: number, z: number) {
+  const camera = new THREE.PerspectiveCamera();
+  camera.position.set(x, y, z);
+  camera.lookAt(0, 150, 0);
+  camera.updateMatrixWorld();
+  return camera.matrixWorldInverse;
+}
 
-const surroundings: Surroundings = {
-  room: { minX: -2700, maxX: 2700, minZ: -600, maxZ: 6000 },
-  subject: box(0, 150, 200, 2000, 300, 900),
-};
-const target = at(0, 150, 0);
-const lamp = box(1500, 0, 600, 300, 1400, 300),
-  behind = box(-900, 100, -400, 260, 370, 250);
-const seen = (how: Fading, thing: THREE.Box3, eye: THREE.Vector3) => opacityOf(how, thing, eye, target, surroundings);
+const rack = box(0, 200, 0, 500, 400, 300),
+  device = box(500, 40, 100, 300, 80, 250),
+  speaker = box(-1280, 300, -440, 280, 600, 300),
+  plant = box(-1900, 0, -400, 700, 1400, 700);
+const room = { minX: -2700, maxX: 2700, minZ: -600, maxZ: 6000 };
 
-test('from the front everything beside and behind the desk is whole', () => {
-  const eye = at(0, 700, 2000);
-  for (const thing of [lamp, behind]) assert.equal(seen({ sight: true }, thing, eye), 1);
-  for (const wall of ['back', 'front', 'left', 'right'] as const) assert.equal(seen({ wall }, lamp, eye), 1);
+test('what stands beside the desk in the picture stays, however near the camera it comes', () => {
+  for (const eye of [view(0, 700, 2000), view(0, 2500, 800), view(900, 700, 1900)])
+    for (const thing of [speaker, plant]) assert.equal(covers(eye, thing, [rack, device], false), false);
 });
 
-test('what comes to stand in the line of sight fades, and is back when it has left', () => {
-  const beside = (z: number) => seen({ sight: true }, lamp, at(3200, 500, z));
-  assert.equal(beside(600), 0);
-  assert.equal(seen({ sight: true }, lamp, at(1500, 500, 5000)), 1);
-  const ways = Array.from({ length: 40 }, (_, index) => beside(600 + index * 100));
-  assert.ok(
-    ways.some(opacity => opacity > 0.1 && opacity < 0.9),
-    'softly',
-  );
+test('what stands before a rack or a device goes, and what is behind them does not', () => {
+  const side = view(-3200, 500, -700);
+  assert.equal(covers(side, speaker, [rack, device], false), true);
+  assert.equal(covers(view(3200, 500, 700), speaker, [rack, device], false), false);
 });
 
-test('a wall the camera looks through goes, softly, and only that one', () => {
-  const thing = box(2690, 0, 1000, 20, 70, 6000);
-  assert.equal(seen({ wall: 'right' }, thing, at(3000, 700, 2000)), 0);
-  assert.equal(seen({ wall: 'left' }, thing, at(3000, 700, 2000)), 1);
-  const half = seen({ wall: 'right' }, thing, at(2775, 700, 2000));
+test('a thing returns a little later than it left, so that it does not blink at the edge', () => {
+  /** A post before the rack, moved aside step by step. */
+  const gone = (x: number, was: boolean) => covers(view(0, 200, 2000), box(x, 200, 1000, 40, 400, 40), [rack], was);
+  const steps = Array.from({ length: 200 }, (_, index) => index * 2);
+  const leaves = steps.find(x => !gone(x, false))!,
+    returns = steps.find(x => !gone(x, true))!;
+  assert.ok(returns > leaves + 5, `${leaves} ${returns}`);
+});
+
+test('a wall the camera looks through goes, softly, and only that one; what hangs over the desk goes from above', () => {
+  const eye = (x: number, y = 700) => new THREE.Vector3(x, y, 2000);
+  assert.equal(placedOpacity({ wall: 'right' }, eye(3000), room), 0);
+  assert.equal(placedOpacity({ wall: 'left' }, eye(3000), room), 1);
+  const half = placedOpacity({ wall: 'right' }, eye(2775), room);
   assert.ok(half > 0 && half < 1, `${half}`);
-});
-
-test('what the camera looks at is never in its way, and what hangs over the desk goes from above', () => {
-  assert.equal(opacityOf({ sight: true }, lamp, at(3200, 500, 600), at(1500, 200, 600), surroundings), 1);
-  const cloud = box(0, 2500, 2000, 1200, 60, 2700);
-  assert.equal(seen({ under: 2470 }, cloud, at(0, 700, 2000)), 1);
-  assert.equal(seen({ under: 2470 }, cloud, at(0, 2600, 2000)), 0);
+  assert.equal(placedOpacity({ under: 2470 }, eye(0), room), 1);
+  assert.equal(placedOpacity({ under: 2470 }, eye(0, 2600), room), 0);
 });
