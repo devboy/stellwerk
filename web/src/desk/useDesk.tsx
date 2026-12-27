@@ -481,7 +481,7 @@ export function useDesk(options: Options) {
           : [],
       ),
       add: openChoice,
-    } as BarThings,
+    } satisfies BarThings,
     choice: {
       gear: [...gear.values()],
       racks: state.offers,

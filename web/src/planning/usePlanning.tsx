@@ -106,7 +106,6 @@ export function usePlanning(workbench: Workbench): Feature {
     title: linked.title ?? imported.title ?? racks.title,
     forPatch: patches.forPatch,
     opens: file.opens,
-    opensExample: file.opensExample,
     saves: file.saves,
     layer: (
       <>
