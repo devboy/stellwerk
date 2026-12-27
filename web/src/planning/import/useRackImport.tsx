@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
 import { freeAmong, versions } from '../model/workspace';
-import { rackNameFor } from '../model/rackSheet';
+import { IMPORTED_RACK } from '../model/rackSheet';
 import { asUtf8Sheet } from '../../files/sheetText';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
@@ -14,7 +14,6 @@ export const RACK_IMPORT = 'planning.import';
 type Chosen = {
   file: File;
   text: string;
-  /** The case of the rack that was open before any of this was shown. */ open: Case;
   sheet: Sheet | null;
   problem: string;
 };
@@ -30,9 +29,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   const [typed, setTyped] = useState('');
   const choose = async (brought: File) => {
     const file = await asUtf8Sheet(brought);
-    // While a rack to come is shown, the workbench holds that one.
-    const open = isOpen && chosen ? chosen.open : workbench.project.case;
-    const next = { file, open, text: '', sheet: null, problem: '' };
+    const next = { file, text: '', sheet: null, problem: '' };
     setChosen(next);
     setWanted(null);
     setPreview(null);
@@ -66,8 +63,10 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
       late = true;
     };
   }, [isOpen, wanted, chosen?.text]);
-  const name = chosen ? rackNameFor(chosen.file.name) : '';
-  const shown = useMemo(() => preview && { project: preview, marks: [], name }, [preview]);
+  const shown = useMemo(
+    () => preview && { project: { ...preview, name: IMPORTED_RACK }, marks: [], name: IMPORTED_RACK },
+    [preview],
+  );
   useScenery(workbench, isOpen, {
     shown,
     cables: isOpen ? [] : null,
@@ -87,7 +86,9 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
 
   // While the rack to come is shown, the bar names that one and not the open one.
   const title =
-    isOpen && preview ? { mark: 'New', text: typed.trim() || name, about: 'A new rack beside yours' } : undefined;
+    isOpen && preview
+      ? { mark: 'New', text: typed.trim() || IMPORTED_RACK, about: 'A new rack beside yours' }
+      : undefined;
   return {
     actions: [],
     title,
@@ -95,11 +96,10 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     choose,
     sheet: workbench.sheet === RACK_IMPORT && (
       <ImportRackSheet
-        open={chosen?.open ?? workbench.project.case}
         fileName={chosen?.file.name ?? null}
         sheet={chosen?.sheet ?? null}
         problem={chosen?.problem ?? ''}
-        proposal={chosen ? freeAmong(name, versions(planner.workspace)) : ''}
+        proposal={freeAmong(IMPORTED_RACK, versions(planner.workspace))}
         onFile={file => void choose(file)}
         onLook={(inCase, choices) => setWanted({ inCase, choices })}
         onName={setTyped}

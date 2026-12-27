@@ -1,6 +1,6 @@
 /** A rack from a ModularGrid file before it is saved: the case it is offered and what of it has a place there. */
-import type { Case, Item, Sheet } from '../../generated/contracts.ts';
-import { asBuilt, caseWithRow, sizedCase, otherCase } from '../../model/caseChange.ts';
+import type { Candidate, Case, Item, Sheet } from '../../generated/contracts.ts';
+import { caseWithRow, newCase } from '../../model/caseChange.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { LibraryCase } from '../../model/libraryCases.ts';
 
@@ -35,17 +35,13 @@ function withShallowRows(value: Case, formats: Sheet['formats']): Case {
   return made;
 }
 
-/** An empty case of this kind with this width and these rows, with the finish and supplies of the open one where they are the same kind. */
+/** A new case of this kind with this width and these rows. Nothing of a case that is there already goes into it. */
 export function caseFor(
-  open: Case,
   entry: LibraryCase,
   { hp, rows }: { hp: number; rows: number },
   formats: Sheet['formats'],
 ): Case {
-  const size = entry.sizing.holding(hp, rows),
-    // A new rack's case goes by the kind's name, not by what somebody called the open one.
-    built = { ...asBuilt(sizedCase(otherCase({ ...open, placements: [] }, entry), size)), name: entry.name };
-  return { ...withShallowRows(built, formats), placements: [] };
+  return withShallowRows(newCase(entry, entry.sizing.holding(hp, rows)), formats);
 }
 
 /** How many modules of the file go on the desk in this case. */
@@ -83,8 +79,11 @@ export function kinds(items: readonly Item[]): Kind[] {
   return [...found.values()];
 }
 
-export function rackNameFor(fileName: string): string {
-  const number = /rack[_ -]?(\d+)/i.exec(fileName)?.[1];
-  if (number) return `Rack ${number}`;
-  return fileName.replace(/\.[^.]*$/, '').trim() || 'Imported rack';
+/** What is said of a module that the library does not have in the colour the file names. */
+export function otherLook({ askedLook, looks }: Pick<Candidate, 'askedLook' | 'looks'>): string {
+  const here = looks?.length ? `only in ${looks.map(name => name.toLowerCase()).join(' or ')}` : 'in one look only';
+  return `The library has it ${here}; the file says ${askedLook}.`;
 }
+
+/** What an imported rack is called at first. A file's name has the number of the rack at ModularGrid, which is nobody else's to know. */
+export const IMPORTED_RACK = 'Rack from ModularGrid';

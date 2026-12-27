@@ -68,6 +68,24 @@ func TestReadTakesWhatSpreadsheetsMakeOfTheFile(t *testing.T) {
 	}
 }
 
+// As the real export writes them: quotes only around names with a space, and nothing at all where nothing is known.
+func TestReadTakesTheEmptyFieldsOfARealExport(t *testing.T) {
+	lines, err := modulargridcsv.Read([]byte(header +
+		"1,1,Osc,8,0,82,17,38,0,80,1001,Acme\n" +
+		"1,9,\"Fold Jr - Black\",6,,55,55,35,0,223,1002,\"Acme Audio\"\n" +
+		"1,15,\"Passive Split\",2,,,,20,1,82,1003,Other/unknown\n" +
+		"1,17,Link,6,,,,,1,82,1004,Acme\n"))
+	if err != nil || len(lines) != 4 {
+		t.Fatal(len(lines), err)
+	}
+	if fold := lines[1]; fold.Name != "Fold Jr - Black" || fold.Maker != "Acme Audio" || fold.Power == nil || *fold.Power.Plus5Ma != 0 {
+		t.Errorf("%+v", fold)
+	}
+	if split, link := lines[2], lines[3]; !split.IsPassive || split.Power != nil || split.DepthMM != 20 || link.DepthMM != 0 {
+		t.Errorf("%+v %+v", split, link)
+	}
+}
+
 func TestEmptyFiveVoltIsNoneWhereTheOtherRailsAreGiven(t *testing.T) {
 	lines, err := modulargridcsv.Read([]byte(header + "1,1,A,2,,20,10,,,,,M\n1,3,B,2,,,,,,,,M\n"))
 	if err != nil {

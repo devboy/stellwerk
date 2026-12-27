@@ -398,6 +398,8 @@ export type Candidate = {
   model: string;
   hp: number;
   format?: '1u-intellijel' | '1u-pulplogic';
+  askedLook?: string;
+  looks?: string[];
 };
 export type Item = {
   kind: string;
