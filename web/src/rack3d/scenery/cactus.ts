@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
+import { studioShape } from '../view/deskStudio.ts';
 
 const POT = { top: 38, bottom: 29, height: 58 };
 const RIBS = 11;
@@ -109,6 +110,7 @@ export function buildCactus(layout: WorkspaceLayout): SceneryPiece {
   // Turned so that the arm shows from where one sits.
   plant.rotation.y = 0.25;
   const spot = new THREE.Group();
+  spot.name = studioShape('cactus');
   spot.add(plant);
   object.add(baked(spot));
   const arrange = ({ deskCactus: at }: WorkspaceLayout) => {

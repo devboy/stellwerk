@@ -13,6 +13,8 @@ export type Under = {
   ownJack: number | null;
   /** How far off the nearest face or part of the rack at hand is. */
   own: number;
+  /** How far off the cable holder is where the ray takes a cable from it, or null. */
+  holder: number | null;
   /** What the ray meets on the fronts of the other things. */
   panel: Met | null;
   /** The cable or plug of the desk it meets. */
@@ -23,17 +25,25 @@ export type Under = {
 };
 
 /**
- * What of the desk the pointer is on, or null where it is the rack's at hand. With a cable in the hand a jack is what is
- * wanted: one of the rack wins over whatever cable or thing lies in front of it, unless another jack is nearer.
+ * What of the desk the pointer is on, or null where it is the rack's at hand. This is the order of everything under it:
+ *
+ * 1. The nearer along the ray wins.
+ * 2. Among things about as far off, one with a use of its own (a jack, a knob, a cable, the cable holder) wins over one
+ *    that is only chosen (a thing of the studio, the body of a case or device).
+ * 3. With a cable in the hand a jack is what is wanted: one of the rack wins over whatever cable or thing lies in front
+ *    of it, unless another jack is nearer.
  */
-export function deskUnder({ holding, ownJack, own, panel, cable, body, blocker }: Under): Met | null {
+export function deskUnder({ holding, ownJack, own, holder, panel, cable, body, blocker }: Under): Met | null {
   if (holding && ownJack !== null && !(panel?.target.on === 'jack' && panel.distance <= ownJack)) return null;
   // A jack or a knob is small and wanted; a cable goes before the face it lies on.
   const found = panel && panel.target.on !== 'thing' ? panel : (cable ?? panel);
-  if (found && found.target.on !== 'thing') return found.distance <= own + DEPTH_TOLERANCE_MM ? found : null;
+  if (found && found.target.on !== 'thing')
+    return found.distance <= Math.min(own, holder ?? Infinity) + DEPTH_TOLERANCE_MM ? found : null;
   // Every side of a thing is that thing, also where nothing is printed; the case at hand hides what is behind it.
   const solid = body(),
     nearest = solid && (!found || solid.distance < found.distance) ? solid : found,
     front = Math.min(own, blocker());
-  return nearest && nearest.distance <= front + DEPTH_TOLERANCE_MM ? nearest : null;
+  if (!nearest || nearest.distance > front + DEPTH_TOLERANCE_MM) return null;
+  // Only clearly in front of the holder does what is merely chosen go before it.
+  return holder !== null && nearest.distance >= holder - DEPTH_TOLERANCE_MM ? null : nearest;
 }

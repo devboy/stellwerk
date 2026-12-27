@@ -10,6 +10,7 @@ const met: Under = {
   holding: true,
   ownJack: 1000,
   own: 1000,
+  holder: null,
   panel: null,
   cable: null,
   body: () => null,
@@ -32,4 +33,24 @@ test('a jack of another thing nearer than that of the rack still gets the pointe
 test('with an empty hand, or with no jack under it, the cable in front is what is pointed at', () => {
   assert.equal(deskUnder({ ...met, holding: false, cable }), cable);
   assert.equal(deskUnder({ ...met, ownJack: null, cable }), cable);
+});
+
+const plant = (distance: number): Met => ({ target: { on: 'thing', thing: 'studio:plant' }, distance });
+/** A pointer beside the rack, on the holder, with the face of nothing under it. */
+const atHolder: Under = { ...met, holding: false, ownJack: null, own: Infinity, holder: 800 };
+
+test('the cable holder wins over a plant behind it, and over one about as far off', () => {
+  assert.equal(deskUnder({ ...atHolder, body: () => plant(900) }), null);
+  assert.equal(deskUnder({ ...atHolder, body: () => plant(798) }), null);
+});
+
+test('a plant clearly in front of the holder is what is pointed at', () => {
+  const near = plant(600);
+  assert.equal(deskUnder({ ...atHolder, body: () => near }), near);
+});
+
+test('a cable in front of a device is what is pointed at, the holder in front of a cable is not', () => {
+  const lying: Met = { ...cable, distance: 700 };
+  assert.equal(deskUnder({ ...atHolder, holder: null, cable: lying, body: () => body }), lying);
+  assert.equal(deskUnder({ ...atHolder, holder: 500, cable: lying }), null);
 });

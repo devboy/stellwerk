@@ -30,6 +30,9 @@ export function createThingBodies(things: DeskThings, studio: () => readonly Stu
     into: new THREE.Matrix4(),
     hit: new THREE.Vector3(),
   };
+  const meets = new THREE.Raycaster();
+  // Scenery that is left out of the picture for the dark is on another layer and still stands there.
+  meets.layers.enableAll();
   /** A case is what it looks like, lid, cheeks and feet, so that what is beside it can be reached past it. */
   let cases = new Map<Standing, ReturnType<Standing['unit']['blockers']>>();
   return {
@@ -54,9 +57,10 @@ export function createThingBodies(things: DeskThings, studio: () => readonly Stu
         } else for (const blocker of cases.get(item) ?? []) distance = Math.min(distance, blocker(ray));
         if (distance < (best?.distance ?? Infinity)) best = { thing: item.id, distance };
       }
-      for (const { thing, box } of studio()) {
-        if (!ray.intersectBox(box, scratch.hit)) continue;
-        const distance = ray.origin.distanceTo(scratch.hit);
+      // Its leaves and arms, not a box around them, so that what stands behind a gap is reached.
+      meets.ray.copy(ray);
+      for (const { thing, shape } of studio()) {
+        const distance = (shape && meets.intersectObject(shape)[0]?.distance) ?? Infinity;
         if (distance < (best?.distance ?? Infinity)) best = { thing, distance };
       }
       return best;

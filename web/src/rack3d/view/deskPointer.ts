@@ -32,6 +32,8 @@ export type DeskPointerParts = {
   things: DeskThings;
   speakers: SpeakerJacks;
   cables: CableLayer;
+  /** The colour of the cables in the holder that the ray takes one of. */
+  holder(ray: THREE.Ray): { distance: number } | null;
   overlay: DeskOverlay;
   surroundings: Surroundings;
   desk(): DeskScene | null;
@@ -87,6 +89,7 @@ export function createDeskPointer({
   things,
   speakers,
   cables,
+  holder,
   overlay,
   surroundings,
   desk,
@@ -184,6 +187,7 @@ export function createDeskPointer({
       holding,
       ownJack: jack?.distance ?? null,
       own,
+      holder: holder(ray)?.distance ?? null,
       panel,
       cable: cableTarget(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray))),
       body() {
