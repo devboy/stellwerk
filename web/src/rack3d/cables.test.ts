@@ -17,7 +17,7 @@ function renderSpan(
   const factory = createCableFactory();
   const render = factory.createSet().create();
   render.route(start, end, routeIndex, obstacles);
-  render.style('#d94f68', true);
+  render.style('#d94f68');
   const mesh = render.object.getObjectByName('cable-span') as THREE.Mesh;
   const geometry = mesh.geometry as THREE.BufferGeometry;
   return {

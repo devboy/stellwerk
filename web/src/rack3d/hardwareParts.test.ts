@@ -64,7 +64,7 @@ test('a horizontal fader turns its slot, cap and pointer volume, with low on the
 });
 
 test('a slide has a slot and a ribbed cap instead of a bat, and steps through its options', () => {
-  const control = { kind: 'switch', physicalType: 'slide', travelMm: 12, options: ['a', 'b', 'c'] } as const;
+  const control: Partial<Control> = { kind: 'switch', physicalType: 'slide', travelMm: 12, options: ['a', 'b', 'c'] };
   const capY = (value?: string) => slotted(control, value).parts.find(part => part.shape === 'slideCap')!.position[1];
   const { parts } = slotted(control);
   assert.equal(
@@ -105,7 +105,6 @@ test('rotary detents stand at the angles given, clockwise from straight up', () 
   );
 });
 
-const patch = (color: Rgb) => Array.from({ length: 9 }, () => color);
 /** Which way the lever of the only switch points on the panel, as it is drawn: the batch's own transform. */
 function leverDirection(control: Partial<Control>, value: string) {
   const { parts } = describePanelHardware(definitionWith([{ kind: 'switch', options: ['a', 'b'], ...control }]), {
