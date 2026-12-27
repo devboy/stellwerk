@@ -283,7 +283,6 @@ export function createCableLayer(): CableLayer {
         } else if (handed?.cableId === id) {
           const points = handed.points.map(({ x, y, z }) => new THREE.Vector3(x, y, z).applyMatrix4(space.inverse));
           render.receive(points, handed.lifts, start, end, routeIndex, around);
-          render.object.visible = true;
           movedAt.set(id, performance.now());
           waiting.delete(id);
         } else if (swinging) {
@@ -310,7 +309,9 @@ export function createCableLayer(): CableLayer {
             if (known || !started) movedAt.set(id, performance.now());
             else trips.arrive(render);
           });
-        } else if (!waiting.has(id)) render.object.visible = true;
+        }
+        // One that has a line to hang by is drawn; a new one only once it has been hung.
+        if (render.hanging()) render.object.visible = true;
         if (known?.look !== look) render.style(look);
         cables.set(id, {
           space,
@@ -474,7 +475,7 @@ export function createCableLayer(): CableLayer {
                   const own = cable();
                   if (own?.render !== render) return;
                   own.held = null;
-                  render.object.visible = !waiting.has(id) && !missing.includes(id);
+                  render.object.visible = !!render.hanging() && !missing.includes(id);
                   render.dress(null);
                   render.emphasis(own.level);
                   render.inLight(own.standsOut);
