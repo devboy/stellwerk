@@ -1,5 +1,6 @@
 import type { Solid } from './cableExits.ts';
 import * as THREE from 'three';
+import { createBoxGrid } from './boxGrid.ts';
 import { turnedBy } from '../hardware/controlFootprint.ts';
 import { PANEL_FRONT_Z, type Bulk } from './hardwareParts.ts';
 import type { Obstacle } from './obstacles.ts';
@@ -11,6 +12,8 @@ const STANDS_OUT_MM = 5;
 const CABLE_GAP = 2.4;
 /** Beside one part there may be the next, such as the ring around a double knob. */
 const PASSES = 4;
+/** About the size of a narrow panel's box. */
+const CELL_MM = 64;
 
 /** `around` is the box in the world that nothing outside of can be in a part, which most points are. */
 type Panel = {
@@ -73,8 +76,11 @@ export function knobSolids(panels: Iterable<PickPanel>): Solid[] {
   );
 }
 
-/** The knobs, faders, switches and keyboards that stand out of the panels, where they are now. World matrices must be current. */
-export function partSolids(panels: Iterable<PickPanel>): Obstacle {
+/**
+ * The knobs, faders, switches and keyboards that stand out of the panels, where they are now. World matrices must be
+ * current. `index` says which panels may hold a point; which of them does is the same whatever it names besides.
+ */
+export function partSolids(panels: Iterable<PickPanel>, index: typeof createBoxGrid = createBoxGrid): Obstacle {
   const solid: Panel[] = [];
   for (const { object, width, height, sites, bulks = [] } of panels) {
     const parts = sites.flatMap(({ kind, x, y, base, volume }) =>
@@ -100,28 +106,17 @@ export function partSolids(panels: Iterable<PickPanel>): Obstacle {
       parts,
     });
   }
-  const local = new THREE.Vector3();
+  const local = new THREE.Vector3(),
+    grid = index(
+      solid.map(({ around }) => around),
+      CELL_MM,
+    );
   return {
     pushOut(point) {
-      for (const {
-        around: { min, max },
-        world,
-        inverse,
-        width,
-        height,
-        lowest,
-        highest,
-        parts,
-      } of solid) {
-        if (
-          point.x < min.x ||
-          point.x > max.x ||
-          point.y < min.y ||
-          point.y > max.y ||
-          point.z < min.z ||
-          point.z > max.z
-        )
-          continue;
+      // Only the panels near the point, in their order, the first that has it being the one that moves it.
+      for (const near of grid.near(point)) {
+        const { around, world, inverse, width, height, lowest, highest, parts } = solid[near]!;
+        if (!around.containsPoint(point as THREE.Vector3)) continue;
         local.set(point.x, point.y, point.z).applyMatrix4(inverse);
         if (local.z < lowest || local.z > highest || local.x < 0 || local.x > width || local.y > 0 || local.y < -height)
           continue;
