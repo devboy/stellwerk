@@ -25,6 +25,7 @@ import { handMoves } from './handSteps';
 import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
 import { useLookedAtDesk } from '../desk/useLookedAtDesk';
+import { visitBar } from '../desk/visitBar';
 import { deskPatch, otherRackOf } from '../model/desk/wiring';
 
 /** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
@@ -80,7 +81,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     select,
     onChange: showing.clear,
   });
-  const lookedAt = useLookedAtDesk(shown?.table);
+  const lookedAt = useLookedAtDesk(shown?.visit);
   const [moduleFile, setModuleFile] = useState<File | null>(null);
   // It is looked into once: the library opens without it the next time.
   useEffect(() => {
@@ -102,7 +103,25 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     in3D: view === '3D',
   });
   // What is only looked at takes the place of one's own desk.
-  const desk = shown?.table ? { ...ownDesk, scene: lookedAt ?? ownDesk.scene, coming: !lookedAt } : ownDesk;
+  const visit = shown?.visit;
+  const desk = visit
+    ? {
+        ...ownDesk,
+        scene: lookedAt.scene ?? ownDesk.scene,
+        coming: !lookedAt.scene,
+        bar: visitBar(visit, lookedAt.gear, {
+          take(rack) {
+            select(NOTHING);
+            setFocused(null);
+            showing.show({ ...shown, project: visit.table.racks[rack]!, visit: { ...visit, rack } });
+          },
+          camera,
+          keepFirst: refuse,
+        }),
+        // The rest is about things of one's own that are not in the picture.
+        actions: ownDesk.actions.filter(({ id }) => id === 'desk.frame' || id === 'desk.put.open'),
+      }
+    : ownDesk;
   const table = desk.scene;
   const wiring = useMemo(
     (): Wiring | null =>
@@ -161,6 +180,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         modulesLocked: !!refuseLocked,
         history: { past: store.past, future: store.future },
         shown,
+        refuse,
         reshape: showing.reshape,
         widenCase(hp) {
           openSheet(CASE_MODE);

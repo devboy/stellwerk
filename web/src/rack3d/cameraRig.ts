@@ -117,7 +117,7 @@ export function createCameraRig(onChange: () => void): CameraRig {
   let current: CameraPose = { target: new THREE.Vector3(), yaw: 0.34, pitch: 0.28, distance: 1220, fov: RACK_FOV };
 
   let limits = ANYWHERE;
-  const apply = () => {
+  const place = () => {
     current.pitch = THREE.MathUtils.clamp(current.pitch, -PITCH_LIMIT, PITCH_LIMIT);
     camera.position.copy(directionOf(current)).multiplyScalar(current.distance).add(current.target);
     camera.lookAt(current.target);
@@ -127,6 +127,11 @@ export function createCameraRig(onChange: () => void): CameraRig {
       current.fov < LONG_LENS ? current.distance * 0.6 : THREE.MathUtils.clamp(current.distance * 0.03, 4, 60);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+  };
+  // What is held is placed by the camera, also while the first picture is still being prepared.
+  place();
+  const apply = () => {
+    place();
     onChange();
   };
 

@@ -13,7 +13,7 @@ import (
 )
 
 func (a App) LoadExamples(context.Context, contract.None) (contract.ExampleList, error) {
-	if a.ports.Examples == nil || a.ports.Library == nil {
+	if a.ports.Examples == nil {
 		return contract.ExampleList{}, unsupported(noExamples)
 	}
 	list := contract.ExampleList{Examples: []contract.Example{}}
@@ -28,10 +28,6 @@ func (a App) LoadExamples(context.Context, contract.None) (contract.ExampleList,
 					shown.Devices++
 				}
 			}
-		}
-		var err error
-		if shown.Link, err = a.exampleLink(e); err != nil {
-			return contract.ExampleList{}, err
 		}
 		list.Examples = append(list.Examples, shown)
 	}
@@ -66,19 +62,4 @@ func (a App) LoadExample(_ context.Context, q contract.ExampleQuery) (contract.F
 		file.Kind, file.Rack = archive.KindRack, &rack
 	}
 	return a.packed(file, projects, e.Name, time.Time{})
-}
-
-// exampleLink is an example as somebody would send it who had it on their desk, notes and all.
-func (a App) exampleLink(e example.Example) (string, error) {
-	all, err := e.Everything(a.ports.Library)
-	if err != nil {
-		return "", classify(err)
-	}
-	var code string
-	if e.Desk == nil {
-		code, _, err = a.rackCode(all.Racks[planning.RackID], true)
-	} else {
-		code, _, err = a.deskCode(*e.Desk, all.Racks, true)
-	}
-	return code, err
 }

@@ -7,6 +7,15 @@ export type RackMark = { kind: 'added' | 'removed' | 'moved' } & (
   { rowId: string; xHp: number; hp: number; label: string } | { cableId: string }
 );
 
+/** A desk of somebody else that is looked at. */
+export type Visit = {
+  table: LinkedTable;
+  /** Which of its racks is at hand; the project that is shown is that one. */
+  rack: string;
+  /** Makes it one's own. */
+  keep(): void;
+};
+
 export type Shown = {
   project: Project;
   marks: readonly RackMark[];
@@ -18,8 +27,8 @@ export type Shown = {
    * which any other one refuses.
    */
   giveWay?(): void;
-  /** The desk it stands on, if it comes with one; `project` is then the rack of it that is looked at closely. */
-  table?: LinkedTable;
+  /** Set for what came from elsewhere: everything around the picture is then about that, and nothing about one's own. */
+  visit?: Visit;
 };
 
 /** Whether Undo and Redo may step while this is looked at. */
