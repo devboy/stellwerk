@@ -1,5 +1,5 @@
 /** A rack from a ModularGrid file before it is saved: the case it is offered and what of it has a place there. */
-import type { Case, Item, Sheet } from '../../generated/contracts.ts';
+import type { Candidate, Case, Item, Sheet } from '../../generated/contracts.ts';
 import { caseWithRow, newCase } from '../../model/caseChange.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { LibraryCase } from '../../model/libraryCases.ts';
@@ -77,6 +77,12 @@ export function kinds(items: readonly Item[]): Kind[] {
     else found.set(key, { item, count: 1 });
   }
   return [...found.values()];
+}
+
+/** What is said of a module that the library does not have in the colour the file names. */
+export function otherLook({ askedLook, looks }: Pick<Candidate, 'askedLook' | 'looks'>): string {
+  const here = looks?.length ? `only in ${looks.map(name => name.toLowerCase()).join(' or ')}` : 'in one look only';
+  return `The library has it ${here}; the file says ${askedLook}.`;
 }
 
 export function rackNameFor(fileName: string): string {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Item } from '../../generated/contracts';
 import { CASES, DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from '../../model/libraryCases.ts';
-import { caseFor, onDesk, proposedSize } from './rackSheet.ts';
+import { caseFor, onDesk, otherLook, proposedSize } from './rackSheet.ts';
 
 test('the case offered holds the widest row and every row, and what it cannot hold is counted', () => {
   const at = (row: number, xHp: number, hp: number): Item => ({
@@ -62,4 +62,12 @@ test('a new case has nothing but what its kind says', () => {
     // Only the maker of a kind has something to note about it.
     assert.deepEqual(into.sourceNotes, entry === LAKE_CASE ? LAKE_BUILT.sourceNotes : []);
   }
+});
+
+test('a colour the library does not have is said, with those it has', () => {
+  assert.equal(
+    otherLook({ askedLook: 'silver', looks: ['Black'] }),
+    'The library has it only in black; the file says silver.',
+  );
+  assert.equal(otherLook({ askedLook: 'white' }), 'The library has it in one look only; the file says white.');
 });

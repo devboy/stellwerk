@@ -3,7 +3,7 @@ import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../d
 import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
-import { caseFor, kinds, onDesk, proposedSize, type Kind } from '../model/rackSheet';
+import { caseFor, kinds, onDesk, otherLook, proposedSize, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
 import { CopyMissing } from '../../missing/CopyMissing';
 
@@ -112,8 +112,15 @@ function Review({
     setSizes(all => all.map((value, index) => (index === chosen ? { ...value, ...part } : value)));
   const groups = useMemo(() => {
     const all = kinds(sheet.items),
-      of = (status: Item['status']) => all.filter(({ item }) => item.status === status);
-    return { unsure: of('unsure'), missing: of('missing'), left: of('left-out'), found: of('found') };
+      of = (status: Item['status']) => all.filter(({ item }) => item.status === status),
+      found = of('found');
+    return {
+      unsure: of('unsure'),
+      missing: of('missing'),
+      left: of('left-out'),
+      otherLook: found.filter(({ item }) => item.module!.askedLook),
+      found: found.filter(({ item }) => !item.module!.askedLook),
+    };
   }, [sheet]);
   const total = (list: readonly Kind[]) => list.reduce((sum, { count }) => sum + count, 0);
   const desk = onDesk(sheet, inCase),
@@ -201,6 +208,16 @@ function Review({
                   </option>
                 ))}
               </SelectField>
+              <ChosenLook kind={kind} choice={choices[kind.item.kind]} />
+            </Entry>
+          ))}
+        </Group>
+      )}
+      {groups.otherLook.length > 0 && (
+        <Group title={`Found, but in another colour (${total(groups.otherLook)})`}>
+          {groups.otherLook.map(kind => (
+            <Entry key={kind.item.kind} kind={kind}>
+              <small>{otherLook(kind.item.module!)}</small>
             </Entry>
           ))}
         </Group>
@@ -278,6 +295,12 @@ function Group({
       )}
     </section>
   );
+}
+
+/** Says so if the module that was picked does not come in the colour the file names. */
+function ChosenLook({ kind, choice }: { kind: Kind; choice: Choice | undefined }) {
+  const match = kind.item.suggestions.find(({ definitionId }) => definitionId === choice?.definitionId);
+  return match?.askedLook ? <small>{otherLook(match)}</small> : null;
 }
 
 function Entry({ kind: { item, count }, children }: { kind: Kind; children?: ReactNode }) {
