@@ -23,11 +23,6 @@ const printSize = ({ width, height }: PrintSize, wanted?: number): PrintSize => 
 
 type Picture = Hung & { frame: THREE.Group; name: string; own: boolean; seen?: Likeness };
 
-export type WallPictures = SceneryPiece & {
-  /** Hangs them for a picture of this aspect. Returns whether any moved. */
-  shape(aspect: number): boolean;
-};
-
 /** A print of this height, its width by its proportions. */
 const ofHeight = ({ width, height }: PrintSize, wanted: number): PrintSize => ({
   width: (width / height) * wanted,
@@ -38,7 +33,7 @@ const ofHeight = ({ width, height }: PrintSize, wanted: number): PrintSize => ({
 const FIRST_SHOW_PLACE = 4;
 
 /** The poster of the first show, and the pictures of a list and of the user's folder, framed on the walls. */
-export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): WallPictures {
+export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
   const object = new THREE.Group();
   object.name = 'studio-wall-pictures';
   const own = new THREE.Group();
@@ -49,7 +44,6 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
   const hung: Picture[] = [],
     leftOff = new Set<string>();
   let current = layout,
-    narrow = false,
     total = 1;
   // With others beside it in the row, it and they are smaller.
   const inARow = listedOnBack();
@@ -62,7 +56,7 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
         !picture.own ||
         !arrived.slice(0, index).some(other => other.seen && picture.seen && samePicture(other.seen, picture.seen)),
     );
-    const spots = wallRow(current, shown, narrow);
+    const spots = wallRow(current, shown);
     for (const picture of arrived) {
       const spot = spots[shown.indexOf(picture)];
       picture.frame.visible = !!spot;
@@ -121,15 +115,6 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
       current = next;
       place();
     },
-    shape(aspect) {
-      if (narrow === aspect < NARROW) return false;
-      narrow = aspect < NARROW;
-      place();
-      return true;
-    },
     dispose: () => disposeMeshes(object),
   };
 }
-
-/** A picture narrower than this has no room beside the rack, so the line runs above it. */
-const NARROW = 1.25;
