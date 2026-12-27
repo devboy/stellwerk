@@ -90,6 +90,10 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
         if (anchor) anchor.socket = socket;
       }
     },
+    /** Neither coming up nor going down. */
+    get still() {
+      return fold.there;
+    },
     get down() {
       return fold.there && fold.value === 0;
     },

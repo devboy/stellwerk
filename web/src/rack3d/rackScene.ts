@@ -601,6 +601,7 @@ export function createRackScene(
         anchors: patching.anchors,
         held,
         stand,
+        overlay,
         panels: () => model.panels,
         seats: patching.seats,
       }),

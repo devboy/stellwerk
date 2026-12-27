@@ -17,6 +17,8 @@ export type WorkbenchReport = {
   menuCableId: string | null;
   saving: boolean;
   atRest: boolean;
+  /** No device's back is coming up or going down. */
+  backsStill: boolean;
   actions: { id: string; keys: readonly string[]; possible: boolean }[];
   /** Client pixels, or null when it is out of view. */
   place(
@@ -91,6 +93,7 @@ export function useTestHook(
             ? !document.getAnimations().some(({ playState }) => playState === 'running')
             : !!three?.atRest()),
         actions: all.map(({ id, keys = [], when }) => ({ id, keys, possible: !when || when() })),
+        backsStill: facts?.backsStill() ?? true,
         jacks: () =>
           (facts?.jacks() ?? []).map(({ key, at, world }) => ({
             key,
