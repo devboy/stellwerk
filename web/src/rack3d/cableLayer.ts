@@ -19,6 +19,8 @@ export type HandedCable = { cableId: string; points: readonly Point3[]; lifts: r
 
 export type CableLayerInput = {
   connections: readonly Connection[];
+  /** What a cable is, whatever it is called just now: one that only got another id is left as it hangs. */
+  identity(id: string): string;
   /** The frame each cable lives in; null is the desk's, which is the world. */
   frame(connection: Connection): CableFrame | null;
   /** Cables with an end on a thing that is being carried. Between things they only stretch after it for now. */
@@ -47,6 +49,7 @@ type Space = CableSet & {
 };
 
 type Cable = {
+  identity: string;
   space: Space;
   render: CableRender;
   routeIndex: number;
@@ -102,7 +105,13 @@ export type CableLayer = {
   line(id: string): readonly THREE.Vector3[] | null;
   /** The cables for someone who moves them. Each has to be put to rest afterwards. */
   puppets(): ReadonlyMap<string, CablePuppet>;
-  stats(): { count: number; missing: string[]; highlighted: number };
+  stats(): {
+    count: number;
+    missing: string[];
+    highlighted: number;
+    /** How many times it has worked out how a cable hangs. At rest it stands still. */
+    hung: number;
+  };
   dispose(): void;
 };
 
@@ -122,6 +131,17 @@ function floorIn(inverse: THREE.Matrix4, { minX, maxX, minZ, maxZ, y }: Floor): 
     y: round(a.y),
   };
 }
+
+/**
+ * The one rule for when a cable is worked out anew: its plugs sit elsewhere in its frame, or what it hangs over is
+ * another. Where its frame stands, what it is called and which rack is at hand play no part.
+ */
+export const hangsAnew = (
+  known: Pick<Cable, 'hungFrom' | 'over'> | undefined,
+  start: CableAnchor,
+  end: CableAnchor,
+  over: Cable['over'],
+) => !known || !sameSeat(known.hungFrom.from, start) || !sameSeat(known.hungFrom.to, end) || known.over !== over;
 
 const near = (a: THREE.Vector3, b: THREE.Vector3) =>
   Math.abs(a.x - b.x) < 1e-4 && Math.abs(a.y - b.y) < 1e-4 && Math.abs(a.z - b.z) < 1e-4;
@@ -203,12 +223,16 @@ export function createCableLayer(): CableLayer {
       space.shading.update(seen, space.floors);
     }
   };
-  const waiting = new Map<string, () => void>();
+  /** The same cables, found by what draws them. */
+  const byRender = new WeakMap<CableRender, Cable>();
+  /** What still has to be hung, by cable; told the id the cable has when its turn comes. */
+  const waiting = new Map<string, (id: string) => void>();
   const movedAt = new Map<string, number>();
   let missing: string[] = [],
     animatedAt = 0;
   /** The cables that are there from the beginning don't arrive one by one. */
-  let started = false;
+  let started = false,
+    hung = 0;
 
   const remove = (id: string) => {
     const cable = cables.get(id);
@@ -224,6 +248,26 @@ export function createCableLayer(): CableLayer {
     movedAt.delete(id);
     waiting.delete(id);
   };
+  /** Takes over the cables that are called differently now. */
+  const rename = (connections: readonly Connection[], identity: (id: string) => string) => {
+    const known = new Map([...cables].map(([id, cable]) => [cable.identity, id]));
+    const moved = connections.flatMap(({ id }) => {
+      const was = known.get(identity(id));
+      if (was === undefined || was === id) return [];
+      return [[id, was, cables.get(was)!, waiting.get(was), movedAt.get(was)] as const];
+    });
+    // All are taken out before any is put back, as one may take the name another had.
+    for (const [, was] of moved) {
+      cables.delete(was);
+      waiting.delete(was);
+      movedAt.delete(was);
+    }
+    for (const [id, , cable, route, startedAt] of moved) {
+      cables.set(id, cable);
+      if (route) waiting.set(id, route);
+      if (startedAt !== undefined) movedAt.set(id, startedAt);
+    }
+  };
   /** Cables differ a little in how they hang. Each keeps its own way, whatever is added or removed around it. */
   const freeRouteIndex = () => {
     const used = new Set([...cables.values()].map(({ routeIndex }) => routeIndex));
@@ -235,9 +279,10 @@ export function createCableLayer(): CableLayer {
   return {
     object,
     factory,
-    sync({ connections, frame, stretched, seats, obstacles, floors, inHand, handed, loose }) {
+    sync({ connections, identity, frame, stretched, seats, obstacles, floors, inHand, handed, loose }) {
       missing = [];
       const placed = new Set<Space>();
+      rename(connections, identity);
       const present = new Set(connections.map(({ id }) => id));
       for (const id of [...cables.keys()]) if (!present.has(id)) remove(id);
       for (const connection of connections) {
@@ -287,7 +332,7 @@ export function createCableLayer(): CableLayer {
           waiting.delete(id);
         } else if (swinging) {
           // Its modules have arrived. It swings on until its turn to be hung, as working out how takes a while.
-          waiting.set(id, () => {
+          waiting.set(id, id => {
             // What stands out may have changed while it waited.
             render.inLight(cables.get(id)!.standsOut);
             render.receive(render.swinging() ?? render.centers, [0, 0], start, end, routeIndex, around);
@@ -297,12 +342,12 @@ export function createCableLayer(): CableLayer {
           // It hangs properly once the thing is down.
           if (!stays) render.stretch(start, end);
           waiting.delete(id);
-        } else if (!known || !stays || known.over !== over) {
+        } else if (!known || hangsAnew(known, start, end, over)) {
           // A plug that only came to sit higher or lower in its stack lets the cable follow smoothly.
           const restacked = known && render.object.visible && !stays && known.jacks === jacks && known.over === over;
           const line = restacked ? render.centers.map(point => point.clone()) : null;
           if (!line) render.stretch(start, end);
-          waiting.set(id, () => {
+          waiting.set(id, id => {
             if (line) render.receive(line, [0, 0], start, end, routeIndex, around);
             else render.route(start, end, routeIndex, around);
             render.object.visible = true;
@@ -313,7 +358,8 @@ export function createCableLayer(): CableLayer {
         // One that has a line to hang by is drawn; a new one only once it has been hung.
         if (render.hanging()) render.object.visible = true;
         if (known?.look !== look) render.style(look);
-        cables.set(id, {
+        const entry: Cable = {
+          identity: identity(id),
           space,
           render,
           routeIndex,
@@ -330,7 +376,9 @@ export function createCableLayer(): CableLayer {
           plugs: { from: start, to: end },
           rim: known?.rim ?? null,
           held: known?.held ?? null,
-        });
+        };
+        cables.set(id, entry);
+        byRender.set(render, entry);
       }
     },
     emphasise({ lit, shown }) {
@@ -366,8 +414,9 @@ export function createCableLayer(): CableLayer {
       const until = performance.now() + budgetMs,
         before = waiting.size;
       for (const [id, route] of waiting) {
-        route();
+        route(id);
         waiting.delete(id);
+        hung += 1;
         if (performance.now() >= until) break;
       }
       if (before > 0) shade();
@@ -446,7 +495,8 @@ export function createCableLayer(): CableLayer {
           .map(([id, { render, plugs, space }]) => {
             const { line = [], ends = [plugs.from, plugs.to] } = render.hanging() ?? {},
               { matrix } = space.group,
-              cable = () => cables.get(id);
+              // It may be called differently by the time it is moved.
+              cable = () => byRender.get(render);
             return [
               id,
               {
@@ -488,6 +538,7 @@ export function createCableLayer(): CableLayer {
           }),
       ),
     stats: () => ({
+      hung,
       count: cables.size,
       missing,
       highlighted: [...cables.values()].filter(({ shown, wanted }) => shown && wanted === 1).length,

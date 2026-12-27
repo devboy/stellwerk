@@ -61,6 +61,13 @@ export function createCableFrames(): CableFrames {
   };
 }
 
+/**
+ * Names what of the desk's arrangement a thing's own cables hang over: how high the desk is under the things, and what
+ * they are. Where they stand, which rack is at hand and what of the studio stepped aside are none of it, so that no
+ * cable is worked out anew for those.
+ */
+export const arrangementOf = (topY: number, things: readonly string[]) => JSON.stringify([topY, things]);
+
 /** The frame of a cable between ends on these things; null where it is the desk's. */
 export const sharedFrame = (from: CableFrame | null, to: CableFrame | null) =>
   from && from.key === to?.key ? from : null;
