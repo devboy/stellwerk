@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import { useEffect, useRef, useState } from 'react';
 import { backend } from '../backend';
 import { linkTo } from '../share/link/address';
@@ -39,7 +40,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
       file = await asUtf8Sheet(brought);
       tell({ file, found: await backend().identifyFile({ file }) });
     } catch (cause) {
-      tell({ file, problem: cause instanceof Error ? cause.message : String(cause) });
+      tell({ file, problem: messageOf(cause) });
     }
   };
   const take = (brought: readonly File[]) => {
@@ -70,8 +71,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
   useEffect(() => {
     if (page === OPEN_PAGE) setWhere(chosen === 'beside' ? 'beside' : 'alone');
   }, [sheet]);
-  const problem = (cause: unknown) =>
-    latest.current.workbench.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+  const problem = (cause: unknown) => latest.current.workbench.notify({ text: messageOf(cause), tone: 'problem' });
   useEffect(() => {
     if (page === OPEN_PAGE)
       void backend()

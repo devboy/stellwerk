@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Case } from '../../generated/contracts';
-import { loadPart } from '../../release/parts';
+import { loadPart } from '../../loading/parts';
 
 function address({ width, height, pixels }: { width: number; height: number; pixels: Uint8ClampedArray<ArrayBuffer> }) {
   const canvas = Object.assign(document.createElement('canvas'), { width, height });

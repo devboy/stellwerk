@@ -1,3 +1,4 @@
+import { messageOf } from '../loading/parts.ts';
 import type { Project } from '../generated/contracts';
 import { formatOf } from '../model/rowFormat';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
@@ -144,7 +145,7 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
     loadModules([id])
       .then(
         () => there.current && handNow.current(id, panel),
-        (cause: Error) => there.current && notify({ text: cause.message, tone: 'problem' }),
+        (cause: Error) => there.current && notify({ text: messageOf(cause), tone: 'problem' }),
       )
       .finally(() => (waiting.current = false));
   };

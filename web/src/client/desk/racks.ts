@@ -2,6 +2,7 @@
  * The racks that are open, as one thing: the state of the one at hand, the desk it stands on, and what can be done with
  * them.
  */
+import { messageOf } from '../../loading/parts.ts';
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
 import { deskOfOne, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
@@ -125,7 +126,7 @@ export function createRacks(
       await (await hub.open(key))?.follow();
       await gather();
     } catch (cause) {
-      page.set({ error: cause instanceof Error ? cause.message : String(cause) });
+      page.set({ error: messageOf(cause) });
     } finally {
       if (!sought.has(rack)) {
         sought.add(rack);

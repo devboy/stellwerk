@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { loadPart } from '../release/parts.ts';
+import { loadPart } from '../loading/parts.ts';
 import { pageRenderer } from './page/renderer.ts';
 
 /** The parts of sharing that are loaded apart from the app, because most visits never open them. */
-export const photoMode = () => import('./ui/PhotoMode.tsx'),
-  pageDesk = () => import('./ui/PageDesk.tsx');
+export const photoMode = () => loadPart(() => import('./ui/PhotoMode.tsx')),
+  pageDesk = () => loadPart(() => import('./ui/PageDesk.tsx'));
 
 /** Long enough after the start to be out of its way. */
 const SETTLED_MS = 5000;
@@ -16,7 +16,7 @@ const SETTLED_MS = 5000;
 export function usePartsAtHand() {
   useEffect(() => {
     const timer = setTimeout(() => {
-      void Promise.all([photoMode, pageDesk, pageRenderer].map(part => loadPart<unknown>(part))).then(() =>
+      void Promise.all([photoMode(), pageDesk(), pageRenderer()]).then(() =>
         document.documentElement.toggleAttribute('data-parts-at-hand', true),
       );
     }, SETTLED_MS);

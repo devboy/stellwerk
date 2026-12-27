@@ -1,3 +1,4 @@
+import { messageOf } from '../../loading/parts.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isKind } from '../../backend/errors';
 import { onSavedElsewhere, onSavedHere } from '../../backend/windows';
@@ -41,8 +42,6 @@ export type PlanningStore = {
   /** Brings back the last good list. */
   restore(): Promise<void>;
 };
-
-const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 /** The list of versions and patches as it is stored. Changes run one after another, each on top of the latest list. */
 export function usePlanningWorkspace(): PlanningStore {
