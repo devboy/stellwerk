@@ -175,7 +175,7 @@ func (a App) LoadRack(_ context.Context, q contract.RackQuery) (contract.RackSta
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
+	return contract.RackState{Name: a.nameOf(q.Rack, p), Project: unnamed(p), Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackState, error) {
@@ -183,6 +183,11 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 	if err != nil {
 		return contract.RackState{}, err
 	}
+	stored, _, _, err := rack.Snapshot()
+	if err != nil {
+		return contract.RackState{}, classify(err)
+	}
+	q.Project.Name = a.nameOf(q.Rack, stored)
 	// What is saved may be a step taken back, from before the library was what it is now.
 	p, err := a.followed(q.Project)
 	if err != nil {
@@ -192,7 +197,7 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
+	return contract.RackState{Name: p.Name, Project: unnamed(p), Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File, error) {
@@ -309,7 +314,7 @@ func (a App) ImportModules(_ context.Context, q contract.ModuleImport) (contract
 	if err != nil {
 		return none, classify(err)
 	}
-	return contract.ImportedModules{Project: next, Revision: revision}, nil
+	return contract.ImportedModules{Project: unnamed(next), Revision: revision}, nil
 }
 
 // withModules adds the modules of a bundle as the user chose. Pictures are only kept once every choice holds.
@@ -459,7 +464,7 @@ func (a App) LoadLockedRack(context.Context, contract.None) (contract.RackState,
 		return contract.RackState{}, classifyPlanning(err)
 	}
 	p, err = a.followed(p)
-	return contract.RackState{Project: p, Warnings: []string{}}, err
+	return contract.RackState{Name: a.nameOfLocked(), Project: unnamed(p), Warnings: []string{}}, err
 }
 
 func planned(workspace planning.PlanningWorkspace, revision string, err error) (contract.PlanningState, error) {

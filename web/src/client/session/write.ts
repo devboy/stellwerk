@@ -1,13 +1,13 @@
-import type { Project, RackState } from '../../generated/contracts';
+import type { Project } from '../../generated/contracts';
 import { reconcile } from '../reconcile.ts';
-import type { Racks } from '../session.ts';
+import type { HeldRack, Racks } from '../session.ts';
 import type { SessionHistory } from './history.ts';
 import { messageOf, type SessionStore } from './store.ts';
 
 export type Write = {
   what: 'change' | 'undo' | 'redo';
   target?: Project;
-  operation(revision: string): Promise<RackState>;
+  operation(revision: string): Promise<HeldRack>;
   matches?(stored: Project): boolean;
   unsaved: { recoveryDraft?: Project; recoveryImportFile?: File };
 };
@@ -25,7 +25,7 @@ export function createWrite(rack: string | undefined, racks: Racks, store: Sessi
       store.set({ saveState: 'saved' });
       return true;
     } catch (cause) {
-      let stored: RackState;
+      let stored: HeldRack;
       try {
         stored = await racks.loadRack({ rack });
       } catch {

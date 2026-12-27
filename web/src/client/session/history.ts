@@ -2,8 +2,7 @@ import type { Project } from '../../generated/contracts';
 import { preserveProjectReferences } from '../../model/preserveProjectReferences.ts';
 import type { KeptHistory } from '../historyStore';
 import { pushUndoSnapshot, recordRedoApplied, recordUndoApplied } from '../projectHistory.ts';
-import type { About, Histories, History, LastChange } from '../session.ts';
-import type { RackState } from '../../generated/contracts';
+import type { About, HeldRack, Histories, History, LastChange } from '../session.ts';
 import type { SessionStore } from './store.ts';
 
 const HISTORY_LIMIT = 60;
@@ -51,7 +50,7 @@ export function createSessionHistory(rack: string | undefined, store: SessionSto
     arrivedWith: (target: Project) => about.get(target)?.arrived,
     forget: () => show({ past: [], future: [] }),
     /** Takes over what was stored, keeping what did not change as it was. */
-    adopt(answer: RackState) {
+    adopt(answer: HeldRack) {
       const { snapshot } = store.state();
       store.set({
         snapshot: snapshot ? preserveProjectReferences(snapshot.project, answer) : answer,

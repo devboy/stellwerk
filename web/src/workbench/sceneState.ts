@@ -17,6 +17,8 @@ import type { useViewReports } from './useViewReports';
 type RackViewProps = Omit<Scene3DProps & Rack2DProps, keyof SceneSlots | 'onDragInstead' | 'cableFact'>;
 
 type Parts = {
+  /** The rack at hand, by its id. */
+  rack: string;
   /** With whatever is in the hand, or the other state that is being looked at. */
   project: Project;
   shown: Shown | null;
@@ -52,6 +54,7 @@ const NO_IDS: ReadonlySet<string> = new Set(),
 
 /** Puts together what the two views get, and says what each thing asked for in the rack does. */
 export function sceneState({
+  rack,
   project,
   shown,
   casing,
@@ -84,6 +87,7 @@ export function sceneState({
   };
   return {
     ...display,
+    opened: shown ? `look:${shown.name}` : rack,
     project,
     part,
     focusedId,

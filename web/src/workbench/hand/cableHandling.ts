@@ -8,12 +8,13 @@ import {
   type CableInHand,
   type CableSide,
   type CableToBe,
+  whyUnpluggable,
 } from '../../model/cableInHand';
 import { equalEndpoints } from '../../model/projectIndex';
 import { EMPTY, type HandCore } from './held';
 
 /** Taking a cable, pulling a plug, and putting either into a jack. */
-export function cableHandling({ project, now, hold, ready, save, notify, onPlugged }: HandCore) {
+export function cableHandling({ project, now, hold, ready, save, notify, miss, onPlugged }: HandCore) {
   const holdCable = (next: CableInHand | null) => hold({ ...EMPTY, cable: next });
   const plugInto = async (jack: Endpoint, again: boolean) => {
     const taken = now().cable;
@@ -25,6 +26,12 @@ export function cableHandling({ project, now, hold, ready, save, notify, onPlugg
     // The first plug comes out of its jack again; a pulled one is simply back.
     if (putsBack(project, taken, jack)) {
       holdCable(taken.kind === 'new' ? takeLooseCable(taken) : null);
+      return;
+    }
+    const why = whyUnpluggable(project, taken, jack);
+    if (why) {
+      miss();
+      notify({ text: why, tone: 'problem' });
       return;
     }
     let plugged = taken.kind === 'replug' ? taken.cableId : '';

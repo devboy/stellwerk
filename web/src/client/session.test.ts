@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Project, RackState } from '../generated/contracts.ts';
+import type { Project } from '../generated/contracts.ts';
 import { BackendError } from '../backend/errors.ts';
 import type { KeptHistory } from './historyStore.ts';
-import { createSession, type Racks } from './session.ts';
+import { createSession, type HeldRack, type Racks } from './session.ts';
 import { createPage } from './session/page.ts';
 
 const project = (name: string): Project => ({
@@ -23,7 +23,7 @@ function rackServer() {
   let held: Promise<void> | null = null,
     release = () => {};
   const passport: string[] = [];
-  const answer = (): RackState => ({ project: structuredClone(stored), warnings: [], revision: `"${revision}"` });
+  const answer = (): HeldRack => ({ project: structuredClone(stored), warnings: [], revision: `"${revision}"` });
   const racks: Racks = {
     async loadRack() {
       if (faults.load) throw new TypeError('offline');

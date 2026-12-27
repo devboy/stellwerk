@@ -13,7 +13,7 @@ import { rectAround, type Point } from '../model/desk/outline.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
-import { patchName } from '../model/patchName.ts';
+import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId, type DeskScene, type DeskTarget } from '../views/desk.ts';
 import type { SceneProps } from '../views/scene.ts';
@@ -76,7 +76,7 @@ export function useDesk(options: Options) {
   const project = store.project,
     desk = store.desk?.desk ?? null,
     rack = store.document?.rack ?? RACK_ID,
-    rackName = store.document?.name ?? (project ? patchName(project.name) : '');
+    rackName = useRackName(rack);
   const say = (text: string) => notify({ text });
   const change = (ops: DeskOp[], title: string) => changeDesk(operations => operations.changeDesk(ops, title));
 
@@ -151,7 +151,7 @@ export function useDesk(options: Options) {
   const openRack = (thing: string) => {
     const there = standing.find(item => item.thing.id === thing),
       id = there?.thing.rack;
-    return id ? store.open(id === RACK_ID ? null : { rack: id, name: there.name }) : Promise.resolve(false);
+    return id ? store.open(id === RACK_ID ? null : { rack: id }) : Promise.resolve(false);
   };
   /** Brings a rack to hand and chooses it, so that it can be moved and taken away like any other thing. */
   const bring = (thing: string) => {

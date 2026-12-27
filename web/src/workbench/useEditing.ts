@@ -1,15 +1,18 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
+import { rackNameOf } from '../client/rackNames';
 import { RACK_ID } from '../planning/model/workspace';
 import type { useProject } from '../client/useProject';
 import type { Locked, Workbench } from './api';
-import type { Shown } from '../model/marks';
+import { letsHistoryStep, type Shown } from '../model/marks';
 import { useQueue } from './useQueue';
 
 type Options = {
   /** Another state of the project that is only being looked at. */
   shown: Shown | null;
   stopShowing(): void;
+  /** Takes away what is said at the foot; after a step it offers to take back what no longer is the latest. */
+  dismiss(): void;
   /** Set while only some changes are possible. */
   locked: Locked | null;
   notify: Workbench['notify'];
@@ -19,7 +22,10 @@ type Options = {
  * Who may change the project and when: changes and undo wait for their turn, belong to the project that was on the screen
  * when they were made, and are refused, saying why, while that is not possible.
  */
-export function useEditing(store: ReturnType<typeof useProject>, { shown, stopShowing, locked, notify }: Options) {
+export function useEditing(
+  store: ReturnType<typeof useProject>,
+  { shown, stopShowing, locked, notify, dismiss }: Options,
+) {
   const { busy, needsReload, hasRecovery, load, document } = store;
   // The queue takes its next job when these change, so they change only with what they do.
   const queue = useQueue(
@@ -52,7 +58,8 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   /** What is being opened. What is still on the screen belongs to the project before and can't be changed any more. */
   const [opening, setOpening] = useState<string | null>(null),
     opens = useRef<{ name: string } | null>(null);
-  const canChange = !needsReload && !hasRecovery && !shown && opening === null;
+  const settled = !needsReload && !hasRecovery && opening === null,
+    canChange = settled && !shown;
 
   const refuse = () => {
     if (opens.current !== null) notify({ text: `Opening ${opens.current.name}` });
@@ -80,7 +87,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
     return queue(operations => {
       if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
       notify({
-        text: `That change was not made, because ${operations.document?.name ?? 'your rack'} is open now`,
+        text: `That change was not made, because ${rackNameOf(operations.document?.rack ?? RACK_ID)} is open now`,
         tone: 'problem',
       });
       return Promise.resolve(false);
@@ -106,7 +113,9 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   };
   /** The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. */
   const step = (how: 'undo' | 'redo') => {
-    if (!canChange || opens.current !== null) return refuse();
+    if (!settled || !letsHistoryStep(shown) || opens.current !== null) return refuse();
+    shown?.giveWay?.();
+    dismiss();
     void inThisProject(async operations => {
       if ((await operations.upcoming(how)).some(next => !allows(next.rack, next.now, next.then))) {
         refuseLocked();
@@ -133,7 +142,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
     undo: () => step('undo'),
     redo: () => step('redo'),
     open(next: Workbench['document']): Promise<boolean> {
-      const request = (opens.current = { name: next?.name ?? 'your rack' });
+      const request = (opens.current = { name: rackNameOf(next?.rack ?? RACK_ID) });
       setOpening(request.name);
       return queue(async ({ open }) => {
         // Only the last one asked for is opened.
