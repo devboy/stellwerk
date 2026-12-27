@@ -4,7 +4,8 @@ import { backend } from '../backend';
 import { linkTo } from '../share/link/address';
 import { pageOfLinks } from '../share/link/page';
 import type { Feature, Saving, Workbench } from '../workbench/api';
-import { addExample, exampleItems, type ExampleItem } from './exampleList';
+import { exampleItems, type ExampleItem } from './exampleList';
+import { useExamples } from './useExamples';
 import { otherFormats } from './formats';
 import { asUtf8Sheet } from './sheetText';
 import { OpenPage, type Looked, type Where } from './OpenPage';
@@ -103,22 +104,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
       problem(cause);
     }
   };
-  const adding = useRef(false);
-  const choose = async (name: string) => {
-    if (adding.current) return;
-    adding.current = true;
-    try {
-      await addExample(
-        example => backend().loadExample({ name: example }),
-        name,
-        async file => open({ file, found: await backend().identifyFile({ file }) }),
-      );
-    } catch (cause) {
-      problem(cause);
-    } finally {
-      adding.current = false;
-    }
-  };
+  const choose = useExamples(workbench, features);
   const copyLink = async (example: string) => {
     const address = linkTo(pageOfLinks(), { example });
     try {
@@ -177,7 +163,10 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
           onFiles={take}
           onOpen={looked => void open(looked)}
           examples={examples}
-          onExample={name => void choose(name)}
+          onExample={name => {
+            openSheet(null);
+            void choose(name);
+          }}
           onCopyExample={copyLink}
           onRacks={() =>
             latest.current.features
