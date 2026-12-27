@@ -1,0 +1,17 @@
+.agent-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-4); }
+.agent-sheet p, .agent-sheet h3 { margin: 0; }
+.agent-step { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--gap-2); }
+.agent-code { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-1); padding: var(--gap-3) 0; border-block: 1px solid var(--hairline-faint); text-align: center; }
+.agent-code__value { font-size: min(var(--text-xxl), 10cqi); font-weight: 560; line-height: 1.1; letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; user-select: text; }
+.agent-copy { display: grid; grid-template-columns: minmax(0, 1fr); justify-self: stretch; justify-items: end; gap: var(--gap-2); padding: var(--gap-2); border: 1px solid var(--hairline-faint); border-radius: var(--round-2); background: var(--dusk); }
+.agent-copy p { justify-self: stretch; padding: var(--gap-1) var(--gap-1) 0; color: var(--light-2); font-size: var(--text-s); line-height: 1.5; user-select: text; }
+.agent-copy p[data-command] { overflow-x: auto; padding-bottom: var(--gap-2); white-space: nowrap; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+.agent-whole { white-space: nowrap; }
+.agent-copy .agent-copy__problem { color: var(--warn); }
+.agent-asking { padding: var(--gap-3); border: 1px solid var(--hairline); border-radius: var(--round-2); background: var(--lit); }
+.agent-connected { display: flex; align-items: center; gap: var(--gap-2); overflow-wrap: anywhere; }
+.agent-connected i, .agent-sign i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 6px var(--lamp); }
+.agent-sign { display: flex; align-items: center; gap: var(--gap-2); min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--round-2); background: none; color: var(--light-2); font: inherit; font-size: var(--text-s); white-space: nowrap; cursor: pointer; }
+.agent-sign:hover { background: var(--lit-more); color: var(--light); }
+/* A narrow window has room for the lamp alone; the words stay for those who listen. */
+@media (max-width: 600px) { .agent-sign { justify-content: center; min-width: 44px; min-height: 44px; margin-block: -4px; padding: 0; } .agent-sign span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

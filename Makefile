@@ -56,7 +56,7 @@ check-types: web/node_modules
 	npm --prefix web run check
 
 check-node: web/node_modules
-	node --experimental-strip-types --test $$(find web/src web/bridge tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
+	node --experimental-strip-types --test $$(find web/src web/bridge web/tools tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
 
 check-format: web/node_modules
 	$(PRETTIER) --check

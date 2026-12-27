@@ -23,7 +23,7 @@ export const STUDIO_MENU: MenuPlan = [
   ['Patch', ['planning.guide', 'signal.open', 'planning.patches', 'planning.print']],
   ['Show', ['share.photo', 'share.page']],
   ['Racks', ['planning.new-desk', 'planning.racks', 'files.load', 'files.save']],
-  ['', ['library', 'display', 'about']],
+  ['', ['library', 'agent', 'display', 'about']],
 ];
 
 export function menuEntries(plan: MenuPlan, actions: readonly Action[]): MenuEntry[] {
