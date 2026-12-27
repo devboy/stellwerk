@@ -26,6 +26,11 @@ test('pictures that differ, or that no Mac takes, need a person', () => {
   const waits = open(green[0], run('pictures', '', { startedAt: '2026-01-01T00:00:00Z' }), green[2]);
   assert.match(hindrances(waits, [], Date.parse('2026-01-01T00:05:00Z'))[0], /being taken/);
   assert.match(hindrances(waits, [], Date.parse('2026-01-01T00:11:00Z'))[0], /no Mac/);
+  // GitHub gives a job up that no Mac has taken for a quarter of an hour.
+  assert.match(hindrances(open(green[0], run('pictures', 'CANCELLED'), green[2]), [])[0], /no Mac/);
+  const skipped = [green[0], run('pictures', 'SKIPPED'), green[2]];
+  assert.deepEqual(hindrances(open(...skipped, run('drawn', 'SUCCESS')), []), []);
+  assert.equal(hindrances(open(...skipped, run('drawn', 'FAILURE')), []).length, 1);
 });
 
 test('one built on another goes in only after it', () => {
