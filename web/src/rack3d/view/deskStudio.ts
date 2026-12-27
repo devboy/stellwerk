@@ -14,8 +14,11 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 const AT = { plant: 'deskPlant', lamp: 'deskLamp', cactus: 'deskCactus', headphones: 'headphones' } as const;
 const KINDS = Object.keys(AT) as StudioDecor[];
 
-/** `box` is the room it takes, which its grip stands at; `shape` is what of it is seen, which the pointer has to meet. */
-export type StudioBody = { thing: string; box: THREE.Box3; shape: THREE.Object3D | null };
+/**
+ * `box` is the room it takes, which its menu and grip stand at. `body` is what the pointer has to meet: what of it is
+ * seen, or a box where that is too thin to aim at.
+ */
+export type StudioBody = { thing: string; box: THREE.Box3; body: THREE.Object3D | THREE.Box3 | null };
 
 /** The name its scenery goes by. */
 export const studioShape = (kind: StudioDecor) => `studio-thing:${kind}`;
@@ -33,7 +36,7 @@ export const withStudio = (before: WorkspaceLayout, now: WorkspaceLayout): Works
 
 /**
  * What the pointer chooses by a click. A click on a cable in the holder takes that cable, which the pointer asks before
- * any of this; its steel, `holder`, chooses it.
+ * any of this; the rest of `holder`, the room of its steel, chooses it.
  */
 export function studioBodies(
   layout: WorkspaceLayout,
@@ -47,7 +50,7 @@ export function studioBodies(
     return [
       {
         thing: studioId(kind),
-        shape: shapeOf(kind),
+        body: shapeOf(kind),
         box: new THREE.Box3(
           new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
           new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
@@ -55,5 +58,5 @@ export function studioBodies(
       },
     ];
   });
-  return [...small, { thing: studioId('holder'), shape: null, box: holder }];
+  return [...small, { thing: studioId('holder'), box: holder, body: holder }];
 }
