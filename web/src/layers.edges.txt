@@ -33,7 +33,6 @@ desk > generated
 desk > hardware
 desk > loading
 desk > model
-desk > planning
 desk > planning/model
 desk > rack3d
 desk > views

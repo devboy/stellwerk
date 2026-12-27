@@ -25,7 +25,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
 | `site`, `webp` | building the public page, small pictures |
 
-**Web** (`web/src/`). Four layers lie at the bottom, each importing only from itself and those below. Every folder above them is a view or a feature: they may import each other, but `layers.edges.txt` lists who does today, and `layers.test.ts` refuses a new one.
+**Web** (`web/src/`). Four layers lie at the bottom, each importing only from itself and those below. Every folder above them is a view or a feature: they may import each other, but `layers.edges.txt` lists who does today, and `layers.test.ts` refuses a new one. In the same way `writes.txt` lists the files that change stored data past the store in `client/store`, or for it, and `writes.test.ts` refuses a new one.
 
 | | |
 | --- | --- |
