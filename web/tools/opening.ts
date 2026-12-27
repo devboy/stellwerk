@@ -1,11 +1,12 @@
 /**
  * Measures the opening flight in a headless Chrome and prints its worst frame:
  *
- *   node --experimental-strip-types web/tools/opening.ts [url] [--4k] [--slow] [--why]
+ *   node --experimental-strip-types web/tools/opening.ts [url] [--4k] [--slow] [--software] [--why]
  *
- * Every run visits twice in one browser, cold and then warm. `--slow` throttles the processor to a quarter and `--why`
- * names what took long in the frames over the budget. A headless browser draws at 60 Hz only; whether a 120 Hz screen
- * would keep up shows in the script time of the busiest frame, which has 8 ms there.
+ * Every run visits twice in one browser, cold and then warm. `--slow` throttles the processor to a quarter, `--software`
+ * draws without the graphics card, as a machine that has none would, and `--why` names what took long in the frames
+ * over the budget. A headless browser draws at 60 Hz only; whether a 120 Hz screen would keep up shows in the script
+ * time of the busiest frame, which has 8 ms there.
  */
 import { chromium, type BrowserContext, type Page } from 'playwright-core';
 
@@ -104,11 +105,15 @@ async function visit(context: BrowserContext, page: Page, label: string) {
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
-  args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal'],
+  args: has('--software')
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+    : ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal'],
 });
 try {
   const context = await browser.newContext({ viewport, bypassCSP: true });
   await context.addInitScript(watch);
+  // Without a graphics card the app opens in 2D until someone asks for 3D all the same, as is done here.
+  if (has('--software')) await context.addInitScript(() => window.localStorage.setItem('stellwerk.slow3D', 'true'));
   for (const label of ['cold', 'warm']) {
     const page = await context.newPage();
     if (has('--slow')) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
