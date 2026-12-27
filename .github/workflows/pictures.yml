@@ -1,0 +1,60 @@
+name: Pictures
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # On a Mac, whose graphics card draws the room as people see it: in software most of these never come to rest.
+  pictures:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    env:
+      VITE_TEST_HOOKS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: ./.github/actions/toolchain
+      # What is on main: this commit itself after a push, and the first parent of the merge GitHub makes of a pull request.
+      - id: main
+        run: echo "commit=$(git rev-parse '${{ github.event_name == 'pull_request' && 'HEAD^1' || 'HEAD' }}')" >> "$GITHUB_OUTPUT"
+      # Taken by the tool as it is here, so a change to the tool takes them anew.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: before
+        with:
+          path: build/pictures/before
+          key: pictures-${{ steps.main.outputs.commit }}-${{ hashFiles('web/tools/pictures/**', 'web/smoke/staticSite.ts') }}
+      - if: github.event_name == 'pull_request' || steps.before.outputs.cache-hit != 'true'
+        uses: ./.github/actions/make-with-faces
+        with:
+          target: site BASE=/
+      - if: github.event_name == 'push' && steps.before.outputs.cache-hit != 'true'
+        run: node --experimental-strip-types web/tools/pictures/take.ts build/site build/pictures/before --quick
+      - if: github.event_name == 'pull_request'
+        run: node --experimental-strip-types web/tools/pictures/take.ts build/site build/pictures/after --quick
+      - if: github.event_name == 'pull_request' && steps.before.outputs.cache-hit != 'true'
+        run: |
+          git worktree add -q --detach build/main '${{ steps.main.outputs.commit }}'
+          FACES_CACHE="$PWD/build/faces" make -C build/main site BASE=/
+          node --experimental-strip-types web/tools/pictures/take.ts build/main/build/site build/pictures/before --quick
+      - if: github.event_name == 'pull_request'
+        shell: bash
+        run: node --experimental-strip-types web/tools/pictures/report.ts build/pictures/before build/pictures/after build/pictures/out | tee build/pictures/report.txt
+      - if: always() && hashFiles('build/pictures/report.txt') != ''
+        run: sed 's/^/    /' build/pictures/report.txt >> "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: build/pictures/out
+          if-no-files-found: ignore
