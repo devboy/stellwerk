@@ -36,7 +36,7 @@ test('what arrives lands where the + marks, beside all that is there, and the de
 
 test('where beside them there is no room it lands in front or behind, and nowhere on a full desk', () => {
   const wide = [stands(500, 300), stands(1500, 300, 1100)],
-    size = { width: 700, depth: 300 },
+    size = { width: 900, depth: 300 },
     own = outlineAt(size, nextPlace(size, false, wide)!);
   assert.ok(rectAround(own).minX < 1850, 'not beyond the right end');
   assert.ok(wide.every(({ outline }) => fits(own, outline)));
