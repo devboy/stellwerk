@@ -3,12 +3,12 @@ import { LAYER_COUNT, setAreaShadowMap, withoutAreaLight } from './areaLighting.
 import { createCaptureSchedule } from './captureSchedule.ts';
 import { withRawLight } from './displayRange.ts';
 import { createEnvironmentMaps } from './environment.ts';
-import { createGlide } from './glide.ts';
 import { createRackLighting, type Lit, type RackLighting } from './lighting.ts';
 import { BACKDROP_COLOR, buildBackdrop } from './scenery/backdrop.ts';
 import type { SceneryPiece } from './scenery/sceneryParts.ts';
 import { buildStudio, type Studio } from './scenery/studio.ts';
 import { createStudioAssets } from './scenery/studioAssets.ts';
+import { followSetting } from './setting.ts';
 import { createShadowLayers } from './shadowLayers.ts';
 import { createStreamedTexture } from './streamedTexture.ts';
 import type { TexelLoader } from './texelLoader.ts';
@@ -52,9 +52,6 @@ export type RoomLoading = { uploads: UploadQueue; images: TexelLoader };
 
 const SHADOW_MAP = 2048;
 
-/** What the surroundings and their light are laid out by. */
-type Setting = { layout: WorkspaceLayout; lit: Lit };
-
 export function createRoom(
   scene: THREE.Scene,
   renderer: THREE.WebGLRenderer,
@@ -67,16 +64,18 @@ export function createRoom(
   const backdropColor = new THREE.Color(BACKDROP_COLOR),
     roomColor = new THREE.Color(0x060606),
     nothing = new THREE.Color(0x000000);
-  let way = createGlide<Setting>(),
-    of: string | undefined;
-  /** The layout as far as the surroundings have got, as they read it. */
-  const shown = () => way.shown().layout;
-  let key = '';
   let lighting: RackLighting | undefined;
   let backdrop: SceneryPiece | undefined;
   let studio: Studio | undefined;
   let assets: ReturnType<typeof createStudioAssets> | undefined;
   let reflections: THREE.Texture | undefined;
+  const setting = followSetting(({ layout, lit }) => {
+    studio?.arrange(layout);
+    backdrop?.arrange(layout);
+    lighting?.arrange(layout, lit);
+  });
+  /** The layout as far as the surroundings have got, as they read it. */
+  const shown = () => setting.shown().layout;
   const capture = createCaptureSchedule(() => maps.compileStudio(scene), onChange);
   let showStudio = false,
     aspect = 1.6;
@@ -84,19 +83,9 @@ export function createRoom(
   return {
     shown: () => shown(),
     *arrange(layout, lit, studioVisible, opened) {
-      if (opened !== of) {
-        of = opened;
-        way = createGlide<Setting>();
-        key = '';
-      }
-      const setting: Setting = { layout, lit };
-      const next = JSON.stringify(setting);
-      if (next !== key) {
-        key = next;
-        way.to(setting);
-      }
+      setting.to({ layout, lit }, opened);
       if (!lighting) {
-        lighting = createRackLighting(shown(), way.shown().lit, shadows);
+        lighting = createRackLighting(shown(), setting.shown().lit, shadows);
         backdrop = buildBackdrop(shown());
         scene.add(backdrop.object);
       }
@@ -133,13 +122,7 @@ export function createRoom(
         ? (reflections ?? maps.dark())
         : withRawLight(() => withoutAreaLight(maps.neutral));
     },
-    step(seconds, animated) {
-      if (!way.step(seconds, animated)) return false;
-      studio?.arrange(shown());
-      backdrop!.arrange(shown());
-      lighting!.arrange(shown(), way.shown().lit);
-      return true;
-    },
+    step: setting.step,
     shape(next) {
       aspect = next;
       return studio?.shape(next) ?? false;
@@ -148,10 +131,10 @@ export function createRoom(
     following: () => assets?.following() ?? 0,
     follow: () => assets?.follow(),
     updateReflections(rack) {
-      if (!showStudio || !studio || way.moving() || assets?.pending()) return;
-      const { desk, room, rug } = shown();
-      // What stands on the desk changes without the room doing so; only a room of another size looks different.
-      if (!capture.due(JSON.stringify([desk, room, rug]))) return;
+      if (!showStudio || !studio || assets?.pending()) return;
+      const room = setting.atRest();
+      if (room === null || !capture.due(room)) return;
+      const { desk } = shown();
       rack.visible = false;
       studio.prepareCapture(true);
       studio.look(null);
