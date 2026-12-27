@@ -74,6 +74,7 @@ export function PatchesSheet({
     count = countCables(project, cablesAt(around)),
     cables = count.rack + count.desk,
     pluggedIn = allCablesWords(count, TO_THE_DESK);
+  const looking = (name: string) => `Looking at ${name}, not plugged in.`;
   const saveForm = (action: string) => (
     <NameForm
       label="Name of the patch"
@@ -92,7 +93,8 @@ export function PatchesSheet({
     <Sheet
       size="beside"
       title="Patches"
-      detail={shown ? `You are looking at ${shown.name}. Nothing has changed yet.` : present}
+      detail={shown ? looking(shown.name) : present}
+      mayRead={[present, ...patches.map(({ name }) => looking(name))]}
       onClose={close}
     >
       <div data-testid="planning-patches">

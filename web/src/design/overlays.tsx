@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode, type Ref, type RefObject } from 'react';
+import { StillLine } from './StillLine';
 import { Button, IconButton } from './controls';
 import { Keys } from './keys';
 import './overlays.css';
@@ -142,6 +143,7 @@ export function Ask({
 export function Sheet({
   title,
   detail,
+  mayRead,
   size = 'side',
   actions,
   foot,
@@ -150,6 +152,8 @@ export function Sheet({
 }: {
   title: string;
   detail?: string;
+  /** What else the detail says while something in the sheet is pointed at, so that it keeps room for all of it. */
+  mayRead?: readonly string[];
   size?: 'beside' | 'side' | 'whole';
   actions?: ReactNode;
   /** Stays at the bottom while the rest scrolls above it. */
@@ -169,7 +173,7 @@ export function Sheet({
           <h2 id={name} className="k-title">
             {title}
           </h2>
-          {detail && <p className="k-small">{detail}</p>}
+          {detail && <StillLine className="k-small" now={detail} every={mayRead} />}
         </div>
         {actions}
         <IconButton icon="close" label="Close" keys={['Esc']} side="left" onClick={onClose} />
