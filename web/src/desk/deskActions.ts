@@ -284,6 +284,8 @@ export function deskActions(d: DeskDoings): Action[] {
       words: 'camera overview desk whole',
       group: 'Look around',
       keys: ['0'],
+      // With a cable in hand the number keys are its colours.
+      when: () => d.empty,
       run: d.frame,
     });
   return actions;

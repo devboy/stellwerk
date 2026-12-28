@@ -124,4 +124,22 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   await page.keyboard.press('v');
   await app.see2D();
   assert.equal(await camera(page), left, 'the view is where it was left');
+
+  // With a cable in hand the button still fits, and leaves the cable its colour; the key 0 colours it and moves nothing.
+  const inHand = page.getByRole('group', { name: 'Colour' }),
+    chosen = () => inHand.locator('[aria-pressed="true"]').getAttribute('aria-label');
+  await pinch(page, await middle(jack('out5')), -30, 8);
+  await page.keyboard.press('c');
+  await jack('out5').click();
+  const colour = await chosen(),
+    close = await camera(page);
+  await button('Fit everything').click();
+  assert.ok((await inSight(flat.locator('.rack2d-module'))) && (await inSight(app.gearOnDesk())), 'all with a cable');
+  assert.notEqual(await camera(page), close);
+  assert.equal(await chosen(), colour, 'the cable keeps its colour');
+  await pinch(page, await middle(jack('out5')), -30, 8);
+  const held = await camera(page);
+  await page.keyboard.press('0');
+  await inHand.locator('[aria-label="Colour 10, black"][aria-pressed="true"]').waitFor();
+  assert.equal(await camera(page), held, 'the key moves nothing');
 });

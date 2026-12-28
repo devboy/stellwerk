@@ -1,15 +1,17 @@
 import { IconButton, type IconName } from '../design';
 import type { Action } from './api';
-import { actionFor, type Pressed } from './keys';
 
-const NOTHING_HELD: Omit<Pressed, 'key'> = { code: '', shiftKey: false, altKey: false, metaKey: false, ctrlKey: false };
-const WAYS: readonly { key: string; icon: IconName; label: string }[] = [
-  { key: '-', icon: 'minus', label: 'Zoom out' },
-  { key: '0', icon: 'frame', label: 'Fit this rack' },
-  { key: '+', icon: 'plus', label: 'Zoom in' },
+const WAYS: readonly { ids: readonly string[]; icon: IconName; label: string }[] = [
+  { ids: ['view.further'], icon: 'minus', label: 'Zoom out' },
+  // A desk has its own way of fitting; a lone rack has the rack's.
+  { ids: ['desk.frame', 'view.rack'], icon: 'frame', label: 'Fit this rack' },
+  { ids: ['view.closer'], icon: 'plus', label: 'Zoom in' },
 ];
 
-/** The zoom of the flat view where it can be seen. Each button does what its key does. */
+/**
+ * The zoom of the flat view where it can be seen. Each button runs its action itself, whatever the keys mean just now:
+ * with a cable in hand 0 is a colour, and the button still fits.
+ */
 export function ZoomControl({ actions }: { actions: readonly Action[] }) {
   return (
     <nav
@@ -21,15 +23,16 @@ export function ZoomControl({ actions }: { actions: readonly Action[] }) {
       data-testid="zoom-control"
       onMouseDown={event => event.preventDefault()}
     >
-      {WAYS.map(({ key, icon, label }) => {
-        const action = actionFor(actions, { key, ...NOTHING_HELD });
+      {WAYS.map(({ ids, icon, label }) => {
+        const action = ids.flatMap(id => actions.find(action => action.id === id) ?? [])[0];
         return (
           <IconButton
-            key={key}
+            key={label}
             icon={icon}
-            // On a desk the key goes to and fro, and says where to next.
+            // On a desk fitting goes to and fro, and says where to next.
             label={action?.id === 'desk.frame' ? action.title : label}
-            keys={[key]}
+            // The key is named only while it does the same.
+            keys={action?.when?.() === false ? undefined : action?.keys?.slice(0, 1)}
             side="above-end"
             onClick={action?.run}
           />
