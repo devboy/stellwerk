@@ -20,11 +20,12 @@ const FACTS = 'planning.facts';
 
 /** How full the rack is, what it draws, how deep it goes, and what is still waiting for a place. The rack shows where the chosen module would fit. */
 export function useFactsSheet(workbench: Workbench) {
-  const { project, openSheet, select, camera } = workbench,
-    isOpen = workbench.sheet === FACTS;
+  const { rack, openSheet, select, camera } = workbench,
+    project = rack?.project,
+    isOpen = !!rack && workbench.sheet === FACTS;
   const facts = useMemo(
     () =>
-      isOpen
+      isOpen && project
         ? { ...rackFacts(project), power: rackPower(project), depth: rackDepth(project), index: indexProject(project) }
         : null,
     [isOpen, project],
@@ -33,7 +34,7 @@ export function useFactsSheet(workbench: Workbench) {
     chosen = facts && [...facts.planned, ...facts.onDesk].find(({ instanceId }) => instanceId === here);
   const shown = useMemo(
     () =>
-      chosen?.fitsInto.length
+      project && chosen?.fitsInto.length
         ? {
             project,
             name: '',
@@ -49,6 +50,7 @@ export function useFactsSheet(workbench: Workbench) {
     [project, chosen],
   );
   useScenery(workbench, isOpen, { shown, light: null });
+  if (!rack) return { actions: [], sheet: null };
   const actions: Action[] = [
     {
       id: 'planning.facts',
@@ -115,7 +117,7 @@ export function useFactsSheet(workbench: Workbench) {
           </ul>
           <PowerFacts
             power={facts.power}
-            supplies={makersWord(project.case)?.build?.powerSupplyCount ?? 0}
+            supplies={makersWord(rack.project.case)?.build?.powerSupplyCount ?? 0}
             chosen={added}
             waiting={[...facts.planned, ...facts.onDesk].map(drawn)}
           />

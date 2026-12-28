@@ -1,6 +1,6 @@
 import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Workbench } from '../../workbench/api.ts';
+import type { RackInView, Workbench } from '../../workbench/api.ts';
 import { readAddress } from '../page/address.ts';
 import { publicDesk } from '../page/publicDesk.ts';
 import { publicPatch } from '../page/publicPatch.ts';
@@ -22,8 +22,8 @@ export type PageSettings = {
 export type PageWork = { label: string; part: number | null } | null;
 
 /** Makes a share page: what goes in, how its link will look, and the finished folder. */
-export function usePageDesk(workbench: Workbench) {
-  const project = useMemo(() => workbench.shown?.project ?? workbench.project, []),
+export function usePageDesk(workbench: Workbench, rack: RackInView) {
+  const project = useMemo(() => workbench.shown?.project ?? rack.project, []),
     { openSheet, notify } = workbench;
   const studio = usePhotoStudio(workbench, project),
     leaving = useRef(new AbortController()),

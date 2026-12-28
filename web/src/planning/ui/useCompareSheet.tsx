@@ -31,7 +31,11 @@ function inOrder(workspace: PlanningWorkspace, open: string, other: string): Pai
 }
 
 /** What the open rack is compared with at first: the rack it is a variation of, or else its latest variation. */
-function likeliest({ open, workspace }: Planner, others: readonly RackVersion[]): RackVersion | undefined {
+function likeliest(
+  workspace: PlanningWorkspace,
+  open: RackVersion,
+  others: readonly RackVersion[],
+): RackVersion | undefined {
   return (
     others.find(({ id }) => id === rackOf(workspace, open).id) ??
     others.findLast(({ id }) => isVariationOf(workspace, id, open.id)) ??
@@ -58,20 +62,22 @@ export function useCompareSheet(workbench: Workbench, planner: Planner | null, r
     [side, setSide] = useState<Side>('after'),
     /** Set while it is asked whether the locked rack has been rebuilt already. */
     [asking, setAsking] = useState(false);
+  const rack = workbench.rack,
+    at = (rack && planner?.open) || null;
   const isOpen = workbench.sheet === COMPARE,
-    others = planner ? versions(planner.workspace).filter(({ id }) => id !== planner.open.id) : [];
-  const other = planner ? (others.find(({ id }) => id === otherId) ?? likeliest(planner, others)) : undefined;
+    others = planner && at ? versions(planner.workspace).filter(({ id }) => id !== at.id) : [];
+  const other = planner && at ? (others.find(({ id }) => id === otherId) ?? likeliest(planner.workspace, at, others)) : undefined;
   const real = planner?.workspace.realRack,
     sinceLocked = otherId === AS_LOCKED && !!real && !real.unlocked;
   const pair =
-      !isOpen || !planner
+      !isOpen || !planner || !at
         ? null
         : sinceLocked
           ? { before: AS_LOCKED, after: real.versionId }
           : other
-            ? inOrder(planner.workspace, planner.open.id, other.id)
+            ? inOrder(planner.workspace, at.id, other.id)
             : null,
-    open = planner && { id: planner.open.id, project: workbench.project };
+    open = at && { id: at.id, project: rack!.project };
   const before = useVersionProject(pair?.before ?? null, open),
     after = useVersionProject(pair?.after ?? null, open),
     problem = before.problem ?? after.problem;
@@ -113,8 +119,9 @@ export function useCompareSheet(workbench: Workbench, planner: Planner | null, r
 
   useEffect(() => setAsking(false), [isOpen, pair?.before, pair?.after]);
 
-  if (!planner) return { actions: [], sheet: null, compareOutside: () => undefined };
-  const { openSheet, camera, history } = workbench,
+  if (!planner || !rack || !at) return { actions: [], sheet: null, compareOutside: () => undefined };
+  const { openSheet, camera } = workbench,
+    { history } = rack,
     changes = history.past.length + history.future.length > 0;
   const show = (id: string | null) => {
     setOther(id);
@@ -188,7 +195,7 @@ export function useCompareSheet(workbench: Workbench, planner: Planner | null, r
   };
   const listed = planner.families.flatMap(({ rack, variations }) =>
     [rack, ...variations]
-      .filter(({ id }) => id !== planner.open.id)
+      .filter(({ id }) => id !== at.id)
       .map(version => ({ id: version.id, name: version === rack ? version.name : `– ${version.name}` })),
   );
   return {

@@ -9,8 +9,8 @@ export type PlannerContext = ShownVersion & {
   latest: RefObject<Workbench>;
   store: ReturnType<typeof usePlanningWorkspace>;
   workspace: PlanningWorkspace;
-  /** The rack on the workbench. */
-  openId: string;
+  /** The rack on the workbench, or null while none is in view. */
+  openId: string | null;
   say(text: string, undo?: () => void): void;
   /** One change of the stored list. */
   list(work: (current: PlanningWorkspace) => PlanningWorkspace): Promise<boolean>;
@@ -28,7 +28,7 @@ export function plannerContext(base: Omit<PlannerContext, 'say' | 'list' | 'undo
     undoTo: (versionId, before) => () =>
       void attempt(async () => {
         if (!(await changeable(versionId))) return;
-        if (latest.current.history.past.at(-1) !== before) throw new Error('This is not the last change any more');
+        if (latest.current.rack?.history.past.at(-1) !== before) throw new Error('This is not the last change any more');
         latest.current.undo();
       }),
   };

@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useRef } from 'react';
 import { lazySheet } from '../release/views.tsx';
-import type { Feature, Workbench } from '../workbench/api.ts';
+import type { Action, Feature, Workbench } from '../workbench/api.ts';
 import { PAGE, pageActions, PHOTO, photoActions } from './actions.ts';
 import { pageDesk, photoMode, usePartsAtHand } from './parts.ts';
 import type { PageDesk as PageDeskState } from './ui/usePageDesk.ts';
@@ -11,7 +11,8 @@ const PhotoMode = lazySheet(photoMode),
 
 /** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
 export function useShare(workbench: Workbench): Feature {
-  const { sheet, openSheet, setView } = workbench,
+  const { rack, sheet, openSheet, setView } = workbench,
+    photographs = sheet === PHOTO && !!rack,
     photo = useRef<PhotoModeState>(null),
     page = useRef<PageDeskState>(null);
   usePartsAtHand();
@@ -23,34 +24,43 @@ export function useShare(workbench: Workbench): Feature {
   }, []);
   return {
     actions: [
-      {
-        id: 'share.photo',
-        title: 'Photo mode',
-        inMenu: 'Photo and film',
-        words: 'picture camera film video screenshot instagram export',
-        group: 'Share',
-        keys: ['h'],
-        run: () => {
-          setView('3D');
-          openSheet(PHOTO);
-        },
-      },
-      {
-        id: 'share.page',
-        title: 'Share a link or a page',
-        words: 'link website publish export preview send copy url',
-        group: 'Share',
-        keys: ['u'],
-        run: () => openSheet(PAGE),
-      },
+      ...(rack
+        ? ([
+          {
+            id: 'share.photo',
+            title: 'Photo mode',
+            inMenu: 'Photo and film',
+            words: 'picture camera film video screenshot instagram export',
+            group: 'Share',
+            keys: ['h'],
+            run: () => {
+              setView('3D');
+              openSheet(PHOTO);
+            },
+          },
+          ] satisfies Action[])
+        : []),
+      // Without a rack the sheet holds the link to the desk alone.
+      ...(rack || workbench.deskId
+        ? ([
+          {
+            id: 'share.page',
+            title: 'Share a link or a page',
+            words: 'link website publish export preview send copy url',
+            group: 'Share',
+            keys: ['u'],
+            run: () => openSheet(PAGE),
+          },
+          ] satisfies Action[])
+        : []),
       ...inside.filter(({ during }) => during === sheet),
     ],
-    exclusive: sheet === PHOTO || sheet === PAGE,
-    needs3D: sheet === PHOTO ? 'photo mode' : undefined,
+    exclusive: photographs || sheet === PAGE,
+    needs3D: photographs ? 'photo mode' : undefined,
     layer:
-      sheet === PHOTO ? (
+      sheet === PHOTO && rack ? (
         <Suspense>
-          <PhotoMode workbench={workbench} live={photo} />
+          <PhotoMode workbench={workbench} rack={rack} live={photo} />
         </Suspense>
       ) : sheet === PAGE ? (
         <Suspense>

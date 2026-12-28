@@ -9,9 +9,9 @@ export async function startRack(
   make: () => Promise<string | null>,
 ): Promise<boolean> {
   const left = planner().open,
-    words = leftDeskWords(left.name, workbench.rackForDesk),
+    words = left && leftDeskWords(left.name, workbench.rackForDesk),
     made = await make();
-  if (made && words)
+  if (made && left && words)
     workbench.notify({
       text: words,
       action: {
