@@ -1,8 +1,9 @@
 import type * as THREE from 'three';
-import type { Definition, Project } from '../../generated/contracts.ts';
+import type { Definition } from '../../generated/contracts.ts';
 import type { PickPanel } from '../picker.ts';
 import type { PointedAt } from '../../views/cableEmphasis.ts';
-import type { SceneProps } from '../../views/scene.ts';
+import { patchOf, type SceneProps } from '../../views/scene.ts';
+import type { Patched } from '../../model/patched.ts';
 import { createFaceplateLibrary } from '../faceplates.ts';
 import { createGpuBacklog } from '../gpuFence.ts';
 import type { ModuleLayer } from '../moduleLayer.ts';
@@ -103,10 +104,11 @@ const NOTHING: ReadonlySet<string> = new Set();
 /** Close panels are drawn from their originals, all others from smaller copies. */
 export function createDetail(sources: DetailSources) {
   const { renderer, host, camera, modules, devices, faceplates, props, pointed, lent } = sources;
-  let likely: { id: string; project: Project; ids: ReadonlySet<string> } | null = null;
+  let likely: { id: string; project: Patched; ids: ReadonlySet<string> } | null = null;
   /** The module that will come close if the user goes on, with those it is patched to: they stand beside it then. */
   const seenNext = (): ReadonlySet<string> => {
-    const { project, focusedId, selectedInstanceId } = props(),
+    const { focusedId, selectedInstanceId } = props().rack ?? {},
+      project = patchOf(props()),
       at = pointed(),
       pointedId = at && ('jack' in at ? at.jack.instanceId : 'instanceId' in at ? at.instanceId : null);
     const id = focusedId ?? pointedId ?? selectedInstanceId;

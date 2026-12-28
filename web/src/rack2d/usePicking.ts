@@ -1,5 +1,6 @@
 import { useMemo, useRef, type RefObject } from 'react';
-import type { Endpoint, Project } from '../generated/contracts';
+import type { Patched } from '../model/patched.ts';
+import type { Endpoint } from '../generated/contracts';
 import { scaled } from '../design/scale';
 import { getSceneModules } from '../model/projectIndex';
 import { coveredBy } from '../views/covering';
@@ -16,7 +17,7 @@ type Options = {
   root: RefObject<HTMLElement | null>;
   canvas: RefObject<HTMLElement | null>;
   store: CameraStore;
-  project: Project;
+  project: Patched;
   modules: ReadonlyMap<string, Bounds>;
   hand: HandFull;
   /** Selected cables are picked before what lies under them while Shift is down. */

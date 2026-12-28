@@ -1,5 +1,5 @@
 import { positionWords } from '../model/knobPosition.ts';
-import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import type { Definition, Instance } from '../generated/contracts.ts';
 import { controlKindName } from '../hardware/controlPhysicalType.ts';
 import { jackOf, moduleOf, type RackTarget } from '../views/rackGesture.ts';
 import { createNames } from '../model/names.ts';
@@ -10,14 +10,15 @@ import { otherSide, type CableSide } from '../model/cableInHand.ts';
 import type { DeskScene, DeskTarget } from '../views/desk.ts';
 import { pointedDeskJack } from '../views/deskJacks.ts';
 import { indexProject } from '../model/projectIndex.ts';
-import { type SceneProps } from '../views/scene.ts';
+import { patchOf, type SceneProps } from '../views/scene.ts';
+import type { Patched, Placed } from '../model/patched.ts';
 import { namesOnCable } from '../model/tags.ts';
 import { connectionWords } from '../model/commands.ts';
 
 export type Label = { title: string; detail?: string; warning?: boolean };
 
 type Module = { instance: Instance; definition: Definition };
-const moduleAt = (project: Project, instanceId: string): Module | null => {
+const moduleAt = (project: Patched, instanceId: string): Module | null => {
   const { instances, definitionOf } = indexProject(project),
     instance = instances.get(instanceId),
     definition = definitionOf(instanceId);
@@ -26,7 +27,7 @@ const moduleAt = (project: Project, instanceId: string): Module | null => {
 const fullName = ({ definition }: Module) => `${definition.manufacturer} ${definition.model}`;
 
 /** What is selected, written on it. */
-function selectionLabel(project: Project, instanceId: string, count: number): Label | null {
+function selectionLabel(project: Patched, instanceId: string, count: number): Label | null {
   if (count > 1) return { title: `${count} modules` };
   const found = moduleAt(project, instanceId);
   return (
@@ -40,7 +41,7 @@ function selectionLabel(project: Project, instanceId: string, count: number): La
 const JOINED = 'Two outputs are joined here';
 
 /** A jack with what is plugged into it. `named` leaves out the module, whose name is written already. */
-function jackLabel(patch: Project, jack: Endpoint, named: boolean): Label {
+function jackLabel(patch: Patched, jack: Endpoint, named: boolean): Label {
   const names = createNames(patch),
     warning = joinedOutputs(patch)(jack),
     // A speaker has one jack, so it is named by its side.
@@ -54,13 +55,13 @@ function jackLabel(patch: Project, jack: Endpoint, named: boolean): Label {
 }
 
 /** A jack that is not of the rack at hand: of a device, a speaker or another rack. It is read from the desk's patch. */
-const deskJackLabel = (project: Project, desk: DeskScene, jack: Endpoint) =>
+const deskJackLabel = (project: Patched, desk: DeskScene, jack: Endpoint) =>
   jackLabel(deskPatch(project, desk), jack, false);
 
 type CableFact = (cableId: string) => string | undefined;
 
 /** A cable, or with `side` its plug there, with what is known of it. `patch` has the cable and both its ends. */
-function cableLabel(patch: Project, cableId: string, side: CableSide | null, cableFact?: CableFact): Label | null {
+function cableLabel(patch: Patched, cableId: string, side: CableSide | null, cableFact?: CableFact): Label | null {
   const cable = patch.patch.connections.find(({ id }) => id === cableId);
   if (!cable) return null;
   const names = createNames(patch),
@@ -84,7 +85,7 @@ function cableLabel(patch: Project, cableId: string, side: CableSide | null, cab
 
 /** A cable between things. One with an end out of its jack says so in its menu, which also names the chosen one. */
 function deskCableLabel(
-  project: Project,
+  project: Patched,
   desk: DeskScene,
   at: Extract<DeskTarget, { cable: string }>,
   cableFact?: CableFact,
@@ -97,7 +98,7 @@ function deskCableLabel(
 
 /** What has the pointer on it, spelled out. `named` says that the module's name is written already, so it isn't written again. */
 function pointedLabel(
-  project: Project,
+  project: Placed,
   target: RackTarget,
   named: boolean,
   cableFact?: CableFact,
@@ -126,7 +127,7 @@ function pointedLabel(
   }
   if (named) return null;
   const { instance, definition } = found,
-    placed = project.case.placements.some(item => item.instanceId === instance.id);
+    placed = project.case?.placements.some(item => item.instanceId === instance.id);
   const state = instance.status === 'planned' ? ' · Planned' : placed ? '' : ' · On the desk';
   return {
     title: fullName(found),
@@ -135,22 +136,7 @@ function pointedLabel(
 }
 
 /** What a view shows of the hand, the selection and what else is going on, as far as it matters for what floats over it. */
-type Showing = Pick<
-  SceneProps,
-  | 'project'
-  | 'selectedInstanceId'
-  | 'selectedIds'
-  | 'selectedCableId'
-  | 'menuCableId'
-  | 'focusedId'
-  | 'part'
-  | 'cableInHand'
-  | 'modulesInHand'
-  | 'marks'
-  | 'reportCase'
-  | 'cableFact'
-  | 'desk'
->;
+type Showing = Pick<SceneProps, 'rack' | 'selectedCableId' | 'menuCableId' | 'cableInHand' | 'cableFact' | 'desk'>;
 
 export type OverlayContent = {
   /** Written on the selected module. */
@@ -166,7 +152,8 @@ export type OverlayContent = {
 };
 
 /** What floats over a thing of the desk: its grip while it is chosen, and in the hand whether it fits. */
-function thingContent({ desk, cableInHand, modulesInHand }: Showing): OverlayContent['thing'] {
+function thingContent({ desk, cableInHand, rack }: Showing): OverlayContent['thing'] {
+  const modulesInHand = rack?.modulesInHand;
   const { inHand = null, selectedThing = null, fixedThing, pointedThing = null, things = [] } = desk ?? {};
   const nameOf = (thing: string) => things.find(({ id }) => id === thing)?.name;
   if (!inHand) {
@@ -189,21 +176,22 @@ function thingContent({ desk, cableInHand, modulesInHand }: Showing): OverlayCon
  * the rack itself, as the flat one does.
  */
 export function overlayContent(showing: Showing, pointed: RackTarget, writesNames: boolean): OverlayContent {
-  const { project, selectedInstanceId, selectedCableId, menuCableId, focusedId, marks, reportCase } = showing;
-  const empty = !showing.cableInHand && !showing.modulesInHand;
+  const { rack, selectedCableId, menuCableId } = showing,
+    { selectedInstanceId = null, focusedId, marks = [], reportCase, selectedIds } = rack ?? {},
+    project = patchOf(showing);
+  const empty = !showing.cableInHand && !rack?.modulesInHand;
   const selected = empty && !focusedId ? selectedInstanceId : null;
-  const title = !writesNames && selected ? selectionLabel(project, selected, showing.selectedIds.size) : null;
+  const title = !writesNames && selected ? selectionLabel(project, selected, selectedIds!.size) : null;
   const onCable = pointed.on === 'cable' || pointed.on === 'plug';
   // In case mode nothing in the rack is meant. In focus the cables are read in its sheet, and a cable's own menu names it.
   const silent =
     !!reportCase ||
     (!!focusedId && onCable) ||
     // The chosen knob or switch of the module in focus carries its own label.
-    (!!focusedId && pointed.on === 'control' && showing.part?.id === pointed.id) ||
+    (!!focusedId && pointed.on === 'control' && rack?.part?.id === pointed.id) ||
     (pointed.on === 'cable' && pointed.cableId === menuCableId) ||
     (pointed.on === 'holder' && !empty);
-  const named =
-    writesNames || !!focusedId || (!!title && showing.selectedIds.size === 1 && moduleOf(pointed) === selected);
+  const named = writesNames || !!focusedId || (!!title && selectedIds!.size === 1 && moduleOf(pointed) === selected);
   return {
     title,
     thing: thingContent(showing),

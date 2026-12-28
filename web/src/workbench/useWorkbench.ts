@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
-import type { SceneProps } from '../views/scene';
+import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
 import { useRackName } from '../client/rackNames';
 import { RACK_ID } from '../planning/model/workspace';
@@ -333,9 +333,9 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const presentation = useMemo(() => ({ faceplateOpacity, cables: cablesShown }), [faceplateOpacity, cablesShown]);
 
   const scene =
-    workbench && project
+    workbench && (rack || desk.scene)
       ? sceneState({
-          rack: rackId,
+          rack,
           project,
           shown,
           casing,
@@ -379,7 +379,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
 }
 
-const NOTHING_FOUND: SceneProps['found'] = {
+const NOTHING_FOUND: FoundModules = {
   instances: [],
   chosen: -1,
   drawn: () => undefined,

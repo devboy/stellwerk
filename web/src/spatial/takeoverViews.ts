@@ -60,7 +60,7 @@ export type TakeoverViews = {
   /** The rack is about to change. */
   remember(): void;
   /** The rack changed. Everything has to be where it belongs, and gets back to where it was shown. */
-  refresh(project: Project, caseBounds: THREE.Box3, animated: boolean): void;
+  refresh(home: RackAtHome, animated: boolean): void;
   rehang(): void;
   /** Where the camera goes back to from here; null if none of these views has it. */
   cameraHome(): CameraPose | null;
@@ -127,12 +127,12 @@ export function createTakeoverViews({
     return lastRead;
   };
   /** The signal world shows everything that is cabled, which on a desk is more than the rack. */
-  const wired = (home: RackAtHome | null): RackAtHome | null => home && (signalDesk.wired() ?? home);
+  const wired = (home: RackAtHome | null): RackAtHome | null => home && { ...home, ...signalDesk.wired() };
   /** The flat view draws the whole desk, so all of it goes there together. */
   const flatHome = (home: RackAtHome | null): RackAtHome | null => {
     const { desk } = props(),
       all = desk && home ? signalDesk.wired() : null;
-    return all ? { ...all, desk: { atHand: home!.project, scene: desk! } } : home;
+    return all ? { ...home!, ...all, desk: desk! } : home;
   };
   const on = () => Object.values(views).find(view => view.active());
   const foldNow = ({ to, view, arrived }: Fold) => {
@@ -179,6 +179,8 @@ export function createTakeoverViews({
     waits: () => wished,
     heading: signal.heading,
     fold(to, view, arrived) {
+      // The plan folds out of a rack; without one the two views change in one step.
+      if (!props().rack) return false;
       const fold = { to, view, arrived },
         ends = signal.active() || homecoming.active();
       if (!flat.active() && ends) {
@@ -202,15 +204,15 @@ export function createTakeoverViews({
     bringForward: signal.bringForward,
     releaseCamera: signal.releaseCamera,
     cameraHome: () => flat.cameraHome() ?? signal.cameraHome(),
-    refresh(project, caseBounds, animated) {
-      unread = { project, caseBounds };
+    refresh(home, animated) {
+      unread = home;
       const view = on();
       // Somebody may have asked before there was anything to show.
       if (view) view.refresh(view === signal ? wired(takeOver())! : flatHome(takeOver())!, animated);
       else if (wished && !signal.aside()) takeovers.enterSignal(true, animated);
       else if (!director.busy() || homecoming.active()) {
         rack.settle();
-        homecoming.begin(project, animated);
+        homecoming.begin(home.project, animated);
         scene.wake();
       }
     },

@@ -5,21 +5,21 @@ import { cable, jack, patched } from '../model/testProject.ts';
 import { overlayContent } from './labels.ts';
 
 const project = patched(cable('1', 'a.out1', 'b.in1'));
-const rest: Parameters<typeof overlayContent>[0] = {
+type Showing = Parameters<typeof overlayContent>[0];
+const inRack = {
   project,
   selectedInstanceId: null,
-  selectedIds: new Set(),
-  selectedCableId: null,
-  menuCableId: null,
+  selectedIds: new Set<string>(),
   focusedId: null,
-  cableInHand: null,
   modulesInHand: null,
   marks: [],
   reportCase: null,
   part: null,
-};
+} as unknown as NonNullable<Showing['rack']>;
+const rest: Showing = { rack: inRack, selectedCableId: null, menuCableId: null, cableInHand: null };
 const knob: RackTarget = { on: 'control', instanceId: 'a', id: 'level' };
-const picked = { selectedInstanceId: 'a', selectedIds: new Set(['a']) };
+const chosenModule = { ...inRack, selectedInstanceId: 'a', selectedIds: new Set(['a']) };
+const picked = { rack: chosenModule };
 
 test('the name of a module is written once', () => {
   const unselected = overlayContent(rest, knob, false);
@@ -37,7 +37,7 @@ test('the name of a module is written once', () => {
 
 test('grips go with what is selected, and only with an empty hand', () => {
   assert.equal(overlayContent({ ...rest, ...picked }, knob, false).takes, 'a');
-  assert.equal(overlayContent({ ...rest, ...picked, focusedId: 'a' }, knob, false).takes, null);
+  assert.equal(overlayContent({ ...rest, rack: { ...chosenModule, focusedId: 'a' } }, knob, false).takes, null);
   assert.equal(overlayContent({ ...rest, selectedCableId: '1' }, knob, false).pulls, '1');
   assert.equal(
     overlayContent(

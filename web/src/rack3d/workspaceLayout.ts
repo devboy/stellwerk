@@ -126,18 +126,20 @@ export function planRack(
 
 /**
  * The desk and the room around all that stands on it. The first thing stands at `first` in the world, with `beside` it
- * what lies there; `others` is what else takes a part of the desk.
+ * what lies there; `others` is what else takes a part of the desk. With `first` null the desk is bare and its top is at
+ * the height of the world.
  */
 export function planWorkspace(
-  first: Bounds3,
+  first: Bounds3 | null,
   beside?: Pick<RackLayout, 'gear'>,
   others: readonly Bounds3[] = [],
   set: StudioSet = {},
 ): WorkspaceLayout {
-  const topY = first.min.y;
+  const topY = first?.min.y ?? 0;
   const floorY = topY - DESK_HEIGHT;
 
-  const standing = [first, ...others].map(caseOutline);
+  const taken = first ? [first, ...others] : others,
+    standing = taken.map(caseOutline);
   const lying = [...(beside?.gear.values() ?? [])].map(({ x, z, width, depth }) => ({
     minX: x,
     maxX: x + width,
@@ -182,10 +184,9 @@ export function planWorkspace(
 
   return {
     floorY,
-    caseTop: Math.max(first.max.y, ...others.map(({ max }) => max.y)),
+    caseTop: Math.max(topY, ...taken.map(({ max }) => max.y)),
     content: [
-      first,
-      ...others,
+      ...taken,
       ...lying.map(({ minX, maxX, minZ, maxZ }) => ({
         min: { x: minX, y: topY, z: minZ },
         max: { x: maxX, y: topY, z: maxZ },

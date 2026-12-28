@@ -152,11 +152,17 @@ export function createRackScene(
     picker,
     rig,
     props,
-    cabinet: () => model.cabinet,
+    // Modules are only ever carried over a rack, so there is one whenever these are asked.
+    cabinet: () => things.hand()!.cabinet,
     stands,
-    dropArea: () => ({ ...model.layout.dropArea, topY: model.layout.topY }),
-    deskSlots: alsoParked =>
-      alsoParked ? planBeside(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
+    dropArea: () => {
+      const { dropArea, topY } = things.hand()!.layout;
+      return { ...dropArea, topY };
+    },
+    deskSlots: alsoParked => {
+      const { cabinet, layout } = things.hand()!;
+      return alsoParked ? planBeside(props().rack!.project, cabinet, layout, alsoParked).gear : layout.gear;
+    },
   });
 
   const signalDesk = createSignalDesk({
@@ -178,10 +184,16 @@ export function createRackScene(
     unfold: (instanceId, amount) => batches.unfold(instanceId, amount),
     props,
     stands,
-    caseBounds: () => model.cabinet.bounds,
+    // Without a rack the views that need its case are not offered, and the signal flow measures the desk itself.
+    caseBounds: () => things.hand()?.cabinet.bounds ?? new THREE.Box3(),
     desk: () => {
-      const { min, max } = model.cabinet.bounds;
-      return { topY: model.layout.topY, caseFrontZ: max.z, centerX: (min.x + max.x) / 2 };
+      const rack = things.hand(),
+        { min, max } = rack?.cabinet.bounds ?? new THREE.Box3();
+      return {
+        topY: rack?.layout.topY ?? surroundings.layout.desk.topY,
+        caseFrontZ: max.z,
+        centerX: (min.x + max.x) / 2,
+      };
     },
     viewport: () => ({ width: Math.max(1, host.clientWidth), height: Math.max(1, host.clientHeight) }),
     updateMatrices: () => positions.update(),
@@ -195,7 +207,9 @@ export function createRackScene(
   scene.add(views.objects.world);
   model.object.add(views.objects.rack);
   /** Another rack of the desk is at hand: what stands with one goes there, and the camera follows. */
-  let handChanged = false;
+  let handChanged = false,
+    /** The rack that was last at hand, to tell one that comes where there was none. */
+    handWas = things.hand();
 
   const patching = createPatching({
     cables,
@@ -278,7 +292,7 @@ export function createRackScene(
     wake: loop.schedule,
     invalidate: () => loop.invalidate(),
   });
-  const revealDesk = createDeskReveal({ modules, model, director, props });
+  const revealDesk = createDeskReveal({ modules, rack: things.hand, director, props });
   const desk = createDeskPointer({
     canvas: renderer.domElement,
     rig,
@@ -346,7 +360,10 @@ export function createRackScene(
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };
       },
-      cabinet: () => (model.isBuilt ? model.cabinet : undefined),
+      cabinet: () => {
+        const rack = things.hand();
+        return rack?.isBuilt ? rack.cabinet : undefined;
+      },
       stands,
       hovered: look.hovered,
       besideFocus: views.besideFocus,
@@ -406,7 +423,9 @@ export function createRackScene(
     if (!handChanged) return;
     handChanged = false;
     model.object.add(views.objects.rack);
-    director.frame({ kind: 'home' });
+    const came = !handWas && things.hand() ? things.standing().find(({ unit }) => unit === things.hand())?.id : null;
+    handWas = things.hand();
+    director.frame(came ? { kind: 'added', id: came } : { kind: 'home' });
   }
 
   const frame = createFrame(
@@ -466,7 +485,7 @@ export function createRackScene(
     camera: rig.camera,
     instruments,
     room,
-    model,
+    rack: things.hand,
     surroundings,
     cables,
     pipeline,
@@ -552,7 +571,7 @@ export function createRackScene(
     search() {
       // Before the first picture, the rack is brought in line with everything anyway.
       if (!loaded || due.rack) requestSync();
-      else if (props().found) {
+      else if (props().rack?.found) {
         views.showFound();
         look.show();
       }
@@ -576,9 +595,9 @@ export function createRackScene(
     },
     visit(what) {
       // The panels of a module looked at closely are fetched ahead, so that choosing another shows it at once.
-      const { project, focusedId, presentation } = props();
-      if (focusedId)
-        for (const { look } of indexProject(project).panelsOf(focusedId))
+      const { rack, presentation } = props();
+      if (rack?.focusedId)
+        for (const { look } of indexProject(rack.project).panelsOf(rack.focusedId))
           pipeline.faceplates.awaits(look, presentation.faceplateOpacity);
       director.visit(what);
     },
