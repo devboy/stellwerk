@@ -120,7 +120,11 @@ export function createTakeoverViews({
   /** The rack is only read when a view is about to need it, and may have been read for another one before. */
   let unread: RackAtHome | null = null,
     lastRead: RackAtHome | null = null;
+  /** The first `refresh` comes once the whole picture is laid out; until then there is nothing whose parts to ask for. */
+  const shownYet = () => !!(unread || lastRead);
   const takeOver = (): RackAtHome | null => {
+    // Whoever asks this early is remembered in `wished` and served by that first `refresh`.
+    if (!shownYet()) return null;
     makeRoom();
     // From focus, modules set off from where they are; the places they belong to are known already.
     rack.settle();
@@ -196,7 +200,7 @@ export function createTakeoverViews({
         return true;
       }
       // What else moves modules may still have them out of their places.
-      if (!flat.active() && ((!unread && !lastRead) || director.busy())) return false;
+      if (!flat.active() && (!shownYet() || director.busy())) return false;
       foldNow(fold);
       return true;
     },
