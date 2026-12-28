@@ -65,12 +65,19 @@ export async function openVisitor(browser: Browser, url: string, out: string, vi
     await hand.atRest();
   }
 
-  await page.goto(`${url}${visiting.hash ?? ''}`);
-  if (visiting.flat) await app.see2D();
-  else await arrive();
-  if (visiting.greeted !== false && !visiting.hash) {
-    await page.getByRole('button', { name: 'Just look around' }).click();
-    if (!visiting.flat) await hand.atRest();
+  const keep = (name: string) => page.screenshot({ path: join(out, `${name}.png`) });
+  try {
+    await page.goto(`${url}${visiting.hash ?? ''}`);
+    if (visiting.flat) await app.see2D();
+    else await arrive();
+    if (visiting.greeted !== false && !visiting.hash) {
+      await page.getByRole('button', { name: 'Just look around' }).click();
+      if (!visiting.flat) await hand.atRest();
+    }
+  } catch (error) {
+    // Nobody has the visitor yet who could keep it.
+    await keep('did-not-open').catch(() => {});
+    throw error;
   }
 
   return {
@@ -90,7 +97,7 @@ export async function openVisitor(browser: Browser, url: string, out: string, vi
     /** Everything that is written on the page. */
     words: () => page.locator('body').innerText(),
     /** Keeps the picture for whoever looks at the night later. */
-    keep: (name: string) => page.screenshot({ path: join(out, `${name}.png`) }),
+    keep,
     problems: () => problems.filter(problem => !visiting.expects?.test(problem)),
     close,
   };
