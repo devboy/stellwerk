@@ -63,6 +63,8 @@ scenario('pointer: a named desk', startServer, async (server, newProfile) => {
   await page.getByRole('menuitem', { name: 'New desk…' }).click();
   await page.getByTestId('planning-new').getByText('Without a rack').click();
   await page.getByRole('button', { name: 'Start the new desk' }).click();
+  // The bare desk stands behind the sheet before the new one is there.
+  await page.getByTestId('planning-new').waitFor({ state: 'detached' });
   await page.locator('[data-testid=desk-name] .rack-name', { hasText: 'New desk' }).waitFor();
   await nameIt('Rehearsal room');
 
@@ -77,4 +79,45 @@ scenario('pointer: a named desk', startServer, async (server, newProfile) => {
   // The keys of the list are about the open rack, not the desk it stands on: one of them deletes.
   await page.keyboard.press('r');
   assert.equal(await list.getByRole('textbox', { name: 'Name' }).inputValue(), 'Night Shift');
+});
+
+scenario('pointer: the keys of a list whose desks come late', startServer, async (server, newProfile) => {
+  const profile = await newProfile({ view: '2D' }),
+    { page } = profile,
+    app = studio(page),
+    atHand = page.locator('[data-testid=rack-menu] .rack-name'),
+    list = page.getByTestId('planning-racks');
+  await page.goto(server.url);
+  await app.see2D();
+  // A second rack on the desk, so that the open one can be deleted.
+  // The device shows that the desk has been read, which the new rack is then put on.
+  await app.gearOnDesk().first().waitFor();
+  await page.keyboard.press('i');
+  await page.getByRole('textbox', { name: 'Name of the rack' }).fill('Spare');
+  await page.keyboard.press('Enter');
+  await atHand.filter({ hasText: 'Spare' }).waitFor();
+  await profile.quiet();
+
+  let answer = () => {};
+  const answered = new Promise<void>(resolve => (answer = resolve));
+  await page.route('**/api/desks', async route => {
+    await answered;
+    await route.continue();
+  });
+  await page.reload();
+  await atHand.filter({ hasText: 'Spare' }).waitFor();
+  // The pointer rests where the desk's row will come up, which is not pointing at it.
+  await page.mouse.move(120, 185);
+  await page.keyboard.press('b');
+  await list.waitFor({ state: 'attached' });
+  // Time for a list that would show the racks before it knows their desk.
+  await page.waitForTimeout(1000);
+  answer();
+  await list.getByRole('button', { name: /^Spare and Night Shift|^Night Shift and Spare/ }).waitFor();
+
+  await page.keyboard.press('r');
+  assert.equal(await list.getByRole('textbox', { name: 'Name' }).inputValue(), 'Spare');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Delete');
+  await page.getByText('Delete Spare?').waitFor();
 });
