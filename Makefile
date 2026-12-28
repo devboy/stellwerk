@@ -1,4 +1,4 @@
-.PHONY: pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
+.PHONY: pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent trailer trailer-shoot
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -8,6 +8,8 @@ bridge: web/node_modules
 #   PROJECT  the first rack with its modules; without one, the first example
 BASE ?= /stellwerk/
 PROJECT ?=
+# The folder `site` builds into.
+SITE ?= build/site
 
 # The code Prettier keeps in shape; what it leaves out is in .prettierignore.
 PRETTIER = web/node_modules/.bin/prettier --cache --cache-location web/node_modules/.cache/prettier "web/**/*.{ts,tsx,mjs}" "tools/**/*.mjs"
@@ -82,16 +84,32 @@ build: web/node_modules wall
 	go build -o build/stellwerk ./cmd/stellwerk
 
 site: web/node_modules public-wall
-	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
-	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
-	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
-	node tools/faceplates/build.mjs build/site/faces --gear data/gear data/library
-	go run ./cmd/site -project "$(PROJECT)"
+	npm --prefix web run build -- --mode static --base=$(BASE) --outDir $(abspath $(SITE)) --emptyOutDir
+	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o $(SITE)/core.wasm ./cmd/stellwerk-wasm
+	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" $(SITE)/
+	node tools/faceplates/build.mjs $(SITE)/faces --gear data/gear data/library
+	go run ./cmd/site -out $(SITE) -project "$(PROJECT)"
 
 # The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
 still: web/node_modules
 	$(MAKE) site BASE=/
 	node web/tools/still.mjs build/site web/tools/opening.webp web/tools/preview.jpg
+
+# The trailer, the app filmed frame by frame, from web/tools/trailer: `trailer` cuts it from the takes that are there
+# and fails where one is missing or stale; `trailer-shoot` builds the app for filming, films every take anew and cuts.
+# It goes to TRAILER_OUT (build/trailer), never into the repository; TRAILER_MUSIC names the folder of its music.
+TRAILER = cd web && node --experimental-strip-types tools/trailer/make.ts
+
+# The build that is filmed: one that answers tests, so never build/site.
+TRAILER_SITE ?= build/trailer-site
+export TRAILER_SITE
+
+trailer: web/node_modules
+	$(TRAILER)
+
+trailer-shoot: web/node_modules
+	VITE_TEST_HOOKS=1 $(MAKE) site BASE=/ SITE=$(TRAILER_SITE)
+	$(TRAILER) --shoot
 
 # A page to look at devices with, in 3D and in 2D beside their measures: build/gear/gear.html. It is no part of the app.
 # `node --experimental-strip-types web/tools/gearPictures.ts build/gear <out dir> <maker>/<model>` takes pictures of one.
