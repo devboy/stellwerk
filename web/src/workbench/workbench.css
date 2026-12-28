@@ -24,7 +24,7 @@
 .desk-bar__group { display: flex; align-items: center; gap: 2px; border-radius: var(--round-2); outline: 1px solid var(--hairline-faint); outline-offset: -1px; }
 .desk-bar__group .k-menu-trigger { padding-inline: 13px; }
 .desk-bar__group :is(.desk-bar__name, .desk-bar__list .k-menu-trigger) { color: var(--light-3); }
-@media (max-width: 1279px) { .rack-name { max-width: 112px; } .desk-title .rack-name { max-width: 140px; } }
+@media (max-width: 1279px) { .rack-name { max-width: 112px; } .desk-title .rack-name { max-width: 170px; } }
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }

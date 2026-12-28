@@ -67,12 +67,7 @@ export function ProjectBar({
             <DeskTitle
               name={namedDesk}
               mark={shown?.visit ? given?.mark : undefined}
-              entries={menuEntries(
-                shown?.visit
-                  ? visitMenu(namedDesk)
-                  : deskMenu(actions.flatMap(({ id }) => (id.startsWith('planning.desk.open.') ? [id] : []))),
-                actions,
-              )}
+              entries={shown?.visit ? menuEntries(visitMenu(namedDesk), actions) : deskMenu(actions)}
             />
           )}
           <i className="desk-title__rule" />
