@@ -46,7 +46,7 @@ jobs:
   # On a Mac, whose graphics card draws the room as people see it: in software most of these never come to rest.
   pictures:
     needs: drawn
-    if: needs.drawn.outputs.changed == 'yes'
+    if: needs.drawn.outputs.wanted == 'true'
     runs-on: macos-latest
     timeout-minutes: 25
     env:
