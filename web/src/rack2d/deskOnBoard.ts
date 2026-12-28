@@ -2,16 +2,16 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { DeskCableView, DeskScene } from '../views/desk';
 import type { SceneProps } from '../views/scene';
-import { PLUS_CLEAR_MM, type Board, type JoinedDesk } from './board.ts';
+import type { Board, JoinedDesk } from './board.ts';
 import type { Bounds, Point } from './camera';
 import type { CameraStore } from './cameraStore';
 import { cableEnds, isLoose } from './looseEnds';
 import { pluggedCables } from './plugs';
-import type { RackLayout } from './rackLayout';
+import type { Plus } from './plusBeside';
 
 export type DeskPlaces = {
   thing: Bounds | null;
-  plus: Point | null;
+  plus: Plus | null;
   cable: Record<'from' | 'to', { at: Point; fan: number }> | undefined;
   /** The names of the things, which nothing should be put on. */
   names: readonly Bounds[];
@@ -20,7 +20,8 @@ export type DeskPlaces = {
 export function deskPlaces(
   board: Board | null,
   joined: JoinedDesk | null,
-  layout: RackLayout,
+  /** Where the picture has its +, while there is one. */
+  plus: Plus,
   { desk, plusAt }: SceneProps,
 ): DeskPlaces {
   const things = board?.layout.things,
@@ -28,18 +29,12 @@ export function deskPlaces(
     chosen = desk && !desk.inHand ? desk.selectedThing : null,
     selected = desk && !desk.inHand ? desk.cables.find(({ id }) => id === desk.selectedCable) : undefined;
   const cable = selected && joined && things ? cableOnBoard(selected, desk!.cables, joined, things) : undefined;
-  let plus: Point | null = null;
-  if (plusAt && board)
-    plus = board.plus ?? clearOf([...things!.values()], { x: board.desk.x + plusAt.x, y: board.desk.y + plusAt.z });
-  else if (plusAt) {
-    // The flat picture is wider than the case itself, so the + stands clear of everything that is drawn of a rack alone.
-    const { caseBounds, content } = layout;
-    plus = {
-      x: Math.max(caseBounds.x + caseBounds.width / 2 + plusAt.x, content.x + content.width + PLUS_CLEAR_MM),
-      y: caseBounds.y + caseBounds.height / 2,
-    };
-  }
-  return { thing: (chosen && things?.get(chosen)) || null, plus, cable, names: things ? [...things.values()] : [] };
+  return {
+    thing: (chosen && things?.get(chosen)) || null,
+    plus: plusAt ? plus : null,
+    cable,
+    names: things ? [...things.values()] : [],
+  };
 }
 
 /** The two ends of a cable between things, also of one that lost a jack. */
@@ -87,18 +82,4 @@ export function useStayingPut(
     });
     store.flush();
   }, [store, origin, atHand]);
-}
-
-/** The board draws things wider than they are on the desk, so what floats between them moves on until it is clear. */
-function clearOf(things: readonly Bounds[], { x, y }: Point): Point {
-  const covering = things.find(
-    thing =>
-      x > thing.x - PLUS_CLEAR_MM &&
-      x < thing.x + thing.width + PLUS_CLEAR_MM - 1e-6 &&
-      // The button and the name above a thing take room of their own.
-      // A ruler stands above the name; it keeps its size on the screen, so it reaches far when the desk is small.
-      y > thing.y - 3 * PLUS_CLEAR_MM &&
-      y < thing.y + thing.height + PLUS_CLEAR_MM,
-  );
-  return covering ? clearOf(things, { x: covering.x + covering.width + PLUS_CLEAR_MM, y }) : { x, y };
 }

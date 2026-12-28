@@ -145,7 +145,7 @@ Escape puts everything back. Putting something back where it was saves nothing. 
 
 ## The desk
 
-One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. With the second thing on it the desk is there; there is nothing to set up.
+One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. In the flat view it stands right of everything on the desk, and a view of the whole keeps room for it. With the second thing on it the desk is there; there is nothing to set up.
 
 - The + on the desk, "Add gear or a rack…" in the rack menu and in the bar, Shift+A and a way over from "Add a module" offer the gear, each with its outline to scale; search finds it by name, as in "octa", and the devices added last are on top once more. A rack comes from "New rack…", "From a file…" or "One of your racks…", which lists those that are not on this desk. A chosen device goes to the next free place; no question is asked.
 - A click on a device chooses it and shows its grip. The grip or G takes it in the hand: the pointer or the arrows move it (25 mm, with Shift 100 mm), R turns it by 15 degrees (Shift+R back), a click or Enter puts it down, Escape puts it back, Delete takes it off the desk. Where it would stand on another thing or beyond the desk, the bar says why and it stays in the hand. The rack stays where it is. Cables from a thing to itself travel with it exactly as they hang; those that lead elsewhere follow with their ends and hang anew once it is down.

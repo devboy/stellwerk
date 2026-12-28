@@ -8,6 +8,7 @@ import type { CableSide } from '../model/cableInHand';
 import type { FollowsModule } from '../views/focus/followModule';
 import { scaled } from '../design/scale';
 import type { DeskPlaces } from './deskOnBoard';
+import { plusAside, type Plus } from './plusBeside';
 import { boundsOnScreen, toScreen, type Bounds, type Camera, type Point } from './camera';
 import { openBelow } from './cameraFraming';
 import type { CameraStore } from './cameraStore';
@@ -21,6 +22,10 @@ const boxOf = (at: Point, reach: number): ScreenBox => ({
   bottom: at.y + reach,
 });
 const asPoint = ({ x, y }: Point) => ({ left: x, top: y });
+const plusOnScreen = (camera: Camera, plus: Plus) => {
+  const { x, y } = toScreen(camera, plus);
+  return { left: x + plusAside(plus), top: y };
+};
 /** The part of the picture in which the rack is in the open. */
 const openView = (store: CameraStore) => ({
   left: 0,
@@ -166,7 +171,7 @@ export function useOverlayPlacing({
           },
           hovered: hovered(),
           thing,
-          plus: desk.plus && asPoint(toScreen(now, desk.plus)),
+          plus: desk.plus && plusOnScreen(now, desk.plus),
         },
         view,
         desk.cable ? [...titles.current, ...desk.names.map(bounds => nameBox(now, bounds))] : titles.current,
