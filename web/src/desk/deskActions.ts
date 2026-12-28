@@ -283,7 +283,7 @@ export function deskActions(d: DeskDoings): Action[] {
   if (d.shown)
     actions.push({
       id: 'desk.frame',
-      title: d.wholeShown ? 'Fit this rack' : 'Fit everything',
+      title: d.wholeShown && !d.rackless ? 'Fit this rack' : 'Fit everything',
       words: 'camera overview desk whole',
       group: 'Look around',
       keys: ['0'],

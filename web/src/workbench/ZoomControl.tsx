@@ -30,7 +30,8 @@ export function ZoomControl({ actions }: { actions: readonly Action[] }) {
             key={label}
             icon={icon}
             // On a desk fitting goes to and fro, and says where to next.
-            label={action?.id === 'desk.frame' ? action.title : label}
+            // A bare desk has nothing to fit yet, and no rack to speak of.
+            label={action?.id === 'desk.frame' ? action.title : action || icon !== 'frame' ? label : 'Fit everything'}
             // The key is named only while it does the same.
             keys={action?.when?.() === false ? undefined : action?.keys?.slice(0, 1)}
             side="above-end"
