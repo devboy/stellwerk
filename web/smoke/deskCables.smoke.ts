@@ -165,3 +165,41 @@ scenario('desk cables, from the rack to the device', startEarlierServer, async (
   await fold();
   await app.undo();
 });
+
+scenario('desk cables, pulled off by the plug', startEarlierServer, async (server, newProfile) => {
+  const { page } = await newProfile({ view: '2D' }),
+    { app, hand, raise, rackJacks } = await rackAndDevice(server, page),
+    { thing, port } = rackJacks[0]!;
+  await hand.takeCable();
+  await hand.click((await raise()).at);
+  await hand.click((await hand.settled(thing, port)).at);
+  await hand.emptied();
+  await letGo(page);
+  await page.keyboard.press('v');
+  await app.see2D();
+  // The picture of 3D lies over the board until the change of view is through, which software takes long to draw.
+  await page.locator('.rack3d-layer--shown').waitFor({ state: 'detached' });
+
+  const wire = page.locator('[data-desk-cables] [data-connection-id]'),
+    held = page.locator('.rack2d-held-cable');
+  /** In the hand it is nowhere else. */
+  const pull = async () => {
+    await page.locator('[data-desk-cables] [data-plug]').last().click({ force: true });
+    await page.getByTestId('rack2d').getByRole('button', { name: 'at the end' }).click();
+    await held.waitFor();
+    await wire.waitFor({ state: 'detached' });
+  };
+  await wire.waitFor();
+  await pull();
+  await page.keyboard.press('Escape');
+  await held.waitFor({ state: 'detached' });
+  await wire.waitFor();
+  // Let go of the cable that is still chosen.
+  await page.keyboard.press('Escape');
+  await page.getByTestId('rack2d').getByTestId('cable-menu').waitFor({ state: 'detached' });
+  await pull();
+  await page.keyboard.press('Backspace');
+  await held.waitFor({ state: 'detached' });
+  await app.saved(/^(Removed|Unplugged|Deleted)/);
+  assert.equal(await wire.count(), 0);
+});
