@@ -8,7 +8,7 @@ Several racks and the gear beside them stand on one desk, with cables between al
 
 **[Open Stellwerk in your browser](https://devboy.github.io/stellwerk/)**: what you do stays in that browser.
 
-TRAILER_URL
+https://github.com/user-attachments/assets/4392297a-13ca-4341-ab2c-9f7ac14d0326
 
 ![A patched rack, an empty skiff and two drum machines on one desk, in 3D](docs/screenshot.jpg)
 
