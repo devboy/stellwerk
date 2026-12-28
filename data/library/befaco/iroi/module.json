@@ -1,0 +1,480 @@
+{
+  "id": "befaco/iroi",
+  "manufacturer": "Befaco",
+  "model": "Iroi",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo effect from Oneiroi: filter with VCA, resonator, two-tap echo and reverb in series, with faders for their mix, built-in modulation and a randomiser.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260503174320/https://www.befaco.org/docs/Iroi/IROI%20Manual.pdf",
+    "label": "Befaco Iroi user manual of 30 Apr 2026 (Internet Archive, 3 May 2026): +12V: 200mA, -12V: 80mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN L(M)",
+      "xMm": 5.18,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 14.91,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "vcaCv",
+      "label": "F.VCA CV",
+      "xMm": 25.09,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "resonatorCv",
+      "label": "RESON CV",
+      "xMm": 35.27,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "echoCv",
+      "label": "ECHO CV",
+      "xMm": 45.45,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "ambienceCv",
+      "label": "AMBIENCE CV",
+      "xMm": 55.73,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 65.82,
+      "yMm": 14.36,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 75.91,
+      "yMm": 14.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 86.0,
+      "yMm": 14.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "random",
+      "label": "RANDOM",
+      "xMm": 12.45,
+      "yMm": 30.45,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "cutoffCv",
+      "label": "FILTER CV",
+      "xMm": 45.82,
+      "yMm": 30.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "tuneCv",
+      "label": "RESONATOR CV",
+      "xMm": 79.64,
+      "yMm": 30.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "densityCv",
+      "label": "ECHO DENSITY CV",
+      "xMm": 28.82,
+      "yMm": 59.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "spacetimeCv",
+      "label": "AMBIENCE SPACETIME CV",
+      "xMm": 62.64,
+      "yMm": 59.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF / MODE",
+      "xMm": 28.18,
+      "yMm": 37.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797c",
+      "bodyColor": "#77797c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE / DISSONANCE",
+      "xMm": 61.91,
+      "yMm": 37.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797c",
+      "bodyColor": "#77797c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "modLevel",
+      "label": "MOD LEVEL",
+      "xMm": 12.09,
+      "yMm": 48.64,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.0,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "reso",
+      "label": "RESO / POS",
+      "xMm": 45.45,
+      "yMm": 48.64,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.0,
+      "color": "#d6d7d8",
+      "bodyColor": "#d6d7d8",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 79.73,
+      "yMm": 48.82,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.0,
+      "color": "#d6d7d8",
+      "bodyColor": "#d6d7d8",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "modSpeed",
+      "label": "MOD SPEED / TYPE",
+      "xMm": 12.18,
+      "yMm": 70.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.0,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY / FILTER",
+      "xMm": 45.55,
+      "yMm": 70.09,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797c",
+      "bodyColor": "#77797c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "spacetime",
+      "label": "SPACETIME / AUTOPAN",
+      "xMm": 79.55,
+      "yMm": 70.09,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797c",
+      "bodyColor": "#77797c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "repeats",
+      "label": "REPEATS",
+      "xMm": 28.55,
+      "yMm": 78.36,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.0,
+      "color": "#d6d7d8",
+      "bodyColor": "#d6d7d8",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 62.55,
+      "yMm": 78.36,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.0,
+      "color": "#d6d7d8",
+      "bodyColor": "#d6d7d8",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 28.64,
+      "yMm": 94.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeeec"
+    },
+    {
+      "id": "mapTarget",
+      "label": "MOD / CV / RND",
+      "xMm": 45.36,
+      "yMm": 94.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RND",
+        "CV",
+        "MOD"
+      ],
+      "default": "MOD",
+      "diameterMm": 2.6,
+      "travelMm": 4.4,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3.0,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "randomize",
+      "label": "RANDOM / UNDO/REDO",
+      "xMm": 28.64,
+      "yMm": 110.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeeec"
+    },
+    {
+      "id": "map",
+      "label": "MAP / CLEAR",
+      "xMm": 45.27,
+      "yMm": 110.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#d99a9e"
+    },
+    {
+      "id": "vcaLevel",
+      "label": "FILTER VCA LEVEL",
+      "xMm": 12.09,
+      "yMm": 101.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 24.9,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "resonatorWet",
+      "label": "RESON DRY-WET",
+      "xMm": 57.64,
+      "yMm": 101.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 24.9,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "echoWet",
+      "label": "ECHO DRY-WET",
+      "xMm": 71.18,
+      "yMm": 101.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 24.9,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "ambienceWet",
+      "label": "AMBIENCE DRY-WET",
+      "xMm": 84.55,
+      "yMm": 101.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 24.9,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.73
+    },
+    {
+      "x": 83.45,
+      "y": 2.73
+    },
+    {
+      "x": 7.27,
+      "y": 125.45
+    },
+    {
+      "x": 83.45,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260503174320/https://www.befaco.org/docs/Iroi/IROI%20Manual.pdf",
+      "label": "Befaco user manual, archived 3 May 2026: jacks, controls, 18 HP, depth, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/befaco-iroi",
+      "label": "SchneidersLaden product page: front pictures; it lists 175 mA / 45 mA and 27 mm, the manual counts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 37.09,
+      "y": 103.45,
+      "diameterMm": 2.6,
+      "color": "#3a3b3e",
+      "drive": "hex"
+    }
+  ]
+}

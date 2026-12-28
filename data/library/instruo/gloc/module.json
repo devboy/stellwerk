@@ -1,0 +1,233 @@
+{
+  "id": "instruo/gloc",
+  "manufacturer": "Instruō",
+  "model": "glōc",
+  "aliases": [
+    "gloc"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "A clock generator and processor with seven outputs of related divisions and multiplications, with voltage controlled spread and probability, pulse width, tap tempo and lockable patterns.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250104111718/https://www.instruomodular.com/wp-content/uploads/2024/12/gloc-Manual.pdf",
+    "label": "Instruō glōc user manual (Internet Archive, 4 Jan 2025): +12V: 75mA, -12V: 2mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Clock Pulse Output 1",
+      "xMm": 15.0,
+      "yMm": 15.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out2",
+      "label": "Clock Pulse Output 2",
+      "xMm": 15.0,
+      "yMm": 27.73,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out3",
+      "label": "Clock Pulse Output 3",
+      "xMm": 15.0,
+      "yMm": 40.36,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out4",
+      "label": "Clock Pulse Output 4",
+      "xMm": 15.0,
+      "yMm": 53.09,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out5",
+      "label": "Clock Pulse Output 5",
+      "xMm": 15.0,
+      "yMm": 65.82,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out6",
+      "label": "Clock Pulse Output 6",
+      "xMm": 15.0,
+      "yMm": 78.73,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out7",
+      "label": "Clock Pulse Output 7",
+      "xMm": 15.0,
+      "yMm": 91.36,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV",
+      "xMm": 4.82,
+      "yMm": 34.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "probabilityCv",
+      "label": "Probability CV",
+      "xMm": 4.82,
+      "yMm": 60.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "reset",
+      "label": "RST",
+      "xMm": 4.82,
+      "yMm": 85.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "clock",
+      "label": "CLK",
+      "xMm": 4.82,
+      "yMm": 100.64,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 4.82,
+      "yMm": 21.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "probability",
+      "label": "Probability",
+      "xMm": 4.82,
+      "yMm": 47.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 4.82,
+      "yMm": 72.91,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 15.0,
+      "yMm": 103.64,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Lock",
+        "Regular",
+        "Live"
+      ],
+      "default": "Regular",
+      "diameterMm": 4.6
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 7.27,
+      "yMm": 114.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#f2f2ee",
+      "bezel": "#c6a96a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.73
+    },
+    {
+      "x": 7.27,
+      "y": 125.64
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250104111718/https://www.instruomodular.com/wp-content/uploads/2024/12/gloc-Manual.pdf",
+      "label": "Instruō user manual, archived 4 Jan 2025: jacks, controls, 4 HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250104111133/https://www.instruomodular.com/product/gloc/",
+      "label": "Instruō product page, archived 4 Jan 2025 (it gives -12V 5mA; the manual counts)"
+    },
+    {
+      "url": "https://schneidersladen.de/en/instruo-gloc",
+      "label": "SchneidersLaden product page: size, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
