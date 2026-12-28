@@ -1,0 +1,209 @@
+{
+  "id": "verbos-electronics/randoms",
+  "manufacturer": "Verbos Electronics",
+  "model": "Randoms",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "Eight held random voltages from one select input, made by a shift register, and a sequencer that steps through them on an advance input, with reset to shorten the loop.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://verboselectronics.com/tech-cards/Randoms+Tech+Card.pdf",
+    "label": "Verbos Electronics tech card: +12v 30mA, -12v 10mA"
+  },
+  "ports": [
+    {
+      "id": "random1",
+      "label": "Stored random c.v. 1",
+      "xMm": 23.67,
+      "yMm": 100.91,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "random2",
+      "label": "Stored random c.v. 2",
+      "xMm": 23.67,
+      "yMm": 88.42,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "random3",
+      "label": "Stored random c.v. 3",
+      "xMm": 23.67,
+      "yMm": 76.14,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "random4",
+      "label": "Stored random c.v. 4",
+      "xMm": 23.67,
+      "yMm": 63.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "random5",
+      "label": "Stored random c.v. 5",
+      "xMm": 23.67,
+      "yMm": 51.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "random6",
+      "label": "Stored random c.v. 6",
+      "xMm": 23.67,
+      "yMm": 39.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "random7",
+      "label": "Stored random c.v. 7",
+      "xMm": 23.67,
+      "yMm": 27.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "random8",
+      "label": "Stored random c.v. 8",
+      "xMm": 23.67,
+      "yMm": 14.91,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "sequenced",
+      "label": "Sequenced out",
+      "xMm": 23.67,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "select",
+      "label": "Select",
+      "xMm": 6.24,
+      "yMm": 51.66,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 6.24,
+      "yMm": 76.04,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "advance",
+      "label": "Advance",
+      "xMm": 6.24,
+      "yMm": 100.81,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 7
+    }
+  ],
+  "controls": [
+    {
+      "id": "selectButton",
+      "label": "Select",
+      "kind": "button",
+      "xMm": 5.94,
+      "yMm": 64.05,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#33373f"
+    },
+    {
+      "id": "resetButton",
+      "label": "Reset",
+      "kind": "button",
+      "xMm": 5.74,
+      "yMm": 88.62,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#d3201f"
+    },
+    {
+      "id": "advanceButton",
+      "label": "Advance",
+      "kind": "button",
+      "xMm": 5.74,
+      "yMm": 113.5,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#3b3f48"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.82
+    },
+    {
+      "x": 7.45,
+      "y": 125.59
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/randoms/",
+      "label": "Verbos product page: identity, width, current, front photo"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Randoms+Tech+Card.pdf",
+      "label": "Verbos tech card: names, functions, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

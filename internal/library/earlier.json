@@ -1265,6 +1265,9 @@
 		"ba1de16bf4947461",
 		"d536b05b4d4cc094"
 	],
+	"doepfer/a-155-2": [
+		"9a1b80254f96a802"
+	],
 	"doepfer/a-156": [
 		"53e46bc0c805e93b",
 		"67da01fba1bcd002"
@@ -3047,6 +3050,9 @@
 		"b40a6a76abdbe333",
 		"e0bd1892b704c604"
 	],
+	"noise-engineering/gamut-repetitor": [
+		"d2bae6ef876504a9"
+	],
 	"noise-engineering/imitor-versio": [
 		"0aa024eef88d3839",
 		"142acf7e3fbbfcab"
@@ -3080,6 +3086,9 @@
 		"5f389d6bd9db2e14",
 		"8d13c8290bdbefdc",
 		"a03c579005318f90"
+	],
+	"noise-engineering/mimetic-digitwolis": [
+		"6a6602e180e763a3"
 	],
 	"noise-engineering/multi-repetitor": [
 		"413341992a8d03c3"
@@ -3971,6 +3980,9 @@
 		"0515b495b54358c6",
 		"e9857515f029ce82"
 	],
+	"verbos-electronics/randoms": [
+		"4ed85bee09f6f9f8"
+	],
 	"verbos-electronics/scan-pan": [
 		"110d1a55871cde9d",
 		"b9d8da2de88d27c1"
@@ -3988,6 +4000,9 @@
 	"verbos-electronics/voltage-multistage-10": [
 		"8e6008dcdb317502",
 		"f9063e9ab5c2df65"
+	],
+	"verbos-electronics/voltage-multistage-16": [
+		"0852dfaac3539394"
 	],
 	"vermona/melodicer": [
 		"9c6ac693d5978497"

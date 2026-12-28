@@ -96,6 +96,8 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   }
   await page.setViewportSize(window);
   await page.keyboard.press('0');
+  // Until it holds still, a jack is not where it will be.
+  await camera(page);
 
   // With a cable in hand the button still fits, and leaves the cable its colour; the key 0 colours it and moves nothing.
   const inHand = page.getByRole('group', { name: 'Colour' }),
