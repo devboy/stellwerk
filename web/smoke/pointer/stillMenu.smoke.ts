@@ -4,12 +4,13 @@ import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
 import { handIn3D, type Seen } from '../hand.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 const CABLE = 'desk-cable-1';
 
 scenario('pointer: in 2D the menu of a cable stands still', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D', animations: true }),
+  const { page } = await newProfile({ ...FLAT, animations: true }),
     app = studio(page);
   // High enough for the menu to grow where it stands.
   await page.setViewportSize({ width: 1440, height: 1300 });

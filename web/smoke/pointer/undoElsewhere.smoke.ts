@@ -26,6 +26,8 @@ scenario('pointer: Undo says where the last change was', startServer, async (ser
   await page.getByTestId('planning-new').getByText('Without a rack').click();
   await page.getByRole('button', { name: 'Start the new desk' }).click();
   await page.locator('[data-testid=desk-name] .rack-name', { hasText: 'New desk' }).waitFor();
+  // The name is there a moment before the desk is open, and until then Undo is refused. This is said once it is.
+  await app.saved(/^Night Shift is under Desks and racks/);
 
   await page.keyboard.press('ControlOrMeta+z');
   await app.saved(/^Nothing left to undo here\. The last change was on Night Shift\.$/);
@@ -34,6 +36,14 @@ scenario('pointer: Undo says where the last change was', startServer, async (ser
   await devices.nth(before).waitFor();
   assert.equal(await devices.count(), before + 1, 'going there takes nothing back');
 
-  await app.undo();
+  // The rack is seen a moment before going there is done, and Undo is refused until then, which is said.
+  const notice = page.locator('.notice-place'),
+    refused = notice.getByText(/^Opening /);
+  for (;;) {
+    await page.keyboard.press('ControlOrMeta+z');
+    await notice.getByText(/^(Undone:|Opening )/).waitFor();
+    if (!(await refused.count())) break;
+    await refused.waitFor({ state: 'hidden' });
+  }
   await devices.nth(before).waitFor({ state: 'detached' });
 });

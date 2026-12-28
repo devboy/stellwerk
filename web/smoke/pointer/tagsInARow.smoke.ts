@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: tags are typed and picked one after another', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     { cableMenu, see2D } = studio(page),
     field = cableMenu.getByRole('combobox', { name: 'Tag' }),
     offered = cableMenu.getByRole('option'),

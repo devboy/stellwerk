@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 function deskOf(page: Page) {
@@ -32,7 +33,7 @@ function deskOf(page: Page) {
 }
 
 scenario('pointer: a desk without a rack', startServer, async (server, newProfile) => {
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     { page } = profile,
     app = studio(page),
     desk = deskOf(page);
@@ -80,8 +81,7 @@ scenario('pointer: a desk without a rack', startServer, async (server, newProfil
   await desk.cables.first().waitFor();
   assert.equal(await desk.gear.count(), 2);
 
-  await page.keyboard.press('v');
-  await app.seeIn3D();
+  await app.changeTo3D();
   await page.keyboard.press('v');
   await desk.gear.first().waitFor();
 
@@ -125,7 +125,7 @@ scenario('pointer: a desk without a rack', startServer, async (server, newProfil
   await page.keyboard.press('Escape');
 
   const link = await app.copyLink(),
-    other = await newProfile({ view: '2D' });
+    other = await newProfile(FLAT);
   await other.page.goto(link.replace(/^https?:\/\/[^#]*/, server.url));
   const theirs = deskOf(other.page);
   await theirs.name('Blackbox and 1 more');

@@ -140,7 +140,7 @@ part = $(if $(SHARD),$$(node tools/ci/shards.mjs $(SHARD) $(1)),$(1))
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
-	files="$(call part,web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs)" && \
+	files="$(call part,web/smoke/browserMode.smoke.ts web/smoke/firstLook.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/newVisitor.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs)" && \
 		node --experimental-strip-types --test --test-concurrency=1 $$files
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.

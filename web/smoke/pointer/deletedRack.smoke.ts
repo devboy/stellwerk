@@ -2,6 +2,7 @@
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 /** The Racks sheet of a window. */
@@ -31,7 +32,7 @@ function racksOf(page: Page) {
 }
 
 scenario('pointer: a deleted rack comes back in two windows', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     here = racksOf(page);
   await page.goto(server.url);

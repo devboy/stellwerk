@@ -4,6 +4,7 @@ import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
 import { handIn3D, type Seen } from '../hand.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 /** Of the example with two racks and four devices. */
@@ -18,7 +19,7 @@ const DESK = '#example=vile-tensor',
 const PLUG_PX = 10;
 
 scenario('pointer: in 2D the menu of a cable covers neither plug', startServer, async (server, newProfile) => {
-  const { page, quiet } = await newProfile({ view: '2D' });
+  const { page, quiet } = await newProfile(FLAT);
   await page.goto(server.url + DESK);
   await studio(page).see2D();
   await quiet();

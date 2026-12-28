@@ -38,6 +38,16 @@ export function studio(page: Page) {
     await see2D();
   }
 
+  /** A computer found too slow for 3D after it was asked for goes back to 2D, with the offer to go on all the same. */
+  async function changeTo3D() {
+    const picture = page.locator('.rack3d-layer--shown [data-testid="rack3d-canvas"]'),
+      anyway = page.getByRole('button', { name: 'Try 3D anyway' });
+    await page.keyboard.press('v');
+    await picture.or(anyway).first().waitFor();
+    if (await anyway.isVisible()) await anyway.click();
+    await seeIn3D();
+  }
+
   const modulesShown = async () =>
     (
       await flat
@@ -68,25 +78,27 @@ export function studio(page: Page) {
       y = target.y + target.height / 2;
     await page.mouse.move(x, y, { steps: 5 });
     await page.mouse.click(x, y);
-    await saved(/./);
+    await saved(/^Moved /);
     return { from, to: await placeOf(id) };
   }
-
-  /**
-   * What was put down has left the hand. The line at the bottom says it is saved a moment earlier, and until then keys
-   * such as A are not taken.
-   */
-  const handEmptied = () => flat.locator('.rack2d-module[data-held]').first().waitFor({ state: 'detached' });
 
   /** The line at the bottom appears once a change is saved, and says what was done. */
   const saved = (text: RegExp) => notice.getByText(text).first().waitFor();
 
+  /**
+   * The hand is empty again. The line at the bottom says that something is saved a moment earlier, and until then a key
+   * such as Undo is about what is in the hand.
+   */
+  const handEmptied = () => page.getByText('Put back', { exact: true }).waitFor({ state: 'hidden' });
+
   async function undo() {
+    await handEmptied();
     await page.keyboard.press('ControlOrMeta+z');
     await saved(/^Undone:/);
   }
 
   async function redo() {
+    await handEmptied();
     await page.keyboard.press('Shift+ControlOrMeta+z');
     await saved(/^Redone:/);
   }
@@ -102,6 +114,7 @@ export function studio(page: Page) {
     await page.keyboard.press('Enter');
     await flat.locator('.rack2d-module[data-held]').waitFor();
     await page.keyboard.press('Enter');
+    await saved(/^Added /);
     await handEmptied();
     await modulesOfModel(model).nth(before).waitFor();
   }
@@ -149,7 +162,7 @@ export function studio(page: Page) {
   async function tagChosenCable(tag: string) {
     await cableMenu.waitFor();
     await page.keyboard.press('s');
-    await page.getByRole('combobox', { name: 'Tag' }).fill(tag);
+    await cableMenu.getByRole('combobox', { name: 'Tag' }).fill(tag);
     await page.keyboard.press('Enter');
     await cableMenu.getByRole('button', { name: `Remove ${tag}` }).waitFor();
     // The field stays open for another one.
@@ -195,10 +208,12 @@ export function studio(page: Page) {
     seeAllLoaded,
     seeLinkedRack,
     changeTo2D,
+    changeTo3D,
     modulesShown,
     placeOf,
     standsAt,
     moveElsewhere,
+    handEmptied,
     undo,
     redo,
     addModule,

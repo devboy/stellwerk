@@ -58,7 +58,7 @@ async function timed(name: string, work: () => Promise<void> | void) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const site = await serveFolder(resolve(folder), '/'),
-  browser = await openChrome('chip', '--hide-scrollbars');
+  browser = await openChrome('--hide-scrollbars');
 try {
   // One after the other: two pages drawing at once take the graphics card, or the processor, from each other.
   for (const scene of scenes)

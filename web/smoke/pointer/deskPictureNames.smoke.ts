@@ -1,7 +1,7 @@
 // A screen reader is told of a desk where no rack is in view, and of the rack where one is.
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
-import { startServer } from '../builtServer.ts';
+import { startSmallServer } from '../builtServer.ts';
 import { scenario } from '../scenario.ts';
 
 async function named(page: Page, what: { main: string; flat: string; three: string; setting: string }) {
@@ -15,7 +15,7 @@ async function named(page: Page, what: { main: string; flat: string; three: stri
   await page.keyboard.press('Escape');
 }
 
-scenario('pointer: the picture is named after what is in it', startServer, async (server, newProfile) => {
+scenario('pointer: the picture is named after what is in it', startSmallServer, async (server, newProfile) => {
   // As little as can be drawn: the names are what counts.
   const { page } = await newProfile(
       { sharpness3D: 'lighter', cables: 'none' },

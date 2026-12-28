@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 const WINDOWS = [
@@ -34,7 +35,7 @@ const jacks = (page: Page) =>
   });
 
 scenario('pointer: the flat view stays as it is while a cable is in hand', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     jack = (id: string) => page.getByTestId('rack2d').getByTestId(`rack-port-${id}`).first(),
     speaker = page.locator('[data-testid^="rack-port-speakers-"]').first(),

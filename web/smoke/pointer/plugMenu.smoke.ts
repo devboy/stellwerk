@@ -5,6 +5,7 @@ import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
 import { handIn3D, type Seen } from '../hand.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 async function add(page: Page, model: string) {
@@ -122,7 +123,7 @@ async function onBothDesks(page: Page, url: string, there: (end: End) => Promise
 }
 
 scenario('pointer: a plug is clicked and dragged on both kinds of desk', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' });
+  const { page } = await newProfile(FLAT);
   await onBothDesks(page, server.url, ({ out }) => inFlatView(page, out));
 });
 

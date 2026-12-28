@@ -112,5 +112,4 @@ scenario(
     await fromPlan(slow, 'started in 2D on a slow computer');
     await slow.close();
   },
-  'chip',
 );

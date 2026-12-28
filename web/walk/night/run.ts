@@ -37,7 +37,7 @@ async function attempt({ about: subject, walk }: Walk, folder: string): Promise<
     visitors: Visitor[] = [];
   let served = sites.now;
   const site = await serveFolder(() => served, '/'),
-    browser = await (other ? OTHERS[other].launch() : openChrome('chip'));
+    browser = await (other ? OTHERS[other].launch() : openChrome());
   const walker: Walker = {
     out: folder,
     folderOf: day => sites[day],

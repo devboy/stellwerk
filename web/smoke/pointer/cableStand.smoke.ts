@@ -1,7 +1,7 @@
 // The cable holder is stood on the desk and hung up again by the pointer, in 3D.
 import type { Locator } from 'playwright-core';
 import { studio } from '../app.ts';
-import { startServer } from '../builtServer.ts';
+import { startSmallServer } from '../builtServer.ts';
 import { handIn3D, type Seen } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
@@ -10,7 +10,7 @@ const COLOR = '#e7bb68';
 
 scenario(
   'pointer: the holder is moved by its steel, and still gives out cables',
-  startServer,
+  startSmallServer,
   async (server, newProfile) => {
     const { page } = await newProfile(),
       app = studio(page),

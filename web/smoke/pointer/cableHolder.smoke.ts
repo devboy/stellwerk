@@ -1,10 +1,10 @@
 // A cable is taken from the holder with the pointer, in 3D.
 import { studio } from '../app.ts';
-import { startServer } from '../builtServer.ts';
+import { startSmallServer } from '../builtServer.ts';
 import { handIn3D } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
-scenario('pointer: a click on the holder takes a cable', startServer, async (server, newProfile) => {
+scenario('pointer: a click on the holder takes a cable', startSmallServer, async (server, newProfile) => {
   const { page } = await newProfile(),
     hand = handIn3D(page);
   await page.goto(server.url);

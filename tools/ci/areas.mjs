@@ -52,7 +52,11 @@ export const AREAS = [
   ['tests with the pointer', /^web\/smoke\/pointer\//, [...CODE, 'pointer']],
   ['cables on the desk, in the browser', /^web\/smoke\/deskCables\.smoke\.ts$/, [...CODE, 'desk']],
   ['agent, in the browser', /^web\/smoke\/agent\.smoke\.ts$/, [...CODE, 'agent']],
-  ['the page, in the browser', /^web\/smoke\/(browserMode|mainPaths|phone)\.smoke\.ts$/, [...CODE, 'page']],
+  [
+    'the page, in the browser',
+    /^web\/smoke\/(browserMode|firstLook|mainPaths|newVisitor|phone)\.smoke\.ts$/,
+    [...CODE, 'page'],
+  ],
   ['the server, in the browser', /^web\/smoke\/serverMode\.smoke\.ts$/, [...CODE, 'server']],
   ['the share picture, walked at night', /^web\/smoke\/sharePicture\.smoke\.ts$/, CODE],
   ['sounds', /^web\/smoke\/(sounds\.smoke\.ts|soundRender\.ts|sounds\.pcm)$/, [...CODE, 'sounds']],
