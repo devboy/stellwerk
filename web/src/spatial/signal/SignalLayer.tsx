@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HintLine, Keys, ObjectLabel, Swatch } from '../../design';
 import type { Project } from '../../generated/contracts';
 import { cablesWithAll } from '../../model/tags';
 import { createNames } from '../../model/names';
 import type { Narrowing } from '../../workbench/api';
 import type { SignalPort } from '../../rack3d/view/specialViews';
-import { wheelTravel } from '../../views/wheelTravel';
 import { cablesOfKind, legendKinds } from './kindCables';
 import { KindSample } from './KindSample';
 import { layNames } from './nameLayout';
@@ -99,6 +98,17 @@ export function SignalLayer({
       }),
     [signal],
   );
+  // The modules keep clear of the bar at whatever height it has. The line saying what is shown comes and goes with a
+  // tag, which must move nothing, so it doesn't count.
+  useLayoutEffect(() => {
+    const element = bar.current!;
+    const observer = new ResizeObserver(() => {
+      const passing = element.querySelector<HTMLElement>('[data-flow-showing]')!.offsetHeight;
+      signal?.keepClear(element.parentElement!.clientHeight - element.offsetTop - passing, animated);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [signal, animated]);
   const reached = reachedBy(graph, forward);
   const stream = graph.streams.find(({ cableId }) => cableId === followed);
   const lead = stream && (
@@ -161,13 +171,9 @@ export function SignalLayer({
             <p className="signal-heading" aria-hidden="true">
               Tags
             </p>
-            {/* A mouse wheel turns up and down only, and the tags run sideways. */}
             <ul
               className="signal-tags"
               aria-label="Tags"
-              onWheel={event => {
-                event.currentTarget.scrollLeft += wheelTravel(event.nativeEvent).y;
-              }}
             >
               {tags.map(({ id, label, color }, index) => (
                 <li key={id}>

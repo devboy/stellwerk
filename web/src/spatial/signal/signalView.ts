@@ -23,6 +23,7 @@ export type SignalView = TakeoverView & {
   heading(): CameraPose | null;
   /** Looks closely at some modules, or at everything there is to see. Returns false while it is closed or closing. */
   look(instanceIds: readonly string[] | null, animated: boolean): boolean;
+  keepClear(pixels: number, animated: boolean): void;
   bringForward(cableIds: ReadonlySet<string> | null): void;
   releaseCamera(): void;
   cameraHome(): CameraPose | null;
@@ -32,7 +33,9 @@ export type SignalView = TakeoverView & {
 const SECONDS = { in: 1.2, out: 0.8 };
 /** What stays free around the modules for names, and for the signals and hints below them, in pixels. */
 const WORDS = { left: 56, right: 56, top: 78, bottom: 184 },
-  CLOSER = 110;
+  CLOSER = 110,
+  /** Between the lowest modules and the bar under them: their names. */
+  NAMES_PX = 42;
 
 export function createSignalView(kit: ViewKit, createWorld = createSignalWorld): SignalView {
   const { rig, director, wake, viewport, takeCamera } = kit,
@@ -45,7 +48,9 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
     stale = false,
     travelling = false,
     stoodAside = false;
-  let forward: ReadonlySet<string> | null = null;
+  let forward: ReadonlySet<string> | null = null,
+    /** How much of the bottom of the picture the bars there take. */
+    covered = 0;
   const active = () => wanted || playhead.position() > 0;
   const viewOf = (ids: readonly string[] | null) => {
     const { width, height } = viewport(),
@@ -55,7 +60,7 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
       left: part(WORDS.left, width),
       right: part(WORDS.right, width),
       top: part(WORDS.top, height),
-      bottom: part(WORDS.bottom, height),
+      bottom: Math.max(part(WORDS.bottom, height), (covered + scaled(NAMES_PX + more)) / height),
     });
     // The corners are measured from where the rack stands, which on a desk need not be the middle of the world.
     return movedPose(pose, kit.rack.stands());
@@ -124,6 +129,15 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
     rehang() {
       world.readCables();
       stale = true;
+    },
+    keepClear(pixels, animated) {
+      if (pixels === covered) return;
+      const before = viewOf(null);
+      covered = pixels;
+      // Only a bar that takes more than is free anyway moves the picture.
+      const after = viewOf(null),
+        moves = after.distance !== before.distance || !after.target.equals(before.target);
+      if (wanted && !stoodAside && moves) fly(after, animated);
     },
     bringForward(cableIds) {
       if (
