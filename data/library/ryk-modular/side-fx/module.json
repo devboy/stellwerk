@@ -1,0 +1,275 @@
+{
+  "id": "ryk-modular/side-fx",
+  "manufacturer": "RYK Modular",
+  "model": "Side FX",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo multi-effect with four blocks in series or parallel: delays, pitch shift, granular, glitch, reverbs and more, saved as presets, with four assignable CV inputs, a clock input and MIDI.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 300,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ryk-modular.com/product/side-fx-eurorack-multi-effects-module",
+    "label": "Maker page and user manual V1.0: 300 mA +12V, 10 mA -12V"
+  },
+  "screws": [
+    {
+      "x": 7.59,
+      "y": 2.54
+    },
+    {
+      "x": 63.44,
+      "y": 2.54
+    },
+    {
+      "x": 7.59,
+      "y": 125.47
+    },
+    {
+      "x": 63.44,
+      "y": 125.47
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.63,
+      "y": 35.89,
+      "width": 26.05,
+      "height": 41.8
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 10.29,
+      "yMm": 95.06,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 22.78,
+      "yMm": 95.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 35.68,
+      "yMm": 95.06,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "m1",
+      "label": "M1",
+      "xMm": 48.42,
+      "yMm": 95.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 60.91,
+      "yMm": 95.06,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 10.29,
+      "yMm": 112.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 22.78,
+      "yMm": 112.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "m2",
+      "label": "M2",
+      "xMm": 35.68,
+      "yMm": 112.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "m3",
+      "label": "M3",
+      "xMm": 48.42,
+      "yMm": 112.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "m4",
+      "label": "M4",
+      "xMm": 60.91,
+      "yMm": 112.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round",
+      "nutColor": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "PITCH parameters",
+      "xMm": 10.29,
+      "yMm": 15.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#ff9aa6"
+    },
+    {
+      "id": "delay",
+      "label": "DELAY parameters",
+      "xMm": 27.19,
+      "yMm": 15.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#ff9aa6"
+    },
+    {
+      "id": "texture",
+      "label": "TEXTURE parameters",
+      "xMm": 44.09,
+      "yMm": 15.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#cbd3ee"
+    },
+    {
+      "id": "reverb",
+      "label": "REVERB parameters",
+      "xMm": 60.99,
+      "yMm": 15.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#ff9aa6"
+    },
+    {
+      "id": "preset",
+      "label": "PRESET",
+      "xMm": 61.08,
+      "yMm": 33.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#ee1f16"
+    },
+    {
+      "id": "knob1",
+      "label": "knob 1 (push)",
+      "xMm": 41.81,
+      "yMm": 37.53,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#5a5c61"
+    },
+    {
+      "id": "knob2",
+      "label": "knob 2 (push)",
+      "xMm": 62.06,
+      "yMm": 50.4,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#5a5c61"
+    },
+    {
+      "id": "knob3",
+      "label": "knob 3 (push)",
+      "xMm": 41.81,
+      "yMm": 63.92,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#5a5c61"
+    },
+    {
+      "id": "knob4",
+      "label": "knob 4 (push)",
+      "xMm": 61.89,
+      "yMm": 76.21,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#5a5c61"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ryk-modular.com/product/side-fx-eurorack-multi-effects-module",
+      "label": "Maker page: 14 HP, 25 mm, current, front picture"
+    },
+    {
+      "url": "https://www.dropbox.com/scl/fi/mo2t7ampzgik84s8xaohc/SIDE_FX-MANUAL_V1.pdf?rlkey=dhwb6jp49458lvf4bvbb99y1b&dl=1",
+      "label": "User manual V1.0, linked by the maker: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

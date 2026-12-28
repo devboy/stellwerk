@@ -1,0 +1,394 @@
+{
+  "variants": {
+    "random-source/serge-mixer-dual-vca": {
+      "panel": "#d8d9da",
+      "ink": "#161517",
+      "black": "#161416",
+      "white": "#fbfbf8",
+      "finish": "brushed"
+    }
+  },
+  "name": "2 + 2 MIXER / DUAL VCA",
+  "screwStyle": "oval",
+  "title": {
+    "at": [
+      44.05,
+      3.52
+    ],
+    "cap": 3.1,
+    "length": 52.49,
+    "weight": 600
+  },
+  "sign": {
+    "text": "SERGE MODULAR",
+    "at": [
+      45.72,
+      125.25
+    ],
+    "cap": 2.3,
+    "length": 22.42,
+    "weight": 800
+  },
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "level1",
+        "level3",
+        "vcLevel1",
+        "vcLevel2",
+        "level2",
+        "level4",
+        "gain1",
+        "gain2"
+      ],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        15.12,
+        41.22
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        35.43,
+        41.22
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        55.83,
+        64.25
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        76.14,
+        64.25
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        15.12,
+        87.19
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        35.43,
+        87.19
+      ],
+      "r": 5.5,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "ring": [
+        55.83,
+        18.37
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        76.14,
+        18.37
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        55.83,
+        41.31
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "ring": [
+        76.14,
+        41.31
+      ],
+      "r": 5.6,
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [
+        4.84,
+        7.03,
+        40.8,
+        114.52
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "box": [
+        45.9,
+        7.03,
+        40.8,
+        114.52
+      ],
+      "radius": 2.6,
+      "free": true
+    },
+    {
+      "text": "OUT",
+      "at": [
+        13.89,
+        27.42
+      ],
+      "cap": 2.3,
+      "length": 5.98,
+      "weight": 500
+    },
+    {
+      "text": "OUT",
+      "at": [
+        36.75,
+        27.42
+      ],
+      "cap": 2.3,
+      "length": 5.98,
+      "weight": 500
+    },
+    {
+      "text": "MIX",
+      "at": [
+        25.32,
+        38.85
+      ],
+      "cap": 2.3,
+      "length": 5.1,
+      "weight": 500
+    },
+    {
+      "text": "OUT",
+      "at": [
+        55.83,
+        27.42
+      ],
+      "cap": 2.3,
+      "length": 6.33,
+      "weight": 500
+    },
+    {
+      "text": "OUT",
+      "at": [
+        76.14,
+        27.42
+      ],
+      "cap": 2.3,
+      "length": 6.33,
+      "weight": 500
+    },
+    {
+      "text": "IN",
+      "at": [
+        55.74,
+        50.19
+      ],
+      "cap": 2.3,
+      "length": 3.17,
+      "weight": 500
+    },
+    {
+      "text": "IN",
+      "at": [
+        76.14,
+        50.19
+      ],
+      "cap": 2.3,
+      "length": 3.17,
+      "weight": 500
+    },
+    {
+      "text": "IN 1",
+      "at": [
+        15.03,
+        73.13
+      ],
+      "cap": 2.3,
+      "length": 5.45,
+      "weight": 500
+    },
+    {
+      "text": "IN 3",
+      "at": [
+        35.52,
+        73.13
+      ],
+      "cap": 2.3,
+      "length": 5.45,
+      "weight": 500
+    },
+    {
+      "text": "VC",
+      "at": [
+        55.83,
+        95.98
+      ],
+      "cap": 2.3,
+      "length": 3.87,
+      "weight": 500
+    },
+    {
+      "text": "VC",
+      "at": [
+        76.23,
+        95.98
+      ],
+      "cap": 2.3,
+      "length": 3.87,
+      "weight": 500
+    },
+    {
+      "text": "IN 2",
+      "at": [
+        15.21,
+        119.01
+      ],
+      "cap": 2.3,
+      "length": 5.8,
+      "weight": 500
+    },
+    {
+      "text": "IN 4",
+      "at": [
+        35.61,
+        119.01
+      ],
+      "cap": 2.3,
+      "length": 5.8,
+      "weight": 500
+    },
+    {
+      "text": "GAIN",
+      "at": [
+        55.83,
+        118.92
+      ],
+      "cap": 2.3,
+      "length": 7.91,
+      "weight": 500
+    },
+    {
+      "text": "GAIN",
+      "at": [
+        76.14,
+        118.92
+      ],
+      "cap": 2.3,
+      "length": 7.91,
+      "weight": 500
+    },
+    {
+      "line": [
+        [
+          15.12,
+          50.98
+        ],
+        [
+          15.12,
+          54.76
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          35.43,
+          50.98
+        ],
+        [
+          35.43,
+          54.76
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          55.83,
+          73.83
+        ],
+        [
+          55.83,
+          77.61
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          76.14,
+          73.83
+        ],
+        [
+          76.14,
+          77.61
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          15.12,
+          96.68
+        ],
+        [
+          15.12,
+          100.46
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          35.43,
+          96.68
+        ],
+        [
+          35.43,
+          100.46
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    }
+  ]
+}

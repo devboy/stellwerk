@@ -1,0 +1,300 @@
+{
+  "id": "random-source/serge-mixer-dual-vca",
+  "manufacturer": "Random*Source",
+  "model": "Serge 2+2 Mixer / Dual VCA",
+  "aliases": [
+    "2+2 Mixer / Dual VCA",
+    "Serge 2+2 Mixer Dual VCA"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two DC-coupled two-input mixers with their own outputs and a sum of all four, beside two AC-coupled VCAs that imitate the early Serge response and can be driven into heavy overdrive.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://serge-modular.com/serge_eurorack?mod=RS_MIXVCA_E",
+    "label": "Maker page: about 55 mA @ +12V, 50 mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 7.56,
+      "y": 2.99
+    },
+    {
+      "x": 83.79,
+      "y": 2.99
+    },
+    {
+      "x": 7.56,
+      "y": 125.34
+    },
+    {
+      "x": 83.79,
+      "y": 125.34
+    }
+  ],
+  "ports": [
+    {
+      "id": "outA",
+      "label": "mixer 1+2 OUT",
+      "xMm": 15.12,
+      "yMm": 18.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "mixer 3+4 OUT",
+      "xMm": 35.43,
+      "yMm": 18.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 25.23,
+      "yMm": 29.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 15.12,
+      "yMm": 41.22,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 35.43,
+      "yMm": 41.22,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 15.12,
+      "yMm": 87.19,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 35.43,
+      "yMm": 87.19,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaOut1",
+      "label": "VCA 1 OUT",
+      "xMm": 55.83,
+      "yMm": 18.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaOut2",
+      "label": "VCA 2 OUT",
+      "xMm": 76.14,
+      "yMm": 18.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaIn1",
+      "label": "VCA 1 IN",
+      "xMm": 55.83,
+      "yMm": 41.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vcaIn2",
+      "label": "VCA 2 IN",
+      "xMm": 76.14,
+      "yMm": 41.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vc1",
+      "label": "VCA 1 VC input",
+      "xMm": 55.83,
+      "yMm": 64.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vc2",
+      "label": "VCA 2 VC input",
+      "xMm": 76.14,
+      "yMm": 64.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "IN 1",
+      "xMm": 15.12,
+      "yMm": 64.34,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level3",
+      "label": "IN 3",
+      "xMm": 35.43,
+      "yMm": 64.34,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "vcLevel1",
+      "label": "VCA 1 VC",
+      "xMm": 55.83,
+      "yMm": 87.19,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "vcLevel2",
+      "label": "VCA 2 VC",
+      "xMm": 76.14,
+      "yMm": 87.19,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level2",
+      "label": "IN 2",
+      "xMm": 15.12,
+      "yMm": 110.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "level4",
+      "label": "IN 4",
+      "xMm": 35.43,
+      "yMm": 110.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "gain1",
+      "label": "VCA 1 GAIN",
+      "xMm": 55.83,
+      "yMm": 110.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "gain2",
+      "label": "VCA 2 GAIN",
+      "xMm": 76.14,
+      "yMm": 110.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141213",
+      "bodyColor": "#141213",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_MIXVCA_E",
+      "label": "Maker page: 18 HP, depth, current"
+    },
+    {
+      "url": "https://serge-modular.com/docs/Mixer%20Dual%20VCA%20sheet.pdf",
+      "label": "Maker sheet: mixers, MIX output, DC and AC coupling"
+    },
+    {
+      "url": "https://serge-modular.com/img/euro/2+2MixerDualVCA.jpg",
+      "label": "Maker front picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
