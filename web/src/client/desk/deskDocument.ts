@@ -51,11 +51,14 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
   /** Takes what is stored, with the history kept for exactly that. Nothing happens if it is what is held. */
   async function follow(): Promise<void> {
     if (state.busy) return;
+    const before = state.revision;
     const { desks, damaged } = await store.desksNow();
     if (damaged.includes(id)) throw new Error('The desk cannot be read. It was left as it is.');
     const found = desks.find(({ desk }) => desk.id === id);
     if (loaded && (found?.revision ?? '') === state.revision) return;
     const kept = await histories.read(id);
+    // What was done here meanwhile is newer than what was read, and so are its steps.
+    if (state.busy || state.revision !== before) return;
     // One that is not kept has its history too: the step that left it bare can be taken back.
     history = kept?.etag === (found?.revision ?? '') ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
     loaded = true;
