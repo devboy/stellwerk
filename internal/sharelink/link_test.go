@@ -5,6 +5,8 @@ import (
 	"compress/flate"
 	"encoding/base64"
 	"errors"
+	"fmt"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -166,7 +168,7 @@ func TestAHostileOrBrokenLinkIsRefused(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	for _, code := range []string{"5." + good[2:], "17.x"} {
+	for _, code := range []string{fmt.Sprintf("%d.%s", sharelink.Format+1, good[2:]), "17.x"} {
 		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrNewer) {
 			t.Errorf("%s: %v", code[:3], err)
 		}
@@ -273,8 +275,45 @@ func TestADeskGoesIntoALinkAndComesBackWired(t *testing.T) {
 	}
 }
 
+func TestTheNameOfADeskGoesWithItsLinkAndAsksForANewerReader(t *testing.T) {
+	d := desk.Desk{Format: desk.FormatPlain, ID: "on-rack", Things: []desk.Thing{{ID: "thing-a", Rack: "version-a"}}, Cables: []desk.DeskCable{}}
+	racks := map[string]project.Project{"version-a": rack()}
+	for name, format := range map[string]string{"": "3.", "Studio": "6."} {
+		sent := d
+		if name != "" {
+			sent.Format, sent.Name = desk.Format, name
+		}
+		for _, notes := range []bool{false, true} {
+			code, _, err := sharelink.EncodeDesk(sent, racks, nil, notes)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, _, err := sharelink.DecodeDesk(code, nil)
+			if err != nil || !strings.HasPrefix(code, format) || !sharelink.IsDesk(code) || got.Desk.Name != name {
+				t.Errorf("%q with notes %v: %.10s %+v, %v", name, notes, code, got.Desk, err)
+			}
+		}
+	}
+}
+
+func TestALinkToADeskWithoutARackIsOfANewerStellwerk(t *testing.T) {
+	box := desk.Thing{ID: "thing-a", Gear: "maker/box"}
+	for says, d := range map[string]desk.Desk{
+		"a device alone":     {Format: desk.FormatPlain, ID: "d", Things: []desk.Thing{box}, Cables: []desk.DeskCable{}},
+		"a named empty desk": {Format: desk.Format, ID: "d", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}},
+	} {
+		code, _, err := sharelink.EncodeDesk(d, nil, nil, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, _, err := sharelink.DecodeDesk(code, nil); !errors.Is(err, sharelink.ErrNewer) {
+			t.Errorf("%s: %v", says, err)
+		}
+	}
+}
+
 func TestTheTagsOfADeskGoIntoItsLinkAndAskForANewerReader(t *testing.T) {
-	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{
+	d := desk.Desk{Format: 3, ID: "on-rack", Things: []desk.Thing{
 		{ID: "thing-a", Rack: "version-a"}, {ID: "thing-b", Gear: "maker/box", Place: desk.Place{X: -20}},
 	}, Cables: []desk.DeskCable{
 		{ID: "left", From: desk.DeskEnd{Thing: "thing-b", Port: "mainLeft"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: "left"}, Tags: []string{"path-mix", "path-low"}},
@@ -309,5 +348,21 @@ func TestTheTagsOfADeskGoIntoItsLinkAndAskForANewerReader(t *testing.T) {
 	}
 	if d.Cables[0].Tags[0] != "path-mix" {
 		t.Error("the desk itself was changed")
+	}
+}
+
+func TestADeskWithTheCableHolderMovedAsksForANewerReaderInItsLink(t *testing.T) {
+	d := desk.Desk{Format: 4, ID: "on-rack", Things: []desk.Thing{{ID: "thing-a", Rack: "version-a"}},
+		Cables: []desk.DeskCable{}, Holder: &desk.Holder{Right: true}}
+	code, _, err := sharelink.EncodeDesk(d, map[string]project.Project{"version-a": rack()}, nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(code, "5.") || !sharelink.IsDesk(code) {
+		t.Errorf("an older Stellwerk would call it broken instead of newer: %.10s", code)
+	}
+	got, _, err := sharelink.DecodeDesk(code, nil)
+	if err != nil || !reflect.DeepEqual(got.Desk.Holder, d.Holder) {
+		t.Errorf("%+v, %v", got.Desk.Holder, err)
 	}
 }

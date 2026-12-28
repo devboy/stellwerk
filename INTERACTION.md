@@ -20,13 +20,17 @@ There are no modes. What a click does follows from what is in the hand.
 - Focus lies over whatever is open: the signal world, the patch guide, the history, a comparison or a panel beside the rack steps aside, and leaving focus brings it back as it was, with its camera. The lists and sheets that lie over the whole rack close. Asking to see other modules, or for the signal world, leaves focus.
 - In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. While the module lies under the words beside it, they step back; Tab brings them out on ground of their own. Leaving goes back to where the camera was.
 
+## Zoom in 2D
+
+A pinch, or the wheel with ⌘ or Ctrl, zooms towards the pointer; the plain wheel and a drag move. On a touch screen two fingers pinch. In the lower right corner stand zoom out, fit and zoom in, which do what -, 0 and + do, on a phone and on what is only looked at too. One can zoom out as far as the whole rack or desk in view, which is how it opens, and in to more than twice the size of the real thing on a laptop. Each rack keeps how it was looked at until the page is left; 0 shows it whole again.
+
 ## Room for panels
 
 A panel that stays beside the rack (the list of cables, "All racks", "Space and power", the patch guide, the bar of the case and every other sheet) moves the rack into the part of the picture it leaves free, and closing it brings the rack back. A view you have turned or come close to keeps its direction and closeness; only a rack that was wholly in sight and would no longer fit is drawn further back. The lists to pick a module from, the bars at the top and the module in focus move nothing.
 
 ## The first steps
 
-A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module, told in the words of the view: in 2D the wheel moves and a pinch or a turn with Ctrl or ⌘ comes closer), then taking a cable, then adding a module, and once that was done it names the way to gear and racks, once. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
+A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module, told in the words of the view: in 2D the wheel moves and a pinch or a turn with Ctrl or ⌘ comes closer), then taking a cable, then, once in 2D, "Pinch or ⌘-scroll to zoom" for whoever has not zoomed there, then adding a module, and once that was done it names the way to gear and racks, once. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
 
 On the first visit of the public page a card stands low over the picture once the flight has landed: "Start your own rack", "Bring your ModularGrid rack" and "Just look around". The rack can be turned and clicked beside it. It stays until one is chosen or Escape, also over a reload; opening a file or a shared link ends it, too. It never comes to who has been here, came with a link or is on a phone; "Show the welcome again" is in About.
 
@@ -155,7 +159,8 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A selected module offers "On the desk" (D) and "Remove" (Delete). Only one that is owned can lie on the desk. A locked module or rack refuses both and offers to unlock.
 - What is of the studio is always wholly on the desk: where the desk shrinks or moves from under one, it goes to the nearest free place; the desk never grows for it. Where the app chooses its place, that is never before a rack or a device, seen from the seat; put there by hand, it stays.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
-- A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is not chosen or moved, it hangs at its rack; plant, lamp, cactus and headphones have no action, and a click chooses them.
+- A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So a click on a cable in the holder takes it, and only a click on its steel chooses it; plant, lamp, cactus and headphones have no action, and a click chooses them.
+- The cable holder hangs at the left of the first rack. Chosen, it offers "Other side" and "Stand on the desk"; as a stand it is moved like the rest of the studio (G) and offers "Hang on the rack". A case too low to hang it on has the stand only. It holds no cables that count: it is there to take a new one from.
 
 ## Modules in the hand
 

@@ -6,6 +6,8 @@ import {
   keepInView,
   movedInto,
   sameCamera,
+  scaleRange,
+  withinRange,
   type Bounds,
   type Camera,
   type Insets,
@@ -13,7 +15,7 @@ import {
 } from './camera';
 import { SPEAKERS } from '../generated/contracts';
 import { watchCovering } from '../views/covered';
-import { cameraFraming, coveredStage, openBelow, type Framed } from './cameraFraming';
+import { cameraFraming, coveredStage, measureStage, openBelow, type Framed } from './cameraFraming';
 import { createRoomMaker, sameMeasures } from '../views/makingRoom';
 import { CameraStore } from './cameraStore';
 import type { FlatStage } from './focusStage';
@@ -23,15 +25,18 @@ import { useCameraRequests } from './useCameraRequests';
 
 const NO_INSETS: Insets = { left: 0, right: 0, top: 0, bottom: 0 };
 
-/** The view outlives the canvas, which is taken down while the 3D view covers it. */
-let lastView: {
-  opened: string;
+type View = {
   camera: Camera;
   size: Size;
   framed: Framed | null;
   beforeFocus: Camera | null;
   focusedId: string | null;
-} | null = null;
+};
+/**
+ * How each rack or desk was last looked at, until the page is left. A view outlives the canvas, which is taken down while
+ * the 3D view covers it and while another rack is shown.
+ */
+const views = new Map<string, View>();
 
 /** The canvas that is there right now, for a view that takes over from it. */
 let shown: CameraStore | null = null;
@@ -59,10 +64,12 @@ export function useRackCamera(
    * moves it. What has changed meanwhile is framed once the cable is down.
    */
   holding: boolean,
-  request?: CameraRequest,
+  request: CameraRequest | undefined,
+  /** False while the other view is asked for: the movement to it starts from what is seen, which has to stay put. */
+  asked: boolean,
 ): RackCamera {
   // The rack is kept clear of the bars, of sheets and of the bottom line.
-  const [store] = useState(() => new CameraStore(() => coveredStage(canvas.current!)));
+  const [store] = useState(() => new CameraStore(() => measureStage(canvas.current!)));
   const subscribeSettled = useCallback((listener: () => void) => store.onSettle(listener), [store]);
   const settledScale = useSyncExternalStore(subscribeSettled, () => store.settled.scale);
   const latest = useRef(layout);
@@ -73,8 +80,8 @@ export function useRackCamera(
   const covered = useRef(NO_INSETS);
   const makeRoom = useRoomMaker(store);
   /** Where the camera was before a module was focused, and which one is. */
-  const beforeFocus = useRef(lastView?.beforeFocus ?? null),
-    focusedNow = useRef(lastView?.focusedId ?? null);
+  const beforeFocus = useRef(views.get(opened)?.beforeFocus ?? null),
+    focusedNow = useRef(views.get(opened)?.focusedId ?? null);
   const framing = cameraFraming(store, canvas, latest, animated);
   const stageNow = useRef(stageOf);
   stageNow.current = stageOf;
@@ -97,6 +104,8 @@ export function useRackCamera(
     return framed.current.camera;
   };
   const onCover = () => {
+    // What covers the other view is no matter of this one; it is looked at again on the way back.
+    if (!asked) return;
     if (holdingNow.current) return store.coverChanged();
     const was = covered.current,
       now = coveredStage(canvas.current!);
@@ -130,24 +139,36 @@ export function useRackCamera(
       if (resizedFocus) store.jumpTo(resizedFocus);
       else if (resized && framed.current && sameCamera(framed.current.camera, camera))
         store.jumpTo((framed.current = framing.shot(framed.current.instanceIds)).camera);
-      else if (before) store.jumpTo(heldBack(still, store.limits, camera, before));
-      else if (box.left !== corner.left || box.top !== corner.top) store.jumpTo(still);
+      else if (before) {
+        const held = heldBack(still, store.limits, camera, before);
+        // A window that grew may show the whole larger than this.
+        store.jumpTo(held.scale < scaleRange(store.limits).min ? withinRange(held, store.limits) : held);
+      } else if (box.left !== corner.left || box.top !== corner.top) store.jumpTo(still);
       corner = box;
       windowSize = windowNow;
       covered.current = coveredStage(element);
       store.flush();
     };
     measure();
-    const known = lastView?.opened === opened ? lastView : null;
-    if (known && known.size.width === corner.width && known.size.height === corner.height) {
-      framed.current = known.framed;
-      store.jumpTo(known.camera);
-      holdFocus();
-    } else {
-      store.jumpTo((framed.current = framing.shot([])).camera);
-      const home = holdFocus();
-      if (home) store.jumpTo(home);
+    const known = views.get(opened),
+      resized = !!known && (known.size.width !== corner.width || known.size.height !== corner.height);
+    framed.current = known?.framed ?? null;
+    if (!known) store.jumpTo((framed.current = framing.shot([])).camera);
+    else if (!resized) store.jumpTo(known.camera);
+    else if (framed.current && sameCamera(framed.current.camera, known.camera))
+      store.jumpTo((framed.current = framing.shot(framed.current.instanceIds)).camera);
+    else {
+      // The same middle and the same nearness in a canvas of another size.
+      const { x, y } = known.camera,
+        moved = {
+          ...known.camera,
+          x: x + (corner.width - known.size.width) / 2,
+          y: y + (corner.height - known.size.height) / 2,
+        };
+      store.jumpTo(withinRange(moved, store.limits));
     }
+    const home = holdFocus();
+    if (home && (!known || resized)) store.jumpTo(home);
     store.flush();
     shown = store;
     const observer = new ResizeObserver(measure);
@@ -156,14 +177,13 @@ export function useRackCamera(
       observer.disconnect();
       if (shown === store) shown = null;
       const { width, height } = store.stage.view;
-      lastView = {
-        opened,
-        camera: store.camera,
+      views.set(opened, {
+        camera: store.destination,
         size: { width, height },
         framed: framed.current,
         beforeFocus: beforeFocus.current,
         focusedId: focusedNow.current,
-      };
+      });
       store.dispose();
     };
   }, [store, opened]);
@@ -226,8 +246,9 @@ function useRoomMaker(store: CameraStore) {
 }
 
 /**
- * Whatever is drawn is inside the picture: speakers that come up where they would be cut off are taken into it, and once
- * they are gone the view is back where it was, unless it has been moved since.
+ * Speakers that come up where they would be cut off are taken into the picture, and once they are gone the view is back
+ * where it was, unless it has been moved since. Who has come closer than the rack at hand stays there: a cable in the hand
+ * brings them up, and it is being patched.
  */
 function useSpeakerFit(
   store: CameraStore,
@@ -241,7 +262,8 @@ function useSpeakerFit(
   useEffect(() => {
     if (holding) return;
     if (speakers) {
-      if (store.stage.focus || inSight(store.destination, speakers, store.limits)) return;
+      const closer = store.destination.scale > framing.home().scale * 1.01;
+      if (store.stage.focus || closer || inSight(store.destination, speakers, store.limits)) return;
       moved.current = { from: moved.current?.from ?? store.destination, to: framing.over(layout.content) };
       store.flyTo(moved.current.to, animated);
     } else if (moved.current) {

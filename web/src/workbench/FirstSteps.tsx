@@ -1,6 +1,6 @@
 import { Keys } from '../design';
 import type { View } from './api';
-import { lookWords } from './gestures';
+import { lookWords, zoomWords } from './gestures';
 import { keyNames } from './keys';
 import type { Deed, Lesson } from './lessons';
 
@@ -24,6 +24,8 @@ export function FirstSteps({ lesson, view, did, calmer, turnSoundOn }: Props) {
           <>
             Take a cable from the holder, or press <Keys names={['C']} />
           </>
+        ) : lesson === 'zoom' ? (
+          zoomWords(keyNames('mod')[0]!)
         ) : lesson === 'sound' ? (
           'Plugs can be heard'
         ) : lesson === 'module' ? (

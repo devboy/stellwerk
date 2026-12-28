@@ -13,8 +13,6 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-const maxName = 80
-
 var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
 
 // ValidID reports whether a desk, a thing, a cable or a change may be called this.
@@ -66,11 +64,17 @@ func (d Desk) Validate() error {
 	if d.Things == nil || d.Cables == nil {
 		return errors.New("a desk has things and cables, if only none")
 	}
+	if err := d.validateName(); err != nil {
+		return err
+	}
 	if err := d.validateThings(); err != nil {
 		return err
 	}
 	if err := d.validateStudio(); err != nil {
 		return err
+	}
+	if h := d.Holder; h != nil && (*h == (Holder{}) || h.Right && h.Stand != nil || h.Stand != nil && !h.Stand.valid()) {
+		return errors.New("invalid place of the cable holder")
 	}
 	if err := d.validateCables(); err != nil {
 		return err

@@ -44,6 +44,9 @@ func validPorts(d Definition) error {
 		if !validMidiType(x) {
 			return fmt.Errorf("definition %s: only a MIDI jack of 3.5 or 6.35 mm has a MIDI type, port %s", d.ID, x.ID)
 		}
+		if x.Level != "" && !slices.Contains(x.Level.Values(), x.Level) {
+			return fmt.Errorf("invalid port level %s", x.Level)
+		}
 		if x.PhysicalType != "" && !slices.Contains(x.PhysicalType.Values(), x.PhysicalType) {
 			return fmt.Errorf("invalid port physical type %s", x.PhysicalType)
 		}

@@ -130,7 +130,7 @@ func (s *Store) ReplaceAll(next []Desk) error {
 		if err != nil {
 			return err
 		}
-		if _, stays := byID[id]; !stays && len(before.Desk.Things) > 0 {
+		if _, stays := byID[id]; !stays && (!before.Gone || len(before.Desk.Things) > 0) {
 			byID[id] = Empty(id)
 		}
 	}

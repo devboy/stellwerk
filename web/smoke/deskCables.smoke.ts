@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from './app.ts';
 import { startEarlierServer, type BuiltServer } from './builtServer.ts';
-import { apart, endsAt, handIn3D, PLUG_MM, type World } from './hand.ts';
+import { apart, endsAt, handIn3D, PLUG_MM, STEPS, type World } from './hand.ts';
 import { scenario } from './scenario.ts';
 
 /** What of the app may hold a back up, for the report of a back that stayed up. */
@@ -52,7 +52,7 @@ async function rackAndDevice(server: BuiltServer, page: Page) {
   async function raise() {
     // Where it is seen now, with the cable in the hand: the view may have moved since the desk was at rest.
     const aimed = (await hand.settled(thing, port, 'the jack of the device is not in sight')).at;
-    await page.mouse.move(aimed.x, aimed.y + 24, { steps: 6 });
+    await page.mouse.move(aimed.x, aimed.y + 24, { steps: STEPS });
     let last = 'never looked at';
     return hand
       .settled(
@@ -73,7 +73,7 @@ async function rackAndDevice(server: BuiltServer, page: Page) {
   }
   /** Looks away, so that the back folds down again, and the end in it with it. */
   async function fold() {
-    await page.mouse.move(20, 300, { steps: 6 });
+    await page.mouse.move(20, 300, { steps: STEPS });
     let off = Infinity,
       seen = '';
     await hand.until(

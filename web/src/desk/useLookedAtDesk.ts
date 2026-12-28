@@ -41,12 +41,14 @@ export function useLookedAtDesk(visit: Visit | undefined): {
     });
     if (!views) return null;
     return {
+      id: table.desk.id,
       things: views,
       atHand: atHand.thing.id,
       cables: cableViews(cables, partsOf(things, racks, gear)),
       tags: table.desk.tags ?? [],
       selectedThing: null,
       studio: table.desk.studio ?? [],
+      holder: table.desk.holder,
       pointedThing: null,
       selectedCable: null,
       chosen: null,

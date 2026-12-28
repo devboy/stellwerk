@@ -23,6 +23,7 @@
 .k-tip[data-side='below'] > .k-tip__text { top: calc(100% + 7px); left: 50%; translate: -50%; }
 .k-tip[data-side='below-start'] > .k-tip__text { top: calc(100% + 11px); left: 0; width: max-content; max-width: min(420px, 80vw); white-space: normal; }
 .k-tip[data-side='above'] > .k-tip__text { bottom: calc(100% + 7px); left: 50%; translate: -50%; }
+.k-tip[data-side='above-end'] > .k-tip__text { bottom: calc(100% + 7px); right: 0; }
 .k-tip[data-side='left'] > .k-tip__text { right: calc(100% + 7px); top: 50%; translate: 0 -50%; }
 .k-tip[data-side='right'] > .k-tip__text { left: calc(100% + 7px); top: 50%; translate: 0 -50%; }
 

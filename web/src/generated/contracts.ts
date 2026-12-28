@@ -29,6 +29,7 @@ export type Port = {
   nutColor?: string;
   socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
   midiType?: 'A' | 'B' | 'switchable' | 'both';
+  level?: 'modular' | 'line';
   kept?: boolean;
 };
 export type PhysicalBinding = {
@@ -602,13 +603,19 @@ export type StudioThing = {
   place?: Place;
   off?: boolean;
 };
+export type Holder = {
+  right?: boolean;
+  stand?: Place;
+};
 export type Desk = {
   format: number;
   id: string;
+  name?: string;
   things: Thing[];
   cables: DeskCable[];
   tags?: DeskTag[];
   studio?: StudioThing[];
+  holder?: Holder;
 };
 export type DeskState = {
   desk: Desk;
@@ -658,6 +665,9 @@ export type PutTag = {
 export type DropTag = {
   tag: string;
 };
+export type RenameDesk = {
+  name: string;
+};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -670,6 +680,8 @@ export type DeskOp = {
   tag?: PutTag;
   dropTag?: DropTag;
   studio?: StudioThing;
+  holder?: Holder;
+  rename?: RenameDesk;
 };
 export type DeskChange = {
   id: string;

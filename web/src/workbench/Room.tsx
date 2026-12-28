@@ -27,6 +27,7 @@ import { TagLine } from './TagLine';
 import { useWorkbench } from './useWorkbench';
 import { visitActions, whileVisiting } from './visiting';
 import { ViewBar } from './ViewBar';
+import { ZoomControl } from './ZoomControl';
 import './workbench.css';
 import { PhoneBar } from './PhoneBar';
 import { Welcome } from '../welcome/Welcome';
@@ -67,7 +68,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     actions = offered(gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet));
   const { display } = view,
     { lookOnly } = display;
-  const steps = useFirstSteps(workbench, display.sounds);
+  const steps = useFirstSteps(workbench, display.sounds, scene.cameraRequest);
   // One help at a time: the first steps wait for the welcome to be answered.
   const welcoming = useWelcomePending();
   const guide = steps.lesson && !welcoming && !workbench.focusedId && !workbench.shown && (
@@ -165,7 +166,11 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             onUnavailable={unavailable}
           >
             {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
-            <Rack2D {...parts} reportCase={workbench.view === '2D' ? parts.reportCase : null} />
+            <Rack2D
+              {...parts}
+              asked={workbench.view === '2D'}
+              reportCase={workbench.view === '2D' ? parts.reportCase : null}
+            />
           </Rack3DLayer>
         </ErrorBoundary>
         <p id="rack-summary" className="k-unseen">
@@ -185,6 +190,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               desk={view.desk.bar}
               title={features.find(({ title }) => title)?.title}
               state={state}
+              sign={features.find(({ sign }) => sign)?.sign}
               actions={offered([...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files])}
             />
             <ViewBar workbench={workbench} />
@@ -215,6 +221,8 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           </>
         )
       )}
+      {/* Looking is all that is done with it, so it is there where nothing else is. */}
+      {workbench.view === '2D' && !workbench.focusedId && (lookOnly || !alone) && <ZoomControl actions={actions} />}
       <Welcome
         lookOnly={lookOnly}
         sheet={workbench.sheet}
