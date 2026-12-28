@@ -2,7 +2,8 @@ import { messageOf } from '../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadModules, moduleInFull, useArrivals, useListed } from '../client/library';
 import { Button } from '../design';
-import type { Definition, Project } from '../generated/contracts';
+import type { Definition } from '../generated/contracts';
+import type { RackInView } from '../workbench/api';
 import { BundleImport, type ApplyBundle } from './BundleImport';
 import { CatalogEditor } from './CatalogEditor';
 import { exportBundle } from './exportBundle';
@@ -18,7 +19,6 @@ type Page = 'grid' | 'new' | 'import';
 
 /** The module library: a grid of modules, and one page each for editing, adding and importing them. */
 export function LibraryOverlay({
-  project,
   rack,
   open,
   startOn = 'grid',
@@ -31,8 +31,7 @@ export function LibraryOverlay({
   onApplyBundle,
   onClose,
 }: {
-  project: Project;
-  /** The version whose library this is; none for the current rack. */ rack?: string;
+  rack: RackInView;
   open: boolean;
   /** The page it opens on. */ startOn?: 'grid' | 'import';
   /** A module file to look into right away. */ moduleFile: File | null;
@@ -44,6 +43,7 @@ export function LibraryOverlay({
   onAddToDesk(definitionId: string): Promise<boolean>;
   onClose(): void;
 }) {
+  const { project } = rack;
   const [page, setPage] = useState<Page>('grid');
   useEffect(() => {
     if (open) setPage(startOn);
@@ -102,7 +102,7 @@ export function LibraryOverlay({
   };
   const save = (ids?: string[], name?: string) => {
     setNotice('');
-    void exportBundle(rack, ids, name).catch((error: unknown) => setNotice(messageOf(error)));
+    void exportBundle(rack.document?.rack, ids, name).catch((error: unknown) => setNotice(messageOf(error)));
   };
   const title = definition
     ? `${definition.manufacturer} ${definition.model}`

@@ -39,6 +39,7 @@ function* states(): Generator<{ name: string; workbench: WorkbenchInside }> {
             if (part && selection.kind !== 'modules') continue;
             const workbench = new Proxy(
               {
+                rack: { project } as WorkbenchInside['rack'],
                 project,
                 hand,
                 selection,

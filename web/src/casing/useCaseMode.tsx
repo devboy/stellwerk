@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { CASE_MODE, type Action, type Feature, type Workbench } from '../workbench/api';
+import { CASE_MODE, type Action, type Feature, type RackInView, type Workbench } from '../workbench/api';
 import {
   asBuilt,
   caseWithFormat,
@@ -30,12 +30,13 @@ import { counted } from '../model/counted.ts';
 const toDeskWords = (modules: number) => (modules ? `${counted(modules, 'module')} to the desk` : '');
 
 /** The case as it is being chosen: begun when the mode opens, gone when it closes, and following what is saved meanwhile. */
-function useCaseDraft(workbench: Workbench, open: boolean, onOpenOrClose: () => void) {
-  const { project, openSheet, document } = workbench;
+function useCaseDraft(workbench: Workbench, rack: RackInView | null, open: boolean, onOpenOrClose: () => void) {
+  const { openSheet } = workbench,
+    project = rack?.project;
   const [draft, setDraft] = useState<CaseDraft | null>(null);
   useEffect(() => {
     onOpenOrClose();
-    if (!open) {
+    if (!open || !project) {
       setDraft(null);
       return;
     }
@@ -47,8 +48,11 @@ function useCaseDraft(workbench: Workbench, open: boolean, onOpenOrClose: () => 
     const fresh = draftOf(project.case),
       hp = workbench.wantedCaseHp;
     setDraft(hp ? { ...fresh, to: widened(fresh.to, hp) } : fresh);
-  }, [open, document?.rack]);
-  useEffect(() => setDraft(current => current && followSaved(current, project.case)), [project.case]);
+  }, [open, rack?.document?.rack]);
+  useEffect(
+    () => setDraft(current => (current && project ? followSaved(current, project.case) : null)),
+    [project?.case],
+  );
   return [draft, setDraft] as const;
 }
 
@@ -69,15 +73,16 @@ function useFramedShape({ view, camera }: Workbench, open: boolean, shape: strin
 
 /** Choosing the case and its size on the case itself. Nothing of it is saved before "Done". */
 export function useCaseMode(workbench: Workbench): Feature {
-  const { project, sheet, openSheet, view } = workbench,
-    open = sheet === CASE_MODE;
+  const { rack, sheet, openSheet, view } = workbench,
+    project = rack?.project,
+    open = !!rack && sheet === CASE_MODE;
   const [follower] = useState(createCaseFollower);
   /** The width before the drag that is going on. */
   const [draggedFromHp, setDraggedFromHp] = useState<number | null>(null);
-  const [draft, setDraft] = useCaseDraft(workbench, open, () => setDraggedFromHp(null));
+  const [draft, setDraft] = useCaseDraft(workbench, rack, open, () => setDraggedFromHp(null));
 
   const preview = useMemo(
-    () => (open && draft ? previewOf(project, draft, draggedFromHp) : null),
+    () => (open && project && draft ? previewOf(project, draft, draggedFromHp) : null),
     [open, draft, project, draggedFromHp],
   );
   useLayoutEffect(() => {
@@ -91,7 +96,9 @@ export function useCaseMode(workbench: Workbench): Feature {
     );
   }, [preview]);
 
-  useFramedShape(workbench, open, draggedFromHp !== null ? null : shapeOf(draft?.to ?? project.case));
+  const framed = draft?.to ?? project?.case;
+  useFramedShape(workbench, open, draggedFromHp !== null || !framed ? null : shapeOf(framed));
+  if (!rack || !project) return { actions: [] };
 
   const to = draft?.to,
     entry = to && entryOf(to),
@@ -117,7 +124,7 @@ export function useCaseMode(workbench: Workbench): Feature {
       return;
     }
     const title = [caseWords(wanted), toDeskWords(recase(project, wanted).toDesk.length)].filter(Boolean).join(' · ');
-    void workbench
+    void rack
       .change(current => recase(current, wanted).project, undefined, { title })
       .then(saved => {
         if (saved) openSheet(null);

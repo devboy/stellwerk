@@ -10,7 +10,7 @@ import { createNames } from '../../model/names';
 import { placeName, placeOf } from '../../model/place';
 import { drawOf, drawWords } from '../../model/power';
 import { indexProject } from '../../model/projectIndex';
-import type { Workbench } from '../../workbench/api';
+import type { RackInView, Workbench } from '../../workbench/api';
 import { useSavedText } from '../useSavedText';
 import type { FollowsModule, ModuleInPicture } from './followModule';
 import { definitionSheet } from '../../workbench/api';
@@ -51,16 +51,19 @@ function liesUnder(panels: StagePanels, left: number, width: number): boolean {
 /** What is known about a module, written beside it: what is plugged in where, how it is set, and notes. The rack behind it steps back. */
 export function FocusSheet({
   workbench,
+  rack,
   instance,
   definition,
   place,
 }: {
   workbench: Workbench;
+  rack: RackInView;
   instance: Instance;
   definition: Definition;
   place: Ref<FollowsModule>;
 }) {
-  const { project, change, showCables, select, part } = workbench,
+  const { showCables, select, part } = workbench,
+    { project, change } = rack,
     names = useMemo(() => createNames(project), [project]);
   const lines = useMemo(() => jackLines(project, instance, definition, names), [project, instance, definition, names]);
   const root = useRef<HTMLDivElement>(null),
@@ -144,8 +147,10 @@ export function FocusSheet({
           )}
         </header>
         <div className="focus-sheet__foot">
-          {definition.standIn && <MissingModule workbench={workbench} instance={instance} definition={definition} />}
-          <PanelChoice workbench={workbench} instance={instance} />
+          {definition.standIn && (
+            <MissingModule rack={rack} openSheet={workbench.openSheet} instance={instance} definition={definition} />
+          )}
+          <PanelChoice rack={rack} instance={instance} />
           {turnable.length > 0 && (
             <KnobList
               noted={notedPositions(instance.values, controls)}
@@ -186,9 +191,11 @@ export function FocusSheet({
   );
 }
 
-export function focusOf(workbench: Workbench): { instance: Instance; definition: Definition } | null {
-  const { instances, definitionOf } = indexProject(workbench.turning.shown ?? workbench.project),
+export function focusOf(workbench: Workbench): { rack: RackInView; instance: Instance; definition: Definition } | null {
+  const { rack } = workbench;
+  if (!rack) return null;
+  const { instances, definitionOf } = indexProject(workbench.turning.shown ?? rack.project),
     instance = instances.get(workbench.focusedId ?? ''),
     definition = instance && definitionOf(instance.id);
-  return definition ? { instance, definition } : null;
+  return definition ? { rack, instance, definition } : null;
 }

@@ -181,7 +181,15 @@ export type Wiring = {
   rackOf(instanceId: string): string | undefined;
 };
 
+/** What there is exactly while a rack is in view. */
+export type RackInView = {
+  /** The id of its document. */ id: string;
+  around: Around;
+} & Pick<Workbench, 'document' | 'project' | 'change' | 'history' | 'modulesLocked'>;
+
 export interface Workbench {
+  /** Null without a rack in view. The fields below that say the same stay until nothing reads them. */
+  rack: RackInView | null;
   /** The saved project, without anything from the hand. */
   project: Project;
   /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */

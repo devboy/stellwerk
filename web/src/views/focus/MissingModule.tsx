@@ -2,18 +2,20 @@ import { useEffect } from 'react';
 import { loadModules, moduleInFull, useArrivals, useListed } from '../../client/library';
 import { Button } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
-import type { Workbench } from '../../workbench/api';
+import type { RackInView, Workbench } from '../../workbench/api';
 import { replaceModule, standsInFor } from '../../model/replaceModule';
 import { CopyMissing } from '../../missing/CopyMissing';
 import { missingOf } from '../../missing/missingList';
 
 /** What can be done about a module that is not in the library. */
 export function MissingModule({
-  workbench: { project, change, openSheet },
+  rack: { project, change },
+  openSheet,
   instance,
   definition,
 }: {
-  workbench: Workbench;
+  rack: RackInView;
+  openSheet: Workbench['openSheet'];
   instance: Instance;
   definition: Definition;
 }) {

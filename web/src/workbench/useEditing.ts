@@ -92,9 +92,6 @@ export function useEditing(
     },
     lock: () => locked,
   };
-  /** An edit may be refused long after its click, so what is said then is that of the latest render. */
-  const latest = useRef({ refuse, refuseLocked });
-  latest.current = { refuse, refuseLocked };
   const allows = (rack: string, before: Project | undefined, after: Project | undefined) =>
     locked?.rack !== rack || !before || !after || before === after || locked.allows(before, after);
   const here = document?.rack ?? RACK_ID;
@@ -104,8 +101,7 @@ export function useEditing(
     'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
   >;
   /** An edit waits for its turn, and is not made once another project is open. */
-  const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
-    const madeIn = document?.rack ?? RACK_ID;
+  const inThisProject = (edit: (operations: Operations) => Promise<boolean>, madeIn = here) => {
     return queue(operations => {
       if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
       notify({
@@ -115,24 +111,37 @@ export function useEditing(
       return Promise.resolve(false);
     });
   };
-  const change: Workbench['change'] = (work, lead, about) => {
+  const changeIn = (madeIn: string, ...[work, lead, about]: Parameters<Workbench['change']>) => {
     if (!canChange || opens.current !== null) {
       refuse();
       return Promise.resolve(false);
     }
-    return inThisProject(({ commit }) =>
-      commit(
-        current => {
-          const next = work(current);
-          if (allows(here, current, next)) return next;
-          refuseLocked();
-          return current;
-        },
-        lead,
-        about,
-      ),
+    return inThisProject(
+      ({ commit }) =>
+        commit(
+          current => {
+            const next = work(current);
+            if (allows(madeIn, current, next)) return next;
+            refuseLocked();
+            return current;
+          },
+          lead,
+          about,
+        ),
+      madeIn,
     );
   };
+  const change: Workbench['change'] = (...asked) => changeIn(here, ...asked);
+  /** An edit may be refused long after its click, so what is said then is that of the latest render. */
+  const latest = useRef({ refuse, refuseLocked, changeIn });
+  latest.current = { refuse, refuseLocked, changeIn };
+  /** `change` for the rack in view: the same function for as long as that rack is, deciding as of the latest render. */
+  const changeRack = useMemo(
+    (): Workbench['change'] =>
+      (...asked) =>
+        latest.current.changeIn(here, ...asked),
+    [here],
+  );
   /** The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. */
   const step = (how: 'undo' | 'redo') => {
     if (!settled || !letsHistoryStep(shown) || opens.current !== null) return refuse();
@@ -178,6 +187,7 @@ export function useEditing(
     canChange,
     carryOut,
     change,
+    changeRack,
     changeDesk,
     /** A change of tags reaches the cables of the rack and those of its desk alike. */
     changeTags: (edit: (tagged: Project) => Project, title?: string) =>
