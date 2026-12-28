@@ -1,0 +1,417 @@
+{
+  "id": "after-later-audio/barback",
+  "manufacturer": "After Later Audio",
+  "model": "Barback",
+  "aliases": [
+    "Barback v2"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261123144613/https://afterlateraudio.com/products/barback",
+    "label": "Maker shop page (archived): 12V: 125mA, -12V: 100mA"
+  },
+  "description": "Two more channels for the Bartender mixer, stereo or summed mono, each with gain, pan, level fader, one of two send buses before or after the fader, mute and cue. Level and pan take control voltage.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "CH1 IN L",
+      "xMm": 7.18,
+      "yMm": 14.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "in1R",
+      "label": "CH1 IN R",
+      "xMm": 18.67,
+      "yMm": 14.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "pan1Cv",
+      "label": "CH1 PAN CV",
+      "xMm": 7.18,
+      "yMm": 23.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "level1Cv",
+      "label": "CH1 LEVEL CV",
+      "xMm": 18.67,
+      "yMm": 23.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2L",
+      "label": "CH2 IN L",
+      "xMm": 31.29,
+      "yMm": 14.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2R",
+      "label": "CH2 IN R",
+      "xMm": 42.78,
+      "yMm": 14.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "pan2Cv",
+      "label": "CH2 PAN CV",
+      "xMm": 31.29,
+      "yMm": 23.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "level2Cv",
+      "label": "CH2 LEVEL CV",
+      "xMm": 42.78,
+      "yMm": 23.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "xMm": 7.56,
+      "yMm": 34.01,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "send1",
+      "label": "SEND 1",
+      "xMm": 7.56,
+      "yMm": 48.77,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pan1",
+      "label": "PAN 1",
+      "xMm": 7.56,
+      "yMm": 63.25,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "stereo1",
+      "label": "STEREO / MONO 1",
+      "xMm": 18.58,
+      "yMm": 37.18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MONO",
+        "STEREO"
+      ],
+      "default": "STEREO",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "sendBus1",
+      "label": "SEND 1 / 2 1",
+      "xMm": 18.58,
+      "yMm": 48.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SEND2",
+        "off",
+        "SEND1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "prePost1",
+      "label": "POST / PRE 1",
+      "xMm": 18.58,
+      "yMm": 71.65,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute1",
+      "label": "MUTE 1",
+      "xMm": 18.58,
+      "yMm": 87.07,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "off",
+        "MUTE"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "cue1",
+      "label": "CUE 1",
+      "xMm": 18.58,
+      "yMm": 113.13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "CUE"
+      ],
+      "default": "OFF",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 7.65,
+      "yMm": 95.94,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 33,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#ff5a0a"
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "xMm": 31.66,
+      "yMm": 34.01,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "send2",
+      "label": "SEND 2",
+      "xMm": 31.66,
+      "yMm": 48.77,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pan2",
+      "label": "PAN 2",
+      "xMm": 31.66,
+      "yMm": 63.25,
+      "diameterMm": 6.8,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "stereo2",
+      "label": "STEREO / MONO 2",
+      "xMm": 42.68,
+      "yMm": 37.18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MONO",
+        "STEREO"
+      ],
+      "default": "STEREO",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "sendBus2",
+      "label": "SEND 1 / 2 2",
+      "xMm": 42.68,
+      "yMm": 48.95,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SEND2",
+        "off",
+        "SEND1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "prePost2",
+      "label": "POST / PRE 2",
+      "xMm": 42.68,
+      "yMm": 71.65,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute2",
+      "label": "MUTE 2",
+      "xMm": 42.68,
+      "yMm": 87.07,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "off",
+        "MUTE"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "cue2",
+      "label": "CUE 2",
+      "xMm": 42.68,
+      "yMm": 113.13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "CUE"
+      ],
+      "default": "OFF",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 31.75,
+      "yMm": 95.94,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 33,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#ff5a0a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.99
+    },
+    {
+      "x": 7.46,
+      "y": 125.65
+    },
+    {
+      "x": 43.34,
+      "y": 2.99
+    },
+    {
+      "x": 43.34,
+      "y": 125.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261123144613/https://afterlateraudio.com/products/barback",
+      "label": "Maker shop page, Internet Archive capture of 2026-11-23 (the live shop answered 429): version 2, 10 HP, current draw, features, photo. No depth stated"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/MIXER_SERIES_Real_MANUAL_02b.pdf",
+      "label": "Maker manual of the mixer series: the channel strip, control by control"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's picture and are approximate."
+}

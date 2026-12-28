@@ -244,8 +244,20 @@
 		"2135482fe4200c0c",
 		"68ba529c29086a9c"
 	],
+	"after-later-audio/barback": [
+		"cc9bbfa1bfa3729a"
+	],
 	"after-later-audio/beehive": [
 		"7f26aed48498e51d"
+	],
+	"after-later-audio/blend": [
+		"f171e20862ac4a64"
+	],
+	"after-later-audio/cast-iron": [
+		"76ba177db21917d6"
+	],
+	"after-later-audio/cloaks": [
+		"b08fb70a8a8a1b68"
 	],
 	"after-later-audio/cloverleaf": [
 		"342b9fe1019e1fa8",
@@ -4102,6 +4114,15 @@
 	],
 	"wmd/performance-mixer": [
 		"ac91260cc9796691"
+	],
+	"wmd/pm-channels-mkii": [
+		"62118afd6bd8b86c"
+	],
+	"wmd/pm-mkii-direct-outs": [
+		"70cf1755512f5766"
+	],
+	"wmd/pm-mkii-returns": [
+		"42a2691dfeea9b42"
 	],
 	"wmd/pro-output": [
 		"b210457becdb7849"

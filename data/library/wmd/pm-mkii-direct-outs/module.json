@@ -1,0 +1,203 @@
+{
+  "id": "wmd/pm-mkii-direct-outs",
+  "manufacturer": "WMD",
+  "model": "PM MKII Direct Outs",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/performance-mixer-mkii",
+    "label": "Maker manual, specifications, Direct Outs: +/-0mA (no power connection)"
+  },
+  "description": "Eight pairs of unbalanced outputs from the channels of the Performance Mixer MKII or Channels MKII, before or after the fader depending on the header its ribbon cables take.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "out1L",
+      "label": "OUT 1 L",
+      "xMm": 4.77,
+      "yMm": 22.59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out1R",
+      "label": "OUT 1 R",
+      "xMm": 15.55,
+      "yMm": 22.59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out2L",
+      "label": "OUT 2 L",
+      "xMm": 4.77,
+      "yMm": 34.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out2R",
+      "label": "OUT 2 R",
+      "xMm": 15.55,
+      "yMm": 34.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out3L",
+      "label": "OUT 3 L",
+      "xMm": 4.77,
+      "yMm": 47.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out3R",
+      "label": "OUT 3 R",
+      "xMm": 15.55,
+      "yMm": 47.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out4L",
+      "label": "OUT 4 L",
+      "xMm": 4.77,
+      "yMm": 59.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out4R",
+      "label": "OUT 4 R",
+      "xMm": 15.55,
+      "yMm": 59.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out5L",
+      "label": "OUT 5 L",
+      "xMm": 4.77,
+      "yMm": 71.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out5R",
+      "label": "OUT 5 R",
+      "xMm": 15.55,
+      "yMm": 71.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out6L",
+      "label": "OUT 6 L",
+      "xMm": 4.77,
+      "yMm": 84.09,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out6R",
+      "label": "OUT 6 R",
+      "xMm": 15.55,
+      "yMm": 84.09,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out7L",
+      "label": "OUT 7 L",
+      "xMm": 4.77,
+      "yMm": 96.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out7R",
+      "label": "OUT 7 R",
+      "xMm": 15.55,
+      "yMm": 96.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out8L",
+      "label": "OUT 8 L",
+      "xMm": 4.77,
+      "yMm": 108.72,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "out8R",
+      "label": "OUT 8 R",
+      "xMm": 15.55,
+      "yMm": 108.72,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/performance-mixer-mkii",
+      "label": "Maker manual (Performance Mixer MKII, its expanders): 4 HP, 24 mm deep, no power, eight stereo direct outputs, panel drawing"
+    }
+  ],
+  "annotationStatus": "Measured from the panel drawing in the maker's manual, cut at both ends; heights on the panel are estimated."
+}

@@ -1,0 +1,275 @@
+{
+ "variants": {
+  "wmd/pm-mkii-direct-outs": {
+   "panel": "#0c0c0d",
+   "ink": "#f6f6f4",
+   "well": "#050506",
+   "faint": "#9a9c9f",
+   "finish": "satin"
+  }
+ },
+ "maker": "",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   10,
+   1
+  ],
+  "cap": 0.3,
+  "length": 0.3,
+  "color": "$panel"
+ },
+ "sign": {
+  "at": [
+   1,
+   127
+  ],
+  "cap": 0.3,
+  "length": 0.3
+ },
+ "parts": [
+  {
+   "match": [
+    "*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    0.08,
+    17.82,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "1",
+   "at": [
+    10.16,
+    22.59
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    30.14,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "2",
+   "at": [
+    10.16,
+    34.91
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    42.38,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "3",
+   "at": [
+    10.16,
+    47.15
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    54.69,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "4",
+   "at": [
+    10.16,
+    59.46
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    67.01,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "5",
+   "at": [
+    10.16,
+    71.78
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    79.32,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "6",
+   "at": [
+    10.16,
+    84.09
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    91.64,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "7",
+   "at": [
+    10.16,
+    96.41
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    0.08,
+    103.95,
+    20.24,
+    9.54
+   ],
+   "free": true,
+   "radius": 4.8,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "8",
+   "at": [
+    10.16,
+    108.72
+   ],
+   "cap": 2.39,
+   "length": 0.92,
+   "weight": 800,
+   "color": "$panel"
+  },
+  {
+   "text": "PM MKII",
+   "at": [
+    10.16,
+    8.28
+   ],
+   "cap": 2.77,
+   "length": 13.55,
+   "weight": 800
+  },
+  {
+   "text": "OUTS",
+   "at": [
+    10.16,
+    11.74
+   ],
+   "cap": 2.77,
+   "length": 9.39,
+   "weight": 800
+  },
+  {
+   "text": "L",
+   "at": [
+    4.7,
+    15.67
+   ],
+   "cap": 2.62,
+   "length": 1.46,
+   "weight": 800
+  },
+  {
+   "text": "R",
+   "at": [
+    15.55,
+    15.67
+   ],
+   "cap": 2.62,
+   "length": 1.69,
+   "weight": 800
+  },
+  {
+   "text": "WMD",
+   "at": [
+    10.16,
+    118.73
+   ],
+   "cap": 3.08,
+   "length": 9.24,
+   "weight": 800
+  }
+ ]
+}
