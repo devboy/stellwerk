@@ -1,0 +1,221 @@
+{
+  "variants": {
+    "atov/cdvca/black": {
+      "panel": "#19191b",
+      "ink": "#c9d8e2",
+      "lamp": "#eef1f4",
+      "finish": "powder"
+    },
+    "atov/cdvca/silver": {
+      "panel": "#d3d2ce",
+      "ink": "#222224",
+      "lamp": "#8d8e90",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 3.36,
+      "y": 13.79,
+      "d": 1.8,
+      "color": "$lamp",
+      "lit": false
+    },
+    {
+      "x": 27.78,
+      "y": 13.79,
+      "d": 1.8,
+      "color": "$lamp",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "dial": [
+        15.94,
+        17.73
+      ],
+      "r": 8.6,
+      "count": 33,
+      "length": 1.6,
+      "from": -130,
+      "to": 130,
+      "color": "$ink"
+    },
+    {
+      "dial": [
+        9.6,
+        39.68
+      ],
+      "r": 7.2,
+      "count": 25,
+      "length": 1.6,
+      "from": -140,
+      "to": 140,
+      "color": "$ink"
+    },
+    {
+      "dial": [
+        15.85,
+        60.78
+      ],
+      "r": 6.9,
+      "count": 29,
+      "length": 1.6,
+      "from": -140,
+      "to": 140,
+      "color": "$ink"
+    },
+    {
+      "dial": [
+        21.9,
+        82.45
+      ],
+      "r": 7.4,
+      "count": 25,
+      "length": 1.6,
+      "from": -140,
+      "to": 140,
+      "color": "$ink"
+    },
+    {
+      "text": "FREQ",
+      "at": [
+        15.66,
+        27.58
+      ],
+      "cap": 2.4,
+      "length": 8.6,
+      "weight": 800
+    },
+    {
+      "text": "DRIVE",
+      "at": [
+        9.6,
+        47.55
+      ],
+      "cap": 2.4,
+      "length": 9.2,
+      "weight": 800
+    },
+    {
+      "text": "VCA",
+      "at": [
+        15.57,
+        68.56
+      ],
+      "cap": 2.4,
+      "length": 6.6,
+      "weight": 800
+    },
+    {
+      "text": "VCF",
+      "at": [
+        21.53,
+        89.57
+      ],
+      "cap": 2.4,
+      "length": 6.2,
+      "weight": 800
+    },
+    {
+      "text": "FREQ",
+      "at": [
+        4.94,
+        94.36
+      ],
+      "cap": 2.2,
+      "length": 7.6,
+      "weight": 800
+    },
+    {
+      "text": "DRIVE",
+      "at": [
+        15.57,
+        94.36
+      ],
+      "cap": 2.2,
+      "length": 8.8,
+      "weight": 800
+    },
+    {
+      "text": "VCF",
+      "at": [
+        25.91,
+        94.36
+      ],
+      "cap": 2.2,
+      "length": 6.0,
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        5.22,
+        108.15
+      ],
+      "cap": 2.2,
+      "length": 3.0,
+      "weight": 800
+    },
+    {
+      "text": "VCA",
+      "at": [
+        15.47,
+        108.15
+      ],
+      "cap": 2.2,
+      "length": 6.6,
+      "weight": 800
+    },
+    {
+      "text": "OUT",
+      "at": [
+        25.82,
+        108.15
+      ],
+      "cap": 2.2,
+      "length": 6.2,
+      "weight": 800
+    },
+    {
+      "box": [
+        21.62,
+        105.05,
+        8.49,
+        13.98
+      ],
+      "radius": 1.8
+    },
+    {
+      "text": "cDVCA",
+      "at": [
+        20.41,
+        2.91
+      ],
+      "cap": 3.7,
+      "length": 17.5,
+      "weight": 600
+    },
+    {
+      "text": "AtoV",
+      "at": [
+        21.07,
+        125.5
+      ],
+      "cap": 3.4,
+      "length": 14,
+      "weight": 500,
+      "slant": 12
+    }
+  ]
+}

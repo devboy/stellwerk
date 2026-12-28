@@ -1,0 +1,183 @@
+{
+  "id": "bela/trails-outputs",
+  "manufacturer": "Bela",
+  "model": "Trails Outputs",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "The 3U, 4 HP output panel of Trails: X, Y and gate for each of the four channels and the STATE switch, on a ribbon cable to the main module. It takes its power from there.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://learn.bela.io/trails-manual/",
+    "label": "Maker's manual: supplied through the ribbon cable from Trails, whose figures count it"
+  },
+  "sources": [
+    {
+      "url": "https://bela.io/products/trails/",
+      "label": "Maker's page: pictures of both output panels from which places are measured"
+    },
+    {
+      "url": "https://learn.bela.io/trails-manual/",
+      "label": "Maker's manual: outputs, STATE switch, 3U 4 HP or 1U 22 HP Intellijel panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture.",
+  "screws": [
+    {
+      "x": 6.74,
+      "y": 2.92
+    },
+    {
+      "x": 7.39,
+      "y": 125.58
+    }
+  ],
+  "ports": [
+    {
+      "id": "x1",
+      "label": "Channel 1 X",
+      "xMm": 4.8,
+      "yMm": 14.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "y1",
+      "label": "Channel 1 Y",
+      "xMm": 15.52,
+      "yMm": 14.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "gate1",
+      "label": "Channel 1 gate",
+      "xMm": 10.16,
+      "yMm": 25.74,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "x2",
+      "label": "Channel 2 X",
+      "xMm": 4.8,
+      "yMm": 36.61,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "y2",
+      "label": "Channel 2 Y",
+      "xMm": 15.52,
+      "yMm": 36.61,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "gate2",
+      "label": "Channel 2 gate",
+      "xMm": 10.16,
+      "yMm": 47.84,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "x3",
+      "label": "Channel 3 X",
+      "xMm": 4.8,
+      "yMm": 58.72,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "y3",
+      "label": "Channel 3 Y",
+      "xMm": 15.52,
+      "yMm": 58.72,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "gate3",
+      "label": "Channel 3 gate",
+      "xMm": 10.16,
+      "yMm": 69.95,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "x4",
+      "label": "Channel 4 X",
+      "xMm": 4.8,
+      "yMm": 80.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "y4",
+      "label": "Channel 4 Y",
+      "xMm": 15.52,
+      "yMm": 80.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "gate4",
+      "label": "Channel 4 gate or TRS MIDI out",
+      "xMm": 10.16,
+      "yMm": 92.68,
+      "direction": "out",
+      "signal": "gate / MIDI",
+      "diameterMm": 8.2,
+      "nutColor": "#1d1e21"
+    }
+  ],
+  "controls": [
+    {
+      "id": "state",
+      "label": "STATE (0 fader, 1 meter, 2 adapt, 3 input)",
+      "xMm": 11.55,
+      "yMm": 108.6,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 3,
+      "diameterMm": 12,
+      "color": "#1b1c1f",
+      "bodyColor": "#1b1c1f",
+      "startDeg": 135,
+      "endDeg": 225
+    }
+  ]
+}

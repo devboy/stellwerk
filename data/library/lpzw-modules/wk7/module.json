@@ -1,0 +1,120 @@
+{
+  "id": "lpzw-modules/wk7",
+  "manufacturer": "LPZW.Modules",
+  "model": "WK7",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Two linear VCAs in 2 HP with normals between them: input 1 feeds input 2, output 1 mixes into output 2, the CV of the first reaches the second inverted, and a lit attenuator knob serves the first.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://leipzigwest.org/wp-content/uploads/2025/06/WK7-Manual.pdf",
+    "label": "Maker's manual: 12V 60mA, -12V 20mA"
+  },
+  "sources": [
+    {
+      "url": "https://leipzigwest.org/?page_id=411",
+      "label": "Maker's page: 2 HP dual linear VCA"
+    },
+    {
+      "url": "https://leipzigwest.org/wp-content/uploads/2025/06/WK7-Manual.pdf",
+      "label": "Maker's manual: jacks, knob, normals, depth, power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/lpzw.modules-wk7",
+      "label": "Dealer: front picture from which places are measured"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the dealer picture.",
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.02
+    },
+    {
+      "x": 7.52,
+      "y": 125.15
+    }
+  ],
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV A (VCA 1)",
+      "xMm": 5.04,
+      "yMm": 35.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV B (VCA 2)",
+      "xMm": 5.04,
+      "yMm": 49.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "VCA 1 input",
+      "xMm": 5.0,
+      "yMm": 69.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "VCA 2 input",
+      "xMm": 5.0,
+      "yMm": 83.42,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "VCA 1 output",
+      "xMm": 5.0,
+      "yMm": 97.76,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "VCA 2 output",
+      "xMm": 5.0,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv1Level",
+      "label": "CV A attenuator",
+      "xMm": 5.04,
+      "yMm": 15.25,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 6.4,
+      "color": "#e8e4ee",
+      "bodyColor": "#b9b7c0",
+      "capFinish": "clear",
+      "grip": "knurled",
+      "mark": "none"
+    }
+  ]
+}
