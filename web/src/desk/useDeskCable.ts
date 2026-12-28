@@ -5,7 +5,7 @@ import { unpluggable } from '../model/cableWords.ts';
 import { taggedTogether } from '../model/desk/cableTags.ts';
 import { plugStep } from '../model/desk/plugging.ts';
 import { tagsOfCable } from '../model/tags.ts';
-import { endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
+import { endName, portAt, sameEnd, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {
@@ -132,7 +132,7 @@ export function useDeskCable({
     plugged,
     color,
     /** The cable of the desk that is out, for as long as it is as it was. */
-    moving: away?.moving && cables.includes(away.moving) ? away.moving : null,
+    moving: away?.moving && savedAsIs(cables, away.moving) ? away.moving : null,
     /** Set while a click on a jack of the rack at hand is not the rack's own business. */
     takesRackJack: !!away,
     connect,

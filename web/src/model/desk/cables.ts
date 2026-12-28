@@ -32,6 +32,13 @@ export const SPEAKER_JACKS: readonly Port[] = SPEAKER_PORTS.map((id, index) => (
 export const sameEnd = (a: DeskEnd, b: DeskEnd) =>
   a.thing === b.thing && a.instance === b.instance && a.port === b.port;
 
+/**
+ * Whether this cable is saved just as it was: the same one by its id, in the same jacks. One in the hand is out of the
+ * desk for as long as that holds, whichever copy of it the hand was given.
+ */
+export const savedAsIs = (saved: readonly DeskCable[], { id, from, to }: DeskCable) =>
+  saved.some(cable => cable.id === id && sameEnd(cable.from, from) && sameEnd(cable.to, to));
+
 /** The jack at an end, null where it is gone, and undefined while what would have it is not read. */
 export function portAt(
   { things, project, gear }: DeskParts,
