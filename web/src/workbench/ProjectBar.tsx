@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
+import { Icon, KindIcon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
 import { useRackName } from '../client/rackNames';
 import type { Project } from '../generated/contracts';
 import type { Action, Feature, Workbench } from './api';
@@ -128,6 +128,7 @@ function RackMenu({
   return (
     <h1 data-testid="rack-menu">
       <MenuButton label="Rack" name={spoken} align="start" tip={cut ? text : undefined} entries={entries}>
+        <KindIcon kind="rack" size={18} />
         {mark && <span className="rack-mark">{mark}</span>}
         {locked && <Icon name="lock" size={18} />}
         <span ref={words} className="rack-name">

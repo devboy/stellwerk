@@ -45,7 +45,7 @@ export function RackPicker({
           />
         )}
         {found.map(({ id, name, detail }) => (
-          <ListRow key={id} icon="rack" title={name} detail={detail} onClick={() => onRack(id)} />
+          <ListRow key={id} kind="rack" title={name} detail={detail} onClick={() => onRack(id)} />
         ))}
         {!found.length && <p>No rack is called “{sought}”.</p>}
       </div>

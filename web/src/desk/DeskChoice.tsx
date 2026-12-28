@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
-import { IconButton, Sheet, TextField } from '../design';
+import { IconButton, KindIcon, Sheet, TextField } from '../design';
 import type { Gear } from '../generated/contracts.ts';
 import { gearFace } from '../hardware/gearFace.ts';
 import { rackWays, type RackOffer, type RackWay } from '../model/desk/choice.ts';
@@ -112,7 +112,9 @@ export function DeskChoice({
         {/* While searching, Enter takes the first thing found. */}
         {!sought && (
           <section aria-label="A rack">
-            <h3 className="k-heading">A rack</h3>
+            <h3 className="k-heading">
+              <KindIcon kind="rack" />A rack
+            </h3>
             <div>
               {rackWays(racks.length)
                 .filter(way => take[way])
@@ -125,9 +127,13 @@ export function DeskChoice({
             </div>
           </section>
         )}
-        {groups.map(([heading, devices]) => (
+        {groups.map(([heading, devices], at) => (
           <section key={heading} aria-label={heading}>
-            <h3 className="k-heading">{heading}</h3>
+            <h3 className="k-heading">
+              {/* The first of them says for all that follow what they hold. */}
+              {at === 0 && <KindIcon kind="device" />}
+              {heading}
+            </h3>
             <div>
               {devices.map(device =>
                 offer(

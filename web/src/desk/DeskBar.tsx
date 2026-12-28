@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { Count, IconButton, MenuButton, useIsCut, type MenuEntry } from '../design';
+import { Count, IconButton, KindIcon, MenuButton, useIsCut, type Kind, type MenuEntry } from '../design';
 import { counted } from '../model/counted.ts';
 import { useMedia } from '../workbench/useMedia';
 import { ADD_TO_DESK } from './words.ts';
@@ -34,18 +34,20 @@ function ThingList({ label, name, list, align = 'start', children }: ListProps) 
 }
 
 /** Things of one sort that are too many to name: the word for them and how many there are. */
-function CountedList({ word, one, list }: { word: string; one: string; list: MenuEntry[] }) {
+function CountedList({ word, one, kind, list }: { word: string; one: string; kind: Kind; list: MenuEntry[] }) {
   return (
     <ThingList label={word} name={`${word}, ${counted(list.length, one)}`} list={list}>
+      <KindIcon kind={kind} size={18} />
       <span>{word}</span>
       <Count>{list.length}</Count>
     </ThingList>
   );
 }
 
-function Name({ thing: { name, go } }: { thing: BarThing }) {
+function Name({ thing: { name, go }, kind }: { thing: BarThing; kind: Kind }) {
   return (
     <button type="button" className="k-menu-trigger desk-bar__name" onClick={go}>
+      <KindIcon kind={kind} size={18} />
       <span className="rack-name">{name}</span>
     </button>
   );
@@ -58,6 +60,7 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
 export function DeskName({ name, mark, gear }: { name: string; mark?: string; gear: readonly BarThing[] }) {
   const words = (
     <>
+      <KindIcon kind="desk" size={18} />
       {mark && <span className="rack-mark">{mark}</span>}
       <span className="rack-name">{name}</span>
     </>
@@ -93,6 +96,7 @@ export function DeskTitle({ name, mark, entries }: { name: string; mark?: string
         tip={cut ? name : undefined}
         entries={entries}
       >
+        <KindIcon kind="desk" />
         {mark && <span className="rack-mark">{mark}</span>}
         <span ref={words} className="rack-name">
           {name}
@@ -117,9 +121,9 @@ export function DeskBar({
   const plus = <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />;
   const devices =
     gear.length === 1 ? (
-      <Name thing={gear[0]!} />
+      <Name thing={gear[0]!} kind="device" />
     ) : (
-      <CountedList word="Gear" one="device" list={entries(gear, 'Gear')} />
+      <CountedList word="Gear" one="device" kind="device" list={entries(gear, 'Gear')} />
     );
   // Without a rack the desk's name stands for all of it, and opens the list of devices; a title has said it already.
   if (!racks.length)
@@ -149,13 +153,13 @@ export function DeskBar({
               {atHand}
             </span>
           ) : (
-            <Name key={rack.id} thing={rack} />
+            <Name key={rack.id} thing={rack} kind="rack" />
           ),
         )
       ) : (
         <>
           {beside && titled ? <span className="desk-bar__at-hand">{atHand}</span> : atHand}
-          {!narrow && <CountedList word="Racks" one="rack" list={entries(racks, 'Racks on the desk')} />}
+          {!narrow && <CountedList word="Racks" one="rack" kind="rack" list={entries(racks, 'Racks on the desk')} />}
         </>
       )}
       {narrow

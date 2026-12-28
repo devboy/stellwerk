@@ -12,6 +12,8 @@ import {
 import { Icon, type IconName } from './icons';
 import { IconButton, Tip } from './controls';
 import { Keys } from './keys';
+import type { Kind } from './kindDrawings';
+import { KindIcon } from './kinds';
 import './lists.css';
 import { useStretch } from './useStretch';
 
@@ -21,14 +23,21 @@ export type RowContent = {
   detail?: string;
   /** At the right end: a width, a count. */ fact?: ReactNode;
   icon?: IconName;
+  /** A desk, a rack or a device, drawn in place of an icon. */ kind?: Kind;
   picture?: ReactNode;
   keys?: readonly string[];
 };
 
-function Row({ title, note, detail, fact, icon, picture, keys, forms }: RowContent & Pick<Result, 'forms'>) {
+function Row({ title, note, detail, fact, icon, kind, picture, keys, forms }: RowContent & Pick<Result, 'forms'>) {
   return (
     <>
-      {picture ? <span className="k-row__picture">{picture}</span> : icon && <Icon name={icon} />}
+      {picture ? (
+        <span className="k-row__picture">{picture}</span>
+      ) : kind ? (
+        <KindIcon kind={kind} />
+      ) : (
+        icon && <Icon name={icon} />
+      )}
       <span className="k-row__text">
         <span>
           {title}

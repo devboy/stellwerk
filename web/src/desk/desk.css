@@ -2,6 +2,7 @@
 .desk-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-3); }
 .desk-choice section { display: grid; gap: var(--gap-2); }
 .desk-choice__over { justify-self: start; }
+.desk-choice .k-heading { display: flex; align-items: center; gap: var(--gap-2); }
 .desk-choice section > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-2); align-items: end; }
 .desk-racks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-1); }
 .desk-racks .k-row__text > * { white-space: normal; }

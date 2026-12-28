@@ -67,10 +67,24 @@ export function NewRackSheet({
     // A desk has no name of its own to give.
     name = inCase ? (typed ?? propose(caseName(inCase))) : '',
     ready = !inCase || !!name.trim();
+  // A rack that comes to a desk is a rack, so only a new desk has two kinds of card to tell apart.
   const cards = [
-    ...offers.map((offer, index) => ({ ...offer, picture: pictures && pictures[index] })),
-    // A rack that comes to a desk is a rack.
-    ...(forDesk ? [] : [{ value: BARE, label: 'Without a rack', detail: 'Only devices', picture: <DeviceFaces /> }]),
+    ...offers.map((offer, index) => ({
+      ...offer,
+      picture: pictures && pictures[index],
+      kind: forDesk ? undefined : ('rack' as const),
+    })),
+    ...(forDesk
+      ? []
+      : [
+          {
+            value: BARE,
+            label: 'Without a rack',
+            detail: 'Only devices',
+            picture: <DeviceFaces />,
+            kind: 'device' as const,
+          },
+        ]),
   ];
   const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
     setSizes(all => ({ ...all, [chosen]: { ...all[chosen]!, ...part } }));
@@ -113,7 +127,7 @@ export function NewRackSheet({
           <ListRow
             title="From ModularGrid…"
             detail="A whole rack, from the CSV of its data sheet."
-            icon="rack"
+            kind="rack"
             onClick={onImport}
           />
         </div>
