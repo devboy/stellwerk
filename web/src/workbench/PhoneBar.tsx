@@ -74,7 +74,13 @@ export function PhoneBar({
           onChange={setView}
         />
       </header>
-      {listed && <PhoneList offer={offer} onExample={name => examples?.open(name)} onClose={() => setListed(false)} />}
+      {listed && (
+        <PhoneList
+          offer={{ ...offer, name: said, mark }}
+          onExample={name => examples?.open(name)}
+          onClose={() => setListed(false)}
+        />
+      )}
     </>
   );
 }
