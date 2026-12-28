@@ -148,7 +148,7 @@ scenario(
       await page.getByText('Click a pin').waitFor();
       await pin('CLOCK 16').click({ force: true });
       await page.getByText('Click the other pin').waitFor();
-      await pin(other).click({ force: true });
+      await app.press(pin(other));
       await menu.waitFor();
       await page.keyboard.press('Escape');
       await menu.waitFor({ state: 'hidden' });
