@@ -47,7 +47,7 @@ import type { HolderWay } from './DeskMenu.tsx';
 import { STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { openDeskMenu } from './openDeskMenu.tsx';
 import { deskDoings } from './doings.ts';
-import { inSteps, obstaclesOf, outlinesOf, type Standing } from '../model/desk/layout.ts';
+import { absent, inSteps, obstaclesOf, outlinesOf, type Standing } from '../model/desk/layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -103,10 +103,13 @@ export function useDesk(options: Options) {
   const { chosen, choose, chooseComing } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
   const own = useOwnRacks(sheet === DESK_CHOICE || !!kept?.things.some(thing => thing.rack && thing.rack !== rack)),
-    desk = useMemo(() => kept && deskInSight(kept, own.deleted, rack), [kept, own.deleted, rack]);
+    desk = useMemo(() => kept && deskInSight(kept, own.deleted, rack), [kept, own.deleted, rack]),
+    away = useMemo(() => (kept ? absent(kept.things, rack, own.deleted) : []), [kept, own.deleted, rack]);
   const state = useDeskState(
     desk,
     own.racks,
+    away,
+    own.gone,
     store.otherRacks,
     rack,
     project,
@@ -114,7 +117,7 @@ export function useDesk(options: Options) {
     choosing,
     sheet === DESK_CHOICE,
   );
-  const { things, standing, parts, gear, atHand } = state;
+  const { things, standing, parts, gear, atHand, kept: keptPlaces } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]),
     tags = useMemo(() => desk?.tags ?? [], [desk?.tags]);
   const studio = useMemo(
@@ -161,8 +164,8 @@ export function useDesk(options: Options) {
             },
           ]
         : [];
-  const changes = deskChanges({ change, standing, makeWay, cables, say });
-  const thingHand = useThingHand(handled, makeWay, change, say);
+  const changes = deskChanges({ change, standing, keptPlaces, makeWay, cables, say });
+  const thingHand = useThingHand(handled, keptPlaces, makeWay, change, say);
   useEffect(() => thingHand.putBack(), [rack]);
   const cable = useDeskCable({
     hand,
@@ -601,7 +604,14 @@ export function useDesk(options: Options) {
       /** A rack that is asked for now is to stand on this desk. */
       askForRack(wanted = true) {
         asked.current = wanted
-          ? { desk, rack, standing, studio, known: new Set([...(rack === null ? [] : [rack]), ...state.ownRacks]) }
+          ? {
+              desk,
+              rack,
+              standing,
+              keptPlaces,
+              studio,
+              known: new Set([...(rack === null ? [] : [rack]), ...state.ownRacks]),
+            }
           : null;
       },
       putGear,
@@ -627,7 +637,7 @@ export function useDesk(options: Options) {
        */
       roomForRack(byItself: () => void): boolean {
         const size = standing.find(item => item.thing.rack === rack)?.size;
-        if (!size || nextPlace(size, true, obstaclesOf(standing))) return true;
+        if (!size || nextPlace(size, true, obstaclesOf([...standing, ...keptPlaces]))) return true;
         notify({
           text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
           action: { label: 'Open it by itself', run: byItself },
