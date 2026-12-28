@@ -68,13 +68,14 @@ function checks() {
 const found = checks(),
   plan = jobs(found.checks),
   joined = tried();
-if (joined) Object.assign(plan, { run: plan.run.filter(job => job === 'page'), targets: '', tests: '' });
+if (joined) Object.assign(plan, { run: plan.run.filter(job => job === 'page'), targets: '', tests: '', faces: false });
 
 const outputs = [
   `run=${JSON.stringify(plan.run)}`,
   `targets=${plan.targets}`,
   `tests=${plan.tests}`,
   `tried=${joined}`,
+  `faces=${plan.faces}`,
 ];
 const said = [
   `${found.why}.`,

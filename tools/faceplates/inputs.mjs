@@ -1,6 +1,8 @@
-// The files that decide what a drawn face looks like, besides the face's own facts and description. A file the
-// drawing takes in and this list leaves out would keep old pictures: inputs.test.mjs holds it against the imports.
-import { readdir } from 'node:fs/promises';
+// The files that decide what a drawn face looks like. A file the drawing takes in and this list leaves out would keep
+// old pictures: inputs.test.mjs holds it against the imports. Run as a program, it prints one hash of them and of the
+// facts and descriptions of all faces, under which CI keeps the drawn ones.
+import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const own = fileURLToPath(new URL('.', import.meta.url));
@@ -35,4 +37,23 @@ export async function codeFiles() {
     .filter(name => name.endsWith('.mjs') && !name.endsWith('.test.mjs') && !ASIDE.includes(name))
     .map(name => `tools/faceplates/${name.replaceAll('\\', '/')}`);
   return [...tool.sort(), ...APP];
+}
+
+/** The facts of the modules and the gear, and what is written down about how they look. */
+async function faceFiles() {
+  const found = await Promise.all(
+    ['data/library', 'data/gear', 'tools/faceplates'].map(async folder =>
+      (await readdir(new URL(`../../${folder}/`, import.meta.url), { recursive: true }))
+        .filter(name => name.endsWith('.json'))
+        .map(name => `${folder}/${name.replaceAll('\\', '/')}`),
+    ),
+  );
+  return found.flat().sort();
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const hash = createHash('sha256');
+  for (const file of [...(await codeFiles()), ...(await faceFiles())])
+    hash.update(file).update(await readFile(new URL(`../../${file}`, import.meta.url)));
+  console.log(hash.digest('hex'));
 }

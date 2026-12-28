@@ -1,4 +1,4 @@
-.PHONY: pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
+.PHONY: faces warm pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -87,6 +87,16 @@ site: web/node_modules public-wall
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
 	node tools/faceplates/build.mjs build/site/faces --gear data/gear data/library
 	go run ./cmd/site -project "$(PROJECT)"
+
+# Only the faces, into the cache that `build` and `site` take them from.
+faces: web/node_modules
+	node tools/faceplates/build.mjs build/drawn --gear data/gear data/library
+
+# Compiles and draws what CI's jobs would, so that what it keeps on `main` saves them the work.
+warm: web/node_modules
+	go vet ./cmd/... ./data ./internal/...
+	go test -race -run '^$$' ./cmd/... ./data ./internal/...
+	$(MAKE) build site
 
 # The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
 still: web/node_modules

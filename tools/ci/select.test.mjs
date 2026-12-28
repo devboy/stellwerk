@@ -15,7 +15,13 @@ test('documentation alone runs no job', () => {
 
 test('a tool runs its own tests and nothing of the app', () => {
   const found = jobs(select(['tools/content/rules.mjs']));
-  assert.deepEqual(found, { run: ['format', 'unit'], targets: 'check-format check-node', tests: 'tools/content' });
+  const own = { targets: 'check-format check-node', tests: 'tools/content', faces: false };
+  assert.deepEqual(found, { run: ['format', 'unit'], ...own });
+});
+
+test('faces are drawn ahead only where a job builds the app', () => {
+  assert.equal(jobs(select(['web/bridge/listener.ts'])).faces, true);
+  assert.equal(jobs(select(['web/src/model/cableCount.test.ts'])).faces, false);
 });
 
 test('the agent panel runs no job of a build that has no agent', () => {

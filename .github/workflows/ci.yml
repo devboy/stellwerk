@@ -26,7 +26,8 @@ concurrency:
 jobs:
   select:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Long enough to draw every face.
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -47,6 +48,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SINCE: ${{ inputs.since }}
         run: node tools/ci/plan.mjs
+      # Where the sources or data of the faces are new, they are drawn here once, not by every job that shows them.
+      - id: faces
+        if: steps.plan.outputs.faces == 'true'
+        uses: ./.github/actions/drawn-faces
+        with:
+          lookup-only: true
+      - if: steps.plan.outputs.faces == 'true' && steps.faces.outputs.hit != 'true'
+        uses: ./.github/actions/toolchain
+      - if: steps.plan.outputs.faces == 'true' && steps.faces.outputs.hit != 'true'
+        uses: ./.github/actions/make-with-faces
+        with:
+          target: faces
 
   # For every change: what must not get into a public repository, and that the choice of jobs still fits the code.
   content:
@@ -91,9 +104,7 @@ jobs:
           persist-credentials: false
           # A test lists the forms the modules had in the history.
           fetch-depth: 0
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: stable
+      - uses: ./.github/actions/go
       - run: make check-go
 
   server:
@@ -226,6 +237,20 @@ jobs:
           path: build/site
           include-hidden-files: true
           retention-days: 2
+
+  # Other branches can only read what main has kept, and after a join no other job on main sets anything up.
+  warm:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: ./.github/actions/make-with-faces
+        with:
+          target: warm
 
   # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
