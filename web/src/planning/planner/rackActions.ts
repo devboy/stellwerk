@@ -212,7 +212,8 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         if (inView && !stays && !(await openRack(besideDeleted(workspace, id).id))) return false;
         const devices = desk?.things.filter(thing => thing.gear).length ?? 0;
         await store.change(current => deleteVersions(current, ids));
-        const step = await latest.current.deletedRacks(ids);
+        const moved = inView ? { from: openId, ...(!stays && { to: besideDeleted(workspace, id).id }) } : undefined;
+        const step = await latest.current.deletedRacks(ids, moved);
         const left = stays ? `. Its desk stays, with ${counted(devices, 'device')}` : '';
         say(`Deleted ${version(id).name}${left}`, undoing(step));
       }),

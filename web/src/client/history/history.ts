@@ -213,8 +213,13 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
         after = held.revision();
       marks[index] = way === 'undo' ? { id, from: after, to: before } : { id, from: before, to: after };
     }
-    const { title } = step;
-    const did = { parts: marks, ...(title !== undefined && { title }), ...(deleted ? { deleted } : { on: sight.on }) };
+    const { title, moved } = step;
+    const did = {
+      parts: marks,
+      ...(title !== undefined && { title }),
+      ...(moved && { moved }),
+      ...(deleted ? { deleted } : { on: sight.on }),
+    };
     await kept.keep(taken(steps, way, step, did, Date.now()));
     deletedHere = null;
     return { done: true };
