@@ -36,14 +36,42 @@ const STACKING = { layers: 5, step: 3.6 };
 /** Closer than this, a patch cable is too stiff to sag and simply arches from jack to jack. */
 const ARCH_SPAN = 75;
 
-function archBetween(start: CableAnchor, end: CableAnchor, span: number, rise: number) {
+/** `bow` moves the middle of the arch aside, where it would otherwise lie along itself. */
+function archBetween(start: CableAnchor, end: CableAnchor, span: number, rise: number, bow?: THREE.Vector3) {
   const reach = 10 + span * 0.62 + rise * 0.6;
-  return new THREE.CubicBezierCurve3(
-    start.position,
-    start.position.clone().addScaledVector(start.normal, reach),
-    end.position.clone().addScaledVector(end.normal, reach),
-    end.position,
-  ).getSpacedPoints(POINTS - 1);
+  const control = ({ position, normal }: CableAnchor) => {
+    const point = position.clone().addScaledVector(normal, reach);
+    return bow ? point.add(bow) : point;
+  };
+  return new THREE.CubicBezierCurve3(start.position, control(start), control(end), end.position).getSpacedPoints(
+    POINTS - 1,
+  );
+}
+
+/** How far apart, seen along the jack, two plugs are before the arch between them has room enough by itself. */
+const ROOM_MM = 28;
+
+/**
+ * A plug held right before or behind the other leaves their arch no room. It then bows downwards, always to that side,
+ * the less the further the plugs are apart and the nearer the held one is to being as deep in as the other.
+ */
+function bowOf(start: CableAnchor, end: CableAnchor) {
+  const apart = end.position.clone().sub(start.position),
+    deep = Math.abs(apart.dot(start.normal)),
+    aside = apart.addScaledVector(start.normal, -apart.dot(start.normal)).length();
+  const amount = ROOM_MM * Math.max(0, 1 - aside / ROOM_MM) * THREE.MathUtils.smoothstep(deep, 0, 20);
+  return new THREE.Vector3(0, -amount, 0).addScaledVector(start.normal, amount * start.normal.y);
+}
+
+/**
+ * The shape a cable in the hand is drawn towards while its plugs are near: the arch it will stand in once both are in,
+ * so that seating it changes little, and it has one side only, however the hand moves. Further apart it hangs freely.
+ * Returns how much of the arch is in it, and the arch.
+ */
+export function heldArch(start: CableAnchor, end: CableAnchor): { part: number; arch: THREE.Vector3[] } | null {
+  const span = start.position.distanceTo(end.position),
+    part = 1 - THREE.MathUtils.smoothstep(span, ARCH_SPAN * 0.8, ARCH_SPAN * 1.5);
+  return part > 0 ? { part, arch: archBetween(start, end, span, CABLE_CLEARANCE * 3, bowOf(start, end)) } : null;
 }
 
 /** Where a cable may begin to bend, and the straight way there. */
