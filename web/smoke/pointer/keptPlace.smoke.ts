@@ -10,12 +10,7 @@ const middle = ({ x, y, width, height }: Box) => ({ x: x + width / 2, y: y + hei
 const overlap = (a: Box, b: Box) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-/** What the rows of the one rack take of the picture. */
-async function rackBox(page: Page): Promise<Box> {
-  const rows = page.locator('[data-testid=rack2d] [data-testid^="rack-row-"]');
-  // The view may still be making room for what has come.
-  await studio(page).restingPlace(rows.first());
-  const boxes = await Promise.all((await rows.all()).map(async row => (await row.boundingBox())!));
+function around(boxes: Box[]): Box {
   const x = Math.min(...boxes.map(box => box.x)),
     y = Math.min(...boxes.map(box => box.y));
   return {
@@ -24,6 +19,14 @@ async function rackBox(page: Page): Promise<Box> {
     width: Math.max(...boxes.map(box => box.x + box.width)) - x,
     height: Math.max(...boxes.map(box => box.y + box.height)) - y,
   };
+}
+
+/** What the rows of the one rack take of the picture. */
+async function rackBox(page: Page): Promise<Box> {
+  const rows = page.locator('[data-testid=rack2d] [data-testid^="rack-row-"]');
+  // The view may still be making room for what has come.
+  await studio(page).restingPlace(rows.first());
+  return around(await Promise.all((await rows.all()).map(async row => (await row.boundingBox())!)));
 }
 
 scenario('pointer: a deleted rack keeps its place on the desk', startServer, async (server, newProfile) => {
@@ -52,11 +55,17 @@ scenario('pointer: a deleted rack keeps its place on the desk', startServer, asy
     await sheet.getByText('1 deleted, can be brought back').waitFor({ state: 'detached' });
     await page.keyboard.press('Escape');
   };
+  /** All boxes are taken in one frame, so that a view still moving cannot make two things meet that never do. */
   const overlapping = async () => {
-    const rack = await rackBox(page);
-    let count = 0;
-    for (const device of await gear.all()) if (overlap(rack, await boxOf(device))) count += 1;
-    return count;
+    await rackBox(page);
+    for (const device of await gear.all()) await app.restingPlace(device);
+    const { rows, devices } = await page.getByTestId('rack2d').evaluate(flat => {
+      const boxes = (selector: string) =>
+        [...flat.querySelectorAll(selector)].map(element => element.getBoundingClientRect().toJSON() as Box);
+      return { rows: boxes('[data-testid^="rack-row-"]'), devices: boxes('[data-thing-kind="gear"]') };
+    });
+    const rack = around(rows);
+    return devices.filter(device => overlap(rack, device)).length;
   };
 
   await page.goto(server.url);
