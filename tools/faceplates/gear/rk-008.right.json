@@ -1,9 +1,9 @@
 {
   "variants": {
     "retrokits/rk-008.right": {
-      "panel": "#1b1b1d",
+      "panel": "#5b3124",
       "ink": "#c9c9c4",
-      "finish": "powder"
+      "finish": "satin"
     }
   },
   "title": false,

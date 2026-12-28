@@ -2,7 +2,7 @@
   "id": "retrokits/rk-008",
   "manufacturer": "Retrokits",
   "model": "RK-008",
-  "description": "Pocket real time MIDI recorder with eight tracks, 80s Tech case",
+  "description": "Pocket real time MIDI recorder with eight tracks, 70s Wood case",
   "kind": ["recorder", "sequencer"],
   "size": {
     "widthMm": 80,
@@ -15,7 +15,7 @@
     "heightMm": 28,
     "edgeMm": 2,
     "feetMm": 1,
-    "color": "#1b1b1d",
+    "color": "#5b3124",
     "frontHeightMm": 18
   },
   "top": {
@@ -543,6 +543,11 @@
     "controls": []
   },
   "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
     "finish": "black",
     "ports": [],
     "controls": []
