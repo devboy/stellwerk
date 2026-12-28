@@ -23,7 +23,9 @@ function fetchInto() {
   }
   rmSync(folder, { recursive: true, force: true });
   if (there) {
-    git(['fetch', '--depth', '1', '--no-tags', 'origin', 'wall']);
+    // A depth given to a full clone cuts its history short, after which nothing merges there.
+    const shallow = git(['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true';
+    git(['fetch', ...(shallow ? ['--depth', '1'] : []), '--no-tags', 'origin', 'wall']);
     mkdirSync(folder, { recursive: true });
     execFileSync('tar', ['-x', '-C', folder], { input: git(['archive', 'FETCH_HEAD'], { maxBuffer: 32 << 20 }) });
   }
