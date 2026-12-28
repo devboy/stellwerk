@@ -296,7 +296,6 @@ export function useDesk(options: Options) {
   function click(target: DeskTarget) {
     const meaning = meaningOfClick(target, {
       hand: hand.hand.kind,
-      chosen,
       rack,
       thing: id => things.find(thing => thing.id === id) ?? studio.find(item => item.thing.id === id)?.thing,
       cable: id => cables.find(item => item.id === id),
