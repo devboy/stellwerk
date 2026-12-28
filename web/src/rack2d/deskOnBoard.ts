@@ -68,12 +68,15 @@ export function useStayingPut(
   origin: Point | undefined,
   /** Null on a desk without a rack at hand, undefined without a desk. */
   atHand: string | null | undefined,
+  /** Called before the picture moves because the first rack has come or the last one gone. */
+  beforeMoving: (rackGone: boolean) => void,
 ) {
   const before = useRef<{ atHand: string | null; origin: Point } | null>(null);
   useLayoutEffect(() => {
     const was = before.current;
     before.current = origin && atHand !== undefined ? { atHand, origin } : null;
     if (!was || !origin || was.atHand === atHand) return;
+    if (was.atHand === null || atHand === null) beforeMoving(atHand === null);
     const { camera } = store;
     // The new picture's limits hold the camera, not the old one's.
     store.setStage({ content, view: store.stage.view });

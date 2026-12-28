@@ -32,6 +32,8 @@ type View = {
   framed: Framed | null;
   beforeFocus: Camera | null;
   focusedId: string | null;
+  /** It was a desk without a rack, whose picture is counted from another origin than one with a rack. */
+  rackless: boolean;
 };
 /**
  * How each rack or desk was last looked at, until the page is left. A view outlives the canvas, which is taken down while
@@ -51,12 +53,15 @@ export type RackCamera = {
   reveal(bounds: Bounds): void;
   /** Widens the view until it shows this too, because the user asks for it. */
   takeIn(bounds: Bounds): void;
+  beforeMoving(rackGone: boolean): void;
 };
 
 export function useRackCamera(
   canvas: RefObject<HTMLElement | null>,
   layout: RackLayout,
   opened: string,
+  /** The picture is of a desk without a rack. */
+  rackless: boolean,
   animated: boolean,
   stageOf: (view: Size) => FlatStage | null,
   focusedId: string | null,
@@ -77,6 +82,7 @@ export function useRackCamera(
   const settledScale = useSyncExternalStore(subscribeSettled, () => store.settled.scale);
   const latest = useRef(layout);
   latest.current = layout;
+  const drawnRackless = useRef(rackless);
   /** What the camera was last put around. While it is still there, a new window size or a new panel frames it again. */
   const framed = useRef<Framed | null>(null);
   /** What lay over the canvas when the camera was last placed. */
@@ -155,7 +161,9 @@ export function useRackCamera(
       store.flush();
     };
     measure();
-    const known = views.get(opened),
+    // What was seen before the first rack came, or the last one went, says nothing about where things are now.
+    const seen = views.get(opened),
+      known = seen?.rackless === rackless ? seen : undefined,
       resized = !!known && (known.size.width !== corner.width || known.size.height !== corner.height);
     framed.current = known?.framed ?? null;
     if (!known) store.jumpTo((framed.current = framing.shot([])).camera);
@@ -188,12 +196,23 @@ export function useRackCamera(
         framed: framed.current,
         beforeFocus: beforeFocus.current,
         focusedId: focusedNow.current,
+        rackless: drawnRackless.current,
       });
       store.dispose();
     };
   }, [store, opened]);
+  // Kept after the effect above, which so puts away what it saw of one desk before the next one is told.
+  useLayoutEffect(() => {
+    drawnRackless.current = rackless;
+  });
 
   const whole = useRef(layout.content);
+  /**
+   * Whether the whole desk is to be shown once the first rack has come or the last one gone. The picture is then moved to
+   * another origin and laid out anew, so that nothing else says what the camera was put around. It is if all of it could
+   * be seen, and always once the last rack is gone, as what one was close to may be that.
+   */
+  const showedWhole = useRef<boolean | null>(null);
   useEffect(() => {
     // What has grown can be scrolled to at once.
     if (holding) return store.setStage({ content: layout.content, view: store.stage.view });
@@ -202,10 +221,12 @@ export function useRackCamera(
     // A desk that was in the picture as a whole stays so when it grows or shrinks, unless the user has looked elsewhere.
     const showsAll =
       !!layout.things &&
-      !!framed.current &&
-      !focusedNow.current &&
-      sameCamera(framed.current.camera, store.destination) &&
-      sameCamera(framed.current.camera, framing.over(before));
+      (showedWhole.current ??
+        (!!framed.current &&
+          !focusedNow.current &&
+          sameCamera(framed.current.camera, store.destination) &&
+          sameCamera(framed.current.camera, framing.over(before))));
+    showedWhole.current = null;
     store.setStage({ content: layout.content, view: store.stage.view });
     if (!showsAll) return;
     framed.current = framing.shot([]);
@@ -220,6 +241,10 @@ export function useRackCamera(
   return {
     store,
     settledScale,
+    /** Told before the picture is moved for a rack that comes where there was none, or goes. */
+    beforeMoving(rackGone: boolean) {
+      showedWhole.current = rackGone || (!focusedNow.current && inSight(store.destination, whole.current, store.limits));
+    },
     takeIn(bounds) {
       const {
           destination,
