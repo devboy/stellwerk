@@ -3,6 +3,7 @@
     "atov/faderpunk": {
       "panel": "#141416",
       "ink": "#e8e8e8",
+      "legend": "#6a6c70",
       "pink": "#b0368a",
       "yellow": "#f5c431",
       "cyan": "#3fb8bd",
@@ -2516,6 +2517,330 @@
       ],
       "r": 0.35,
       "color": "$pink"
+    },
+    {
+      "icon": "sine",
+      "at": [
+        11.92,
+        109.41
+      ],
+      "size": 5.6,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          25.15,
+          109.41
+        ],
+        [
+          26.55,
+          107.41
+        ],
+        [
+          29.35,
+          111.41
+        ],
+        [
+          30.75,
+          109.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          57.21,
+          111.41
+        ],
+        [
+          60.01,
+          107.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          60.01,
+          107.41
+        ],
+        [
+          62.81,
+          111.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true,
+      "dash": "dotted"
+    },
+    {
+      "line": [
+        [
+          73.24,
+          111.41
+        ],
+        [
+          76.04,
+          107.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true,
+      "dash": "dotted"
+    },
+    {
+      "line": [
+        [
+          76.04,
+          107.41
+        ],
+        [
+          78.84,
+          111.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "ring": [
+        92.07,
+        109.41
+      ],
+      "r": 2.5,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "dot": [
+        92.07,
+        109.41
+      ],
+      "r": 0.7,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          105.7,
+          108.41
+        ],
+        [
+          110.5,
+          108.41
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          105.7,
+          111.01
+        ],
+        [
+          110.5,
+          111.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          105.7,
+          108.41
+        ],
+        [
+          105.7,
+          111.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          110.5,
+          108.41
+        ],
+        [
+          110.5,
+          111.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          105.5,
+          106.81
+        ],
+        [
+          108.7,
+          108.21
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          121.32,
+          109.01
+        ],
+        [
+          124.12,
+          108.01
+        ],
+        [
+          126.92,
+          109.01
+        ],
+        [
+          121.32,
+          109.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          121.32,
+          110.01
+        ],
+        [
+          126.92,
+          110.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          124.12,
+          107.01
+        ],
+        [
+          124.12,
+          112.01
+        ]
+      ],
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "1",
+      "at": [
+        140.15,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 1.6,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "2",
+      "at": [
+        156.18,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "3",
+      "at": [
+        172.21,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "4",
+      "at": [
+        188.24,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "5",
+      "at": [
+        204.27,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "6",
+      "at": [
+        220.3,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "7",
+      "at": [
+        236.33,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "8",
+      "at": [
+        252.36,
+        109.41
+      ],
+      "cap": 4.4,
+      "length": 2.8,
+      "weight": 700,
+      "color": "$legend",
+      "over": true
     },
     {
       "ring": [
