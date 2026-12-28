@@ -25,9 +25,11 @@ test('a desk reads as one patch: other racks under their own ids, a tag of one n
         id: 'x',
         from: { thing: 'b', instance: 'vco', port: 'out' },
         to: { thing: 'a', instance: 'vco', port: 'in' },
+        tags: ['t'],
         loose: { from: false, to: false },
       },
     ],
+    tags: [{ id: 't', label: 'bass', annotation: '', color: '#000' }],
   };
   const { patch, instances } = deskPatch(rack('c'), desk);
   assert.deepEqual(
@@ -44,6 +46,6 @@ test('a desk reads as one patch: other racks under their own ids, a tag of one n
   );
   assert.deepEqual(
     patch.paths.map(({ label, connectionIds }) => [label, connectionIds]),
-    [['Bass', ['c', 'b/c']]],
+    [['Bass', ['c', 'x', 'b/c']]],
   );
 });

@@ -64,11 +64,13 @@ export function endName(parts: DeskParts, end: DeskEnd): string {
   return createNames(parts.project(stands.rack!)!).place({ instanceId: end.instance!, portId: end.port });
 }
 
+export type CableHome = { rack: string } | 'desk';
+
 /**
  * Where a cable between these two jacks is kept: in the rack that has both, else on the desk. This is the one place that
  * says so.
  */
-export function cableHome(things: readonly Thing[], from: DeskEnd, to: DeskEnd): { rack: string } | 'desk' {
+export function cableHome(things: readonly Thing[], from: DeskEnd, to: DeskEnd): CableHome {
   const thing = from.thing === to.thing ? things.find(({ id }) => id === from.thing) : undefined;
   return thing?.rack ? { rack: thing.rack } : 'desk';
 }

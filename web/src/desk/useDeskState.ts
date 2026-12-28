@@ -5,7 +5,7 @@ import { rackLine } from '../model/desk/choice.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import { partsOf, present, lieLoose, standingOf } from './layout.ts';
+import { partsOf, present, lieLoose, standingOf } from '../model/desk/layout.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
 

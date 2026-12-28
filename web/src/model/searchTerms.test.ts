@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Definition } from '../generated/contracts.ts';
-import { patched } from '../model/testProject.ts';
+import { patched } from './testProject.ts';
 import { findModules, freeStretches, LOOSE, matchRank, readModuleQuery } from './searchTerms.ts';
-import { jackAfter, neighbour } from './rackWays.ts';
+import { jackAfter, neighbour } from '../workbench/rackWays.ts';
 
 const project = patched();
 project.definitions[0] = { ...project.definitions[0]!, model: 'Belgrad', manufacturer: 'Xaoc', hp: 14 };

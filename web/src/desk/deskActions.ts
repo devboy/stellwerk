@@ -34,7 +34,6 @@ export type DeskDoings = {
     /** The chosen cable of the desk, or the one that is out. */
     remove: (() => void) | null;
     color: ((color: string) => void) | null;
-    note: (() => void) | null;
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
   /** Null while this rack has to stay. */
@@ -208,14 +207,6 @@ export function deskActions(d: DeskDoings): Action[] {
         run: () => color(item),
       })),
     );
-  if (cable.note)
-    actions.push({
-      id: 'desk.cable.note',
-      title: 'Write a note on the cable',
-      group: 'Cables',
-      keys: ['n'],
-      run: cable.note,
-    });
   if (control) {
     actions.push(
       {

@@ -4,6 +4,7 @@
  */
 import { messageOf } from '../../loading/parts.ts';
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
+import { tagStep } from '../../model/desk/cableTags.ts';
 import { deskOfOne, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
@@ -271,6 +272,37 @@ export function createRacks(
     return shown.state;
   };
 
+  function commit(change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) {
+    anew();
+    return hub.make(held => (held as Session).commit(change, lead, named));
+  }
+  /** One change of the desk, which is one undo. */
+  async function changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
+    anew();
+    const desk = await ensureDesk();
+    return (
+      desk !== null &&
+      gathered(
+        hub.together([
+          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+        ]),
+      )
+    );
+  }
+  /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
+  async function changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
+    anew();
+    const rack = rackAtHand(),
+      desk = await ensureDesk();
+    return (
+      desk !== null &&
+      hub.together([
+        { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
+        { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+      ])
+    );
+  }
+
   return {
     state,
     subscribe(listener: () => void) {
@@ -289,10 +321,7 @@ export function createRacks(
       await hub.follow();
       await findDesk();
     },
-    commit(change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) {
-      anew();
-      return hub.make(held => (held as Session).commit(change, lead, named));
-    },
+    commit,
     applyBundle(bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) {
       anew();
       return hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches));
@@ -306,31 +335,21 @@ export function createRacks(
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
     others: beside,
-    /** One change of the desk, which is one undo. */
-    async changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
-      anew();
-      const desk = await ensureDesk();
-      return (
-        desk !== null &&
-        gathered(
-          hub.together([
-            { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-          ]),
-        )
-      );
-    },
-    /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
-    async changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
-      anew();
-      const rack = rackAtHand(),
-        desk = await ensureDesk();
-      return (
-        desk !== null &&
-        hub.together([
-          { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
-          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-        ])
-      );
+    changeDesk,
+    changeBoth,
+    /**
+     * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
+     * as they are when its turn comes.
+     */
+    async changeTags(edit: Change, title?: string): Promise<boolean> {
+      const rack = session()?.state().snapshot?.project,
+        desk = deskDocument()?.state().desk,
+        about = title === undefined ? undefined : { title };
+      if (!rack || !desk) return commit(edit, undefined, about);
+      const step = tagStep(rack, desk, edit),
+        name = title ?? step.title;
+      if (!step.ops.length) return commit(step.rack ?? (current => current), undefined, about);
+      return step.rack ? changeBoth(step.rack, step.ops, name) : changeDesk(step.ops, name);
     },
     async changeTogether({ desk, title, ops, members, racks: changed }: TogetherStep): Promise<boolean> {
       anew();

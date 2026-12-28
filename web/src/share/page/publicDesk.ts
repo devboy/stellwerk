@@ -4,7 +4,7 @@ import type { LentTable } from '../../rack3d/lentScene.ts';
 export type PublicDesk = {
   gear: { maker: string; model: string; count: number }[];
   /** The cables between things. */
-  cables: { from: string; to: string; color: string }[];
+  cables: { from: string; to: string; color: string; tags: string[] }[];
 };
 
 const DEFAULT_COLOR = '#e3a85c';
@@ -19,10 +19,11 @@ export function publicDesk(table: LentTable | null): PublicDesk | null {
   }
   return {
     gear: [...gear.values()],
-    cables: table.cables.map(({ names: [from, to], color }) => ({
+    cables: table.cables.map(({ names: [from, to], color, tags }) => ({
       from,
       to,
       color: /^#[0-9a-f]{6}$/i.test(color ?? '') ? color! : DEFAULT_COLOR,
+      tags: [...tags],
     })),
   };
 }

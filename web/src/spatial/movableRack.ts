@@ -27,6 +27,9 @@ export type MovableRack = DirectedRack & {
   /** From the middle of its front, as it is seen, into the world as it is now. */
   middleOf(id: string): THREE.Matrix4;
   shrink(id: string): number;
+  litByPoint(id: string): boolean;
+  /** The room a thing takes up around its panel, in the space of its object. */
+  room(id: string): THREE.Box3 | null;
   awayJack(id: string, port: string): CableAnchor | null;
   /** The way the panel with its jacks faces now, in the world. */
   facing(id: string, into: THREE.Quaternion): THREE.Quaternion;
@@ -42,6 +45,9 @@ const toRack = new THREE.Matrix4(),
   local = new THREE.Matrix4(),
   turn = new THREE.Quaternion(),
   extent = new THREE.Vector3();
+
+const KNOBS_MM = 40,
+  DEEPEST_MM = 250;
 
 export function createMovableRack(
   read: () => Iterable<readonly [string, MovablePart]>,
@@ -86,6 +92,17 @@ export function createMovableRack(
         .multiply(local.makeTranslation(part.size.width / 2, -part.size.height / 2, 0));
     },
     shrink: id => parts.get(id)?.shrink ?? 1,
+    litByPoint: id => !!parts.get(id)?.litByPoint,
+    room(id) {
+      const part = parts.get(id);
+      if (!part) return null;
+      const { width, height } = part.size,
+        // A module is a panel with its knobs; a device or a speaker reaches far behind its face.
+        behind = part.litByPoint ? DEEPEST_MM : 1;
+      return new THREE.Box3(new THREE.Vector3(0, -height, -behind), new THREE.Vector3(width, 0, KNOBS_MM)).applyMatrix4(
+        part.panel,
+      );
+    },
     awayJack: (id, port) => parts.get(id)?.awayJack?.(port) ?? null,
     facing(id, into) {
       const part = parts.get(id);
