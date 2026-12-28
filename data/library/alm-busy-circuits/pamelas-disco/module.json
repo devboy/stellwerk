@@ -1,0 +1,98 @@
+{
+  "id": "alm-busy-circuits/pamelas-disco",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pamela's Disco",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Takes the tempo of the master deck on a PRO DJ LINK network over Ethernet and gives it out as DIN Sync style clock and run signals with a trigger on every beat and bar. It keeps a modular in time with a DJ set.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm049",
+    "label": "Maker page, power: +12V 90mA / -12V 0mA"
+  },
+  "ports": [
+    {
+      "id": "x24",
+      "label": "x24",
+      "xMm": 4.56,
+      "yMm": 18.76,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 15.08,
+      "yMm": 18.76,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "bar",
+      "label": "Bar",
+      "xMm": 4.56,
+      "yMm": 32.52,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "x1",
+      "label": "x1",
+      "xMm": 15.08,
+      "yMm": 32.34,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "resync",
+      "label": "Resync",
+      "xMm": 4.73,
+      "yMm": 43.91,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#f2cf1d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm049",
+      "label": "Maker product page: size, depth, power, front picture"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm049-manual.pdf",
+      "label": "Maker manual: panel layout, jacks, Resync button, Ethernet input"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

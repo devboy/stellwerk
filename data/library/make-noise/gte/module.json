@@ -1,0 +1,242 @@
+{
+  "id": "make-noise/gte",
+  "manufacturer": "Make Noise",
+  "model": "GTE",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Turns the movement of a control voltage into gates: eight channel outputs, a pulse whenever the channel changes, and gates for even and odd channels. It derives rhythms and clocks from any modulation, or splits the channel index of PoliMATHS and MultiWAVE into separate gates.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/gte/",
+    "label": "Maker product page and manual, power: 25mA @+12V, 2mA @-12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Channel 1 Out",
+      "xMm": 33.22,
+      "yMm": 21.98,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "out2",
+      "label": "Channel 2 Out",
+      "xMm": 33.38,
+      "yMm": 35.02,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "out3",
+      "label": "Channel 3 Out",
+      "xMm": 33.14,
+      "yMm": 47.98,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "out4",
+      "label": "Channel 4 Out",
+      "xMm": 32.97,
+      "yMm": 61.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "out5",
+      "label": "Channel 5 Out",
+      "xMm": 33.14,
+      "yMm": 74.15,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "out6",
+      "label": "Channel 6 Out",
+      "xMm": 33.14,
+      "yMm": 87.11,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "out7",
+      "label": "Channel 7 Out",
+      "xMm": 33.14,
+      "yMm": 100.23,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "out8",
+      "label": "Channel 8 Out",
+      "xMm": 33.14,
+      "yMm": 113.35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse Stream Out",
+      "xMm": 20.92,
+      "yMm": 57.58,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "even",
+      "label": "Even Out",
+      "xMm": 20.92,
+      "yMm": 69.72,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "odd",
+      "label": "Odd Out",
+      "xMm": 20.92,
+      "yMm": 81.53,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "spanCv",
+      "label": "Span CV In",
+      "xMm": 6.07,
+      "yMm": 62.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 12
+    },
+    {
+      "id": "spaceCv",
+      "label": "Space CV In",
+      "xMm": 5.74,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "clock",
+      "label": "Clock In",
+      "xMm": 20.18,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 3
+    }
+  ],
+  "controls": [
+    {
+      "id": "span",
+      "label": "Span",
+      "xMm": 10.01,
+      "yMm": 19.03,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "spanAtt",
+      "label": "Span CV Att.",
+      "xMm": 10.01,
+      "yMm": 42.08,
+      "kind": "knob",
+      "diameterMm": 11,
+      "default": 5,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "space",
+      "label": "Space",
+      "xMm": 10.01,
+      "yMm": 95.96,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/gte/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/gte/gte-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

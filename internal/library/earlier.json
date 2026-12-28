@@ -350,6 +350,9 @@
 		"34f5444ddefe45ed",
 		"803781c366a4e514"
 	],
+	"alm-busy-circuits/boss-bow-two": [
+		"28eb6f98a87ec20b"
+	],
 	"alm-busy-circuits/cizzle": [
 		"977e836cf8d038b6",
 		"cd9922318451dd57",
@@ -390,6 +393,9 @@
 		"4ccb61937b432ffc",
 		"d170b0e1d73764d6",
 		"f89f74c43ff77f0a"
+	],
+	"alm-busy-circuits/pamelas-disco": [
+		"bf27355908afcf11"
 	],
 	"alm-busy-circuits/pamelas-new-workout": [
 		"14dd72c83a737000",
@@ -2465,6 +2471,9 @@
 	"make-noise/fxdf": [
 		"3fec9dc454e7bdba"
 	],
+	"make-noise/gte": [
+		"f8273c73696ba027"
+	],
 	"make-noise/jumbler": [
 		"bd9d4cb7e1502495"
 	],
@@ -2501,6 +2510,9 @@
 	],
 	"make-noise/multimod": [
 		"1e32d754af28cc3e"
+	],
+	"make-noise/multiwave": [
+		"32c26853162af1fd"
 	],
 	"make-noise/mysteron": [
 		"3fa111dc1b1858e2"
@@ -4042,6 +4054,9 @@
 	"wmd/clutch": [
 		"7a1904abdd592831"
 	],
+	"wmd/cosmic-debris": [
+		"5c80d61fc1e58608"
+	],
 	"wmd/crater": [
 		"3754d6a4b6ec4a81"
 	],
@@ -4105,6 +4120,9 @@
 	"xaoc-devices/belgrad": [
 		"1f557e23de824b1e",
 		"d6b5ef00b19bedfb"
+	],
+	"xaoc-devices/erfurt": [
+		"f2598217ee19b393"
 	],
 	"xaoc-devices/hel": [
 		"316cf4f19d3fcc87"

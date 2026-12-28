@@ -1,0 +1,238 @@
+{
+  "id": "xaoc-devices/erfurt",
+  "manufacturer": "Xaoc Devices",
+  "model": "Erfurt",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "An 8-bit up and down counter with a gate output for every bit, so it divides a clock or an audio signal in eight steps. In the Leibniz system its count also drives wavetables and patterns in other modules.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xaocdevices.com/main/erfurt/",
+    "label": "Maker page: Current draw: +25mA/-30mA"
+  },
+  "ports": [
+    {
+      "id": "incr",
+      "label": "CLOCK INCR.",
+      "xMm": 20.28,
+      "yMm": 17.89,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "round"
+    },
+    {
+      "id": "decr",
+      "label": "CLOCK DECR.",
+      "xMm": 20.28,
+      "yMm": 31.99,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.2,
+      "nut": "round"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 20.28,
+      "yMm": 45.98,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "round"
+    },
+    {
+      "id": "bit0",
+      "label": "Bit output 0",
+      "xMm": 20.28,
+      "yMm": 111.48,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit1",
+      "label": "Bit output 1",
+      "xMm": 7.37,
+      "yMm": 104.43,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit2",
+      "label": "Bit output 2",
+      "xMm": 20.28,
+      "yMm": 97.38,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit3",
+      "label": "Bit output 3",
+      "xMm": 7.37,
+      "yMm": 90.44,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit4",
+      "label": "Bit output 4",
+      "xMm": 20.28,
+      "yMm": 83.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit5",
+      "label": "Bit output 5",
+      "xMm": 7.37,
+      "yMm": 76.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit6",
+      "label": "Bit output 6",
+      "xMm": 20.28,
+      "yMm": 69.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "bit7",
+      "label": "Bit output 7",
+      "xMm": 7.37,
+      "yMm": 62.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "nutColor": "#18181a",
+      "sleeveColor": "#c3c6ca",
+      "voltage": "0 / 5 V"
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Increment (+)",
+      "xMm": 7.37,
+      "yMm": 14.53,
+      "kind": "button",
+      "diameterMm": 3.6,
+      "physicalType": "pushbutton",
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "down",
+      "label": "Decrement (-)",
+      "xMm": 7.37,
+      "yMm": 21.36,
+      "kind": "button",
+      "diameterMm": 3.6,
+      "physicalType": "pushbutton",
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "leibnizClock",
+      "label": "LBZ CLOCK",
+      "xMm": 17.46,
+      "yMm": 58.88,
+      "kind": "switch",
+      "diameterMm": 2.6,
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "travelMm": 3,
+      "physicalType": "slide",
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "prescale",
+      "label": "Leibniz clock prescaler",
+      "xMm": 22.99,
+      "yMm": 58.88,
+      "kind": "switch",
+      "diameterMm": 2.6,
+      "options": [
+        "1:64K",
+        "1:1",
+        "1:256"
+      ],
+      "default": "1:1",
+      "travelMm": 3,
+      "physicalType": "slide",
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.6,
+      "color": "#1c1c1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xaocdevices.com/main/erfurt/",
+      "label": "Maker product page: width, current, front picture"
+    },
+    {
+      "url": "http://xaocdevices.com/manuals/xaoc_erfurt_manual.pdf",
+      "label": "Maker manual rev. 1989/X2/1.1: panel drawing, jacks, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

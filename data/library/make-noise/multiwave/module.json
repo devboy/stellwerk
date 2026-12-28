@@ -1,0 +1,576 @@
+{
+  "id": "make-noise/multiwave",
+  "manufacturer": "Make Noise",
+  "model": "MultiWAVE",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "Eight channels, each with two wavetable oscillators, all set from one group of controls and activated in turn, together or by index. Spread and detune make chords, polyphonic lines or a wide drone from one voice of controls.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/multiwave/",
+    "label": "Maker product page, power: 250mA @+12V, 5mA @-12V (the manual says 230mA @+12V)"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Channel 1 Out",
+      "xMm": 36.46,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "out2",
+      "label": "Channel 2 Out",
+      "xMm": 49.15,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 46
+    },
+    {
+      "id": "out3",
+      "label": "Channel 3 Out",
+      "xMm": 61.5,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 9
+    },
+    {
+      "id": "out4",
+      "label": "Channel 4 Out",
+      "xMm": 74.26,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "out5",
+      "label": "Channel 5 Out",
+      "xMm": 87.87,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "out6",
+      "label": "Channel 6 Out",
+      "xMm": 100.56,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out7",
+      "label": "Channel 7 Out",
+      "xMm": 113.08,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "out8",
+      "label": "Channel 8 Out",
+      "xMm": 125.59,
+      "yMm": 14.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 4
+    },
+    {
+      "id": "activate",
+      "label": "Activate In",
+      "xMm": 6.72,
+      "yMm": 28.31,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "accumulate",
+      "label": "Accumulate In",
+      "xMm": 39.82,
+      "yMm": 28.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "reset",
+      "label": "Reset In",
+      "xMm": 77.04,
+      "yMm": 28.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 49
+    },
+    {
+      "id": "index",
+      "label": "Channel Index Out",
+      "xMm": 125.59,
+      "yMm": 28.56,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 9
+    },
+    {
+      "id": "spanCv",
+      "label": "Span CV In",
+      "xMm": 6.05,
+      "yMm": 41.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV In",
+      "xMm": 126.27,
+      "yMm": 41.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "blendCv",
+      "label": "Blend CV In",
+      "xMm": 126.1,
+      "yMm": 61.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "aWave",
+      "label": "A-Wave CV In",
+      "xMm": 6.47,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "expo",
+      "label": "Expo In",
+      "xMm": 24.53,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "transpose",
+      "label": "Transpose In",
+      "xMm": 46.46,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "glideCv",
+      "label": "Glide CV In",
+      "xMm": 58.3,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "voct",
+      "label": "Osc B V/Oct In",
+      "xMm": 70.23,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "bWave",
+      "label": "B-Wave CV In",
+      "xMm": 87.62,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "timeCv",
+      "label": "Mod Time CV In",
+      "xMm": 107.62,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 11
+    },
+    {
+      "id": "detuneCv",
+      "label": "Detune CV In",
+      "xMm": 125.76,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 58
+    }
+  ],
+  "controls": [
+    {
+      "id": "spanAtt",
+      "label": "Span CV Att.",
+      "xMm": 22.01,
+      "yMm": 40.41,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "span",
+      "label": "Span",
+      "xMm": 57.63,
+      "yMm": 37.97,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 88.63,
+      "yMm": 41.25,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "physicalType": "pushbutton",
+      "color": "#16161a",
+      "bezel": "#eeede8"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 109.63,
+      "yMm": 40.58,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "shapeA",
+      "label": "Osc A Mod Shape",
+      "xMm": 10.59,
+      "yMm": 60.89,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "physicalType": "pushbutton",
+      "color": "#16161a",
+      "bezel": "#eeede8"
+    },
+    {
+      "id": "follow",
+      "label": "Follow",
+      "xMm": 31.25,
+      "yMm": 60.89,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "physicalType": "pushbutton",
+      "color": "#16161a",
+      "bezel": "#eeede8"
+    },
+    {
+      "id": "shapeB",
+      "label": "Osc B Mod Shape",
+      "xMm": 81.74,
+      "yMm": 60.89,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "physicalType": "pushbutton",
+      "color": "#16161a",
+      "bezel": "#eeede8"
+    },
+    {
+      "id": "page2",
+      "label": "Page 2",
+      "xMm": 100.73,
+      "yMm": 60.89,
+      "kind": "button",
+      "diameterMm": 9.6,
+      "physicalType": "pushbutton",
+      "color": "#16161a",
+      "bezel": "#eeede8"
+    },
+    {
+      "id": "pitchB",
+      "label": "Osc B Pitch",
+      "xMm": 57.97,
+      "yMm": 59.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "waveA",
+      "label": "Osc A Wave",
+      "xMm": 9.41,
+      "yMm": 77.86,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "pitchA",
+      "label": "Osc A Pitch",
+      "xMm": 30.33,
+      "yMm": 77.86,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "waveB",
+      "label": "Osc B Wave",
+      "xMm": 81.32,
+      "yMm": 77.7,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "modTime",
+      "label": "Mod Time",
+      "xMm": 101.74,
+      "yMm": 77.86,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 122.57,
+      "yMm": 77.61,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "waveAAtt",
+      "label": "Osc A Wave Att.",
+      "xMm": 9.07,
+      "yMm": 98.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "pitchAAtt",
+      "label": "Osc A Pitch Att.",
+      "xMm": 30.33,
+      "yMm": 98.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "glide",
+      "label": "Glide",
+      "xMm": 57.97,
+      "yMm": 98.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "waveBAtt",
+      "label": "Osc B Wave Att.",
+      "xMm": 81.66,
+      "yMm": 98.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "modTimeAtt",
+      "label": "Mod Time Att.",
+      "xMm": 101.57,
+      "yMm": 98.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "detune",
+      "label": "Detune",
+      "xMm": 122.57,
+      "yMm": 98.28,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fine",
+      "label": "Osc B Fine",
+      "xMm": 58.39,
+      "yMm": 78.28,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#0d0d0f",
+      "bodyColor": "#0d0d0f",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 124.2,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 124.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/multiwave/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/multiwave/multiwave-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
