@@ -306,12 +306,14 @@ scenario(
       assert.notEqual(codeA, codeB);
       const [before, beforeB] = [await a.modules.count(), await b.modules.count()];
 
-      // B sleeps until A has reached the bridge and been turned away.
+      // B stands still until A has reached the bridge and been turned away: its next script waits in the debugger. A
+      // frozen page would not do, as a visible one goes on running its timers.
       const devtools = await b.page.context().newCDPSession(b.page);
-      await devtools.send('Page.setWebLifecycleState', { state: 'frozen' });
+      await devtools.send('Debugger.enable');
+      await devtools.send('Debugger.pause');
       const connecting = claude.call('connect', { code: codeB });
       await away;
-      await devtools.send('Page.setWebLifecycleState', { state: 'active' });
+      await devtools.send('Debugger.disable');
       assert.deepEqual(await connecting, { isError: false, texts: [words.CONNECTED] });
       await b.sheet.getByText('Claude Code is connected').waitFor();
       assert.equal(await a.shownCode.innerText(), codeA);
