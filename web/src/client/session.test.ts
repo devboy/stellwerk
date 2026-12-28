@@ -92,9 +92,9 @@ const rename = (name: string) => () => project(name);
 test('a change and its undo and redo are saved', async () => {
   const { server, session } = await opened();
   assert.equal(await session.commit(rename('one')), true);
-  assert.equal(await session.step('undo'), true);
+  assert.equal(await session.step('undo'), 'done');
   assert.equal(server.stored(), 'start');
-  assert.equal(await session.step('redo'), true);
+  assert.equal(await session.step('redo'), 'done');
   assert.equal(server.stored(), 'one');
   assert.deepEqual(
     session.state().past.map(({ name }) => name),
@@ -124,11 +124,11 @@ test('nothing else is saved while a save runs, and undo waits for it', async () 
     saving = session.commit(rename('two'));
   assert.equal(session.state().saveState, 'saving');
   assert.equal(await session.commit(rename('three')), false);
-  assert.equal(await session.step('undo'), false);
+  assert.equal(await session.step('undo'), 'failed');
   release();
   assert.equal(await saving, true);
   assert.equal(server.stored(), 'two');
-  assert.equal(await session.step('undo'), true);
+  assert.equal(await session.step('undo'), 'done');
   assert.equal(server.stored(), 'one');
 });
 
@@ -163,17 +163,20 @@ test('a change against the rules is dropped with the reason, and the next one is
   }
 });
 
-test('a step back against the rules stays in the history and holds nothing up', async () => {
-  const { server, session } = await opened();
+test('a step back against the rules says so, is not kept as unsaved, and can be let go', async () => {
+  const { server, session, kept } = await opened();
   await session.commit(rename('one'));
+  await session.commit(rename('two'));
   server.faults.save = 'invalid';
-  assert.equal(await session.step('undo'), false);
+  assert.deepEqual(await session.step('undo'), { refused: 'The modules overlap.' });
+  assert.deepEqual([session.state().recoveryDraft, session.state().past.length], [null, 2]);
+  session.drop('undo');
   assert.deepEqual(
-    [session.state().recoveryDraft, session.state().past.length, session.state().future.length],
-    [null, 1, 0],
+    kept.get(undefined)!.past.map(({ name }) => name),
+    ['start'],
   );
   delete server.faults.save;
-  assert.equal(await session.step('undo'), true);
+  assert.equal(await session.step('undo'), 'done');
   assert.equal(server.stored(), 'start');
 });
 

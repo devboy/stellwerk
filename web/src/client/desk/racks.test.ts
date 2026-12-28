@@ -103,7 +103,9 @@ function open(
   let loads = 0,
     offline = false;
   const lost = new Set<string>(),
-    stalled = new Map<string, Promise<void>>();
+    stalled = new Map<string, Promise<void>>(),
+    /** How a save of the project of this name is answered. */
+    faults = new Map<string, BackendError['kind']>();
   const at = (rack: string | undefined) => {
     const id = rack ?? 'rack';
     if (!stored.has(id)) stored.set(id, { project: project(`${id} 0`), revision: 0 });
@@ -124,6 +126,8 @@ function open(
     },
     async saveRack({ rack, revision, project }) {
       if (revision !== answer(rack).revision) throw new BackendError({ kind: 'conflict', error: 'It has changed.' });
+      const fault = faults.get(project.name);
+      if (fault) throw new BackendError({ kind: fault, error: 'Not like that.' });
       stored.set(rack ?? 'rack', { project: structuredClone(project), revision: at(rack).revision + 1 });
       return answer(rack);
     },
@@ -142,6 +146,7 @@ function open(
   );
   return {
     racks,
+    faults,
     loads: () => loads,
     cutOff: () => (offline = true),
     lose: (rack: string) => lost.add(rack),
@@ -646,4 +651,87 @@ test('the rack in view stays, with its desk, until the next one has been read', 
   await taken;
   await settled();
   assert.deepEqual([shown(), racks.desk(), racks.others().size], ['c 0', null, 0]);
+});
+
+const dropped = (past: string) => `That step cannot be ${past} any more, so it was dropped: Not like that.`;
+
+test('a step a rule refuses is said once and goes, also from the history kept for another window', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  for (const name of ['a1', 'a2', 'a3']) await first.racks.commit(first.rename(name));
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  again.faults.set('a2', 'invalid');
+  assert.equal(await again.racks.undo(), false);
+  assert.deepEqual([again.name('rack'), again.racks.state().error], ['a3', dropped('undone')]);
+  assert.deepEqual(
+    kept.get(undefined)!.past.map(({ name }) => name),
+    ['rack 0', 'a1'],
+  );
+  assert.equal(await again.racks.undo(), true);
+  assert.equal(again.name('rack'), 'a1');
+
+  again.faults.set('a3', 'invalid');
+  assert.equal(await again.racks.redo(), false);
+  assert.deepEqual([again.name('rack'), again.racks.state().error], ['a1', dropped('redone')]);
+  assert.equal(await again.racks.redo(), false, 'nothing is left to make again');
+});
+
+test('a step of rack and desk that a rule refuses leaves both as they are, and the one below is next', async () => {
+  const { racks, take, rename, name, faults } = open();
+  await take('rack');
+  const box = (id: string, x: number) => [{ put: { thing: { id, gear: 'maker/box', place: { x, z: 0 } } } }];
+  const boxes = () => racks.desk()!.desk.things.flatMap(thing => (thing.gear ? [thing.id] : []));
+  await racks.changeBoth(rename('a1'), box('one', 500), 'Put a box on the desk');
+  await racks.changeBoth(rename('a2'), box('two', 900), 'Put another box on the desk');
+  faults.set('a1', 'invalid');
+  // The desk is taken back first, and comes again when the rack cannot follow.
+  assert.equal(await racks.undo(), false);
+  assert.deepEqual([name('rack'), boxes(), racks.state().error], ['a2', ['one', 'two'], dropped('undone')]);
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual([name('rack'), boxes()], ['rack 0', ['two']]);
+});
+
+test('a step of the desk that a rule refuses is said once and goes', async () => {
+  const desks = deskShelf(),
+    { changeDesk } = desks.store;
+  let ruled = false;
+  desks.store.changeDesk = async change => {
+    if (ruled) throw new BackendError({ kind: 'invalid', error: 'Not like that.' });
+    return changeDesk(change);
+  };
+  const { racks, take } = open(desks);
+  await take('rack');
+  for (const [id, x] of [
+    ['one', 500],
+    ['two', 900],
+  ] as const)
+    await racks.changeDesk([{ put: { thing: { id, gear: 'maker/box', place: { x, z: 0 } } } }], `Put ${id} there`);
+  const boxes = () => racks.desk()!.desk.things.flatMap(thing => (thing.gear ? [thing.id] : []));
+  ruled = true;
+  assert.equal(await racks.undo(), false);
+  assert.deepEqual([boxes(), racks.state().error], [['one', 'two'], dropped('undone')]);
+  ruled = false;
+  // Further back is the step that put the first one there; the second one stays.
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual(boxes(), ['two']);
+});
+
+test('a step that fails for a passing reason is still the next one afterwards', async () => {
+  for (const kind of ['locked', 'storage', 'missing', 'conflict'] as const) {
+    const { racks, take, rename, name, faults } = open();
+    await take('rack');
+    await racks.commit(rename('a1'));
+    await racks.commit(rename('a2'));
+    faults.set('a1', kind);
+    assert.equal(await racks.undo(), false);
+    faults.clear();
+    racks.discardRecovery();
+    assert.equal(await racks.undo(), true, kind);
+    assert.equal(name('rack'), 'a1', kind);
+  }
 });
