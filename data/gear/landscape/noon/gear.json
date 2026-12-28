@@ -1,0 +1,1596 @@
+{
+  "id": "landscape/noon",
+  "manufacturer": "Landscape",
+  "model": "Noon",
+  "description": "Passive analog drum synthesizer of eight channels, powered by the gates into it",
+  "kind": [
+    "drum-machine",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 320,
+    "heightMm": 28,
+    "depthMm": 180
+  },
+  "body": {
+    "widthMm": 320,
+    "depthMm": 180,
+    "heightMm": 18,
+    "edgeMm": 3,
+    "color": "#c9ac78"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "cvMute1",
+        "label": "CV mute 1",
+        "xMm": 46.51,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne1",
+        "label": "Channel 1 pitch one",
+        "xMm": 46.51,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#e8c81c"
+      },
+      {
+        "id": "volume1",
+        "label": "Channel 1 volume",
+        "xMm": 62.93,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#e8c81c"
+      },
+      {
+        "id": "pitchTwo1",
+        "label": "Channel 1 pitch two",
+        "xMm": 62.93,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#e8c81c"
+      },
+      {
+        "id": "mute1",
+        "label": "Channel 1 mute",
+        "xMm": 54.61,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod1",
+        "label": "Channel 1 mod",
+        "xMm": 54.61,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch1L",
+        "label": "Channel 1 touch plate left",
+        "xMm": 46.93,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch1R",
+        "label": "Channel 1 touch plate right",
+        "xMm": 62.29,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute2",
+        "label": "CV mute 2",
+        "xMm": 79.15,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne2",
+        "label": "Channel 2 pitch one",
+        "xMm": 79.15,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee7a1e"
+      },
+      {
+        "id": "volume2",
+        "label": "Channel 2 volume",
+        "xMm": 95.57,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee7a1e"
+      },
+      {
+        "id": "pitchTwo2",
+        "label": "Channel 2 pitch two",
+        "xMm": 95.57,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee7a1e"
+      },
+      {
+        "id": "mute2",
+        "label": "Channel 2 mute",
+        "xMm": 87.25,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod2",
+        "label": "Channel 2 mod",
+        "xMm": 87.25,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch2L",
+        "label": "Channel 2 touch plate left",
+        "xMm": 79.57,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch2R",
+        "label": "Channel 2 touch plate right",
+        "xMm": 94.93,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute3",
+        "label": "CV mute 3",
+        "xMm": 111.79,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne3",
+        "label": "Channel 3 pitch one",
+        "xMm": 111.79,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#cf1f2e"
+      },
+      {
+        "id": "volume3",
+        "label": "Channel 3 volume",
+        "xMm": 128.21,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#cf1f2e"
+      },
+      {
+        "id": "pitchTwo3",
+        "label": "Channel 3 pitch two",
+        "xMm": 128.21,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#cf1f2e"
+      },
+      {
+        "id": "mute3",
+        "label": "Channel 3 mute",
+        "xMm": 119.89,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod3",
+        "label": "Channel 3 mod",
+        "xMm": 119.89,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch3L",
+        "label": "Channel 3 touch plate left",
+        "xMm": 112.21,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch3R",
+        "label": "Channel 3 touch plate right",
+        "xMm": 127.57,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute4",
+        "label": "CV mute 4",
+        "xMm": 144.0,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne4",
+        "label": "Channel 4 pitch one",
+        "xMm": 144.0,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee55b4"
+      },
+      {
+        "id": "volume4",
+        "label": "Channel 4 volume",
+        "xMm": 160.43,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee55b4"
+      },
+      {
+        "id": "pitchTwo4",
+        "label": "Channel 4 pitch two",
+        "xMm": 160.43,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#ee55b4"
+      },
+      {
+        "id": "mute4",
+        "label": "Channel 4 mute",
+        "xMm": 152.11,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod4",
+        "label": "Channel 4 mod",
+        "xMm": 152.11,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch4L",
+        "label": "Channel 4 touch plate left",
+        "xMm": 144.43,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch4R",
+        "label": "Channel 4 touch plate right",
+        "xMm": 159.79,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute5",
+        "label": "CV mute 5",
+        "xMm": 176.21,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne5",
+        "label": "Channel 5 pitch one",
+        "xMm": 176.21,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#14705a"
+      },
+      {
+        "id": "volume5",
+        "label": "Channel 5 volume",
+        "xMm": 192.64,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#14705a"
+      },
+      {
+        "id": "pitchTwo5",
+        "label": "Channel 5 pitch two",
+        "xMm": 192.64,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#14705a"
+      },
+      {
+        "id": "mute5",
+        "label": "Channel 5 mute",
+        "xMm": 184.32,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod5",
+        "label": "Channel 5 mod",
+        "xMm": 184.32,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch5L",
+        "label": "Channel 5 touch plate left",
+        "xMm": 176.64,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch5R",
+        "label": "Channel 5 touch plate right",
+        "xMm": 192.0,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute6",
+        "label": "CV mute 6",
+        "xMm": 208.43,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne6",
+        "label": "Channel 6 pitch one",
+        "xMm": 208.43,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2038a8"
+      },
+      {
+        "id": "volume6",
+        "label": "Channel 6 volume",
+        "xMm": 224.85,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2038a8"
+      },
+      {
+        "id": "pitchTwo6",
+        "label": "Channel 6 pitch two",
+        "xMm": 224.85,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2038a8"
+      },
+      {
+        "id": "mute6",
+        "label": "Channel 6 mute",
+        "xMm": 216.53,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod6",
+        "label": "Channel 6 mod",
+        "xMm": 216.53,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch6L",
+        "label": "Channel 6 touch plate left",
+        "xMm": 208.85,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch6R",
+        "label": "Channel 6 touch plate right",
+        "xMm": 224.21,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute7",
+        "label": "CV mute 7",
+        "xMm": 240.85,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne7",
+        "label": "Channel 7 pitch one",
+        "xMm": 240.85,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2aa6de"
+      },
+      {
+        "id": "volume7",
+        "label": "Channel 7 volume",
+        "xMm": 257.28,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2aa6de"
+      },
+      {
+        "id": "pitchTwo7",
+        "label": "Channel 7 pitch two",
+        "xMm": 257.28,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#2aa6de"
+      },
+      {
+        "id": "mute7",
+        "label": "Channel 7 mute",
+        "xMm": 248.96,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod7",
+        "label": "Channel 7 mod",
+        "xMm": 248.96,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch7L",
+        "label": "Channel 7 touch plate left",
+        "xMm": 241.28,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch7R",
+        "label": "Channel 7 touch plate right",
+        "xMm": 256.64,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "cvMute8",
+        "label": "CV mute 8",
+        "xMm": 273.28,
+        "yMm": 14.51,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "pitchOne8",
+        "label": "Channel 8 pitch one",
+        "xMm": 273.28,
+        "yMm": 62.4,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 60.2,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#b9bfc4"
+      },
+      {
+        "id": "volume8",
+        "label": "Channel 8 volume",
+        "xMm": 289.71,
+        "yMm": 42.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.09,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#b9bfc4"
+      },
+      {
+        "id": "pitchTwo8",
+        "label": "Channel 8 pitch two",
+        "xMm": 289.71,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#b9bfc4"
+      },
+      {
+        "id": "mute8",
+        "label": "Channel 8 mute",
+        "xMm": 281.39,
+        "yMm": 106.24,
+        "kind": "button",
+        "diameterMm": 9.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e4d2",
+        "bezel": "#bfc2c4"
+      },
+      {
+        "id": "mod8",
+        "label": "Channel 8 mod",
+        "xMm": 281.39,
+        "yMm": 134.83,
+        "kind": "button",
+        "diameterMm": 10.5,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 10.5,
+          "heightMm": 10.5,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "touch8L",
+        "label": "Channel 8 touch plate left",
+        "xMm": 273.71,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "touch8R",
+        "label": "Channel 8 touch plate right",
+        "xMm": 289.07,
+        "yMm": 153.17,
+        "kind": "button",
+        "diameterMm": 13,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 28,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "link0",
+        "label": "Link 1 / 8, audio input",
+        "xMm": 37.97,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link1",
+        "label": "Link 1 / 2",
+        "xMm": 70.83,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link2",
+        "label": "Link 2 / 3",
+        "xMm": 103.47,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link3",
+        "label": "Link 3 / 4",
+        "xMm": 136.11,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link4",
+        "label": "Link 4 / 5",
+        "xMm": 168.53,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link5",
+        "label": "Link 5 / 6",
+        "xMm": 200.96,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link6",
+        "label": "Link 6 / 7",
+        "xMm": 233.17,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link7",
+        "label": "Link 7 / 8",
+        "xMm": 265.81,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "link8",
+        "label": "Link 8 / 1",
+        "xMm": 298.24,
+        "yMm": 122.03,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#f2b32c",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "bezel": "#e8d089"
+      },
+      {
+        "id": "plate0",
+        "label": "Odd CV touch plate",
+        "xMm": 11.52,
+        "yMm": 23.89,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate1",
+        "label": "Gate 1 touch plate",
+        "xMm": 11.52,
+        "yMm": 36.05,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate2",
+        "label": "Gate 2 touch plate",
+        "xMm": 11.52,
+        "yMm": 48.21,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate3",
+        "label": "Gate 3 touch plate",
+        "xMm": 11.52,
+        "yMm": 60.37,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate4",
+        "label": "Gate 4 touch plate",
+        "xMm": 11.52,
+        "yMm": 72.53,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate5",
+        "label": "Gate 5 touch plate",
+        "xMm": 11.52,
+        "yMm": 84.69,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate6",
+        "label": "Gate 6 touch plate",
+        "xMm": 11.52,
+        "yMm": 96.85,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate7",
+        "label": "Gate 7 touch plate",
+        "xMm": 11.52,
+        "yMm": 109.23,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate8",
+        "label": "Gate 8 touch plate",
+        "xMm": 11.52,
+        "yMm": 121.6,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "plate9",
+        "label": "Even CV touch plate",
+        "xMm": 11.52,
+        "yMm": 133.97,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 18,
+          "heightMm": 10,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#e8d089"
+      },
+      {
+        "id": "volume",
+        "label": "Main volume",
+        "xMm": 306.13,
+        "yMm": 82.35,
+        "kind": "fader",
+        "diameterMm": 1.8,
+        "travelMm": 20.31,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "capWidthMm": 4,
+        "capLengthMm": 7,
+        "color": "#141414"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 7.47,
+        "y": 6.4,
+        "diameterMm": 5.5,
+        "color": "#c9cbce",
+        "drive": "hex"
+      },
+      {
+        "x": 312.53,
+        "y": 5.97,
+        "diameterMm": 5.5,
+        "color": "#c9cbce",
+        "drive": "hex"
+      },
+      {
+        "x": 6.83,
+        "y": 149.33,
+        "diameterMm": 5.5,
+        "color": "#c9cbce",
+        "drive": "hex"
+      },
+      {
+        "x": 313.17,
+        "y": 148.91,
+        "diameterMm": 5.5,
+        "color": "#c9cbce",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "audioIn",
+        "label": "Audio in",
+        "xMm": 292.27,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out1",
+        "label": "Channel 1 out",
+        "xMm": 257.28,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out2",
+        "label": "Channel 2 out",
+        "xMm": 224.64,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out3",
+        "label": "Channel 3 out",
+        "xMm": 192.21,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out4",
+        "label": "Channel 4 out",
+        "xMm": 160.0,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out5",
+        "label": "Channel 5 out",
+        "xMm": 127.79,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out6",
+        "label": "Channel 6 out",
+        "xMm": 95.36,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out7",
+        "label": "Channel 7 out",
+        "xMm": 63.15,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "out8",
+        "label": "Channel 8 out",
+        "xMm": 30.72,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "cvOddIn",
+        "label": "Odd CV in",
+        "xMm": 23.89,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate1In",
+        "label": "Gate 1 in",
+        "xMm": 36.05,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate2In",
+        "label": "Gate 2 in",
+        "xMm": 48.21,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate3In",
+        "label": "Gate 3 in",
+        "xMm": 60.37,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate4In",
+        "label": "Gate 4 in",
+        "xMm": 72.53,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate5In",
+        "label": "Gate 5 in",
+        "xMm": 84.69,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate6In",
+        "label": "Gate 6 in",
+        "xMm": 96.85,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate7In",
+        "label": "Gate 7 in",
+        "xMm": 109.23,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "gate8In",
+        "label": "Gate 8 in",
+        "xMm": 121.6,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "cvEvenIn",
+        "label": "Even CV in",
+        "xMm": 133.97,
+        "yMm": 9.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8,
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "mainOdd",
+        "label": "Odd / mono out",
+        "xMm": 146.93,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "mainEven",
+        "label": "Even out",
+        "xMm": 131.36,
+        "yMm": 9.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.landscape.fm/noon",
+      "label": "Maker's product page: photographs of the green top, size, colours"
+    },
+    {
+      "url": "https://www.landscape.fm/s/Noon-Manual-baw6.pdf",
+      "label": "Manual: channels, sliders, buttons, jacks, touch plates"
+    }
+  ]
+}
