@@ -20,11 +20,16 @@
 /* A desk with a name: the largest thing in the bar, a line as high as the bar, and what stands on it held together. */
 .top-left h1.desk-title { font-size: var(--text-l); font-weight: 660; }
 .desk-title .rack-name { max-width: 260px; }
-/* It gives way to everything else, so that the bar never reaches under the one at the right. */
-.top-left:has(> .desk-title) { max-width: calc(100vw - 2 * var(--edge) - 250px); }
-.top-left:has(> .desk-title) > * { flex: none; }
-.top-left > h1.desk-title { flex: 0 1 auto; min-width: 80px; }
-.desk-title > *, .desk-title .k-tip, .desk-title .k-menu-trigger, .desk-title .rack-name { min-width: 0; }
+/*
+ * Where the bar has no room, the way to more and the menu stay in the window and the rest gives way, in this order: what
+ * else is on the desk folds into "+n" (DeskBar), the desk's name shortens down to a few letters, then the rack's.
+ */
+.top-left { max-width: calc(100vw - 2 * var(--edge) + 28px); }
+.top-left > * { flex: none; }
+.top-left > :is(h1, .desk-bar__group, .rack-state) { flex: 0 1 auto; min-width: 0; }
+.top-left > :is(h1, .desk-bar__group) :is(.desk-bar__at-hand, h1, .desk-bar__name, .k-menu-button, .k-tip, .k-menu-trigger, .rack-name, .rack-naming) { min-width: 0; }
+.top-left > h1.desk-title { flex-shrink: 1000; min-width: 80px; }
+.rack-state { overflow: hidden; text-overflow: ellipsis; }
 .top-left > i.desk-title__rule { align-self: stretch; height: auto; margin: -4px 8px -4px 6px; background: var(--hairline); }
 .desk-bar__group { display: flex; align-items: center; gap: 2px; border-radius: var(--round-2); outline: 1px solid var(--hairline-faint); outline-offset: -1px; }
 .desk-bar__group .k-menu-trigger { padding-inline: 13px; }
@@ -33,6 +38,30 @@
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }
+  /* A menu of the bar hangs from the bar's left end: from a button near the right edge it would leave the window. */
+  .top-left .k-menu-button { position: static; }
+  .top-left .k-menu-button > .k-menu { box-sizing: border-box; right: auto; left: 0; max-width: calc(100vw - 2 * var(--edge) + 12px); }
+}
+/* The desk's name makes the bar longer: beside the one at the right it keeps clear of it, and sooner that one goes below. */
+@media (min-width: 761px) {
+  .top-left:has(> .desk-title) { max-width: calc(100vw - 2 * var(--edge) - 250px); }
+}
+@media (max-width: 760px) {
+  .studio:has(.desk-title) .top-right { top: 66px; }
+  .top-left:has(> .desk-title) .k-menu-button { position: static; }
+  .top-left:has(> .desk-title) .k-menu-button > .k-menu { right: auto; left: 0; }
+}
+/* With the desk's name in it the bar also closes up, so that each name keeps some letters. */
+@media (max-width: 480px) {
+  .top-left:has(> .desk-title) .k-menu-trigger { gap: 4px; padding-inline: 6px; }
+  .top-left:has(> .desk-title) .k-logo { padding: 0 2px; }
+  .top-left:has(> .desk-title) > i.desk-title__rule { margin-inline: 2px; }
+}
+/* At the narrowest the mark goes as well. */
+@media (max-width: 379px) {
+  .top-left:has(> .desk-title) > :is(.k-logo, .k-logo + i) { display: none; }
+  .top-left:has(> .desk-title) .k-menu-trigger { padding-inline: 4px; }
+  .top-left > h1.desk-title { min-width: 72px; }
 }
 .rack-naming { box-sizing: border-box; width: 240px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--round-2); background: var(--lit-more); color: var(--light); font: inherit; }
 .rack-mark { padding: 1px 7px; border-radius: var(--round); background: var(--light); color: var(--ink); font-size: var(--text-s); font-weight: 600; }
