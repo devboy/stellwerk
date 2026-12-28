@@ -18,8 +18,12 @@ function gearBody({ unit }: Standing, ray: THREE.Ray, slop: number, scratch: Scr
   scratch.box.max.set(maxX, max.y - min.y, maxZ);
   scratch.box.expandByScalar(slop);
   scratch.ray.copy(ray).applyMatrix4(scratch.into.copy(unit.object.matrixWorld).invert());
-  return scratch.ray.intersectBox(scratch.box, scratch.hit) ? scratch.ray.origin.distanceTo(scratch.hit) : Infinity;
+  return boxHit(scratch);
 }
+
+/** How far off `scratch.ray` meets `scratch.box`. */
+const boxHit = ({ ray, box, hit }: Scratch): number =>
+  ray.intersectBox(box, hit) ? ray.origin.distanceTo(hit) : Infinity;
 
 type Scratch = { box: THREE.Box3; ray: THREE.Ray; into: THREE.Matrix4; hit: THREE.Vector3 };
 
@@ -59,8 +63,14 @@ export function createThingBodies(things: DeskThings, studio: () => readonly Stu
       }
       // Its leaves and arms, not a box around them, so that what stands behind a gap is reached.
       meets.ray.copy(ray);
-      for (const { thing, shape } of studio()) {
-        const distance = (shape && meets.intersectObject(shape)[0]?.distance) ?? Infinity;
+      for (const { thing, body } of studio()) {
+        let distance = Infinity;
+        if (body instanceof THREE.Box3) {
+          const slop = Math.max(SLOP_MM, slopMm(body.distanceToPoint(ray.origin)));
+          scratch.box.copy(body).expandByScalar(slop);
+          scratch.ray.copy(ray);
+          distance = boxHit(scratch);
+        } else if (body) distance = meets.intersectObject(body)[0]?.distance ?? Infinity;
         if (distance < (best?.distance ?? Infinity)) best = { thing, distance };
       }
       return best;

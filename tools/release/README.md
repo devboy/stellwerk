@@ -1,6 +1,12 @@
 # Releasing
 
-`check.sh` checks a joined head, `publish.sh` puts a commit on `main` and waits for GitHub.
+Every change is a pull request against `main`, one for each thing, and none waits for another. One that needs another is opened against the branch of that one.
+
+1. GitHub checks it, in about five minutes, and takes its pictures.
+2. Meanwhile somebody looks at what is new in it: `node tools/release/approve.mjs <number> review "<what was seen>"`. Where nothing is to be seen, that is what it says. Pictures that differ on purpose are approved with `pictures` in place of `review`. Both hold for the last commit only.
+3. `node tools/release/join.mjs <number>…` joins those that are ready, has GitHub check the join, and makes exactly that commit `main`. The page tried in a browser there is the one that is published. If a join of several is red, each goes in alone. `--dry` says only what stands in the way.
+
+A check that goes red and then green on the same commit is not to be trusted: it is taken out of the required ones at once, with an issue, and mended or deleted within a day. It comes back after ten green runs in a row.
 
 ## Pictures
 

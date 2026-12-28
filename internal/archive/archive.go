@@ -23,7 +23,7 @@ import (
 const (
 	// Format is the newest version of the file. A file says the oldest one that can say all of it, and from formatKinds on
 	// also what it holds.
-	Format      = 6
+	Format      = 7
 	formatPlain = 1
 	formatKinds = 2
 	formatDesks = 3
@@ -32,6 +32,8 @@ const (
 	formatStudio = 5
 	// formatTags is that of a desk with tags on its cables, or of a saved patch that knows some.
 	formatTags = 6
+	// formatHolder is that of a desk that says where the cable holder is.
+	formatHolder = 7
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -129,6 +131,9 @@ func formatOf(a Archive) int {
 	away := a.Away
 	if a.Kind != KindEverything {
 		away = nil
+	}
+	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return d.Holder != nil }) {
+		return formatHolder
 	}
 	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return len(d.Tags) > 0 }) ||
 		keeps(away, func(cable planning.AwayCable) bool { return len(cable.Tags) > 0 }) {
