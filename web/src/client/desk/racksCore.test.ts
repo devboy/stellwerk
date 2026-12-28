@@ -16,8 +16,8 @@ import type { KeptHistory } from '../historyStore.ts';
 import type { Racks } from '../edits/createEdits.ts';
 import { createDeskHolder } from '../store/deskHolder.ts';
 import type { DeskHistory } from './deskDocument.ts';
-import type { Stacks } from './journal.ts';
-import { createRacks, type Deletions } from './racks.ts';
+import type { KeptDeletions, KeptJournal } from '../history/keptSteps.ts';
+import { createRacks } from './racks.ts';
 
 const root = new URL('../../../..', import.meta.url);
 const shipped = (id: string) => JSON.parse(readFileSync(new URL(`data/library/${id}/module.json`, root), 'utf8'));
@@ -101,7 +101,8 @@ async function core(t: TestContext) {
 
 /** What this browser keeps, and a window over it. */
 function browser(backend: ReturnType<typeof httpBackend>) {
-  const records = new Map<string, unknown>();
+  const records = new Map<string, unknown>(),
+    journals = new Map<string, KeptJournal>();
   const read = async <Kept>(key: string) => structuredClone((records.get(key) as Kept | undefined) ?? null);
   const keep = async (key: string, record: unknown) => void records.set(key, structuredClone(record));
   const desks = createDeskHolder(backend, () => () => {});
@@ -115,13 +116,15 @@ function browser(backend: ReturnType<typeof httpBackend>) {
       {
         store: desks,
         histories: { read: id => read<DeskHistory>(id), keep },
-        journal: id => ({
-          read: () => read<Stacks>(`journal ${id}`),
-          keep: stacks => keep(`journal ${id}`, stacks),
-        }),
         deletedRacks: async () => new Set(),
         setDeleted: async () => {},
-        deletions: { read: () => read<Deletions>('deletions'), keep: kept => keep('deletions', kept) },
+        steps: {
+          journals: {
+            read: async () => structuredClone(journals),
+            keep: async (id, journal) => void journals.set(id, structuredClone(journal)),
+          },
+          deletions: { read: () => read<KeptDeletions>('deletions'), keep: kept => keep('deletions', kept) },
+        },
       },
     );
     assert.equal(await racks.take(null), true);

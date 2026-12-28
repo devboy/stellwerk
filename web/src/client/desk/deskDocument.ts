@@ -9,7 +9,8 @@ import type { DeskHolder } from '../store/deskHolder.ts';
 import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';
-import type { Taken, Way } from './journal.ts';
+import type { Taken } from '../history/history.ts';
+import type { Way } from '../history/steps.ts';
 import { UNDO_STEPS } from '../../model/limits.ts';
 
 export type DeskStore = Pick<DeskHolder, 'desksNow' | 'changeDesk'>;

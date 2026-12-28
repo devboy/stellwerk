@@ -1,0 +1,1811 @@
+{
+ "a rack alone with five steps": {
+  "opens": "rack",
+  "kept": {
+   "desks": [],
+   "records": {},
+   "racks": {
+    "rack": {
+     "project": {
+      "version": 1,
+      "name": "a5",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 5
+    }
+   },
+   "histories": [
+    [
+     null,
+     {
+      "etag": "a5",
+      "project": {
+       "version": 1,
+       "name": "a5",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "rack 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a2",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a3",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a4",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": [
+       [
+        "past",
+        0,
+        "Made a1"
+       ],
+       [
+        "past",
+        1,
+        "Made a2"
+       ],
+       [
+        "past",
+        2,
+        "Made a3"
+       ],
+       [
+        "past",
+        3,
+        "Made a4"
+       ],
+       [
+        "past",
+        4,
+        "Made a5"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "undone": [
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a3"
+     ]
+    ],
+    "last": "Made a5",
+    "racks": {
+     "rack": "a4"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a2"
+     ]
+    ],
+    "last": "Made a4",
+    "racks": {
+     "rack": "a3"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a1"
+     ]
+    ],
+    "last": "Made a3",
+    "racks": {
+     "rack": "a2"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "rack",
+      "rack 0"
+     ]
+    ],
+    "last": "Made a2",
+    "racks": {
+     "rack": "a1"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": "Made a1",
+    "racks": {
+     "rack": "rack 0"
+    },
+    "desks": {},
+    "deleted": []
+   }
+  ],
+  "redone": [
+   {
+    "racks": {
+     "rack": "a1"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a2"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a3"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a4"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a5"
+    },
+    "desks": {},
+    "deleted": []
+   }
+  ]
+ },
+ "a desk of three racks with steps of two documents": {
+  "opens": "b",
+  "kept": {
+   "desks": [
+    {
+     "format": 1,
+     "id": "on-rack",
+     "things": [
+      {
+       "id": "rack",
+       "rack": "rack",
+       "place": {
+        "x": 0,
+        "z": 0
+       }
+      },
+      {
+       "id": "b",
+       "rack": "b",
+       "place": {
+        "x": 700,
+        "z": 0
+       }
+      },
+      {
+       "id": "c",
+       "rack": "c",
+       "place": {
+        "x": 700,
+        "z": 0
+       }
+      },
+      {
+       "id": "one",
+       "gear": "maker/box",
+       "place": {
+        "x": 500,
+        "z": 0
+       }
+      },
+      {
+       "id": "two",
+       "gear": "maker/box",
+       "place": {
+        "x": 500,
+        "z": 0
+       }
+      }
+     ],
+     "cables": []
+    }
+   ],
+   "records": {
+    "on-rack": {
+     "etag": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}},{\"id\":\"two\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}",
+     "undo": [
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "b"
+         }
+        },
+        {
+         "takeAway": {
+          "thing": "rack"
+         }
+        }
+       ],
+       "title": "Put b on the desk"
+      },
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "c"
+         }
+        }
+       ],
+       "title": "Put c on the desk"
+      },
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "one"
+         }
+        }
+       ],
+       "title": "Put a box beside b"
+      },
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "two"
+         }
+        }
+       ],
+       "title": "Took both from the file"
+      }
+     ],
+     "redo": []
+    },
+    "journal on-rack": {
+     "undo": [
+      [
+       {
+        "id": "desk/on-rack",
+        "from": "",
+        "to": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "desk/on-rack",
+        "from": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}",
+        "to": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "b",
+        "from": "b 0",
+        "to": "b1"
+       }
+      ],
+      [
+       {
+        "id": "b",
+        "from": "b1",
+        "to": "b2"
+       },
+       {
+        "id": "desk/on-rack",
+        "from": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}",
+        "to": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "c",
+        "from": "c 0",
+        "to": "c1"
+       }
+      ],
+      [
+       {
+        "id": "rack",
+        "from": "a1",
+        "to": "a2"
+       },
+       {
+        "id": "c",
+        "from": "c1",
+        "to": "c2"
+       },
+       {
+        "id": "desk/on-rack",
+        "from": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}",
+        "to": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"c\",\"rack\":\"c\",\"place\":{\"x\":700,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}},{\"id\":\"two\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "rack",
+        "from": "a2",
+        "to": "a3"
+       }
+      ]
+     ],
+     "redo": [],
+     "recorded": true
+    }
+   },
+   "racks": {
+    "rack": {
+     "project": {
+      "version": 1,
+      "name": "a3",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 3
+    },
+    "b": {
+     "project": {
+      "version": 1,
+      "name": "b2",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 2
+    },
+    "c": {
+     "project": {
+      "version": 1,
+      "name": "c2",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 2
+    }
+   },
+   "histories": [
+    [
+     null,
+     {
+      "etag": "a3",
+      "project": {
+       "version": 1,
+       "name": "a3",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "rack 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a2",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": [
+       [
+        "past",
+        1,
+        "Took both from the file"
+       ]
+      ]
+     }
+    ],
+    [
+     "b",
+     {
+      "etag": "b2",
+      "project": {
+       "version": 1,
+       "name": "b2",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "b 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "b1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": [
+       [
+        "past",
+        1,
+        "Put a box beside b"
+       ]
+      ]
+     }
+    ],
+    [
+     "c",
+     {
+      "etag": "c2",
+      "project": {
+       "version": 1,
+       "name": "c2",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "c 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "c1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": [
+       [
+        "past",
+        1,
+        "Took both from the file"
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  "undone": [
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a1"
+     ],
+     [
+      "c",
+      "c1"
+     ]
+    ],
+    "last": null,
+    "racks": {
+     "rack": "a2",
+     "b": "b2",
+     "c": "c2"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack",
+      "two"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "c",
+      "c 0"
+     ]
+    ],
+    "last": "Took both from the file",
+    "racks": {
+     "rack": "a1",
+     "b": "b2",
+     "c": "c1"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "b",
+      "b1"
+     ]
+    ],
+    "last": null,
+    "racks": {
+     "rack": "a1",
+     "b": "b2",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "b",
+      "b 0"
+     ]
+    ],
+    "last": "Put a box beside b",
+    "racks": {
+     "rack": "a1",
+     "b": "b1",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": null,
+    "racks": {
+     "rack": "a1",
+     "b": "b 0",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": "Put c on the desk",
+    "racks": {
+     "rack": "a1",
+     "b": "b 0",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": "Put b on the desk",
+    "racks": {
+     "rack": "a1",
+     "b": "b 0",
+     "c": "c 0"
+    },
+    "desks": {},
+    "deleted": []
+   }
+  ],
+  "redone": [
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b 0",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b 0",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b1",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b2",
+     "c": "c 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b2",
+     "c": "c1"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a2",
+     "b": "b2",
+     "c": "c2"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack",
+      "two"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a3",
+     "b": "b2",
+     "c": "c2"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "c",
+      "one",
+      "rack",
+      "two"
+     ]
+    },
+    "deleted": []
+   }
+  ]
+ },
+ "a rack deleted after other steps": {
+  "opens": "rack",
+  "kept": {
+   "desks": [
+    {
+     "format": 1,
+     "id": "on-rack",
+     "things": [
+      {
+       "id": "rack",
+       "rack": "rack",
+       "place": {
+        "x": 0,
+        "z": 0
+       }
+      },
+      {
+       "id": "b",
+       "rack": "b",
+       "place": {
+        "x": 700,
+        "z": 0
+       }
+      }
+     ],
+     "cables": []
+    }
+   ],
+   "records": {
+    "on-rack": {
+     "etag": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}",
+     "undo": [
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "b"
+         }
+        },
+        {
+         "takeAway": {
+          "thing": "rack"
+         }
+        }
+       ],
+       "title": "Put b on the desk"
+      }
+     ],
+     "redo": []
+    },
+    "journal on-rack": {
+     "undo": [
+      [
+       {
+        "id": "desk/on-rack",
+        "from": "",
+        "to": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":700,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "rack",
+        "from": "a1",
+        "to": "a2"
+       }
+      ]
+     ],
+     "redo": [],
+     "recorded": true
+    },
+    "deleted": [
+     "b"
+    ],
+    "deletions": {
+     "undo": [
+      "b"
+     ]
+    }
+   },
+   "racks": {
+    "rack": {
+     "project": {
+      "version": 1,
+      "name": "a2",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 2
+    },
+    "b": {
+     "project": {
+      "version": 1,
+      "name": "b 0",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 0
+    }
+   },
+   "histories": [
+    [
+     null,
+     {
+      "etag": "a2",
+      "project": {
+       "version": 1,
+       "name": "a2",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "rack 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": []
+     }
+    ]
+   ]
+  },
+  "undone": [
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a1"
+     ]
+    ],
+    "last": null,
+    "racks": {
+     "rack": "a2",
+     "b": "b 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": null,
+    "racks": {
+     "rack": "a1",
+     "b": "b 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "rack",
+      "rack 0"
+     ]
+    ],
+    "last": "Put b on the desk",
+    "racks": {
+     "rack": "a1",
+     "b": "b 0"
+    },
+    "desks": {},
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": null,
+    "racks": {
+     "rack": "rack 0",
+     "b": "b 0"
+    },
+    "desks": {},
+    "deleted": []
+   }
+  ],
+  "redone": [
+   {
+    "racks": {
+     "rack": "rack 0",
+     "b": "b 0"
+    },
+    "desks": {},
+    "deleted": [
+     "b"
+    ]
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b 0"
+    },
+    "desks": {},
+    "deleted": [
+     "b"
+    ]
+   },
+   {
+    "racks": {
+     "rack": "a1",
+     "b": "b 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": [
+     "b"
+    ]
+   },
+   {
+    "racks": {
+     "rack": "a2",
+     "b": "b 0"
+    },
+    "desks": {
+     "on-rack": [
+      "b",
+      "rack"
+     ]
+    },
+    "deleted": [
+     "b"
+    ]
+   }
+  ]
+ },
+ "the last rack of a desk deleted after other steps": {
+  "opens": "desk/on-b",
+  "kept": {
+   "desks": [
+    {
+     "format": 1,
+     "id": "on-b",
+     "things": [
+      {
+       "id": "one",
+       "gear": "maker/box",
+       "place": {
+        "x": 500,
+        "z": 0
+       }
+      }
+     ],
+     "cables": []
+    }
+   ],
+   "records": {
+    "on-b": {
+     "etag": "{\"format\":1,\"id\":\"on-b\",\"things\":[{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}",
+     "undo": [
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "one"
+         }
+        },
+        {
+         "takeAway": {
+          "thing": "b"
+         }
+        }
+       ],
+       "title": "Added a box"
+      },
+      {
+       "ops": [
+        {
+         "put": {
+          "thing": {
+           "id": "b",
+           "rack": "b",
+           "place": {
+            "x": 0,
+            "z": 0
+           }
+          }
+         }
+        }
+       ],
+       "title": "Deleted a rack"
+      }
+     ],
+     "redo": []
+    },
+    "journal on-b": {
+     "undo": [
+      [
+       {
+        "id": "desk/on-b",
+        "from": "",
+        "to": "{\"format\":1,\"id\":\"on-b\",\"things\":[{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}"
+       }
+      ],
+      [
+       {
+        "id": "b",
+        "from": "b 0",
+        "to": "b1"
+       }
+      ],
+      [
+       {
+        "id": "desk/on-b",
+        "from": "{\"format\":1,\"id\":\"on-b\",\"things\":[{\"id\":\"b\",\"rack\":\"b\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}",
+        "to": "{\"format\":1,\"id\":\"on-b\",\"things\":[{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}"
+       }
+      ]
+     ],
+     "redo": [],
+     "recorded": true
+    },
+    "deleted": [
+     "b"
+    ],
+    "deletions": {
+     "undo": [
+      "b"
+     ],
+     "desks": {
+      "undo": [
+       "on-b"
+      ]
+     }
+    }
+   },
+   "racks": {
+    "b": {
+     "project": {
+      "version": 1,
+      "name": "b1",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 1
+    }
+   },
+   "histories": [
+    [
+     "b",
+     {
+      "etag": "b1",
+      "project": {
+       "version": 1,
+       "name": "b1",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "b 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": []
+     }
+    ]
+   ]
+  },
+  "undone": [
+   {
+    "upcoming": [
+     [
+      "b",
+      "b 0"
+     ]
+    ],
+    "last": "Deleted a rack",
+    "racks": {
+     "b": "b1"
+    },
+    "desks": {
+     "on-b": [
+      "b",
+      "one"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": null,
+    "racks": {
+     "b": "b 0"
+    },
+    "desks": {
+     "on-b": [
+      "b",
+      "one"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": "Added a box",
+    "racks": {
+     "b": "b 0"
+    },
+    "desks": {},
+    "deleted": []
+   }
+  ],
+  "redone": [
+   {
+    "racks": {
+     "b": "b 0"
+    },
+    "desks": {
+     "on-b": [
+      "b",
+      "one"
+     ]
+    },
+    "deleted": [
+     "b"
+    ]
+   },
+   {
+    "racks": {
+     "b": "b 0"
+    },
+    "desks": {
+     "on-b": [
+      "one"
+     ]
+    },
+    "deleted": [
+     "b"
+    ]
+   }
+  ]
+ },
+ "steps from before there was an order of them": {
+  "opens": "rack",
+  "kept": {
+   "desks": [
+    {
+     "format": 1,
+     "id": "on-rack",
+     "things": [
+      {
+       "id": "rack",
+       "rack": "rack",
+       "place": {
+        "x": 0,
+        "z": 0
+       }
+      },
+      {
+       "id": "one",
+       "gear": "maker/box",
+       "place": {
+        "x": 500,
+        "z": 0
+       }
+      }
+     ],
+     "cables": []
+    }
+   ],
+   "records": {
+    "on-rack": {
+     "etag": "{\"format\":1,\"id\":\"on-rack\",\"things\":[{\"id\":\"rack\",\"rack\":\"rack\",\"place\":{\"x\":0,\"z\":0}},{\"id\":\"one\",\"gear\":\"maker/box\",\"place\":{\"x\":500,\"z\":0}}],\"cables\":[]}",
+     "undo": [
+      {
+       "ops": [
+        {
+         "takeAway": {
+          "thing": "one"
+         }
+        },
+        {
+         "takeAway": {
+          "thing": "rack"
+         }
+        }
+       ],
+       "title": "Added a box"
+      }
+     ],
+     "redo": []
+    }
+   },
+   "racks": {
+    "rack": {
+     "project": {
+      "version": 1,
+      "name": "a3",
+      "definitions": [],
+      "instances": [],
+      "case": {
+       "name": "Case",
+       "banks": [],
+       "rows": [],
+       "placements": [],
+       "sourceNotes": [],
+       "geometryConfidence": "unmeasured"
+      },
+      "patch": {
+       "connections": [],
+       "paths": []
+      }
+     },
+     "revision": 3
+    }
+   },
+   "histories": [
+    [
+     null,
+     {
+      "etag": "a3",
+      "project": {
+       "version": 1,
+       "name": "a3",
+       "definitions": [],
+       "instances": [],
+       "case": {
+        "name": "Case",
+        "banks": [],
+        "rows": [],
+        "placements": [],
+        "sourceNotes": [],
+        "geometryConfidence": "unmeasured"
+       },
+       "patch": {
+        "connections": [],
+        "paths": []
+       }
+      },
+      "past": [
+       {
+        "version": 1,
+        "name": "rack 0",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a1",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       },
+       {
+        "version": 1,
+        "name": "a2",
+        "definitions": [],
+        "instances": [],
+        "case": {
+         "name": "Case",
+         "banks": [],
+         "rows": [],
+         "placements": [],
+         "sourceNotes": [],
+         "geometryConfidence": "unmeasured"
+        },
+        "patch": {
+         "connections": [],
+         "paths": []
+        }
+       }
+      ],
+      "future": [],
+      "titles": []
+     }
+    ]
+   ]
+  },
+  "undone": [
+   {
+    "upcoming": [
+     [
+      "rack",
+      "a1"
+     ]
+    ],
+    "last": null,
+    "racks": {
+     "rack": "a2"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [
+     [
+      "rack",
+      "rack 0"
+     ]
+    ],
+    "last": null,
+    "racks": {
+     "rack": "a1"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "upcoming": [],
+    "last": null,
+    "racks": {
+     "rack": "rack 0"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   }
+  ],
+  "redone": [
+   {
+    "racks": {
+     "rack": "a1"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a2"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   },
+   {
+    "racks": {
+     "rack": "a3"
+    },
+    "desks": {
+     "on-rack": [
+      "one",
+      "rack"
+     ]
+    },
+    "deleted": []
+   }
+  ]
+ }
+}

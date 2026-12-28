@@ -1,16 +1,10 @@
 /**
- * The open documents: which one is at hand, which share a desk and with it a journal, and how long one that was open
- * stays warm. A rack is a document, and so is a desk.
+ * The open documents: which one is at hand, which share a desk, and how long one that was open stays warm. A rack is a
+ * document, and so is a desk. Whose step is next is said by the history, which is told what is shown.
  */
-import {
-  createJournal,
-  type Gone,
-  type Journal,
-  type KeptStacks,
-  type Part,
-  type Undoable,
-  type Way,
-} from './journal.ts';
+import { createHistory, type InSight, type RackList, type Undoable } from '../history/history.ts';
+import type { KeptSteps } from '../history/keptSteps.ts';
+import type { Step, Way } from '../history/steps.ts';
 
 export type HeldDocument = Undoable & {
   /** Reads what is stored, with its history; again, it brings itself up to date. False if it cannot. */
@@ -25,6 +19,13 @@ export type HeldDocument = Undoable & {
 
 /** One part of a step: what is done to which document. */
 export type Making<D> = { id: string; make(document: D): Promise<boolean> };
+/** What a step is besides its parts. */
+export type Whole = Pick<Step, 'title' | 'deleted'> & {
+  /** Comes after all parts. If it throws, they are taken back. */
+  lastly?(): Promise<unknown>;
+};
+
+const NONE_DELETED: RackList = { deleted: async () => new Set(), setDeleted: async () => {} };
 
 type Options<D> = {
   create(id: string): D;
@@ -34,17 +35,23 @@ type Options<D> = {
   refuse(why: string): void;
   /** What was last said to have gone wrong. */
   trouble(): string;
-  /** Where the journal of a desk is kept. */
-  journal?(desk: string): KeptStacks;
-  /** The documents that are gone for now; a journal passes them over. */
-  gone?: Gone;
+  /** Where the list of steps is kept; without it, for as long as the page is open. */
+  steps?: KeptSteps;
+  /** The racks that are deleted, and how a step deletes them or brings them back. */
+  list?: RackList;
 };
 
-export function createHub<D extends HeldDocument>({ create, warm, refuse, trouble, journal: kept, gone }: Options<D>) {
+export function createHub<D extends HeldDocument>({
+  create,
+  warm,
+  refuse,
+  trouble,
+  steps,
+  list = NONE_DELETED,
+}: Options<D>) {
   /** The one used longest ago comes first. */
   const held = new Map<string, { document: D; unheard: () => void }>();
   const desks = new Map<string, readonly string[]>(),
-    journals = new Map<string, Journal>(),
     listeners = new Set<() => void>();
   let atHand: string | null = null,
     opening = 0;
@@ -86,20 +93,23 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     drop(id);
     return null;
   }
-  function journalOf(id: string): Journal {
-    const desk = deskOf(id),
-      key = desk ?? id;
-    let journal = journals.get(key);
-    // A rack alone has its history, which says the same as a journal would.
-    if (!journal)
-      journals.set(key, (journal = createJournal(open, desk === undefined ? undefined : kept?.(desk), gone)));
-    return journal;
-  }
+  const history = createHistory({ document: open, list, kept: steps });
+  /** Where a step of this document is made. */
+  const placeOf = (id: string) => ({ on: deskOf(id) ?? id, beside: beside(id) });
+  const inSight = (): InSight | null => (atHand === null ? null : { atHand, ...placeOf(atHand) });
 
-  /** Makes one step of one or two parts. If a part fails, the ones before it are taken back. */
-  async function together(parts: readonly Making<D>[]): Promise<boolean> {
-    const made: Part[] = [],
-      journal = journalOf(parts[0]!.id);
+  /**
+   * Makes one step of any number of parts. If a part fails, or what comes after them, the ones before it are taken back.
+   * A deletion is one step on every desk it changes.
+   */
+  async function together(parts: readonly Making<D>[], { lastly, ...whole }: Whole = {}): Promise<boolean> {
+    const made: { id: string; document: D; from: string | undefined }[] = [],
+      places = (whole.deleted ? parts : parts.slice(0, 1)).map(({ id }) => placeOf(id));
+    const takeBack = async () => {
+      for (const { document } of made.toReversed()) await document.step('undo', true);
+      const parts = made.map(({ id, document, from }) => ({ id, was: from, is: document.revision() }));
+      await history.gaveUp(parts, places);
+    };
     for (const { id, make } of parts) {
       // A held document is changed in the same turn, so that it is busy before anyone else asks.
       const document = held.get(id)?.document ?? (await open(id)),
@@ -108,22 +118,22 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
         if (!made.length) return false;
         // Taking the parts back would wipe what was said about the one that failed.
         const why = trouble();
-        for (const part of made.reverse()) await (await open(part.id))?.step('undo', true);
-        await journal.did([]);
+        await takeBack();
         if (why) refuse(why);
         return false;
       }
-      made.push({ id, from, to: document.revision() });
+      made.push({ id, document, from });
     }
-    await journal.did(made);
+    const did = made.map(({ id, document, from }) => ({ id, from, to: document.revision() }));
+    if (lastly)
+      try {
+        await lastly();
+      } catch (cause) {
+        if (made.length) await takeBack();
+        throw cause;
+      }
+    await history.did({ ...whole, parts: did, ...(!whole.deleted && { on: places[0]!.on }) }, places);
     return true;
-  }
-
-  /** Takes back, or makes again, what was done last on the desk of this document. */
-  async function stepOn(id: string, way: Way): Promise<boolean> {
-    const { done, refused } = await journalOf(id).step(way, id, deskOf(id) === undefined);
-    if (refused) refuse(refused);
-    return done;
   }
 
   return {
@@ -180,7 +190,7 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
       tell();
       return loaded;
     },
-    /** Puts documents on one desk, or takes the desk apart with none. From then on they share one journal. */
+    /** Puts documents on one desk, or takes the desk apart with none. From then on one order of undo is theirs. */
     share(desk: string, members: readonly string[]) {
       if (members.length) desks.set(desk, members);
       else desks.delete(desk);
@@ -192,16 +202,20 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     /** The documents that are open on the desk at hand, the one at hand among them. */
     beside: (): D[] => (atHand === null ? [] : beside(atHand).flatMap(id => held.get(id)?.document ?? [])),
     /** Makes one step in the document at hand. */
-    async make(make: (document: D) => Promise<boolean>): Promise<boolean> {
-      return atHand === null ? false : together([{ id: atHand, make }]);
+    async make(make: (document: D) => Promise<boolean>, title?: string): Promise<boolean> {
+      return atHand === null ? false : together([{ id: atHand, make }], title === undefined ? {} : { title });
     },
-    /** The documents the next step that way would change, by their ids. */
-    async upcoming(way: Way): Promise<readonly string[]> {
-      return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, deskOf(atHand) === undefined);
+    /** What is shown now, for asking about a step and then taking the same one. */
+    inSight,
+    /** The next step that way of what is shown, or null without one. */
+    upcoming: async (way: Way, sight = inSight()): Promise<Step | null> => sight && history.upcoming(way, sight),
+    /** Takes back, or makes again, what was done last of what is shown. */
+    async step(way: Way, sight = inSight()): Promise<boolean> {
+      if (!sight) return false;
+      const { done, refused } = await history.step(way, sight);
+      if (refused) refuse(refused);
+      return done;
     },
-    /** Takes back, or makes again, what was done last on the desk at hand. */
-    step: async (way: Way): Promise<boolean> => atHand !== null && stepOn(atHand, way),
-    stepOn,
     /** Another window has saved something. */
     async follow() {
       if (atHand !== null) await Promise.all(beside(atHand).map(id => held.get(id)?.document.follow()));
