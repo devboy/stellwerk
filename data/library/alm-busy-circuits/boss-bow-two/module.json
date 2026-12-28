@@ -17,8 +17,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://busycircuits.com/pages/alm027",
-    "label": "Maker page, power: +12V 40mA / -12V 10mA"
+    "url": "https://assets.busycircuits.com/docs/alm027-manual.pdf",
+    "label": "Maker manual, power: +12V 40mA / -12V 10mA"
   },
   "ports": [
     {

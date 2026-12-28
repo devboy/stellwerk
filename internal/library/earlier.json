@@ -351,7 +351,8 @@
 		"803781c366a4e514"
 	],
 	"alm-busy-circuits/boss-bow-two": [
-		"28eb6f98a87ec20b"
+		"28eb6f98a87ec20b",
+		"66829f463310da1c"
 	],
 	"alm-busy-circuits/cizzle": [
 		"977e836cf8d038b6",
@@ -395,6 +396,7 @@
 		"f89f74c43ff77f0a"
 	],
 	"alm-busy-circuits/pamelas-disco": [
+		"a9e1f00797d75ac0",
 		"bf27355908afcf11"
 	],
 	"alm-busy-circuits/pamelas-new-workout": [
@@ -2472,6 +2474,7 @@
 		"3fec9dc454e7bdba"
 	],
 	"make-noise/gte": [
+		"9677235c9bcdfd3f",
 		"f8273c73696ba027"
 	],
 	"make-noise/jumbler": [
@@ -2512,7 +2515,8 @@
 		"1e32d754af28cc3e"
 	],
 	"make-noise/multiwave": [
-		"32c26853162af1fd"
+		"32c26853162af1fd",
+		"71b58840f056d859"
 	],
 	"make-noise/mysteron": [
 		"3fa111dc1b1858e2"
@@ -4122,6 +4126,7 @@
 		"d6b5ef00b19bedfb"
 	],
 	"xaoc-devices/erfurt": [
+		"cb85e919dc2d0394",
 		"f2598217ee19b393"
 	],
 	"xaoc-devices/hel": [

@@ -5,7 +5,7 @@
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,
-  "description": "An 8-bit up and down counter with a gate output for every bit, so it divides a clock or an audio signal in eight steps. In the Leibniz system its count also drives wavetables and patterns in other modules.",
+  "description": "An 8-bit up and down counter with a gate output for every bit, so it divides a clock or an audio signal in eight steps. In the Leibniz system its count also drives wavetables and patterns in other modules. The default of the clock prescaler switch and which way it moves are assumed.",
   "does": [
     "utility",
     "sequencer"
@@ -16,8 +16,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://xaocdevices.com/main/erfurt/",
-    "label": "Maker page: Current draw: +25mA/-30mA"
+    "url": "http://xaocdevices.com/manuals/xaoc_erfurt_manual.pdf",
+    "label": "Maker manual, current draw: +25mA/-30mA"
   },
   "ports": [
     {

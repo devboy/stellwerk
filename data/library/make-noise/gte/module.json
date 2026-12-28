@@ -17,8 +17,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://www.makenoisemusic.com/modules/gte/",
-    "label": "Maker product page and manual, power: 25mA @+12V, 2mA @-12V"
+    "url": "https://www.makenoise-manuals.com/gte/gte-manual.pdf",
+    "label": "Maker manual, power: 25mA @+12V, 2mA @-12V"
   },
   "ports": [
     {

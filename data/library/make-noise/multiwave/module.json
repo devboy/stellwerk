@@ -11,13 +11,13 @@
     "source"
   ],
   "power": {
-    "plus12Ma": 250,
+    "plus12Ma": 230,
     "minus12Ma": 5,
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://www.makenoisemusic.com/modules/multiwave/",
-    "label": "Maker product page, power: 250mA @+12V, 5mA @-12V (the manual says 230mA @+12V)"
+    "url": "https://www.makenoise-manuals.com/multiwave/multiwave-manual.pdf",
+    "label": "Maker manual, power: 230mA @+12V, 5mA @-12V (the product page says 250mA @+12V)"
   },
   "ports": [
     {

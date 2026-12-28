@@ -17,8 +17,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://busycircuits.com/pages/alm049",
-    "label": "Maker page, power: +12V 90mA / -12V 0mA"
+    "url": "https://assets.busycircuits.com/docs/alm049-manual.pdf",
+    "label": "Maker manual, supply: 90mA +12V / 0mA -12V"
   },
   "ports": [
     {
