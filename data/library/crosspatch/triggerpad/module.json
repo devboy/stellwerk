@@ -1,0 +1,181 @@
+{
+  "id": "crosspatch/triggerpad",
+  "manufacturer": "Crosspatch",
+  "model": "Triggerpad",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "An eight-channel trigger and gate sequencer that is played and edited from a USB grid controller such as a Launchpad or APC mini. It has clock and reset in and out, scenes, swing and ducking between channels.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261128115604/https://crosspatch.eu/wp-content/uploads/2025/08/Triggerpad_User_Manual_20250808.pdf",
+    "label": "Triggerpad user manual of 2025-08-08, Internet Archive copy: +12V 100mA, -12V 20mA, 5V 0mA without a USB controller; a controller draws up to 300mA more from +12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Trigger output 1",
+      "xMm": 8.5,
+      "yMm": 24.2,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Trigger output 2",
+      "xMm": 21.8,
+      "yMm": 24.2,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Trigger output 3",
+      "xMm": 8.5,
+      "yMm": 37.3,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Trigger output 4",
+      "xMm": 21.8,
+      "yMm": 37.3,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "Trigger output 5",
+      "xMm": 8.5,
+      "yMm": 50.3,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "Trigger output 6",
+      "xMm": 21.8,
+      "yMm": 50.3,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out7",
+      "label": "Trigger output 7",
+      "xMm": 8.5,
+      "yMm": 63.4,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out8",
+      "label": "Trigger output 8",
+      "xMm": 21.8,
+      "yMm": 63.4,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "usb",
+      "label": "USB host for a grid controller",
+      "xMm": 11.4,
+      "yMm": 76.5,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 12.4,
+      "socket": "usb-a",
+      "color": "#3a3d40"
+    },
+    {
+      "id": "resetIn",
+      "label": "RST IN",
+      "xMm": 8.5,
+      "yMm": 89.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "resetOut",
+      "label": "RST OUT",
+      "xMm": 21.8,
+      "yMm": 89.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLK IN",
+      "xMm": 8.5,
+      "yMm": 102.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clockOut",
+      "label": "CLK OUT",
+      "xMm": 21.8,
+      "yMm": 102.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 6.5,
+      "y": 3.2
+    },
+    {
+      "x": 6.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128115604/https://crosspatch.eu/wp-content/uploads/2025/08/Triggerpad_User_Manual_20250808.pdf",
+      "label": "Crosspatch user manual, Internet Archive copy of 2026-11-28: jacks, USB host, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20261128163501/https://crosspatch.eu/wp-content/uploads/2023/05/Triggerpad_Front_RTM_shadow_HQ2-463x1536.png",
+      "label": "Crosspatch front picture, Internet Archive copy of 2026-11-28"
+    },
+    {
+      "url": "https://schneidersladen.de/en/crosspatch-triggerpad",
+      "label": "SchneidersLaden product page: 6 HP, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's pictures and approximate."
+}

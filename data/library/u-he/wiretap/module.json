@@ -1,0 +1,230 @@
+{
+  "id": "u-he/wiretap",
+  "manufacturer": "u-he",
+  "model": "Wiretap",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "A two-channel slope detector that turns movement in a CV into triggers: rising, falling, moving, a semitone step, and which channel is higher. Two hold-release envelopes follow the triggers or their own inputs.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.u-he.com/downloads/manuals/eurorack/wiretap/Wiretap-user-guide.pdf",
+    "label": "Wiretap user guide: 120mA at +12V, 40mA at -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Channel 1 input",
+      "xMm": 8.0,
+      "yMm": 16.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "Channel 2 input",
+      "xMm": 22.1,
+      "yMm": 16.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "thru1",
+      "label": "Channel 1 through",
+      "xMm": 8.0,
+      "yMm": 29.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "thru2",
+      "label": "Channel 2 through",
+      "xMm": 22.1,
+      "yMm": 29.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "rising",
+      "label": "Rising output",
+      "xMm": 8.0,
+      "yMm": 43.0,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "falling",
+      "label": "Falling output",
+      "xMm": 22.1,
+      "yMm": 43.0,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "moving",
+      "label": "Moving output",
+      "xMm": 8.0,
+      "yMm": 56.0,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "step",
+      "label": "Step output",
+      "xMm": 22.1,
+      "yMm": 56.0,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "higher",
+      "label": "Ch1 higher than Ch2",
+      "xMm": 8.0,
+      "yMm": 69.1,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "lower",
+      "label": "Ch1 lower than Ch2",
+      "xMm": 22.1,
+      "yMm": 69.1,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "envIn1",
+      "label": "Envelope 1 input",
+      "xMm": 8.0,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "envIn2",
+      "label": "Envelope 2 input",
+      "xMm": 22.1,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "env1",
+      "label": "Envelope 1 output",
+      "xMm": 8.0,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "env2",
+      "label": "Envelope 2 output",
+      "xMm": 22.1,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "gateTime",
+      "label": "Gate time",
+      "xMm": 8.0,
+      "yMm": 84.0,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "releaseTime",
+      "label": "Release time",
+      "xMm": 22.1,
+      "yMm": 84.0,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.2
+    },
+    {
+      "x": 7.2,
+      "y": 126.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.u-he.com/downloads/manuals/eurorack/wiretap/Wiretap-user-guide.pdf",
+      "label": "u-he Wiretap user guide of 2025-01-09: panel overview, jacks, knobs, depth, current"
+    },
+    {
+      "url": "https://u-he.com/products/wiretap/",
+      "label": "u-he product page: 6 HP and photographs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's pictures and approximate."
+}

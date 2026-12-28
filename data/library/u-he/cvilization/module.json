@@ -1,0 +1,281 @@
+{
+  "id": "u-he/cvilization",
+  "manufacturer": "u-he",
+  "model": "CVilization",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "A four-in, four-out digital utility for CV and audio with four modes: matrix mixer, sequential switch, CV recorder and quadraphonic panner, with quantizing, sample and hold and glide on the outputs.",
+  "does": [
+    "utility",
+    "sequencer",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 95,
+    "minus12Ma": 24,
+    "plus5Ma": 130
+  },
+  "powerSource": {
+    "url": "https://uhe-dl.b-cdn.net/manuals/eurorack/cvilization/CVilization-user-guide.pdf",
+    "label": "CVilization user guide: +12V 95mA, -12V 24mA, +5V 130mA"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 5.1,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV / clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 15.3,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 25.4,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 35.7,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 45.9,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 5.1,
+      "yMm": 110.6,
+      "direction": "in",
+      "signal": "CV / trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 15.3,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 25.4,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 35.7,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 45.9,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "le1",
+      "label": "LE1",
+      "xMm": 15.9,
+      "yMm": 29.8,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#f5b942",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "re1",
+      "label": "RE1",
+      "xMm": 35.0,
+      "yMm": 29.8,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#f5b942",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "le2",
+      "label": "LE2",
+      "xMm": 15.9,
+      "yMm": 46.1,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#3fe05a",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "re2",
+      "label": "RE2",
+      "xMm": 35.0,
+      "yMm": 46.1,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#3fe05a",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "le3",
+      "label": "LE3",
+      "xMm": 15.9,
+      "yMm": 62.5,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#4f86f7",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "re3",
+      "label": "RE3",
+      "xMm": 35.0,
+      "yMm": 62.5,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#4f86f7",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "le4",
+      "label": "LE4",
+      "xMm": 15.9,
+      "yMm": 78.7,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#c06cf0",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "re4",
+      "label": "RE4",
+      "xMm": 35.0,
+      "yMm": 78.7,
+      "kind": "encoder",
+      "diameterMm": 7.4,
+      "color": "#c06cf0",
+      "capFinish": "clear",
+      "grip": "fluted",
+      "flutes": 20,
+      "mark": "none"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 25.4,
+      "yMm": 14.3,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#151618"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.6,
+      "y": 3.4
+    },
+    {
+      "x": 44.2,
+      "y": 3.4
+    },
+    {
+      "x": 6.6,
+      "y": 125.1
+    },
+    {
+      "x": 44.2,
+      "y": 125.1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://uhe-dl.b-cdn.net/manuals/eurorack/cvilization/CVilization-user-guide.pdf",
+      "label": "u-he CVilization user guide: panel drawing, jacks, encoders, current"
+    },
+    {
+      "url": "https://u-he.com/products/cvilization/",
+      "label": "u-he product page: 10 HP, depth, current and photographs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's pictures and approximate."
+}

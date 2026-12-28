@@ -1,0 +1,369 @@
+{
+  "id": "mzourack/diktaat",
+  "manufacturer": "Mžourack",
+  "model": "DIKTAAT",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A four-track trigger sequencer made for playing: patterns are tapped in on four large lit pads and then filled, shredded, broken up and crossfaded from one fader. It keeps four banks of four patterns.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/mzourack-diktaat",
+    "label": "SchneidersLaden product page: +12V 80mA; no -12V draw stated"
+  },
+  "ports": [
+    {
+      "id": "clockOut",
+      "label": "CLK OUT",
+      "xMm": 5.4,
+      "yMm": 17.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLK IN",
+      "xMm": 15.4,
+      "yMm": 17.0,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "breakOut",
+      "label": "BREAK OUT",
+      "xMm": 25.4,
+      "yMm": 17.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "triggerA",
+      "label": "TRIGGER OUT A",
+      "xMm": 35.4,
+      "yMm": 17.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "triggerB",
+      "label": "TRIGGER OUT B",
+      "xMm": 45.9,
+      "yMm": 17.0,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET IN",
+      "xMm": 15.4,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "resetOut",
+      "label": "RESET OUT",
+      "xMm": 25.4,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "triggerC",
+      "label": "TRIGGER OUT C",
+      "xMm": 35.4,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "triggerD",
+      "label": "TRIGGER OUT D",
+      "xMm": 45.9,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fn",
+      "label": "FN",
+      "xMm": 5.4,
+      "yMm": 29.4,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "tool1",
+      "label": "CLEAR / BREAK",
+      "xMm": 5.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "pattern1",
+      "label": "PTRNS 1",
+      "xMm": 5.4,
+      "yMm": 52.1,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "tool2",
+      "label": "COPY / SHRED",
+      "xMm": 15.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "pattern2",
+      "label": "PTRNS 2",
+      "xMm": 15.4,
+      "yMm": 52.1,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "tool3",
+      "label": "FILL / PROB",
+      "xMm": 25.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "pattern3",
+      "label": "PTRNS 3",
+      "xMm": 25.4,
+      "yMm": 52.1,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "tool4",
+      "label": "CHAIN / XFAD",
+      "xMm": 35.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "pattern4",
+      "label": "PTRNS 4",
+      "xMm": 35.4,
+      "yMm": 52.1,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "recPlay",
+      "label": "REC / PLAY",
+      "xMm": 45.6,
+      "yMm": 47.3,
+      "kind": "button",
+      "diameterMm": 5,
+      "physicalType": "pushbutton",
+      "color": "#eeedeb",
+      "keycap": {
+        "widthMm": 5,
+        "heightMm": 9.4
+      }
+    },
+    {
+      "id": "padA",
+      "label": "Pad A",
+      "xMm": 15.9,
+      "yMm": 66.8,
+      "kind": "button",
+      "diameterMm": 16,
+      "physicalType": "pushbutton",
+      "color": "#3a2a28",
+      "keycap": {
+        "widthMm": 17.6,
+        "heightMm": 17.6,
+        "dish": true
+      }
+    },
+    {
+      "id": "padB",
+      "label": "Pad B",
+      "xMm": 34.9,
+      "yMm": 66.8,
+      "kind": "button",
+      "diameterMm": 16,
+      "physicalType": "pushbutton",
+      "color": "#3a2a28",
+      "keycap": {
+        "widthMm": 17.6,
+        "heightMm": 17.6,
+        "dish": true
+      }
+    },
+    {
+      "id": "padC",
+      "label": "Pad C",
+      "xMm": 15.9,
+      "yMm": 85.8,
+      "kind": "button",
+      "diameterMm": 16,
+      "physicalType": "pushbutton",
+      "color": "#3a2a28",
+      "keycap": {
+        "widthMm": 17.6,
+        "heightMm": 17.6,
+        "dish": true
+      }
+    },
+    {
+      "id": "padD",
+      "label": "Pad D",
+      "xMm": 34.9,
+      "yMm": 85.8,
+      "kind": "button",
+      "diameterMm": 16,
+      "physicalType": "pushbutton",
+      "color": "#3a2a28",
+      "keycap": {
+        "widthMm": 17.6,
+        "heightMm": 17.6,
+        "dish": true
+      }
+    },
+    {
+      "id": "fader",
+      "label": "Fader",
+      "xMm": 25.5,
+      "yMm": 102.6,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 26,
+      "axis": "horizontal",
+      "capWidthMm": 6.2,
+      "capLengthMm": 10.6,
+      "color": "#ecebe9",
+      "grip": "rounded",
+      "markColor": "#e03028",
+      "default": 3
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 14.5,
+      "yMm": 114.8,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "assign",
+      "label": "ASSIGN",
+      "xMm": 25.4,
+      "yMm": 114.8,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 36.4,
+      "yMm": 114.8,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#e9e8e6"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3.4
+    },
+    {
+      "x": 44.5,
+      "y": 3.4
+    },
+    {
+      "x": 6.3,
+      "y": 125.2
+    },
+    {
+      "x": 44.5,
+      "y": 125.2
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.4,
+      "y": 115.0,
+      "diameterMm": 6,
+      "color": "#3a3b3d"
+    },
+    {
+      "x": 45.6,
+      "y": 115.0,
+      "diameterMm": 6,
+      "color": "#3a3b3d"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mzourack.com/manual/diktaat_manual_1V2.pdf",
+      "label": "Mžourack DIKTAAT manual, firmware 1.2: front panel drawing and functions"
+    },
+    {
+      "url": "https://schneidersladen.de/en/mzourack-diktaat",
+      "label": "SchneidersLaden product page: front photographs, 10 HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's pictures and approximate."
+}
