@@ -14,18 +14,19 @@ export type PatchCandidates<Site, Panel> = {
 };
 
 /**
- * What a click in Patch takes: a jack before a plug before a cable before the module behind them. A cable is thin, so
- * it is also taken from close by, but never from a jack or a knob that the pointer is on. While cables are being collected,
- * any plug or cable that is near comes before everything else.
+ * What a click in Patch takes: a jack before a plug before a cable before the module behind them. With an empty hand a
+ * cable drawn across a jack is what is seen there, so it goes before that jack; a cable in the hand wants the jack. A
+ * cable is thin, so it is also taken from close by, but never from a jack or a knob that the pointer is on. While cables
+ * are being collected, any plug or cable that is near comes before everything else.
  */
 export function choosePatchTarget<Site, Panel>(
   { jack, plug, cable, control, panel }: PatchCandidates<Site, Panel>,
-  collecting = false,
+  { collecting = false, holding = false } = {},
 ): Site | PlugTarget | CableTarget | Panel {
   if (collecting && (plug || cable)) return (plug ?? cable)!.target;
   // A plug that is hit itself covers the jacks behind it.
   if (plug?.exact) return plug.target;
-  if (jack?.exact) return jack.target;
+  if (jack?.exact) return cable?.exact && !holding ? cable.target : jack.target;
   if (plug) return plug.target;
   if (cable?.exact) return cable.target;
   if (control?.exact) return control.target;

@@ -55,7 +55,10 @@ export function usePicking({ root, canvas, store, project, modules, hand, hasSel
     const covering =
       hand === 'cable' && dropping.current && coveredBy(root.current!, { x: event.clientX, y: event.clientY });
     if (covering) return { target: covering, element: null };
-    const picked = pickAt(event.clientX, event.clientY, canvas.current!, !!event.shiftKey && hasSelectedCables);
+    const picked = pickAt(event.clientX, event.clientY, canvas.current!, {
+      collecting: !!event.shiftKey && hasSelectedCables,
+      holding: hand === 'cable',
+    });
     // Something dragged goes in only right inside the ring of a jack, because a drag may end anywhere.
     if (hand !== 'cable' || dropping.current || jackOf(picked.target)) return picked;
     const jack = nearestJack(onRack(event));

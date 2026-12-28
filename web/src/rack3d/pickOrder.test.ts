@@ -35,6 +35,13 @@ test('with an empty hand, or with no jack under it, the cable in front is what i
   assert.equal(deskUnder({ ...met, ownJack: null, cable }), cable);
 });
 
+test('a cable drawn across a jack of a device is taken by an empty hand only', () => {
+  const across = { ...cable, across: true };
+  assert.equal(deskUnder({ ...met, holding: false, ownJack: null, panel: jack(950), cable: across }), across);
+  const near = jack(950);
+  assert.equal(deskUnder({ ...met, ownJack: null, panel: near, cable: across }), near);
+});
+
 const plant = (distance: number): Met => ({ target: { on: 'thing', thing: 'studio:plant' }, distance });
 /** A pointer beside the rack, on the holder, with the face of nothing under it. */
 const atHolder: Under = { ...met, holding: false, ownJack: null, own: Infinity, holder: 800 };
