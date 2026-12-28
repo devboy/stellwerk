@@ -1,0 +1,151 @@
+{
+  "id": "jmt-synth/2g-kun",
+  "manufacturer": "JMT Synth",
+  "model": "2G-KUN",
+  "description": "Noise box of three oscillators and a distortion, with the artist Mashu Oki; pastel pink (her drawing on the top is left out)",
+  "kind": [
+    "synth",
+    "effect"
+  ],
+  "size": {
+    "widthMm": 121,
+    "heightMm": 57,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 121,
+    "depthMm": 145,
+    "heightMm": 39.5,
+    "edgeMm": 5,
+    "feetMm": 0,
+    "color": "#f3c9d1"
+  },
+  "top": {
+    "finish": "pink",
+    "ports": [],
+    "controls": [
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 22.15,
+        "yMm": 17.48,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#4b1680",
+        "bodyColor": "#3c1069",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.9,
+        "riseMm": 17
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 60.98,
+        "yMm": 17.95,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "On",
+        "diameterMm": 10,
+        "color": "#d6d8da",
+        "nut": "round"
+      },
+      {
+        "id": "reduce",
+        "label": "Reduce",
+        "xMm": 100.75,
+        "yMm": 18.18,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13.6,
+        "color": "#141416",
+        "bezel": "#d0d2d5",
+        "riseMm": 7
+      },
+      {
+        "id": "tune1",
+        "label": "Tune 1",
+        "xMm": 21.44,
+        "yMm": 120.44,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#4b1680",
+        "bodyColor": "#3c1069",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.9,
+        "riseMm": 17
+      },
+      {
+        "id": "tune2",
+        "label": "Tune 2",
+        "xMm": 99.56,
+        "yMm": 119.97,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#4b1680",
+        "bodyColor": "#3c1069",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.9,
+        "riseMm": 17
+      }
+    ]
+  },
+  "back": {
+    "finish": "pink",
+    "ports": [
+      {
+        "id": "out",
+        "label": "Mono output (6.3 mm)",
+        "xMm": 77,
+        "yMm": 19,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "phones",
+        "label": "Stereo output (3.5 mm)",
+        "xMm": 109,
+        "yMm": 19,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.8,
+        "nut": "round"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.jmtsynth.com/2gkun",
+      "label": "Maker's page and diagram: controls, sockets and power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/jmt-synth-2g-kun-pastel-pink",
+      "label": "Dealer's photo of the pastel pink one: places and colours, measured"
+    }
+  ]
+}

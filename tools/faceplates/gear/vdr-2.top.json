@@ -1,0 +1,223 @@
+{
+ "variants": {
+  "jmt-synth/vdr-2.top": {
+   "panel": "#cfc7b4",
+   "ink": "#17150f",
+   "finish": "satin"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 85.64,
+   "y": 54.69,
+   "d": 5.2,
+   "color": "#d0242a",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "text": "OUT",
+   "at": [
+    18.8,
+    5.28
+   ],
+   "cap": 2.5,
+   "length": 8.57,
+   "weight": 700
+  },
+  {
+   "text": "VCF CV IN",
+   "at": [
+    40.72,
+    5.28
+   ],
+   "cap": 2.5,
+   "length": 19.87,
+   "weight": 700
+  },
+  {
+   "text": "VCO CV IN",
+   "at": [
+    64.49,
+    5.28
+   ],
+   "cap": 2.5,
+   "length": 20.65,
+   "weight": 700
+  },
+  {
+   "text": "TRIG IN",
+   "at": [
+    102.88,
+    5.28
+   ],
+   "cap": 2.5,
+   "length": 15.0,
+   "weight": 700
+  },
+  {
+   "text": "GAIN",
+   "at": [
+    14.42,
+    38.35
+   ],
+   "cap": 2.5,
+   "length": 11.5,
+   "weight": 700
+  },
+  {
+   "text": "SENS",
+   "at": [
+    39.65,
+    38.35
+   ],
+   "cap": 2.5,
+   "length": 11.3,
+   "weight": 700
+  },
+  {
+   "text": "SUSTAIN",
+   "at": [
+    65.96,
+    38.35
+   ],
+   "cap": 2.5,
+   "length": 19.87,
+   "weight": 700
+  },
+  {
+   "text": "COARSE",
+   "at": [
+    106.29,
+    38.35
+   ],
+   "cap": 2.5,
+   "length": 18.71,
+   "weight": 700
+  },
+  {
+   "text": "CUTOFF",
+   "at": [
+    14.32,
+    68.0
+   ],
+   "cap": 2.5,
+   "length": 18.71,
+   "weight": 700
+  },
+  {
+   "text": "RESON",
+   "at": [
+    39.65,
+    68.0
+   ],
+   "cap": 2.5,
+   "length": 15.59,
+   "weight": 700
+  },
+  {
+   "text": "SWEEP",
+   "at": [
+    65.86,
+    68.0
+   ],
+   "cap": 2.5,
+   "length": 15.0,
+   "weight": 700
+  },
+  {
+   "text": "FINE",
+   "at": [
+    106.19,
+    68.0
+   ],
+   "cap": 2.5,
+   "length": 10.13,
+   "weight": 700
+  },
+  {
+   "text": "LFO VCF",
+   "at": [
+    13.64,
+    96.86
+   ],
+   "cap": 2.5,
+   "length": 19.48,
+   "weight": 700
+  },
+  {
+   "text": "LFO OSC",
+   "at": [
+    36.53,
+    96.86
+   ],
+   "cap": 2.5,
+   "length": 20.07,
+   "weight": 700
+  },
+  {
+   "text": "FORM",
+   "at": [
+    59.92,
+    96.86
+   ],
+   "cap": 2.5,
+   "length": 13.25,
+   "weight": 700
+  },
+  {
+   "text": "RATE",
+   "at": [
+    83.0,
+    96.86
+   ],
+   "cap": 2.5,
+   "length": 12.28,
+   "weight": 700
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    105.7,
+    96.86
+   ],
+   "cap": 2.5,
+   "length": 13.83,
+   "weight": 700
+  },
+  {
+   "text": "TRI",
+   "at": [
+    86.22,
+    15.36
+   ],
+   "cap": 2.5,
+   "length": 6.24,
+   "weight": 700
+  },
+  {
+   "text": "SAW",
+   "at": [
+    86.02,
+    34.44
+   ],
+   "cap": 2.5,
+   "length": 8.38,
+   "weight": 700
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "variants": {
+  "meng-qi-music/wingie2.back": {
+   "panel": "#1c1c1e",
+   "ink": "#eeeeea",
+   "slot": "#050506",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "MIDI IN",
+   "at": [
+    25.36,
+    3.5
+   ],
+   "cap": 2.33,
+   "length": 11.66
+  },
+  {
+   "text": "Wingie",
+   "at": [
+    24.2,
+    19.83
+   ],
+   "cap": 2.62,
+   "length": 11.66
+  },
+  {
+   "text": "Meng Qi",
+   "at": [
+    75.22,
+    19.53
+   ],
+   "cap": 2.62,
+   "length": 13.99
+  },
+  {
+   "shape": [
+    [
+     10.2,
+     4.66
+    ],
+    [
+     14.29,
+     4.66
+    ],
+    [
+     12.24,
+     1.75
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "shape": [
+    [
+     82.51,
+     2.04
+    ],
+    [
+     86.59,
+     2.04
+    ],
+    [
+     84.55,
+     4.96
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink"
+  }
+ ]
+}

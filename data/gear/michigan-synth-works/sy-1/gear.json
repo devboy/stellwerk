@@ -1,0 +1,659 @@
+{
+  "id": "michigan-synth-works/sy-1",
+  "manufacturer": "Michigan Synth Works",
+  "model": "SY-1 Syncussion MIDI",
+  "description": "Two-voice analogue drum synthesizer after Pearl's Syncussion, the version with MIDI; grey",
+  "kind": [
+    "drum-machine",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 290,
+    "heightMm": 80,
+    "depthMm": 175
+  },
+  "body": {
+    "widthMm": 290,
+    "depthMm": 173,
+    "heightMm": 47,
+    "edgeMm": 1.5,
+    "feetMm": 6,
+    "color": "#484d55"
+  },
+  "top": {
+    "finish": "grey",
+    "ports": [],
+    "controls": [
+      {
+        "id": "mode1",
+        "label": "Channel 1 oscillator mode",
+        "xMm": 39.07,
+        "yMm": 46.96,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "startDeg": -145,
+        "endDeg": -5,
+        "diameterMm": 18.78,
+        "color": "#8f9296",
+        "capFinish": "metal",
+        "bodyColor": "#111214",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.78,
+        "riseMm": 18
+      },
+      {
+        "id": "tune1",
+        "label": "Channel 1 tune",
+        "xMm": 74.38,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "decay1",
+        "label": "Channel 1 decay",
+        "xMm": 96.35,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "width1",
+        "label": "Channel 1 width",
+        "xMm": 118.14,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sweepSpeed1",
+        "label": "Channel 1 sweep speed",
+        "xMm": 140.12,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sweepRange1",
+        "label": "Channel 1 sweep range",
+        "xMm": 161.9,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "lfoSpeed1",
+        "label": "Channel 1 lfo speed",
+        "xMm": 183.88,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "lfoDepth1",
+        "label": "Channel 1 lfo depth",
+        "xMm": 205.85,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "output1",
+        "label": "Channel 1 output",
+        "xMm": 259.38,
+        "yMm": 44.7,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sampleHold1",
+        "label": "Channel 1 sample and hold",
+        "xMm": 229.71,
+        "yMm": 44.7,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "sweepDirection1",
+        "label": "Channel 1 sweep up / off / down",
+        "xMm": 161.9,
+        "yMm": 74.19,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Up",
+          "Off",
+          "Down"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "lfoShape1",
+        "label": "Channel 1 LFO square / off / triangle",
+        "xMm": 194.59,
+        "yMm": 74.19,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Square",
+          "Off",
+          "Triangle"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "mode2",
+        "label": "Channel 2 oscillator mode",
+        "xMm": 39.07,
+        "yMm": 126.78,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "startDeg": -145,
+        "endDeg": -5,
+        "diameterMm": 18.78,
+        "color": "#8f9296",
+        "capFinish": "metal",
+        "bodyColor": "#111214",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.78,
+        "riseMm": 18
+      },
+      {
+        "id": "tune2",
+        "label": "Channel 2 tune",
+        "xMm": 74.38,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "decay2",
+        "label": "Channel 2 decay",
+        "xMm": 96.35,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "width2",
+        "label": "Channel 2 width",
+        "xMm": 118.14,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sweepSpeed2",
+        "label": "Channel 2 sweep speed",
+        "xMm": 140.12,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sweepRange2",
+        "label": "Channel 2 sweep range",
+        "xMm": 161.9,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "lfoSpeed2",
+        "label": "Channel 2 lfo speed",
+        "xMm": 183.88,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "lfoDepth2",
+        "label": "Channel 2 lfo depth",
+        "xMm": 205.85,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "output2",
+        "label": "Channel 2 output",
+        "xMm": 259.38,
+        "yMm": 124.15,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.4,
+        "travelMm": 26,
+        "capWidthMm": 14.27,
+        "capLengthMm": 9.02,
+        "color": "#1b1c1e",
+        "markColor": "#f1f2f0"
+      },
+      {
+        "id": "sampleHold2",
+        "label": "Channel 2 sample and hold",
+        "xMm": 229.71,
+        "yMm": 124.53,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "sweepDirection2",
+        "label": "Channel 2 sweep up / off / down",
+        "xMm": 161.9,
+        "yMm": 154.02,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Up",
+          "Off",
+          "Down"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "lfoShape2",
+        "label": "Channel 2 LFO square / off / triangle",
+        "xMm": 194.59,
+        "yMm": 154.02,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Square",
+          "Off",
+          "Triangle"
+        ],
+        "default": "Off",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 229.71,
+        "yMm": 154.02,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "On",
+        "diameterMm": 5.4,
+        "nut": "round",
+        "nutColor": "#1c1d20",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 9.95,
+        "y": 9.77,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 145.19,
+        "y": 9.77,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 279.67,
+        "y": 9.95,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 9.95,
+        "y": 84.71,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 145.19,
+        "y": 84.15,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 279.67,
+        "y": 85.08,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 9.95,
+        "y": 164.35,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 144.81,
+        "y": 164.53,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      },
+      {
+        "x": 279.67,
+        "y": 164.72,
+        "diameterMm": 5.6,
+        "color": "#141416"
+      }
+    ]
+  },
+  "back": {
+    "finish": "grey",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Output (channel 1 tip, channel 2 ring)",
+        "xMm": 47.76,
+        "yMm": 33.74,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "tune",
+        "label": "Tune CV (channel 1 tip, channel 2 ring)",
+        "xMm": 72.78,
+        "yMm": 33.74,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "mute",
+        "label": "Mute",
+        "xMm": 98.37,
+        "yMm": 33.74,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "footswitch",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI In",
+        "xMm": 123.58,
+        "yMm": 33.74,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "midiType": "both",
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "trig",
+        "label": "Trigger (channel 1 tip, channel 2 ring)",
+        "xMm": 149.17,
+        "yMm": 33.74,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      }
+    ],
+    "controls": [
+      {
+        "id": "sense1",
+        "label": "Channel 1 trigger sense",
+        "xMm": 174.19,
+        "yMm": 28.05,
+        "kind": "knob",
+        "diameterMm": 9.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c9cbce",
+        "bodyColor": "#b4b6b9",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#202124",
+        "riseMm": 14
+      },
+      {
+        "id": "sense2",
+        "label": "Channel 2 trigger sense",
+        "xMm": 194.09,
+        "yMm": 28.05,
+        "kind": "knob",
+        "diameterMm": 9.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c9cbce",
+        "bodyColor": "#b4b6b9",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#202124",
+        "riseMm": 14
+      }
+    ]
+  },
+  "front": {
+    "finish": "grey",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "grey",
+    "ports": [],
+    "controls": []
+  },
+  "right": {
+    "finish": "grey",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20240718141807/https://michigansynthworks.com/products/michigan-sy-1-analog-drum-synthesizer",
+      "label": "Maker's product page (Internet Archive, 18 July 2024): controls and the inputs of the MIDI version"
+    },
+    {
+      "url": "https://schneidersladen.de/en/michigan-synth-works-sy-1-syncussion-midi",
+      "label": "Dealer's straight photos of the top and back: places and colours, measured"
+    },
+    {
+      "url": "https://en.clockfacemodular.com/en/products/michigan-synth-works-sy-1-black",
+      "label": "Dealer's page with the maker's connection diagram of the MIDI version's back"
+    },
+    {
+      "url": "https://www.perfectcircuit.com/michigan-synth-works-syncussion-sy-1-gray.html",
+      "label": "Dealer's figure of 175 x 290 x 80 mm, read in a search engine's excerpt"
+    }
+  ]
+}

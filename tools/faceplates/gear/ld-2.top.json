@@ -1,0 +1,717 @@
+{
+ "variants": {
+  "jmt-synth/ld-2.top": {
+   "panel": "#b4b6b8",
+   "ink": "#17150f",
+   "finish": "brushed"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    28.48,
+    1.67,
+    30.09,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "MASTER VOL.",
+   "at": [
+    43.53,
+    4.09
+   ],
+   "cap": 2.6,
+   "length": 28.05,
+   "weight": 700
+  },
+  {
+   "box": [
+    94.37,
+    1.67,
+    15.19,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LEVEL",
+   "at": [
+    101.96,
+    4.09
+   ],
+   "cap": 2.6,
+   "length": 13.15,
+   "weight": 700
+  },
+  {
+   "box": [
+    128.4,
+    1.67,
+    18.41,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "REPEAT",
+   "at": [
+    137.6,
+    4.09
+   ],
+   "cap": 2.6,
+   "length": 16.36,
+   "weight": 700
+  },
+  {
+   "box": [
+    159.81,
+    1.67,
+    23.96,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "FEEDBACK",
+   "at": [
+    171.79,
+    4.09
+   ],
+   "cap": 2.6,
+   "length": 21.91,
+   "weight": 700
+  },
+  {
+   "box": [
+    7.89,
+    39.72,
+    20.45,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "CUT OFF",
+   "at": [
+    18.11,
+    42.15
+   ],
+   "cap": 2.6,
+   "length": 18.41,
+   "weight": 700
+  },
+  {
+   "box": [
+    50.4,
+    39.72,
+    27.46,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "RESONANCE",
+   "at": [
+    64.13,
+    42.15
+   ],
+   "cap": 2.6,
+   "length": 25.42,
+   "weight": 700
+  },
+  {
+   "box": [
+    99.48,
+    39.72,
+    24.54,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO LEVEL",
+   "at": [
+    111.75,
+    42.15
+   ],
+   "cap": 2.6,
+   "length": 22.5,
+   "weight": 700
+  },
+  {
+   "box": [
+    127.96,
+    39.72,
+    27.17,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "WAVE FORM",
+   "at": [
+    141.55,
+    42.15
+   ],
+   "cap": 2.6,
+   "length": 25.13,
+   "weight": 700
+  },
+  {
+   "box": [
+    163.9,
+    39.72,
+    14.32,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "SPEED",
+   "at": [
+    171.06,
+    42.15
+   ],
+   "cap": 2.6,
+   "length": 12.27,
+   "weight": 700
+  },
+  {
+   "box": [
+    7.45,
+    77.32,
+    22.79,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "SUB FREQ.",
+   "at": [
+    18.84,
+    79.75
+   ],
+   "cap": 2.6,
+   "length": 20.74,
+   "weight": 700
+  },
+  {
+   "box": [
+    124.16,
+    76.87,
+    23.66,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "VCO.1 VOL.",
+   "at": [
+    136.0,
+    79.29
+   ],
+   "cap": 2.6,
+   "length": 21.62,
+   "weight": 700
+  },
+  {
+   "box": [
+    163.02,
+    76.87,
+    13.73,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "FREQ.",
+   "at": [
+    169.89,
+    79.29
+   ],
+   "cap": 2.6,
+   "length": 11.69,
+   "weight": 700
+  },
+  {
+   "box": [
+    6.43,
+    115.38,
+    22.79,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "SUB FREQ.",
+   "at": [
+    17.82,
+    117.8
+   ],
+   "cap": 2.6,
+   "length": 20.74,
+   "weight": 700
+  },
+  {
+   "box": [
+    124.6,
+    113.86,
+    24.25,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "VCO.2 VOL.",
+   "at": [
+    136.73,
+    116.29
+   ],
+   "cap": 2.6,
+   "length": 22.2,
+   "weight": 700
+  },
+  {
+   "box": [
+    163.02,
+    113.86,
+    13.73,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "FREQ.",
+   "at": [
+    169.89,
+    116.29
+   ],
+   "cap": 2.6,
+   "length": 11.69,
+   "weight": 700
+  },
+  {
+   "box": [
+    5.26,
+    153.74,
+    26.59,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "4LFO LEVEL",
+   "at": [
+    18.55,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 24.54,
+   "weight": 700
+  },
+  {
+   "box": [
+    41.92,
+    153.74,
+    14.02,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO.1",
+   "at": [
+    48.94,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 11.98,
+   "weight": 700
+  },
+  {
+   "box": [
+    71.43,
+    153.74,
+    14.02,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO.2",
+   "at": [
+    78.44,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 11.98,
+   "weight": 700
+  },
+  {
+   "box": [
+    101.38,
+    153.74,
+    14.02,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO.3",
+   "at": [
+    108.39,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 11.98,
+   "weight": 700
+  },
+  {
+   "box": [
+    131.47,
+    153.74,
+    14.02,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO.4",
+   "at": [
+    138.48,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 11.98,
+   "weight": 700
+  },
+  {
+   "box": [
+    156.74,
+    153.74,
+    28.63,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "NOISE LEVEL",
+   "at": [
+    171.06,
+    156.16
+   ],
+   "cap": 2.6,
+   "length": 26.59,
+   "weight": 700
+  },
+  {
+   "box": [
+    63.54,
+    8.95,
+    22.5,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "DELAY ON",
+   "at": [
+    74.79,
+    11.37
+   ],
+   "cap": 2.6,
+   "length": 20.45,
+   "weight": 700
+  },
+  {
+   "box": [
+    36.08,
+    45.79,
+    9.93,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO",
+   "at": [
+    41.05,
+    48.21
+   ],
+   "cap": 2.6,
+   "length": 7.89,
+   "weight": 700
+  },
+  {
+   "box": [
+    79.76,
+    46.09,
+    16.36,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "RANGE",
+   "at": [
+    87.94,
+    48.52
+   ],
+   "cap": 2.6,
+   "length": 14.32,
+   "weight": 700
+  },
+  {
+   "box": [
+    39.88,
+    83.99,
+    10.23,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "SUB",
+   "at": [
+    44.99,
+    86.42
+   ],
+   "cap": 2.6,
+   "length": 8.18,
+   "weight": 700
+  },
+  {
+   "box": [
+    59.31,
+    83.99,
+    12.56,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "4LFO",
+   "at": [
+    65.59,
+    86.42
+   ],
+   "cap": 2.6,
+   "length": 10.52,
+   "weight": 700
+  },
+  {
+   "box": [
+    82.09,
+    83.99,
+    10.52,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO",
+   "at": [
+    87.35,
+    86.42
+   ],
+   "cap": 2.6,
+   "length": 8.47,
+   "weight": 700
+  },
+  {
+   "box": [
+    102.11,
+    83.39,
+    14.61,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    109.41,
+    85.81
+   ],
+   "cap": 2.6,
+   "length": 12.56,
+   "weight": 700
+  },
+  {
+   "box": [
+    39.88,
+    121.29,
+    10.23,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "SUB",
+   "at": [
+    44.99,
+    123.72
+   ],
+   "cap": 2.6,
+   "length": 8.18,
+   "weight": 700
+  },
+  {
+   "box": [
+    59.31,
+    121.29,
+    12.56,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "4LFO",
+   "at": [
+    65.59,
+    123.72
+   ],
+   "cap": 2.6,
+   "length": 10.52,
+   "weight": 700
+  },
+  {
+   "box": [
+    82.09,
+    121.29,
+    10.52,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO",
+   "at": [
+    87.35,
+    123.72
+   ],
+   "cap": 2.6,
+   "length": 8.47,
+   "weight": 700
+  },
+  {
+   "box": [
+    102.11,
+    120.68,
+    14.61,
+    4.85
+   ],
+   "free": true,
+   "weight": "hair",
+   "radius": 0.2
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    109.41,
+    123.11
+   ],
+   "cap": 2.6,
+   "length": 12.56,
+   "weight": 700
+  },
+  {
+   "text": "I",
+   "at": [
+    14.32,
+    15.16
+   ],
+   "cap": 2.6,
+   "length": 0.8,
+   "over": true,
+   "color": "#f2f2f0"
+  },
+  {
+   "ring": [
+    14.32,
+    20.77
+   ],
+   "r": 1.3,
+   "over": true,
+   "color": "#f2f2f0"
+  }
+ ]
+}
