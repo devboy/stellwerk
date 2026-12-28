@@ -51,7 +51,7 @@ scenario('pointer: the last rack of a desk deleted in another window', startServ
   await page.keyboard.press('b');
   await page
     .getByTestId('planning-racks')
-    .getByRole('button', { name: /^Night Shift/ })
+    .getByRole('button', { name: /^Night Shift.*module/ })
     .click();
   await here.holds(1, plugged);
 
