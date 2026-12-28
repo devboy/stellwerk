@@ -75,6 +75,7 @@ export function PhotoBar({ mode }: { mode: PhotoMode }) {
     formats,
     work,
     more,
+    hasRack,
   } = mode;
   if (work) return <Working work={work} onStop={mode.stop} />;
   const photo = kind === 'photo';
@@ -107,14 +108,20 @@ export function PhotoBar({ mode }: { mode: PhotoMode }) {
         <Words
           label="Shot"
           value={null}
-          options={SHOT_LIST.map(({ id, name }) => ({ value: id, label: name }))}
+          options={SHOT_LIST.map(shot => ({
+            value: shot.id,
+            label: (!hasRack && 'onDesk' in shot && shot.onDesk) || shot.name,
+          }))}
           onChoose={mode.shoot}
         />
       ) : (
         <Words
           label="Film"
           value={film}
-          options={FILMS.map(({ id, name }) => ({ value: id, label: name }))}
+          options={FILMS.filter(({ needsRack }) => hasRack || !needsRack).map(({ id, name, onDesk }) => ({
+            value: id,
+            label: (!hasRack && onDesk) || name,
+          }))}
           onChoose={mode.setFilm}
         />
       )}

@@ -30,6 +30,10 @@ export type FilmId = 'around' | 'patching' | 'signal' | 'world';
 export type Film = {
   id: FilmId;
   name: string;
+  /** What it is called without a rack. */
+  onDesk?: string;
+  /** It is made of the rack's own parts, so there is none without one. */
+  needsRack?: true;
   description: string;
   seconds: number;
   mood: MoodId;
@@ -72,6 +76,7 @@ const always = (points: readonly THREE.Vector3[]) => () => points;
 const around: Film = {
   id: 'around',
   name: 'Around the rack',
+  onDesk: 'Around the desk',
   description: 'One slow move from side to side',
   seconds: 10,
   mood: 'golden',
@@ -103,9 +108,9 @@ const patching: Film = {
   plan({ scene, project }, { aspect, seconds, among, of }) {
     const whole = wholeOf(scene, project, of),
       between = whole.wide ? (scene.table()?.cables.map(({ id }) => id) ?? []) : [];
-    const byTag = new Set(project.patch.paths.flatMap(({ connectionIds }) => connectionIds)),
+    const byTag = new Set(project?.patch.paths.flatMap(({ connectionIds }) => connectionIds)),
       puppets = scene.cables();
-    const order = [...new Set([...byTag, ...project.patch.connections.map(({ id }) => id), ...between])].filter(
+    const order = [...new Set([...byTag, ...(project?.patch.connections.map(({ id }) => id) ?? []), ...between])].filter(
       id => puppets.has(id) && (!among || among.has(id)),
     );
     if (!order.length) return null;
@@ -189,7 +194,7 @@ const signal: Film = {
     const puppets = scene.cables(),
       whole = wholeOf(scene, project, of),
       overDesk = whole.wide ? deskRoute(scene, among, SIGNAL.stations) : [],
-      path = overDesk.length ? overDesk : rackRoute(scene, project, among, SIGNAL.stations);
+      path = overDesk.length || !project ? overDesk : rackRoute(scene, project, among, SIGNAL.stations);
     if (!path.length) return null;
     const travel = seconds - SIGNAL.before - SIGNAL.after - SIGNAL.through * (path.length - 1);
     // Long cables take longer, but not in proportion: a short one would flash by.
@@ -288,13 +293,14 @@ const WORLD = {
 
 const world: Film = {
   id: 'world',
+  needsRack: true,
   name: 'Signal world',
   description: 'The patch leaves the rack and shows how its signals flow',
   seconds: 15,
   mood: 'studio',
   plan({ scene, project, props }, { aspect, seconds, among }) {
     const signals = scene.signals();
-    if (!signals) return null;
+    if (!signals || !project) return null;
     for (const [id, cable] of scene.cables()) cable.emphasis(!among || among.has(id) ? 1 : 0);
     // The patch leaves the rack at hand, so that is what it starts from.
     const rack = heroShot(scene, project, aspect, 'rack'),

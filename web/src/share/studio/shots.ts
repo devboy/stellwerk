@@ -8,6 +8,7 @@ import type { ShotId } from './shotList.ts';
 import {
   bundleSubject,
   busiestModule,
+  busiestThing,
   cableLines,
   facesOf,
   moduleSubject,
@@ -24,7 +25,8 @@ import {
 export type View = { stand: Stand; lens: Lens };
 type Setup = (
   scene: LentScene,
-  project: Project,
+  /** The rack's; null on a desk without one. */
+  project: Project | null,
   aspect: number,
   selectedId: string | null,
   whole: Whole,
@@ -101,8 +103,8 @@ const allOf = (whole: Whole) => [...whole.faces(), ...whole.cables()];
 /** A desk lies flat; this much further from above its things are seen. */
 const above = ({ wide }: Whole, pitch: number) => (wide ? pitch + 0.22 : pitch);
 
-/** The cables of a bundle and the modules they are plugged into. */
-function bundled(scene: LentScene, project: Project, { points }: Subject): THREE.Vector3[] {
+/** The cables of a bundle and what they are plugged into: the rack's modules, or without one the things of the desk. */
+function bundled(scene: LentScene, project: Project | null, { points }: Subject): THREE.Vector3[] {
   const ids = [...scene.cables()]
     .filter(
       ([
@@ -113,10 +115,20 @@ function bundled(scene: LentScene, project: Project, { points }: Subject): THREE
       ]) => points.some(point => point.equals(from.position) || point.equals(to.position)),
     )
     .map(([id]) => id);
-  const ends = project.patch.connections
-    .filter(({ id }) => ids.includes(id))
-    .flatMap(({ from, to }) => [from.instanceId, to.instanceId]);
-  return [...facesOf(scene, ends), ...cableLines(scene, ids)];
+  return [...endsOf(scene, project, ids), ...cableLines(scene, ids)];
+}
+
+function endsOf(scene: LentScene, project: Project | null, cableIds: readonly string[]): THREE.Vector3[] {
+  if (project) {
+    const patched = project.patch.connections.filter(({ id }) => cableIds.includes(id));
+    return facesOf(
+      scene,
+      patched.flatMap(({ from, to }) => [from.instanceId, to.instanceId]),
+    );
+  }
+  const { things, cables } = scene.table()!;
+  const plugged = new Set(cables.filter(({ id }) => cableIds.includes(id)).flatMap(({ from, to }) => [from, to]));
+  return things.filter(({ id }) => plugged.has(id)).flatMap(({ points }) => points);
 }
 
 const SETUPS: Record<ShotId, Setup> = {
@@ -187,8 +199,9 @@ const SETUPS: Record<ShotId, Setup> = {
     );
   },
   module: (scene, project, aspect, selectedId, whole) => {
-    // A chosen device is photographed as a chosen module is.
-    const device = selectedId ? thingSubject(scene, selectedId) : null;
+    // A chosen device is photographed as a chosen module is, and without a rack the busiest one stands for none chosen.
+    const chosen = selectedId ? thingSubject(scene, selectedId) : null;
+    const device = chosen ?? (project ? null : thingSubject(scene, busiestThing(scene.table()!) ?? ''));
     if (device) {
       const { yaw, pitch } = sideOf(device.facing);
       return keepSharp(
@@ -197,7 +210,7 @@ const SETUPS: Record<ShotId, Setup> = {
         aspect,
       );
     }
-    const id = selectedId ?? busiestModule(project) ?? project.case.placements[0]?.instanceId ?? '',
+    const id = selectedId ?? (project && (busiestModule(project) ?? project.case.placements[0]?.instanceId)) ?? '',
       subject = moduleSubject(scene, id);
     if (!subject) return null;
     const { yaw, pitch } = sideOf(subject.facing);
@@ -232,11 +245,11 @@ const SETUPS: Record<ShotId, Setup> = {
 export const setUp = (
   id: ShotId,
   scene: LentScene,
-  project: Project,
+  project: Project | null,
   aspect: number,
   selectedId: string | null = null,
   of: Of = 'desk',
 ): View | null => SETUPS[id](scene, project, aspect, selectedId, wholeOf(scene, project, of));
 /** The one that always works. */
-export const heroShot = (scene: LentScene, project: Project, aspect: number, of: Of = 'desk'): View =>
+export const heroShot = (scene: LentScene, project: Project | null, aspect: number, of: Of = 'desk'): View =>
   setUp('hero', scene, project, aspect, null, of)!;

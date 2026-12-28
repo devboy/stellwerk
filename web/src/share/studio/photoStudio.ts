@@ -18,7 +18,7 @@ const LOOK_AGAIN_MS = 80;
 /** Waits until the 3D scene is there and free. Resolves to null once nobody wants it any more. */
 export async function openPhotoStudio(
   sceneNow: () => RackScene | null,
-  project: Project,
+  project: Project | null,
   signal: AbortSignal,
 ): Promise<PhotoStudio | null> {
   while (!signal.aborted) {
