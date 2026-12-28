@@ -136,6 +136,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       look: (ids, animated) => {
         takeovers.look(ids, animated);
       },
+      keepClear: takeovers.keepClear,
       followNames: takeovers.followNames,
     },
     fold: takeovers.fold,
