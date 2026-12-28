@@ -456,8 +456,8 @@
       "travelMm": 30,
       "capWidthMm": 5,
       "capLengthMm": 9.5,
-      "color": "#55585c",
-      "grip": "lit",
+      "color": "#1d1e20",
+      "grip": "rounded",
       "markColor": "#f0414a"
     },
     {
@@ -601,8 +601,8 @@
       "travelMm": 30,
       "capWidthMm": 5,
       "capLengthMm": 9.5,
-      "color": "#55585c",
-      "grip": "lit",
+      "color": "#1d1e20",
+      "grip": "rounded",
       "markColor": "#f0414a"
     },
     {
@@ -746,8 +746,8 @@
       "travelMm": 30,
       "capWidthMm": 5,
       "capLengthMm": 9.5,
-      "color": "#55585c",
-      "grip": "lit",
+      "color": "#1d1e20",
+      "grip": "rounded",
       "markColor": "#f0414a"
     },
     {
@@ -891,8 +891,8 @@
       "travelMm": 30,
       "capWidthMm": 5,
       "capLengthMm": 9.5,
-      "color": "#55585c",
-      "grip": "lit",
+      "color": "#1d1e20",
+      "grip": "rounded",
       "markColor": "#f0414a"
     },
     {
