@@ -323,7 +323,7 @@ export function createSignalWorld({
       const cable = cables.get(stream.cableId);
       if (!cable) continue;
       const color = colors.get(cable.id)!,
-        widenFromMm = stream.withinDevice ? jacketRadius(cable.jacks) : undefined,
+        widenFromMm = jacketRadius(cable.jacks),
         look = [color, stream.kind, stream.reversed, stream.certain, widenFromMm].join('|'),
         known = streams.get(cable.id);
       before.delete(cable.id);

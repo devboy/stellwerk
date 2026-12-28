@@ -43,8 +43,8 @@ const FAINT = 0.3;
 /** By how much a cable that is asked for is thicker, so that a chain of them reads from afar. */
 const HEAVIER_MM = 1.1;
 /**
- * A widened stream is drawn no thinner than this to either side of its middle, in CSS pixels, however small the thing
- * stands: on a large desk the leads that run from a device to itself are all there is to see of its patch.
+ * A widened stream is drawn no thinner than this to either side of its middle, in CSS pixels, however small things
+ * stand, so that the patch of a large desk can be read at a glance.
  */
 const LEAST_PX = 1.7;
 
