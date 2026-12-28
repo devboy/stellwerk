@@ -35,6 +35,8 @@ export type FollowingCables = {
    * along to wherever they really are, just as the way it hangs is.
    */
   shape(id: string, line: readonly THREE.Vector3[] | null): void;
+  /** Whether it has been given such a line. */
+  shaped(id: string): boolean;
   /** Draws a cable where its modules are now: as it hangs at 0, along its own line at 1. World matrices must be current. */
   draw(cable: FollowingCable, freed: number): void;
   /** All of them are on their way, or have arrived. */
@@ -105,6 +107,7 @@ export function createFollowingCables(rack: MovableRack, cables: CableLayer): Fo
       const cable = known.get(id);
       if (cable) cable.free = line;
     },
+    shaped: id => !!known.get(id)?.free,
     draw(cable, freed) {
       const own = cable as Cable,
         { seats, tails, jacks, away, instanceIds, hanging, free, points, puppet } = own;

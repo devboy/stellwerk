@@ -22,7 +22,11 @@ export type StreamLook = {
   kind: SignalKind;
   /** Runs from the `to` end to the `from` end. */ reversed: boolean;
   /** Without a known direction the pattern stands still. */ certain: boolean;
-  /** How thick the cable is that it lies on. */ radiusMm: number;
+  /**
+   * Set where the stream is to be widened: how thick the cable is that it lies on. It is then drawn as wide as a patch
+   * cable at least, and never too thin to be seen.
+   */
+  widenFromMm?: number;
 };
 
 const TEXELS = 512;
@@ -39,8 +43,8 @@ const FAINT = 0.3;
 /** By how much a cable that is asked for is thicker, so that a chain of them reads from afar. */
 const HEAVIER_MM = 1.1;
 /**
- * No stream is drawn thinner than this to either side of its middle, in CSS pixels, however small the thing stands: on a
- * large desk the leads that run from a device to itself are all there is to see of its patch.
+ * A widened stream is drawn no thinner than this to either side of its middle, in CSS pixels, however small the thing
+ * stands: on a large desk the leads that run from a device to itself are all there is to see of its patch.
  */
 const LEAST_PX = 1.7;
 
@@ -80,12 +84,15 @@ uniform float streamWay; // 1, or -1 where the signal runs from the far end
 varying float vPlace;
 `;
 const placeVertex = 'vPlace = streamWay > 0.0 ? cableAlong : stream.z - cableAlong;';
-/** How far a stream stands out beyond its cable: as thick as a patch cable at least, and wide enough to be seen. */
+/** How far a widened stream stands out beyond what its cable and its weight make of it. */
 const widening = /* glsl */ `
-uniform vec4 streamSize; // radius of the cable, extra weight, how far it is a stream, height of the picture in pixels
-float streamOut() {
-  float pixel = -2.0 * ( modelViewMatrix * vec4( position, 1.0 ) ).z / ( projectionMatrix[ 1 ][ 1 ] * streamSize.w );
-  return ( max( ${JACKET_RADIUS} + streamSize.y, ${LEAST_PX} * pixel ) - streamSize.x ) * streamSize.z;
+uniform float streamWeight;
+uniform vec3 streamWiden; // radius of the cable, how far it is widened from 0 to 1, height of the picture in pixels
+float widened() {
+  if ( streamWiden.y <= 0.0 ) return 0.0;
+  float pixel = -2.0 * ( modelViewMatrix * vec4( position, 1.0 ) ).z / ( projectionMatrix[ 1 ][ 1 ] * streamWiden.z );
+  float radius = streamWiden.x + streamWeight;
+  return max( 0.0, max( ${JACKET_RADIUS} + streamWeight, ${LEAST_PX} * pixel ) - radius ) * streamWiden.y;
 }
 `;
 const fragment =
@@ -94,7 +101,7 @@ const fragment =
 /** How much of a cable is left beside others that matter more, from 0 to 1. Its jacket and its plugs go by it alike. */
 export const presenceOf = (level: number) => Math.min(1, level / 0.5);
 
-export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: StreamLook): StreamCoat {
+export function createStreamCoat({ color, kind, reversed, certain, widenFromMm }: StreamLook): StreamCoat {
   const description = KINDS[kind];
   const stream = { value: new THREE.Vector4(0, 0, 1, description.periodMm) };
   const uniforms = {
@@ -104,7 +111,8 @@ export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: S
     streamLine: { value: new THREE.Vector2(description.lineMm, description.around) },
   };
   const body = { value: 1 },
-    size = { value: new THREE.Vector4(radiusMm, 0, 0, 1) };
+    weight = { value: 0 },
+    widen = { value: new THREE.Vector3(widenFromMm ?? 0, 0, 1) };
   const light = lightOf(color),
     core = light.clone().lerp(new THREE.Color(1, 1, 1), 0.4);
   const jacket = new THREE.MeshPhysicalMaterial({
@@ -120,13 +128,14 @@ export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: S
       streamLight: { value: light },
       streamCore: { value: core },
       streamBody: body,
-      streamSize: size,
+      streamWeight: weight,
+      streamWiden: widen,
     });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${common}${vertex}${widening}`)
       .replace(
         '#include <begin_vertex>',
-        `#include <begin_vertex>\n${placeVertex}\ntransformed += objectNormal * streamOut();`,
+        `#include <begin_vertex>\n${placeVertex}\ntransformed += objectNormal * ( streamWeight + widened() );`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -152,7 +161,7 @@ export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: S
       );
   };
   const halo = new THREE.ShaderMaterial({
-    uniforms: { ...uniforms, streamLight: { value: light }, streamSize: size },
+    uniforms: { ...uniforms, streamLight: { value: light }, streamWeight: weight, streamWiden: widen },
     vertexShader: `${common}${vertex}${widening}
       varying float vSpill;
       varying vec3 vNormalSeen, vSeen;
@@ -160,7 +169,7 @@ export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: S
         ${placeVertex}
         // Blurred, so that the glow fades out where the light itself stops.
         vSpill = textureLod( streamShape, vec2( ( vPlace - stream.y ) / stream.w, 0.5 ), log2( max( 1.0, 12.0 * ${TEXELS}.0 / stream.w ) ) ).r;
-        vec4 at = modelViewMatrix * vec4( position + normal * ( ${HALO_MM}.0 + streamOut() ), 1.0 );
+        vec4 at = modelViewMatrix * vec4( position + normal * ( ${HALO_MM}.0 + widened() ), 1.0 );
         vNormalSeen = normalMatrix * normal;
         vSeen = -at.xyz;
         gl_Position = projectionMatrix * at;
@@ -188,7 +197,8 @@ export function createStreamCoat({ color, kind, reversed, certain, radiusMm }: S
       body.value = 1 + (BODY.dim + (BODY.lit - BODY.dim) * level - 1) * strength;
       jacket.opacity = 1 - (1 - FAINT) * strength * (1 - presenceOf(level));
       // Only what is asked for is brighter than a patch at rest.
-      size.value.set(radiusMm, HEAVIER_MM * Math.max(0, level - 0.8) * 5, strength, heightPx);
+      weight.value = HEAVIER_MM * strength * Math.max(0, level - 0.8) * 5;
+      widen.value.set(widenFromMm ?? 0, widenFromMm === undefined ? 0 : strength, heightPx);
     },
     arrival: () => (certain ? description.arrival(wrap(stream.value.z - stream.value.y, description.periodMm)) : 0),
     dispose() {

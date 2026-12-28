@@ -318,3 +318,17 @@ test('pins without a direction are each a node of their own, not one multiple th
     ],
   );
 });
+
+test('only a cable from a device to itself is within one device, not one looped on a module', () => {
+  const project = patch('a.out>a.in', 'b.pin>b.pin2', 'b.out>a.in'),
+    device = { ...project.definitions[0]!, id: 'desk:b' };
+  const { streams } = readSignals({
+    ...project,
+    definitions: [...project.definitions, device],
+    instances: project.instances.map(one => (one.id === 'b' ? { ...one, definitionId: device.id } : one)),
+  });
+  assert.deepEqual(
+    streams.map(({ withinDevice }) => withinDevice),
+    [false, true, false],
+  );
+});

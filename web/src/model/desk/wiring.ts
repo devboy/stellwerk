@@ -81,11 +81,16 @@ export function deskConnections(hand: Patched, desk: WiredDesk): Connection[] {
   return [...hand.patch.connections, ...racks, ...between];
 }
 
+/** Marks the definition made for a thing that is one instance. */
+const OF_A_THING = 'desk:';
+/** Whether this stands for a whole thing of the desk, a device or the speakers, and not for a module. */
+export const isWholeThing = ({ id }: Pick<Definition, 'id'>) => id.startsWith(OF_A_THING);
+
 /** A thing that is one instance, with its jacks: a device or the speakers. */
 const whole = (id: string, manufacturer: string, model: string, ports: Definition['ports'], widthMm: number) => ({
-  instance: { id, definitionId: `desk:${id}`, status: 'owned', values: {} } satisfies Instance,
+  instance: { id, definitionId: `${OF_A_THING}${id}`, status: 'owned', values: {} } satisfies Instance,
   definition: {
-    id: `desk:${id}`,
+    id: `${OF_A_THING}${id}`,
     manufacturer,
     model,
     variant: '',

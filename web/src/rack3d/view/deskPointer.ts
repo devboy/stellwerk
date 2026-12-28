@@ -351,7 +351,12 @@ export function createDeskPointer({
           if (event.buttons) return false;
           if (pointerHeld()) {
             point(null);
-            return false;
+            const under = hit(rayAt(at))?.target;
+            if (!under) return false;
+            // Nothing lights up under an open menu, but a key still means what the pointer is on.
+            leftRack(under, null);
+            canvas.style.cursor = 'default';
+            return true;
           }
           const ray = rayAt(at),
             found = hit(ray);

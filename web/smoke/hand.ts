@@ -19,7 +19,7 @@ export type World = readonly number[];
 export type Seen = { x: number; y: number };
 export type Jack = { thing: string; port: string; at: Seen | null; world: World };
 export type SeenJack = Jack & { at: Seen };
-type Line = { id: string | null; ends: [World, World] };
+type Line = { id: string | null; ends: [World, World]; middle: World };
 /** What the test build of the app answers, as far as the checks ask. */
 type Answers = {
   /** Nothing is being saved and nothing in the picture is still moving. */

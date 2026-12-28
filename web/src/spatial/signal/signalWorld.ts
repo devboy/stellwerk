@@ -3,7 +3,7 @@ import type { Patched } from '../../model/patched.ts';
 import { SPEAKERS } from '../../generated/contracts.ts';
 import { LIGHT, LIT } from '../../design/scene.ts';
 import type { LitPlace, LitScene } from '../../rack3d/attention.ts';
-import { JACKET_RADIUS, jacketRadius, plugTail } from '../../rack3d/cableBody.ts';
+import { jacketRadius, plugTail } from '../../rack3d/cableBody.ts';
 import { KEY_WHOLE_RAD, type KeyPlace } from '../../rack3d/lighting.ts';
 import { createNames } from '../../model/names.ts';
 import { anchorIn, type FollowingCable, type FollowingCables } from '../followingCables.ts';
@@ -116,13 +116,7 @@ export function createSignalWorld({
   object.add(glow.object);
   object.visible = false;
   // Stays, because a shader is forgotten together with the last material that uses it.
-  const sample = createStreamCoat({
-    color: '#ffffff',
-    kind: 'audio',
-    reversed: false,
-    certain: true,
-    radiusMm: JACKET_RADIUS,
-  });
+  const sample = createStreamCoat({ color: '#ffffff', kind: 'audio', reversed: false, certain: true });
   let project: Patched | null = null,
     graph: SignalGraph = { streams: [], moduleIds: [] },
     arrangement: Arrangement | null = null,
@@ -233,8 +227,13 @@ export function createSignalWorld({
           )
         : [];
     });
-  /** Finds every cable a way between the modules as they will be seen. */
-  const layLines = () => {
+  /**
+   * Finds cables a way between the modules as they will be seen: all of them, or only those that have none yet, which is
+   * far less work while the last ones are still being hung.
+   */
+  const layLines = (all = true) => {
+    const due = [...cables.all()].filter(({ id }) => all || !cables.shaped(id));
+    if (!due.length) return;
     const seen = ({ x, y, z }: THREE.Vector3) => {
         at.set(x, y, z);
         return { x: at.dot(SIGNAL_VIEW.right), y: at.dot(SIGNAL_VIEW.up) };
@@ -271,7 +270,7 @@ export function createSignalWorld({
     const frames = new Map(
       [...layout.modules].map(([id, pose]) => [id, frameOf(new THREE.Matrix4(), pose, rack.size(id)!)]),
     );
-    const laid = [...cables.all()].flatMap(cable => {
+    const laid = due.flatMap(cable => {
       const [start, end] = cable.away.map((jack, side) => {
         const id = cable.instanceIds[side]!,
           frame = frames.get(id);
@@ -281,7 +280,7 @@ export function createSignalWorld({
     });
     // Finding the ways is the heavy part, and they hold as long as the plugs and what stands between them do.
     const found = [obstructions, laid.map(({ cable, start, end }) => [cable.id, start, end])];
-    const lines = ways(found, () => laid.map(findWay));
+    const lines = all ? ways(found, () => laid.map(findWay)) : laid.map(findWay);
     laid.forEach(({ cable }, index) => cables.shape(cable.id, lines[index]!));
     function findWay({ cable, start, end }: (typeof laid)[number]) {
       const from = seen(start.position),
@@ -324,15 +323,15 @@ export function createSignalWorld({
       const cable = cables.get(stream.cableId);
       if (!cable) continue;
       const color = colors.get(cable.id)!,
-        radiusMm = jacketRadius(cable.jacks),
-        look = [color, stream.kind, stream.reversed, stream.certain, radiusMm].join('|'),
+        widenFromMm = stream.withinDevice ? jacketRadius(cable.jacks) : undefined,
+        look = [color, stream.kind, stream.reversed, stream.certain, widenFromMm].join('|'),
         known = streams.get(cable.id);
       before.delete(cable.id);
       if (known && known.look !== look) known.coat.dispose();
       streams.set(cable.id, {
         cable,
         look,
-        coat: known?.look === look ? known.coat : createStreamCoat({ color, radiusMm, ...stream }),
+        coat: known?.look === look ? known.coat : createStreamCoat({ color, widenFromMm, ...stream }),
         level: known?.level ?? LEVEL.patch,
         wanted: known?.wanted ?? LEVEL.patch,
         destination: stream.reversed ? 0 : 1,
@@ -414,6 +413,8 @@ export function createSignalWorld({
     },
     readCables() {
       readStreams();
+      // One that had not been hung yet when the patch was read has no way of its own so far.
+      if (project) layLines(false);
     },
     empty: () => layout.modules.size === 0,
     follow(animated) {

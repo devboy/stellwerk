@@ -28,7 +28,8 @@ export type RackFacts = {
   /** No device's back is coming up or going down, though the picture may still move elsewhere. */
   backsStill(): boolean;
   /** Both ends of every cable line that is drawn; the one in the hand has no id. */
-  lines(): { id: string | null; ends: [WorldPoint, WorldPoint] }[];
+  /** Every cable that is drawn: where its ends are, and the point halfway along. */
+  lines(): { id: string | null; ends: [WorldPoint, WorldPoint]; middle: WorldPoint }[];
   /** How many times a cable has been worked out so far. */
   hung(): number;
 };
@@ -63,7 +64,15 @@ export function inspectRack(scene: Inspected): RackFacts {
         { id: null, line: held.seen().line },
       ];
       return drawn.flatMap(({ id, line }) =>
-        line.length ? [{ id, ends: [world(line[0]!), world(line.at(-1)!)] as [WorldPoint, WorldPoint] }] : [],
+        line.length
+          ? [
+              {
+                id,
+                ends: [world(line[0]!), world(line.at(-1)!)] as [WorldPoint, WorldPoint],
+                middle: world(line[line.length >> 1]!),
+              },
+            ]
+          : [],
       );
     },
     site(instanceId, siteId) {

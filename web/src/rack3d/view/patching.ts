@@ -91,6 +91,11 @@ export function createPatching({
   const anchors = new Map<string, CableAnchor>();
   /** Where the jacks are when every module is where it belongs. Cables hang from there, whatever is shown. */
   let homeAnchors: ReadonlyMap<string, CableAnchor> = new Map();
+  /**
+   * And where the things of the desk stand then. A cable within one thing is kept in that thing's frame, which has to be
+   * the one its jacks were read in, also while a view has the thing somewhere else.
+   */
+  const homeStands = new WeakMap<THREE.Object3D, THREE.Matrix4>();
   let seats: CableSeats = seatCables([], anchors);
   const frames = createCableFrames();
   /** Worked out when first asked for, until the cables are hung anew. */
@@ -184,7 +189,13 @@ export function createPatching({
       model.modules.collectAnchors(anchors);
       if (desk) collectDesk(desk);
       const knobs = knobSolids(jackPanels());
-      const standsAt = (instanceId: string) => thingOf(instanceId)?.unit.object.matrixWorld ?? null;
+      if (atHome)
+        for (const { unit } of things.standing()) homeStands.set(unit.object, unit.object.matrixWorld.clone());
+      const standOf = ({ object }: Standing['unit']) => (!atHome && homeStands.get(object)) || object.matrixWorld;
+      const standsAt = (instanceId: string) => {
+        const unit = thingOf(instanceId)?.unit;
+        return unit ? standOf(unit) : null;
+      };
       seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null, knobs, standsAt);
       const plugged = desk?.cableInHand?.plugged;
       const handed = held.sync({
@@ -224,7 +235,8 @@ export function createPatching({
         const unit = thingOf(instanceId)?.unit;
         if (!unit) return null;
         let frame = framed.get(unit);
-        if (!frame) framed.set(unit, (frame = frames.of(unit, resting, surroundings.arranged)));
+        if (!frame)
+          framed.set(unit, (frame = { ...frames.of(unit, resting, surroundings.arranged), matrix: standOf(unit) }));
         return frame;
       };
       cables.sync({
