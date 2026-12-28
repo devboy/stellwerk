@@ -2,6 +2,7 @@ package desk
 
 import (
 	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -56,7 +57,7 @@ func TestADeskFromBeforeReadsAndANewerOneSaysSo(t *testing.T) {
 	if err != nil || old.Studio != nil {
 		t.Fatalf("%+v, %v", old, err)
 	}
-	if _, err := Decode([]byte(`{"format":5,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
+	if _, err := Decode(fmt.Appendf(nil, `{"format":%d,"id":"d","things":[],"cables":[]}`, Format+1)); !errors.Is(err, ErrNewer) {
 		t.Fatalf("%v", err)
 	}
 }
@@ -71,7 +72,7 @@ func TestAMovedHolderIsPassedOver(t *testing.T) {
 func TestWhereTheCableHolderIs(t *testing.T) {
 	alone := Empty("on-rack")
 	right, undo, err := alone.Apply([]DeskOp{{Holder: &Holder{Right: true}}})
-	if err != nil || right.Format != Format || right.Bare() {
+	if err != nil || right.Format != formatHolder || right.Bare() {
 		t.Fatalf("%+v %v", right, err)
 	}
 	back, _, err := right.Apply(undo)

@@ -12,9 +12,10 @@ import (
 
 // Format counts the changes that an older reader would get wrong. A newer one is not read. A desk says the oldest one
 // that can say all of it: the second only once it says where something of the studio stands, the third only once its
-// cables have tags, the fourth once it says where the holder of the cables is.
+// cables have tags, the fourth once it says where the holder of the cables is, the fifth only while it has a name.
 const (
-	Format       = 4
+	Format       = 5
+	formatHolder = 4
 	formatTags   = 3
 	FormatStudio = 2
 	FormatPlain  = 1
@@ -44,8 +45,10 @@ var SpeakerPorts = []string{"left", "right"}
 
 // Desk goes by its racks, and is as large as its things need.
 type Desk struct {
-	Format int         `json:"format"`
-	ID     string      `json:"id"`
+	Format int    `json:"format"`
+	ID     string `json:"id"`
+	// Name is what the user calls the desk, if anything.
+	Name   string      `json:"name,omitempty"`
 	Things []Thing     `json:"things"`
 	Cables []DeskCable `json:"cables"`
 	// Tags are the words on the cables; each cable says which of them it carries. One may be on none.
@@ -156,8 +159,10 @@ func Empty(id string) Desk {
 // format is the oldest one that can say all of the desk.
 func (d Desk) format() int {
 	switch {
-	case d.Holder != nil:
+	case d.Name != "":
 		return Format
+	case d.Holder != nil:
+		return formatHolder
 	case len(d.Tags) > 0:
 		return formatTags
 	case len(d.Studio) > 0:
@@ -166,11 +171,17 @@ func (d Desk) format() int {
 	return FormatPlain
 }
 
-// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none. Tags that are on no cable
-// are no reason to keep it.
+// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none. A name is reason enough to
+// keep it; tags that are on no cable are not.
 func (d Desk) Bare() bool {
 	alone := len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
-	return alone && len(d.Studio) == 0 && d.Holder == nil
+	return alone && len(d.Studio) == 0 && d.Holder == nil && d.Name == ""
+}
+
+// HasRack reports whether a rack stands on the desk. A later Stellwerk will write links and desk files of a desk without
+// one. The app of this one takes the first rack as what to show, so whoever reads either calls such a desk newer.
+func (d Desk) HasRack() bool {
+	return slices.ContainsFunc(d.Things, func(t Thing) bool { return t.Rack != "" })
 }
 
 // Revision names this state of the desk.
