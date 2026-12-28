@@ -4,6 +4,8 @@
  */
 
 export type Way = 'undo' | 'redo';
+/** What became of a write. `refused` is by a rule, so it would be again; `failed` may work another time. */
+export type Taken = 'done' | 'failed' | { refused: string };
 
 /** A document as the journal sees it. */
 export type Undoable = {
@@ -15,7 +17,9 @@ export type Undoable = {
   /** Brings itself up to date and says why it cannot be changed, or null. */
   obstacle(): Promise<string | null>;
   /** Takes that step and saves it. `despiteRecovery` also while an unsaved copy waits, to take back half of a step. */
-  step(way: Way, despiteRecovery?: boolean): Promise<boolean>;
+  step(way: Way, despiteRecovery?: boolean): Promise<Taken>;
+  /** Lets go of the next step that way, which can never be taken. */
+  drop(way: Way): void;
 };
 
 /** What one step did to one document: its revision before and after. */
@@ -43,6 +47,26 @@ export function createJournal(
     stacks = (await kept?.read()) ?? stacks;
   };
   const keep = () => kept?.keep(stacks);
+
+  /**
+   * A step that a rule refuses goes, out of the list and out of its documents. What was listed before it then leads to
+   * where they are now.
+   */
+  async function forget(way: Way, parts: readonly Part[], documents: readonly (Undoable | null)[], at: number | null) {
+    if (at !== null) stacks[way].splice(at, 1);
+    const [near, far] = way === 'undo' ? (['to', 'from'] as const) : (['from', 'to'] as const);
+    for (const [index, part] of parts.entries()) {
+      documents[index]!.drop(way);
+      const before = stacks[way].findLastIndex(step => step.some(({ id }) => id === part.id));
+      if (before >= 0)
+        stacks[way][before] = stacks[way][before]!.map(other =>
+          other.id === part.id && other[near] === part[far]
+            ? { ...other, [near]: documents[index]!.revision() }
+            : other,
+        );
+    }
+    await keep();
+  }
 
   /** Why a step of several parts cannot be taken as a whole, or null. For good, if waiting does not help. */
   async function whyNot(
@@ -125,8 +149,17 @@ export function createJournal(
       for (const index of order) {
         const held = documents[index]!,
           before = held.revision();
-        if (!(await held.step(way))) {
+        const outcome = await held.step(way);
+        if (outcome !== 'done') {
           for (const done of taken.reverse()) await documents[done]!.step(other(way), true);
+          if (outcome !== 'failed') {
+            await forget(way, parts, documents, at);
+            const past = way === 'undo' ? 'undone' : 'redone';
+            return {
+              ...NOTHING,
+              refused: `That step cannot be ${past} any more, so it was dropped: ${outcome.refused}`,
+            };
+          }
           return parts.length > 1
             ? { ...NOTHING, refused: `${held.name()} could not be saved, so nothing was changed` }
             : NOTHING;

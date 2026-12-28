@@ -2,14 +2,14 @@
  * A desk as a document: what stands on it, saved change by change, with its own undo, which makes the opposite change
  * that each save answered with. It knows no view.
  */
-import { BackendError } from '../../backend/errors.ts';
+import { BackendError, isKind } from '../../backend/errors.ts';
 import { type Desk, type DeskChange, type DeskOp } from '../../generated/contracts.ts';
 import { emptyDesk } from '../../model/desk/ownDesk.ts';
 import type { DeskHolder } from '../store/deskHolder.ts';
 import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';
-import type { Way } from './journal.ts';
+import type { Taken, Way } from './journal.ts';
 import { UNDO_STEPS } from '../../model/limits.ts';
 
 export type DeskStore = Pick<DeskHolder, 'desksNow' | 'changeDesk'>;
@@ -74,8 +74,8 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     }
   };
 
-  /** Saves one change and gives what takes it back, or null. */
-  async function save(ops: DeskOp[]): Promise<DeskOp[] | null> {
+  /** Saves one change and gives what takes it back, or why it was not saved. */
+  async function save(ops: DeskOp[]): Promise<DeskOp[] | Exclude<Taken, 'done'>> {
     const change: DeskChange = { id: crypto.randomUUID(), desk: id, base: state.revision, ops };
     set({ busy: true });
     page.set({ error: '' });
@@ -92,7 +92,7 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
       set({ busy: false });
       await following();
       page.set({ error: conflict ? ELSEWHERE : messageOf(cause) });
-      return null;
+      return isKind(cause, 'invalid') ? { refused: messageOf(cause) } : 'failed';
     } finally {
       set({ busy: false });
     }
@@ -118,17 +118,17 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     },
     async apply(ops: DeskOp[], title: string): Promise<boolean> {
       const back = await save(ops);
-      if (!back) return false;
+      if (!Array.isArray(back)) return false;
       history = { undo: [...history.undo.slice(1 - UNDO_STEPS), { ops: back, title }], redo: [] };
       keep();
       set({ lastChange: { serial: nextSerial(), how: 'done', title } });
       return true;
     },
-    async step(way: Way): Promise<boolean> {
+    async step(way: Way): Promise<Taken> {
       const top = history[way].at(-1);
-      if (!top) return false;
+      if (!top) return 'failed';
       const back = await save(top.ops);
-      if (!back) return false;
+      if (!Array.isArray(back)) return back;
       const to = way === 'undo' ? 'redo' : 'undo';
       history = {
         ...history,
@@ -137,7 +137,12 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
       };
       keep();
       set({ lastChange: { serial: nextSerial(), how: way === 'undo' ? 'undone' : 'redone', title: top.title } });
-      return true;
+      return 'done';
+    },
+    /** Lets go of the next step that way, which can never be taken. */
+    drop(way: Way) {
+      history = { ...history, [way]: history[way].slice(0, -1) };
+      keep();
     },
     dismissLastChange: () => set({ lastChange: null }),
   };

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHub, type HeldDocument } from './hub.ts';
-import type { Way } from './journal.ts';
+import type { Taken, Way } from './journal.ts';
 
 /** A document that holds one word. Like a desk it keeps, of each step, what takes it back. */
 function fake(id: string) {
@@ -24,12 +24,15 @@ function fake(id: string) {
     has: (way: Way) => (way === 'undo' ? past : future).length > 0,
     revision: () => value,
     obstacle: async () => null,
-    async step(way: Way) {
-      if (document.broken) return false;
+    async step(way: Way): Promise<Taken> {
+      if (document.broken) return 'failed';
       const [from, to] = way === 'undo' ? [past, future] : [future, past];
       to.push(value);
       value = from.pop()!;
-      return true;
+      return 'done';
+    },
+    drop(way: Way) {
+      (way === 'undo' ? past : future).pop();
     },
     load: async () => true,
     ready: () => true,
