@@ -125,6 +125,7 @@ export function handIn3D(page: Page) {
     pointAt,
     click,
     takeCable,
+    holding,
     emptied,
     cableInHand,
     cableAt,
