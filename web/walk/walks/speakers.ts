@@ -9,7 +9,7 @@ export const speakers: Walk = {
       { page, app, hand } = visitor,
       shown = page.getByTestId('rack2d').locator('[data-testid^="rack-port-speakers-"]');
     /** Both are there, clear of the bar at the top and inside the window. */
-    const both = async () => {
+    const bothNow = async () => {
       await shown
         .nth(1)
         .waitFor({ timeout: 20_000 })
@@ -18,14 +18,23 @@ export const speakers: Walk = {
         boxes = await Promise.all((await shown.all()).map(jack => jack.boundingBox()));
       return boxes.length >= 2 && boxes.every(box => box && box.y > 50 && box.x > 0 && box.x + box.width < width);
     };
+    /** The view glides to where it shows them. */
+    const both = async () => {
+      for (let look = 0; look < 20; look++) {
+        if (await bothNow()) return true;
+        await page.waitForTimeout(250);
+      }
+      return false;
+    };
     const cables = await cableCount(visitor);
     await app.changeTo2D();
     await hand.atRest();
     const jack = (name: string) => page.getByTestId('rack2d').getByTestId(`rack-port-${name}`).first(),
       putBack = page.getByText('Put back', { exact: true });
-    await page.keyboard.press('c');
+    await hand.takeCable();
     await putBack.waitFor();
     await app.press(jack('maths-out3'));
+    await page.getByText('Click the other jack').waitFor();
     // The view stays still with a cable in hand, so the speakers may lie outside until one asks for all of it.
     await jack('speakers-left').waitFor({ state: 'attached' });
     const zoom = page.getByRole('navigation', { name: 'Zoom' });

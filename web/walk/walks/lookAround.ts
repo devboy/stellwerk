@@ -16,14 +16,15 @@ export const lookAround: Walk = {
     check((await difference(whole, await visitor.keep('closer'))) > 0.1, 'the wheel comes closer');
     await stepBack();
 
-    const module = await hand.until(() => hand.place('module', 'maths'), 'MATHS is not in sight');
+    // No cable hangs over Pressure Points, and no jack lies under the middle of that cable.
+    const module = await hand.until(() => hand.place('module', 'press'), 'Pressure Points is not in sight');
     await page.mouse.dblclick(module.x, module.y);
     await hand.atRest();
     check((await state()).focusedId, 'a double-click looks closely at a module');
     await visitor.keep('module');
     await stepBack();
 
-    const cable = await hand.until(() => hand.place('cable', 'c18'), 'the cable is not in sight');
+    const cable = await hand.until(() => hand.place('cable', 'c19'), 'the cable is not in sight');
     await hand.click(cable);
     await hand.atRest();
     check((await state()).menuCableId, 'a click on a cable chooses it');
