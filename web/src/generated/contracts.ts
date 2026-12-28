@@ -29,6 +29,7 @@ export type Port = {
   nutColor?: string;
   socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
   midiType?: 'A' | 'B' | 'switchable' | 'both';
+  level?: 'modular' | 'line';
   kept?: boolean;
 };
 export type PhysicalBinding = {

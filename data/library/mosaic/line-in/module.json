@@ -28,6 +28,7 @@
       "yMm": 13.6,
       "direction": "in",
       "signal": "audio",
+      "level": "line",
       "diameterMm": 8.9,
       "nut": "hex",
       "turnDeg": 35
@@ -39,6 +40,7 @@
       "yMm": 24.3,
       "direction": "in",
       "signal": "audio",
+      "level": "line",
       "diameterMm": 8.9,
       "nut": "hex",
       "turnDeg": 3
@@ -50,6 +52,7 @@
       "yMm": 13.6,
       "direction": "out",
       "signal": "audio",
+      "level": "modular",
       "diameterMm": 8.9,
       "nut": "hex",
       "turnDeg": 31
@@ -61,6 +64,7 @@
       "yMm": 24.3,
       "direction": "out",
       "signal": "audio",
+      "level": "modular",
       "diameterMm": 8.9,
       "nut": "hex",
       "turnDeg": 43
