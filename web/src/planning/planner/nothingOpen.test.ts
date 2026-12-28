@@ -48,7 +48,41 @@ test('with no rack in view, nothing the planner does writes to the live rack', a
   await patches.clearCables();
   await racks.setLocked(true);
   await racks.saveRackFile();
-  assert.equal(await racks.newRack('Next', {} as never), null);
-  assert.equal(await racks.importRack('Next', {} as never, '', {}), null);
   assert.deepEqual(written, []);
+});
+
+test('a rack made on a desk without one starts from the library of the first rack and opens', async () => {
+  const from: string[] = [],
+    opened: unknown[] = [];
+  const latest = {
+    current: {
+      rack: null,
+      openDocument: async (document: unknown) => (opened.push(document), true),
+      camera: () => {},
+    } as unknown as Workbench,
+  };
+  const store = {
+    empty: async (id: string) => (from.push(id), 'next'),
+    imported: async (id: string) => (from.push(id), 'file'),
+  };
+  let shown!: ShownVersion;
+  renderToStaticMarkup(
+    createElement(() => {
+      shown = useShownVersion(latest, null);
+      return null;
+    }),
+  );
+  const workspace = { versions: [], patches: [] } as unknown as PlanningWorkspace;
+  const context = plannerContext({ ...shown, latest, store: store as never, workspace, openId: null });
+  const racks = rackActions(context, () => {});
+
+  assert.equal(await racks.newRack('Next', {} as never), 'next');
+  assert.equal(await racks.importRack('File', {} as never, '', {}), 'file');
+  assert.deepEqual(
+    [from, opened],
+    [
+      [RACK_ID, RACK_ID],
+      [{ rack: 'next' }, { rack: 'file' }],
+    ],
+  );
 });

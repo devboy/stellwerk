@@ -102,7 +102,8 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
     setFiles(rest);
     waiting.current = rest.length > 0;
     openSheet(null);
-    if (workbench.desk) workbench.putNextRackOnDesk(where === 'beside');
+    // A desk without a rack takes it also while the desk is not kept yet.
+    if (workbench.desk || !workbench.rack) workbench.putNextRackOnDesk(where === 'beside');
     try {
       await handler(looked.file);
     } catch (cause) {
@@ -168,7 +169,8 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
       page === OPEN_PAGE ? (
         <OpenPage
           files={files}
-          where={workbench.desk ? where : null}
+          // Without a rack there is none to stand beside, so nothing is asked.
+          where={workbench.desk && workbench.rack ? where : null}
           onWhere={setWhere}
           onFiles={take}
           onOpen={looked => void open(looked)}

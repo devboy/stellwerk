@@ -9,7 +9,7 @@ import type { Around } from '../model/desk/around.ts';
 import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
-import { rectAround, type Point } from '../model/desk/outline.ts';
+import { middleOf, rectAround, type Point } from '../model/desk/outline.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import { nextPlace } from '../model/desk/nextPlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
@@ -217,11 +217,11 @@ export function useDesk(options: Options) {
     if (chooses) choose({ on: 'thing', thing: thing.id });
     if (!opens || (await openRack(thing.id))) camera(there);
   };
-  /** Another rack than this one on the desk; the last rack stays, as a desk is only found by one of its racks. */
+  /** Another rack than this one on the desk, which comes to hand when this one goes. */
   const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
   const canTakeAway = (id: string) => {
     const item = handled.find(other => other.thing.id === id);
-    return !!item && id !== studioId(HOLDER) && (!item.thing.rack || !!otherRack(id));
+    return !!item && id !== studioId(HOLDER);
   };
   const takeAway = (id: string) => {
     if (!canTakeAway(id)) return;
@@ -393,10 +393,12 @@ export function useDesk(options: Options) {
       : null;
 
   const plusAt = useMemo((): Point | null => {
-    if (!standing.length || !project) return null;
+    // A desk with nothing on it has its + in the middle.
+    if (!standing.length) return rack === null ? middleOf(deskUnder([])) : null;
+    if (rack !== null && !project) return null;
     const outlines = standing.flatMap(outlinesOf);
     return plusPlace(outlines, deskUnder(outlines));
-  }, [standing]);
+  }, [standing, rack]);
   const [plusNear, setPlusNear] = useState(false);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;

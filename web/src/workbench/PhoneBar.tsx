@@ -9,7 +9,7 @@ import './phone.css';
 
 /** The one bar of a phone: who this is, what is shown and what else there is to look at, and how it is shown. */
 export function PhoneBar({
-  workbench: { rack, shown, view, setView, camera },
+  workbench: { rack, shown, deskName, view, setView, camera },
   desk,
   features,
 }: {
@@ -20,7 +20,7 @@ export function PhoneBar({
   const examples = features.find(feature => feature.examples)?.examples,
     given = features.find(({ title }) => title)?.title,
     rackName = useRackName(rack?.id ?? ''),
-    { title } = rackInBar({ shown, title: given, rackName, project: rack?.project });
+    { title } = rackInBar({ shown, title: given, rackName: deskName ?? rackName, project: rack?.project });
   const offer = phoneOffer({
     title: { ...title, about: given?.about },
     linked: !!shown?.visit,

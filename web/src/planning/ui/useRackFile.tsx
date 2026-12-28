@@ -81,7 +81,7 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
   };
 
   const opens: Feature['opens'] = planner
-    ? { rack: openRack, desk: openDesk, project: addProject, ...(workbench.rack && { modulargrid: importSheet }) }
+    ? { rack: openRack, desk: openDesk, project: addProject, modulargrid: importSheet }
     : {};
   const open = workbench.desk,
     rackName = planner?.open?.name;
@@ -104,7 +104,7 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
                 id: 'desk' as const,
                 title: 'This desk',
                 detail: 'Its racks and gear, where they stand and how they are cabled.',
-                name: rackName ?? 'desk',
+                name: workbench.deskName ?? rackName ?? 'desk',
                 save: (name: string) => planner.saveDeskFile(open.id, name),
               },
             ]

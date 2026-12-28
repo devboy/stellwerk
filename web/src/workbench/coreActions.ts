@@ -75,7 +75,7 @@ export function coreActions(w: WorkbenchInside): Action[] {
       words: 'overview tags cables list',
       group: 'Find',
       keys: ['p'],
-      when: () => empty,
+      when: () => empty && !w.bare,
       run: () => w.openSheet('patch'),
       hint: primary || cables.length ? undefined : { label: 'Patch', rank: 3 },
     },

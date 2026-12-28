@@ -25,7 +25,8 @@ import { stepBack } from './back';
 import { handMoves } from './handSteps';
 import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
-import { useLookedAtDesk } from '../desk/useLookedAtDesk';
+import { deskTitle } from '../model/desk/deskTitle';
+import { bareDesk, useLookedAtDesk } from '../desk/useLookedAtDesk';
 import { visitBar } from '../desk/visitBar';
 import { taggedTogether } from '../model/desk/cableTags';
 import { deskPatch, otherRackOf } from '../model/desk/wiring';
@@ -130,10 +131,16 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         // The rest is about things of one's own that are not in the picture.
         actions: ownDesk.actions.filter(({ id }) => id === 'desk.frame' || id === 'desk.put.open'),
       }
-    : byItself
-      ? { ...ownDesk, scene: null, coming: false }
-      : ownDesk;
+    : shown?.bare
+      ? { ...ownDesk, scene: bareDesk(ownDesk.scene?.id ?? ''), coming: false }
+      : byItself
+        ? { ...ownDesk, scene: null, coming: false }
+        : ownDesk;
   const table = desk.scene;
+  /** No rack stands on the desk in view, which then goes by what does. */
+  const alone = store.inView.rack === null,
+    devices = desk.bar.gear.map(({ name }) => name),
+    deskName = visit ? (visit.rack === null ? shown!.name : null) : alone ? deskTitle(devices) : null;
   const rack = useRackInView({
     id: rackId,
     document,
@@ -202,6 +209,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
 
   const workbench: WorkbenchInside = {
     rack,
+    deskName,
+    bare: alone && !visit && !devices.length,
     wiring,
     carryOut,
     canChange,
@@ -227,6 +236,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     undo: () => fromHand(editing.undo),
     redo: () => fromHand(editing.redo),
     deletedRacks: store.deletedRacks,
+    deleteDesk: desk => editing.changeDesk(operations => operations.deleteDesk(desk)),
     deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
     patchName: shown?.name ?? pluggedIn ?? rackName,

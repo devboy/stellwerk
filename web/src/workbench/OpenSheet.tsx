@@ -76,7 +76,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
           onStudio={putStudio}
           onGear={putGear}
           onRack={putRack}
-          onNewRack={workbench.rack ? ask(newRack) : undefined}
+          onNewRack={ask(newRack)}
           onRackFile={ask(() => openSheet('files.load:beside'))}
           onModules={workbench.rack ? () => openSheet('modules') : undefined}
           onClose={close}

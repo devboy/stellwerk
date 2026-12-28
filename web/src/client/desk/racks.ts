@@ -24,8 +24,13 @@ import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskSto
 import { createHub } from './hub.ts';
 import type { KeptStacks, Way } from './journal.ts';
 
-/** The racks whose deletion the next Undo takes back, and those the next Redo deletes again. */
-export type Deletions = Partial<Record<Way, readonly string[]>>;
+/**
+ * A deletion: the racks that went, and with them, where a desk was left without them or emptied, the last step of that
+ * desk.
+ */
+export type Deletion = readonly string[] | { racks: readonly string[]; desk: string };
+/** The deletion the next Undo takes back, and the one the next Redo makes again. */
+export type Deletions = Partial<Record<Way, Deletion>>;
 
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = {
@@ -130,9 +135,10 @@ export function createRacks(
   };
   async function step(way: Way): Promise<boolean> {
     await read;
-    const racks = deletions[way];
-    if (!racks) return gathered(hub.step(way));
-    keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: racks });
+    const deletion = deletions[way];
+    if (!deletion) return gathered(hub.step(way));
+    keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: deletion });
+    const { racks, desk } = 'desk' in deletion ? deletion : { racks: deletion, desk: undefined };
     const inView = view.now().rack,
       // The one that goes may have been taken to hand again meanwhile.
       goes = way === 'redo' && inView !== null && racks.includes(inView);
@@ -142,7 +148,8 @@ export function createRacks(
       // A kept desk stays; a rack without one gives way to the first one.
       if ((next || !kept?.revision) && !(await take(next ? documentOf(next) : null))) return false;
     }
-    await desks.setDeleted(racks, way === 'redo');
+    if (racks.length) await desks.setDeleted(racks, way === 'redo');
+    if (desk !== undefined && !(await hub.stepOn(DESK + desk, way))) return false;
     await view.gather();
     if (goes) await view.stay(true);
     return true;
@@ -268,9 +275,12 @@ export function createRacks(
       anew();
       return hub.make(inRack(rack => rack.applyBundle(bundle, choices, target, matches)));
     },
-    /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
-    deleted(racks: readonly string[]) {
-      keepDeletions({ undo: racks });
+    /**
+     * These racks have just been deleted, which the next Undo takes back and the Redo after it does again; with `desk`,
+     * together with the last step of that desk.
+     */
+    deleted(racks: readonly string[], desk?: string) {
+      keepDeletions({ undo: desk === undefined ? racks : { racks, desk } });
       const { rack } = view.now();
       if (rack !== null && racks.includes(rack)) void view.stay(true);
     },
@@ -283,6 +293,22 @@ export function createRacks(
     others: beside,
     changeDesk,
     changeBoth,
+    /** Takes all that stands on a desk off it, which the next Undo takes back also while another desk is in view. */
+    async deleteDesk(id: string): Promise<boolean> {
+      anew();
+      const key = DESK + id;
+      const held = await hub.open(key);
+      if (!held) return false;
+      await held.follow();
+      const ops = (deskDocuments.get(id)?.state().desk.things ?? []).map((thing): DeskOp => ({
+        takeAway: { thing: thing.id },
+      }));
+      if (!ops.length) return false;
+      const made = onDesk(desk => desk.apply(ops, 'Deleted a desk'));
+      const done = await gathered(hub.together([{ id: key, make: made }]));
+      if (done) keepDeletions({ undo: { racks: [], desk: id } });
+      return done;
+    },
     /**
      * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
      * or the desk's alone where no rack is in view, as they are when its turn comes.

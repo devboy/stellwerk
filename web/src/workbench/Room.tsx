@@ -196,6 +196,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             <ViewBar workbench={workbench} />
             {/* The flat view has no holder of its own in the picture, from the first frame on the way there. */}
             {parts &&
+              !workbench.bare &&
               !workbench.shown &&
               (workbench.view === '2D' || !view.holderSeen) &&
               !workbench.focusedId &&

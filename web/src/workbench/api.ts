@@ -201,6 +201,10 @@ export type RackInView = {
 export interface Workbench {
   /** Null without a rack in view. */
   rack: RackInView | null;
+  /** What stands where the name of a rack stands while none is in view: the desk's own. Null with a rack. */
+  deskName: string | null;
+  /** Nothing stands on the desk in view, so there is nothing to cable. */
+  bare: boolean;
   /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
   wiring: Wiring;
   /** A click as one of the edits of model/edits, which is one change and one undo like `change`. */
@@ -208,8 +212,13 @@ export interface Workbench {
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   undo(): void;
-  /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
-  deletedRacks(racks: readonly string[]): void;
+  /**
+   * These racks have just been deleted, which the next Undo takes back and the Redo after it does again; with `desk`,
+   * together with the last change of that desk.
+   */
+  deletedRacks(racks: readonly string[], desk?: string): void;
+  /** Takes all that stands on a desk off it, as one step of Undo. */
+  deleteDesk(desk: string): Promise<boolean>;
   redo(): void;
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;

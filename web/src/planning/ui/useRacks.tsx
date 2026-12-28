@@ -12,7 +12,9 @@ import { useVersionProject } from '../store/useVersionProject';
 import type { Planner } from '../usePlanner';
 import { DeleteQuestion } from './DeleteQuestion';
 import { NewRackSheet } from './NewRackSheet';
-import { startRack } from './startRack';
+import { startDesk, startRack } from './startRack';
+import { useGear } from '../../client/gear';
+import { deskTitle, devicesOn } from '../../model/desk/deskTitle';
 import { cablesInto } from '../../model/desk/around';
 import { pageDesks } from '../../client/store/pageDesks';
 import { useKept } from '../../client/store/useKept';
@@ -41,7 +43,8 @@ export function useRacks(
     [doomed, setDoomed] = useState<string | null>(null),
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false),
-    [coming, setComing] = useState<Case | null>(null);
+    /** The case the rack to come is shown in, or `bare` for a desk with nothing on it. */
+    [coming, setComing] = useState<Case | 'bare' | null>(null);
   const rack = workbench.rack,
     openId = planner?.open?.id;
   const recent = useRecentRacks(openId ?? rack?.id ?? null),
@@ -68,31 +71,33 @@ export function useRacks(
     cables: isOpen && looked ? allCables(looked) : null,
     light: { look: 'choose', instanceIds: [] },
   });
-  // The case of a new rack stands behind the sheet, empty, as it is chosen.
+  // What is to come stands behind the sheet, empty, as it is chosen: the case of a rack, or the bare table.
   const choosingCase = workbench.sheet === NEW_RACK,
-    empty = useMemo(
-      () =>
+    empty = useMemo(() => {
+      if (coming === 'bare') return { bare: true as const, marks: [], name: deskTitle([]) };
+      return (
         coming &&
         rack && {
           project: { ...rack.project, case: coming, instances: [], patch: { connections: [], paths: [] } },
           marks: [],
           name: 'New rack',
-        },
-      [coming],
-    );
+        }
+      );
+    }, [coming]);
   // One that comes to a desk takes no other rack's place, not even while its case is chosen.
   const previews = choosingCase && !workbench.rackForDesk;
   useScenery(workbench, previews, {
     shown: empty,
-    cables: previews ? [] : null,
+    cables: previews && empty ? [] : null,
     light: { look: 'choose', instanceIds: [] },
   });
   useEffect(() => {
     if (!choosingCase) setComing(null);
-    else if (coming && previews) workbench.camera({ to: 'rack' });
-  }, [choosingCase, coming && shapeOf(coming)]);
+    else if (coming && previews) workbench.camera({ to: coming === 'bare' ? 'desk' : 'rack' });
+  }, [choosingCase, coming === 'bare' || (coming && shapeOf(coming))]);
   // The question names the desk cables that go with the rack, so it waits for the desks.
-  const desks = useKept(pageDesks, held => held, doomed !== null);
+  const desks = useKept(pageDesks, held => held, doomed !== null || isOpen),
+    gear = useGear(isOpen);
   useEffect(() => {
     const { value, trouble } = pageDesks.held();
     if (doomed === null || value || !trouble) return;
@@ -101,11 +106,53 @@ export function useRacks(
   }, [doomed, desks]);
   const latest = useRef(planner);
   latest.current = planner;
+  const latestWorkbench = useRef(workbench);
+  latestWorkbench.current = workbench;
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
 
   const { open, families, workspace } = planner,
     { openSheet } = workbench;
-  const chosen = planner.versions.find(({ id }) => id === here) ?? open;
+  /** The desks without a rack: what is listed beside the racks, as each is found in no other way. */
+  const known = new Map(gear.map(device => [device.id, device])),
+    racked = new Set(versions(workspace).map(({ id }) => id)),
+    looseDesks = (desks.value?.desks ?? []).flatMap(({ desk }) => {
+      const devices = devicesOn(desk, known);
+      if (!devices.length || desk.things.some(thing => thing.rack && racked.has(thing.rack))) return [];
+      const openNow = workbench.deskName !== null && desk.id === workbench.desk?.id;
+      return [
+        {
+          id: desk.id,
+          name: deskTitle(devices),
+          detail: [
+            openNow && 'Open now',
+            counted(devices.length, 'device'),
+            desk.cables.length > 0 && counted(desk.cables.length, 'cable'),
+          ]
+            .filter(Boolean)
+            .join(openNow ? ' · ' : ', '),
+          openNow,
+        },
+      ];
+    });
+  const openListed = (id: string) => {
+    openSheet(null);
+    void workbench.openDesk(id).then(done => done && latestWorkbench.current.camera({ to: 'desk' }));
+  };
+  const deleteListed = (id: string) => {
+    const name = looseDesks.find(desk => desk.id === id)!.name;
+    setHere(null);
+    void workbench.deleteDesk(id).then(done => {
+      if (done)
+        latestWorkbench.current.notify({
+          text: `Deleted ${name}`,
+          ofOwnRacks: true,
+          action: { label: 'Undo', run: () => latestWorkbench.current.undo() },
+        });
+    });
+  };
+  /** The desk the list points at, if it points at one; then the keys are about it. */
+  const pointedDesk = looseDesks.find(({ id }) => id === here);
+  const chosen = pointedDesk ? undefined : (planner.versions.find(({ id }) => id === here) ?? open);
 
   const showScreen = (deletedToo = false) => {
     setHere(null);
@@ -156,27 +203,27 @@ export function useRacks(
       keys: ['b'],
       run: () => showScreen(),
     },
-    // Making one needs a case and a library to start from, and the rest is about the rack in view.
+    {
+      id: 'planning.new-desk',
+      title: 'New desk…',
+      words: 'studio start fresh empty rack devices',
+      group: 'Plan',
+      run: startNewDesk,
+    },
+    {
+      id: 'planning.new',
+      title: 'New rack…',
+      words: 'empty case start',
+      group: 'Plan',
+      run: () => {
+        // Where there is a desk, a new rack comes to it, also to one that has none yet.
+        if (workbench.desk || !rack) workbench.putNextRackOnDesk(true);
+        openSheet(NEW_RACK);
+      },
+    },
+    // The rest is about the rack in view.
     ...(open
       ? ([
-          {
-            id: 'planning.new-desk',
-            title: 'New desk…',
-            words: 'studio start fresh empty rack',
-            group: 'Plan',
-            run: startNewDesk,
-          },
-          {
-            id: 'planning.new',
-            title: 'New rack…',
-            words: 'empty case start',
-            group: 'Plan',
-            run: () => {
-              // Where there is a desk, a new rack comes to it.
-              if (workbench.desk) workbench.putNextRackOnDesk(true);
-              openSheet(NEW_RACK);
-            },
-          },
           {
             id: 'planning.rename',
             title: 'Rename this rack',
@@ -239,11 +286,11 @@ export function useRacks(
     },
     {
       id: 'planning.racks.delete',
-      title: 'Delete this rack…',
+      title: pointedDesk ? 'Delete this desk' : 'Delete this rack…',
       keys: ['delete', 'backspace'],
-      run: () => askToDelete(chosen!.id),
+      run: () => (pointedDesk ? deleteListed(pointedDesk.id) : askToDelete(chosen!.id)),
       ...during,
-      when: () => !!chosen && !renaming && !doomed && canDelete(workspace, chosen.id),
+      when: () => !renaming && !doomed && (!!pointedDesk || (!!chosen && canDelete(workspace, chosen.id))),
     },
     ...versions(workspace)
       .filter(({ id }) => id !== open?.id)
@@ -290,26 +337,31 @@ export function useRacks(
         onRenamed={() => setRenaming(null)}
         onDuplicate={duplicate}
         onDelete={askToDelete}
-        onNew={() => openSheet(NEW_RACK)}
+        desks={looseDesks}
+        onOpenDesk={openListed}
+        onDeleteDesk={deleteListed}
+        onNew={() => {
+          if (!rack) workbench.putNextRackOnDesk(true);
+          openSheet(NEW_RACK);
+        }}
         onCompareOutside={compareOutside}
         onClose={() => openSheet(null)}
       />
-    ) : workbench.sheet === NEW_RACK && rack && open ? (
+    ) : workbench.sheet === NEW_RACK ? (
       <NewRackSheet
-        open={rack.project.case}
-        rack={open.name}
+        open={rack?.project.case ?? null}
+        rack={open?.name ?? null}
         propose={wanted => freeAmong(wanted, versions(workspace))}
         forDesk={workbench.rackForDesk}
-        onLook={setComing}
-        onStart={(name, inCase) =>
-          startRack(
-            workbench,
-            () => latest.current!,
-            () => planner.newRack(name, inCase),
+        onLook={inCase => setComing(inCase ?? 'bare')}
+        onStart={(name, inCase) => {
+          const planned = () => latest.current!;
+          return (
+            inCase ? startRack(workbench, planned, () => planner.newRack(name, inCase)) : startDesk(workbench, planned)
           ).then(done => {
             if (done) openSheet(null);
-          })
-        }
+          });
+        }}
         onImport={onImport}
         onClose={() => {
           // Given up: what is asked for later is not meant for that desk any more.

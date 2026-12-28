@@ -841,6 +841,41 @@ test('with its last rack deleted the desk stays, and Undo brings the rack back i
   assert.equal(racks.inView().rack, 'rack');
 });
 
+test('a rack deleted after being taken off its desk comes back onto it with one Undo, and goes with one Redo', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await racks.changeDesk([{ takeAway: { thing: 'rack' } }], 'Took the rack off the desk');
+  await desks.setDeleted(['rack'], true);
+  racks.deleted(['rack'], 'on-rack');
+  await settled();
+  assert.deepEqual(seen(here), [null, 'on-rack', ['one']]);
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([seen(here), [...(await desks.deletedRacks())]], [['rack', 'on-rack', ['one', 'rack']], []]);
+  assert.equal(await racks.redo(), true);
+  assert.deepEqual([seen(here), [...(await desks.deletedRacks())]], [[null, 'on-rack', ['one']], ['rack']]);
+});
+
+test('a desk deleted from the list, in view or not, is brought back by the next Undo', async () => {
+  const { window } = shared();
+  const here = window(),
+    { racks } = here;
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await here.take('rack');
+  await settled();
+  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.equal(await racks.undo(), true);
+  await racks.takeDesk('mine');
+  assert.deepEqual(standing(racks), ['one']);
+  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.deepEqual(standing(racks), []);
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual(standing(racks), ['one']);
+});
+
 test('a rack deleted in another window leaves its desk here, and comes back when that is undone there', async () => {
   const { desks, window } = shared();
   const here = window(),

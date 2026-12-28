@@ -5,7 +5,7 @@ import type { Project } from '../generated/contracts';
 import type { Action, Feature, Workbench } from './api';
 import { rackInBar } from './visiting';
 import { menuEntries, rackMenu, STUDIO_MENU, visitMenu } from './projectMenus';
-import { DeskBar, type BarThings } from '../desk/DeskBar';
+import { DeskBar, DeskName, type BarThings } from '../desk/DeskBar';
 import { sizeOf } from '../model/caseChange';
 import { counted } from '../model/counted';
 
@@ -21,7 +21,7 @@ function headingOf(name: string, { instances, case: inCase }: Project) {
 
 /** Who this is, what stands on the desk and in which state the rack at hand is, and the main menu. */
 export function ProjectBar({
-  workbench: { rack, shown },
+  workbench: { rack, shown, deskName },
   title: given,
   state,
   sign,
@@ -35,9 +35,9 @@ export function ProjectBar({
   sign: Feature['sign'];
   actions: readonly Action[];
 }) {
-  // Without a rack in view, and none that is only looked at, the bar names no rack and has no menu of one.
+  // Without a rack in view, and none that is only looked at, the bar names the desk and has no menu of a rack.
   const rackName = useRackName(rack?.id ?? ''),
-    { title, project } = rackInBar({ shown, title: given, rackName, project: rack?.project }),
+    { title, project } = rackInBar({ shown, title: given, rackName: deskName ?? rackName, project: rack?.project }),
     heading = project && headingOf(title.text, project);
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>
@@ -46,7 +46,9 @@ export function ProjectBar({
       <DeskBar
         {...desk}
         atHand={
-          heading === undefined ? null : title.naming ? (
+          heading === undefined ? (
+            <DeskName name={title.text} mark={title.mark} gear={desk.gear} />
+          ) : title.naming ? (
             <RackName key={title.text} name={title.text} {...title.naming} />
           ) : (
             <RackMenu

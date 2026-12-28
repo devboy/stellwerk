@@ -24,6 +24,7 @@
 .planning-new > section > .k-heading { padding-bottom: var(--gap-2); }
 .planning-other-way { display: grid; border: 2px solid var(--hairline-faint); border-radius: var(--round); }
 .planning-new-foot { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--gap-2); }
+.planning-new-foot[data-bare] { grid-template-columns: minmax(0, 1fr); }
 .planning-how-big { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-3) var(--gap-4); }
 .planning-size { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-3); }
 .planning-group ul { display: grid; gap: var(--gap-3); margin-top: var(--gap-2); list-style: none; }

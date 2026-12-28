@@ -119,6 +119,13 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     return true;
   }
 
+  /** Takes back, or makes again, what was done last on the desk of this document. */
+  async function stepOn(id: string, way: Way): Promise<boolean> {
+    const { done, refused } = await journalOf(id).step(way, id, deskOf(id) === undefined);
+    if (refused) refuse(refused);
+    return done;
+  }
+
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -193,12 +200,8 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
       return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, deskOf(atHand) === undefined);
     },
     /** Takes back, or makes again, what was done last on the desk at hand. */
-    async step(way: Way): Promise<boolean> {
-      if (atHand === null) return false;
-      const { done, refused } = await journalOf(atHand).step(way, atHand, deskOf(atHand) === undefined);
-      if (refused) refuse(refused);
-      return done;
-    },
+    step: async (way: Way): Promise<boolean> => atHand !== null && stepOn(atHand, way),
+    stepOn,
     /** Another window has saved something. */
     async follow() {
       if (atHand !== null) await Promise.all(beside(atHand).map(id => held.get(id)?.document.follow()));

@@ -27,9 +27,9 @@ export const sheetRules = (sheet: string | null): Rules => (sheet !== null && SH
 
 /** The sheets about the rack in view, of the workbench and of its features. */
 const OF_RACK: ReadonlySet<string> = new Set([
-  ...['modules', 'place', 'library', 'library:import', 'case', CASE_MODE, HISTORY, 'photo'],
-  ...['planning.facts', 'planning.compare', 'planning.patches', 'planning.new-rack', 'planning.import'],
+  ...['modules', 'place', 'library', 'library:import', 'case', CASE_MODE, HISTORY],
+  ...['planning.facts', 'planning.compare', 'planning.patches'],
 ]);
 
 export const needsRack = (sheet: string | null): boolean =>
-  sheet !== null && (OF_RACK.has(sheet) || definitionOfSheet(sheet) !== undefined);
+  sheet !== null && (OF_RACK.has(sheet) || definitionOfSheet(sheet) !== null);

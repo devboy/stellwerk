@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import type { Connection } from '../generated/contracts';
 import { Button, Empty, IconButton, ListRow, Sheet, Swatch, TextField } from '../design';
 import { allCablesWords, countCables } from '../model/cableCount';
+import { counted } from '../model/counted';
 import { createNames, freeName } from '../model/names';
 import { oneCable } from '../model/selection';
 import { addTag, findTag, namesOnCable, newTagColor, newTagId } from '../model/tags';
@@ -87,7 +88,8 @@ export function PatchSheet({
   return (
     <Sheet
       title="Patch"
-      detail={`${allCablesWords(countCables(project, between))}, ${tags.length} tags`}
+      // Without a rack all cables are the desk's, so there is nothing to tell them apart from.
+      detail={`${workbench.rack ? allCablesWords(countCables(project, between)) : counted(between.length, 'cable')}, ${tags.length} tags`}
       onClose={() => openSheet(null)}
       actions={
         <>
@@ -118,7 +120,7 @@ export function PatchSheet({
       >
         <TextField
           label="Show only"
-          placeholder="Module, jack, tag or note"
+          placeholder={workbench.rack ? 'Module, jack, tag or note' : 'Jack, tag or note'}
           type="text"
           autoFocus
           value={filter}

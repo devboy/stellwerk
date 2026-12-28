@@ -19,6 +19,8 @@ export type Visit = {
 export type Shown = {
   /** None for a desk without a rack. */
   project?: Project;
+  /** Set to show the empty table alone, whatever stands on the desk. */
+  bare?: true;
   marks: readonly RackMark[];
   name: string;
   /** What is said of its cables to someone who does not see it, where counting them would mislead. */
