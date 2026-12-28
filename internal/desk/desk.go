@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"maps"
 	"slices"
 )
@@ -178,8 +179,11 @@ func (d Desk) Bare() bool {
 	return alone && len(d.Studio) == 0 && d.Holder == nil && d.Name == ""
 }
 
-// HasRack reports whether a rack stands on the desk. A later Stellwerk will write links and desk files of a desk without
-// one. The app of this one takes the first rack as what to show, so whoever reads either calls such a desk newer.
+// ErrEmpty refuses a link or a file of a desk with nothing standing on it.
+var ErrEmpty = errors.New("There is nothing on this desk yet.")
+
+// HasRack reports whether a rack stands on the desk. Versions from before the link and the file of a desk without one
+// take the first rack as what to show and call such a desk newer, so it is written under a number they know as that.
 func (d Desk) HasRack() bool {
 	return slices.ContainsFunc(d.Things, func(t Thing) bool { return t.Rack != "" })
 }

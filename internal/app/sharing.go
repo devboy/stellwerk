@@ -49,7 +49,7 @@ func (a App) linked(code, member string) (contract.LinkedRack, error) {
 			return contract.LinkedRack{}, contract.Because(contract.Invalid, err)
 		}
 		p, err = a.followed(p)
-		return contract.LinkedRack{Project: p, StandIns: standIns}, err
+		return contract.LinkedRack{Project: &p, StandIns: standIns}, err
 	}
 	table, standIns, err := sharelink.DecodeDesk(code, current.Definitions)
 	if err != nil {
@@ -60,10 +60,17 @@ func (a App) linked(code, member string) (contract.LinkedRack, error) {
 			return contract.LinkedRack{}, err
 		}
 	}
+	found := contract.LinkedRack{StandIns: standIns, Table: &contract.LinkedTable{Desk: table.Desk, Racks: table.Racks}}
 	for _, thing := range table.Desk.Things {
 		if thing.Rack != "" && (member == "" || member == thing.Rack) {
-			return contract.LinkedRack{Project: table.Racks[thing.Rack], StandIns: standIns, Table: &contract.LinkedTable{Desk: table.Desk, Racks: table.Racks}}, nil
+			p := table.Racks[thing.Rack]
+			found.Project = &p
+			return found, nil
 		}
+	}
+	// A desk without a rack is looked at as it is; a rack asked for by name has to be on it.
+	if member == "" && !table.Desk.HasRack() {
+		return found, nil
 	}
 	return contract.LinkedRack{}, contract.Refuse(contract.Invalid, "The link has no such rack.")
 }

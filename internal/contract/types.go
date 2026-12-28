@@ -240,10 +240,11 @@ type LinkCode struct {
 
 // LinkedRack is the rack of a link, to look at. It is not stored.
 type LinkedRack struct {
-	Project project.Project `json:"project"`
+	// Project is none for a desk that has no rack.
+	Project *project.Project `json:"project,omitempty"`
 	// StandIns are the modules of the link that are not at hand here.
 	StandIns []string `json:"standIns"`
-	// Table is set if the link is that of a desk; Project is then its first rack.
+	// Table is set if the link is that of a desk; Project is then its first rack, if it has one.
 	Table *LinkedTable `json:"table,omitempty"`
 }
 

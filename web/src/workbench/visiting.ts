@@ -37,7 +37,11 @@ export function rackInBar({ shown, title, rackName, project }: Named): {
 } {
   if (shown?.visit) {
     const { table, rack } = shown.visit;
-    return { title: { mark: title?.mark, text: table.racks[rack]!.name }, project: shown.project };
+    // A desk without a rack goes by what stands on it, which is what the look is called.
+    return {
+      title: { mark: title?.mark, text: rack === null ? shown.name : table.racks[rack]!.name },
+      project: shown.project,
+    };
   }
   return { title: title ?? { text: rackName }, project: title?.project ?? project };
 }

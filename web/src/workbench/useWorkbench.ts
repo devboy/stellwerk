@@ -78,7 +78,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (offered.current !== offering) camera({ to: 'rack' });
     offered.current = offering;
   }, [offering]);
-  const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, carryOut);
+  const turning = useTurning(shown ? shown.project : (casing?.project ?? hand.shown), carryOut);
   const project = turning.shown;
   const { sheet, frontSheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
@@ -174,6 +174,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     else if (hand.hand.kind === 'empty') work();
     else hand.putBack();
   };
+  /** Nothing that was about the rack in view goes along to another one. */
+  const leaveRack = () => {
+    hand.putBack();
+    select(NOTHING);
+    setFocused(null);
+    showing.show(null);
+  };
   const back = () => {
     if (desk.back()) return;
     stepBack({
@@ -236,11 +243,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
             rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
           ),
         openDocument(next) {
-          hand.putBack();
-          select(NOTHING);
-          setFocused(null);
-          showing.show(null);
+          leaveRack();
           return editing.open(next);
+        },
+        openDesk(next) {
+          leaveRack();
+          return editing.openDesk(next);
         },
         hand: carried,
         turning,

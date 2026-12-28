@@ -76,9 +76,11 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           return done;
         });
         if (!opened) return false;
-        await show({ id: step.members[0]! });
+        const [first] = step.members;
+        if (first === undefined) await latest.current.openDesk(step.desk);
+        else await show({ id: first });
         // Seen as it will be after a reload.
-        latest.current.camera({ to: 'rack' });
+        latest.current.camera({ to: first === undefined ? 'desk' : 'rack' });
         say(`${name} ${members.length > 1 ? 'are' : 'is'} here`, changes ? () => latest.current.undo() : undefined);
         return true;
       }),

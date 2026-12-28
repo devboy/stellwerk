@@ -12,7 +12,7 @@ type Ways = {
 /** What the bar names while the desk of somebody else is looked at: what stands there, and nothing of one's own. */
 export function visitBar({ table, rack }: Visit, gear: ReadonlyMap<string, Gear>, ways: Ways): BarThings {
   const { things } = table.desk,
-    atHand = things.find(thing => thing.rack === rack)!.id;
+    atHand = things.find(thing => rack !== null && thing.rack === rack)?.id ?? null;
   const go = (named: NamedThing, itsRack?: string) => () => {
     const { opens, camera } = barChoice(named, atHand);
     if (opens) ways.take(itsRack!);

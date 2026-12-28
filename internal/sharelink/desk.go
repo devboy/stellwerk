@@ -37,7 +37,7 @@ func IsDesk(code string) bool {
 
 // tableFormat is the oldest format that can say all of a desk.
 func tableFormat(d desk.Desk) int {
-	if d.Name != "" {
+	if d.Name != "" || !d.HasRack() {
 		return namedFormat
 	}
 	if d.Holder != nil {
@@ -52,6 +52,9 @@ func tableFormat(d desk.Desk) int {
 // EncodeDesk writes a desk as the code of a link. racks are those it names, by these names. Gear goes by its name only:
 // whoever opens the link has it from the page.
 func EncodeDesk(d desk.Desk, racks map[string]project.Project, published library.Library, notes bool) (code string, standIns []string, err error) {
+	if len(d.Things) == 0 {
+		return "", nil, desk.ErrEmpty
+	}
 	out := table{Desk: desk.Desk{Format: d.Format, ID: linkedDesk, Name: d.Name, Things: []desk.Thing{}, Cables: []desk.DeskCable{}, Studio: d.Studio, Holder: d.Holder}, Modules: []module{}, Racks: map[string]content{}}
 	// Ids are made short: the ones here say nothing to anybody else.
 	things, names := map[string]string{desk.Speakers: desk.Speakers}, map[string]string{}
@@ -236,9 +239,8 @@ func DecodeDesk(code string, have library.Library) (Table, []string, error) {
 	if len(out.Racks) != len(in.Racks) {
 		return Table{}, nil, ErrBroken
 	}
-	// Not broken: see HasRack.
-	if !in.Desk.HasRack() {
-		return Table{}, nil, ErrNewer
+	if len(in.Desk.Things) == 0 {
+		return Table{}, nil, desk.ErrEmpty
 	}
 	slices.Sort(standIns)
 	return out, slices.Compact(standIns), nil

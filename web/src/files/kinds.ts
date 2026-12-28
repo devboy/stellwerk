@@ -26,7 +26,7 @@ export const KINDS: Readonly<Record<FileKind, Words>> = {
   },
   desk: {
     found: file =>
-      `${named('A desk', file)} with ${counted(file.racks ?? 0, 'rack')} and ${counted(file.devices ?? 0, 'device')}`,
+      `${named('A desk', file)} with ${file.racks ? `${counted(file.racks, 'rack')} and ` : ''}${counted(file.devices ?? 0, 'device')}`,
     go: 'Open it',
     then: 'What you have already is shown beside it before anything changes.',
   },

@@ -229,6 +229,8 @@ export interface Workbench {
 
   /** Takes the rack of this document to hand, null being the live one. It empties the hand and the selection. */
   openDocument(document: Document | null): Promise<boolean>;
+  /** Takes a desk into view in the same way, with a rack that stands on it at hand if it has one. */
+  openDesk(desk: string): Promise<boolean>;
   /** The desk in view if more than the open rack stands on it, else null. */
   deskId: string | null;
   /** The desk of the open rack, once something stands or is plugged beside it. */

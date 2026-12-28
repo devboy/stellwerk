@@ -50,6 +50,7 @@ export function useEditing(
         undo: store.undo,
         redo: store.redo,
         open: store.open,
+        openDesk: store.takeDesk,
       }),
       [
         document,
@@ -62,6 +63,7 @@ export function useEditing(
         store.undo,
         store.redo,
         store.open,
+        store.takeDesk,
       ],
     ),
     busy,
@@ -99,8 +101,8 @@ export function useEditing(
 
   type Operations = Pick<
     typeof store,
-    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
-  >;
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo' | 'open'
+  > & { openDesk: typeof store.takeDesk };
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>, madeIn = here) => {
     return queue(operations => {
@@ -184,6 +186,20 @@ export function useEditing(
     }).then(() => outcome);
   };
 
+  /** Takes something else into view once the edits before it have had their turn; `name` says what. */
+  const openInTurn = (name: string, take: (operations: Operations) => Promise<boolean>) => {
+    const request = (opens.current = { name });
+    setOpening(name);
+    return queue(async operations => {
+      // Only the last one asked for is opened.
+      if (opens.current !== request) return false;
+      loading.current = name;
+      const opened = await take(operations).finally(() => (loading.current = null));
+      if (opens.current === request) setOpening((opens.current = null));
+      return opened;
+    });
+  };
+
   return {
     canChange,
     carryOut,
@@ -197,17 +213,7 @@ export function useEditing(
     refuseLocked: locked?.rack === here ? refuseLocked : null,
     undo: () => step('undo'),
     redo: () => step('redo'),
-    open(next: RackInView['document']): Promise<boolean> {
-      const request = (opens.current = { name: rackNameOf(next?.rack ?? RACK_ID) });
-      setOpening(request.name);
-      return queue(async ({ open }) => {
-        // Only the last one asked for is opened.
-        if (opens.current !== request) return false;
-        loading.current = request.name;
-        const opened = await open(next).finally(() => (loading.current = null));
-        if (opens.current === request) setOpening((opens.current = null));
-        return opened;
-      });
-    },
+    open: (next: RackInView['document']) => openInTurn(rackNameOf(next?.rack ?? RACK_ID), ({ open }) => open(next)),
+    openDesk: (desk: string) => openInTurn('another desk', ({ openDesk }) => openDesk(desk)),
   };
 }

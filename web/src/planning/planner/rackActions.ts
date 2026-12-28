@@ -189,9 +189,10 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         }
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
-        const own = ownDeskId(first!, []);
+        const own = first === undefined ? crypto.randomUUID() : ownDeskId(first, []);
         await pageDesks.bringDesk(asHere(desk, null, own, member => here.get(member)!));
-        if (!(await show(others.find(({ id }) => id === first)!))) return false;
+        const shown = first === undefined ? latest.current.openDesk(own) : show(others.find(({ id }) => id === first)!);
+        if (!(await shown)) return false;
         say('The desk is yours now');
         return true;
       }),

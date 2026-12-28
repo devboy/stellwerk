@@ -10,14 +10,15 @@ export type RackMark = { kind: 'added' | 'removed' | 'moved' } & (
 /** A desk of somebody else that is looked at. */
 export type Visit = {
   table: LinkedTable;
-  /** Which of its racks is at hand; the project that is shown is that one. */
-  rack: string;
+  /** Which of its racks is at hand, whose project is the one shown; null for a desk without one. */
+  rack: string | null;
   /** Makes it one's own. */
   keep(): void;
 };
 
 export type Shown = {
-  project: Project;
+  /** None for a desk without a rack. */
+  project?: Project;
   marks: readonly RackMark[];
   name: string;
   /** What is said of its cables to someone who does not see it, where counting them would mislead. */

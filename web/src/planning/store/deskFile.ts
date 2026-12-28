@@ -8,12 +8,12 @@ import { sameContent } from '../../model/preserveProjectReferences';
 import { asks, racksOfTwin, type DeskArrival } from '../model/deskArrival';
 import { loadVersionNow, readFile } from './planningClient';
 
-const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
+export const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
   new Map((await askGear()).map(device => [device.id, device]));
 
 export async function readDeskFile(file: File, found: FileContent): Promise<DeskArrival> {
   const members = await Promise.all(
-    found.members!.map(async ({ id }) => {
+    (found.members ?? []).map(async ({ id }) => {
       const member = { id, found: await readFile(file, '', id) };
       return asks(member) ? { ...member, seen: await loadVersionNow(member.found.target!) } : member;
     }),
