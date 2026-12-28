@@ -15,9 +15,10 @@ import { recolorCables, removeCables, repatchCable } from '../commands.ts';
 import { cableHome, endName, sameEnd, type CableHome, type DeskParts } from '../desk/cables.ts';
 import { taggedTogether } from '../desk/cableTags.ts';
 import { plugStep } from '../desk/plugging.ts';
+import { NOTHING_PATCHED } from '../patched.ts';
 import { equalEndpoints } from '../projectIndex.ts';
 import { tagsOfCable, type Tag } from '../tags.ts';
-import { deskEnd, deskParts, deskThings, findCable, type OpenRack } from './desk.ts';
+import { deskEnd, deskParts, deskThings, findCable, rackAtHand, type OpenRack } from './desk.ts';
 import { colorRefusal } from './colors.ts';
 import { endOf, jackRefusal } from './jacks.ts';
 import type { ParamsOf, Refusal } from './list.ts';
@@ -78,7 +79,7 @@ export function plugCable(params: ParamsOf<'plug_cable'>, snapshot: Snapshot): P
   const full = deskRefusal(snapshot, from, to, true);
   if (full) return full;
   const { ops, onDesk } = plugStep({
-    rack: snapshot.racks.get(snapshot.rack)!,
+    rack: rackAtHand(snapshot),
     desk: deskState(snapshot),
     from: named(parts, from),
     to: named(parts, to),
@@ -135,11 +136,11 @@ function fromDesk(
 ): Planned | Refusal {
   const parts = deskParts(snapshot),
     title = patchedTitle(parts, from, to),
-    atHand = snapshot.racks.get(snapshot.rack)!,
+    atHand = rackAtHand(snapshot),
     like = {
       color: wanted ?? cable.color ?? PALETTE[0]!,
       annotation: cable.annotation,
-      tags: tagsOfCable(taggedTogether(atHand, snapshot.desk), cable.id),
+      tags: tagsOfCable(taggedTogether(atHand ?? NOTHING_PATCHED, snapshot.desk), cable.id),
     };
   if (home !== 'desk') {
     // The rack it goes to need not be the one at hand.

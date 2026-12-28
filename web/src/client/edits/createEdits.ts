@@ -18,6 +18,9 @@ import type { Change } from '../session.ts';
 
 export type Racks = ReturnType<typeof createRacks>;
 
+/** What is carried out here always has a rack at hand. */
+type InRack = Snapshot & { rack: string };
+
 /** What an edit needs to know that the open racks do not say. */
 export type Sources = {
   library: { list(): Promise<readonly Definition[]>; load(ids: readonly string[]): Promise<readonly Definition[]> };
@@ -96,7 +99,7 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     racks.desk()?.desk === view.kept &&
     racks.others() === view.others;
 
-  async function snapshotOf(edit: Edit, view: View, { newId, brings }: CarryOptions): Promise<Snapshot> {
+  async function snapshotOf(edit: Edit, view: View, { newId, brings }: CarryOptions): Promise<InRack> {
     const desk = view.kept ?? deskOfOne(view.rack),
       open = new Map([...view.others, [view.rack, view.project]]),
       needs = needsOf(edit, { rack: view.rack, racks: open, desk });
@@ -139,7 +142,7 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     return error ? { done: false, refused: error, why: 'failed' } : UNCHANGED;
   }
 
-  async function write(edit: Edit, snapshot: Snapshot, options: CarryOptions): Promise<Outcome> {
+  async function write(edit: Edit, snapshot: InRack, options: CarryOptions): Promise<Outcome> {
     let planned: Planned | Refusal;
     try {
       planned = judged(edit, snapshot);

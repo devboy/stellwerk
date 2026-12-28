@@ -36,7 +36,7 @@ export const indexProject = perProject((project: Placed) => {
 });
 
 export function getSceneModules(
-  project: Project,
+  project: Placed,
 ): { instance: Instance; definition: Definition; placement?: Placement }[] {
   const { drawn, placements } = indexProject(project);
   return project.instances.flatMap(instance => {

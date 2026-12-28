@@ -7,15 +7,17 @@ import { indexProject } from '../projectIndex.ts';
 import { deskParts, deskThings } from './desk.ts';
 import type { ParamsOf, Refusal } from './list.ts';
 import type { Snapshot } from './plan.ts';
-import { noThing, refuse } from './words.ts';
+import { noRack, noThing, refuse } from './words.ts';
 
 export type JackRef = ParamsOf<'plug_cable'>['from'];
 
 /** The jack meant, which has to be there unless it is one of `kept`, where a cable is in already. */
 export function endOf(snapshot: Snapshot, ref: JackRef, kept: readonly DeskEnd[] = []): DeskEnd | Refusal {
   const things = deskThings(snapshot),
-    thing = ref.thing ?? things.find(item => item.rack === snapshot.rack)!.id,
-    end: DeskEnd =
+    // A reference without a thing means a module of the rack at hand.
+    thing = ref.thing ?? (snapshot.rack === null ? undefined : things.find(item => item.rack === snapshot.rack)?.id);
+  if (thing === undefined) return noRack();
+  const end: DeskEnd =
       ref.instance === undefined ? { thing, port: ref.jack } : { thing, instance: ref.instance, port: ref.jack },
     held = kept.find(item => sameEnd(item, end));
   if (held) return held;

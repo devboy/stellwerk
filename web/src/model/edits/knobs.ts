@@ -6,10 +6,10 @@ import { validateControlValue } from '../controlValueValidation.ts';
 import { positioningOf, type Position } from '../knobPosition.ts';
 import { controlDisplayLabel } from '../libraryDraft.ts';
 import { indexProject } from '../projectIndex.ts';
-import { deskThings, rackOfModule } from './desk.ts';
+import { deskThings, missingModule, rackOfModule } from './desk.ts';
 import type { ParamsOf, Refusal } from './list.ts';
 import type { Planned, Snapshot } from './plan.ts';
-import { noGear, noModule, noThing, refuse } from './words.ts';
+import { noGear, noThing, refuse } from './words.ts';
 
 /** Why this control cannot stand there, or null: what the server takes, narrowed to what a hand can set. */
 function valueProblem(control: Control, value: Position): string | null {
@@ -36,7 +36,7 @@ function turned(on: On, value: Position | undefined, snapshot: Snapshot): Planne
 
 function onModule(instance: string, id: string, value: Position | undefined, snapshot: Snapshot): Planned | Refusal {
   const rack = rackOfModule(snapshot, instance);
-  if (!rack) return noModule(instance);
+  if (!rack) return missingModule(snapshot, instance);
   const definition = indexProject(rack.project).definitionOf(instance),
     control = definition?.controls.find(item => item.id === id);
   if (!control) return noControl(id, definition?.model ?? 'module');
