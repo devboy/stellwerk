@@ -17,7 +17,7 @@ function has3D(): boolean {
  */
 export function usePhotoStudio(
   workbench: Workbench,
-  project: Project,
+  project: Project | null,
   refused: (why: string) => void,
   /** The picture is framed in the 3D view, which is shown meanwhile. */
   seen = false,
@@ -28,7 +28,11 @@ export function usePhotoStudio(
   useEffect(() => {
     if (!now.current.scene3D() && !has3D()) {
       now.current.openSheet(null);
-      now.current.notify({ text: 'Pictures of the rack need 3D, which this browser does not offer.', tone: 'problem' });
+      const of = project ? 'rack' : 'desk';
+      now.current.notify({
+        text: `Pictures of the ${of} need 3D, which this browser does not offer.`,
+        tone: 'problem',
+      });
       return;
     }
     const leaving = new AbortController(),
@@ -54,7 +58,7 @@ export function usePhotoStudio(
       // The studio is taken down only once it has everything back.
       void Promise.resolve(opened?.close()).then(giveStudioBack);
     };
-    // The picture shows the rack as it was when the camera came out, whatever is saved meanwhile.
+    // The picture shows what there is as it was when the camera came out, whatever is saved meanwhile.
   }, []);
   return studio;
 }

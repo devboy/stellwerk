@@ -24,7 +24,12 @@ export type Board = {
   others: readonly BoardThing[];
   /** The desk's own origin on the picture, from which the camera knows how far the picture moved. */
   desk: Point;
+  /** Where the + stands on a desk without a rack; with one it goes by the rack. */
+  plus: Point | null;
 };
+
+/** Between what the flat picture draws and the + beside it. */
+export const PLUS_CLEAR_MM = 40;
 
 /** The room the names of the rows take on the left of the rack at hand, at the size the whole desk is seen in. */
 const ROW_NAMES_MM = 170;
@@ -54,12 +59,16 @@ const BARE: Bounds = {
   height: (2 * LEAST_WIDTH_MM) / 5,
 };
 
-/** All that is drawn of the things of a desk without a rack, never narrower than a picture of it may be. */
-function around(things: readonly Bounds[]): Bounds {
-  if (!things.length) return BARE;
+/**
+ * The picture of a desk without a rack: all that is drawn of its things and the + right of them, never narrower than a
+ * picture of it may be. On a bare desk the + is in the middle.
+ */
+function around(things: readonly Bounds[]): { content: Bounds; plus: Point } {
+  if (!things.length) return { content: BARE, plus: { x: 0, y: 0 } };
   const all = unionOf(things),
-    [left, right] = leastAcross(all.x, all.x + all.width);
-  return { ...all, x: left, width: right - left };
+    plus = { x: all.x + all.width + PLUS_CLEAR_MM, y: all.y + all.height / 2 },
+    [left, right] = leastAcross(all.x, plus.x + PLUS_CLEAR_MM);
+  return { content: { ...all, x: left, width: right - left }, plus };
 }
 
 /**
@@ -107,9 +116,12 @@ export function layBoard(
     things.set(SPEAKERS, layout.extent);
     others.push({ kind: 'gear', thing, bounds: layout.extent, layout });
   }
-  if (atHandId === null) return { others, desk: origin, layout: caseless(around([...things.values()]), things) };
+  if (atHandId === null) {
+    const { content, plus } = around([...things.values()]);
+    return { others, desk: origin, plus, layout: caseless(content, things) };
+  }
   const content = unionOf([...things.values()]);
-  return { others, desk: origin, layout: { ...atHand!, home: home!, content, things } };
+  return { others, desk: origin, plus: null, layout: { ...atHand!, home: home!, content, things } };
 }
 
 const movedGear = ({ parts, extent, ...look }: GearLayout, by: Point): GearLayout => ({

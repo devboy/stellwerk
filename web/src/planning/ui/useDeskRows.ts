@@ -19,7 +19,8 @@ export function useDeskRows(workbench: Workbench, shown: boolean) {
   const latest = useRef(workbench);
   latest.current = workbench;
   const known = new Map(gear.map(device => [device.id, device]));
-  const rows: readonly DeskRow[] = (desks.value?.desks ?? []).flatMap(({ desk }) => {
+  // Until the gear is read, a device has no name to be called by.
+  const rows: readonly DeskRow[] = ((gear.length && desks.value?.desks) || []).flatMap(({ desk }) => {
     const devices = devicesOn(desk, known);
     // One that names a rack stands with that rack, also while the rack is deleted.
     if (!devices.length || desk.things.some(({ rack }) => rack)) return [];

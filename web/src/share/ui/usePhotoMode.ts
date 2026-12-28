@@ -32,8 +32,8 @@ import { useShooting } from './useShooting.ts';
 import type { ViewfinderHandle } from './Viewfinder.tsx';
 
 /** Everything photo mode can do, for its controls and its keys alike. It never touches the project. */
-export function usePhotoMode(workbench: Workbench, rack: RackInView) {
-  const project = useMemo(() => workbench.shown?.project ?? rack.project, []),
+export function usePhotoMode(workbench: Workbench, rack: RackInView | null) {
+  const project = useMemo(() => workbench.shown?.project ?? rack?.project ?? null, []),
     { animations, notify, openSheet, selection } = workbench;
   const studio = usePhotoStudio(
       workbench,
@@ -169,7 +169,7 @@ export function usePhotoMode(workbench: Workbench, rack: RackInView) {
 
   return {
     /** Whether any module has a picture its user added, which may then be left out. */
-    hasAddedPictures: project.definitions.some(hasAddedPicture),
+    hasAddedPictures: !!project?.definitions.some(hasAddedPicture),
     studio,
     viewfinder,
     ready: set.ready,
@@ -187,8 +187,9 @@ export function usePhotoMode(workbench: Workbench, rack: RackInView) {
     transport,
     secondsRange: FILM_SECONDS,
     change,
-    /** Whether there is a desk to show as a whole. */
-    hasDesk: !!studio?.set.scene.table(),
+    hasRack: !!project,
+    /** Whether there is a desk to show as a whole, beside the rack at hand. */
+    hasDesk: !!project && !!studio?.set.scene.table(),
     setOf,
     shoot,
     turnLens,

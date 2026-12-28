@@ -10,9 +10,9 @@ import './share.css';
 /** While a film is being set up, the last picture stays. */
 const NOTHING_YET: Picture = { frame: () => null };
 
-type Props = { workbench: Workbench; rack: RackInView; live: Live<Mode> };
+type Props = { workbench: Workbench; rack: RackInView | null; live: Live<Mode> };
 
-/** The rack in a large frame with a few words below it. More can be set beside it, and one key leaves only the picture. */
+/** The rack, or the desk without one, in a large frame with a few words below it. More can be set beside it, and one key leaves only the picture. */
 export default function PhotoMode({ workbench, rack, live }: Props) {
   const mode = usePhotoMode(workbench, rack);
   useLive(live, mode);

@@ -2,15 +2,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { DeskCableView, DeskScene } from '../views/desk';
 import type { SceneProps } from '../views/scene';
-import type { Board, JoinedDesk } from './board';
+import { PLUS_CLEAR_MM, type Board, type JoinedDesk } from './board.ts';
 import type { Bounds, Point } from './camera';
 import type { CameraStore } from './cameraStore';
 import { cableEnds, isLoose } from './looseEnds';
 import { pluggedCables } from './plugs';
 import type { RackLayout } from './rackLayout';
-
-/** Between the flat picture of a rack alone and the + beside it. */
-const PLUS_CLEAR_MM = 40;
 
 export type DeskPlaces = {
   thing: Bounds | null;
@@ -33,7 +30,7 @@ export function deskPlaces(
   const cable = selected && joined && things ? cableOnBoard(selected, desk!.cables, joined, things) : undefined;
   let plus: Point | null = null;
   if (plusAt && board)
-    plus = clearOf([...things!.values()], { x: board.desk.x + plusAt.x, y: board.desk.y + plusAt.z });
+    plus = board.plus ?? clearOf([...things!.values()], { x: board.desk.x + plusAt.x, y: board.desk.y + plusAt.z });
   else if (plusAt) {
     // The flat picture is wider than the case itself, so the + stands clear of everything that is drawn of a rack alone.
     const { caseBounds, content } = layout;
@@ -71,12 +68,15 @@ export function useStayingPut(
   origin: Point | undefined,
   /** Null on a desk without a rack at hand, undefined without a desk. */
   atHand: string | null | undefined,
+  /** Called before the picture moves because the first rack has come or the last one gone. */
+  beforeMoving: (rackGone: boolean) => void,
 ) {
   const before = useRef<{ atHand: string | null; origin: Point } | null>(null);
   useLayoutEffect(() => {
     const was = before.current;
     before.current = origin && atHand !== undefined ? { atHand, origin } : null;
     if (!was || !origin || was.atHand === atHand) return;
+    if (was.atHand === null || atHand === null) beforeMoving(atHand === null);
     const { camera } = store;
     // The new picture's limits hold the camera, not the old one's.
     store.setStage({ content, view: store.stage.view });

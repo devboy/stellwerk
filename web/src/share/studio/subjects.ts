@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Project } from '../../generated/contracts.ts';
-import type { LentScene } from '../../rack3d/lentScene.ts';
+import type { LentScene, LentTable } from '../../rack3d/lentScene.ts';
 import { rackBounds } from '../../rack3d/views.ts';
 
 /** What there is to photograph: points that have to be in the picture, and the way they face. */
@@ -49,17 +49,18 @@ export type Whole = {
   wide: boolean;
 };
 
-/** With one rack alone, whatever is asked for is that rack. */
-export function wholeOf(scene: LentScene, project: Project, of: Of): Whole {
+/** With one rack alone, whatever is asked for is that rack; without a rack it is the desk. `project` is the rack's. */
+export function wholeOf(scene: LentScene, project: Project | null, of: Of): Whole {
   const table = scene.table(),
-    desk = table && of === 'desk' ? table : null;
+    desk = table && (of === 'desk' || !project) ? table : null;
   const others = desk?.things.filter(({ atHand }) => !atHand).flatMap(({ points }) => points) ?? [];
-  const own = table && !desk ? project.patch.connections.map(({ id }) => id) : undefined;
+  const own = project && !desk && table ? project.patch.connections.map(({ id }) => id) : undefined;
   return {
     wide: !!desk,
     body(withBench) {
-      const rack = rackSubject(scene, project, withBench);
-      return desk ? { points: [...desk.things.flatMap(({ points }) => points), ...rack.points], facing: FRONT } : rack;
+      const rack = project && rackSubject(scene, project, withBench);
+      if (!desk) return rack!;
+      return { points: [...desk.things.flatMap(({ points }) => points), ...(rack?.points ?? [])], facing: FRONT };
     },
     faces: () => [...rackFaces(scene, project), ...others],
     cables: () => cableLines(scene, own),
@@ -84,14 +85,33 @@ export function bundleSubject(scene: LentScene): Subject | null {
   return { points: bundle.map(({ position }) => position.clone()), facing };
 }
 
-/** The module with the most cables, and among those the one that comes first in the rack. */
-export function busiestModule(project: Project): string | null {
+/** Which of these has the most cable ends, and among those the one that comes first. */
+function busiest(ids: readonly string[], ends: readonly string[]): string | null {
   const counts = new Map<string, number>();
-  for (const { from, to } of project.patch.connections)
-    for (const { instanceId } of [from, to]) counts.set(instanceId, (counts.get(instanceId) ?? 0) + 1);
-  return project.instances.reduce<string | null>(
-    (best, { id }) => ((counts.get(id) ?? 0) > (counts.get(best ?? '') ?? 0) ? id : best),
+  for (const id of ends) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return ids.reduce<string | null>(
+    (best, id) => ((counts.get(id) ?? 0) > (counts.get(best ?? '') ?? 0) ? id : best),
     null,
+  );
+}
+
+/** The module with the most cables. */
+export const busiestModule = (project: Project) =>
+  busiest(
+    project.instances.map(({ id }) => id),
+    project.patch.connections.flatMap(({ from, to }) => [from.instanceId, to.instanceId]),
+  );
+
+/** The thing of the desk with the most cables, else its first one. */
+export function busiestThing({ things, cables }: LentTable): string | null {
+  const ids = things.map(({ id }) => id);
+  return (
+    busiest(
+      ids,
+      cables.flatMap(({ from, to }) => [from, to]),
+    ) ??
+    ids[0] ??
+    null
   );
 }
 
@@ -121,11 +141,8 @@ export function facesOf(scene: LentScene, instanceIds: Iterable<string>): THREE.
 }
 
 /** The faceplates of every module in the case. */
-export const rackFaces = (scene: LentScene, project: Project) =>
-  facesOf(
-    scene,
-    project.case.placements.map(({ instanceId }) => instanceId),
-  );
+export const rackFaces = (scene: LentScene, project: Project | null) =>
+  facesOf(scene, project?.case.placements.map(({ instanceId }) => instanceId) ?? []);
 
 /** How these cables hang, or all of them. */
 export function cableLines(scene: LentScene, ids?: Iterable<string>): THREE.Vector3[] {

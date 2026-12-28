@@ -93,6 +93,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       canvas,
       layout,
       desk ? `desk ${desk.id}` : props.opened,
+      desk?.atHand === null,
       animations,
       onStage,
       focusedId,
@@ -102,7 +103,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       props.asked,
     ),
     { store, settledScale } = camera;
-  useStayingPut(store, layout.content, board?.desk, desk ? desk.atHand : undefined);
+  useStayingPut(store, layout.content, board?.desk, desk ? desk.atHand : undefined, camera.beforeMoving);
   const { carrying, focusStage, places, modules, carryTo, liftInto } = useCarrying({ latest, layout, store, onStage });
   const { jacks, dropping, pick, onRack } = usePicking({
     root,
