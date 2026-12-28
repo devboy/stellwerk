@@ -1,0 +1,133 @@
+{
+  "id": "after-later-audio/cast-iron",
+  "manufacturer": "After Later Audio",
+  "model": "Cast Iron",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250910211524/https://afterlateraudio.com/products/cast-iron",
+    "label": "Maker shop page (archived): 12V: 40mA, -12V: 40mA"
+  },
+  "description": "A voltage-controlled panner with a level fader, pan and level both under control voltage. The left input feeds the right one, so a mono signal can be placed in the stereo field.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "panCv",
+      "label": "PAN CV",
+      "xMm": 5.11,
+      "yMm": 89.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "levelCv",
+      "label": "LEVEL CV",
+      "xMm": 15.11,
+      "yMm": 89.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "inL",
+      "label": "IN-L",
+      "xMm": 5.11,
+      "yMm": 101.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "inR",
+      "label": "IN-R",
+      "xMm": 15.11,
+      "yMm": 101.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "outL",
+      "label": "OUT-L",
+      "xMm": 5.11,
+      "yMm": 112.89,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "outR",
+      "label": "OUT-R",
+      "xMm": 15.11,
+      "yMm": 112.89,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pan",
+      "label": "PAN",
+      "xMm": 10.16,
+      "yMm": 21.59,
+      "diameterMm": 11.4,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 10.16,
+      "yMm": 55.04,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 33,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#ff5a0a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 10.16,
+      "y": 2.99
+    },
+    {
+      "x": 10.16,
+      "y": 125.42
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250910211524/https://afterlateraudio.com/products/cast-iron",
+      "label": "Maker shop page, Internet Archive capture of 2025-09-10 (the live shop answered 429): 4 HP, current draw, what it does, photo. No manual is linked and no depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's picture and are approximate."
+}

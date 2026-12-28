@@ -1,0 +1,253 @@
+{
+ "variants": {
+  "wmd/pm-mkii-returns": {
+   "panel": "#0c0c0d",
+   "ink": "#f6f6f4",
+   "well": "#050506",
+   "faint": "#9a9c9f",
+   "finish": "satin"
+  }
+ },
+ "maker": "",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   10,
+   1
+  ],
+  "cap": 0.3,
+  "length": 0.3,
+  "color": "$panel"
+ },
+ "sign": {
+  "at": [
+   1,
+   127
+  ],
+  "cap": 0.3,
+  "length": 0.3
+ },
+ "parts": [
+  {
+   "match": [
+    "*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "1",
+   "at": [
+    10.2,
+    22.92
+   ],
+   "cap": 2.44,
+   "length": 0.96,
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    10.2,
+    35.22
+   ],
+   "cap": 2.44,
+   "length": 0.96,
+   "weight": 800
+  },
+  {
+   "text": "3",
+   "at": [
+    10.2,
+    47.6
+   ],
+   "cap": 2.44,
+   "length": 0.96,
+   "weight": 800
+  },
+  {
+   "text": "L",
+   "at": [
+    4.71,
+    16.64
+   ],
+   "cap": 2.44,
+   "length": 1.48,
+   "weight": 800
+  },
+  {
+   "text": "R",
+   "at": [
+    15.61,
+    16.64
+   ],
+   "cap": 2.44,
+   "length": 1.74,
+   "weight": 800
+  },
+  {
+   "text": "RETURN 1",
+   "at": [
+    10.2,
+    73.68
+   ],
+   "cap": 1.83,
+   "length": 10.99,
+   "weight": 800
+  },
+  {
+   "text": "AUX RET",
+   "at": [
+    5.15,
+    54.58
+   ],
+   "cap": 1.83,
+   "length": 9.77,
+   "weight": 800
+  },
+  {
+   "text": "MIX IN",
+   "at": [
+    4.8,
+    64.96
+   ],
+   "cap": 1.83,
+   "length": 7.15,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     6.37,
+     61.12
+    ],
+    [
+     10.03,
+     62.78
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "text": "RETURN 2",
+   "at": [
+    10.2,
+    98.53
+   ],
+   "cap": 1.83,
+   "length": 10.99,
+   "weight": 800
+  },
+  {
+   "text": "AUX RET",
+   "at": [
+    15.26,
+    79.43
+   ],
+   "cap": 1.83,
+   "length": 9.77,
+   "weight": 800
+  },
+  {
+   "text": "MIX IN",
+   "at": [
+    15.52,
+    89.81
+   ],
+   "cap": 1.83,
+   "length": 7.15,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     13.95,
+     85.97
+    ],
+    [
+     10.29,
+     87.54
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "text": "RETURN 3",
+   "at": [
+    10.2,
+    122.6
+   ],
+   "cap": 1.83,
+   "length": 10.99,
+   "weight": 800
+  },
+  {
+   "text": "AUX RET",
+   "at": [
+    5.15,
+    104.2
+   ],
+   "cap": 1.83,
+   "length": 9.77,
+   "weight": 800
+  },
+  {
+   "text": "MIX IN",
+   "at": [
+    4.8,
+    114.58
+   ],
+   "cap": 1.83,
+   "length": 7.15,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     6.37,
+     110.74
+    ],
+    [
+     10.03,
+     112.31
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "text": "PM MKII",
+   "at": [
+    10.2,
+    8.36
+   ],
+   "cap": 2.97,
+   "length": 13.6,
+   "weight": 800
+  },
+  {
+   "text": "RETURNS",
+   "at": [
+    10.2,
+    12.19
+   ],
+   "cap": 2.97,
+   "length": 16.22,
+   "weight": 800
+  },
+  {
+   "text": "WMD",
+   "at": [
+    16.57,
+    126.44
+   ],
+   "cap": 1.92,
+   "length": 5.41,
+   "weight": 800
+  }
+ ]
+}

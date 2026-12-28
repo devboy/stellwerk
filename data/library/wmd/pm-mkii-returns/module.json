@@ -1,0 +1,193 @@
+{
+  "id": "wmd/pm-mkii-returns",
+  "manufacturer": "WMD",
+  "model": "PM MKII Returns",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/performance-mixer-mkii",
+    "label": "Maker manual, specifications, PM Returns: +/-0mA (no power connection)"
+  },
+  "description": "Three stereo returns for the Performance Mixer MKII or Channels MKII, each with a level knob and a switch to the aux return bus or past the master insert. It hangs on the mixer by a ribbon cable.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "ret1L",
+      "label": "RETURN 1 L",
+      "xMm": 4.71,
+      "yMm": 22.92,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "ret1R",
+      "label": "RETURN 1 R",
+      "xMm": 15.61,
+      "yMm": 22.92,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "ret2L",
+      "label": "RETURN 2 L",
+      "xMm": 4.71,
+      "yMm": 35.22,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "ret2R",
+      "label": "RETURN 2 R",
+      "xMm": 15.61,
+      "yMm": 35.22,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "ret3L",
+      "label": "RETURN 3 L",
+      "xMm": 4.71,
+      "yMm": 47.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "ret3R",
+      "label": "RETURN 3 R",
+      "xMm": 15.61,
+      "yMm": 47.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "RETURN 1",
+      "xMm": 14.22,
+      "yMm": 66.26,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "route1",
+      "label": "AUX RET / MIX IN 1",
+      "xMm": 4.8,
+      "yMm": 59.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MIX IN",
+        "AUX RET"
+      ],
+      "default": "AUX RET",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "level2",
+      "label": "RETURN 2",
+      "xMm": 6.1,
+      "yMm": 91.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "route2",
+      "label": "AUX RET / MIX IN 2",
+      "xMm": 15.52,
+      "yMm": 84.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MIX IN",
+        "AUX RET"
+      ],
+      "default": "AUX RET",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "level3",
+      "label": "RETURN 3",
+      "xMm": 14.22,
+      "yMm": 115.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "route3",
+      "label": "AUX RET / MIX IN 3",
+      "xMm": 4.8,
+      "yMm": 109.17,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MIX IN",
+        "AUX RET"
+      ],
+      "default": "AUX RET",
+      "diameterMm": 4.8,
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/performance-mixer-mkii",
+      "label": "Maker manual (Performance Mixer MKII, its expanders): 4 HP, 24 mm deep, no power connection, three stereo returns, panel drawing"
+    }
+  ],
+  "annotationStatus": "Measured from the panel drawing in the maker's manual, slightly cut at top and bottom; places are approximate."
+}

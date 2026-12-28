@@ -1,0 +1,237 @@
+{
+  "id": "after-later-audio/blend",
+  "manufacturer": "After Later Audio",
+  "model": "Blend",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/BLEND_Manual.pdf",
+    "label": "Maker manual, technical details: 12V 40mA, -12V 40mA"
+  },
+  "description": "Two attenuverter channels, fed with 5 V when nothing is patched, that are combined into minimum, maximum, comparator and sum outputs, and two VCAs with a mix output whose control inputs follow those channels.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "min",
+      "label": "MIN",
+      "xMm": 5.74,
+      "yMm": 66.56,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "xMm": 15.33,
+      "yMm": 66.56,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "comp",
+      "label": "COMP",
+      "xMm": 24.91,
+      "yMm": 66.56,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 5.74,
+      "yMm": 78.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "ch1Out",
+      "label": "CH1",
+      "xMm": 15.33,
+      "yMm": 78.18,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "sumCv",
+      "label": "C1+C2",
+      "xMm": 24.91,
+      "yMm": 78.18,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca1In",
+      "label": "VCA.IN 1",
+      "xMm": 5.74,
+      "yMm": 89.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca1Cv",
+      "label": "VCA.CV 1",
+      "xMm": 15.33,
+      "yMm": 89.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca1Out",
+      "label": "VCA1",
+      "xMm": 24.91,
+      "yMm": 89.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 5.74,
+      "yMm": 102.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "ch2Out",
+      "label": "CH2",
+      "xMm": 15.33,
+      "yMm": 102.23,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "mix",
+      "label": "V1+V2",
+      "xMm": 24.91,
+      "yMm": 102.23,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca2In",
+      "label": "VCA.IN 2",
+      "xMm": 5.74,
+      "yMm": 114.03,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca2Cv",
+      "label": "VCA.CV 2",
+      "xMm": 15.33,
+      "yMm": 114.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    },
+    {
+      "id": "vca2Out",
+      "label": "VCA2",
+      "xMm": 24.91,
+      "yMm": 114.03,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.5,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "CH1",
+      "xMm": 15.42,
+      "yMm": 22.54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#e8e8e6"
+    },
+    {
+      "id": "ch2Level",
+      "label": "CH2",
+      "xMm": 15.42,
+      "yMm": 42.86,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#e8e8e6"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.84
+    },
+    {
+      "x": 22.78,
+      "y": 2.84
+    },
+    {
+      "x": 7.87,
+      "y": 125.75
+    },
+    {
+      "x": 23.05,
+      "y": 125.75
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809213222/https://afterlateraudio.com/products/blend",
+      "label": "Maker shop page, Internet Archive capture of 2025-08-09 (the live shop answered 429): 6 HP, current draw, the two CV sections, the CV mixer and the two VCAs, photo. No depth stated"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/BLEND_Manual.pdf",
+      "label": "Maker manual: sections, normalling, current draw"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's picture and are approximate."
+}

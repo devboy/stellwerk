@@ -1,0 +1,362 @@
+{
+  "id": "after-later-audio/cloaks",
+  "manufacturer": "After Later Audio",
+  "model": "Cloaks",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250910200519/https://afterlateraudio.com/products/cloaks",
+    "label": "Maker shop page (archived): 12V: 50mA, -12V: 50mA"
+  },
+  "description": "A replica of Mutable Instruments Veils (2020): four voltage-controlled amplifiers with faders, adjustable response curve and offset, with outputs that chain into mixes.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.13,
+      "yMm": 82.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.13,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.13,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 19.43,
+      "yMm": 82.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.43,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 19.43,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 31.82,
+      "yMm": 82.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 31.82,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 31.82,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 44.22,
+      "yMm": 82.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 44.22,
+      "yMm": 96.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 44.22,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "response1",
+      "label": "CURVE 1",
+      "xMm": 6.76,
+      "yMm": 17.04,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset1",
+      "label": "OFFSET 1",
+      "xMm": 6.76,
+      "yMm": 31.17,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "xMm": 6.76,
+      "yMm": 56.59,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 20,
+      "capWidthMm": 2.7,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#e8ffe8"
+    },
+    {
+      "id": "response2",
+      "label": "CURVE 2",
+      "xMm": 19.07,
+      "yMm": 17.04,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset2",
+      "label": "OFFSET 2",
+      "xMm": 19.07,
+      "yMm": 31.17,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "xMm": 19.07,
+      "yMm": 56.59,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 20,
+      "capWidthMm": 2.7,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#e8ffe8"
+    },
+    {
+      "id": "response3",
+      "label": "CURVE 3",
+      "xMm": 31.46,
+      "yMm": 17.04,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset3",
+      "label": "OFFSET 3",
+      "xMm": 31.46,
+      "yMm": 31.17,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "gain3",
+      "label": "GAIN 3",
+      "xMm": 31.46,
+      "yMm": 56.59,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 20,
+      "capWidthMm": 2.7,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#e8ffe8"
+    },
+    {
+      "id": "response4",
+      "label": "CURVE 4",
+      "xMm": 43.85,
+      "yMm": 17.04,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset4",
+      "label": "OFFSET 4",
+      "xMm": 43.85,
+      "yMm": 31.17,
+      "diameterMm": 7,
+      "kind": "knob",
+      "default": 5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "gain4",
+      "label": "GAIN 4",
+      "xMm": 43.85,
+      "yMm": 56.59,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 20,
+      "capWidthMm": 2.7,
+      "capLengthMm": 6.6,
+      "color": "#55585c",
+      "grip": "lit",
+      "markColor": "#e8ffe8"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.49,
+      "y": 2.92
+    },
+    {
+      "x": 7.49,
+      "y": 125.4
+    },
+    {
+      "x": 43.22,
+      "y": 2.92
+    },
+    {
+      "x": 43.22,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250910200519/https://afterlateraudio.com/products/cloaks",
+      "label": "Maker shop page, Internet Archive capture of 2025-09-10 (the live shop answered 429): 10 HP, current draw, a hardware replica of Mutable Instruments Veils (2020), photo. No depth stated"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/veils_2020/manual/",
+      "label": "Manual of the original, Mutable Instruments Veils (2020): what every jack and control does"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's picture and are approximate."
+}
