@@ -5,13 +5,18 @@ import { handIn3D } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: the views switch after a device left the desk', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ animations: true }),
+  const { page } = await newProfile(),
     app = studio(page),
     hand = handIn3D(page),
     device = page.locator('[data-thing-kind="gear"]');
   await page.goto(server.url);
   await app.seeIn3D();
   await hand.atRest();
+  // Only moving views hold on to what moves. Switched on once 3D is open: opening it with them takes minutes where it is
+  // drawn in software.
+  await page.getByRole('button', { name: 'Display' }).click();
+  await page.getByRole('switch', { name: 'Animations' }).click();
+  await page.keyboard.press('Escape');
 
   const switchTo = async (see: () => Promise<unknown>) => {
     await page.keyboard.press('v');
