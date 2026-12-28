@@ -406,11 +406,11 @@ export function createRackScene(
   /** Brings everything in line with the props. It can pause wherever it yields, as long as nothing is drawn meanwhile. */
   function* applyProps(): Generator<void, void> {
     due.rack = false;
+    views.recall();
     yield* surroundings.arrange();
     yield* applyRack();
   }
   function* applyRack(): Generator<void, void> {
-    views.remember();
     for (const { unit } of things.standing()) {
       yield* unit.sync(false);
       unit.adoptPanels();
