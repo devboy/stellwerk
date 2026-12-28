@@ -58,7 +58,7 @@ More than 1,000 modules from 140 makers and more than 70 devices that stand besi
 
 ## Feedback
 
-Only the people working on it open issues here. Anyone with a GitHub account can comment on [Feedback: tell us here](https://github.com/devboy/stellwerk/issues/114); the same link is in the app under **About Stellwerk**.
+Only the people working on it open issues here. Anyone with a GitHub account can comment on [Feedback: tell us here](https://github.com/devboy/stellwerk/issues/114).
 
 ## Contributing
 
