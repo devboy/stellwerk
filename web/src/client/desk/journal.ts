@@ -60,7 +60,9 @@ export function createJournal(
       const before = stacks[way].findLastIndex(step => step.some(({ id }) => id === part.id));
       if (before >= 0)
         stacks[way][before] = stacks[way][before]!.map(other =>
-          other.id === part.id && other[near] === part[far] ? { ...other, [near]: part[near] } : other,
+          other.id === part.id && other[near] === part[far]
+            ? { ...other, [near]: documents[index]!.revision() }
+            : other,
         );
     }
     await keep();
