@@ -1,0 +1,136 @@
+{
+  "id": "pindsvik-audio/liho",
+  "manufacturer": "Pindsvik Audio",
+  "model": "LIHO",
+  "aliases": [
+    "Liho"
+  ],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo line input with up to 30 dB of gain up to modular level, and a headphone or line output for a pair of modular signals, in 2 HP.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.pindsvikaudio.com/shop/liho-2",
+    "label": "Maker's product page: 25 mA on +12 V, 25 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "lineIn",
+      "label": "Line in (stereo)",
+      "xMm": 4.95,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lineOutL",
+      "label": "Line out L",
+      "xMm": 4.95,
+      "yMm": 47.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lineOutR",
+      "label": "Line out R",
+      "xMm": 4.95,
+      "yMm": 57.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "modL",
+      "label": "Mod in L",
+      "xMm": 4.95,
+      "yMm": 70.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "modR",
+      "label": "Mod in R",
+      "xMm": 4.95,
+      "yMm": 81.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "phones",
+      "label": "Headphones / line out",
+      "xMm": 4.95,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Line in gain",
+      "xMm": 4.95,
+      "yMm": 29.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.4,
+      "min": 0,
+      "max": 1,
+      "color": "#f2f2ee",
+      "bodyColor": "#f2f2ee",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#111111",
+      "faceShare": 0.95
+    },
+    {
+      "id": "volume",
+      "label": "Output volume",
+      "xMm": 4.95,
+      "yMm": 96,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.4,
+      "min": 0,
+      "max": 1,
+      "color": "#f2f2ee",
+      "bodyColor": "#f2f2ee",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#111111",
+      "faceShare": 0.95
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pindsvikaudio.com/shop/liho-2",
+      "label": "Maker's product page: jacks, controls, width, depth and power; its picture shows the panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 2.46,
+      "y": 3
+    },
+    {
+      "x": 2.46,
+      "y": 125.5
+    }
+  ]
+}

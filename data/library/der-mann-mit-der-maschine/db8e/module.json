@@ -1,0 +1,186 @@
+{
+  "id": "der-mann-mit-der-maschine/db8e",
+  "manufacturer": "Der Mann mit der Maschine",
+  "model": "DROID DB8E Controller",
+  "aliases": [
+    "DB8E",
+    "DROID DB8E",
+    "DB8E Display Controller"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "A controller for the DROID master with a small display, eight illuminated buttons and an endless encoder in a square of lights. The display shows what the patch is doing; buttons and encoder steer it or play the patch.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+    "label": "Maker manual, DB8E chapter: typically 40 mA on +12 V, up to about 103 mA with every light and pixel on."
+  },
+  "ports": [],
+  "controls": [
+    {
+      "id": "button1",
+      "label": "Button 1",
+      "xMm": 7.45,
+      "yMm": 42.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button2",
+      "label": "Button 2",
+      "xMm": 22.65,
+      "yMm": 42.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button3",
+      "label": "Button 3",
+      "xMm": 7.45,
+      "yMm": 57.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button4",
+      "label": "Button 4",
+      "xMm": 22.65,
+      "yMm": 57.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button5",
+      "label": "Button 5",
+      "xMm": 7.45,
+      "yMm": 71.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button6",
+      "label": "Button 6",
+      "xMm": 22.65,
+      "yMm": 71.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button7",
+      "label": "Button 7",
+      "xMm": 7.45,
+      "yMm": 86.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button8",
+      "label": "Button 8",
+      "xMm": 22.65,
+      "yMm": 86.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 15.15,
+      "yMm": 106.3,
+      "kind": "encoder",
+      "diameterMm": 14.5,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#dcdee0",
+      "faceShare": 0.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+      "label": "Maker manual (firmware blue-7), DB8E chapter: display, buttons, encoder, width and current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/der-mann-mit-der-maschine-db8e-display-controller",
+      "label": "Dealer page: width and depth; its picture shows the panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 2.5,
+      "y": 13.8,
+      "width": 25.2,
+      "height": 12.7,
+      "color": "#0d1024"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15,
+      "y": 42.7,
+      "diameterMm": 3,
+      "color": "#111111"
+    },
+    {
+      "x": 15,
+      "y": 78.7,
+      "diameterMm": 3,
+      "color": "#111111"
+    }
+  ]
+}

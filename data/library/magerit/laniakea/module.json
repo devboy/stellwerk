@@ -1,0 +1,292 @@
+{
+  "id": "magerit/laniakea",
+  "manufacturer": "Magerit",
+  "model": "Laniakea",
+  "aliases": [
+    "LANIAKEA"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A digital voice with up to eight waves, from single tones to chords or noise clouds, feeding a modal resonator and a stereo reverb. The large Space! knob moves several settings at once.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 190,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://magerit.es/files/Magerit-Laniakea.pdf",
+    "label": "Maker manual: about 190 mA on +12 V and 4.5 mA on -12 V (entered as 5)."
+  },
+  "ports": [
+    {
+      "id": "shapeCv",
+      "label": "Shape CV",
+      "xMm": 9.6,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "clusterCv",
+      "label": "Cluster CV",
+      "xMm": 22.4,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "spaceCv",
+      "label": "Space! CV",
+      "xMm": 35.1,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "colorCv",
+      "label": "Color CV",
+      "xMm": 47.6,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "effectsCv",
+      "label": "Effects CV",
+      "xMm": 60.3,
+      "yMm": 90.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "exciter",
+      "label": "Exciter",
+      "xMm": 9.6,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "vOct",
+      "label": "V/Oct",
+      "xMm": 22.4,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "orbitsCv",
+      "label": "Orbits CV",
+      "xMm": 35.1,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "outPsi",
+      "label": "Out Ψ",
+      "xMm": 47.6,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outOmega",
+      "label": "Out ω",
+      "xMm": 60.3,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "space",
+      "label": "Space!",
+      "xMm": 35.5,
+      "yMm": 21.5,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 31,
+      "min": 0,
+      "max": 1,
+      "color": "#232323",
+      "bodyColor": "#232323",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#050505",
+      "faceShare": 0.86,
+      "riseMm": 18
+    },
+    {
+      "id": "spaceMenu",
+      "label": "Space! menu",
+      "xMm": 9.7,
+      "yMm": 23,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.5,
+      "color": "#151515",
+      "bezel": "#e8d9bd"
+    },
+    {
+      "id": "orbitsMenu",
+      "label": "Orbits menu",
+      "xMm": 61.1,
+      "yMm": 23.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.5,
+      "color": "#151515",
+      "bezel": "#e8d9bd"
+    },
+    {
+      "id": "freq",
+      "label": "Freq.",
+      "xMm": 9.4,
+      "yMm": 40.5,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    },
+    {
+      "id": "orbits",
+      "label": "Orbits",
+      "xMm": 61.3,
+      "yMm": 40.5,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    },
+    {
+      "id": "cluster",
+      "label": "Cluster",
+      "xMm": 26,
+      "yMm": 54,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "xMm": 45,
+      "yMm": 54,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 10.4,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    },
+    {
+      "id": "effects",
+      "label": "Effects",
+      "xMm": 59.8,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#151515",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#3a3a3a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://magerit.es/files/Magerit-Laniakea.pdf",
+      "label": "Maker manual: width, depth, controls, CV inputs and power"
+    },
+    {
+      "url": "https://magerit.es/products/laniakea",
+      "label": "Maker's product page; its pictures show the panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.38,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 63.38,
+      "y": 125.5
+    }
+  ]
+}
