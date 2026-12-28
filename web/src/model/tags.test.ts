@@ -12,7 +12,6 @@ import {
   namesIn,
   namesOnCable,
   newTagColor,
-  offeredTags,
   removeTag,
   tagCables,
   tagsOnCables,
@@ -91,19 +90,6 @@ test('the combined filter narrows and leaves out what would leave nothing', () =
   assert.deepEqual(toggleTag(rack, [voice], clock), [voice]);
   assert.deepEqual(toggleTag(rack, [voice, gate], voice), [gate]);
   assert.deepEqual([...cablesWithAll(removeCables(rack, ['2']), [voice])!], ['1']);
-});
-
-test('offers the tags of the cable tagged last that is not the one at hand', () => {
-  const rack = tag(tag(untagged, ['1'], 'voice 1', 'pitch'), ['2'], 'pitch');
-  assert.deepEqual(
-    offeredTags(rack, ['1'], ['3']).map(({ label }) => label),
-    ['voice 1', 'pitch'],
-  );
-  assert.deepEqual(
-    offeredTags(rack, ['2', '1'], ['2']).map(({ label }) => label),
-    ['voice 1'],
-  );
-  assert.deepEqual(offeredTags(removeCables(rack, ['1']), ['1'], ['3']), []);
 });
 
 test('tagging several cables is one change that says what it did, and the project before is the undo', () => {

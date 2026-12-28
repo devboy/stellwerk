@@ -24,12 +24,14 @@ export type Floating = { key: string; box: ScreenBox | null; size: Size } & (
  * Distances of the design. At the bottom edge lies the line that says what can be done, and above it for a while the one
  * that says what was done.
  */
-const DESIGN = { gap: 8, margin: 8, hints: 64, notice: 128, plugGap: 4, reach: 48 };
+const DESIGN = { gap: 8, margin: 8, hints: 64, notice: 128, grows: 165, plugGap: 4, reach: 48 };
 const distances = () => ({
   gap: scaled(DESIGN.gap),
   margin: scaled(DESIGN.margin),
   hints: scaled(DESIGN.hints),
   notice: scaled(DESIGN.notice),
+  /** What a menu gets higher by when a field opens in it. */
+  grows: scaled(DESIGN.grows),
   reach: scaled(DESIGN.reach),
 });
 
@@ -169,7 +171,9 @@ function placeMenu(
   { own, others }: JacksToKeepClear,
   taken: readonly ScreenBox[],
 ): ScreenPoint {
-  const { notice } = distances(),
+  const { notice, grows } = distances(),
+    // It opens where it need not go up later.
+    below = notice + grows,
     origin = { left: (box.left + box.right) / 2, top: (box.top + box.bottom) / 2 };
   const covered = (points: readonly ScreenPoint[], { left, top }: ScreenPoint) =>
     points.reduce(
@@ -195,7 +199,7 @@ function placeMenu(
         )
     );
   };
-  let best = inside(placeLabel(box, size, view, taken).at, size, view, notice),
+  let best = inside(placeLabel(box, size, view, taken).at, size, view, below),
     least = cost(best);
   const consider = (at: ScreenPoint) => {
     const next = cost(at);
@@ -214,7 +218,7 @@ function placeMenu(
           },
           size,
           view,
-          notice,
+          below,
         ),
       );
     }

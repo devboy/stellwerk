@@ -143,7 +143,7 @@ export function studio(page: Page) {
   async function tagChosenCable(tag: string) {
     await cableMenu.waitFor();
     await page.keyboard.press('s');
-    await page.getByRole('textbox', { name: 'Tag' }).fill(tag);
+    await page.getByRole('combobox', { name: 'Tag' }).fill(tag);
     await page.keyboard.press('Enter');
     await cableMenu.getByRole('button', { name: `Remove ${tag}` }).waitFor();
     // The field stays open for another one.

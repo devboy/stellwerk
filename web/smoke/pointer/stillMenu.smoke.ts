@@ -66,7 +66,7 @@ async function standsStill(page: Page, view: string, places: Seen[]) {
   assert.ok(places.length > 5, 'nothing to lead the pointer over');
   for (const { x, y } of places) await page.mouse.move(x, y, { steps: 3 });
   await page.keyboard.press('s');
-  await menu.getByRole('textbox', { name: 'Tag' }).fill('Still');
+  await menu.getByRole('combobox', { name: 'Tag' }).fill('Still');
   await page.keyboard.press('Enter');
   await menu.getByRole('button', { name: 'Remove Still' }).waitFor();
   await studio(page).saved(/./);
