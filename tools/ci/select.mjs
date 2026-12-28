@@ -19,7 +19,8 @@ export const testRuns = (checks, file) =>
 
 /**
  * The checks in the words ci.yml reads: the jobs to run, for the job of the unit tests its make targets and the
- * folders they look in, and whether any job draws the faces. `publishing` says that the run may publish the page.
+ * folders they look in, whether any job draws the faces, and whether the page needs only a light try. `publishing` says that the run may
+ * publish the page.
  */
 export function jobs(checks, { publishing = false } = {}) {
   const tests = checks.filter(check => check.startsWith('test:')).map(check => check.slice('test:'.length));
@@ -28,8 +29,10 @@ export function jobs(checks, { publishing = false } = {}) {
     ...(tests.length ? ['check-node'] : []),
   ];
   const run = checks.filter(check => !check.startsWith('test:') && !['pictures', 'published'].includes(check));
-  if (publishing && checks.includes('published') && !run.includes('page')) run.push('page');
+  // A page that only has to be built anew, for what another check has judged, is not tried in full.
+  const light = publishing && checks.includes('published') && !run.includes('page');
+  if (light) run.push('page');
   if (targets.length || checks.includes('sounds')) run.push('unit');
   const faces = run.some(job => APP.includes(job));
-  return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' '), faces };
+  return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' '), faces, light };
 }

@@ -83,7 +83,7 @@ A pull request runs only what its change can affect. The content check runs for 
 | What changed | What runs |
 | --- | --- |
 | documentation, the licence, issue and pull request templates | the content check only |
-| module and device definitions, their face drawings and `earlier.json`, and nothing else | the content check and `make check-definitions`; the page is built and tried on `main`, everything at night |
+| module and device definitions, their face drawings and `earlier.json`, and nothing else | the content check and `make check-definitions`; on `main` the page is built and looked at once by a new visitor before it is published; everything runs at night |
 | one tool under `tools/` (content check, examples) | the tests of that tool |
 | the agent bridge | its tests, and the bridge with the page in a browser |
 | the agent panel (`web/src/agent/`) | the web tests, the page and the agent in a browser |

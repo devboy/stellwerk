@@ -18,10 +18,14 @@ on:
 permissions:
   contents: read
 
-# A newer push to a pull request takes over. Every other run has a group of its own and is never cut off.
+# A newer push to a pull request takes over. On main one run goes at a time and is never cut off, and only the newest
+# push waits behind it: what an older waiting one changed is not published yet, so the newest checks it too. Every other
+# run has a group of its own.
 concurrency:
-  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: true
+  group: >-
+    ci-${{ github.event_name == 'pull_request' && github.ref
+    || (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'main' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   select:
@@ -37,17 +41,24 @@ jobs:
       targets: ${{ steps.plan.outputs.targets }}
       tests: ${{ steps.plan.outputs.tests }}
       tried: ${{ steps.plan.outputs.tried }}
+      light: ${{ steps.plan.outputs.light }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The merge GitHub makes of a pull request and, as its first parent, the branch it goes into.
-          fetch-depth: 2
+          # All of it: a test of the definitions lists the forms the modules had in the history.
+          fetch-depth: 0
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           SINCE: ${{ inputs.since }}
         run: node tools/ci/plan.mjs
+      # A change to definitions alone: what reads and judges them, see areas.mjs. Here and not in a job of its own, which
+      # would wait for a machine a second time.
+      - if: contains(fromJSON(steps.plan.outputs.run), 'definitions')
+        uses: ./.github/actions/go
+      - if: contains(fromJSON(steps.plan.outputs.run), 'definitions')
+        run: make check-definitions
       # Where the sources or data of the faces are new, they are drawn here once, not by every job that shows them.
       - id: faces
         if: steps.plan.outputs.faces == 'true'
@@ -106,21 +117,6 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/go
       - run: make check-go
-
-  # A change to definitions alone: what reads and judges them, and no browser. See areas.mjs.
-  definitions:
-    needs: select
-    if: contains(fromJSON(needs.select.outputs.run), 'definitions')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # A test lists the forms the modules had in the history.
-          fetch-depth: 0
-      - uses: ./.github/actions/go
-      - run: make check-definitions
 
   server:
     needs: select
@@ -217,7 +213,8 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
 
-  # The page as it is published, used once in a browser. Not built again where this commit was already tried as a join.
+  # The page as it is published, used in a browser. Where only definitions changed, one new visitor's look at it is
+  # enough: the parser has judged them. Not built again where this commit was already tried as a join.
   page:
     needs: select
     if: contains(fromJSON(needs.select.outputs.run), 'page') && !needs.select.outputs.tried
@@ -226,7 +223,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: ${{ fromJSON(needs.select.outputs.light == 'true' && '[1]' || '[1, 2, 3]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -235,7 +232,11 @@ jobs:
       - uses: ./.github/actions/make-with-faces
         with:
           target: site VITE_AGENT=1
-      - run: xvfb-run -a make smoke-browser SHARD=${{ matrix.part }}/${{ strategy.job-total }}
+      - env:
+          TRY: ${{ needs.select.outputs.light == 'true' && 'smoke-first' || format('smoke-browser SHARD={0}/{1}', matrix.part, strategy.job-total) }}
+        run: |
+          # shellcheck disable=SC2086 # the target and its part are words of their own
+          xvfb-run -a make $TRY
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -285,7 +286,7 @@ jobs:
   # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
     if: always()
-    needs: [select, content, unit, go, definitions, server, desk, pointer, agent, page]
+    needs: [select, content, unit, go, server, desk, pointer, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -293,8 +294,7 @@ jobs:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
 
-  # Of two pushes in a row the older may get this far last. It then leaves publishing to the newer one, which has
-  # checked everything that is not published yet, the older change included.
+  # Never back: a run of an older commit, started again by hand, leaves the page as it is.
   newest:
     needs: [select, checks]
     if: >-
@@ -303,14 +303,19 @@ jobs:
       && github.ref == 'refs/heads/main' && !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {}
+    permissions:
+      contents: read
+      deployments: read
     outputs:
-      is: ${{ steps.tip.outputs.is }}
+      is: ${{ steps.order.outputs.is }}
     steps:
-      - id: tip
-        run: |
-          tip=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
-          echo "is=$([ "$tip" = "$GITHUB_SHA" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/ci/ahead.mjs
 
   publish:
     needs: [select, newest]
@@ -340,8 +345,12 @@ jobs:
           github-token: ${{ github.token }}
       # A page left open over this release still finds the parts it has not loaded yet.
       - run: node tools/release/keepPreviousAssets.mjs build/site
+      # Named by the attempt: what a failed one uploaded stays, and two of one name stop the deployment for good.
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: build/site
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
