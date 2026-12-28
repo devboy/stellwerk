@@ -12,14 +12,15 @@ concurrency:
   group: pictures-${{ github.ref }}
   cancel-in-progress: true
 
+# Mesa draws in software here. It takes minutes, but two of these machines draw alike to well below what counts.
 jobs:
-  # Macs are few at GitHub: none is asked for where nothing that is drawn has changed, or its pictures are there.
+  # None are taken where nothing that is drawn has changed. Those of main are taken once and kept.
   drawn:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       before: ${{ steps.look.outputs.before }}
-      wanted: ${{ github.event_name == 'pull_request' && steps.look.outputs.changed || steps.kept.outputs.cache-hit != 'true' }}
+      sides: ${{ steps.sides.outputs.sides }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,27 +29,45 @@ jobs:
       # What is on main: this commit itself after a push, and the first parent of the merge GitHub makes of a pull request.
       - id: look
         run: |
+          # The pictures on the studio's wall come from a branch of their own, whatever is built.
+          wall=$(git ls-remote origin refs/heads/wall | cut -c1-12)
           drawn() {
             git ls-tree -r "$1" -- web/src web/public web/index.html web/vite.config.ts web/package-lock.json web/tools/pictures \
-              web/smoke/staticSite.ts data tools/faceplates cmd internal go.mod | grep -vE '(\.test\.ts|_test\.go)$' | sha256sum | cut -c1-40
+              web/smoke/staticSite.ts web/smoke/browser.ts data tools/faceplates cmd internal go.mod .github/workflows/pictures.yml |
+              grep -vE '(\.test\.ts|_test\.go)$' | sha256sum | cut -c1-40
           }
           before=$(drawn '${{ github.event_name == 'pull_request' && 'HEAD^1' || 'HEAD' }}')
-          echo "before=$before" >> "$GITHUB_OUTPUT"
+          echo "before=$before-$wall" >> "$GITHUB_OUTPUT"
           echo "changed=$([ "$before" = "$(drawn HEAD)" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
-      - if: github.event_name == 'push'
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: kept
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: build/pictures/before
-          key: pictures-${{ steps.look.outputs.before }}
+          key: pictures-linux-${{ steps.look.outputs.before }}
           lookup-only: true
+      - id: sides
+        env:
+          WANTED: ${{ github.event_name == 'push' || steps.look.outputs.changed }}
+          PULL: ${{ github.event_name == 'pull_request' }}
+          KEPT: ${{ steps.kept.outputs.cache-hit == 'true' }}
+        run: |
+          sides=
+          if [ "$WANTED" = true ]; then
+            [ "$KEPT" = true ] || sides='"before"'
+            [ "$PULL" = false ] || sides="${sides:+$sides,}\"after\""
+          fi
+          echo "sides=[$sides]" >> "$GITHUB_OUTPUT"
 
-  # On a Mac, whose graphics card draws the room as people see it: in software most of these never come to rest.
-  pictures:
+  page:
     needs: drawn
-    if: needs.drawn.outputs.wanted == 'true'
-    runs-on: macos-latest
-    timeout-minutes: 25
+    if: needs.drawn.outputs.sides != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        side: ${{ fromJSON(needs.drawn.outputs.sides) }}
+    outputs:
+      scenes: ${{ steps.scenes.outputs.scenes }}
     env:
       VITE_TEST_HOOKS: 1
     steps:
@@ -57,24 +76,87 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - uses: ./.github/actions/toolchain
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - id: scenes
+        run: echo "scenes=$(node --experimental-strip-types web/tools/pictures/quick.ts)" >> "$GITHUB_OUTPUT"
+      - if: matrix.side == 'before' && github.event_name == 'pull_request'
+        run: |
+          git checkout -q 'HEAD^1'
+          npm --prefix web ci --no-audit --no-fund
+      - uses: ./.github/actions/make-with-faces
+        with:
+          target: site BASE=/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: page-${{ matrix.side }}
+          path: build/site
+          retention-days: 1
+
+  # A machine for each picture: the slowest takes minutes, and all in a row most of an hour.
+  take:
+    needs: [drawn, page]
+    name: ${{ matrix.scene }} (${{ matrix.side }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        side: ${{ fromJSON(needs.drawn.outputs.sides) }}
+        scene: ${{ fromJSON(needs.page.outputs.scenes) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: page-${{ matrix.side }}
+          path: build/site
+      - run: >-
+          xvfb-run -a -s '-screen 0 1600x1200x24'
+          node --experimental-strip-types web/tools/pictures/take.ts build/site build/picture '${{ matrix.scene }}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: picture-${{ matrix.side }}-${{ matrix.scene }}
+          path: build/picture
+          retention-days: 1
+
+  pictures:
+    needs: [drawn, page, take]
+    if: ${{ !cancelled() && needs.drawn.outputs.sides != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # One that could not be taken would otherwise be missed by nobody.
+      - if: needs.take.result != 'success'
+        run: |
+          echo 'Not every picture could be taken: see the job of each.' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: before
         with:
           path: build/pictures/before
-          key: pictures-${{ needs.drawn.outputs.before }}
-      - if: github.event_name == 'pull_request' || steps.before.outputs.cache-hit != 'true'
-        uses: ./.github/actions/make-with-faces
+          key: pictures-linux-${{ needs.drawn.outputs.before }}
+      - if: steps.before.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          target: site BASE=/
-      - if: github.event_name == 'push' && steps.before.outputs.cache-hit != 'true'
-        run: node --experimental-strip-types web/tools/pictures/take.ts build/site build/pictures/before --quick
+          pattern: picture-before-*
+          path: build/pictures/before
+          merge-multiple: true
+      - if: steps.before.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build/pictures/before
+          key: pictures-linux-${{ needs.drawn.outputs.before }}
       - if: github.event_name == 'pull_request'
-        run: node --experimental-strip-types web/tools/pictures/take.ts build/site build/pictures/after --quick
-      - if: github.event_name == 'pull_request' && steps.before.outputs.cache-hit != 'true'
-        run: |
-          git worktree add -q --detach build/main 'HEAD^1'
-          FACES_CACHE="$PWD/build/faces" make -C build/main site BASE=/
-          node --experimental-strip-types web/tools/pictures/take.ts build/main/build/site build/pictures/before --quick
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: picture-after-*
+          path: build/pictures/after
+          merge-multiple: true
       - if: github.event_name == 'pull_request'
         shell: bash
         run: node --experimental-strip-types web/tools/pictures/report.ts build/pictures/before build/pictures/after build/pictures/out | tee build/pictures/report.txt
@@ -86,3 +168,4 @@ jobs:
           name: pictures
           path: build/pictures/out
           if-no-files-found: ignore
+          retention-days: 7
