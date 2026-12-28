@@ -125,6 +125,31 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
 
+  # The released bridge and a page built to take an agent, end to end. That page is not published.
+  agent:
+    needs: tried
+    if: ${{ !cancelled() && !needs.tried.outputs.run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ci-${{ github.ref }}-agent
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: ./.github/actions/make-with-faces
+        with:
+          target: site VITE_AGENT=1
+      - run: xvfb-run -a make smoke-agent
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-agent
+          path: build/smoke
+          if-no-files-found: ignore
+
   page:
     needs: tried
     if: ${{ !cancelled() }}
@@ -180,7 +205,7 @@ jobs:
   # The one status a branch rule has to require of a pull request.
   checks:
     if: always() && github.event_name == 'pull_request'
-    needs: [go, web, build, desk, page]
+    needs: [go, web, build, desk, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -190,7 +215,7 @@ jobs:
 
   publish:
     if: ${{ !cancelled() && !failure() && needs.page.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
-    needs: [go, web, build, desk, page]
+    needs: [go, web, build, desk, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
