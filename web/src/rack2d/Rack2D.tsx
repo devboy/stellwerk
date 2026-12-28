@@ -12,6 +12,7 @@ import { joinedDesk, layBoard } from './board';
 import { wiredCables } from './looseEnds';
 import { handlersOf, handOf } from '../views/deskHandlers';
 import { speakersShown } from './speakers';
+import { besideAll } from './plusBeside';
 import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove, type Above } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
@@ -86,6 +87,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
     ),
     // Without a rack there is always a desk, which the picture is of.
     layout = board?.layout ?? rack!;
+  const plus = useMemo(() => board?.plus ?? besideAll(rack!.content), [board, rack]);
   const onStage = (picture: Size) =>
     inView && focusedId ? flatStage(inView.project, layout.modules, focusedId, picture) : null;
   // A desk keeps its view while another of its racks is taken at hand.
@@ -219,10 +221,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
     [board, joined, ringOf, focusedId],
   );
   const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
-  const deskFloats = useMemo(
-    () => deskPlaces(board, joined, layout, props),
-    [board, joined, layout, desk, props.plusAt],
-  );
+  const deskFloats = useMemo(() => deskPlaces(board, joined, plus, props), [board, joined, plus, desk, props.plusAt]);
 
   const { overlays, focusSheet, titles } = useOverlayPlacing({
     canvas,

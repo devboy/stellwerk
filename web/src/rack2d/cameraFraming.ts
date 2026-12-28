@@ -4,6 +4,7 @@ import type { CameraStore } from './cameraStore';
 import { ROW_GUTTER_PX, RULER_PX } from './annotations';
 import { scaled } from '../design/scale';
 import { coveredEdges } from '../views/covered';
+import { PLUS_ROOM_PX } from './plusBeside';
 import { union, type RackLayout } from './rackLayout';
 
 const MARGIN_PX = 20;
@@ -17,11 +18,13 @@ const MODULE_MARGIN_PX = 48;
 /** The line below which the rack is in the open: under the ruler, which stands under whatever lies over the top. */
 export const openBelow = ({ covered }: Stage) => covered?.top ?? scaled(RULER_PX);
 
-/** What a view of the whole keeps free: the row names, the ruler and a margin, inside what lies over the canvas. */
-function wholeRoom(covered: Insets): Insets {
+/** What a view of the whole keeps free: the row names, the ruler, the + and a margin, inside what lies over the canvas. */
+function wholeRoom(canvas: Element, covered: Insets): Insets {
+  // What is only looked at has no +.
+  const right = canvas.closest('[data-look-only]') ? MARGIN_PX : PLUS_ROOM_PX;
   return {
     left: scaled(ROW_GUTTER_PX) + covered.left,
-    right: scaled(MARGIN_PX) + covered.right,
+    right: scaled(right) + covered.right,
     top: Math.max(scaled(RULER_PX + MARGIN_PX), covered.top),
     bottom: scaled(MARGIN_PX) + covered.bottom,
   };
@@ -30,7 +33,7 @@ function wholeRoom(covered: Insets): Insets {
 /** What the camera is held to on this canvas, as it is right now. */
 export function measureStage(canvas: Element) {
   const covered = coveredStage(canvas);
-  return { covered, room: wholeRoom(covered) };
+  return { covered, room: wholeRoom(canvas, covered) };
 }
 
 /** What lies over the canvas, with room for the ruler below what is at the top. */
@@ -69,7 +72,8 @@ export function cameraFraming(
     home: () => framing.over(layout.current.home),
     /** The camera that shows the whole rack. */
     whole: (): Camera => framing.over(layout.current.content),
-    over: (bounds: Bounds): Camera => frame(bounds, store.stage.view, wholeRoom(coveredStage(canvas.current!))),
+    over: (bounds: Bounds): Camera =>
+      frame(bounds, store.stage.view, wholeRoom(canvas.current!, coveredStage(canvas.current!))),
     around(bounds: Bounds): Camera {
       const covered = coveredStage(canvas.current!),
         margin = scaled(MODULE_MARGIN_PX);
