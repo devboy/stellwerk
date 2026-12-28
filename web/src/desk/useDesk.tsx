@@ -21,6 +21,7 @@ import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId } from '../model/desk/decor.ts';
 import { type DeskScene, type DeskTarget } from '../views/desk.ts';
+import { pointedDeskEnd } from '../views/deskJacks.ts';
 import type { OpenMenu } from '../views/openMenu.ts';
 import type { CameraRequest, SceneProps } from '../views/scene.ts';
 import type { Workbench } from '../workbench/api.ts';
@@ -85,6 +86,7 @@ type Options = {
   asked: CameraRequest | undefined;
   notify: Workbench['notify'];
   carryOut: Workbench['carryOut'];
+  takeCableHere: Workbench['takeCableHere'];
   /** False also while another rack is being opened. */
   canChange: boolean;
   in3D: boolean;
@@ -466,7 +468,7 @@ export function useDesk(options: Options) {
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
       put: () => void thingHand.put(),
-      takeCable: cable.takeFrom,
+      takeCable: end => options.takeCableHere({ desk: end }),
       plug: end => void cable.connect(end),
       removeCable,
       dropMoving(id) {
@@ -508,6 +510,10 @@ export function useDesk(options: Options) {
     desk,
     around,
     scene,
+    /** A new cable whose first plug is in this jack or on this pin of the desk. */
+    takeCable: cable.takeFrom,
+    /** The jack or pin of the desk that is pointed at. */
+    endAt: (target: DeskTarget) => pointedDeskEnd(cables, target),
     /** The chosen cable, while its menu is up. */
     menuCableId: (hasMenu && chosenCable?.id) || null,
     /** The desk is still being looked for, or something on it is still being read. */

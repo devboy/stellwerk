@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SIGNAL_SHEET, type Action, type Feature, type Workbench } from '../workbench/api';
 import { keyNames } from '../workbench/keys';
-import { jackOf } from '../views/rackGesture';
 import type { SignalPort } from '../rack3d/view/specialViews';
 import { followStream, type Step } from './signal/followStream';
 import { cableKindNames, cablesOfKind } from './signal/kindCables';
@@ -140,10 +139,7 @@ export function useSignalWorld(workbench: Workbench): Feature {
       title: 'Take a cable',
       keys: ['c'],
       when: () => hand.kind === 'empty',
-      run: () => {
-        const at = workbench.pointed();
-        workbench.takeCable((at && jackOf(at.target)) || undefined);
-      },
+      run: () => workbench.takeCableHere(),
       hint: { label: 'Cable', rank: 2 },
     },
     {

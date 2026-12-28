@@ -117,8 +117,7 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
     plugRack: (jack: Endpoint) => void connect(rackEnd(jack)),
     /** Takes a new cable whose first plug is in this jack. */
     takeFrom(end: DeskEnd) {
-      if (!takes(end, undefined)) return;
-      hand.takeCable({ color: hand.color, lead: leadAt(end) });
+      if (!takes(end, undefined) || !hand.takeCable({ color: hand.color, lead: leadAt(end) })) return;
       setAway({ plugged: end, moving: null });
     },
     /** Pulls out one end of a cable of the desk; the other stays. */

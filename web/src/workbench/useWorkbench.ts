@@ -1,3 +1,4 @@
+import { jackOf } from '../views/rackGesture';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { studioGate } from '../view3d/studioGate';
 import { isOffered } from '../model/offeredRows';
@@ -121,6 +122,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     changeDesk: editing.changeDesk,
     canChange,
     in3D: view === '3D',
+    takeCableHere: chosen => takeCableHere(chosen),
   });
   // What is only looked at takes the place of one's own desk.
   const visit = shown?.visit;
@@ -194,6 +196,14 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     // A module stays selected, so that the keyboard goes on from there.
     if (selection.kind !== 'modules') select(NOTHING);
     hand.takeCable({ color: hand.color }, from);
+  };
+  const takeCableHere: Workbench['takeCableHere'] = chosen => {
+    const target = reports.pointed()?.target,
+      jack = target && jackOf(target),
+      end = target?.on === 'desk' ? desk.endAt(target.at) : null,
+      from = jack ? { rack: jack } : end ? { desk: end } : chosen;
+    if (from && 'desk' in from) desk.takeCable(from.desk);
+    else takeCable(from?.rack);
   };
   const fromHand = (work: () => void) => {
     if (desk.held) desk.putBack();
@@ -309,6 +319,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     pulledOfDesk: !!table?.cableInHand?.cable,
     turning,
     takeCable,
+    takeCableHere,
     pullPlug: hand.pullPlug,
     takeModules: hand.takeModules,
     takeNewModule: (definition, variant) => {

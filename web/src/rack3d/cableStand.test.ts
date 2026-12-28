@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { createCableStand } from './cableStand.ts';
+import { PALETTE } from '../model/cableColor.ts';
+import { HUNG_MM } from '../model/desk/studio.ts';
 
 const colors = ['#75e1ba', '#fd985f', '#83bbff'];
 const cable = (color: string) => ({ color, lead: 'patch' as const });
@@ -39,15 +41,31 @@ test('the cable under the pointer is the one that is taken, also seen from the s
     }
 });
 
-test('with pins on the desk its clip leads hang beside the cables, each told from the cable of its colour', () => {
-  const stand = createCableStand(colors);
+test('with pins on the desk a clip lead of each colour is told from the cables and from the other leads', () => {
+  const stand = createCableStand(PALETTE);
   stand.arrange(null, 0, { apart: true, clips: true });
   stand.step(1 / 60, false);
-  for (const lead of ['patch', 'clip'] as const)
-    for (const color of colors) {
-      const at = stand.plug(color, lead)!.position.add(new THREE.Vector3(0, -45, 0)),
-        ray = new THREE.Ray(at.clone().add(new THREE.Vector3(0, 0, 900)), new THREE.Vector3(0, 0, -1)),
-        found = stand.pick(ray, Infinity);
-      assert.deepEqual([found?.color, found?.lead], [color, lead]);
+  for (const [lead, below] of [
+    ['patch', -45],
+    ['clip', -8],
+  ] as const)
+    for (const color of PALETTE) {
+      const at = stand.plug(color, lead)!.position.add(new THREE.Vector3(0, below, 0));
+      // From ahead and, as one mostly looks at it, from above and a little to the right.
+      for (const [yaw, rise] of [
+        [0, 0],
+        [0.34, 0.4],
+      ] as const) {
+        const from = at.clone().add(new THREE.Vector3(Math.sin(yaw), rise, Math.cos(yaw)).multiplyScalar(900)),
+          found = stand.pick(new THREE.Ray(from, at.clone().sub(from).normalize()), Infinity);
+        assert.deepEqual([found?.color, found?.lead], [color, lead], `seen at ${yaw}`);
+      }
     }
+});
+
+test('with clip leads the holder stays within the room a rack leaves beside it', () => {
+  const stand = createCableStand(PALETTE);
+  stand.arrange(null, 0, { apart: true, clips: true });
+  const { x } = stand.bounds().getSize(new THREE.Vector3());
+  assert.ok(x <= HUNG_MM, `${x} mm`);
 });

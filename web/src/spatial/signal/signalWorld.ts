@@ -3,7 +3,7 @@ import type { Patched } from '../../model/patched.ts';
 import { SPEAKERS } from '../../generated/contracts.ts';
 import { LIGHT, LIT } from '../../design/scene.ts';
 import type { LitPlace, LitScene } from '../../rack3d/attention.ts';
-import { plugTail } from '../../rack3d/cableBody.ts';
+import { JACKET_RADIUS, jacketRadius, plugTail } from '../../rack3d/cableBody.ts';
 import { KEY_WHOLE_RAD, type KeyPlace } from '../../rack3d/lighting.ts';
 import { createNames } from '../../model/names.ts';
 import { anchorIn, type FollowingCable, type FollowingCables } from '../followingCables.ts';
@@ -100,11 +100,13 @@ export function createSignalWorld({
   cables,
   director,
   updateMatrices,
+  viewport,
 }: {
   rack: MovableRack;
   cables: FollowingCables;
   director: Director;
   updateMatrices(): void;
+  viewport(): { height: number };
 }): SignalWorld {
   const object = new THREE.Group(),
     glow = createJackGlow(),
@@ -114,7 +116,13 @@ export function createSignalWorld({
   object.add(glow.object);
   object.visible = false;
   // Stays, because a shader is forgotten together with the last material that uses it.
-  const sample = createStreamCoat({ color: '#ffffff', kind: 'audio', reversed: false, certain: true });
+  const sample = createStreamCoat({
+    color: '#ffffff',
+    kind: 'audio',
+    reversed: false,
+    certain: true,
+    radiusMm: JACKET_RADIUS,
+  });
   let project: Patched | null = null,
     graph: SignalGraph = { streams: [], moduleIds: [] },
     arrangement: Arrangement | null = null,
@@ -316,14 +324,15 @@ export function createSignalWorld({
       const cable = cables.get(stream.cableId);
       if (!cable) continue;
       const color = colors.get(cable.id)!,
-        look = [color, stream.kind, stream.reversed, stream.certain].join('|'),
+        radiusMm = jacketRadius(cable.jacks),
+        look = [color, stream.kind, stream.reversed, stream.certain, radiusMm].join('|'),
         known = streams.get(cable.id);
       before.delete(cable.id);
       if (known && known.look !== look) known.coat.dispose();
       streams.set(cable.id, {
         cable,
         look,
-        coat: known?.look === look ? known.coat : createStreamCoat({ color, ...stream }),
+        coat: known?.look === look ? known.coat : createStreamCoat({ color, radiusMm, ...stream }),
         level: known?.level ?? LEVEL.patch,
         wanted: known?.wanted ?? LEVEL.patch,
         destination: stream.reversed ? 0 : 1,
@@ -361,7 +370,7 @@ export function createSignalWorld({
   const shine = (stream: Stream, strength: number, seconds: number) => {
     const { cable, coat, level, destination } = stream,
       plugs = 1 - strength * (1 - presenceOf(level));
-    coat.show(strength, level, seconds, cable.length);
+    coat.show(strength, level, seconds, cable.length, viewport().height);
     // Painting a cable anew has its batch written again, so only a change is asked for.
     if (stream.plugs !== plugs) cable.puppet.emphasis((stream.plugs = plugs));
     for (let side = 0; side < 2; side += 1)

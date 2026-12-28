@@ -5,7 +5,6 @@ import { NOTHING_PATCHED } from '../../model/patched.ts';
 import { createNames } from '../../model/names.ts';
 import { NOTHING } from '../../model/selection.ts';
 import { jackStack, restack } from '../../model/stacks.ts';
-import { jackOf } from '../../views/rackGesture.ts';
 import type { Action } from '../api.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 import { otherEnd } from '../rackWays.ts';
@@ -20,12 +19,6 @@ export function cableActions(
     project = w.rack?.project ?? NOTHING_PATCHED,
     names = createNames(project);
   const theCables = cables.length > 1 ? `the ${cables.length} cables` : 'the cable';
-  /** The jack under the pointer comes first, then the selected one. */
-  const startCable = () => {
-    const pointed = w.pointed(),
-      from = pointed && jackOf(pointed.target);
-    w.takeCable(from ?? jack ?? undefined);
-  };
   const follow = () => {
     const from = jack ?? (cable && cable.from),
       end = from && otherEnd(project, from, cable?.id ?? w.followed);
@@ -39,7 +32,7 @@ export function cableActions(
       group: 'Cables',
       keys: ['c'],
       when: () => empty && !w.bare,
-      run: startCable,
+      run: () => w.takeCableHere(jack ? { rack: jack } : undefined),
       hint: {
         label: !jack
           ? 'Take a cable'

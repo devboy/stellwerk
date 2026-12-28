@@ -316,9 +316,10 @@ export function createRackScene(
       patching.aimHand(ray, jack, false);
       loop.schedule();
     },
-    leftRack(hover) {
+    leftRack(target, hover) {
       look.point(hover);
-      props().onPoint(null);
+      // The rack hears nothing of this move, and keys act on what is pointed at.
+      props().onPoint({ target: { on: 'desk', at: target }, gripOn: () => null });
     },
     cameraTaken: () => director.userTakes(),
   });

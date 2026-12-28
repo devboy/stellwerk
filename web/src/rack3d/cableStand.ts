@@ -19,8 +19,8 @@ import { standard } from './surfaceMaterial.ts';
 export type HolderSetup = { right?: boolean; apart?: boolean; /** Clip leads hang in it too. */ clips?: boolean };
 
 /**
- * The holder of the cables: a folded steel comb with patch cables hanging in it by colour, and clip leads beside them
- * where there are pins to clip them to.
+ * The holder of the cables: a folded steel comb with patch cables hanging in it by colour, and where there are pins to
+ * clip leads to, a rail above and behind them with the clip leads.
  */
 export type CableStand = {
   object: THREE.Group;
@@ -67,10 +67,11 @@ const HANG_MM = { shortest: 84, longest: 112 };
 const CLIP_SEAT_MM = 4.5;
 /** How thick the wire of a clip lead is beside a patch cable. */
 const CLIP_WIRE = 0.62;
-/** A clip lead's slot and its half width, and what lies between the last one and the first cable. */
-const CLIP_SLOT_MM = 5.2,
-  CLIP_SLOT_HALF_MM = 1.7,
-  GROUP_GAP_MM = 3;
+/**
+ * The clip leads take no width of their own, so that the holder stays in the room a rack leaves it. Their rail runs
+ * behind the comb, high enough for their colours to show above the plugs of the cables, and they hang between those.
+ */
+const RAIL = { rise: 68, depth: 6, z: -3, thickness: 2, post: 2 };
 const around = new THREE.Box3();
 const LIFT_MM = 9;
 /** How far the end of a cable is off to the side at a swing of 1, in millimetres. */
@@ -278,29 +279,37 @@ export function createCableStand(colors: readonly string[]): CableStand {
 
   /** A comb with its slots and leads: the cables by their colours, and with `clips` as many clip leads beside them. */
   const build = (clips: boolean) => {
-    // The clip leads hang at the far end from the case. They are slimmer, so one of each colour has room enough in a
-    // short stretch, every second one a row further back, and the holder stays within the room a rack leaves it.
-    const leads = clips ? colors.length * CLIP_SLOT_MM + GROUP_GAP_MM : 0,
-      cables = colors.length * SLOT_MM,
-      width = leads + cables + 9 + ARM_MM,
+    const cables = colors.length * SLOT_MM,
+      width = cables + 9 + ARM_MM,
       from = -width / 2 + 3;
     const offers = [
+      // Half a slot along from the cables, so that each is seen between two of them.
       ...(clips
-        ? colors.map((color, index) => ({
-            color,
-            lead: 'clip' as Lead,
-            x: from + (index + 0.5) * CLIP_SLOT_MM,
-            row: index % 2,
-          }))
+        ? colors.map((color, index) => ({ color, lead: 'clip' as Lead, x: from + (index + 1) * SLOT_MM, z: RAIL.z }))
         : []),
       ...colors.map((color, index) => ({
         color,
         lead: 'patch' as Lead,
-        x: from + leads + (index + 0.5) * SLOT_MM,
-        row: 1,
+        x: from + (index + 0.5) * SLOT_MM,
+        z: rowZ(1),
       })),
     ];
-    const slots = offers.map(({ x, lead }) => ({ x, slot: lead === 'clip' ? CLIP_SLOT_HALF_MM : PLATE.slot }));
+    const slots = colors.map((_, index) => ({ x: from + (index + 0.5) * SLOT_MM, slot: PLATE.slot }));
+    const rail = () => {
+      const left = from,
+        right = from + cables + SLOT_MM / 2 + 3;
+      return [
+        new THREE.BoxGeometry(right - left, RAIL.thickness, RAIL.depth).translate(
+          (left + right) / 2,
+          RAIL.rise - RAIL.thickness / 2,
+          RAIL.z,
+        ),
+        // Up from the back of the comb, at both ends.
+        ...[left + RAIL.post / 2, right - RAIL.post / 2].map(x =>
+          new THREE.BoxGeometry(RAIL.post, RAIL.rise, RAIL.post).translate(x, RAIL.rise / 2, 0),
+        ),
+      ];
+    };
     const comb3d = mesh(
       joined(
         [
@@ -312,6 +321,7 @@ export function createCableStand(colors: readonly string[]): CableStand {
           ),
           // The folded edge at the back keeps the comb from bending.
           new THREE.BoxGeometry(width, 9, PLATE.thickness).translate(0, -4.5, PLATE.thickness / 2),
+          ...(clips ? rail() : []),
         ].map(part => {
           part.deleteAttribute('uv');
           return part;
@@ -341,7 +351,9 @@ export function createCableStand(colors: readonly string[]): CableStand {
     post.position.set(width / 2 - POST.radius - FLANGE.thickness, 0, POST.radius);
     base.position.copy(post.position);
 
-    const seatY = ({ lead }: HeldOffer) => (lead === 'clip' ? CLIP_SEAT_MM : SHOULDER_MM + 0.4);
+    /** How high above what carries it a lead takes hold, and how high above the comb that is. */
+    const holdY = ({ lead }: HeldOffer) => (lead === 'clip' ? CLIP_SEAT_MM : SHOULDER_MM + 0.4),
+      seatY = (offer: HeldOffer) => (offer.lead === 'clip' ? RAIL.rise : 0) + holdY(offer);
     // A second cable of each colour hangs behind the one that is taken.
     const behindParts = colors.map((color, index) => {
       const offer = offers[offers.length - colors.length + index]!,
@@ -363,9 +375,9 @@ export function createCableStand(colors: readonly string[]): CableStand {
     const columns = offers.map((offer, index) => {
       const front = new THREE.Group(),
         cable = hangingCable(plugs, offer.lead, new THREE.Color(offer.color), index * 11 + 17),
-        parts = hangs(cable, -seatY(offer));
+        parts = hangs(cable, -holdY(offer));
       front.add(...parts.meshes);
-      front.position.set(offer.x, seatY(offer), rowZ(offer.row));
+      front.position.set(offer.x, seatY(offer), offer.z);
       const behindLine = offer.lead === 'patch' ? [behindParts[index - (offers.length - colors.length)]!.line] : [];
       const lines = [cable.line.map(point => point.clone().add(front.position)), ...behindLine];
       const swing: Swing = { lift: still(), sideways: still(), forwards: still() };
@@ -486,8 +498,8 @@ export function createCableStand(colors: readonly string[]): CableStand {
       if (!object.visible) return null;
       const { width, columns } = built;
       local.copy(ray).applyMatrix4(inverse.copy(object.matrixWorld).invert());
-      around.min.set(-width / 2, -LONGEST_MM, 0);
-      around.max.set(width / 2, SHOULDER_MM + 0.4 + 16, PLATE.depth + 10);
+      around.min.set(-width / 2, -LONGEST_MM, RAIL.z - REACH_MM);
+      around.max.set(width / 2, RAIL.rise + CLIP_SEAT_MM + 16, PLATE.depth + 10);
       if (!local.intersectBox(around, hit)) return null;
       let nearest: (HeldOffer & { distance: number }) | null = null,
         least = REACH_MM ** 2;
@@ -555,7 +567,7 @@ export function createCableStand(colors: readonly string[]): CableStand {
         { width, post } = built;
       const steel = new THREE.Box3(
         new THREE.Vector3(x - width / 2, y - FLANGE.height, z),
-        new THREE.Vector3(x + width / 2, y + FLANGE.thickness, z + PLATE.depth),
+        new THREE.Vector3(x + width / 2, y + (built.clips ? RAIL.rise : FLANGE.thickness), z + PLATE.depth),
       );
       if (post.parent === object) steel.min.y -= post.scale.y - FLANGE.height;
       return steel;
@@ -563,11 +575,16 @@ export function createCableStand(colors: readonly string[]): CableStand {
     apart: () => object.visible && built.post.parent === object,
     obstacle() {
       const { x, y, z } = place,
-        { width } = built;
+        { width, clips } = built;
       return boxSolid(
-        { minX: x - width / 2, maxX: x + width / 2, minZ: z, maxZ: z + PLATE.depth },
+        {
+          minX: x - width / 2,
+          maxX: x + width / 2,
+          minZ: clips ? z + RAIL.z - RAIL.depth / 2 : z,
+          maxZ: z + PLATE.depth,
+        },
         y - FLANGE.height,
-        y + 2,
+        y + (clips ? RAIL.rise : 2),
       );
     },
     dispose() {
