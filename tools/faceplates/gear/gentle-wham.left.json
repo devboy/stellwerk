@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "herbs-and-stones/gentle-wham.left": {
+      "panel": "#c7997a",
+      "ink": "#3a2a18",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "leds": [],
+  "print": []
+}

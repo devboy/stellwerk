@@ -1,0 +1,97 @@
+{
+  "variants": {
+    "fieldtone/box-of-uncertainty.back": {
+      "panel": "#7b4b25",
+      "ink": "#140b05",
+      "finish": "satin",
+      "hole": "#0b0b0c",
+      "metal": "#b8893a"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        114.54,
+        29.5,
+        10.5,
+        12.18
+      ],
+      "fill": "$hole"
+    },
+    {
+      "ring": [
+        119.79,
+        34.53
+      ],
+      "r": 2.31,
+      "color": "$metal"
+    },
+    {
+      "ring": [
+        119.79,
+        34.53
+      ],
+      "r": 0.84,
+      "fill": "$metal"
+    },
+    {
+      "text": "input",
+      "at": [
+        81.53,
+        17.16
+      ],
+      "cap": 2.52,
+      "length": 10.92,
+      "weight": 700
+    },
+    {
+      "text": "mono",
+      "at": [
+        81.53,
+        21.19
+      ],
+      "cap": 2.52,
+      "length": 8.82,
+      "weight": 700
+    },
+    {
+      "text": "output",
+      "at": [
+        103.78,
+        17.16
+      ],
+      "cap": 2.52,
+      "length": 13.01,
+      "weight": 700
+    },
+    {
+      "text": "stereo",
+      "at": [
+        103.78,
+        21.19
+      ],
+      "cap": 2.52,
+      "length": 13.01,
+      "weight": 700
+    },
+    {
+      "text": "DC9V",
+      "at": [
+        120.0,
+        21.19
+      ],
+      "cap": 2.52,
+      "length": 8.82,
+      "weight": 700
+    }
+  ]
+}
