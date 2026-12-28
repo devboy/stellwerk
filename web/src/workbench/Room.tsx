@@ -65,7 +65,9 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       visit
         ? [...visitActions(visit.keep, () => workbench.show(null)), ...whileVisiting(actions, workbench.refuse)]
         : [...actions],
-    actions = offered(gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet));
+    actions = offered(gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet)),
+    // The zoom control works on the picture, also while a sheet has the keys.
+    pictureActions = offered(gather([...view.desk.actions, ...coreActions(workbench)], [], null));
   const { display } = view,
     { lookOnly } = display;
   const steps = useFirstSteps(workbench, display.sounds, scene.cameraRequest);
@@ -222,7 +224,9 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         )
       )}
       {/* Looking is all that is done with it, so it is there where nothing else is. */}
-      {workbench.view === '2D' && !workbench.focusedId && (lookOnly || !alone) && <ZoomControl actions={actions} />}
+      {workbench.view === '2D' && !workbench.focusedId && (lookOnly || !alone) && (
+        <ZoomControl actions={pictureActions} />
+      )}
       <Welcome
         lookOnly={lookOnly}
         sheet={workbench.sheet}
