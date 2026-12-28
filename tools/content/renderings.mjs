@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 /** The pictures of the app that are committed. History keeps them, so none may show a flyer of others. */
-const RENDERINGS = ['web/tools/opening.webp', 'web/tools/preview.jpg', 'docs/screenshot.jpg'];
+const RENDERINGS = ['web/tools/opening.webp', 'web/tools/preview.jpg'];
 
 /** Each has beside it, written when it was drawn, what of the wall list hung in the room. */
 export function borrowedInRenderings({ files, read, bytes }) {
