@@ -67,7 +67,7 @@ test('shared files, data and a path nobody has thought of run everything', () =>
     'web/package-lock.json',
     'web/vite.config.ts',
     'tools/faceplates/draw.mjs',
-    'data/library/doepfer/a-182-4/module.json',
+    'data/library/cases/generic/skiff/case.json',
     'data/examples/vile-tensor/desk.json',
     'something/new.txt',
   ])
@@ -110,11 +110,39 @@ test('pictures are taken only where something drawn can have changed', () => {
     assert.ok(!drawn(path), path);
 });
 
+const BATCH = [
+  'data/library/doepfer/a-155-2/module.json',
+  'data/gear/roland/tr-8s/gear.json',
+  'tools/faceplates/modules/doepfer-a-155-2.json',
+  'internal/library/earlier.json',
+  'data/library/shared-names.json',
+];
+
+test('a change of definitions alone runs the parser and nothing of the app', () => {
+  const found = jobs(select([...BATCH, 'README.md']));
+  assert.deepEqual(found, { run: ['definitions'], targets: '', tests: '', faces: false });
+});
+
+test('a run that publishes builds and tries the page that the definitions are in', () => {
+  const found = jobs(select(BATCH), { publishing: true });
+  assert.deepEqual([found.run, found.faces], [['definitions', 'page'], true]);
+});
+
+test('definitions beside code or other data run everything', () => {
+  for (const other of [
+    'web/bridge/listener.ts',
+    'internal/desk/store_test.go',
+    'data/examples/index.json',
+    'tools/faceplates/draw.mjs',
+  ])
+    assert.deepEqual(jobs(select([...BATCH, other])), jobs(EVERYTHING), other);
+});
+
 test('one path that needs a job keeps it, whatever else has changed', () => {
   assert.deepEqual(run(['README.md', 'web/smoke/pointer/zoom.smoke.ts']), ['format', 'pointer', 'types', 'unit']);
 });
 
 test('every part of a change that reaches the page is tried as the page', () => {
-  for (const path of ['web/src/main.tsx', 'web/index.html', 'internal/app/app.go', 'data/gear/a/b/gear.json'])
+  for (const path of ['web/src/main.tsx', 'web/index.html', 'internal/app/app.go', 'data/library/cases/a/b/case.json'])
     assert.ok(run([path]).includes('page'), path);
 });

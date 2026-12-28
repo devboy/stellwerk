@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { test } from 'node:test';
-import { select, testRuns } from './select.mjs';
+import { DEFINITIONS } from './areas.mjs';
+import { checksOf, select, testRuns } from './select.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
 const FILES = new Set(
@@ -36,7 +37,9 @@ const matching = pattern => [...FILES].filter(file => pattern.test(file));
 test('every unit test runs when something it takes in changes', () => {
   for (const suite of matching(/^(web\/(src|bridge|tools|walk)|tools)\/.*\.test\.(ts|mjs)$/))
     for (const file of reached([suite]))
-      assert.ok(testRuns(select([file]), suite), `a change to ${file} does not run ${suite}`);
+      // A change of definitions alone is left to the parser on purpose, whoever else reads them: see areas.mjs.
+      if (checksOf(file) !== DEFINITIONS)
+        assert.ok(testRuns(select([file]), suite), `a change to ${file} does not run ${suite}`);
 });
 
 /** What every build of the app starts from. */
@@ -58,5 +61,6 @@ ASLEEP.pointer = ASLEEP.pictures = ASLEEP.server;
 for (const [job, [own, also]] of Object.entries(SCENARIOS))
   test(`the ${job} job runs when something it takes in changes`, () => {
     for (const file of reached([...matching(own), ...also]))
-      if (!ASLEEP[job]?.test(file)) assert.ok(select([file]).includes(job), `a change to ${file} does not run ${job}`);
+      if (!ASLEEP[job]?.test(file) && checksOf(file) !== DEFINITIONS)
+        assert.ok(select([file]).includes(job), `a change to ${file} does not run ${job}`);
   });
