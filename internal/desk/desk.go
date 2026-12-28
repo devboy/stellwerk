@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"maps"
 	"slices"
 )
@@ -178,10 +179,43 @@ func (d Desk) Bare() bool {
 	return alone && len(d.Studio) == 0 && d.Holder == nil && d.Name == ""
 }
 
-// HasRack reports whether a rack stands on the desk. A later Stellwerk will write links and desk files of a desk without
-// one. The app of this one takes the first rack as what to show, so whoever reads either calls such a desk newer.
+// ErrEmpty refuses a link or a file of a desk with nothing standing on it.
+var ErrEmpty = errors.New("There is nothing on this desk yet.")
+
+// HasRack reports whether a rack stands on the desk. Versions from before the link and the file of a desk without one
+// take the first rack as what to show and call such a desk newer, so it is written under a number they know as that.
 func (d Desk) HasRack() bool {
 	return slices.ContainsFunc(d.Things, func(t Thing) bool { return t.Rack != "" })
+}
+
+// Without is the desk without these racks, the cables that end in them and the tags only those cables have.
+func (d Desk) Without(racks map[string]bool) Desk {
+	gone := map[string]bool{}
+	for _, t := range d.Things {
+		if t.Rack != "" && racks[t.Rack] {
+			gone[t.ID] = true
+		}
+	}
+	if len(gone) == 0 {
+		return d
+	}
+	next, bare := d.clone(), map[string]bool{}
+	next.Things = slices.DeleteFunc(next.Things, func(t Thing) bool { return gone[t.ID] })
+	next.Cables = slices.DeleteFunc(next.Cables, func(c DeskCable) bool {
+		ends := gone[c.From.Thing] || gone[c.To.Thing]
+		for _, tag := range c.Tags {
+			bare[tag] = bare[tag] || ends
+		}
+		return ends
+	})
+	for _, c := range next.Cables {
+		for _, tag := range c.Tags {
+			delete(bare, tag)
+		}
+	}
+	next.Tags = slices.DeleteFunc(next.Tags, func(t DeskTag) bool { return bare[t.ID] })
+	next.Format = next.format()
+	return next
 }
 
 // Revision names this state of the desk.

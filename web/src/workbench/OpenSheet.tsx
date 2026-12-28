@@ -1,7 +1,7 @@
+import type { Project } from '../generated/contracts';
 import { gather } from './actions';
 import { AboutSheet } from './AboutSheet';
 import type { Action, Feature } from './api';
-import type { Project } from '../generated/contracts';
 import { CommandSearch } from './CommandSearch';
 import { coreActions, type WorkbenchInside } from './coreActions';
 import { DisplaySheet } from './DisplaySheet';
@@ -77,7 +77,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
           onStudio={putStudio}
           onGear={putGear}
           onRack={putRack}
-          onNewRack={workbench.rack ? ask(newRack) : undefined}
+          onNewRack={ask(newRack)}
           onRackFile={ask(() => openSheet('files.load:beside'))}
           onModules={workbench.rack ? () => openSheet('modules') : undefined}
           onClose={close}

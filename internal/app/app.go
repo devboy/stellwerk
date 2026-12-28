@@ -429,7 +429,10 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 		if err != nil {
 			return contract.PlanningState{}, err
 		}
-		return planned(a.ports.Versions.Import(q.Name, q.Revision, linked.Project))
+		if linked.Project == nil {
+			return contract.PlanningState{}, contract.Refuse(contract.Invalid, "The link has no rack.")
+		}
+		return planned(a.ports.Versions.Import(q.Name, q.Revision, *linked.Project))
 	case q.YAML != "":
 		opened, err := project.DecodeYAML([]byte(q.YAML))
 		if err != nil {

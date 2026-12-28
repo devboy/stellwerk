@@ -348,7 +348,11 @@ export type RadioOption<Value> = {
   value: Value;
   label: string;
   detail: string;
-  /** For cards; missing while it is still being drawn, null if only a reload brings it. */ picture?: string | null;
+  /**
+   * For cards: the address of a picture, or a picture that draws itself. Missing while it is still being drawn, null if
+   * only a reload brings it.
+   */
+  picture?: ReactNode;
 };
 
 /**
@@ -404,8 +408,10 @@ export function RadioChoice<Value extends string | number>({
           />
           {cards ? (
             <span className="k-card">
-              {option.picture ? (
+              {typeof option.picture === 'string' ? (
                 <img src={option.picture} alt="" />
+              ) : option.picture ? (
+                <span className="k-card__art">{option.picture}</span>
               ) : option.picture === null ? (
                 <i>Reload to see this</i>
               ) : (

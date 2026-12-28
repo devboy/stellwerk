@@ -1,6 +1,7 @@
 /** A desk with its racks as it came in a file, what is chosen about it, and what that amounts to here. */
 import type { Desk, DeskOp, FileContent, Gear, Project } from '../../generated/contracts.ts';
 import { asHere, deskDifferences, deskOps, meetingDesk, type DeskDifference } from '../../model/desk/arrival.ts';
+import { deskTitle, devicesOn } from '../../model/desk/deskTitle.ts';
 import { emptyDesk } from '../../model/desk/ownDesk.ts';
 
 /** What becomes of one rack of the file: the file's takes one's own place, or stands beside it, or stays out. */
@@ -32,9 +33,11 @@ export function proposed({ found }: Member, locked: boolean): RackChoice {
 /** A rack that is not here yet goes by this until it has come in. */
 export const unread = (member: string) => `file:${member}`;
 
-/** What the desk is called: the racks on it. */
-export const deskName = ({ members }: DeskArrival, here: (rack: string) => string | undefined) =>
-  members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ');
+/** What the desk is called: the racks on it, or without one what else stands there. */
+export const deskName = ({ desk, gear, members }: DeskArrival, here: (rack: string) => string | undefined) =>
+  members.length
+    ? members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ')
+    : deskTitle(devicesOn(desk, gear));
 
 /** Which of one's desks theirs is about, or null if it comes as a desk of its own. */
 export const meets = ({ desks, members }: DeskArrival) =>

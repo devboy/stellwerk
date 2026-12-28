@@ -22,6 +22,7 @@ const STEPS: readonly [key: string, step: Step, title: string][] = [
 /** Shows how the signal flows through the patch. It only looks: what is patched here is patched as anywhere else. */
 export function useSignalWorld(workbench: Workbench): Feature {
   const {
+    rack,
     wiring,
     sheet,
     openSheet,
@@ -165,7 +166,7 @@ export function useSignalWorld(workbench: Workbench): Feature {
     {
       ...inside,
       id: 'signal.plan',
-      title: 'Show the rack in 2D',
+      title: rack ? 'Show the rack in 2D' : 'Show the desk in 2D',
       keys: ['v'],
       run: () => {
         fromPlan.current = false;
@@ -173,7 +174,13 @@ export function useSignalWorld(workbench: Workbench): Feature {
         setView('2D');
       },
     },
-    { ...inside, id: 'signal.close', title: 'Back to the rack', keys: ['x'], run: () => openSheet(null) },
+    {
+      ...inside,
+      id: 'signal.close',
+      title: rack ? 'Back to the rack' : 'Back to the desk',
+      keys: ['x'],
+      run: () => openSheet(null),
+    },
   ];
   const hints = actions
     .filter(({ during, hint, when }) => during && hint && (!when || when()))

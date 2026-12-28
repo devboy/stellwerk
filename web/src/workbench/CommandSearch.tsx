@@ -132,7 +132,7 @@ export function CommandSearch({ workbench, actions }: { workbench: Workbench; ac
     >
       <Search
         label="Search"
-        placeholder={holding ? 'Jack to plug into' : 'Module, jack, command'}
+        placeholder={holding ? 'Jack to plug into' : workbench.rack ? 'Module, jack, command' : 'Gear, command'}
         find={find}
         onClose={() => openSheet(null)}
         onFound={(items, chosen) =>

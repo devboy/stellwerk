@@ -5,6 +5,12 @@ import { freeName } from '../../model/names.ts';
 /** The version whose content is the project file itself. It is always listed. */
 export const RACK_ID = 'rack';
 
+/**
+ * Whose module library a new rack or an import starts from: that of the rack in view, or on a desk without one that of
+ * the first rack, which is always kept.
+ */
+export const libraryRack = (inView: string | null): string => (inView === null ? RACK_ID : inView);
+
 export const versions = ({ versions: all }: PlanningWorkspace): RackVersion[] =>
   all.filter(({ deletedAt }) => !deletedAt);
 export const savedPatches = ({ patches }: PlanningWorkspace): SavedPatch[] =>

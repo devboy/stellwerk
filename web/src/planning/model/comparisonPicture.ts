@@ -24,7 +24,7 @@ export function comparisonPicture(
   sides: Record<Side, { name: string; project: Project }>,
   comparison: RackComparison,
   side: Side,
-): Shown {
+): Shown & { project: Project } {
   const { name, project } = sides[side],
     was = createPlaces(sides.before.project),
     is = createPlaces(sides.after.project);

@@ -51,14 +51,51 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
   );
 }
 
+/**
+ * What a desk without a rack goes by, where the name of the rack at hand stands: it opens the devices. An empty desk has
+ * none, so it is only said.
+ */
+export function DeskName({ name, mark, gear }: { name: string; mark?: string; gear: readonly BarThing[] }) {
+  const words = (
+    <>
+      {mark && <span className="rack-mark">{mark}</span>}
+      <span className="rack-name">{name}</span>
+    </>
+  );
+  return (
+    <h1 data-testid="desk-name">
+      {gear.length ? (
+        <MenuButton
+          label="Gear"
+          name={`${name}, the devices on the desk`}
+          align="start"
+          entries={entries(gear, 'Gear')}
+        >
+          {words}
+        </MenuButton>
+      ) : (
+        <span className="desk-bar__empty">{words}</span>
+      )}
+    </h1>
+  );
+}
+
 /** What stands on the desk: the racks, the gear, and the way to more. The rack at hand brings its own menu. */
 export function DeskBar({
   racks,
   gear,
   add,
   atHand,
-}: BarThings & { /** The rack at hand's name. */ atHand: ReactNode }) {
+}: BarThings & { /** The name of the rack at hand, or of a desk without one. */ atHand: ReactNode }) {
   const narrow = useMedia(NARROW);
+  // Without a rack the desk's name stands for all of it, and opens the list of devices.
+  if (!racks.length)
+    return (
+      <>
+        {atHand}
+        <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
+      </>
+    );
   const others = racks.filter(rack => !rack.atHand);
   const together = narrow ? others.length + gear.length : 0;
   return (

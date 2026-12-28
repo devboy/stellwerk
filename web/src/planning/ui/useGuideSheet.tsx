@@ -84,28 +84,33 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
   };
   const during = { during: GUIDE, group: 'Plan', when: () => !!step } as const;
   const actions: Action[] = [
-    {
-      id: 'planning.guide',
-      title: 'Patch guide',
-      detail: 'One cable after the other, to follow at the real rack',
-      words: 'step by step walkthrough walk through plug in tutorial checklist',
-      group: 'Plan',
-      keys: ['t'],
-      when: () => workbench.wiring.project.patch.connections.length > 0,
-      run: () => begin(null),
-    },
-    {
-      id: 'planning.print',
-      title: 'Print a patch sheet',
-      detail: 'All cables as a list on paper',
-      words: 'paper pdf a4',
-      group: 'Plan',
-      when: () => workbench.wiring.project.patch.connections.length > 0,
-      run: () => {
-        begin(null);
-        setPrinting(true);
-      },
-    },
+    // The guide is for a patch at a real rack.
+    ...(rack
+      ? ([
+          {
+            id: 'planning.guide',
+            title: 'Patch guide',
+            detail: 'One cable after the other, to follow at the real rack',
+            words: 'step by step walkthrough walk through plug in tutorial checklist',
+            group: 'Plan',
+            keys: ['t'],
+            when: () => workbench.wiring.project.patch.connections.length > 0,
+            run: () => begin(null),
+          },
+          {
+            id: 'planning.print',
+            title: 'Print a patch sheet',
+            detail: 'All cables as a list on paper',
+            words: 'paper pdf a4',
+            group: 'Plan',
+            when: () => workbench.wiring.project.patch.connections.length > 0,
+            run: () => {
+              begin(null);
+              setPrinting(true);
+            },
+          },
+        ] satisfies Action[])
+      : []),
     { id: 'planning.guide.done', title: 'Done, go on', keys: ['enter', ' '], run: () => mark(true), ...during },
     {
       id: 'planning.guide.undone',

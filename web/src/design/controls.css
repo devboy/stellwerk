@@ -86,6 +86,7 @@ button.k-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5
 .k-radios--cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-2); }
 .k-radios--cards label { display: grid; cursor: pointer; }
 .k-card { display: grid; align-content: start; gap: 2px; padding: var(--gap-1) var(--gap-2) var(--gap-2); border: 2px solid var(--hairline-faint); border-radius: var(--round); }
+.k-card > .k-card__art { display: grid; align-content: center; aspect-ratio: 2; }
 .k-card > :is(img, i) { display: block; width: 100%; aspect-ratio: 2; border-radius: 4px; background: radial-gradient(closest-side, rgb(251 250 246 / .12), transparent); }
 .k-card strong { font-weight: 600; }
 .k-card small { font-size: var(--text-s); color: var(--light-2); }

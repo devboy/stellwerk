@@ -160,7 +160,8 @@ export function moduleActions(w: WorkbenchInside, rack: RackInView, chosen: Chos
       words: 'new insert library',
       group: 'Modules',
       keys: ['a'],
-      when: () => empty,
+      // A desk of somebody else that has no rack has nowhere to put one.
+      when: () => empty && w.shown?.visit?.rack !== null,
       run: () => w.openSheet('modules'),
       hint: w.focusedId || primary || cables.length ? undefined : { label: 'Add a module', rank: 2 },
     },

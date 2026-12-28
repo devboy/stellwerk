@@ -22,7 +22,8 @@ export type Arrangement = {
  */
 export type Visit = {
   scene: LentScene;
-  project: Project;
+  /** The rack's; null on a desk without one. */
+  project: Project | null;
   props: THREE.Group;
   readonly over: boolean;
   leave(): void;
@@ -31,7 +32,7 @@ export type Visit = {
 /** The place pictures are taken at: the borrowed rack, its light, and which cables matter. */
 export type PhotoSet = {
   scene: LentScene;
-  project: Project;
+  project: Project | null;
   arrange(arrangement: Arrangement): Promise<void>;
   /** Clears the stage for someone new; whoever was on it has to leave. */
   enter(): Visit;
@@ -41,11 +42,11 @@ export type PhotoSet = {
 /** Belongs to the interface, not to the rack: nobody photographs their cable holder. */
 const BEHIND_THE_SCENES = ['cable-stand', 'jack-lights', 'desk-overlay'];
 
-export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
+export function createPhotoSet(scene: LentScene, project: Project | null): PhotoSet {
   const lamps = createLamps(scene),
     hidden = BEHIND_THE_SCENES.flatMap(name => scene.scene.getObjectByName(name) ?? []),
     wereVisible = hidden.map(({ visible }) => visible);
-  const drawnOnly = { ...project, definitions: project.definitions.map(withoutAddedPictures) };
+  const drawnOnly = project && { ...project, definitions: project.definitions.map(withoutAddedPictures) };
   let current: Arrangement | undefined,
     visit: Visit | null = null;
   const styleCables = ({ mood, highlighted }: Arrangement) => {
@@ -105,7 +106,7 @@ export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
         lamps.restore();
         await scene.dress({
           presentation: { faceplateOpacity: 1, cables: 'all' },
-          project: next.addedPictures ? project : drawnOnly,
+          ...(project && { project: next.addedPictures ? project : drawnOnly! }),
           studioEnvironment: next.mood.room,
         });
         // Another arrangement may have been asked for meanwhile, and it does the rest.

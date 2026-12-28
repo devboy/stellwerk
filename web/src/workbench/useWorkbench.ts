@@ -6,7 +6,6 @@ import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
 import { useRackName } from '../client/rackNames';
 import { NOTHING_PATCHED } from '../model/patched';
-import { RACK_ID } from '../planning/model/workspace';
 import { useProject } from '../client/useProject';
 import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
 import type { WorkbenchInside } from './coreActions';
@@ -27,7 +26,8 @@ import { stepBack } from './back';
 import { handMoves } from './handSteps';
 import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
-import { useLookedAtDesk } from '../desk/useLookedAtDesk';
+import { deskTitle } from '../model/desk/deskTitle';
+import { bareDesk, useLookedAtDesk } from '../desk/useLookedAtDesk';
 import { visitBar } from '../desk/visitBar';
 import { taggedTogether } from '../model/desk/cableTags';
 import { deskPatch, otherRackOf } from '../model/desk/wiring';
@@ -36,8 +36,8 @@ import { deskPatch, otherRackOf } from '../model/desk/wiring';
 export function useWorkbench(store: ReturnType<typeof useProject>) {
   const { load, document } = store;
   const saved = store.project;
-  /** The rack in view, by the id of its document, where the live one goes by none. */
-  const rackId = saved ? (document?.rack ?? RACK_ID) : null;
+  /** The rack in view, by the id of its document, once it has been read. */
+  const rackId = saved ? store.inView.rack : null;
   const rackName = useRackName(rackId ?? '');
   const { notice, notify, dismiss } = useNotices();
   // What was said before an undo or redo no longer holds after it.
@@ -79,7 +79,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (offered.current !== offering) camera({ to: 'rack' });
     offered.current = offering;
   }, [offering]);
-  const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, carryOut);
+  const turning = useTurning(shown ? shown.project : (casing?.project ?? hand.shown), carryOut);
   const project = turning.shown;
   const { sheet, frontSheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
@@ -114,6 +114,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   });
   // What is only looked at takes the place of one's own desk.
   const visit = shown?.visit;
+  /** A rack that is only looked at, over a desk without one, is shown by itself: the cables there are not its own. */
+  const byItself = store.inView.rack === null && !!shown?.project;
   const desk = visit
     ? {
         ...ownDesk,
@@ -131,8 +133,16 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         // The rest is about things of one's own that are not in the picture.
         actions: ownDesk.actions.filter(({ id }) => id === 'desk.frame' || id === 'desk.put.open'),
       }
-    : ownDesk;
+    : shown?.bare
+      ? { ...ownDesk, scene: bareDesk(ownDesk.scene?.id ?? ''), coming: false }
+      : byItself
+        ? { ...ownDesk, scene: null, coming: false }
+        : ownDesk;
   const table = desk.scene;
+  /** No rack stands on the desk in view, which then goes by what does. */
+  const alone = store.inView.rack === null,
+    devices = desk.bar.gear.map(({ name }) => name),
+    deskName = visit ? (visit.rack === null ? shown!.name : null) : alone ? deskTitle(devices) : null;
   const rack = useRackInView({
     id: rackId,
     document,
@@ -143,22 +153,20 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     future: store.future,
     modulesLocked: !!refuseLocked,
   });
-  /** What the desk has cabled, which without a rack is all there is. */
-  const wired = table ?? desk.apart;
   const wiring = useMemo((): Wiring => {
     const own = saved ?? NOTHING_PATCHED;
     return {
-      project: wired ? deskPatch(own, wired) : own,
-      rackOf: id => (wired ? otherRackOf(wired, id) : undefined),
+      project: table ? deskPatch(own, table) : own,
+      rackOf: id => (table ? otherRackOf(table, id) : undefined),
     };
-  }, [saved, wired?.things, wired?.cables, wired?.tags, wired?.atHand]);
+  }, [saved, table?.things, table?.cables, table?.tags, table?.atHand]);
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
   const tagged = useMemo(() => {
-    if (!wired) return project;
-    return taggedTogether(project ?? NOTHING_PATCHED, wired);
-  }, [project, wired?.cables, wired?.tags]);
+    if (!table) return project;
+    return taggedTogether(project ?? NOTHING_PATCHED, table);
+  }, [project, table?.cables, table?.tags]);
   const tagging = useTagging(tagged, carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
@@ -175,6 +183,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (desk.held) desk.putBack();
     else if (hand.hand.kind === 'empty') work();
     else hand.putBack();
+  };
+  /** Nothing that was about the rack in view goes along to another one. */
+  const leaveRack = () => {
+    hand.putBack();
+    select(NOTHING);
+    setFocused(null);
+    showing.show(null);
   };
   const back = () => {
     if (desk.back()) return;
@@ -194,126 +209,130 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
   const { aimAt, nudge, nextFit } = handMoves(hand, project, camera, notify);
 
-  const workbench: WorkbenchInside | null = saved
-    ? {
-        rack,
-        wiring,
-        carryOut,
-        canChange,
-        shown,
-        refuse,
-        reshape: showing.reshape,
-        widenCase(hp) {
-          openSheet(CASE_MODE);
-          showing.wantCaseHp(hp);
-        },
-        wantedCaseHp: showing.wantedCaseHp,
-        rackForDesk: ownDesk.rackForDesk,
-        refusesRebuild() {
-          if (!canChange) refuse();
-          else if (refuseLocked) refuseLocked();
-          else return false;
-          return true;
-        },
-        show(next) {
-          hand.putBack();
-          showing.show(next);
-        },
-        undo: () => fromHand(editing.undo),
-        redo: () => fromHand(editing.redo),
-        deletedRacks: store.deletedRacks,
-        deskId: (ownDesk.scene || ownDesk.apart) && !shown ? (store.desk?.desk.id ?? null) : null,
-        reload: load,
-        patchName: shown?.name ?? pluggedIn ?? rackName,
-        desk: store.desk?.revision ? store.desk.desk : null,
-        putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
-        moduleFile,
-        openModuleFile(file) {
-          setModuleFile(file);
-          openSheet('library:import');
-        },
-        changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
-        changeCables: (rack, ops, title) =>
-          editing.changeDesk(operations =>
-            rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
-          ),
-        openDocument(next) {
-          hand.putBack();
-          select(NOTHING);
-          setFocused(null);
-          showing.show(null);
-          return editing.open(next);
-        },
-        hand: carried,
-        turning,
-        takeCable,
-        pullPlug: hand.pullPlug,
-        takeModules: hand.takeModules,
-        takeNewModule: (definition, variant) => {
-          select(NOTHING);
-          hand.takeNew(definition, variant);
-        },
-        aim: hand.aim,
-        plugIn: (jack, again = false) => void (desk.plugRack(jack) || hand.plugIn(jack, again)),
-        putDown: () => void hand.putDown(),
-        putBack() {
-          desk.putBack();
-          hand.putBack();
-        },
-        takeCopy: like => hand.takeCable(like),
-        copyModules: hand.takeCopies,
-        turnHand: hand.turn,
-        nudge,
-        nextFit,
-        aimAt,
-        placeExactly(ids, leader) {
-          hand.takeModules(ids, leader);
-          openSheet('place');
-        },
-        selection,
-        part,
-        select,
-        pointed: reports.pointed,
-        onPointed: reports.onPointed,
-        showCables: showing.showCables,
-        light: showing.light,
-        cablesShown,
-        setCablesShown: display.setCablesShown,
-        tags: { ...tagging, project: tagged ?? NOTHING_PATCHED },
-        tagFilter,
-        view,
-        setView: display.setView,
-        camera(request) {
-          // Asking to see other modules leaves the one in focus.
-          if (request.to === 'modules' && request.instanceIds.some(id => id !== focusedId)) setFocused(null);
-          camera(request);
-        },
-        focusedId,
-        focus,
-        sheet,
-        frontSheet,
-        openSheet,
-        notify,
-        animations,
-        scene3D: reports.scene3D,
-        borrowStudio: studioGate.borrow,
-        menuCableId,
-        deskCableId: desk.menuCableId,
-        followed,
-        back,
-        lost,
-        showFound: next => showing.showFound(next, project),
-        editMenu,
-        color(next) {
-          hand.chooseColor(next);
-        },
-        goTo(instanceId, portId, cableId) {
-          setFollowed(cableId);
-          setFocused(instanceId);
-          select(oneModule(instanceId), { instanceId, kind: 'port', id: portId });
-        },
-      }
-    : null;
+  const workbench: WorkbenchInside = {
+    rack,
+    deskName,
+    bare: alone && !visit && !devices.length,
+    wiring,
+    carryOut,
+    canChange,
+    shown,
+    refuse,
+    reshape: showing.reshape,
+    widenCase(hp) {
+      openSheet(CASE_MODE);
+      showing.wantCaseHp(hp);
+    },
+    wantedCaseHp: showing.wantedCaseHp,
+    rackForDesk: ownDesk.rackForDesk,
+    refusesRebuild() {
+      if (!canChange) refuse();
+      else if (refuseLocked) refuseLocked();
+      else return false;
+      return true;
+    },
+    show(next) {
+      hand.putBack();
+      showing.show(next);
+    },
+    undo: () => fromHand(editing.undo),
+    redo: () => fromHand(editing.redo),
+    deletedRacks: store.deletedRacks,
+    broughtBack: store.broughtBack,
+    deletedElsewhere: store.deletedElsewhere,
+    deleteDesk: store.deleteDesk,
+    deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
+    reload: load,
+    patchName: shown?.name ?? pluggedIn ?? deskName ?? rackName,
+    desk: store.desk?.revision ? ownDesk.desk : null,
+    putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
+    moduleFile,
+    openModuleFile(file) {
+      setModuleFile(file);
+      openSheet('library:import');
+    },
+    changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
+    changeCables: (rack, ops, title) =>
+      editing.changeDesk(operations =>
+        rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
+      ),
+    openDocument(next) {
+      leaveRack();
+      return editing.open(next);
+    },
+    openDesk(next) {
+      leaveRack();
+      return editing.openDesk(next);
+    },
+    hand: carried,
+    turning,
+    takeCable,
+    pullPlug: hand.pullPlug,
+    takeModules: hand.takeModules,
+    takeNewModule: (definition, variant) => {
+      select(NOTHING);
+      hand.takeNew(definition, variant);
+    },
+    aim: hand.aim,
+    plugIn: (jack, again = false) => void (desk.plugRack(jack) || hand.plugIn(jack, again)),
+    putDown: () => void hand.putDown(),
+    putBack() {
+      desk.putBack();
+      hand.putBack();
+    },
+    takeCopy: like => hand.takeCable(like),
+    copyModules: hand.takeCopies,
+    turnHand: hand.turn,
+    nudge,
+    nextFit,
+    aimAt,
+    placeExactly(ids, leader) {
+      hand.takeModules(ids, leader);
+      openSheet('place');
+    },
+    selection,
+    part,
+    select,
+    pointed: reports.pointed,
+    onPointed: reports.onPointed,
+    showCables: showing.showCables,
+    light: showing.light,
+    cablesShown,
+    setCablesShown: display.setCablesShown,
+    tags: { ...tagging, project: tagged ?? NOTHING_PATCHED },
+    tagFilter,
+    view,
+    setView: display.setView,
+    camera(request) {
+      // Asking to see other modules leaves the one in focus.
+      if (request.to === 'modules' && request.instanceIds.some(id => id !== focusedId)) setFocused(null);
+      camera(request);
+    },
+    focusedId,
+    focus,
+    sheet,
+    frontSheet,
+    openSheet,
+    notify,
+    animations,
+    scene3D: reports.scene3D,
+    borrowStudio: studioGate.borrow,
+    menuCableId,
+    deskCableId: desk.menuCableId,
+    followed,
+    back,
+    lost,
+    showFound: next => showing.showFound(next, project),
+    editMenu,
+    color(next) {
+      hand.chooseColor(next);
+    },
+    goTo(instanceId, portId, cableId) {
+      setFollowed(cableId);
+      setFocused(instanceId);
+      select(oneModule(instanceId), { instanceId, kind: 'port', id: portId });
+    },
+  };
 
   // A search says once more that it lists nothing when it goes, so what it shows only counts while it is open.
   const found = sheet === 'modules' ? (showing.found ?? NOTHING_FOUND) : null;
@@ -332,10 +351,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const { faceplateOpacity, showRulers, studioEnvironment } = display;
   const presentation = useMemo(() => ({ faceplateOpacity, cables: cablesShown }), [faceplateOpacity, cablesShown]);
 
+  /** Null while there is nothing to draw. */
   const scene =
-    workbench && (rack || desk.scene)
+    project || desk.scene
       ? sceneState({
-          rack,
+          rack: rackId,
           project,
           shown,
           casing,

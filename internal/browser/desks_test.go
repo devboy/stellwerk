@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"maps"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/devboy/stellwerk/data"
@@ -198,6 +200,59 @@ func TestADeskGoesToSomebodyWithItsRacksAndTheirsAreRecognised(t *testing.T) {
 	}
 	if _, err := do[contract.File](t, core, b, "saveDeskFile", contract.DeskQuery{Desk: "gone"}, nil); kindOf(err) != contract.Invalid {
 		t.Errorf("a desk that is not there: %v", err)
+	}
+}
+
+// A deleted rack keeps its place on the desk. Neither it nor what is plugged into it goes to anybody else.
+func TestADeletedRackStaysOnItsDeskAndLeavesByNoWay(t *testing.T) {
+	core, k := withGear(t), newKept()
+	made, second := laidOut(t, core, k)
+	// The last rack of all cannot be deleted, so there is one beside the desk.
+	must[contract.PlanningState](t, core, k, "addVersion", contract.VersionCopy{Name: "Third", FromID: planning.RackID, Revision: list(t, core, k).Revision}, nil)
+	jack := func(thing, module, port string) desk.DeskEnd {
+		return desk.DeskEnd{Thing: thing, Instance: module, Port: port}
+	}
+	in := func(rack string) string { return load(t, core, k, rack).Project.Instances[0].ID }
+	plug := func(id string, from desk.DeskEnd) desk.DeskOp {
+		return desk.DeskOp{Connect: &desk.ConnectCable{Cable: desk.DeskCable{ID: id, From: from, To: desk.DeskEnd{Thing: desk.Speakers, Port: "left"}}}}
+	}
+	made = must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "two", Desk: "d", Base: made.Revision, Ops: []desk.DeskOp{
+		plug("of-left", jack("left", in(""), "out")), plug("of-right", jack("right", in(second), "out")), plug("of-gear", jack("ot", "", "main-l")),
+	}}, nil)
+
+	for _, gone := range []struct {
+		racks         []string
+		things        int
+		cables        int
+		link, archive string
+	}{
+		{[]string{second}, 2, 2, "", `"format":3`},
+		{[]string{planning.RackID, second}, 1, 1, "6.", `"format":8`},
+	} {
+		listed := list(t, core, k)
+		for i, version := range listed.Workspace.Versions {
+			if slices.Contains(gone.racks, version.ID) {
+				listed.Workspace.Versions[i].DeletedAt = "2026-12-28T10:00:00Z"
+			}
+		}
+		must[contract.PlanningState](t, core, k, "savePlanning", contract.PlanningSave{Revision: listed.Revision, Workspace: listed.Workspace}, nil)
+
+		file := must[contract.File](t, core, k, "saveDeskFile", contract.DeskQuery{Desk: "d"}, nil).Content
+		found := read(t, core, newKept(), file)
+		if len(found.Desk.Things) != gone.things || len(found.Desk.Cables) != gone.cables || len(found.Members) != 2-len(gone.racks) {
+			t.Errorf("without %v the file has %+v with %+v", gone.racks, found.Desk, found.Members)
+		}
+		if !bytes.Contains(manifestOf(t, file), []byte(gone.archive)) {
+			t.Errorf("without %v the file is not of %s", gone.racks, gone.archive)
+		}
+		code := must[contract.Link](t, core, k, "makeLink", contract.LinkOrder{Desk: "d"}, nil).Code
+		table := must[contract.LinkedRack](t, core, newKept(), "readLink", contract.LinkCode{Code: code}, nil).Table
+		if !strings.HasPrefix(code, gone.link) || len(table.Desk.Things) != gone.things || len(table.Desk.Cables) != gone.cables || len(table.Racks) != 2-len(gone.racks) {
+			t.Errorf("without %v the link %.4s has %+v", gone.racks, code, table)
+		}
+		if kept := desksOf(t, core, k); !jsonEqual(t, kept[0], made.Desk) {
+			t.Errorf("the desk itself has changed: %+v", kept[0])
+		}
 	}
 }
 

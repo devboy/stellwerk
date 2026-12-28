@@ -2,9 +2,10 @@ import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
 import { rackNameOf } from '../client/rackNames';
 import type { CarryOptions } from '../client/edits/createEdits';
+import type { TagEdit } from '../model/desk/cableTags';
 import { whyNotNow } from '../model/edits/allowed';
 import type { Edit, Outcome } from '../model/edits/list';
-import { RACK_ID } from '../planning/model/workspace';
+import { keyOf, rackOfDocument, type InView } from '../client/inView/inView';
 import type { useProject } from '../client/useProject';
 import type { Locked, RackInView, Workbench } from './api';
 import { letsHistoryStep, type Shown } from '../model/marks';
@@ -34,12 +35,12 @@ export function useEditing(
   store: ReturnType<typeof useProject>,
   { shown, stopShowing, locked, notify, dismiss }: Options,
 ) {
-  const { busy, needsReload, hasRecovery, load, document } = store;
+  const { busy, needsReload, hasRecovery, load, inView } = store;
   // The queue takes its next job when these change, so they change only with what they do.
   const queue = useQueue(
     useMemo(
       () => ({
-        document,
+        inView,
         commit: store.commit,
         changeDesk: store.changeDesk,
         changeBoth: store.changeBoth,
@@ -49,9 +50,10 @@ export function useEditing(
         undo: store.undo,
         redo: store.redo,
         open: store.open,
+        openDesk: store.takeDesk,
       }),
       [
-        document,
+        inView,
         store.commit,
         store.changeDesk,
         store.changeBoth,
@@ -61,6 +63,7 @@ export function useEditing(
         store.undo,
         store.redo,
         store.open,
+        store.takeDesk,
       ],
     ),
     busy,
@@ -94,18 +97,19 @@ export function useEditing(
   };
   const allows = (rack: string, before: Project | undefined, after: Project | undefined) =>
     locked?.rack !== rack || !before || !after || before === after || locked.allows(before, after);
-  const here = document?.rack ?? RACK_ID;
+  const here = keyOf(inView);
 
   type Operations = Pick<
     typeof store,
-    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
-  >;
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo' | 'open'
+  > & { inView: InView; openDesk: typeof store.takeDesk };
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>, madeIn = here) => {
     return queue(operations => {
-      if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
+      if (keyOf(operations.inView) === madeIn) return edit(operations);
+      const { rack } = operations.inView;
       notify({
-        text: `That change was not made, because ${rackNameOf(operations.document?.rack ?? RACK_ID)} is open now`,
+        text: `That change was not made, because ${rack === null ? 'another desk' : rackNameOf(rack)} is open now`,
         tone: 'problem',
       });
       return Promise.resolve(false);
@@ -183,6 +187,20 @@ export function useEditing(
     }).then(() => outcome);
   };
 
+  /** Takes something else into view once the edits before it have had their turn; `name` says what. */
+  const openInTurn = (name: string, take: (operations: Operations) => Promise<boolean>) => {
+    const request = (opens.current = { name });
+    setOpening(name);
+    return queue(async operations => {
+      // Only the last one asked for is opened.
+      if (opens.current !== request) return false;
+      loading.current = name;
+      const opened = await take(operations).finally(() => (loading.current = null));
+      if (opens.current === request) setOpening((opens.current = null));
+      return opened;
+    });
+  };
+
   return {
     canChange,
     carryOut,
@@ -190,24 +208,13 @@ export function useEditing(
     changeRack,
     changeDesk,
     /** A change of tags reaches the cables of the rack and those of its desk alike. */
-    changeTags: (edit: (tagged: Project) => Project, title?: string) =>
-      changeDesk(operations => operations.changeTags(edit, title)),
+    changeTags: (edit: TagEdit, title?: string) => changeDesk(operations => operations.changeTags(edit, title)),
     refuse,
     /** Set while the modules of the rack at hand have to stay where they are; it says why. */
     refuseLocked: locked?.rack === here ? refuseLocked : null,
     undo: () => step('undo'),
     redo: () => step('redo'),
-    open(next: RackInView['document']): Promise<boolean> {
-      const request = (opens.current = { name: rackNameOf(next?.rack ?? RACK_ID) });
-      setOpening(request.name);
-      return queue(async ({ open }) => {
-        // Only the last one asked for is opened.
-        if (opens.current !== request) return false;
-        loading.current = request.name;
-        const opened = await open(next).finally(() => (loading.current = null));
-        if (opens.current === request) setOpening((opens.current = null));
-        return opened;
-      });
-    },
+    open: (next: RackInView['document']) => openInTurn(rackNameOf(rackOfDocument(next)), ({ open }) => open(next)),
+    openDesk: (desk: string) => openInTurn('another desk', ({ openDesk }) => openDesk(desk)),
   };
 }

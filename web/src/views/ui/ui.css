@@ -6,6 +6,8 @@ textarea.quiet-input { display: block; field-sizing: content; min-height: 74px; 
 .thumbnail rect { fill: var(--dusk-3); }
 .thumbnail[data-turned] { transform: rotate(180deg); }
 .thumbnail[data-missing] rect { fill: #5b5f62; }
+.device-faces { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.device-faces > span { flex: none; width: calc(var(--width) * 0.15px); }
 
 /* Long forms: matters one under the other, parted by a hairline, each with its name at the side. */
 .form-page { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 960px; margin-inline: auto; }

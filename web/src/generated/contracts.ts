@@ -776,7 +776,7 @@ export type LinkedTable = {
   racks: Record<string, Project>;
 };
 export type LinkedRack = {
-  project: Project;
+  project?: Project;
   standIns: string[];
   table?: LinkedTable;
 };

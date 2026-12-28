@@ -5,9 +5,9 @@ import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { pageRacks } from '../client/store/pageRacks.ts';
 import { useKept } from '../client/store/useKept.ts';
-import { partsOf, present, lieLoose, standingOf } from '../model/desk/layout.ts';
+import { partsOf, lieLoose, standingOf } from '../model/desk/layout.ts';
 import { useFootprints } from './useFootprints.ts';
-import { useOwnRacks } from './useOwnRacks.ts';
+import type { OwnRack } from './useOwnRacks.ts';
 
 const NO_RACKS: ReadonlyMap<string, Project> = new Map();
 const NO_THINGS: readonly Thing[] = [];
@@ -30,7 +30,8 @@ const heldOn = (things: readonly Thing[]): ReadonlyMap<string, Project> =>
 
 /** What stands on the desk of the rack at hand, with all that is needed to draw and measure it. */
 export function useDeskState(
-  desk: Desk | null,
+  /** As it is seen. */ desk: Desk | null,
+  /** All racks of one's own, as far as the desk has to know them. */ own: readonly OwnRack[],
   /** The other racks on the desk, as they are now. */
   standingRacks: ReadonlyMap<string, Project>,
   /** The id of the rack in view, or null. */ rack: string | null,
@@ -43,8 +44,7 @@ export function useDeskState(
   const things = desk?.things ?? NO_THINGS;
   const catalog = useGear(wantsGear || things.some(thing => thing.gear));
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
-  const { racks: own, deleted } = useOwnRacks(choosing || things.some(thing => thing.rack && thing.rack !== rack)),
-    offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
+  const offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
   const read = useOfferedRacks(offered.map(({ id }) => id));
   const racks = useMemo(
     () =>
@@ -66,18 +66,16 @@ export function useDeskState(
   const standing = useMemo(
     () =>
       lieLoose(
-        standingOf(present(onDesk, rack, deleted), gear, footprints, id =>
+        standingOf(onDesk, gear, footprints, id =>
           // A rack is called what the list calls it, which also tells two variations apart.
           id === rack ? rackName : (own.find(other => other.id === id)?.name ?? ''),
         ),
       ),
-    [onDesk, deleted, gear, footprints, racks, own, rack, rackName],
+    [onDesk, gear, footprints, racks, own, rack, rackName],
   );
   const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
   /** A device the shipped gear does not know stays away, so only the gear as a whole is waited for. */
-  const coming = present(onDesk, rack, deleted).some(thing =>
-    thing.gear ? !catalog.length : !footprints.has(thing.rack!),
-  );
+  const coming = onDesk.some(thing => (thing.gear ? !catalog.length : !footprints.has(thing.rack!)));
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id)?.size;

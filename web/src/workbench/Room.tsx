@@ -46,8 +46,7 @@ function giveKeyboardBack(event: MouseEvent) {
 export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const { busy, needsReload, hasRecovery, saveState } = store;
   const view = useWorkbench(store),
-    workbench = view.workbench!,
-    scene = view.scene!;
+    { workbench, scene } = view;
   // While a module in focus lies over an open sheet, the studio looks as if none was open.
   const { frontSheet: sheet, openSheet, notify, hand } = workbench,
     aside = workbench.sheet !== sheet;
@@ -70,7 +69,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     pictureActions = offered(gather([...view.desk.actions, ...coreActions(workbench)], [], null));
   const { display } = view,
     { lookOnly } = display;
-  const steps = useFirstSteps(workbench, display.sounds, scene.cameraRequest);
+  const steps = useFirstSteps(workbench, display.sounds, scene?.cameraRequest);
   // One help at a time: the first steps wait for the welcome to be answered.
   const welcoming = useWelcomePending();
   const guide = steps.lesson && !welcoming && !workbench.focusedId && !workbench.shown && (
@@ -88,15 +87,15 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       .flatMap(feature => feature.actions)
       .find(action => action.id === id)
       ?.run();
-  useTestHook(workbench, scene, actions, busy);
+  useTestHook(workbench, scene?.menuCableId ?? null, actions, busy);
 
   /** The rack that is written and spoken about, as it is drawn; none without one in view. */
-  const shown = scene.rack?.project,
+  const shown = scene?.rack?.project,
     focused = focusOf(workbench),
-    { menuCableId } = scene;
+    menuCableId = scene?.menuCableId ?? null;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
-    cableMenu: menuCableId && workbench.rack && (
+    cableMenu: scene && menuCableId && workbench.rack && (
       <CableMenu
         key={[...scene.selectedCableIds].join()}
         workbench={workbench}
@@ -112,7 +111,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     plus: lookOnly || alone ? null : view.desk.plus,
     deskMenu: view.desk.menu(workbench),
   };
-  const parts = {
+  const parts = scene && {
     ...scene,
     ...slots,
     onDragInstead,
@@ -162,18 +161,20 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       data-look-only={lookOnly ? '' : undefined}
     >
       <main className="rack-surface" aria-label="Rack" aria-describedby="rack-summary">
-        <ErrorBoundary subject={workbench.view}>
-          <Rack3DLayer
-            {...parts}
-            visible={workbench.view === '3D'}
-            sharpness={view.display.sharpness}
-            performanceMeter={view.display.meter}
-            onUnavailable={unavailable}
-          >
-            {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
-            <Rack2D {...parts} asked={workbench.view === '2D'} rack={unheard(parts.rack, workbench.view === '2D')} />
-          </Rack3DLayer>
-        </ErrorBoundary>
+        {parts && (
+          <ErrorBoundary subject={workbench.view}>
+            <Rack3DLayer
+              {...parts}
+              visible={workbench.view === '3D'}
+              sharpness={view.display.sharpness}
+              performanceMeter={view.display.meter}
+              onUnavailable={unavailable}
+            >
+              {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
+              <Rack2D {...parts} asked={workbench.view === '2D'} rack={unheard(parts.rack, workbench.view === '2D')} />
+            </Rack3DLayer>
+          </ErrorBoundary>
+        )}
         <p id="rack-summary" className="k-unseen">
           {shown && rackSummary(shown, workbench.shown?.told)}
         </p>
@@ -196,15 +197,20 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             />
             <ViewBar workbench={workbench} />
             {/* The flat view has no holder of its own in the picture, from the first frame on the way there. */}
-            {!workbench.shown && (workbench.view === '2D' || !view.holderSeen) && !workbench.focusedId && !sheet && (
-              <EdgeHolder
-                covers={workbench.view === '2D' && !!scene.desk}
-                color={view.color}
-                taken={taken}
-                onTake={parts.onTakeLoose}
-                onPutBack={workbench.putBack}
-              />
-            )}
+            {parts &&
+              !workbench.bare &&
+              !workbench.shown &&
+              (workbench.view === '2D' || !view.holderSeen) &&
+              !workbench.focusedId &&
+              !sheet && (
+                <EdgeHolder
+                  covers={workbench.view === '2D' && !!parts.desk}
+                  color={view.color}
+                  taken={taken}
+                  onTake={parts.onTakeLoose}
+                  onPutBack={workbench.putBack}
+                />
+              )}
             {(sheet === null || hand.kind !== 'empty') && (
               <Hints workbench={workbench} actions={actions} shown={shown} guide={guide} desk={view.desk} />
             )}

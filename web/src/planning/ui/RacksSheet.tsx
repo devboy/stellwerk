@@ -6,6 +6,7 @@ import { isLocked, versions } from '../model/workspace';
 import { AS_LOCKED } from '../store/planningClient';
 import type { RackSizes } from '../store/useRackSizes';
 import type { Planner } from '../usePlanner';
+import type { DeskRow } from './useDeskRows';
 import { NameForm, Rows, RowWithTools, when } from './parts';
 
 type Props = {
@@ -18,6 +19,10 @@ type Props = {
   showDeleted: boolean;
   onShowDeleted(show: boolean): void;
   onHere(id: string): void;
+  /** The desks without a rack, listed like the racks. */
+  desks: readonly DeskRow[];
+  onOpenDesk(id: string): void;
+  onDeleteDesk(id: string): void;
   onOpen(id: string): void;
   onRename(id: string): void;
   onRenamed(): void;
@@ -42,6 +47,9 @@ export function RacksSheet({
   onRenamed,
   onDuplicate,
   onDelete,
+  desks,
+  onOpenDesk,
+  onDeleteDesk,
   onNew,
   onCompareOutside,
   onClose,
@@ -49,8 +57,11 @@ export function RacksSheet({
   const { open, families, workspace } = planner,
     deleted = deletedGroups(workspace);
   const looking = (name: string) => `Looking at ${name}.`,
+    { deskName } = planner.workbench,
     atRest = !open
-      ? 'No rack is open.'
+      ? deskName === null
+        ? 'No rack is open.'
+        : `${deskName} is open.`
       : open.deletedAt
         ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
         : `${open.name} is open.`;
@@ -134,10 +145,34 @@ export function RacksSheet({
           </p>
         )}
         <Rows label="Racks">
-          {families.flatMap(({ rack, variations }) => [
-            row(rack, false),
-            ...variations.map(variation => row(variation, true)),
-          ])}
+          {[
+            ...families.flatMap(({ rack, variations }) => [
+              row(rack, false),
+              ...variations.map(variation => row(variation, true)),
+            ]),
+            ...desks.map(({ id, name, detail, openNow }) => (
+              <RowWithTools
+                key={id}
+                inset={false}
+                onHere={() => onHere(id)}
+                below={false}
+                tools={
+                  <IconButton icon="remove" label="Delete" keys={['⌫']} side="left" onClick={() => onDeleteDesk(id)} />
+                }
+              >
+                <ListRow
+                  onPoint={pointed => {
+                    if (pointed) onHere(id);
+                  }}
+                  title={name}
+                  detail={detail}
+                  icon="desk"
+                  on={openNow}
+                  onClick={() => onOpenDesk(id)}
+                />
+              </RowWithTools>
+            )),
+          ]}
         </Rows>
         <div className="planning-actions">
           <Button look="main" icon="plus" onClick={onNew}>

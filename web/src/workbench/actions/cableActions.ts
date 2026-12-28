@@ -36,7 +36,7 @@ export function cableActions(
       words: 'new patch connect wire',
       group: 'Cables',
       keys: ['c'],
-      when: () => empty,
+      when: () => empty && !w.bare,
       run: startCable,
       hint: { label: jack ? 'Cable from here' : 'Take a cable', rank: cables.length || (primary && !jack) ? 4 : 0 },
     },

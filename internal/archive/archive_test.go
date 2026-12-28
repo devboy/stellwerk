@@ -184,23 +184,26 @@ func TestADeskWithEveryNewerThingSaysTheNewestNumberEverywhere(t *testing.T) {
 	}
 }
 
-func TestADeskWithoutARackIsKeptWithEverythingButNotReadFromItsOwnFile(t *testing.T) {
+func TestADeskWithoutARackGoesIntoAFileOfItsOwnAndIntoOneWithEverything(t *testing.T) {
 	alone := desk.Desk{Format: 1, ID: "boxes", Things: []desk.Thing{{ID: "ot", Gear: "maker/box"}}, Cables: []desk.DeskCable{}}
-	empty := desk.Desk{Format: desk.Format, ID: "bare", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}}
-	for _, d := range []desk.Desk{alone, empty} {
-		data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: d}}, time.Time{})
-		if err != nil {
-			t.Fatal(err)
-		}
-		if _, err := Read(data); !errors.Is(err, ErrNewer) {
-			t.Errorf("%s: %v", d.ID, err)
-		}
-	}
-	data, _, err := Write(Archive{Kind: KindEverything, Everything: planning.Everything{Desks: []desk.Desk{alone, empty}}}, time.Time{})
+	data, ending, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: alone}}, time.Time{})
 	if err != nil {
 		t.Fatal(err)
 	}
 	read, err := Read(data)
+	// The number is that of desks with a name, which a version from before calls newer rather than broken.
+	if err != nil || ending != ".stellwerk" || formatIn(t, data) != 8 || !reflect.DeepEqual(read.Table.Desk, alone) {
+		t.Errorf("%s: %+v, %v", ending, read.Table, err)
+	}
+	empty := desk.Desk{Format: desk.Format, ID: "bare", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}}
+	if _, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: empty}}, time.Time{}); !errors.Is(err, desk.ErrEmpty) {
+		t.Errorf("an empty desk: %v", err)
+	}
+	data, _, err = Write(Archive{Kind: KindEverything, Everything: planning.Everything{Desks: []desk.Desk{alone, empty}}}, time.Time{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read, err = Read(data)
 	if err != nil || !reflect.DeepEqual(read.Desks, []desk.Desk{alone, empty}) {
 		t.Errorf("%+v, %v", read.Desks, err)
 	}

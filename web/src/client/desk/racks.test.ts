@@ -8,6 +8,7 @@ import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
 import { tagsOfDesk } from '../../model/desk/cableTags.ts';
 import { namesOnCable, tagCables } from '../../model/tags.ts';
+import { createEdits } from '../edits/createEdits.ts';
 import { openLastRack } from '../inView/lastRack.ts';
 import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
 
@@ -40,17 +41,23 @@ function deskShelf(): DeskKeeping {
           for (const cable of next.cables)
             cable.tags = [...(cable.tags ?? []).filter(tag => tag !== id), ...(on.includes(cable.id) ? [id] : [])];
         };
-        for (const { put, takeAway, connect, tag, dropTag } of ops) {
+        for (const { put, takeAway, connect, style, tag, dropTag } of ops) {
           if (put) {
             next.things.push(put.thing);
             back.unshift({ takeAway: { thing: put.thing.id } });
           } else if (takeAway) {
             const thing = next.things.find(item => item.id === takeAway.thing)!;
             next.things = next.things.filter(item => item !== thing);
-            back.unshift({ put: { thing } });
+            const plugged = next.cables.filter(({ from, to }) => [from.thing, to.thing].includes(thing.id));
+            next.cables = next.cables.filter(cable => !plugged.includes(cable));
+            back.unshift({ put: { thing } }, ...plugged.map(cable => ({ connect: { cable } })));
           } else if (connect) {
             next.cables.push(connect.cable);
             back.unshift({ disconnect: { cable: connect.cable.id } });
+          } else if (style) {
+            const cable = next.cables.find(item => item.id === style.cable)!;
+            back.unshift({ style: { cable: cable.id, color: cable.color } });
+            cable.color = style.color;
           } else if (tag) {
             const { connectionIds, ...said } = tag.tag,
               was = tagsOfDesk(next).find(({ id }) => id === said.id);
@@ -734,4 +741,394 @@ test('a step that fails for a passing reason is still the next one afterwards', 
     assert.equal(await racks.undo(), true, kind);
     assert.equal(name('rack'), 'a1', kind);
   }
+});
+
+const box = (id: string): DeskOp[] => [{ put: { thing: { id, gear: 'maker/box', place: { x: 500, z: 0 } } } }];
+const putRack = (id: string): DeskOp[] => [{ put: { thing: { id, rack: id, place: { x: -500, z: 0 } } } }];
+const kept = async (desks: DeskKeeping) =>
+  (await desks.store.desksNow()).desks.map(({ desk }) => desk.things.map(thing => thing.rack ?? thing.id));
+/** A window with what a browser keeps for all of its windows. */
+function shared() {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    histories = new Map<string | undefined, KeptHistory>();
+  return { desks, window: () => open(desks, stored, histories) };
+}
+const seen = ({ racks }: ReturnType<typeof open>) => [racks.inView().rack, racks.inView().desk, standing(racks)];
+
+test('a desk nobody has stored is edited, survives a reload and is never listed', async () => {
+  const { desks, window } = shared();
+  const first = window(),
+    { racks } = first;
+  assert.equal(await racks.takeDesk('mine'), true);
+  assert.deepEqual(seen(first), [null, 'mine', []]);
+  assert.deepEqual([racks.state().snapshot, racks.state().busy, racks.deskSought()], [null, false, true]);
+  assert.equal(await racks.commit(first.rename('a1')), false, 'there is no rack to change');
+
+  const busy: boolean[] = [];
+  const unheard = racks.subscribe(() => busy.push(racks.state().busy));
+  assert.equal(await racks.changeDesk(box('one'), 'Added a box'), true);
+  unheard();
+  assert.ok(busy.includes(true), 'the next edit waits for the desk to be saved');
+  assert.equal(racks.state().busy, false);
+  assert.equal(racks.state().lastChange?.title, 'Added a box');
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([seen(first), await kept(desks)], [[null, 'mine', []], []]);
+  await racks.reload();
+  assert.deepEqual(seen(first), [null, 'mine', []], 'not left for being unstored');
+  await racks.follow();
+  assert.deepEqual(seen(first), [null, 'mine', []]);
+  assert.equal(await racks.redo(), true);
+  assert.deepEqual(standing(racks), ['one']);
+  assert.equal(await racks.undo(), true);
+
+  const again = window();
+  await again.racks.takeDesk('mine');
+  assert.equal(await again.racks.redo(), true);
+  assert.deepEqual(standing(again.racks), ['one']);
+  await again.racks.undo();
+  await again.take('rack');
+  await settled();
+  assert.deepEqual([seen(again), await kept(desks)], [['rack', null, null], []]);
+});
+
+test('on a desk by itself nothing is made again after something new, whatever the desk still holds', async () => {
+  const { desks, window } = shared();
+  const { racks } = window();
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await racks.undo();
+  // As the journal is after something new: it has nothing left to make again.
+  await desks.journal('mine').keep({ undo: [], redo: [], recorded: true });
+  assert.equal(await racks.redo(), false);
+  assert.deepEqual(standing(racks), []);
+});
+
+test('opening a desk takes a rack of it to hand, one that is there', async () => {
+  const { desks, window } = shared();
+  const before = window();
+  await before.take('rack');
+  await before.racks.changeDesk([...putRack('b'), ...box('one')], 'Put b and a box there');
+
+  const first = window();
+  assert.equal(await first.racks.takeDesk('on-rack'), true);
+  assert.deepEqual(seen(first), ['rack', 'on-rack', ['rack', 'b', 'one']]);
+  assert.equal(first.shown(), 'rack 0');
+
+  await desks.setDeleted(['rack'], true);
+  const second = window();
+  await second.racks.takeDesk('on-rack');
+  assert.deepEqual([second.racks.inView().rack, second.shown()], ['b', 'b 0']);
+  await desks.setDeleted(['b'], true);
+  const third = window();
+  await third.racks.takeDesk('on-rack');
+  assert.deepEqual(seen(third), [null, 'on-rack', ['rack', 'b', 'one']]);
+});
+
+test('with its last rack deleted the desk stays, and Undo brings the rack back into view', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await desks.setDeleted(['rack'], true);
+  racks.deleted(['rack']);
+  await settled();
+  assert.deepEqual([seen(here), racks.state().snapshot], [[null, 'on-rack', ['rack', 'one']], null]);
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([seen(here), here.shown()], [['rack', 'on-rack', ['rack', 'one']], 'rack 0']);
+  assert.equal(await racks.redo(), true);
+  assert.deepEqual(seen(here), [null, 'on-rack', ['rack', 'one']]);
+  assert.equal(await racks.undo(), true);
+  assert.equal(racks.inView().rack, 'rack');
+});
+
+/** Deletes racks as the list of racks does it. */
+async function remove(desks: DeskKeeping, { racks }: ReturnType<typeof open>, ...ids: string[]) {
+  await desks.setDeleted(ids, true);
+  await racks.deleted(ids);
+}
+
+const wired = (id: string): DeskOp[] => [
+  ...box(id),
+  {
+    connect: {
+      cable: { id: `to-${id}`, from: { thing: 'rack', instance: 'm', port: 'out' }, to: { thing: id, port: 'in' } },
+    },
+  },
+];
+
+for (const inView of [true, false])
+  for (const reloads of [false, true])
+    test(`a deleted rack is back on its desk with its cable, ${inView ? 'in view' : 'with another desk in view'}${reloads ? ', also after reloads' : ''}`, async () => {
+      for (const edits of [false, true])
+        for (const back of ['undo here', 'brought back there'] as const) {
+          const { desks, window } = shared();
+          let here = window(),
+            there = window();
+          await here.take('rack');
+          await here.racks.changeDesk(wired('one'), 'Added a box');
+          await there.take('rack');
+          await settled();
+          if (!inView) for (const each of [here, there]) await each.take('b');
+          await settled();
+          const show = async (each: typeof here) => {
+            if (inView) await each.racks.takeDesk('on-rack');
+            else await each.take('b');
+            await settled();
+          };
+
+          await remove(desks, here, 'rack');
+          await there.racks.follow();
+          assert.equal(there.racks.deletedElsewhere(), inView ? 'rack' : null);
+          if (inView) for (const { racks } of [here, there]) assert.equal(racks.inView().rack, null);
+          assert.deepEqual(
+            [here, there].map(({ racks }) => racks.inView().desk),
+            inView ? ['on-rack', 'on-rack'] : [null, null],
+          );
+          if (reloads) {
+            there = window();
+            await show(there);
+          }
+          if (edits) {
+            await there.racks.takeDesk('on-rack');
+            assert.equal(
+              await there.racks.changeDesk(box('two'), 'Added another box'),
+              true,
+              there.racks.state().error,
+            );
+            await here.racks.follow();
+          }
+          if (reloads && !edits) {
+            here = window();
+            await show(here);
+          }
+
+          if (back === 'undo here') {
+            assert.equal(await here.racks.undo(), true, here.racks.state().error);
+            await there.racks.follow();
+          } else {
+            await desks.setDeleted(['rack'], false);
+            await there.racks.broughtBack();
+            await here.racks.follow();
+          }
+          await settled();
+          const desk = (await desks.store.desksNow()).desks.find(({ desk }) => desk.id === 'on-rack')!.desk;
+          assert.deepEqual([...(await desks.deletedRacks())], []);
+          assert.deepEqual(
+            [desk.things.map(({ id }) => id), desk.cables.map(({ id }) => id)],
+            [['rack', 'one', ...(edits ? ['two'] : [])], ['to-one']],
+          );
+          if (inView) for (const each of [here, there]) assert.deepEqual(seen(each).slice(0, 2), ['rack', 'on-rack']);
+          assert.equal(there.racks.deletedElsewhere(), null);
+        }
+    });
+
+test('a deletion that was taken back in another way is not the next Undo any more', async () => {
+  const { desks, window } = shared();
+  const here = window();
+  await here.take('rack');
+  await here.racks.changeDesk(box('one'), 'Added a box');
+  await here.racks.commit(here.rename('a1'));
+  await remove(desks, here, 'rack');
+  await desks.setDeleted(['rack'], false);
+  await here.racks.broughtBack();
+  await settled();
+  assert.equal(await here.racks.undo(), true);
+  assert.equal(here.name('rack'), 'rack 0');
+});
+
+test('a rack that goes again gives way to one that is there, not to another deleted one', async () => {
+  const { desks, window } = shared();
+  const here = window();
+  await here.take('rack');
+  await here.racks.changeDesk([...putRack('b'), ...putRack('c')], 'Put b and c on the desk');
+  await desks.setDeleted(['b'], true);
+  await remove(desks, here, 'rack');
+  await here.racks.undo();
+  await here.take('rack');
+  await settled();
+  assert.equal(await here.racks.redo(), true, here.racks.state().error);
+  assert.equal(here.racks.inView().rack, 'c');
+});
+
+test('a tag that is changed while a rack is deleted stays on its cable', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(
+    [
+      ...wired('one'),
+      { connect: { cable: { id: 'own', from: { thing: 'one', port: 'a' }, to: { thing: 'one', port: 'b' } } } },
+    ],
+    'Added a box',
+  );
+  await racks.changeTags(now => tagCables(now, ['to-one', 'own'], ['Gate']));
+  await remove(desks, here, 'rack');
+  const { id } = racks.desk()!.desk.tags![0]!;
+  await racks.changeDesk([{ dropTag: { tag: id } }], 'Deleted the tag Gate');
+  assert.deepEqual(
+    tagsOfDesk(racks.desk()!.desk).map(tag => tag.connectionIds),
+    [['to-one']],
+  );
+});
+
+test('a deletion that cannot be undone in the list stays the next step', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await remove(desks, here, 'rack');
+  const real = desks.setDeleted;
+  desks.setDeleted = async () => {
+    throw new Error('full');
+  };
+  assert.equal(await racks.undo(), false);
+  assert.equal(racks.state().error, 'full');
+  desks.setDeleted = real;
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([...(await desks.deletedRacks())], []);
+});
+
+test('a desk that goes with its racks comes back with them, or stays if the list cannot be saved', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('b');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await here.take('rack');
+  await settled();
+  const real = desks.setDeleted;
+  desks.setDeleted = async () => {
+    throw new Error('full');
+  };
+  assert.equal(await racks.deleteDesk('on-b', ['b']), false);
+  assert.equal(racks.state().error, 'full');
+  assert.deepEqual(
+    (await kept(desks)).map(things => things.sort()),
+    [['b', 'one']],
+  );
+  desks.setDeleted = real;
+  assert.equal(await racks.deleteDesk('on-b', ['b']), true);
+  assert.deepEqual([await kept(desks), [...(await desks.deletedRacks())]], [[], ['b']]);
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual(
+    [(await kept(desks)).map(things => things.sort()), [...(await desks.deletedRacks())]],
+    [[['b', 'one']], []],
+  );
+});
+
+test('a deletion kept by an older tab is still taken back, and what is kept here stays a list to it', async () => {
+  const { desks, window } = shared();
+  await desks.setDeleted(['b'], true);
+  await desks.deletions.keep({ undo: ['b'] });
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([...(await desks.deletedRacks())], []);
+  await racks.changeDesk(box('one'), 'Added a box');
+  await remove(desks, here, 'rack');
+  const kept = (await desks.deletions.read())!;
+  assert.deepEqual(kept.undo, ['rack']);
+});
+
+test('a desk deleted from the list, in view or not, is brought back by the next Undo', async () => {
+  const { window } = shared();
+  const here = window(),
+    { racks } = here;
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await here.take('rack');
+  await settled();
+  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.equal(await racks.undo(), true);
+  await racks.takeDesk('mine');
+  assert.deepEqual(standing(racks), ['one']);
+  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.deepEqual(standing(racks), []);
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual(standing(racks), ['one']);
+});
+
+test('a rack deleted in another window leaves its desk here, and comes back when that is undone there', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    there = window();
+  await here.take('rack');
+  await here.racks.changeDesk(box('one'), 'Added a box');
+  await there.take('b');
+  await desks.setDeleted(['rack'], true);
+  there.racks.deleted(['rack']);
+  await here.racks.follow();
+  assert.deepEqual(seen(here), [null, 'on-rack', ['rack', 'one']]);
+  await there.racks.undo();
+  await here.racks.follow();
+  assert.deepEqual([seen(here), here.shown()], [['rack', 'on-rack', ['rack', 'one']], 'rack 0']);
+});
+
+test('a rack put on a desk by itself comes into view, and leaves the desk behind when that is undone', async () => {
+  const { window } = shared();
+  const here = window(),
+    there = window(),
+    { racks } = here;
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await there.racks.takeDesk('mine');
+  assert.equal(await racks.changeDesk(putRack('b'), 'Put b on the desk'), true);
+  assert.deepEqual([seen(here), here.shown()], [['b', 'mine', ['one', 'b']], 'b 0']);
+  await there.racks.follow();
+  assert.deepEqual([seen(there), there.shown()], [['b', 'mine', ['one', 'b']], 'b 0']);
+
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual([seen(here), racks.state().snapshot], [[null, 'mine', ['one']], null]);
+  assert.equal(await racks.redo(), true);
+  assert.deepEqual(seen(here), ['b', 'mine', ['one', 'b']]);
+});
+
+test('without a rack an edit is carried out on the desk, or says that there is no rack', async () => {
+  const { desks, window } = shared();
+  const { racks } = window();
+  await racks.takeDesk('mine');
+  const end = (port: string) => ({ thing: 'one', port });
+  await racks.changeDesk(
+    [...box('one'), { connect: { cable: { id: 'd', from: end('out'), to: end('in') } } }],
+    'Added a box',
+  );
+  const edits = createEdits(racks, {
+    library: { list: async () => [], load: async () => [] },
+    gear: async () => [],
+    deleted: desks.deletedRacks,
+    names: rack => rack,
+    mayChange: () => null,
+    lock: () => null,
+    footprints: async () => new Map(),
+  });
+  const cables = () => racks.desk()!.desk.cables;
+  const colored = await edits.carryOut({ name: 'color_cable', params: { cables: ['d'], color: '#ff0000' } });
+  assert.equal(colored.done, true, colored.done ? '' : colored.refused);
+  assert.equal(cables()[0]!.color, '#ff0000');
+  const read = await edits.carryOut({ name: 'read_desk', params: {} });
+  assert.deepEqual(read.done && (read.value as { racks: unknown[] }).racks, []);
+  assert.deepEqual(await edits.carryOut({ name: 'add_module', params: { module: 'maker/model' } }), {
+    done: false,
+    refused: 'There is no rack on this desk',
+    why: 'rule',
+  });
+  const tagged = await edits.carryOut({ name: 'tag_cable', params: { cables: ['d'], tags: ['Gate'] } });
+  assert.equal(tagged.done, true);
+  assert.equal(await racks.changeTags(now => tagCables(now, ['d'], ['Low'])), true);
+  assert.deepEqual(
+    tagsOfDesk(racks.desk()!.desk).map(({ label, connectionIds }) => [label, connectionIds]),
+    [
+      ['Gate', ['d']],
+      ['Low', ['d']],
+    ],
+  );
+  assert.deepEqual(
+    (await desks.store.desksNow()).desks[0]!.desk.tags?.map(({ label }) => label),
+    ['Gate', 'Low'],
+  );
 });

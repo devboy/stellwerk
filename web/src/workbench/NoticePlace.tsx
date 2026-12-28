@@ -1,5 +1,5 @@
 import { rackNameOf } from '../client/rackNames';
-import { RACK_ID } from '../planning/model/workspace';
+import { rackOfDocument } from '../client/inView/inView';
 import { useMemo } from 'react';
 import { Button, NoticeLine } from '../design';
 import type { useProject } from '../client/useProject';
@@ -25,7 +25,7 @@ function Recovery({ store }: { store: Props['store'] }) {
       download({
         name: 'stellwerk-unsaved-project.json',
         content: new Blob(
-          [JSON.stringify({ ...recoveryDraft, name: rackNameOf(recoveryFrom?.rack ?? RACK_ID) }, null, 2)],
+          [JSON.stringify({ ...recoveryDraft, name: rackNameOf(rackOfDocument(recoveryFrom ?? null)) }, null, 2)],
           { type: 'application/json' },
         ),
       });
@@ -35,7 +35,7 @@ function Recovery({ store }: { store: Props['store'] }) {
     <div className="k-notice k-solid k-ui" role="alert">
       <span>
         {error ||
-          `Saving is paused, because a change to ${rackNameOf(recoveryFrom?.rack ?? RACK_ID)} was not saved. What you are typing stays.`}
+          `Saving is paused, because a change to ${rackNameOf(rackOfDocument(recoveryFrom ?? null))} was not saved. What you are typing stays.`}
       </span>
       <Button onClick={save}>Download it</Button>
       <Button look="remove" onClick={store.discardRecoveryDraft}>

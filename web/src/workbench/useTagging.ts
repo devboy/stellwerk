@@ -1,11 +1,11 @@
-import type { Project } from '../generated/contracts';
+import type { TagEdit } from '../model/desk/cableTags';
 import type { Patched } from '../model/patched';
 import { offeredTags, type Tag } from '../model/tags';
 import { usePreference } from '../client/preferences';
 import type { Workbench } from './api';
 
 /** One change of tags; `title` names it where its effect alone wouldn't say what was done. */
-type ChangeTags = (edit: (tagged: Project) => Project, title?: string) => Promise<boolean>;
+type ChangeTags = (edit: TagEdit, title?: string) => Promise<boolean>;
 
 export type Tagging = {
   /** The rack at hand with the tags of the desk's cables among its own: whatever lists or looks up tags reads this. */

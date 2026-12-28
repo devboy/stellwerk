@@ -4,6 +4,8 @@ import { pageDesks } from '../../client/store/pageDesks.ts';
 import { ownDeskId } from '../../model/desk/ownDesk.ts';
 import type { Project, RackVersion } from '../../generated/contracts.ts';
 import { sameContent } from '../../model/preserveProjectReferences.ts';
+import { counted } from '../../model/counted.ts';
+import { staysWithout } from '../../model/desk/leftDesk.ts';
 import { download } from '../../workbench/fileActions.ts';
 import { sameBuild } from '../model/build.ts';
 import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks.ts';
@@ -12,6 +14,7 @@ import {
   detachVersion,
   freeAmong,
   isLocked,
+  libraryRack,
   markRealRack,
   markSteps,
   renameVersion,
@@ -84,13 +87,11 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
-    // A new rack takes its module library from the one in view, so without one none is made.
     newRack: async (name, inCase) => {
       let made: string | null = null;
       await attempt(async () => {
-        if (openId === null) return false;
         await settle(openId);
-        const id = await store.empty(openId, name, inCase);
+        const id = await store.empty(libraryRack(openId), name, inCase);
         if (!(await show({ id }))) return false;
         made = id;
         return true;
@@ -100,9 +101,8 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     importRack: async (name, inCase, csv, choices) => {
       let made: string | null = null;
       await attempt(async () => {
-        if (openId === null) return false;
         await settle(openId);
-        const id = await store.imported(openId, name, inCase, csv, choices);
+        const id = await store.imported(libraryRack(openId), name, inCase, csv, choices);
         if (!(await show({ id }))) return false;
         made = id;
         return true;
@@ -189,9 +189,10 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         }
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
-        const own = ownDeskId(first!, []);
+        const own = first === undefined ? crypto.randomUUID() : ownDeskId(first, []);
         await pageDesks.bringDesk(asHere(desk, null, own, member => here.get(member)!));
-        if (!(await show(others.find(({ id }) => id === first)!))) return false;
+        const shown = first === undefined ? latest.current.openDesk(own) : show(others.find(({ id }) => id === first)!);
+        if (!(await shown)) return false;
         say('The desk is yours now');
         return true;
       }),
@@ -203,15 +204,22 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       attempt(async () => {
         if (!canDelete(workspace, id))
           throw new Error('This is your only rack. Start another one before you delete it.');
-        const ids = goesWith(workspace, id).map(item => item.id);
-        if (openId !== null && ids.includes(openId) && !(await openRack(besideDeleted(workspace, id).id))) return false;
+        const ids = goesWith(workspace, id).map(item => item.id),
+          inView = openId !== null && ids.includes(openId),
+          { desk } = latest.current,
+          // The desk in view stays without a rack, so there is no other one to go to.
+          stays = inView && !!desk && staysWithout(desk, new Set(ids));
+        if (inView && !stays && !(await openRack(besideDeleted(workspace, id).id))) return false;
+        const devices = desk?.things.filter(thing => thing.gear).length ?? 0;
         await store.change(current => deleteVersions(current, ids));
-        latest.current.deletedRacks(ids);
-        say(`Deleted ${version(id).name}`, () => latest.current.undo());
+        await latest.current.deletedRacks(ids);
+        const left = stays ? `. Its desk stays, with ${counted(devices, 'device')}` : '';
+        say(`Deleted ${version(id).name}${left}`, () => latest.current.undo());
       }),
     restore: ids =>
       attempt(async () => {
         await store.change(current => restoreVersions(current, ids));
+        await latest.current.broughtBack();
         say(`${version(ids[0]!).name} is back`);
       }),
     detach: id =>

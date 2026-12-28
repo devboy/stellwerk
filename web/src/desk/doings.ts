@@ -73,6 +73,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     quiet: now.quiet,
     roams,
     shown: now.shown,
+    rackless: now.atHand === null,
     takeRackAway: now.atHand !== null && acts.canTakeAway(now.atHand) ? acts.takeRackAway : null,
     choose: acts.choose,
     thing:

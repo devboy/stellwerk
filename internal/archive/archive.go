@@ -134,7 +134,8 @@ func formatOf(a Archive) int {
 	if a.Kind != KindEverything {
 		away = nil
 	}
-	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return d.Name != "" }) {
+	// The file of a desk without a rack asks for that reader too: see desk.HasRack.
+	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return d.Name != "" || a.Table != nil && !d.HasRack() }) {
 		return formatNamed
 	}
 	if slices.ContainsFunc(desks, func(d desk.Desk) bool { return d.Holder != nil }) {
@@ -226,6 +227,9 @@ func Write(a Archive, now time.Time) ([]byte, string, error) {
 	}
 	switch a.Kind {
 	case KindDesk:
+		if len(a.Table.Desk.Things) == 0 {
+			return nil, "", desk.ErrEmpty
+		}
 		out.Names = map[string]string{}
 		passports := map[string]planning.Passport{}
 		for _, id := range slices.Sorted(maps.Keys(a.Table.Racks)) {
@@ -392,9 +396,8 @@ func Read(data []byte) (Archive, error) {
 		if len(desks) != 1 {
 			return a, errNotOurs
 		}
-		// Not broken: see HasRack. A file with everything keeps such a desk.
-		if !desks[0].HasRack() {
-			return a, ErrNewer
+		if len(desks[0].Things) == 0 {
+			return a, desk.ErrEmpty
 		}
 		a.Table = &Table{Desk: desks[0], Racks: map[string]Rack{}}
 		for _, thing := range desks[0].Things {

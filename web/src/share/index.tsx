@@ -12,7 +12,9 @@ const PhotoMode = lazySheet(photoMode),
 /** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
 export function useShare(workbench: Workbench): Feature {
   const { rack, sheet, openSheet } = workbench,
-    photographs = sheet === PHOTO && !!rack,
+    // A desk without a rack is photographed too, once something stands on it.
+    photographable = !!rack || !workbench.bare,
+    photographs = sheet === PHOTO && photographable,
     photo = useRef<PhotoModeState>(null),
     page = useRef<PageDeskState>(null);
   usePartsAtHand();
@@ -24,7 +26,7 @@ export function useShare(workbench: Workbench): Feature {
   }, []);
   return {
     actions: [
-      ...(rack
+      ...(photographable
         ? ([
             {
               id: 'share.photo',
@@ -54,15 +56,14 @@ export function useShare(workbench: Workbench): Feature {
     ],
     exclusive: photographs || sheet === PAGE,
     needs3D: photographs ? 'photo mode' : undefined,
-    layer:
-      sheet === PHOTO && rack ? (
-        <Suspense>
-          <PhotoMode workbench={workbench} rack={rack} live={photo} />
-        </Suspense>
-      ) : sheet === PAGE ? (
-        <Suspense>
-          <PageDesk workbench={workbench} live={page} />
-        </Suspense>
-      ) : null,
+    layer: photographs ? (
+      <Suspense>
+        <PhotoMode workbench={workbench} rack={rack} live={photo} />
+      </Suspense>
+    ) : sheet === PAGE ? (
+      <Suspense>
+        <PageDesk workbench={workbench} live={page} />
+      </Suspense>
+    ) : null,
   };
 }

@@ -1,9 +1,11 @@
 /**
- * The racks that are open, as one thing: the state of the one in view and of its desk, and what can be done with them.
- * Which those are is said by `inView`.
+ * The racks that are open, as one thing: the state of the one in view and of its desk, or of a desk by itself, and what
+ * can be done with them. Which those are is said by `inView`.
  */
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
-import { tagStep } from '../../model/desk/cableTags.ts';
+import { tagStep, type TagEdit } from '../../model/desk/cableTags.ts';
+import { deskInSight, sparingUnseen } from '../../model/desk/inSight.ts';
+import { messageOf } from '../session/store.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
@@ -24,8 +26,14 @@ import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskSto
 import { createHub } from './hub.ts';
 import type { KeptStacks, Way } from './journal.ts';
 
-/** The racks whose deletion the next Undo takes back, and those the next Redo deletes again. */
-export type Deletions = Partial<Record<Way, readonly string[]>>;
+/**
+ * The racks whose deletion the next Undo takes back, and those the next Redo deletes again. Beside them the desks that
+ * were deleted with them, whose last step goes with it; a rack that is deleted changes no desk. The lists stay lists: an
+ * older tab reads them too.
+ */
+export type Deletions = Partial<Record<Way, readonly string[]>> & {
+  desks?: Partial<Record<Way, readonly string[]>>;
+};
 
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = {
@@ -57,6 +65,15 @@ const WARM = 4;
 /** A session knows the first rack as no document of its own. */
 const documentOf = (rack: RackId): Document | null => (rack === RACK_ID ? null : { rack });
 
+type Held = Session | DeskDocument;
+const sessionOf = (held: Held | null): Session | null => (held && 'rack' in held ? held : null);
+/** A part of a step that only the document of a rack can make. */
+const inRack = (make: (rack: Session) => Promise<boolean>) => (held: Held) =>
+  'rack' in held ? make(held) : Promise.resolve(false);
+/** The same of a desk. */
+const onDesk = (make: (desk: DeskDocument) => Promise<boolean>) => (held: Held) =>
+  'apply' in held ? make(held) : Promise.resolve(false);
+
 export function createRacks(
   racks: Racks,
   histories: Histories,
@@ -70,7 +87,7 @@ export function createRacks(
     deskDocuments.set(id, document);
     return document;
   };
-  const hub = createHub<Session | DeskDocument>({
+  const hub = createHub<Held>({
     create: id =>
       id.startsWith(DESK)
         ? openDesk(id.slice(DESK.length))
@@ -81,21 +98,26 @@ export function createRacks(
     journal: desk => desks.journal(desk.slice(DESK.length)),
     gone: () => desks.deletedRacks(),
   });
-  const view = createInView({
+  const view = createInView<Held>({
     hub,
+    named: rack => held => sessionOf(held)?.take(documentOf(rack)),
     desksNow: async () => (await desks.store.desksNow()).desks.map(({ desk }) => desk),
     deskDocument: desk => deskDocuments.get(desk),
     stepsLeft: async desk => (await desks.histories.read(desk))?.etag === '',
+    deleted: () => desks.deletedRacks(),
     refuse: error => page.set({ error }),
   });
-  const session = () => view.document() as Session | null;
+  const session = () => sessionOf(hub.atHand());
   const deskDocument = () => {
     const { desk } = view.now();
     return desk === null ? null : (deskDocuments.get(desk) ?? null);
   };
   const gathered = async (made: Promise<boolean>) => {
     const done = await made;
-    if (done) await view.gather();
+    if (done) {
+      await view.gather();
+      await view.stay(false);
+    }
     return done;
   };
 
@@ -118,22 +140,78 @@ export function createRacks(
     await read;
     const racks = deletions[way];
     if (!racks) return gathered(hub.step(way));
-    keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: racks });
-    // The one that goes may have been taken to hand again meanwhile.
-    if (way === 'redo' && racks.includes(view.now().rack)) {
-      const next =
-        deskDocument()
-          ?.state()
-          .desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack ?? RACK_ID;
-      if (!(await take(documentOf(next)))) return false;
+    const on = deletions.desks?.[way] ?? [],
+      gone = await desks.deletedRacks().catch(cause => void page.set({ error: messageOf(cause) }));
+    if (!gone) return false;
+    // Brought back or deleted again in another way, there is nothing left of it to take.
+    if (!on.length && racks.every(rack => gone.has(rack) === (way === 'redo'))) {
+      keepDeletions({});
+      return gathered(hub.step(way));
     }
-    await desks.setDeleted(racks, way === 'redo');
+    const back = way === 'undo' ? 'redo' : 'undo',
+      inView = view.now().rack,
+      // The one that goes may have been taken to hand again meanwhile.
+      goes = way === 'redo' && inView !== null && racks.includes(inView);
+    if (goes && !on.length) {
+      const kept = deskDocument()?.state(),
+        next = kept?.desk.things.find(({ rack }) => rack && !racks.includes(rack) && !gone.has(rack))?.rack;
+      // A kept desk stays; a rack without one gives way to the first one.
+      if ((next || !kept?.revision) && !(await take(next ? documentOf(next) : null))) return false;
+    }
+    // What fails leaves the deletion the next step, with nothing of it done.
+    const list = async (deleted: boolean) => {
+      if (!racks.length) return true;
+      try {
+        await desks.setDeleted(racks, deleted);
+        return true;
+      } catch (cause) {
+        page.set({ error: messageOf(cause) });
+        return false;
+      }
+    };
+    if (!(await list(way === 'redo'))) return false;
+    const done: string[] = [];
+    for (const desk of on) {
+      if (!(await hub.stepOn(DESK + desk, way))) {
+        for (const taken of done.reverse()) await hub.stepOn(DESK + taken, back);
+        await list(way !== 'redo');
+        return false;
+      }
+      done.push(desk);
+    }
+    keepDeletions({ [back]: racks, ...(on.length && { desks: { [back]: on } }) });
     await view.gather();
+    if (goes) await view.stay(true);
     return true;
   }
 
+  let deletedElsewhere: RackId | null = null;
+  const listeners = new Set<() => void>();
+  /** Notes whether another window has deleted the rack that was in view, or the one noted is back. */
+  async function lookForDeleted(rack: RackId | null) {
+    // A list that cannot be read is said by whoever shows it.
+    const gone = await desks.deletedRacks().catch(() => null);
+    if (!gone) return;
+    const next = [rack, deletedElsewhere].find(id => id !== null && gone.has(id)) ?? null;
+    if (next === deletedElsewhere) return;
+    deletedElsewhere = next;
+    listeners.forEach(listener => listener());
+  }
+
+  /** The changes of a desk as it is seen: the cables of a deleted rack, which are not, keep their tags. */
+  async function forKept(desk: string, ops: DeskOp[]): Promise<DeskOp[]> {
+    const kept = deskDocuments.get(desk)?.state().desk,
+      { rack } = view.now();
+    if (
+      !ops.some(({ tag, dropTag }) => tag || dropTag) ||
+      !kept?.things.some(thing => thing.rack && thing.rack !== rack)
+    )
+      return ops;
+    return sparingUnseen(ops, kept, deskInSight(kept, await desks.deletedRacks(), rack));
+  }
+
   const take = (document: Document | null) =>
-    view.take(document?.rack ?? RACK_ID, held => (held as Session).take(document));
+    view.take(document?.rack ?? RACK_ID, held => sessionOf(held)?.take(document));
 
   /** The latest change of any document on the desk at hand, with the rack it was in if that is another one. */
   function latestChange(): LastChange | null {
@@ -141,8 +219,9 @@ export function createRacks(
     for (const document of hub.beside()) {
       const change = document.state().lastChange;
       if (!change || change.serial <= (latest?.serial ?? 0)) continue;
-      const isHere = document === session() || document === deskDocument();
-      latest = isHere ? change : { ...change, in: (document as Session).rack };
+      const isHere = document === session() || document === deskDocument(),
+        other = isHere ? null : sessionOf(document);
+      latest = other ? { ...change, in: other.rack } : change;
     }
     return latest;
   }
@@ -153,7 +232,7 @@ export function createRacks(
     const inView = view.now().rack,
       next = new Map(
         (deskDocument()?.state().desk.things ?? []).flatMap(({ rack }): [string, Project][] => {
-          const held = rack && rack !== inView ? (hub.document(rack) as Session | null) : null,
+          const held = rack && rack !== inView ? sessionOf(hub.document(rack)) : null,
             project = held?.state().snapshot?.project;
           return project ? [[rack!, project]] : [];
         }),
@@ -166,6 +245,7 @@ export function createRacks(
     session: SessionState | null;
     page: PageState;
     opening: boolean;
+    saving: boolean;
     serial?: number;
     state: SessionState;
   } | null = null;
@@ -173,10 +253,13 @@ export function createRacks(
     const own = session()?.state() ?? null,
       opening = hub.opening(),
       common = page.state(),
+      // A desk by itself has no session that would say it is being saved.
+      saving = !own && !!deskDocument()?.state().busy,
       lastChange = latestChange();
     if (
       shown?.session !== own ||
       shown.opening !== opening ||
+      shown.saving !== saving ||
       shown.page !== common ||
       shown.serial !== lastChange?.serial
     ) {
@@ -184,84 +267,135 @@ export function createRacks(
       shown = {
         session: own,
         opening,
+        saving,
         page: common,
         serial: lastChange?.serial,
-        state: { ...held, lastChange, busy: held.busy || opening },
+        state: { ...held, lastChange, busy: held.busy || opening || saving },
       };
     }
     return shown.state;
   };
 
   function commit(change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) {
+    if (!session()) return Promise.resolve(false);
     anew();
-    return hub.make(held => (held as Session).commit(change, lead, named));
+    return hub.make(inRack(rack => rack.commit(change, lead, named)));
   }
   /** One change of the desk, which is one undo. */
   async function changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
     anew();
     const desk = await view.ensureDesk();
-    return (
-      desk !== null &&
-      gathered(
-        hub.together([
-          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-        ]),
-      )
-    );
+    if (desk === null) return false;
+    const all = [...desk.first, ...(await forKept(desk.key.slice(DESK.length), ops))];
+    return gathered(hub.together([{ id: desk.key, make: onDesk(held => held.apply(all, title)) }]));
   }
   /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
   async function changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
+    const { rack } = view.now();
+    if (rack === null) return false;
     anew();
-    const { rack } = view.now(),
-      desk = await view.ensureDesk();
-    return (
-      desk !== null &&
-      hub.together([
-        { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
-        { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-      ])
-    );
+    const desk = await view.ensureDesk();
+    if (desk === null) return false;
+    const all = [...desk.first, ...(await forKept(desk.key.slice(DESK.length), ops))];
+    return hub.together([
+      { id: rack, make: inRack(held => held.commit(change, undefined, { title })) },
+      { id: desk.key, make: onDesk(held => held.apply(all, title)) },
+    ]);
   }
 
   return {
     state,
     subscribe(listener: () => void) {
       const unheard = [view.subscribe(listener), hub.subscribe(listener), page.subscribe(listener)];
-      return () => unheard.forEach(stop => stop());
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+        unheard.forEach(stop => stop());
+      };
     },
     take,
-    /** Reads the rack at hand again. */
-    reload: () => session()?.load() ?? take(documentOf(view.wanted())),
+    /** Opens a desk, with a rack that stands on it at hand if one can be read. */
+    takeDesk: view.takeDesk,
+    /** What is in view; the same value for as long as nothing of it changed. */
+    inView: view.now,
+    /** Reads the rack at hand again, or the desk by itself. */
+    reload: () => session()?.load() ?? view.again(),
     /** Another window has saved something, maybe the desk itself. */
     async follow() {
+      const { rack } = view.now();
       await hub.follow();
       await view.findDesk();
+      // It may have deleted the rack in view.
+      await view.stay(true);
+      await lookForDeleted(rack);
     },
     commit,
     applyBundle(bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) {
       anew();
-      return hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches));
+      return hub.make(inRack(rack => rack.applyBundle(bundle, choices, target, matches)));
     },
-    /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
-    deleted(racks: readonly string[]) {
+    /**
+     * These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again. The
+     * desk they stood on keeps their places, and stays in view without them.
+     */
+    async deleted(racks: readonly string[]) {
       keepDeletions({ undo: racks });
+      const { rack } = view.now();
+      if (rack !== null && racks.includes(rack)) await view.stay(true);
     },
+    /** Racks have just been brought back in the list. One that stands on the desk in view is there again. */
+    async broughtBack() {
+      await view.gather();
+      await lookForDeleted(null);
+    },
+    /** The rack that was in view when another window deleted it, until it is brought back. */
+    deletedElsewhere: () => deletedElsewhere,
+    /** Says what went wrong where no document does. */
+    fail: (error: string) => page.set({ error }),
     /** Whether the desk of the rack at hand has been looked for, so that having none means there is none. */
     deskSought: view.sought,
-    /** The desk of the rack at hand, or null while it has none. */
+    /** The desk in view or that of the rack at hand, or null while there is none. */
     desk: () => deskDocument()?.state() ?? null,
     others: beside,
     changeDesk,
     changeBoth,
     /**
-     * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
-     * as they are when its turn comes.
+     * Takes all that stands on a desk off it, also what is not seen, and deletes these racks with it. The next Undo takes
+     * all of it back, also while another desk is in view.
      */
-    async changeTags(edit: Change, title?: string): Promise<boolean> {
-      const rack = session()?.state().snapshot?.project,
+    async deleteDesk(id: string, racks: readonly string[] = []): Promise<boolean> {
+      anew();
+      const key = DESK + id;
+      const held = await hub.open(key);
+      if (!held) return false;
+      await held.follow();
+      const ops = (deskDocuments.get(id)?.state().desk.things ?? []).map((thing): DeskOp => ({
+        takeAway: { thing: thing.id },
+      }));
+      if (!ops.length) return false;
+      const made = onDesk(desk => desk.apply(ops, 'Deleted a desk'));
+      if (!(await hub.together([{ id: key, make: made }]))) return false;
+      try {
+        if (racks.length) await desks.setDeleted(racks, true);
+      } catch (cause) {
+        await hub.stepOn(key, 'undo');
+        page.set({ error: messageOf(cause) });
+        return false;
+      }
+      keepDeletions({ undo: racks, desks: { undo: [id] } });
+      await view.gather();
+      await view.stay(false);
+      return true;
+    },
+    /**
+     * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
+     * or the desk's alone where no rack is in view, as they are when its turn comes.
+     */
+    async changeTags(edit: TagEdit, title?: string): Promise<boolean> {
+      const rack = session()?.state().snapshot?.project ?? null,
         desk = deskDocument()?.state().desk,
         about = title === undefined ? undefined : { title };
-      if (!rack || !desk) return commit(edit, undefined, about);
+      if (!desk) return commit(edit, undefined, about);
       const step = tagStep(rack, desk, edit),
         name = title ?? step.title;
       if (!step.ops.length) return commit(step.rack ?? (current => current), undefined, about);
@@ -273,14 +407,14 @@ export function createRacks(
       for (const rack of members) view.join(id, rack, members);
       const parts = changed.map(({ id, change, arrived }) => ({
         id,
-        make(held: Session | DeskDocument) {
-          const rack = held as Session;
+        make: inRack(rack => {
           // One that was not at hand yet has to be told which it is.
-          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id });
+          if (rack !== session()) rack.take(documentOf(id));
           return rack.commit(change, undefined, { title, arrived });
-        },
+        }),
       }));
-      if (ops.length) parts.push({ id: DESK + id, make: held => (held as DeskDocument).apply(ops, title) });
+      const all = await forKept(id, ops);
+      if (ops.length) parts.push({ id: DESK + id, make: onDesk(held => held.apply(all, title)) });
       return !parts.length || gathered(hub.together(parts));
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
@@ -289,8 +423,7 @@ export function createRacks(
       if (deletions[way]) return [];
       return (await hub.upcoming(way)).flatMap(id => {
         if (id.startsWith(DESK)) return [];
-        const held = hub.document(id) as Session | null,
-          state = held?.state(),
+        const state = sessionOf(hub.document(id))?.state(),
           then = state?.[way === 'undo' ? 'past' : 'future'].at(-1);
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });

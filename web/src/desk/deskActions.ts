@@ -13,6 +13,8 @@ export type DeskDoings = {
   quiet: boolean;
   /** Things and their jacks can be gone to by keys: with nothing in the hand, or a cable. */
   roams: boolean;
+  /** No rack is in view. */
+  rackless: boolean;
   /** Set once there is more than the rack. */
   shown: boolean;
   choose: { open(): void; gear: readonly Gear[]; put(id: string): void };
@@ -61,7 +63,8 @@ export function deskActions(d: DeskDoings): Action[] {
       title: `${ADD_TO_DESK}…`,
       words: 'gear device mixer sampler drum machine synth octa rack case desk put',
       group: 'Studio',
-      keys: ['shift+a'],
+      // Without a rack there are no modules to add, so the key that adds them opens the same.
+      keys: d.rackless ? ['shift+a', 'a'] : ['shift+a'],
       when: () => d.empty,
       run: choose.open,
       // The bar at the top has its own +, so this is the first to give way when the line is full.

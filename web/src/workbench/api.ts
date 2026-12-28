@@ -201,6 +201,10 @@ export type RackInView = {
 export interface Workbench {
   /** Null without a rack in view. */
   rack: RackInView | null;
+  /** What stands where the name of a rack stands while none is in view: the desk's own. Null with a rack. */
+  deskName: string | null;
+  /** Nothing stands on the desk in view, so there is nothing to cable. */
+  bare: boolean;
   /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
   wiring: Wiring;
   /** A click as one of the edits of model/edits, which is one change and one undo like `change`. */
@@ -208,8 +212,14 @@ export interface Workbench {
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   undo(): void;
-  /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
-  deletedRacks(racks: readonly string[]): void;
+  /** These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again. */
+  deletedRacks(racks: readonly string[]): Promise<void>;
+  /** Racks have just been brought back in the list: those of the desk in view are there again. */
+  broughtBack(): Promise<void>;
+  /** The id of the rack that was in view when another window deleted it, until it is brought back. */
+  deletedElsewhere: string | null;
+  /** Takes all that stands on a desk off it, and deletes these racks with it, as one step of Undo. */
+  deleteDesk(desk: string, racks?: readonly string[]): Promise<boolean>;
   redo(): void;
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;
@@ -229,9 +239,11 @@ export interface Workbench {
 
   /** Takes the rack of this document to hand, null being the live one. It empties the hand and the selection. */
   openDocument(document: Document | null): Promise<boolean>;
+  /** Takes a desk into view in the same way, with a rack that stands on it at hand if it has one. */
+  openDesk(desk: string): Promise<boolean>;
   /** The desk in view if more than the open rack stands on it, else null. */
   deskId: string | null;
-  /** The desk of the open rack, once something stands or is plugged beside it. */
+  /** The desk of the open rack as it is seen, once something stands or is plugged beside it. */
   desk: Desk | null;
   /** Says whether the next rack that is new here is to stand on this desk once it is there. */
   putNextRackOnDesk(wanted: boolean): void;

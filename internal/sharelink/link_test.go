@@ -296,19 +296,38 @@ func TestTheNameOfADeskGoesWithItsLinkAndAsksForANewerReader(t *testing.T) {
 	}
 }
 
-func TestALinkToADeskWithoutARackIsOfANewerStellwerk(t *testing.T) {
-	box := desk.Thing{ID: "thing-a", Gear: "maker/box"}
-	for says, d := range map[string]desk.Desk{
-		"a device alone":     {Format: desk.FormatPlain, ID: "d", Things: []desk.Thing{box}, Cables: []desk.DeskCable{}},
-		"a named empty desk": {Format: desk.Format, ID: "d", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}},
-	} {
-		code, _, err := sharelink.EncodeDesk(d, nil, nil, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if _, _, err := sharelink.DecodeDesk(code, nil); !errors.Is(err, sharelink.ErrNewer) {
-			t.Errorf("%s: %v", says, err)
-		}
+func TestADeskWithoutARackGoesIntoALinkAndComesBack(t *testing.T) {
+	d := desk.Desk{Format: desk.FormatPlain, ID: "d", Things: []desk.Thing{{ID: "thing-a", Gear: "maker/box"}, {ID: "thing-b", Gear: "maker/box", Place: desk.Place{X: 30}}}, Cables: []desk.DeskCable{
+		{ID: "across", From: desk.DeskEnd{Thing: "thing-a", Port: "out"}, To: desk.DeskEnd{Thing: "thing-b", Port: "in"}},
+	}}
+	code, _, err := sharelink.EncodeDesk(d, nil, nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, _, err := sharelink.DecodeDesk(code, nil)
+	// The number is that of desks with a name, which a version from before calls newer rather than broken.
+	if err != nil || !strings.HasPrefix(code, "6.") || !sharelink.IsDesk(code) || len(got.Racks) != 0 ||
+		len(got.Desk.Things) != 2 || got.Desk.Things[1].Place.X != 30 || len(got.Desk.Cables) != 1 || got.Desk.Cables[0].To.Port != "in" {
+		t.Fatalf("%.10s %+v, %v", code, got.Desk, err)
+	}
+}
+
+func TestAnEmptyDeskIsNotPutIntoALink(t *testing.T) {
+	d := desk.Desk{Format: desk.Format, ID: "d", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}}
+	if _, _, err := sharelink.EncodeDesk(d, nil, nil, false); !errors.Is(err, desk.ErrEmpty) {
+		t.Error(err)
+	}
+}
+
+// Links that are out in the world must go on being written as they were, byte for byte.
+func TestTheLinkOfADeskWithARackIsWrittenAsBefore(t *testing.T) {
+	const recorded = "3.hJNPc9MwEMW_CvO4bovTP0PZG9ADnaHlQDl1clBsORHWH48sN00z-u6M1m4aGBhOtnbf7k_rt96jAe_RhuhUAi8IpgHDGt_pBoS0MX49gB_2UyItQIiq7sCI5b23qtalxRO4IjyDq5zpRX0GwlqrCIZTnY7vVuHpj6KTs0PZklCrldVHvLow2hhcUctlXtr2ISZpa_xX3SZkQgrHqqHXBTm8aq3o8jITnCCaw73CUIOwBV8RFBi3JQpCAGPK_TxUhDGBYMH49uMeVIa4JOzAHypCBGP0nQ9bj0I6hjjj9T8pc_IVY_xMubn7D2QpkX0xhPfwYNyZ9Sa9-b4xbYIM60drCUaaO3HqEYyVLU4SeqmWcLExE7oSWSvjwe9PLzNB7HKh0WC0DuKxk4UZwMVQ72VhRnCKo5abTy-_Nz-rXkqrqTS07YkslNhftKvQ7MCwqtMgeOUK8z6qR21BWCnfHS1IOYJg1UpbMD5Nx2RsutbrgiM83U603fx8np9bZe217tNGzvIVw_Z410M_827-QrqXbK16VZu0-9KDry4IvUm19Fucn5-eX1IZb9DpQJDNd9qnwlkShjDGWt-FpOfAWgenU9x9Dr41jfblP8HonVbDGOULW-NMGmY7RqsPI1xUeXLuYQ9V8kbG7OeVzYTVHF1MUeNLsAbjbdtWVVWJB0kaWDA-jo0JmBVVVTSYANUyL3POvwYA"
+	d := desk.Desk{Format: desk.FormatPlain, ID: "on-rack", Things: []desk.Thing{{ID: "thing-a", Rack: "version-a"}, {ID: "thing-b", Gear: "maker/box", Place: desk.Place{X: -20}}}, Cables: []desk.DeskCable{
+		{ID: "out", From: desk.DeskEnd{Thing: "thing-b", Port: "mainLeft"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: desk.SpeakerPorts[0]}},
+	}}
+	code, _, err := sharelink.EncodeDesk(d, map[string]project.Project{"version-a": rack()}, nil, false)
+	if err != nil || code != recorded {
+		t.Errorf("%s, %v", code, err)
 	}
 }
 

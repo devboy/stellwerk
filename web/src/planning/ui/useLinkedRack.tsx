@@ -2,6 +2,7 @@ import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { backend } from '../../backend';
 import { useGear } from '../../client/gear';
+import { deskTitle, devicesOn } from '../../model/desk/deskTitle';
 import { knownDesk } from '../../model/desk/knownDesk';
 import { deskOfOne } from '../../model/desk/ownDesk';
 import { Ask, Button } from '../../design';
@@ -9,12 +10,14 @@ import { useAsked } from '../../share/link/useAsked';
 import type { LinkedTable, Project } from '../../generated/contracts';
 import type { Feature, Workbench } from '../../workbench/api';
 import { RACK_ID } from '../model/workspace';
+import { gearById } from '../store/deskFile';
 import type { Planner } from '../usePlanner';
 
 type Linked = {
   code: string;
   about: string;
-  project: Project;
+  /** None for a desk without a rack. */
+  project?: Project;
   standIns: string[];
   isDesk: boolean;
   table: LinkedTable;
@@ -44,19 +47,24 @@ export function useLinkedRack(
     let current = true;
     backend()
       .readLink({ code })
+      .then(async found => {
+        const { project, standIns } = found,
+          isDesk = !!found.table,
+          table = found.table ?? alone(project!),
+          rack = table.desk.things.find(thing => thing.rack)?.rack ?? null,
+          name = project?.name ?? deskTitle(devicesOn(table.desk, await gearById()));
+        return { project, standIns, isDesk, table, rack, name };
+      })
       .then(
         found => {
           if (!current) return;
-          const { project, standIns } = found,
-            isDesk = !!found.table,
-            table = found.table ?? alone(project),
+          const { project, standIns, isDesk, table, rack, name } = found,
             about = `A ${isDesk ? 'desk' : 'rack'} from a link, to look at.`;
-          const rack = table.desk.things.find(thing => thing.rack)!.rack!;
           latest.current.openSheet(null);
           latest.current.show({
             project,
             marks: [],
-            name: project.name,
+            name,
             visit: { table, rack, keep: () => keepNow.current() },
           });
           setLinked({ code, about, project, standIns, isDesk, table });
@@ -96,7 +104,7 @@ export function useLinkedRack(
     setKeeping(true);
     const taking = linked.isDesk
       ? planner!.keepLinkedDesk(linked.code, { ...linked.table, desk: known?.desk ?? linked.table.desk })
-      : planner!.keepLinked(linked.code, linked.project.name);
+      : planner!.keepLinked(linked.code, linked.project!.name);
     void taking.finally(() => setKeeping(false));
   };
   keepNow.current = keep;

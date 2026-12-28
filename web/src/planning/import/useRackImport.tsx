@@ -2,7 +2,8 @@ import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
-import { freeAmong, versions } from '../model/workspace';
+import { freeAmong, libraryRack, versions } from '../model/workspace';
+import { rackOfVersion } from '../store/planningClient';
 import { IMPORTED_RACK } from '../model/rackSheet';
 import { asUtf8Sheet } from '../../files/sheetText';
 import type { Workbench } from '../../workbench/api';
@@ -29,10 +30,9 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   const { openSheet } = workbench,
     isOpen = workbench.sheet === RACK_IMPORT;
   const [typed, setTyped] = useState('');
+  /** The modules of the file are looked for with the library of this rack. */
+  const library = () => rackOfVersion(libraryRack(workbench.rack?.id ?? null));
   const choose = async (brought: File) => {
-    // The modules of the file are looked for with the library of the rack in view.
-    const at = workbench.rack;
-    if (!at) return;
     const file = await asUtf8Sheet(brought);
     const next = { file, text: '', sheet: null, problem: '' };
     setChosen(next);
@@ -42,7 +42,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     let read: Partial<Chosen>;
     try {
       read = {
-        sheet: await backend().previewRackSheet({ rack: at.document?.rack, csv: file }),
+        sheet: await backend().previewRackSheet({ rack: library(), csv: file }),
         text: await file.text(),
       };
     } catch (cause) {
@@ -51,12 +51,11 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     setChosen(current => (current?.file === file ? { ...current, ...read } : current));
   };
   useEffect(() => {
-    const at = workbench.rack;
-    if (!isOpen || !at || !wanted || !chosen?.text) return;
+    if (!isOpen || !wanted || !chosen?.text) return;
     let late = false;
     void backend()
       .buildRackSheet({
-        rack: at.document?.rack,
+        rack: library(),
         csv: chosen.text,
         case: wanted.inCase,
         choices: wanted.choices,
@@ -90,7 +89,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   };
   const latest = useRef(planner);
   latest.current = planner;
-  if (!planner || !workbench.rack) return { actions: [], sheet: null, start, choose };
+  if (!planner) return { actions: [], sheet: null, start, choose };
 
   // While the rack to come is shown, the bar names that one and not the open one.
   const title =

@@ -1,6 +1,6 @@
 /**
  * The open documents: which one is at hand, which share a desk and with it a journal, and how long one that was open
- * stays warm. A rack is a document; a desk will be one more.
+ * stays warm. A rack is a document, and so is a desk.
  */
 import {
   createJournal,
@@ -119,6 +119,13 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     return true;
   }
 
+  /** Takes back, or makes again, what was done last on the desk of this document. */
+  async function stepOn(id: string, way: Way): Promise<boolean> {
+    const { done, refused } = await journalOf(id).step(way, id, deskOf(id) === undefined);
+    if (refused) refuse(refused);
+    return done;
+  }
+
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -129,6 +136,17 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     atHandId: () => atHand,
     atHand: (): D | null => (atHand === null ? null : held.get(atHand)!.document),
     opening: () => opening > 0,
+    /** Counts what has to be read before it is known what to take as part of the opening. */
+    async meanwhile<Result>(work: () => Promise<Result>): Promise<Result> {
+      opening++;
+      tell();
+      try {
+        return await work();
+      } finally {
+        opening--;
+        tell();
+      }
+    },
     /**
      * Takes a document to hand; `call` tells it what it is called. A warm one is there at once, another one once it has
      * been read; the one at hand stays until then. The answer comes after the reading and says whether it could be.
@@ -179,15 +197,11 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     },
     /** The documents the next step that way would change, by their ids. */
     async upcoming(way: Way): Promise<readonly string[]> {
-      return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, beside(atHand).length === 1);
+      return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, deskOf(atHand) === undefined);
     },
     /** Takes back, or makes again, what was done last on the desk at hand. */
-    async step(way: Way): Promise<boolean> {
-      if (atHand === null) return false;
-      const { done, refused } = await journalOf(atHand).step(way, atHand, beside(atHand).length === 1);
-      if (refused) refuse(refused);
-      return done;
-    },
+    step: async (way: Way): Promise<boolean> => atHand !== null && stepOn(atHand, way),
+    stepOn,
     /** Another window has saved something. */
     async follow() {
       if (atHand !== null) await Promise.all(beside(atHand).map(id => held.get(id)?.document.follow()));
