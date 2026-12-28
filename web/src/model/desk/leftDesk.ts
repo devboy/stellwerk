@@ -1,21 +1,23 @@
-import type { Desk } from '../../generated/contracts.ts';
+import type { Desk, RackVersion } from '../../generated/contracts.ts';
 
 /** What is said when a new rack lands on a desk of its own, or nothing where it joins the one in view. */
 export const leftDeskWords = (rack: string, joins: boolean): string | null =>
   joins ? null : `${rack} is under All racks`;
 
+/** Whether the desk in view, as it is seen, stays there when these racks go: it has devices and no other rack. */
+export const staysWithout = ({ things }: Desk, going: ReadonlySet<string>): boolean =>
+  things.some(({ gear }) => gear) && things.every(({ rack }) => !rack || going.has(rack));
+
 /**
- * The desks that are left without a rack when these racks go: each has devices, names one of them, and every other rack
- * it names is deleted already.
+ * The day of the first Stellwerk that shows a desk without a rack. Before it nobody could see that a desk was left when
+ * its racks were deleted, those of examples among them, so such desks do not turn up now.
  */
-export const leftWithoutRack = (
-  desks: readonly Desk[],
-  going: ReadonlySet<string>,
-  deleted: ReadonlySet<string>,
-): Desk[] =>
-  desks.filter(
-    ({ things }) =>
-      things.some(({ gear }) => gear) &&
-      things.some(({ rack }) => rack && going.has(rack)) &&
-      things.every(({ rack }) => !rack || going.has(rack) || deleted.has(rack)),
-  );
+const LEFT_DESKS_SHOW_SINCE = '2026-12-28T00:00:00.000Z';
+
+/** Whether a desk is found in no other way than by itself: no rack that is there stands on it. */
+export function goesByItself({ things }: Desk, versions: readonly RackVersion[]): boolean {
+  const racks = things.flatMap(({ rack }) => rack ?? []);
+  if (!racks.length) return true;
+  const deleted = racks.map(id => versions.find(version => version.id === id)?.deletedAt);
+  return deleted.every(Boolean) && deleted.some(at => at! >= LEFT_DESKS_SHOW_SINCE);
+}

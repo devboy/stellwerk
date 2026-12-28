@@ -14,6 +14,7 @@ import { freePlace } from '../model/desk/freePlace.ts';
 import { nextPlace } from '../model/desk/nextPlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { ownDeskId } from '../model/desk/ownDesk.ts';
+import { deskInSight } from '../model/desk/inSight.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
@@ -53,6 +54,7 @@ import { aThing } from '../model/desk/thingWords.ts';
 import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
+import { useOwnRacks } from './useOwnRacks.ts';
 import { useGearTurning } from './useGearTurning.ts';
 import { changePreference } from '../client/preferences.ts';
 import { RECENT, RECENT_GEAR } from './words.ts';
@@ -92,14 +94,25 @@ type Options = {
 export function useDesk(options: Options) {
   const { store, rack, hand, selected, sheet, openSheet, focusedId, lookOnly, camera, notify, changeDesk } = options;
   const project = store.project,
-    desk = store.desk?.desk ?? null,
+    kept = store.desk?.desk ?? null,
     rackName = useRackName(rack ?? '');
   const say = (text: string) => notify({ text });
   const change = (ops: DeskOp[], title: string) => changeDesk(operations => operations.changeDesk(ops, title));
 
   const { chosen, choose, chooseComing } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
-  const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
+  const own = useOwnRacks(sheet === DESK_CHOICE || !!kept?.things.some(thing => thing.rack && thing.rack !== rack)),
+    desk = useMemo(() => kept && deskInSight(kept, own.deleted, rack), [kept, own.deleted, rack]);
+  const state = useDeskState(
+    desk,
+    own.racks,
+    store.otherRacks,
+    rack,
+    project,
+    rackName,
+    choosing,
+    sheet === DESK_CHOICE,
+  );
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]),
     tags = useMemo(() => desk?.tags ?? [], [desk?.tags]);
@@ -487,6 +500,8 @@ export function useDesk(options: Options) {
   /** What is chosen shows what can be done with it; the studio's things also around a rack by itself. */
   const hasMenu = (shown || (!!chosenThing && 'studio' in chosenThing)) && empty && !sheet;
   return {
+    /** The desk in view, or that of the rack in view, as it is seen; null while there is none. */
+    desk,
     around,
     scene,
     /** The chosen cable, while its menu is up. */

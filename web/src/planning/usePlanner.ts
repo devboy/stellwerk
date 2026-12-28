@@ -137,7 +137,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
   useEffect(() => {
     void store.refresh();
   }, [workbench.sheet, openId]);
-  useDeletedElsewhere(latest, store, workspace, openId, shown.attempt);
+  useDeletedElsewhere(latest, store, workspace, workbench.deletedElsewhere, shown.attempt);
   const changedOutside = useOutsideChange(workspace?.realRack);
   const openPatch = useMemo(
     () => workspace && rack && openPatchOf(rack.project, savedPatches(workspace), rack.around),

@@ -5,7 +5,7 @@ import type { MenuEntry } from '../../design';
 import { counted } from '../../model/counted';
 import type { Action, Feature, Workbench } from '../../workbench/api';
 import { canDelete, deletedGroups, goesWith } from '../model/racks';
-import { freeAmong, versions } from '../model/workspace';
+import { deletedOnes, freeAmong, versions } from '../model/workspace';
 import { useRecentRacks } from '../store/useRecentRacks';
 import { useRackSizes } from '../store/useRackSizes';
 import { useVersionProject } from '../store/useVersionProject';
@@ -15,6 +15,7 @@ import { NewRackSheet } from './NewRackSheet';
 import { startDesk, startRack } from './startRack';
 import { deskTitle } from '../../model/desk/deskTitle';
 import { useDeskRows } from './useDeskRows';
+import { deskInSight } from '../../model/desk/inSight';
 import { cablesInto } from '../../model/desk/around';
 import { pageDesks } from '../../client/store/pageDesks';
 import { useKept } from '../../client/store/useKept';
@@ -110,6 +111,7 @@ export function useRacks(
 
   const { open, families, workspace } = planner,
     { openSheet } = workbench;
+  const deleted = new Set(deletedOnes(workspace).versions.map(({ id }) => id));
   /** The desk the list points at, if it points at one; then the keys are about it. */
   const pointedDesk = deskRows.rows.find(({ id }) => id === here);
   const deleteDesk = (id: string) => {
@@ -341,7 +343,7 @@ export function useRacks(
           sizes={sizes}
           id={doomed}
           between={cablesInto(
-            desks.value.desks.map(({ desk }) => desk),
+            desks.value.desks.map(({ desk }) => deskInSight(desk, deleted)),
             goesWith(workspace, doomed),
           )}
           onDelete={() => {

@@ -6,7 +6,7 @@ import { pageDesks } from '../../client/store/pageDesks';
 import { asHere } from '../../model/desk/arrival';
 import { allOrNothing } from '../model/allOrNothing';
 import { deskName, deskStep, meets, type Member, type RackChoice } from '../model/deskArrival';
-import { deleteVersions } from '../model/workspace';
+import { deleteVersions, versions } from '../model/workspace';
 import { noteFile, restateRack } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import type { PlannerContext } from './context';
@@ -88,7 +88,8 @@ export function deskFileActions(context: PlannerContext): DeskActions {
       attempt(async () => {
         await settle(openId);
         const came = new Map<string, string>(),
-          id = crypto.randomUUID();
+          id = crypto.randomUUID(),
+          { desk: left } = latest.current;
         // It is no step of what one has done to the racks one had: the one Undo takes all of it out again.
         await allOrNothing(async did => {
           for (const member of members) {
@@ -102,11 +103,11 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         const racks = [...came.values()];
         if (!(await show({ id: racks[0]! }))) return false;
         latest.current.camera({ to: 'desk' });
-        const takeOut = async () => {
-          if (openId !== null && !(await show({ id: openId }))) return;
-          await store.change(current => deleteVersions(current, racks));
-          latest.current.deletedRacks(racks);
+        const goBack = () => {
+          if (openId !== null) return show({ id: openId });
+          return left ? latest.current.openDesk(left.id) : show(versions(workspace)[0]!);
         };
+        const takeOut = async () => (await goBack()) && latest.current.deleteDesk(id, racks);
         say(`${title} is in your racks now`, () => void attempt(takeOut));
         return true;
       }),

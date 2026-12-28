@@ -155,3 +155,23 @@ func TestADeskOfANewerStellwerkIsNotRead(t *testing.T) {
 		}
 	}
 }
+
+func TestADeskWithoutARackLosesItsCablesAndTheTagsOnlyThoseHave(t *testing.T) {
+	word := func(id string) DeskTag { return DeskTag{ID: id, Label: id} }
+	cable := func(id, from string, tags ...string) DeskCable {
+		return DeskCable{ID: id, From: DeskEnd{Thing: from, Port: "out"}, To: DeskEnd{Thing: Speakers, Port: "left"}, Tags: tags}
+	}
+	d := Desk{Format: formatTags, ID: "d", Things: []Thing{{ID: "one", Rack: "low"}, {ID: "box", Gear: "maker/box"}},
+		Cables: []DeskCable{cable("a", "one", "lows"), cable("b", "box")}, Tags: []DeskTag{word("lows")}}
+	seen := d.Without(map[string]bool{"low": true, "high": false})
+	if len(seen.Things) != 1 || len(seen.Cables) != 1 || len(seen.Tags) != 0 || seen.Format != FormatPlain {
+		t.Errorf("%+v", seen)
+	}
+	if len(d.Things) != 2 || len(d.Cables) != 2 || len(d.Tags) != 1 {
+		t.Errorf("the desk itself has changed: %+v", d)
+	}
+	d.Tags = append(d.Tags, word("on-none"))
+	if seen = d.Without(map[string]bool{"low": true}); len(seen.Tags) != 1 || seen.Format != formatTags {
+		t.Errorf("%+v", seen)
+	}
+}

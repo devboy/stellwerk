@@ -6,6 +6,7 @@ import type { Definition, Gear, Project } from '../../generated/contracts.ts';
 import { messageOf } from '../../loading/parts.ts';
 import { describeChange } from '../../model/changeSummary.ts';
 import type { Measured } from '../../model/desk/layout.ts';
+import { deskInSight } from '../../model/desk/inSight.ts';
 import { deskOfOne } from '../../model/desk/ownDesk.ts';
 import { EDITS, type Edit, type Outcome, type Refusal } from '../../model/edits/list.ts';
 import { isRefusal, needsOf, plan, type Planned, type Snapshot } from '../../model/edits/plan.ts';
@@ -115,7 +116,7 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     return {
       rack,
       racks: open,
-      desk,
+      desk: deskInSight(desk, deleted, rack),
       gear: new Map(gear.map(device => [device.id, device])),
       library: listedModules(full, listed),
       footprints,
