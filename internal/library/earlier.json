@@ -159,6 +159,7 @@
 	],
 	"4ms-company/qcd-expander": [
 		"163def4377093bfa",
+		"35465bf5c84cb6fd",
 		"61eb638c8f642b53",
 		"68ebc5f6bba84ce6",
 		"ed54efd86bb479dd"
@@ -170,6 +171,7 @@
 		"65e1fd40f208a2fe",
 		"9491cc56bbffe9bc",
 		"ead8f7e4cbc4f79a",
+		"f089c6cea302428f",
 		"f503c478cdf749bf"
 	],
 	"4ms-company/rotating-clock-divider": [
@@ -1315,6 +1317,7 @@
 	"doepfer/a-160-2": [
 		"602024b86827614e",
 		"6c5e8568c7eb5549",
+		"9c5042bfa0d76ea3",
 		"ad038785896ffe33",
 		"b1f8c8ad25bbbb2f"
 	],
@@ -1453,6 +1456,7 @@
 	],
 	"endorphin-es/blck-noir": [
 		"24f9a79788686add",
+		"2cb1b60e006eb6ca",
 		"3ae9246c58fb1c4a",
 		"efc243136caf3005"
 	],
@@ -1488,10 +1492,12 @@
 	],
 	"endorphin-es/queen-of-pentacles": [
 		"144f2d01e3e11472",
+		"6c4ee679963068a9",
 		"6eb165755832e310",
 		"cdbd65688e54b2b8"
 	],
 	"endorphin-es/running-order-1u": [
+		"15f991ed86255998",
 		"273d7b671669a2f9",
 		"9ff5024e295164ac",
 		"b3ea90f193aefcbc",
@@ -3167,6 +3173,7 @@
 	"noise-engineering/sinc-bucina": [
 		"32763eec4b14150a",
 		"70e95d01ab58caa8",
+		"a2e333e634b1307d",
 		"a70dd7763497f393"
 	],
 	"noise-engineering/terci-ruina": [
