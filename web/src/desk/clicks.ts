@@ -17,7 +17,7 @@ export type ClickMeaning =
 type Situation = {
   hand: 'empty' | 'cable' | 'modules';
   chosen: Chosen;
-  rack: string;
+  /** The rack at hand, or null. */ rack: string | null;
   thing(id: string): Thing | undefined;
   cable(id: string): DeskCable | undefined;
   /** Whether the jack at this end is gone. */

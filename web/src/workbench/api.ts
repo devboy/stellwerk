@@ -181,25 +181,36 @@ export type Wiring = {
   rackOf(instanceId: string): string | undefined;
 };
 
-export interface Workbench {
+/** What there is exactly while a rack is in view. */
+export type RackInView = {
+  /** The id of its document. */ id: string;
+  /** Null for the live rack. */
+  document: Document | null;
   /** The saved project, without anything from the hand. */
   project: Project;
-  /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
-  wiring: Wiring;
+  /** What stands around it and the desk cables. */
+  around: Around;
   /** Saves one change, which is also one undo. Resolves to false if nothing was saved. Changes run one after another. `about` names it where its effect alone wouldn't say what was done. */
   change(change: (project: Project) => Project, lead?: ReadonlySet<string>, about?: ChangeAbout): Promise<boolean>;
+  /** The saved states around the present one, oldest first; the last of `future` is the next redo. */
+  history: { past: readonly Project[]; future: readonly Project[] };
+  /** Whether its modules and case are locked, as far as the workbench has heard. */
+  modulesLocked: boolean;
+};
+
+export interface Workbench {
+  /** Null without a rack in view. */
+  rack: RackInView | null;
+  /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
+  wiring: Wiring;
   /** A click as one of the edits of model/edits, which is one change and one undo like `change`. */
   carryOut(edit: Edit, options?: CarryOptions): Promise<Outcome>;
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
-  /** Whether modules and case of the open rack are locked, as far as the workbench has heard. */
-  modulesLocked: boolean;
   undo(): void;
   /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
   deletedRacks(racks: readonly string[]): void;
   redo(): void;
-  /** The saved states around the present one, oldest first; the last of `future` is the next redo. */
-  history: { past: readonly Project[]; future: readonly Project[] };
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;
   /** Opens case mode with the case made this wide, as a Doepfer case if need be. */
@@ -216,11 +227,10 @@ export interface Workbench {
   /** Says why nothing can be changed right now, with the way out. */
   refuse(): void;
 
-  /** Null for the live rack. Opening another one empties the hand and the selection. */
-  document: Document | null;
+  /** Takes the rack of this document to hand, null being the live one. It empties the hand and the selection. */
+  openDocument(document: Document | null): Promise<boolean>;
   /** The desk in view if more than the open rack stands on it, else null. */
   deskId: string | null;
-  openDocument(document: Document | null): Promise<boolean>;
   /** The desk of the open rack, once something stands or is plugged beside it. */
   desk: Desk | null;
   /** Says whether the next rack that is new here is to stand on this desk once it is there. */
@@ -228,8 +238,6 @@ export interface Workbench {
   /** A module file that waits to be looked into in the library. */
   moduleFile: File | null;
   openModuleFile(file: File): void;
-  /** What stands around the rack at hand and the desk cables; null while there is no rack. */
-  around: Around | null;
   /** Changes desk cables of the rack at hand, and with `rack` the rack too, as one step of Undo. */
   changeCables(rack: ((project: Project) => Project) | null, ops: DeskOp[], title: string): Promise<boolean>;
   /** Changes a desk and racks on it as one step of Undo. */

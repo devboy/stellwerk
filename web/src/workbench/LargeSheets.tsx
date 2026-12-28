@@ -8,7 +8,7 @@ import type { useProject } from '../client/useProject';
 import type { Case, Definition } from '../generated/contracts';
 import { addOffRackInstance, withDefinitions } from '../model/commands';
 import { oneModule } from '../model/selection';
-import { CASE_MODE, definitionOfSheet, type Workbench } from './api';
+import { CASE_MODE, definitionOfSheet, type RackInView, type Workbench } from './api';
 
 type Props = {
   workbench: Workbench;
@@ -18,8 +18,14 @@ type Props = {
 };
 
 /** The module library and the case settings. They stay there while closed, so that drafts survive. */
-export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
-  const { project, sheet, openSheet, change, notify } = workbench,
+export function LargeSheets(props: Props) {
+  const { rack } = props.workbench;
+  return <div className="large-sheets">{rack && <RackSheets {...props} rack={rack} />}</div>;
+}
+
+function RackSheets({ workbench, rack, store, editor, onCaseDirty }: Props & { rack: RackInView }) {
+  const { sheet, openSheet, notify } = workbench,
+    { project, change } = rack,
     disabled = !workbench.canChange || store.busy;
   const opened = definitionOfSheet(sheet);
   useEffect(() => {
@@ -66,10 +72,9 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
     });
 
   return (
-    <div className="large-sheets">
+    <>
       <LibraryOverlay
-        project={project}
-        rack={workbench.document?.rack}
+        rack={rack}
         open={sheet === 'library' || sheet === 'library:import' || !!opened}
         startOn={sheet === 'library:import' ? 'import' : 'grid'}
         moduleFile={workbench.moduleFile}
@@ -82,7 +87,7 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
         onApplyBundle={store.applyBundle}
       />
       <CaseSettings
-        project={project}
+        rack={rack}
         warnings={store.warnings}
         open={sheet === 'case'}
         disabled={disabled}
@@ -91,6 +96,6 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
         onResize={() => openSheet(CASE_MODE)}
         onClose={() => openSheet(null)}
       />
-    </div>
+    </>
   );
 }

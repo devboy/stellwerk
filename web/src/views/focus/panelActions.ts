@@ -1,12 +1,12 @@
 import type { Project } from '../../generated/contracts.ts';
-import type { Action, Workbench } from '../../workbench/api.ts';
+import type { Action, RackInView } from '../../workbench/api.ts';
 import { tookPanel } from '../lastPanels.ts';
 import { choosePanel } from '../../model/commands.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 
 /** Another panel for the selected modules, where they are all of one kind that has several. */
 export function panelActions(
-  { project, change }: Pick<Workbench, 'project' | 'change'>,
+  { project, change }: Pick<RackInView, 'project' | 'change'>,
   ids: readonly string[],
 ): Action[] {
   const { instances, panelsOf } = indexProject(project),

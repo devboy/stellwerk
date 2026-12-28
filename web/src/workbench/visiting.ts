@@ -27,13 +27,13 @@ type Named = {
   shown: Shown | null;
   /** What a feature calls the rack in view. */ title: Feature['title'];
   /** The rack at hand of one's own. */ rackName: string;
-  project: Project;
+  project: Project | undefined;
 };
 
 /** The rack that the bar names, and whose size its menu says: always the one in the picture. */
 export function rackInBar({ shown, title, rackName, project }: Named): {
   title: NonNullable<Feature['title']>;
-  project: Project;
+  /** Undefined while the picture shows no rack. */ project: Project | undefined;
 } {
   if (shown?.visit) {
     const { table, rack } = shown.visit;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { patchOf } from '../views/scene.ts';
 import { scaled } from '../design/scale.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import { choosePatchTarget, type PlugTarget } from '../model/patchTarget.ts';
@@ -28,7 +29,8 @@ export type Aimed = Pointed & {
  */
 export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, dragged: boolean): Aimed {
   const { canvas, rig, picker } = world,
-    { cableInHand, presentation, project } = world.props();
+    { cableInHand, presentation } = world.props(),
+    project = patchOf(world.props());
   const picked3d = picker.pick(
     ray,
     rig.pixelReach(scaled(cableInHand ? SNAP_PX : PICK_SLOP_PX), canvas.clientHeight),

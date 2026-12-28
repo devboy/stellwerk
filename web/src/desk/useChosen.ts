@@ -10,7 +10,7 @@ export type Chosen =
   | null;
 
 /** One thing is chosen at a time, on the desk or in the rack; another rack starts with nothing. */
-export function useChosen({ select, selection }: ReturnType<typeof useSelection>, rack: string) {
+export function useChosen({ select, selection }: ReturnType<typeof useSelection>, rack: string | null) {
   const [chosen, setChosen] = useState<Chosen>(null),
     /** The thing whose rack is being brought to hand, which stays chosen there. */
     coming = useRef<string | null>(null);

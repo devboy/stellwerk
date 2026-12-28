@@ -1,3 +1,4 @@
+import { NOTHING_PATCHED } from '../model/patched';
 import { Search, type Result } from '../design';
 import type { Endpoint } from '../generated/contracts';
 import { makesSense } from '../model/cableInHand';
@@ -21,7 +22,8 @@ const MOST = 60,
 
 /** One search for everything: what can be done, modules, jacks, tags and cables. With a cable in hand, picking a jack plugs it in. */
 export function CommandSearch({ workbench, actions }: { workbench: Workbench; actions: readonly Action[] }) {
-  const { project, hand, openSheet, select, camera, plugIn, light, tags, tagFilter } = workbench,
+  const { hand, openSheet, select, camera, plugIn, light, tags, tagFilter } = workbench,
+    project = workbench.rack?.project ?? NOTHING_PATCHED,
     holding = hand.kind === 'cable';
   const show = (instanceId: string) => camera({ to: 'modules', instanceIds: [instanceId] });
   const goToJack = (jack: Endpoint) => {

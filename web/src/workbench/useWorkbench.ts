@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { studioGate } from '../view3d/studioGate';
 import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
-import type { SceneProps } from '../views/scene';
+import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
 import { useRackName } from '../client/rackNames';
+import { NOTHING_PATCHED } from '../model/patched';
 import { RACK_ID } from '../planning/model/workspace';
 import { useProject } from '../client/useProject';
 import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
@@ -16,6 +17,7 @@ import { useShowing } from './useShowing';
 import { useViewReports } from './useViewReports';
 import { sceneState } from './sceneState';
 import { useEditing } from './useEditing';
+import { useRackInView } from './rackInView';
 import { useHand } from './useHand';
 import { useNotices } from './useNotices';
 import { useTagFilter } from './useTagFilter';
@@ -34,7 +36,9 @@ import { deskPatch, otherRackOf } from '../model/desk/wiring';
 export function useWorkbench(store: ReturnType<typeof useProject>) {
   const { load, document } = store;
   const saved = store.project;
-  const rackName = useRackName(document?.rack ?? RACK_ID);
+  /** The rack in view, by the id of its document, where the live one goes by none. */
+  const rackId = saved ? (document?.rack ?? RACK_ID) : null;
+  const rackName = useRackName(rackId ?? '');
   const { notice, notify, dismiss } = useNotices();
   // What was said before an undo or redo no longer holds after it.
   const { lastChange } = store;
@@ -79,6 +83,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const project = turning.shown;
   const { sheet, frontSheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
+    hasRack: !!saved,
     carriesModules: hand.hand.kind === 'modules',
     putBack: hand.putBack,
     select,
@@ -92,6 +97,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   }, [sheet]);
   const ownDesk = useDesk({
     store,
+    rack: rackId,
     hand,
     selected,
     sheet: frontSheet,
@@ -127,23 +133,32 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       }
     : ownDesk;
   const table = desk.scene;
-  const wiring = useMemo(
-    (): Wiring | null =>
-      saved
-        ? {
-            project: table ? deskPatch(saved, table) : saved,
-            rackOf: id => (table ? otherRackOf(table, id) : undefined),
-          }
-        : null,
-    [saved, table?.things, table?.cables, table?.tags, table?.atHand],
-  );
+  const rack = useRackInView({
+    id: rackId,
+    document,
+    project: saved,
+    around: desk.around,
+    change: editing.changeRack,
+    past: store.past,
+    future: store.future,
+    modulesLocked: !!refuseLocked,
+  });
+  /** What the desk has cabled, which without a rack is all there is. */
+  const wired = table ?? desk.apart;
+  const wiring = useMemo((): Wiring => {
+    const own = saved ?? NOTHING_PATCHED;
+    return {
+      project: wired ? deskPatch(own, wired) : own,
+      rackOf: id => (wired ? otherRackOf(wired, id) : undefined),
+    };
+  }, [saved, wired?.things, wired?.cables, wired?.tags, wired?.atHand]);
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
-  const tagged = useMemo(
-    () => project && (table ? taggedTogether(project, table) : project),
-    [project, table?.cables, table?.tags],
-  );
+  const tagged = useMemo(() => {
+    if (!wired) return project;
+    return taggedTogether(project ?? NOTHING_PATCHED, wired);
+  }, [project, wired?.cables, wired?.tags]);
   const tagging = useTagging(tagged, carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
@@ -181,13 +196,10 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
 
   const workbench: WorkbenchInside | null = saved
     ? {
-        project: saved,
-        wiring: wiring!,
-        change,
+        rack,
+        wiring,
         carryOut,
         canChange,
-        modulesLocked: !!refuseLocked,
-        history: { past: store.past, future: store.future },
         shown,
         refuse,
         reshape: showing.reshape,
@@ -210,8 +222,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         undo: () => fromHand(editing.undo),
         redo: () => fromHand(editing.redo),
         deletedRacks: store.deletedRacks,
-        document,
-        deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
+        deskId: (ownDesk.scene || ownDesk.apart) && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? rackName,
         desk: store.desk?.revision ? store.desk.desk : null,
@@ -222,7 +233,6 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           openSheet('library:import');
         },
         changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
-        around: desk.around,
         changeCables: (rack, ops, title) =>
           editing.changeDesk(operations =>
             rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
@@ -269,7 +279,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         light: showing.light,
         cablesShown,
         setCablesShown: display.setCablesShown,
-        tags: { ...tagging, project: tagged ?? saved },
+        tags: { ...tagging, project: tagged ?? NOTHING_PATCHED },
         tagFilter,
         view,
         setView: display.setView,
@@ -323,9 +333,9 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const presentation = useMemo(() => ({ faceplateOpacity, cables: cablesShown }), [faceplateOpacity, cablesShown]);
 
   const scene =
-    workbench && project
+    workbench && (rack || desk.scene)
       ? sceneState({
-          rack: document?.rack ?? RACK_ID,
+          rack,
           project,
           shown,
           casing,
@@ -369,7 +379,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
 }
 
-const NOTHING_FOUND: SceneProps['found'] = {
+const NOTHING_FOUND: FoundModules = {
   instances: [],
   chosen: -1,
   drawn: () => undefined,

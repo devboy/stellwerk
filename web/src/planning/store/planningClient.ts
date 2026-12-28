@@ -1,6 +1,6 @@
-import { backend } from '../../backend';
-import type { Project } from '../../generated/contracts';
-import { RACK_ID } from '../model/workspace';
+import { backend } from '../../backend/index.ts';
+import type { Project } from '../../generated/contracts.ts';
+import { RACK_ID } from '../model/workspace.ts';
 
 /** Stands for the real rack as it was when it was locked. It can only be looked at. */
 export const AS_LOCKED = 'locked';

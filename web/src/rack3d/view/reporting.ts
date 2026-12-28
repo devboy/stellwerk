@@ -3,7 +3,7 @@ import type { CableSide } from '../../model/cableInHand.ts';
 import { REST_MS } from '../../views/cableEmphasis.ts';
 import type { ModuleInPicture } from '../../views/focus/followModule.ts';
 import { HP_MM } from '../../generated/contracts.ts';
-import type { SceneProps } from '../../views/scene.ts';
+import { patchOf, type SceneProps } from '../../views/scene.ts';
 import type { JacksToKeepClear, ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { RowOnScreen } from '../../casing/places.ts';
@@ -111,7 +111,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
       site = panel?.sites.find(({ kind, id }) => kind === hovered?.site?.kind && id === hovered.site.id);
     return panel && site ? new THREE.Vector3(site.x, site.y, 0).applyMatrix4(panel.object.matrixWorld) : null;
   };
-  const isTurned = (id: string) => props().project.instances.find(instance => instance.id === id)?.rotationDeg === 180;
+  const isTurned = (id: string) => patchOf(props()).instances.find(instance => instance.id === id)?.rotationDeg === 180;
   /** The module in focus and those beside it, which have no place in the picture until they have all arrived. */
   const focusInPicture = (focused: PickPanel, view: Viewport): ModuleInPicture | null => {
     const module = moduleInPicture(focused, isTurned(focused.instanceId), camera, view),
@@ -130,7 +130,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     };
   };
   const cableJacks = (cableId: string, view: Viewport) => {
-    const cable = props().project.patch.connections.find(({ id }) => id === cableId);
+    const cable = patchOf(props()).patch.connections.find(({ id }) => id === cableId);
     return jacksInView(
       seen.patching.anchors,
       cable ? [endpointKey(cable.from), endpointKey(cable.to)] : [],
@@ -140,7 +140,9 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   };
   const reportPlaces = () => {
     const view = viewportOf(host),
-      { project, selectedInstanceId, menuCableId, focusedId } = props();
+      { menuCableId, rack } = props(),
+      { selectedInstanceId, focusedId } = rack ?? {},
+      project = patchOf(props());
     const { thing, plus, cable: between } = seen.flow() ? NO_HANDLES : seen.desk(),
       // The menu belongs to a cable of the rack or to one between things.
       menued = menuCableId ?? between;
@@ -187,12 +189,13 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   };
   /** Tells the handles of case mode where the upright rows are. */
   const reportCase = () => {
-    const { reportCase: report, project } = props();
+    const { rack } = props(),
+      report = rack?.reportCase;
     if (!report) return;
     const view = viewportOf(host),
       { left, top } = host.getBoundingClientRect();
     report(
-      uprightRows(project.case).flatMap(({ id, capacityHp }) => {
+      uprightRows(rack.project.case).flatMap(({ id, capacityHp }) => {
         const surface = rows(id),
           corners = surface && rowInPicture(surface, capacityHp * HP_MM, camera, view);
         return corners

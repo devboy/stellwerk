@@ -92,7 +92,7 @@ export function plugIn(project: Project, hand: Exclude<CableInHand, { kind: 'loo
 }
 
 /** Why the held end cannot go into this jack, as its plug does not fit, or null. */
-export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: Endpoint): string | null {
+export function whyUnpluggable(project: Patched, hand: CableInHand, endpoint: Endpoint): string | null {
   const plugged = heldCable(project, hand)?.plugged,
     from = plugged && endpointInfo(project, plugged).port,
     to = endpointInfo(project, endpoint).port;
@@ -100,7 +100,7 @@ export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: En
 }
 
 /** Whether a cable from the held one's other end to this jack is the usual thing to do. Unusual pairs still work. */
-export function makesSense(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
+export function makesSense(project: Patched, hand: CableInHand, endpoint: Endpoint): boolean {
   const plugged = heldCable(project, hand)?.plugged;
   if (!plugged) return true;
   if (equalEndpoints(plugged, endpoint) || whyUnpluggable(project, hand, endpoint)) return false;

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { patchOf } from '../views/scene';
 import type { FollowsModule } from '../views/focus/followModule';
 import type { RackTarget } from '../views/rackGesture';
-import type { Project } from '../generated/contracts';
 import { overlayContent } from '../overlays/labels';
 import { RackOverlays, type Overlays } from '../overlays/RackOverlays';
 import { PerformanceMeter } from './PerformanceMeter';
@@ -23,7 +23,7 @@ export type Rack3DProps = RackSceneProps & {
 };
 
 /** What the pointer is on, in the words both views share. */
-function targetOf(project: Project, hover: HoverTarget | null): RackTarget {
+function targetOf(project: ReturnType<typeof patchOf>, hover: HoverTarget | null): RackTarget {
   const { instanceId, site, cable, holder } = hover ?? {};
   if (cable) {
     const { id: cableId, side } = cable;
@@ -108,7 +108,9 @@ export function Rack3D(props: Rack3DProps) {
   // After every render; the scene works out itself what a change asks of it.
   useEffect(() => sceneRef.current?.update());
 
-  const { project, cableInHand, menuCableId, focusedId, active } = props;
+  const { cableInHand, menuCableId, rack, active } = props,
+    project = patchOf(props),
+    focusedId = rack?.focusedId ?? null;
   const carry = (pointerId: number, at: { x: number; y: number }, time: number) =>
     sceneRef.current?.followPress(pointerId, at, time) ?? true;
   return (

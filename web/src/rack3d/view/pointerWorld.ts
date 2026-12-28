@@ -9,7 +9,7 @@ import type { CameraDirector } from './cameraDirector.ts';
 import type { DeskPointer } from './deskPointer.ts';
 import type { Look } from './look.ts';
 import type { Patching } from './patching.ts';
-import type { RackModel } from './rackModel.ts';
+import type { AtHand } from './rackAtHand.ts';
 import { modulesIn, viewportOf } from './screenSpace.ts';
 import type { SpecialViews } from './specialViews.ts';
 
@@ -21,7 +21,7 @@ export type PointerParts = {
   cables: CableLayer;
   stand: CableStand;
   carried: CarriedModules;
-  model: RackModel;
+  model: AtHand;
   patching: Patching;
   look: Look;
   views: SpecialViews;

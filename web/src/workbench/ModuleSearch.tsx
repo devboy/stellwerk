@@ -7,6 +7,7 @@ import { loadModules, moduleInFull, useArrivals, useLibrary } from '../client/li
 import type { Definition, Instance } from '../generated/contracts';
 import { summaryOf } from '../model/description';
 import { Thumbnail } from '../views/ui/Thumbnail';
+import type { RackInView } from './api';
 import type { WorkbenchInside } from './coreActions';
 import { keyNames } from './keys';
 import { withPanel, type PanelOption } from '../model/moduleLook';
@@ -75,8 +76,9 @@ function roomWords(project: Project, { definition, fitsIn }: FoundModule): strin
     : 'no free place wide enough';
 }
 
-export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
-  const { project, view, openSheet, takeModules, takeNewModule, showFound, notify } = workbench;
+export function ModuleSearch({ workbench, rack }: { workbench: WorkbenchInside; rack: RackInView }) {
+  const { view, openSheet, takeModules, takeNewModule, showFound, notify } = workbench,
+    { project } = rack;
   const lastPanels = useLastPanels(),
     library = useLibrary(),
     arrivals = useArrivals(),

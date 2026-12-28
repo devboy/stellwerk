@@ -1,4 +1,5 @@
 import { askForReload, loadPart } from '../loading/parts';
+import { unheard } from '../views/scene';
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '../design';
 import { useFolding } from '../spatial/flat/useFolding';
@@ -138,7 +139,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     three = useRef<RackScene | null>(null);
   const phase = useFolding(
     visible ? 'rack' : 'plan',
-    ready && scene.animations && !scene.focusedId && !scene.modulesInHand,
+    ready && scene.animations && !!scene.rack && !scene.rack.focusedId && !scene.rack.modulesInHand,
     ready,
     () => three.current,
   );
@@ -179,7 +180,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
           <View
             key={attempt}
             {...scene}
-            reportCase={visible ? scene.reportCase : null}
+            rack={unheard(scene.rack, visible)}
             active={visible || folding}
             onScene3D={next => {
               three.current = next;

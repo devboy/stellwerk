@@ -101,7 +101,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         if (!(await show({ id: racks[0]! }))) return false;
         latest.current.camera({ to: 'desk' });
         const takeOut = async () => {
-          if (!(await show({ id: openId }))) return;
+          if (openId !== null && !(await show({ id: openId }))) return;
           await store.change(current => deleteVersions(current, racks));
           latest.current.deletedRacks(racks);
         };

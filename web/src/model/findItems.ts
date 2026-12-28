@@ -1,3 +1,4 @@
+import type { Patched } from './patched.ts';
 import type { Project } from '../generated/contracts.ts';
 import { createNames } from './names.ts';
 import { placeName, placeOf } from './place.ts';
@@ -14,7 +15,7 @@ export type FoundItem = {
 } & ({ selection: Selection; tagId?: never } | { tagId: string; selection?: never });
 
 /** Looks for modules, tags and cables that contain every word of the query. An empty query finds everything. */
-export function findItems(project: Project, query: string): FoundItem[] {
+export function findItems(project: Patched, query: string): FoundItem[] {
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const names = createNames(project);
   const found: FoundItem[] = [];

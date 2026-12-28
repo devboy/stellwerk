@@ -5,10 +5,9 @@ import { emphasise } from './cableEmphasis.ts';
 
 const project = patched(cable('a', 'one.out', 'two.in'), cable('b', 'two.out', 'three.in'));
 const looked = (changes: Partial<Parameters<typeof emphasise>[0]>) => ({
-  project,
+  rack: { project } as Parameters<typeof emphasise>[0]['rack'],
   highlightedCables: null,
   lit: null,
-  marks: [],
   presentation: { faceplateOpacity: 1, cables: 'all' as const },
   cableInHand: null,
   ...changes,
@@ -22,7 +21,15 @@ test('a cable that has stepped back comes forward while it is pointed at, and po
 
 test('where the rack sinks into dusk only marked cables stay, but choosing among racks leaves all', () => {
   const shown = (look: 'compare' | 'choose') =>
-    emphasise(looked({ lit: { look, instanceIds: [] }, marks: [{ kind: 'added', cableId: 'b' }] }), null).lit;
+    emphasise(
+      looked({
+        lit: { look, instanceIds: [] },
+        rack: { project, marks: [{ kind: 'added', cableId: 'b' }] } as unknown as Parameters<
+          typeof emphasise
+        >[0]['rack'],
+      }),
+      null,
+    ).lit;
   assert.deepEqual(shown('compare'), new Set(['b']));
   assert.equal(shown('choose'), null);
 });

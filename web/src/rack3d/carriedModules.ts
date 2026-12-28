@@ -129,7 +129,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
 
   const aimAt = (at: THREE.Ray, hand: ModulesInHand, leader: PlacedModule): { aim: Aim; below: Below | null } => {
     const { modules, picker } = world,
-      { project } = world.props();
+      { project } = world.props().rack!;
     const solid = picker.blockerDistance(at),
       surfaces = picker.surfaces(at),
       grip = gripOf(hand, leader),
@@ -192,7 +192,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
   const membersOf = (hand: ModulesInHand, leader: PlacedModule): Member[] => {
     const grip = gripOf(hand, leader),
       pitch = formatOf(leader.definition) ? SHALLOW_PITCH_MM : PITCH_MM;
-    return [...offsetsInHand(world.props().project, hand)].flatMap(([id, { rows, hp }]) => {
+    return [...offsetsInHand(world.props().rack!.project, hand)].flatMap(([id, { rows, hp }]) => {
       const module = world.modules.get(id);
       if (!module) return [];
       const { definition } = module;
@@ -224,7 +224,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
 
   /** Desk positions of the modules in hand and of all others, if the plan puts them there. */
   const followDrop = (hand: ModulesInHand) => {
-    const { drop } = world.props();
+    const drop = world.props().rack?.drop;
     if (drop && !(pointer.drop && sameAim(pointer.drop, drop.aim))) {
       const asked = pointer.reported.findIndex(aim => sameAim(aim, drop.aim));
       if (asked >= 0) pointer.reported = pointer.reported.slice(asked);
@@ -237,7 +237,9 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
 
   /** What is selected comes out of the rack a little. */
   const selectedForward = (): [string, ModulePlace][] => {
-    const { selectedIds, selectedInstanceId } = world.props();
+    const rack = world.props().rack;
+    if (!rack) return [];
+    const { selectedIds, selectedInstanceId } = rack;
     return [...selectedIds].flatMap((id): [string, ModulePlace][] => {
       const place = world.modules.get(id)?.place;
       return place && (place.kind === 'row' || place.kind === 'desk')
@@ -265,10 +267,10 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
     frames.map(([id, frame]) => [id, { kind: 'air', frame }]);
 
   const placesInHand = (): { places: [string, ModulePlace][] } => {
-    const { project, modulesInHand: hand, drop } = world.props(),
+    const { project, modulesInHand: hand = null, drop } = world.props().rack ?? {},
       leader = hand && world.modules.get(hand.leader);
     footprints = new Map();
-    if (!hand || !leader) return { places: selectedForward() };
+    if (!project || !hand || !leader) return { places: selectedForward() };
     followDrop(hand);
     members = membersOf(hand, leader);
     pointer.target ??= targetAsSeen(hand, leader);
@@ -310,7 +312,8 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
       return x >= 0 && x <= definition!.hp * HP_MM && met.y >= 0 && met.y <= place.row.pitchMm ? { x, y: met.y } : null;
     },
     aim(ray) {
-      const { modulesInHand: hand, drop, onAim } = world.props(),
+      const { modulesInHand: hand, drop } = world.props().rack ?? {},
+        { onAim } = world.props(),
         leader = hand && world.modules.get(hand.leader);
       if (!hand || !leader) return false;
       const { aim, below } = aimAt(ray, hand, leader),
@@ -330,7 +333,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
       return took;
     },
     show() {
-      const { modulesInHand: hand } = world.props(),
+      const hand = world.props().rack?.modulesInHand ?? null,
         inHand = new Set(hand?.ids);
       // Where they are seen now, before anything is put anywhere else.
       const { places } = placesInHand(),
@@ -373,7 +376,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
     },
     step(seconds, animated) {
       const moving = moves.step(seconds, animated),
-        { modulesInHand } = world.props();
+        { modulesInHand } = world.props().rack ?? {};
       const hung =
         !!modulesInHand && !!pointer.target && block.step(seconds, pointer.target, world.rig.camera, animated);
       if (landing.size) {
@@ -382,10 +385,10 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
       }
       return moving || hung;
     },
-    moving: () => new Set([...(world.props().modulesInHand?.ids ?? []), ...moves.onTheWay()]),
-    held: () => new Set([...(world.props().modulesInHand?.ids ?? []), ...landing]),
+    moving: () => new Set([...(world.props().rack?.modulesInHand?.ids ?? []), ...moves.onTheWay()]),
+    held: () => new Set([...(world.props().rack?.modulesInHand?.ids ?? []), ...landing]),
     shadowOutline() {
-      const inHand = world.props().modulesInHand?.ids;
+      const inHand = world.props().rack?.modulesInHand?.ids;
       const all = inHand
         ? members
         : [...landing].flatMap(id => {

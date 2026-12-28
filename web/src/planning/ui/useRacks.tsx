@@ -5,7 +5,7 @@ import type { MenuEntry } from '../../design';
 import { counted } from '../../model/counted';
 import type { Action, Feature, Workbench } from '../../workbench/api';
 import { canDelete, deletedGroups, goesWith } from '../model/racks';
-import { freeAmong, RACK_ID, versions } from '../model/workspace';
+import { freeAmong, versions } from '../model/workspace';
 import { useRecentRacks } from '../store/useRecentRacks';
 import { useRackSizes } from '../store/useRackSizes';
 import { useVersionProject } from '../store/useVersionProject';
@@ -42,15 +42,17 @@ export function useRacks(
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false),
     [coming, setComing] = useState<Case | null>(null);
-  const recent = useRecentRacks(planner?.open.id ?? RACK_ID),
+  const rack = workbench.rack,
+    openId = planner?.open?.id;
+  const recent = useRecentRacks(openId ?? rack?.id ?? null),
     lately = (id: string) => recent.indexOf(id) + 1 || Infinity;
   const isOpen = workbench.sheet === RACKS,
     wanted = useRested(here),
-    seen = planner?.versions.find(({ id }) => id === wanted && id !== planner.open.id);
+    seen = planner?.versions.find(({ id }) => id === wanted && id !== openId);
   const sizes = useRackSizes(
-    { id: planner?.open.id ?? RACK_ID, project: workbench.project },
+    rack && { id: rack.id, project: rack.project },
     // All of them are listed on the screen; the question names the size of the one.
-    (planner?.versions ?? []).map(({ id }) => id).filter(id => id !== planner!.open.id && (isOpen || id === doomed)),
+    (planner?.versions ?? []).map(({ id }) => id).filter(id => id !== openId && (isOpen || id === doomed)),
   );
   const { project } = useVersionProject(isOpen && seen ? seen.id : null, null);
   const shown = useMemo(
@@ -60,17 +62,19 @@ export function useRacks(
   // A rack that goes or comes back was not pointed at again, so nothing is looked at.
   const listed = planner?.versions.map(({ id }) => id).join();
   useEffect(() => setHere(null), [listed]);
+  const looked = shown?.project ?? rack?.project;
   useScenery(workbench, isOpen, {
     shown,
-    cables: isOpen ? allCables(shown?.project ?? workbench.project) : null,
+    cables: isOpen && looked ? allCables(looked) : null,
     light: { look: 'choose', instanceIds: [] },
   });
   // The case of a new rack stands behind the sheet, empty, as it is chosen.
   const choosingCase = workbench.sheet === NEW_RACK,
     empty = useMemo(
       () =>
-        coming && {
-          project: { ...workbench.project, case: coming, instances: [], patch: { connections: [], paths: [] } },
+        coming &&
+        rack && {
+          project: { ...rack.project, case: coming, instances: [], patch: { connections: [], paths: [] } },
           marks: [],
           name: 'New rack',
         },
@@ -128,9 +132,9 @@ export function useRacks(
     setDoomed(id);
   };
 
-  const during = { during: RACKS, group: 'Plan', when: () => !renaming && !doomed } as const;
+  const during = { during: RACKS, group: 'Plan', when: () => !!chosen && !renaming && !doomed } as const;
   /** The racks of one's own that don't stand here, those open lately first; the top bar names only those that do. */
-  const standing = new Set([open.id, ...(workbench.desk?.things.flatMap(({ rack }) => rack ?? []) ?? [])]),
+  const standing = new Set([open?.id, ...(workbench.desk?.things.flatMap(({ rack }) => rack ?? []) ?? [])]),
     elsewhere = versions(workspace)
       .filter(({ id }) => !standing.has(id))
       .sort((a, b) => lately(a.id) - lately(b.id))
@@ -152,60 +156,65 @@ export function useRacks(
       keys: ['b'],
       run: () => showScreen(),
     },
-    {
-      id: 'planning.new-desk',
-      title: 'New desk…',
-      words: 'studio start fresh empty rack',
-      group: 'Plan',
-      run: startNewDesk,
-    },
-    {
-      id: 'planning.new',
-      title: 'New rack…',
-      words: 'empty case start',
-      group: 'Plan',
-      run: () => {
-        // Where there is a desk, a new rack comes to it.
-        if (workbench.desk) workbench.putNextRackOnDesk(true);
-        openSheet(NEW_RACK);
-      },
-    },
-    {
-      id: 'planning.rename',
-      title: 'Rename this rack',
-      inMenu: 'Rename',
-      group: 'Plan',
-      run: () => setNaming(open.id),
-    },
-    {
-      id: 'planning.duplicate',
-      title: 'Duplicate this rack as a variation',
-      inMenu: 'Duplicate as variation',
-      words: 'copy version idea try',
-      group: 'Plan',
-      keys: ['i'],
-      run: () => duplicate(open.id),
-    },
-    {
-      id: 'planning.lock',
-      title: planner.locked ? 'Unlock the modules' : 'Lock the modules in place',
-      inMenu: 'Lock modules',
-      checked: planner.locked,
-      words: 'protect real rack',
-      group: 'Plan',
-      run: () => void planner.setLocked(!planner.locked),
-    },
-    {
-      id: 'planning.delete',
-      title: 'Delete this rack…',
-      inMenu: 'Delete…',
-      look: 'remove',
-      words: 'remove trash',
-      group: 'Plan',
-      detail: canDelete(workspace, open.id) ? undefined : 'Your only rack can’t be deleted',
-      when: () => canDelete(workspace, open.id),
-      run: () => askToDelete(open.id),
-    },
+    // Making one needs a case and a library to start from, and the rest is about the rack in view.
+    ...(open
+      ? ([
+          {
+            id: 'planning.new-desk',
+            title: 'New desk…',
+            words: 'studio start fresh empty rack',
+            group: 'Plan',
+            run: startNewDesk,
+          },
+          {
+            id: 'planning.new',
+            title: 'New rack…',
+            words: 'empty case start',
+            group: 'Plan',
+            run: () => {
+              // Where there is a desk, a new rack comes to it.
+              if (workbench.desk) workbench.putNextRackOnDesk(true);
+              openSheet(NEW_RACK);
+            },
+          },
+          {
+            id: 'planning.rename',
+            title: 'Rename this rack',
+            inMenu: 'Rename',
+            group: 'Plan',
+            run: () => setNaming(open.id),
+          },
+          {
+            id: 'planning.duplicate',
+            title: 'Duplicate this rack as a variation',
+            inMenu: 'Duplicate as variation',
+            words: 'copy version idea try',
+            group: 'Plan',
+            keys: ['i'],
+            run: () => duplicate(open.id),
+          },
+          {
+            id: 'planning.lock',
+            title: planner.locked ? 'Unlock the modules' : 'Lock the modules in place',
+            inMenu: 'Lock modules',
+            checked: planner.locked,
+            words: 'protect real rack',
+            group: 'Plan',
+            run: () => void planner.setLocked(!planner.locked),
+          },
+          {
+            id: 'planning.delete',
+            title: 'Delete this rack…',
+            inMenu: 'Delete…',
+            look: 'remove',
+            words: 'remove trash',
+            group: 'Plan',
+            detail: canDelete(workspace, open.id) ? undefined : 'Your only rack can’t be deleted',
+            when: () => canDelete(workspace, open.id),
+            run: () => askToDelete(open.id),
+          },
+        ] satisfies Action[])
+      : []),
     {
       id: 'planning.deleted',
       title: 'Bring back a deleted rack',
@@ -218,26 +227,26 @@ export function useRacks(
       id: 'planning.racks.rename',
       title: 'Rename this rack',
       keys: ['r'],
-      run: () => setRenaming(chosen.id),
+      run: () => setRenaming(chosen!.id),
       ...during,
     },
     {
       id: 'planning.racks.duplicate',
       title: 'Duplicate this rack as a variation',
       keys: ['i'],
-      run: () => duplicate(chosen.id),
+      run: () => duplicate(chosen!.id),
       ...during,
     },
     {
       id: 'planning.racks.delete',
       title: 'Delete this rack…',
       keys: ['delete', 'backspace'],
-      run: () => askToDelete(chosen.id),
+      run: () => askToDelete(chosen!.id),
       ...during,
-      when: () => !renaming && !doomed && canDelete(workspace, chosen.id),
+      when: () => !!chosen && !renaming && !doomed && canDelete(workspace, chosen.id),
     },
     ...versions(workspace)
-      .filter(({ id }) => id !== open.id)
+      .filter(({ id }) => id !== open?.id)
       .map((version): Action => ({
         id: `planning.open.${version.id}`,
         title: `Open ${version.name}`,
@@ -251,18 +260,22 @@ export function useRacks(
 
   return {
     actions,
-    title: {
-      mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id)) ? 'Variation' : undefined,
-      text: open.name,
-      locked: planner.locked,
-      naming:
-        naming === open.id
-          ? {
-              onName: (name: string) => void planner.rename(open.id, name),
-              onClose: () => setNaming(null),
-            }
-          : undefined,
-    } satisfies Feature['title'],
+    title: open
+      ? ({
+          mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id))
+            ? 'Variation'
+            : undefined,
+          text: open.name,
+          locked: planner.locked,
+          naming:
+            naming === open.id
+              ? {
+                  onName: (name: string) => void planner.rename(open.id, name),
+                  onClose: () => setNaming(null),
+                }
+              : undefined,
+        } satisfies Feature['title'])
+      : undefined,
     sheet: isOpen ? (
       <RacksSheet
         planner={planner}
@@ -281,9 +294,9 @@ export function useRacks(
         onCompareOutside={compareOutside}
         onClose={() => openSheet(null)}
       />
-    ) : workbench.sheet === NEW_RACK ? (
+    ) : workbench.sheet === NEW_RACK && rack && open ? (
       <NewRackSheet
-        open={workbench.project.case}
+        open={rack.project.case}
         rack={open.name}
         propose={wanted => freeAmong(wanted, versions(workspace))}
         forDesk={workbench.rackForDesk}

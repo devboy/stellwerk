@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { indexProject } from '../../model/projectIndex.ts';
-import { type SceneProps } from '../../views/scene.ts';
+import { patchOf, type SceneProps } from '../../views/scene.ts';
 import { runInPieces, type Breather, type Pieces } from '../backgroundWork.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import { buildsOneByOne } from '../gpuFence.ts';
@@ -30,7 +30,8 @@ export type Loading = {
   desk(): Promise<void>;
   /** Puts the prints that have arrived on all that stands. */
   print(): Generator<void, void>;
-  model: RackModel;
+  /** The rack at hand, if there is one. */
+  rack(): RackModel | null;
   surroundings: Surroundings;
   cables: CableLayer;
   pipeline: Pipeline;
@@ -55,7 +56,7 @@ export async function loadRack({
   room,
   desk,
   print,
-  model,
+  rack,
   surroundings,
   cables,
   pipeline,
@@ -81,9 +82,10 @@ export async function loadRack({
     await finished;
     await room.compileShadows();
   };
-  const { project, presentation } = props();
-  const { drawn } = indexProject(project);
-  for (const definition of new Set(project.instances.map(drawn)))
+  const { presentation } = props(),
+    patched = patchOf(props());
+  const { drawn } = indexProject(patched);
+  for (const definition of new Set(patched.instances.map(drawn)))
     if (definition) faceplates.isReadable(definition, presentation?.faceplateOpacity ?? 1);
   const outstanding = () => faceplates.pending().unread + faceplates.pending().undrawn + room.pending();
   const catchUp = async () => {
@@ -103,8 +105,9 @@ export async function loadRack({
   // Hardware takes its sizes and colours from the prints, so every module waits for its own.
   for (let unread = Infinity; unread > 0 && !stopped();) {
     reportPrints();
-    const next = faceplates.pending().unread;
-    if (next < unread) await run(model.sync(true));
+    const next = faceplates.pending().unread,
+      hand = rack();
+    if (next < unread && hand) await run(hand.sync(true));
     else await catchUp();
     unread = next;
   }

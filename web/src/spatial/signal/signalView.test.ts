@@ -38,7 +38,7 @@ function view() {
     rack: { stands: () => new THREE.Matrix4() },
   } as unknown as ViewKit;
   const signal = createSignalView(kit, () => world),
-    rack = { project: {} as never, caseBounds: new THREE.Box3() };
+    rack = { project: {} as never, rack: null, caseBounds: new THREE.Box3() };
   /** Runs frames for some seconds, and says how many of them asked for another and drew. */
   const run = (seconds: number, animated = true) => {
     let wanted = 0,

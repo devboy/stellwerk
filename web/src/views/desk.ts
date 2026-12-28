@@ -63,8 +63,8 @@ export type DeskState = {
   /** The desk's own id. */
   id: string;
   things: readonly ThingView[];
-  /** The id of the thing that is the rack at hand. */
-  atHand: string;
+  /** The id of the thing that is the rack at hand, or null on a desk without one. */
+  atHand: string | null;
   cables: readonly DeskCableView[];
   /** The tags the cables name. */
   tags: readonly DeskTag[];

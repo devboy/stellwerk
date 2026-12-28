@@ -2,6 +2,7 @@ import { arrangementOf } from '../cableFrames.ts';
 import * as THREE from 'three';
 import { frameAt, middleOf, type Point, type Rect } from '../../model/desk/outline.ts';
 import type { DeskScene } from '../../views/desk.ts';
+import { firstRack, holderStands, leastAcross } from '../../views/subject.ts';
 import { DESK_GRID } from '../../generated/contracts.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { CableStand } from '../cableStand.ts';
@@ -64,11 +65,32 @@ export type SurroundingParts = {
   opened(): string;
 };
 
-/** The light is made for the first thing; everything else is added to it. */
-function litBy(first: THREE.Box3, others: readonly THREE.Box3[]): Lit {
+/** How deep and high the light takes a bare table to be worked on. */
+const BARE_MM = { depth: 300, height: 100 };
+
+/**
+ * The light is made for the first rack; everything else is added to it. Without one it is made for all that stands, as
+ * widely as the picture shows it.
+ */
+function litBy(standing: readonly Standing[], cases: readonly THREE.Box3[]): Lit {
+  const rack = firstRack(standing);
+  let own: THREE.Box3, others: readonly THREE.Box3[];
+  if (rack) {
+    own = cases[standing.indexOf(rack)]!;
+    others = cases.filter(box => box !== own);
+  } else {
+    own = cases.length
+      ? cases.reduce((all, box) => all.union(box), new THREE.Box3())
+      : new THREE.Box3(
+          new THREE.Vector3(0, 0, -BARE_MM.depth / 2),
+          new THREE.Vector3(0, BARE_MM.height, BARE_MM.depth / 2),
+        );
+    [own.min.x, own.max.x] = leastAcross(own.min.x, own.max.x);
+    others = [];
+  }
   const added = others.length ? others.reduce((box, taken) => box.union(taken), new THREE.Box3()) : null,
-    { x, y, z } = (added ?? first).clone().union(first).getCenter(new THREE.Vector3());
-  return { own: first, added, middle: { x, y, z } };
+    { x, y, z } = (added ?? own).clone().union(own).getCenter(new THREE.Vector3());
+  return { own, added, middle: { x, y, z } };
 }
 
 export function createSurroundings({
@@ -90,14 +112,26 @@ export function createSurroundings({
     obstacles: Obstacle[] = [],
     arranged = '';
   let resting: { key: string; solids: Obstacle[] } = { key: '', solids: [] };
+  /** The holder is in the picture: it hangs on a rack or stands by itself. */
+  let holds = false;
+  /** What the room is called by, and the desk whose things stood without a rack when it was last laid out. */
+  let named = { name: '', opened: '', bare: null as string | null };
+  /** A rack that comes to a desk which had none is no other place: the room glides to it instead of being made anew. */
+  const roomName = (bare: boolean) => {
+    const now = opened(),
+      id = desk()?.id ?? null,
+      name = now === named.opened || (named.bare !== null && named.bare === id) ? named.name : now;
+    named = { name, opened: now, bare: bare ? id : null };
+    return name;
+  };
 
   /** The world is the frame of the first thing; all are turned about their middle and put where their place says. */
   const putInPlace = (all: readonly Standing[]) => {
-    const first = all[0]!.unit;
-    origin = middleOf(first.outline());
+    const first = all[0]?.unit;
+    origin = first ? middleOf(first.outline()) : { x: 0, z: 0 };
     for (const { unit, place } of all) {
       const { x, z, yaw } = frameAt(unit.outline(), place, origin);
-      unit.object.position.set(x, first.floor - unit.floor, z);
+      unit.object.position.set(x, first!.floor - unit.floor, z);
       // All of it, as a view may have a device elsewhere, smaller and tilted, and the room is measured from here.
       unit.object.rotation.set(0, yaw, 0);
       unit.object.scale.setScalar(1);
@@ -108,12 +142,13 @@ export function createSurroundings({
 
   /** The frame the holder hangs or stands in: that of the first rack, or of the spot on the desk its stand was put on. */
   const putUpHolder = (all: readonly Standing[]) => {
-    const rack = all.find(item => item.kind === 'rack')!.unit,
+    const rack = firstRack(all)?.unit,
       stand = desk()?.holder?.stand;
+    holds = holderStands(all, stand);
     if (stand) {
       holder.position.set(origin.x + stand.x * DESK_GRID.stepMm, 0, origin.z + stand.z * DESK_GRID.stepMm);
       holder.rotation.set(0, yawOf(stand.turn), 0);
-    } else {
+    } else if (rack) {
       holder.position.copy(rack.object.position);
       holder.quaternion.copy(rack.object.quaternion);
     }
@@ -127,11 +162,12 @@ export function createSurroundings({
       const all = things.update();
       for (const { unit } of all) yield* unit.arrange();
       putInPlace(all);
-      const [first, ...others] = all.map(({ unit }) => unit.footprint());
+      const footprints = all.map(({ unit }) => unit.footprint()),
+        [first, ...others] = footprints;
       const shown = desk();
       const next = planWorkspace(
-        first!.case,
-        first!.beside,
+        first?.case ?? null,
+        first?.beside,
         others.flatMap(({ case: taken, beside }) => [
           taken,
           ...[...beside.gear.values()].map(({ x, z, width, depth }) => ({
@@ -152,11 +188,12 @@ export function createSurroundings({
         key = nextKey;
         // The light stays where it is while a thing is carried about under it.
         lit = litBy(
-          first!.case,
-          others.map(({ case: taken }) => taken),
+          all,
+          footprints.map(({ case: taken }) => taken),
         );
-        const rack = all.find(item => item.kind === 'rack')!.unit;
-        stand.arrange(rack.cabinet, next.desk.topY, setup());
+        const rack = firstRack(all);
+        if (!holds) stand.putAway();
+        else stand.arrange(rack?.kind === 'rack' ? rack.unit.cabinet : null, next.desk.topY, setup());
         arranged = arrangementOf(
           next.desk.topY,
           all.map(({ unit }) => unit.key),
@@ -164,7 +201,7 @@ export function createSurroundings({
         obstacles = [
           ...all.flatMap(({ unit }) => unit.solids()),
           tabletop(next.desk, next.desk.topY),
-          solidAt(stand.obstacle(), holder.matrixWorld),
+          ...(holds ? [solidAt(stand.obstacle(), holder.matrixWorld)] : []),
         ];
       }
       // The desk and the room are fitted to the first thing, and stay put while one is carried about on them.
@@ -172,7 +209,7 @@ export function createSurroundings({
       layout = layout && shown?.inHand ? withStudio(layout, next) : next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
-      yield* room.arrange(layout, lit, studioVisible(), opened());
+      yield* room.arrange(layout, lit, studioVisible(), roomName(all.length > 0 && !firstRack(all)));
       // The speakers can be patched once there is a desk.
       // The speakers are part of the surroundings: without those there is nothing their jacks would be on.
       speakers.show(!!shown && studioVisible());
@@ -198,7 +235,7 @@ export function createSurroundings({
     },
     lift(above) {
       const all = things.standing(),
-        floor = all[0]!.unit.floor;
+        floor = all[0]?.unit.floor ?? 0;
       let moved = false;
       for (const { id, unit } of all) {
         const y = floor - unit.floor + (id === null ? 0 : above(id));

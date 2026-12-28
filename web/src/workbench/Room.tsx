@@ -3,7 +3,7 @@ import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
 import { focusOf, FocusSheet } from '../views/focus/FocusSheet';
-import type { SceneSlots } from '../views/scene';
+import { unheard, type SceneSlots } from '../views/scene';
 import { useDefinitionEditor } from '../catalog/useDefinitionEditor';
 import type { useProject } from '../client/useProject';
 import { gather } from './actions';
@@ -90,18 +90,21 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       ?.run();
   useTestHook(workbench, scene, actions, busy);
 
-  const focused = focusOf(workbench),
+  /** The rack that is written and spoken about, as it is drawn; none without one in view. */
+  const shown = scene.rack?.project,
+    focused = focusOf(workbench),
     { menuCableId } = scene;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
-    cableMenu: menuCableId ? (
+    cableMenu: menuCableId && workbench.rack && (
       <CableMenu
         key={[...scene.selectedCableIds].join()}
         workbench={workbench}
+        rack={workbench.rack}
         cableIds={[...scene.selectedCableIds]}
         field={view.menuField}
       />
-    ) : null,
+    ),
     focusSheet:
       focused && hand.kind !== 'modules'
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
@@ -168,18 +171,14 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             onUnavailable={unavailable}
           >
             {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
-            <Rack2D
-              {...parts}
-              asked={workbench.view === '2D'}
-              reportCase={workbench.view === '2D' ? parts.reportCase : null}
-            />
+            <Rack2D {...parts} asked={workbench.view === '2D'} rack={unheard(parts.rack, workbench.view === '2D')} />
           </Rack3DLayer>
         </ErrorBoundary>
         <p id="rack-summary" className="k-unseen">
-          {rackSummary(scene.project, workbench.shown?.told)}
+          {shown && rackSummary(shown, workbench.shown?.told)}
         </p>
         <p className="k-unseen" role="status">
-          {view.desk.spoken ?? spokenState(scene.project, workbench)}
+          {view.desk.spoken ?? (shown && spokenState(shown, workbench))}
         </p>
       </main>
       {lookOnly ? (
@@ -207,7 +206,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               />
             )}
             {(sheet === null || hand.kind !== 'empty') && (
-              <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} desk={view.desk} />
+              <Hints workbench={workbench} actions={actions} shown={shown} guide={guide} desk={view.desk} />
             )}
             {tip}
             {workbench.tagFilter.cables && <TagLine workbench={workbench} between={view.desk.patch} />}
@@ -218,7 +217,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               />
             )}
             <div style={waiting}>
-              <OpenSheet workbench={workbench} view={view} shown={scene.project} features={features} files={files} />
+              <OpenSheet workbench={workbench} view={view} shown={shown} features={features} files={files} />
             </div>
           </>
         )

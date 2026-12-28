@@ -204,7 +204,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     pending = null;
     if (!at) return;
     const rested = at.x === last?.x && at.y === last.y,
-      { drop } = world.props();
+      { drop } = world.props().rack ?? {};
     last = at;
     if (press.follow(at)) return;
     const full = hand();

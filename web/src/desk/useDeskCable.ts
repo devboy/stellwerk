@@ -11,8 +11,8 @@ type Options = {
   project: Project | undefined;
   parts: DeskParts;
   cables: readonly DeskCable[];
-  /** The thing that is the rack at hand. */
-  atHand: string;
+  /** The thing that is the rack at hand, or null. */
+  atHand: string | null;
   carryOut: Workbench['carryOut'];
   notify(text: string): void;
   /** A cable between things went in. */
@@ -35,7 +35,8 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
   }, [!carried]);
 
   const rackEnd = ({ instanceId, portId }: Endpoint): DeskEnd => ({
-    thing: atHand,
+    // Every way here begins at a jack of the rack, so there is one.
+    thing: atHand!,
     instance: instanceId,
     port: portId,
   });
@@ -55,7 +56,7 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
-    if (!carried || !project || saving.current) return;
+    if (!carried || saving.current) return;
     if (!plugged) {
       setAway({ plugged: to, moving: null });
       return;

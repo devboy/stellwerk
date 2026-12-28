@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { SceneProps } from '../../views/scene.ts';
+import type { FoundModules } from '../../views/scene.ts';
 import { wheelTravel } from '../../views/wheelTravel.ts';
 import type { SearchView } from './searchView.ts';
 
@@ -25,7 +25,7 @@ export function createSearchInput({
   canvas: HTMLCanvasElement;
   camera: THREE.Camera;
   search: SearchView;
-  found(): SceneProps['found'];
+  found(): FoundModules | null;
   wake(): void;
 }): { dispose(): void } {
   const raycaster = new THREE.Raycaster(),

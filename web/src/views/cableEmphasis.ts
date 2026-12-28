@@ -1,7 +1,8 @@
-import type { Endpoint, Project } from '../generated/contracts.ts';
+import type { Endpoint } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
 import { LIGHT } from '../design/scene.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
-import type { SceneProps } from './scene.ts';
+import { patchOf, type SceneProps } from './scene.ts';
 
 /** What the pointer rests on, as far as cables are concerned. */
 export type PointedAt = { cableId: string } | { jack: Endpoint } | { instanceId: string } | null;
@@ -16,7 +17,7 @@ export type CableEmphasis = {
   shown: ReadonlySet<string> | null;
 };
 
-export function cablesAt(project: Project, pointed: PointedAt): ReadonlySet<string> | null {
+export function cablesAt(project: Patched, pointed: PointedAt): ReadonlySet<string> | null {
   if (!pointed) return null;
   if ('cableId' in pointed) return new Set([pointed.cableId]);
   const touches =
@@ -27,19 +28,18 @@ export function cablesAt(project: Project, pointed: PointedAt): ReadonlySet<stri
   return ids.length ? new Set(ids) : null;
 }
 
-type Looked = Pick<
-  SceneProps,
-  'project' | 'highlightedCables' | 'lit' | 'marks' | 'presentation' | 'cableInHand' | 'desk'
->;
+type Looked = Pick<SceneProps, 'rack' | 'highlightedCables' | 'lit' | 'presentation' | 'cableInHand' | 'desk'>;
 
 /**
  * Which cables stand out and which are drawn at all, the same in 2D and 3D. `pointed` is what the pointer rests on while
  * the hand is empty. Where not all cables are drawn, those of the selection stay; without one, pointing shows its cables.
  */
 export function emphasise(
-  { project, highlightedCables, lit: asked, marks, presentation, cableInHand, desk }: Looked,
+  { rack, highlightedCables, lit: asked, presentation, cableInHand, desk }: Looked,
   pointed: PointedAt,
 ): CableEmphasis {
+  const project = patchOf({ rack }),
+    marks = rack?.marks ?? [];
   const shown = presentation.cables;
   if (shown !== 'all') {
     const lit = highlightedCables ?? cablesAt(project, pointed);

@@ -1,6 +1,6 @@
 import { memo, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import type { Patched } from '../model/patched.ts';
 import { STEPPED_BACK } from '../design/scene';
-import type { Project } from '../generated/contracts';
 import type { CableEmphasis } from '../views/cableEmphasis';
 import type { CableInHand } from '../model/cableInHand';
 import { joinedOutputs } from '../model/stacks';
@@ -103,7 +103,7 @@ export function Plug({
 }
 
 /** The bottom plugs of those input stacks through which two outputs are joined. */
-function joinedInputs(project: Project, cables: readonly PluggedCable[]): PlugPlace[] {
+function joinedInputs(project: Patched, cables: readonly PluggedCable[]): PlugPlace[] {
   const joined = joinedOutputs(project),
     { definitionOf } = indexProject(project);
   const isInput = ({ instanceId, portId }: PlugPlace['endpoint']) =>
@@ -114,7 +114,7 @@ function joinedInputs(project: Project, cables: readonly PluggedCable[]): PlugPl
 }
 
 type Props = {
-  project: Project;
+  project: Patched;
   modules: ReadonlyMap<string, Bounds>;
   emphasis: CableEmphasis;
   selected: ReadonlySet<string>;

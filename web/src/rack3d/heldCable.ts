@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
+import type { Connection, Endpoint } from '../generated/contracts.ts';
 import { continues, heldCable, pluggedSide, savedCable, type CableInHand } from '../model/cableInHand.ts';
 import { createRope, type Point3, type Rope } from '../hardware/rope.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
@@ -14,7 +15,7 @@ import { CONTACT_LENGTH } from './plugShapes.ts';
 export type HandPose = CableAnchor & { lift: number };
 
 export type HeldCableInput = {
-  project: Project;
+  project: Patched;
   /** Every cable of the scene, those of the desk too. */
   connections: readonly Connection[];
   hand: CableInHand | null;

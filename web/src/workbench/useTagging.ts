@@ -1,4 +1,5 @@
 import type { Project } from '../generated/contracts';
+import type { Patched } from '../model/patched';
 import { offeredTags, type Tag } from '../model/tags';
 import { usePreference } from '../client/preferences';
 import type { Workbench } from './api';
@@ -8,7 +9,7 @@ type ChangeTags = (edit: (tagged: Project) => Project, title?: string) => Promis
 
 export type Tagging = {
   /** The rack at hand with the tags of the desk's cables among its own: whatever lists or looks up tags reads this. */
-  project: Project;
+  project: Patched;
   /** Changes the tags themselves, or what carries them. */
   change: ChangeTags;
   /** Puts the tags of these names on the cables, making new ones as needed. One change. */
@@ -25,7 +26,7 @@ const NONE: readonly string[] = [];
  * tagged last.
  */
 export function useTagging(
-  project: Project | undefined,
+  project: Patched | undefined,
   carryOut: Workbench['carryOut'],
   change: ChangeTags,
 ): Omit<Tagging, 'project'> {

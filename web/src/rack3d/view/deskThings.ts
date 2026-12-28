@@ -21,8 +21,8 @@ export type DeskThings = {
   update(): readonly Standing[];
   /** The same as last worked out. */
   standing(): readonly Standing[];
-  /** The rack that everything about one rack works on. */
-  hand(): RackModel;
+  /** The rack that everything about one rack works on; null on a desk without one. */
+  hand(): RackModel | null;
   /** The one with this id. */
   of(thing: string): Standing | undefined;
   dispose(): void;
@@ -33,7 +33,8 @@ export type DeskThingParts = {
   instruments: THREE.Object3D;
   libraries: HardwareLibraries;
   caseKit: ReturnType<typeof createCaseKit>;
-  props(): { project: Project; faceplateOpacity: number; desk: DeskScene | null };
+  /** `project` is that of the rack at hand, null without one. */
+  props(): { project: Project | null; faceplateOpacity: number; desk: DeskScene | null };
   /** Another rack is at hand now. */
   onHand(): void;
 };
@@ -44,6 +45,7 @@ type Built = { id: string | null; view: ThingView | null } & (
 
 export function createDeskThings({ instruments, libraries, caseKit, props, onHand }: DeskThingParts): DeskThings {
   const buildRack = (id: string | null): Built & { kind: 'rack' } => {
+    const project = props().project;
     const built: Built & { kind: 'rack' } = {
       id,
       view: null,
@@ -52,7 +54,9 @@ export function createDeskThings({ instruments, libraries, caseKit, props, onHan
         libraries,
         caseKit,
         // The one at hand shows the project as the view has it, which can be another state of it than the stored one.
-        project: () => (built === hand || built.view?.kind !== 'rack' ? props().project : built.view.project),
+        // While the one at hand is leaving, its view still says what it showed.
+        project: () =>
+          built === hand || built.view?.kind !== 'rack' ? (props().project ?? project!) : built.view.project,
         faceplateOpacity: () => props().faceplateOpacity,
         onDesk: () => built.view?.footprint,
       }),
@@ -81,34 +85,39 @@ export function createDeskThings({ instruments, libraries, caseKit, props, onHan
     unit.dispose();
   };
 
-  let hand = buildRack(null);
-  let built: readonly Built[] = [hand],
-    standing: readonly Standing[] = [{ id: null, place: { x: 0, z: 0 }, kind: 'rack', unit: hand.unit }];
+  type BuiltRack = Built & { kind: 'rack' };
+  const alone = (rack: BuiltRack): Standing => ({ id: null, place: { x: 0, z: 0 }, kind: 'rack', unit: rack.unit });
+  let hand: BuiltRack | null = props().project ? buildRack(null) : null;
+  let built: readonly Built[] = hand ? [hand] : [],
+    standing: readonly Standing[] = hand ? [alone(hand)] : [];
 
   return {
     update() {
-      const { desk } = props(),
+      const { desk, project } = props(),
         before = new Map(built.map(item => [item.id, item])),
         was = hand;
       let next: Built[];
       if (!desk) {
-        hand.id = null;
-        hand.view = null;
-        next = [hand];
-        standing = [{ id: null, place: { x: 0, z: 0 }, kind: 'rack', unit: hand.unit }];
+        hand = project ? (hand ?? buildRack(null)) : null;
+        if (hand) {
+          hand.id = null;
+          hand.view = null;
+        }
+        next = hand ? [hand] : [];
+        standing = hand ? [alone(hand)] : [];
       } else {
         // A rack that had no desk until now is the one at hand on it.
-        const alone = before.get(null);
-        if (alone && !before.has(desk.atHand)) {
+        const lone = before.get(null);
+        if (lone && desk.atHand !== null && !before.has(desk.atHand)) {
           before.delete(null);
-          before.set(desk.atHand, Object.assign(alone, { id: desk.atHand }));
+          before.set(desk.atHand, Object.assign(lone, { id: desk.atHand }));
         }
         next = desk.things.map(view => {
           const known = before.get(view.id);
           if (known?.kind === view.kind) return Object.assign(known, { view });
           return view.kind === 'gear' ? buildGear(view) : Object.assign(buildRack(view.id), { view });
         });
-        hand = next.find((item): item is Built & { kind: 'rack' } => item.id === desk.atHand && item.kind === 'rack')!;
+        hand = next.find((item): item is BuiltRack => item.id === desk.atHand && item.kind === 'rack') ?? null;
         standing = next.map((item, index): Standing => ({ ...item, place: desk.things[index]!.place }));
       }
       const kept = new Set(next);
@@ -118,7 +127,7 @@ export function createDeskThings({ instruments, libraries, caseKit, props, onHan
       return standing;
     },
     standing: () => standing,
-    hand: () => hand.unit,
+    hand: () => hand?.unit ?? null,
     of: thing => standing.find(({ id }) => id === thing),
     dispose() {
       for (const item of built) takeAway(item);

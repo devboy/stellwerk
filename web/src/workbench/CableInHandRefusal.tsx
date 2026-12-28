@@ -1,10 +1,10 @@
 import { plugRefusal, takesNoPlug } from '../model/blankPanel';
 import { createNames } from '../model/names';
 import { indexProject } from '../model/projectIndex';
-import type { Workbench } from './api';
+import type { Project } from '../generated/contracts';
 
 /** Why the module under the pointer takes no plug, or null where one can go on. */
-export function refusalAt(project: Workbench['project'], instanceId: string | null): string | null {
+export function refusalAt(project: Project, instanceId: string | null): string | null {
   const definition = instanceId ? indexProject(project).definitionOf(instanceId) : undefined;
   return definition && takesNoPlug(definition) ? plugRefusal(createNames(project).module(instanceId!)) : null;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { emphasise, REST_MS, type PointedAt } from '../views/cableEmphasis';
 import { jackOf, moduleOf, type HandFull, type RackTarget } from '../views/rackGesture';
-import type { SceneProps } from '../views/scene';
+import { patchOf, type SceneProps } from '../views/scene';
 import { stageLight } from '../views/stageLight';
 import type { flatStage } from './focusStage';
 
@@ -32,11 +32,13 @@ export function useShownCables(
   hand: HandFull,
   focusStage: ReturnType<typeof flatStage> | null,
 ) {
-  const { project, focusedId, cableInHand, modulesInHand, presentation } = props;
+  const { rack, cableInHand, presentation } = props,
+    { focusedId, modulesInHand } = rack ?? {},
+    project = patchOf(props);
   const rested = useRestedOn(target);
   const aimed = hand === 'cable' ? moduleOf(target) : null;
   const stage = useMemo(
-    () => stageLight({ project, focusedId, cableInHand, modulesInHand, lit: props.lit }, aimed),
+    () => stageLight({ rack, cableInHand, lit: props.lit }, aimed),
     [project, focusedId, cableInHand, modulesInHand, props.lit, aimed],
   );
   const cables = useMemo(() => {
@@ -56,7 +58,7 @@ export function useShownCables(
     project,
     props.highlightedCables,
     props.lit,
-    props.marks,
+    rack?.marks,
     props.cableInHand,
     props.desk?.selectedCable,
     hand,

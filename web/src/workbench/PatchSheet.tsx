@@ -1,3 +1,4 @@
+import { NOTHING_PATCHED } from '../model/patched';
 import { useRef, useState } from 'react';
 import type { Connection } from '../generated/contracts';
 import { Button, Empty, IconButton, ListRow, Sheet, Swatch, TextField } from '../design';
@@ -20,7 +21,8 @@ export function PatchSheet({
   /** The cables between things on the desk. */
   between: readonly (DeskLine & { detail: string; choose(): void })[];
 }) {
-  const { project, tags: tagging, showCables, select, camera, openSheet, tagFilter } = workbench,
+  const { tags: tagging, showCables, select, camera, openSheet, tagFilter } = workbench,
+    project = workbench.rack?.project ?? NOTHING_PATCHED,
     { connections } = project.patch,
     { paths: tags } = tagging.project.patch,
     names = createNames(project);
