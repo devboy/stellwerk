@@ -3,13 +3,15 @@
 // tests in this folder run for every change and are not listed.
 //
 // A check is one of: `types`, `format`, `sounds`, `go`; a part of the app as built (`server`, `desk`, `pointer`,
-// `agent`, `page`); or `test:<folder or file>` for the tests found there.
+// `agent`, `page`); or `test:<folder or file>` for the tests found there. `pictures` is no job of ci.yml: it marks what
+// can change how something is drawn, which the Pictures workflow asks drawn.mjs about.
 
 /** What runs the app as built. */
 export const APP = ['server', 'desk', 'pointer', 'agent', 'page'];
 const CODE = ['types', 'format'];
 const UNIT_TESTS = ['test:web/src', 'test:web/bridge', 'test:web/tools', 'test:web/walk', 'test:tools'];
-export const EVERYTHING = [...CODE, 'sounds', 'go', ...APP, ...UNIT_TESTS];
+const UNDRAWN = [...CODE, 'sounds', 'go', ...APP, ...UNIT_TESTS];
+export const EVERYTHING = [...UNDRAWN, 'pictures'];
 
 /** The app in the browser: the other parts that import it are tested with it. */
 const WEB_APP = [
@@ -20,9 +22,10 @@ const WEB_APP = [
   'test:web/tools',
   'test:tools/faceplates',
   ...APP,
+  'pictures',
 ];
 /** The Go program and the browser's core: the web tests start it and read what it generates and its cases. */
-const GO = ['go', 'types', 'test:web/src', ...APP];
+const GO = ['go', 'types', 'test:web/src', ...APP, 'pictures'];
 
 /** [what it is, which paths, what a change to one of them runs] */
 export const AREAS = [
@@ -32,7 +35,9 @@ export const AREAS = [
 
   ['documentation and licence', /\.md$|^docs\/|^LICENSE$/, []],
   ['issue templates', /^\.github\/ISSUE_TEMPLATE\//, []],
-  ['CI, the choice of its jobs and releasing', /^(\.github|tools\/ci|tools\/release)\//, EVERYTHING],
+  ['how pictures are taken', /^\.github\/workflows\/pictures\.yml$/, EVERYTHING],
+  ['CI, the choice of its jobs and releasing', /^(\.github|tools\/ci|tools\/release)\//, UNDRAWN],
+  ['tests of the faces tool', /^tools\/faceplates\/.*\.test\.mjs$/, ['format', 'test:tools/faceplates']],
 
   ['code generated from Go', /^web\/src\/generated\//, [...WEB_APP, 'go']],
   ['cases Go and the web tests share', /^(cmd|internal)\/.*\/testdata\//, ['go', 'test:web/src']],
@@ -50,6 +55,7 @@ export const AREAS = [
   ['the server, in the browser', /^web\/smoke\/serverMode\.smoke\.ts$/, [...CODE, 'server']],
   ['the share picture, walked at night', /^web\/smoke\/sharePicture\.smoke\.ts$/, CODE],
   ['sounds', /^web\/smoke\/(sounds\.smoke\.ts|soundRender\.ts|sounds\.pcm)$/, [...CODE, 'sounds']],
+  ['how the pictures open the page', /^web\/smoke\/(browser|staticSite)\.ts$/, [...UNDRAWN, 'pictures']],
   ['what the browser scenarios share', /^web\/smoke\//, [...CODE, 'sounds', ...APP, 'test:web/tools', 'test:web/walk']],
 
   ['web unit tests', /^web\/src\/.*\.test\.tsx?$/, [...CODE, 'test:web/src']],
@@ -59,7 +65,7 @@ export const AREAS = [
   ['agent panel', /^web\/src\/agent\//, [...CODE, 'test:web/src', 'agent', 'page']],
   ['web app', /^web\/src\/|^web\/index\.html$/, WEB_APP],
 
-  ['pictures of pull requests', /^web\/tools\/pictures\//, [...CODE, 'test:web/tools', 'test:web/walk']],
+  ['pictures of pull requests', /^web\/tools\/pictures\//, [...CODE, 'test:web/tools', 'test:web/walk', 'pictures']],
   ['tests of the web tools', /^web\/tools\/.*\.test\.ts$/, [...CODE, 'test:web/tools']],
 
   ['content check', /^tools\/content\//, ['format', 'test:tools/content']],

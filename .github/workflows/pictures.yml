@@ -31,14 +31,11 @@ jobs:
         run: |
           # The pictures on the studio's wall come from a branch of their own, whatever is built.
           wall=$(git ls-remote origin refs/heads/wall | cut -c1-12)
-          drawn() {
-            git ls-tree -r "$1" -- web/src web/public web/index.html web/vite.config.ts web/package-lock.json web/tools/pictures \
-              web/smoke/staticSite.ts web/smoke/browser.ts data tools/faceplates cmd internal go.mod .github/workflows/pictures.yml |
-              grep -vE '(\.test\.ts|_test\.go)$' | sha256sum | cut -c1-40
-          }
-          before=$(drawn '${{ github.event_name == 'pull_request' && 'HEAD^1' || 'HEAD' }}')
+          # What can show in a picture is said in tools/ci/areas.mjs. Each on its own line, so that a failure stops here.
+          before=$(node tools/ci/drawn.mjs '${{ github.event_name == 'pull_request' && 'HEAD^1' || 'HEAD' }}')
+          after=$(node tools/ci/drawn.mjs HEAD)
           echo "before=$before-$wall" >> "$GITHUB_OUTPUT"
-          echo "changed=$([ "$before" = "$(drawn HEAD)" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+          echo "changed=$([ "$before" = "$after" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: kept
         with:

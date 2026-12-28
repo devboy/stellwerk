@@ -71,7 +71,39 @@ test('shared files, data and a path nobody has thought of run everything', () =>
     'data/examples/vile-tensor/desk.json',
     'something/new.txt',
   ])
-    assert.deepEqual(select([path]), EVERYTHING, path);
+    assert.deepEqual(jobs(select([path])), jobs(EVERYTHING), path);
+});
+
+test('pictures are taken only where something drawn can have changed', () => {
+  const drawn = path => select([path]).includes('pictures');
+  for (const path of [
+    'web/src/main.tsx',
+    'web/src/generated/contracts.ts',
+    'web/public/favicon.svg',
+    'web/smoke/staticSite.ts',
+    'web/tools/pictures/scenes.ts',
+    'internal/app/app.go',
+    'data/library/doepfer/a-182-4/module.json',
+    'tools/faceplates/draw.mjs',
+    'web/package-lock.json',
+    '.github/workflows/pictures.yml',
+    'something/new.txt',
+  ])
+    assert.ok(drawn(path), path);
+  for (const path of [
+    'README.md',
+    '.github/workflows/ci.yml',
+    'tools/ci/areas.mjs',
+    'tools/release/join.mjs',
+    'tools/content/rules.mjs',
+    'tools/faceplates/inputs.test.mjs',
+    'web/src/model/cableCount.test.ts',
+    'web/src/agent/words.ts',
+    'web/bridge/listener.ts',
+    'web/smoke/pointer/zoom.smoke.ts',
+    'internal/desk/store_test.go',
+  ])
+    assert.ok(!drawn(path), path);
 });
 
 test('one path that needs a job keeps it, whatever else has changed', () => {
