@@ -20,6 +20,11 @@
 /* A desk with a name: the largest thing in the bar, a line as high as the bar, and what stands on it held together. */
 .top-left h1.desk-title { font-size: var(--text-l); font-weight: 660; }
 .desk-title .rack-name { max-width: 260px; }
+/* It gives way to everything else, so that the bar never reaches under the one at the right. */
+.top-left:has(> .desk-title) { max-width: calc(100vw - 2 * var(--edge) - 250px); }
+.top-left:has(> .desk-title) > * { flex: none; }
+.top-left > h1.desk-title { flex: 0 1 auto; min-width: 80px; }
+.desk-title > *, .desk-title .k-tip, .desk-title .k-menu-trigger, .desk-title .rack-name { min-width: 0; }
 .top-left > i.desk-title__rule { align-self: stretch; height: auto; margin: -4px 8px -4px 6px; background: var(--hairline); }
 .desk-bar__group { display: flex; align-items: center; gap: 2px; border-radius: var(--round-2); outline: 1px solid var(--hairline-faint); outline-offset: -1px; }
 .desk-bar__group .k-menu-trigger { padding-inline: 13px; }
