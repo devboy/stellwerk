@@ -1,0 +1,282 @@
+{
+  "id": "landscape/hc-tt",
+  "manufacturer": "Landscape",
+  "model": "HC-TT",
+  "description": "Cassette tape played by turning its spindles by hand, version 2",
+  "kind": [
+    "sampler",
+    "effect"
+  ],
+  "size": {
+    "widthMm": 140,
+    "heightMm": 76,
+    "depthMm": 102
+  },
+  "body": {
+    "widthMm": 140,
+    "depthMm": 102,
+    "heightMm": 32,
+    "edgeMm": 1,
+    "feetMm": 6,
+    "color": "#bdb96e"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "forwards",
+        "label": "Forwards tape knob",
+        "xMm": 48.97,
+        "yMm": 77.38,
+        "kind": "encoder",
+        "diameterMm": 44,
+        "color": "#d8d9dc",
+        "bodyColor": "#1791ad",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.88,
+        "mark": "none",
+        "riseMm": 20
+      },
+      {
+        "id": "backwards",
+        "label": "Backwards tape knob",
+        "xMm": 91.15,
+        "yMm": 77.38,
+        "kind": "encoder",
+        "diameterMm": 33,
+        "color": "#d8d9dc",
+        "bodyColor": "#1791ad",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "faceShare": 0.88,
+        "mark": "none",
+        "riseMm": 20
+      },
+      {
+        "id": "tone",
+        "label": "Tone",
+        "xMm": 83.88,
+        "yMm": 18.81,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d8d9dc",
+        "bodyColor": "#1791ad",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "mark": "dot",
+        "markColor": "#1b1b17",
+        "faceShare": 0.85,
+        "riseMm": 17
+      },
+      {
+        "id": "gain",
+        "label": "Gain",
+        "xMm": 114.52,
+        "yMm": 18.81,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d8d9dc",
+        "bodyColor": "#1791ad",
+        "capFinish": "metal",
+        "grip": "knurled",
+        "mark": "dot",
+        "markColor": "#1b1b17",
+        "faceShare": 0.85,
+        "riseMm": 17
+      },
+      {
+        "id": "mute",
+        "label": "Touch mute",
+        "xMm": 21.62,
+        "yMm": 17.16,
+        "kind": "button",
+        "diameterMm": 12,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12,
+          "heightMm": 12,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#dcb45c"
+      },
+      {
+        "id": "feedbackOut",
+        "label": "Touch point output",
+        "xMm": 21.62,
+        "yMm": 38.01,
+        "kind": "button",
+        "diameterMm": 12,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12,
+          "heightMm": 12,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#dcb45c"
+      },
+      {
+        "id": "feedbackIn",
+        "label": "Touch point input",
+        "xMm": 48.77,
+        "yMm": 32.19,
+        "kind": "button",
+        "diameterMm": 12,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12,
+          "heightMm": 12,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#dcb45c"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 7.27,
+        "y": 7.08,
+        "diameterMm": 4.2,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      },
+      {
+        "x": 132.75,
+        "y": 7.08,
+        "diameterMm": 4.2,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      },
+      {
+        "x": 7.27,
+        "y": 93.18,
+        "diameterMm": 4.2,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      },
+      {
+        "x": 132.75,
+        "y": 93.18,
+        "diameterMm": 4.2,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "gateOut",
+        "label": "Gate out",
+        "xMm": 92.0,
+        "yMm": 15.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 8,
+        "nut": "hex"
+      },
+      {
+        "id": "cvOut",
+        "label": "CV out",
+        "xMm": 81.0,
+        "yMm": 15.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8,
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "output",
+        "label": "1/4\" output",
+        "xMm": 33.6,
+        "yMm": 16.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "input",
+        "label": "1/4\" input",
+        "xMm": 67.4,
+        "yMm": 16.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 25.0,
+        "y": 18.0,
+        "diameterMm": 3,
+        "color": "#c9cbce"
+      },
+      {
+        "x": 117.0,
+        "y": 18.0,
+        "diameterMm": 3,
+        "color": "#c9cbce"
+      },
+      {
+        "x": 11.0,
+        "y": 25.0,
+        "diameterMm": 3.4,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      },
+      {
+        "x": 131.0,
+        "y": 25.0,
+        "diameterMm": 3.4,
+        "color": "#c3c5c9",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.landscape.fm/hctt",
+      "label": "Maker's product page: size, photographs"
+    },
+    {
+      "url": "https://www.landscape.fm/s/HC-TT-Manual.pdf",
+      "label": "Manual: drawing of the top, knobs, jacks, touch points"
+    }
+  ]
+}
