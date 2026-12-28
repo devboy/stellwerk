@@ -43,8 +43,9 @@ export type DeskDoings = {
   /** The other racks of the desk and its gear, to be gone to by name. */
   places: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
-  /** Frames the rack, and the next time the whole desk. */
+  /** Frames the whole desk, and while that is what is shown the rack at hand. */
   frame(): void;
+  wholeShown: boolean;
 };
 
 const ARROWS = [
@@ -282,10 +283,11 @@ export function deskActions(d: DeskDoings): Action[] {
   if (d.shown)
     actions.push({
       id: 'desk.frame',
-      title: 'Show the rack, and again the whole desk',
-      words: 'camera overview',
+      title: d.wholeShown ? 'Fit this rack' : 'Fit everything',
+      words: 'camera overview desk whole',
       group: 'Look around',
       keys: ['0'],
+      // With a cable in hand the number keys are its colours.
       when: () => d.empty,
       run: d.frame,
     });

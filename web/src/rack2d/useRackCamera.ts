@@ -6,6 +6,7 @@ import {
   keepInView,
   movedInto,
   sameCamera,
+  toWorld,
   scaleRange,
   withinRange,
   type Bounds,
@@ -20,7 +21,7 @@ import { createRoomMaker, sameMeasures } from '../views/makingRoom';
 import { CameraStore } from './cameraStore';
 import type { FlatStage } from './focusStage';
 import type { CameraRequest } from '../views/scene';
-import type { RackLayout } from './rackLayout';
+import { union, type RackLayout } from './rackLayout';
 import { useCameraRequests } from './useCameraRequests';
 
 const NO_INSETS: Insets = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -48,6 +49,8 @@ export type RackCamera = {
   settledScale: number;
   /** Brings something into view that got the keyboard focus. */
   reveal(bounds: Bounds): void;
+  /** Widens the view until it shows this too, because the user asks for it. */
+  takeIn(bounds: Bounds): void;
 };
 
 export function useRackCamera(
@@ -217,6 +220,15 @@ export function useRackCamera(
   return {
     store,
     settledScale,
+    takeIn(bounds) {
+      const {
+          destination,
+          limits: { view, covered = NO_INSETS },
+        } = store,
+        from = toWorld(destination, { x: covered.left, y: covered.top }),
+        to = toWorld(destination, { x: view.width - covered.right, y: view.height - covered.bottom });
+      framing.fly(framing.over(union(bounds, { ...from, width: to.x - from.x, height: to.y - from.y })));
+    },
     reveal(bounds) {
       const {
           camera,

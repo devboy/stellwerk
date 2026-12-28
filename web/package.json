@@ -16,7 +16,7 @@
   },
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit && tsc -p tsconfig.test.json && tsc -p smoke && tsc -p bridge",
+    "check": "tsc --noEmit && tsc -p tsconfig.test.json && tsc -p smoke && tsc -p bridge && tsc -p walk",
     "build": "vite build"
   },
   "dependencies": {

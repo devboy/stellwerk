@@ -29,6 +29,8 @@
 .hint-place { position: absolute; z-index: var(--over-labels); left: 50%; bottom: 18px; max-width: calc(100% - 340px); transform: translateX(-50%); }
 /* The zoom of the flat view, in the corner opposite the cable holder and in line with the hints. */
 .zoom-control { position: absolute; z-index: var(--over-labels); right: calc(var(--edge) - 6px); bottom: 18px; display: flex; gap: 2px; }
+/* It never shares a place with the time line: it goes up above it, as the notices do. */
+.studio:has(.timeline) .zoom-control { bottom: 176px; }
 .in-hand { display: inline-flex; align-items: center; gap: var(--gap-2); }
 .in-hand[data-tone='shifts'] span { color: var(--warn); }
 .in-hand[data-tone='blocked'] span { color: var(--refuse); }
@@ -157,7 +159,8 @@
 .hand-colours i { width: 12px; height: 12px; border-radius: 50%; background: var(--colour); box-shadow: 0 0 0 1px var(--rim, rgb(0 0 0 / .5)); }
 
 /* The opening moment belongs to the rack alone. Then the controls come. */
-:is(.hint-place, .top-left, .top-right, .edge-holder, .zoom-control) { transition: opacity var(--travel); }
+:is(.hint-place, .top-left, .top-right, .edge-holder) { transition: opacity var(--travel); }
+.zoom-control { transition: opacity var(--travel), bottom 180ms ease; }
 :root:is([data-opening], [data-arriving]) :is(.hint-place, .top-left, .top-right, .edge-holder, .zoom-control):not(:focus-within) { opacity: 0; transition: none; }
 .other-colour { box-sizing: border-box; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#fa82a2, #e7bb68, #75e1ba, #83bbff, #c6a3fb, #fa82a2); cursor: pointer; appearance: none; }
 .other-colour::-webkit-color-swatch-wrapper { padding: 0; }

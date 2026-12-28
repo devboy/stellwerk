@@ -37,6 +37,8 @@ export type CameraRequest = { serial: number } & (
         | 'down'
         | 'holder'
         | 'actual'
+        /** Everything out of view that the cable in hand can go to. */
+        | 'reach'
         /** The whole desk. */
         | 'desk';
     }

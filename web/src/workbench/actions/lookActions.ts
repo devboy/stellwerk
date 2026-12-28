@@ -140,6 +140,15 @@ export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
         ] satisfies Action[])
       : []),
     {
+      id: 'view.reach',
+      title: 'Show what is out of view',
+      words: 'cable speakers device fit',
+      group: 'Look around',
+      keys: ['.'],
+      when: () => w.view === '2D' && carriesCable,
+      run: () => w.camera({ to: 'reach' }),
+    },
+    {
       id: 'view.closer',
       title: 'Closer',
       words: 'zoom in',

@@ -86,6 +86,12 @@ A change that people see or touch comes with a test that does it with the pointe
 
 Wait for what happens, never for a time. `make build VITE_TEST_HOOKS=1`, then `make smoke-pointer ONLY="part of the name"`. The room is switched off, as it takes minutes without a graphics chip. See the test fail without your change once; a test that can't fail is no use.
 
+### The nightly walk
+
+`web/walk/` goes through the whole app once a night, with the studio as people see it: what is too long to hold every change up. `.github/workflows/nightly.yml` runs it on one of GitHub's Macs; if none comes within a quarter of an hour, the night is left out. What goes wrong twice in a row is in the summary of the run. Only where the repository's variable `NIGHTLY_ISSUES` is `on` does it become issues with the label `nightly`, one for each fault that has none open yet.
+
+A walk is one file in `web/walk/walks/`, built from the same verbs as the tests with the pointer. `check(holds, what, seen)` notes what does not hold and goes on; its words have to be the same every night. On a computer with a graphics chip: `make site BASE=/ VITE_TEST_HOOKS=1`, then `node --experimental-strip-types web/walk/night/run.ts build/site build/site build/walk <walk>`.
+
 ## A release
 
 A change goes into `main` as a pull request, and everything on `main` is published. [tools/release/README.md](tools/release/README.md) says how. `make quick` is the check before a push of one's own.

@@ -29,7 +29,7 @@ export function Keys({ names }: { names: readonly string[] }) {
           spoken = SPOKEN[name],
           cap = drawn ? <Icon name={drawn} size={14} /> : name;
         return (
-          <kbd key={name}>
+          <kbd key={name} data-key={name}>
             {spoken ? (
               <>
                 <span aria-hidden="true">{cap}</span>
