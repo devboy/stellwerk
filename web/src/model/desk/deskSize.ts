@@ -54,9 +54,12 @@ export function deskFor(first: Rect, others: readonly Rect[]): Rect {
   };
 }
 
+/** While nothing stands on the desk, it is that of a first thing of no size at the origin. */
+const NOTHING: Outline = [{ x: 0, z: 0 }];
+
 /** The first outline is the first thing's. */
-function around([first, ...rest]: readonly Outline[]) {
-  return [rectAround(first!), rest.map(rectAround)] as const;
+function around([first = NOTHING, ...rest]: readonly Outline[]) {
+  return [rectAround(first), rest.map(rectAround)] as const;
 }
 
 /** The top of the desk under all that things take of it. */

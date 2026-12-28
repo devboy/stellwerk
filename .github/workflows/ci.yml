@@ -170,7 +170,7 @@ jobs:
       - if: ${{ !needs.tried.outputs.run }}
         uses: ./.github/actions/make-with-faces
         with:
-          target: site
+          target: site VITE_AGENT=1
       # Before the page is kept for publishing, so that what is published has been used once in a browser.
       - if: ${{ !needs.tried.outputs.run }}
         run: xvfb-run -a make smoke-browser
