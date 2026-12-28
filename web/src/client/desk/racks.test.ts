@@ -942,6 +942,7 @@ test('without a rack an edit is carried out on the desk, or says that there is n
     library: { list: async () => [], load: async () => [] },
     gear: async () => [],
     deleted: desks.deletedRacks,
+    stored: async () => new Map(),
     names: rack => rack,
     mayChange: () => null,
     lock: () => null,

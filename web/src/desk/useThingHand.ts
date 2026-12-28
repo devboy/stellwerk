@@ -14,6 +14,7 @@ const same = (a: Place, b: Place) => a.x === b.x && a.z === b.z && (a.turn ?? 0)
 /** A thing in the hand: it is moved and turned on the screen, and the desk changes once, when it is put down. */
 export function useThingHand(
   standing: readonly Standing[],
+  keptPlaces: readonly Standing[],
   /** What the studio does when racks and gear come to stand so. */
   makeWay: (after: readonly Standing[]) => DeskOp[],
   change: (ops: DeskOp[], title: string) => Promise<boolean>,
@@ -29,7 +30,7 @@ export function useThingHand(
       now &&
       ('studio' in now && !onDesk(now, things)
         ? 'The desk does not reach that far'
-        : whyNot({ ...now, beside: [] }, 'studio' in now ? standing : things));
+        : whyNot({ ...now, beside: [] }, 'studio' in now ? standing : [...things, ...keptPlaces]));
   const move = (at: (place: Place) => Place) => setHeld(current => current && { ...current, place: at(current.place) });
 
   return {

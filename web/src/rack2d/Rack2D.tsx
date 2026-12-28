@@ -251,7 +251,12 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
     props.onPoint({ target: at, gripOn: () => null });
   };
   return (
-    <section ref={root} className="rack2d" aria-label="Rack from the front" data-testid="rack2d">
+    <section
+      ref={root}
+      className="rack2d"
+      aria-label={inView ? 'Rack from the front' : 'Desk from the front'}
+      data-testid="rack2d"
+    >
       <div
         ref={canvas}
         className="rack2d-viewport"

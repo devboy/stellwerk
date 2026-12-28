@@ -92,6 +92,8 @@ export function createSession(
 ) {
   /** Another window has changed something while this one was busy. */
   let behind = false;
+  /** The history kept was not that of the rack read: the window that saved it may only just be keeping it. */
+  let awaited = false;
   const store = createSessionStore(START, page, () => {
     if (behind) void follow();
   });
@@ -115,6 +117,7 @@ export function createSession(
       // core brings each step up to date as it is saved.
       const kept =
         stored && (stored.etag === current.revision || sameContent(stored.project, current.project)) ? stored : null;
+      awaited = !kept;
       const { snapshot } = store.state(),
         base = snapshot?.revision === current.revision ? snapshot.project : (kept?.project ?? snapshot?.project);
       set({
@@ -140,15 +143,21 @@ export function createSession(
     behind = false;
     // An unsaved copy or a conflict is dealt with first; reloading then brings everything up to date.
     if (!snapshot || needsReload || store.recovering()) return;
-    const { revision } = snapshot;
+    const { revision } = snapshot,
+      // Only while there is no step of its own, which what is read would replace.
+      bare = !store.state().past.length && !store.state().future.length;
     try {
-      const current = await racks.loadRack({ rack });
-      const stored = current.revision === revision ? null : await histories.read(rack);
+      const current = await racks.loadRack({ rack }),
+        same = current.revision === revision;
+      if (same && !(awaited && bare)) return;
+      const stored = await histories.read(rack),
+        kept = stored?.etag === current.revision ? stored : null;
       // Something done here meanwhile counts more; it is judged against what is stored when it is saved.
       const now = store.state();
-      if (current.revision === revision || now.busy || now.snapshot!.revision !== revision) return;
+      if ((same && !kept) || now.busy || now.snapshot!.revision !== revision) return;
+      awaited = !kept;
       history.adopt(current);
-      history.restore(stored?.etag === current.revision ? stored : { past: [], future: [] });
+      history.restore(kept ?? { past: [], future: [] });
     } catch (cause) {
       store.fail(messageOf(cause));
     }

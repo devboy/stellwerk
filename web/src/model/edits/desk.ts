@@ -2,7 +2,7 @@
 import type { Connection, DeskCable, DeskEnd, Project, Thing } from '../../generated/contracts.ts';
 import { taggedTogether } from '../desk/cableTags.ts';
 import type { DeskParts } from '../desk/cables.ts';
-import { lieLoose, partsOf, present, standingOf, type Standing } from '../desk/layout.ts';
+import { keptPlaces, lieLoose, partsOf, present, standingOf, type Standing } from '../desk/layout.ts';
 import { deskOfOne } from '../desk/ownDesk.ts';
 import { NOTHING_PATCHED } from '../patched.ts';
 import { indexProject } from '../projectIndex.ts';
@@ -32,6 +32,9 @@ export const standing = (snapshot: Snapshot): Standing[] =>
       snapshot.nameOf,
     ),
   );
+
+/** Where deleted racks stood; a new thing keeps clear of it as of what stands there. */
+export const kept = ({ away = [], footprints, nameOf }: Snapshot): Standing[] => keptPlaces(away, footprints, nameOf);
 
 export type OpenRack = { id: string; thing: string; project: Project };
 

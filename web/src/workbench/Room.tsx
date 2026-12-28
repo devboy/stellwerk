@@ -170,7 +170,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       data-covered={sheetRules(sheet).covers ? '' : undefined}
       data-look-only={lookOnly ? '' : undefined}
     >
-      <main className="rack-surface" aria-label="Rack" aria-describedby="rack-summary">
+      <main className="rack-surface" aria-label={parts && !shown ? 'Desk' : 'Rack'} aria-describedby="rack-summary">
         {parts && (
           <ErrorBoundary subject={workbench.view}>
             <Rack3DLayer

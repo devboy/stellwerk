@@ -17,7 +17,7 @@ export type KeptJournal = Record<Way, readonly (readonly KeptPart[])[]> & {
   rack?: true;
 };
 /** What a deletion did to desks stands in their journals, at the same time. */
-type KeptDeletion = Pick<Step, 'at' | 'title'> & { deleted: readonly string[]; desks: readonly string[] };
+type KeptDeletion = Pick<Step, 'at' | 'title' | 'moved'> & { deleted: readonly string[]; desks: readonly string[] };
 /**
  * The racks of the deletion that is the very next step, and the desks whose last step goes with it: all that a page from
  * before knows. It writes nothing else, so without `steps` the record is one of its own.
@@ -41,6 +41,7 @@ export type KeptSteps = { read(): Promise<Steps>; keep(steps: Steps): Promise<vo
 const isDesk = (id: DocumentId) => id.startsWith(DESK);
 const plain = ({ id, from, to }: Part): Part => ({ id, from, to });
 const titled = (title: string | undefined) => (title === undefined ? {} : { title });
+const movedFrom = (moved: Step['moved']) => (moved === undefined ? {} : { moved });
 
 /** All steps that way, the latest last. */
 function gathered(journals: ReadonlyMap<string, KeptJournal>, kept: KeptDeletions | null, way: Way): Step[] {
@@ -66,9 +67,10 @@ function gathered(journals: ReadonlyMap<string, KeptJournal>, kept: KeptDeletion
       else steps.push({ at, ...titled(title), parts: entry.map(plain), on: journal.rack ? id : DESK + id });
     }
   }
-  const deleting = deletions.map(({ at, title, deleted, desks }): Step => ({
+  const deleting = deletions.map(({ at, title, moved, deleted, desks }): Step => ({
     at,
     ...titled(title),
+    ...movedFrom(moved),
     // What a page from before took back of it, or made again, is a step of that desk by now.
     parts: desks.flatMap(desk => ofDeletions.get(`${at} ${desk}`) ?? []),
     deleted,
@@ -104,8 +106,8 @@ const desksOf = ({ parts }: Step) => parts.map(({ id }) => id.slice(DESK.length)
 function deletionsOf(steps: Steps): KeptDeletions {
   const listed = (way: Way) =>
     steps[way].flatMap(step => {
-      const { at, title, deleted } = step;
-      return deleted ? [{ at, ...titled(title), deleted, desks: desksOf(step) }] : [];
+      const { at, title, moved, deleted } = step;
+      return deleted ? [{ at, ...titled(title), ...movedFrom(moved), deleted, desks: desksOf(step) }] : [];
     });
   const record: KeptDeletions = { steps: { undo: listed('undo'), redo: listed('redo') } };
   for (const way of ['undo', 'redo'] as const) {

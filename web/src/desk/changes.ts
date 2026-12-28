@@ -8,15 +8,16 @@ import { inSteps, obstaclesOf, type Standing } from '../model/desk/layout.ts';
 type Options = {
   change(ops: DeskOp[], title: string): Promise<boolean>;
   standing: readonly Standing[];
+  keptPlaces: readonly Standing[];
   makeWay(after: readonly Standing[]): DeskOp[];
   cables: readonly DeskCable[];
   say(text: string): void;
 };
 
-export function deskChanges({ change, standing, makeWay, cables, say }: Options) {
+export function deskChanges({ change, standing, keptPlaces, makeWay, cables, say }: Options) {
   /** Puts a rack on the next free place and gives its thing's id; no question is asked. */
   async function put(thing: { rack: string }, name: string, size: Size): Promise<string | null> {
-    const place = nextPlace(size, true, obstaclesOf(standing));
+    const place = nextPlace(size, true, obstaclesOf([...standing, ...keptPlaces]));
     if (!place) {
       say('There is no room left on the desk');
       return null;

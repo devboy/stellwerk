@@ -11,7 +11,6 @@ const things: Thing[] = [
 const cable: DeskCable = { id: 'c', from: { thing: 'octa', port: 'out' }, to: { thing: 'speakers', port: 'left' } };
 const now = (over: Partial<Parameters<typeof meaningOfClick>[1]> = {}): Parameters<typeof meaningOfClick>[1] => ({
   hand: 'empty',
-  chosen: null,
   rack: 'rack',
   thing: id => things.find(thing => thing.id === id),
   cable: id => (id === cable.id ? cable : undefined),
@@ -25,10 +24,9 @@ test('a cable in the hand goes into a jack, also into one that has a plug', () =
   assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'octa' }, held), { do: 'miss' });
 });
 
-test('a plug comes out at the second click, or at once where its jack is gone', () => {
+test('a click on a plug chooses its cable however often; one whose jack is gone comes out', () => {
   const plug = { on: 'plug', cable: 'c', side: 'from' } as const;
   assert.equal(meaningOfClick(plug, now()).do, 'choose');
-  assert.equal(meaningOfClick(plug, now({ chosen: { on: 'cable', cable: 'c' } })).do, 'pull');
   assert.equal(meaningOfClick(plug, now({ gone: () => true })).do, 'pull');
 });
 
