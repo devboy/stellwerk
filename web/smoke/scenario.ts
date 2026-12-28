@@ -3,15 +3,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { chromium, type BrowserContextOptions } from 'playwright-core';
+import type { BrowserContextOptions } from 'playwright-core';
+import { openChrome } from './browser.ts';
 import { openProfile, type Profile } from './profile.ts';
-
-/**
- * 3D is drawn in software everywhere, so that a computer with a graphics chip goes the same way as a runner. On Linux
- * with an X server (`xvfb-run`) Mesa does it, more than twice as fast as Chrome's own SwiftShader, which is the way elsewhere.
- */
-const onX = process.platform === 'linux' && !!process.env.DISPLAY;
-const SOFTWARE_3D = onX ? ['--use-angle=gl'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 export const ROOT = resolve(import.meta.dirname, '../..');
 const ARTIFACTS = join(ROOT, 'build/smoke');
@@ -32,12 +26,7 @@ export function scenario<Site extends Served>(
   test(name, { timeout: 900_000 }, async () => {
     const site = await serve(),
       profiles: Profile[] = [];
-    const browser = await chromium.launch({
-      channel: 'chrome',
-      executablePath: process.env.CHROME,
-      headless: !onX,
-      args: [...(graphics === 'chip' ? ['--enable-gpu'] : SOFTWARE_3D), '--ignore-gpu-blocklist'],
-    });
+    const browser = await openChrome(graphics);
     try {
       await run(site, async (preferences, device) => {
         const profile = await openProfile(browser, new URL(site.url).origin, preferences, device);
