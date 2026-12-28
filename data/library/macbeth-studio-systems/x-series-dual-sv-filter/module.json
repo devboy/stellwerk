@@ -1,0 +1,290 @@
+{
+  "id": "macbeth-studio-systems/x-series-dual-sv-filter",
+  "manufacturer": "Macbeth Studio Systems",
+  "model": "X-Series Dual SV Filter",
+  "aliases": [
+    "Dual SVF",
+    "Dual SV Filter"
+  ],
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 128.5,
+  "description": "Two 12 dB state variable filters with low, band and high pass outputs under one frequency knob; the left inputs are normalled to the right, and either log CV can be turned upside down. For stereo filtering, or two filters in series.",
+  "does": [
+    "filter"
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.02
+    },
+    {
+      "x": 98.82,
+      "y": 3.02
+    },
+    {
+      "x": 7.5,
+      "y": 125.53
+    },
+    {
+      "x": 98.82,
+      "y": 125.53
+    }
+  ],
+  "ports": [
+    {
+      "id": "highL",
+      "label": "HIGH L",
+      "xMm": 45.99,
+      "yMm": 61.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highR",
+      "label": "HIGH R",
+      "xMm": 61.08,
+      "yMm": 61.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "bandL",
+      "label": "BAND L",
+      "xMm": 45.99,
+      "yMm": 76.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "bandR",
+      "label": "BAND R",
+      "xMm": 61.08,
+      "yMm": 76.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowL",
+      "label": "LOW L",
+      "xMm": 45.99,
+      "yMm": 91.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowR",
+      "label": "LOW R",
+      "xMm": 61.08,
+      "yMm": 91.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "audioL",
+      "label": "AUDIO IN L",
+      "xMm": 16.05,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "voctL",
+      "label": "1V/OCT IN L",
+      "xMm": 31.14,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "logCvL",
+      "label": "LOG CV IN L",
+      "xMm": 45.99,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "logCvR",
+      "label": "LOG CV IN R",
+      "xMm": 60.83,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "voctR",
+      "label": "1V/OCT IN R",
+      "xMm": 75.92,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "audioR",
+      "label": "AUDIO IN R",
+      "xMm": 91.02,
+      "yMm": 111.19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 53.28,
+      "yMm": 24.91,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 29,
+      "color": "#d4d5d8",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 18,
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "metal"
+    },
+    {
+      "id": "invertL",
+      "label": "LOG CV IN L INVERT",
+      "xMm": 23.6,
+      "yMm": 26.92,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "INVERT",
+        "NORMAL"
+      ],
+      "default": "NORMAL",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "invertR",
+      "label": "LOG CV IN R INVERT",
+      "xMm": 83.47,
+      "yMm": 26.92,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "INVERT",
+        "NORMAL"
+      ],
+      "default": "NORMAL",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "resonanceL",
+      "label": "RESONANCE L",
+      "xMm": 23.09,
+      "yMm": 53.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#d4d5d8",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "metal"
+    },
+    {
+      "id": "logCvLevelL",
+      "label": "LOG CV IN L level",
+      "xMm": 23.09,
+      "yMm": 85.79,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#d4d5d8",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "metal"
+    },
+    {
+      "id": "resonanceR",
+      "label": "RESONANCE R",
+      "xMm": 82.72,
+      "yMm": 53.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#d4d5d8",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "metal"
+    },
+    {
+      "id": "logCvLevelR",
+      "label": "LOG CV IN R level",
+      "xMm": 82.72,
+      "yMm": 85.79,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#d4d5d8",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.analoguehaven.com/macbeth-studio-systems/xseriesdualsvfilter/",
+      "label": "Dealer's page: 21 HP, functions, normalling and front picture, from which places are measured; it states no current draw and no depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from a dealer picture. No current draw is stated, so it has none here."
+}

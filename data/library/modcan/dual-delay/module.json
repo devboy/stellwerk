@@ -1,0 +1,464 @@
+{
+  "id": "modcan/dual-delay",
+  "manufacturer": "Modcan",
+  "model": "Dual Delay",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two digital delays, clean or resampling, as two mono lines, stereo or a dual tap in series, with tap tempo, clock sync and a resonant low-pass in the feedback path.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://modcan.com/emodules/dualdelay.html",
+    "label": "Maker's page of the Eurorack Dual Delay: Current 40mA @ +12V, 10mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 8.08,
+      "y": 2.79
+    },
+    {
+      "x": 93.48,
+      "y": 2.79
+    },
+    {
+      "x": 8.08,
+      "y": 125.7
+    },
+    {
+      "x": 93.48,
+      "y": 125.7
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "INPUT1",
+      "xMm": 10.61,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixCv1",
+      "label": "MIX1 CV",
+      "xMm": 24.0,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "echoCv1",
+      "label": "ECHO1 CV",
+      "xMm": 37.14,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "delayCv1",
+      "label": "DLY1 CV",
+      "xMm": 50.53,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 64.17,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync1",
+      "label": "SYNC1",
+      "xMm": 77.06,
+      "yMm": 99.34,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUTPUT1",
+      "xMm": 90.2,
+      "yMm": 99.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "INPUT2",
+      "xMm": 10.61,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixCv2",
+      "label": "MIX2 CV",
+      "xMm": 24.0,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "echoCv2",
+      "label": "ECHO2 CV",
+      "xMm": 37.14,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "delayCv2",
+      "label": "DLY2 CV",
+      "xMm": 50.53,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "filterCv",
+      "label": "FILTER CV",
+      "xMm": 64.17,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync2",
+      "label": "SYNC2",
+      "xMm": 77.06,
+      "yMm": 111.51,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUTPUT2",
+      "xMm": 90.2,
+      "yMm": 111.51,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL1",
+      "xMm": 13.39,
+      "yMm": 19.51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mix1",
+      "label": "MIX1/TAP1",
+      "xMm": 37.9,
+      "yMm": 19.51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "echo1",
+      "label": "ECHO1/DRY LVL",
+      "xMm": 62.41,
+      "yMm": 19.51,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "delay1",
+      "label": "DELAY1",
+      "xMm": 87.17,
+      "yMm": 19.51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL2",
+      "xMm": 13.39,
+      "yMm": 41.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "mix2",
+      "label": "MIX2/TAP2",
+      "xMm": 37.9,
+      "yMm": 41.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "echo2",
+      "label": "ECHO2",
+      "xMm": 62.41,
+      "yMm": 41.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "delay2",
+      "label": "DELAY2",
+      "xMm": 87.17,
+      "yMm": 41.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 13.39,
+      "yMm": 64.37,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 36.89,
+      "yMm": 64.37,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 12.8,
+      "color": "#2b2423",
+      "bodyColor": "#1b1716",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.8,
+      "capFinish": "plastic"
+    },
+    {
+      "id": "tempo1",
+      "label": "TEMPO1",
+      "xMm": 62.91,
+      "yMm": 66.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#f5d51c"
+    },
+    {
+      "id": "tempo2",
+      "label": "TEMPO2",
+      "xMm": 87.67,
+      "yMm": 66.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#f5d51c"
+    },
+    {
+      "id": "type",
+      "label": "DLY TYPE",
+      "xMm": 12.38,
+      "yMm": 83.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "CLEAN",
+        "C1-R2",
+        "RESAMPLE"
+      ],
+      "default": "CLEAN",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 31.33,
+      "yMm": 83.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DELAY1",
+        "1&2",
+        "DELAY2"
+      ],
+      "default": "1&2",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "routing",
+      "label": "ROUTING",
+      "xMm": 50.53,
+      "yMm": 83.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DUAL MONO",
+        "STEREO",
+        "DUAL TAP"
+      ],
+      "default": "DUAL MONO",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "range1",
+      "label": "RANGE1",
+      "xMm": 69.23,
+      "yMm": 83.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SHORT",
+        "MID",
+        "LONG"
+      ],
+      "default": "MID",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "range2",
+      "label": "RANGE2",
+      "xMm": 87.67,
+      "yMm": 83.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SHORT",
+        "MID",
+        "LONG"
+      ],
+      "default": "MID",
+      "diameterMm": 7.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://modcan.com/emodules/dualdelay.html",
+      "label": "Maker's page: 20 HP, about 1 inch deep, functions, current, and the front picture from which places are measured"
+    },
+    {
+      "url": "http://modcan.com/emodules/Dual%20Delay%20Manual.pdf",
+      "label": "Maker's manual: controls, switch positions, sync and tap"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker picture."
+}

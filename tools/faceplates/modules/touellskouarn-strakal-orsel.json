@@ -1,0 +1,420 @@
+{
+  "variants": {
+    "touellskouarn/strakal-orsel": {
+      "panel": "#e9eaea",
+      "ink": "#222222",
+      "red": "#cf2231",
+      "board": "#1d7a48",
+      "glass": "#a9a79e",
+      "shine": "#d9d8d0",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        3.19,
+        14.51,
+        12.28,
+        13.73
+      ],
+      "fill": "$red",
+      "radius": 4.4
+    },
+    {
+      "box": [
+        44.6,
+        14.51,
+        12.28,
+        13.73
+      ],
+      "fill": "$red",
+      "radius": 4.4
+    },
+    {
+      "ring": [
+        16.51,
+        72.29
+      ],
+      "r": 10.71,
+      "fill": "$board",
+      "color": "$board"
+    },
+    {
+      "ring": [
+        16.51,
+        72.29
+      ],
+      "r": 8.88,
+      "fill": "$glass",
+      "color": "$glass"
+    },
+    {
+      "ring": [
+        16.51,
+        72.29
+      ],
+      "r": 4.96,
+      "fill": "$shine",
+      "color": "$shine"
+    },
+    {
+      "ring": [
+        16.51,
+        72.29
+      ],
+      "r": 1.7,
+      "fill": "$glass",
+      "color": "$glass"
+    },
+    {
+      "ring": [
+        42.38,
+        72.81
+      ],
+      "r": 10.71,
+      "fill": "$board",
+      "color": "$board"
+    },
+    {
+      "ring": [
+        42.38,
+        72.81
+      ],
+      "r": 8.88,
+      "fill": "$glass",
+      "color": "$glass"
+    },
+    {
+      "ring": [
+        42.38,
+        72.81
+      ],
+      "r": 4.96,
+      "fill": "$shine",
+      "color": "$shine"
+    },
+    {
+      "ring": [
+        42.38,
+        72.81
+      ],
+      "r": 1.7,
+      "fill": "$glass",
+      "color": "$glass"
+    },
+    {
+      "dial": [
+        30.62,
+        42.75
+      ],
+      "r": 14.89,
+      "count": 30,
+      "length": 0.7,
+      "color": "$red",
+      "from": -130,
+      "to": 130
+    },
+    {
+      "dial": [
+        12.46,
+        109.28
+      ],
+      "r": 8.1,
+      "count": 13,
+      "length": 0.7,
+      "color": "$red",
+      "from": -140,
+      "to": 140
+    },
+    {
+      "dial": [
+        47.47,
+        109.54
+      ],
+      "r": 8.1,
+      "count": 13,
+      "length": 0.7,
+      "color": "$red",
+      "from": -140,
+      "to": 140
+    },
+    {
+      "text": "↑",
+      "at": [
+        9.33,
+        11.5
+      ],
+      "cap": 3,
+      "length": 2.09,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "↓",
+      "at": [
+        50.61,
+        11.5
+      ],
+      "cap": 3,
+      "length": 2.09,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "Strakal Orsel",
+      "at": [
+        30.1,
+        14.9
+      ],
+      "cap": 3,
+      "length": 23.91,
+      "color": "$red",
+      "weight": 800
+    },
+    {
+      "text": "Tub Modul",
+      "at": [
+        30.23,
+        18.17
+      ],
+      "cap": 2.2,
+      "length": 12.54,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "Triodenn",
+      "at": [
+        9.2,
+        36.73
+      ],
+      "cap": 2.1,
+      "length": 10.97,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          9.33,
+          46.93
+        ],
+        [
+          9.33,
+          52.29
+        ],
+        [
+          12.85,
+          61.96
+        ]
+      ],
+      "color": "$red"
+    },
+    {
+      "line": [
+        [
+          50.48,
+          35.42
+        ],
+        [
+          50.48,
+          38.82
+        ]
+      ],
+      "color": "$red"
+    },
+    {
+      "text": "Boukl",
+      "at": [
+        50.61,
+        49.54
+      ],
+      "cap": 2.1,
+      "length": 6.79,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "Retroaktiñ",
+      "at": [
+        50.35,
+        52.03
+      ],
+      "cap": 2.1,
+      "length": 12.8,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "arc": [
+        50.61,
+        32.81
+      ],
+      "r": 1.7,
+      "arrow": "end",
+      "color": "$red",
+      "weight": "rule",
+      "from": 40,
+      "to": 320
+    },
+    {
+      "arc": [
+        30.23,
+        61.44
+      ],
+      "r": 1.7,
+      "arrow": "end",
+      "color": "$red",
+      "weight": "rule",
+      "from": 40,
+      "to": 320
+    },
+    {
+      "line": [
+        [
+          30.23,
+          56.08
+        ],
+        [
+          30.23,
+          58.43
+        ]
+      ],
+      "color": "$red"
+    },
+    {
+      "text": "Enkas",
+      "at": [
+        30.1,
+        92.42
+      ],
+      "cap": 2.1,
+      "length": 6.79,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "modulañ",
+      "at": [
+        30.1,
+        95.29
+      ],
+      "cap": 2.1,
+      "length": 9.41,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "↓",
+      "at": [
+        29.97,
+        101.31
+      ],
+      "cap": 2.6,
+      "length": 1.83,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "Gounid",
+      "at": [
+        12.46,
+        96.47
+      ],
+      "cap": 2.1,
+      "length": 8.88,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "text": "Ampled",
+      "at": [
+        47.6,
+        96.47
+      ],
+      "cap": 2.1,
+      "length": 9.67,
+      "color": "$red",
+      "weight": 700
+    },
+    {
+      "ring": [
+        12.33,
+        120.39
+      ],
+      "r": 2.22,
+      "fill": "$red",
+      "color": "$red"
+    },
+    {
+      "icon": "tri",
+      "at": [
+        12.33,
+        120.39
+      ],
+      "size": 2.6,
+      "color": "$panel",
+      "over": true
+    },
+    {
+      "ring": [
+        29.97,
+        117.39
+      ],
+      "r": 2.22,
+      "fill": "$red",
+      "color": "$red"
+    },
+    {
+      "icon": "sine",
+      "at": [
+        29.97,
+        117.39
+      ],
+      "size": 2.6,
+      "color": "$panel",
+      "over": true
+    },
+    {
+      "ring": [
+        47.6,
+        120.13
+      ],
+      "r": 2.22,
+      "fill": "$red",
+      "color": "$red"
+    },
+    {
+      "icon": "tri",
+      "at": [
+        47.6,
+        120.13
+      ],
+      "size": 2.6,
+      "color": "$panel",
+      "over": true
+    },
+    {
+      "text": "TouellSkouarn",
+      "at": [
+        31.27,
+        125.49
+      ],
+      "cap": 2.1,
+      "length": 14.37,
+      "color": "$red",
+      "weight": 700
+    }
+  ]
+}

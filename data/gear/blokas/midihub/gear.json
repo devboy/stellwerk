@@ -1,0 +1,206 @@
+{
+  "id": "blokas/midihub",
+  "manufacturer": "Blokas",
+  "model": "Midihub",
+  "description": "Stand-alone MIDI processor, router and USB interface with four MIDI inputs and four outputs",
+  "kind": [
+    "interface",
+    "utility"
+  ],
+  "size": {
+    "widthMm": 75,
+    "heightMm": 36,
+    "depthMm": 108
+  },
+  "body": {
+    "widthMm": 75,
+    "depthMm": 108,
+    "heightMm": 35,
+    "edgeMm": 1,
+    "feetMm": 1,
+    "color": "#77797c"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB (MIDI to the computer, and power)",
+        "xMm": 35.0,
+        "yMm": 18.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12.2,
+        "socket": "usb-b"
+      }
+    ],
+    "controls": [
+      {
+        "id": "button",
+        "label": "The Button",
+        "xMm": 20.0,
+        "yMm": 18.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "color": "#141416"
+      }
+    ]
+  },
+  "left": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "inA",
+        "label": "MIDI IN A",
+        "xMm": 24.8,
+        "yMm": 18.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "inB",
+        "label": "MIDI IN B",
+        "xMm": 44.4,
+        "yMm": 18.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "inC",
+        "label": "MIDI IN C",
+        "xMm": 63.7,
+        "yMm": 18.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "inD",
+        "label": "MIDI IN D",
+        "xMm": 82.8,
+        "yMm": 18.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 5.0,
+        "y": 18.0,
+        "diameterMm": 5.0,
+        "color": "#161618"
+      },
+      {
+        "x": 103.0,
+        "y": 18.0,
+        "diameterMm": 5.0,
+        "color": "#161618"
+      }
+    ]
+  },
+  "right": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "outA",
+        "label": "MIDI OUT A",
+        "xMm": 83.2,
+        "yMm": 18.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "outB",
+        "label": "MIDI OUT B",
+        "xMm": 63.6,
+        "yMm": 18.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "outC",
+        "label": "MIDI OUT C",
+        "xMm": 44.3,
+        "yMm": 18.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      },
+      {
+        "id": "outD",
+        "label": "MIDI OUT D",
+        "xMm": 25.2,
+        "yMm": 18.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din-ring",
+        "color": "#161618"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 5.0,
+        "y": 18.0,
+        "diameterMm": 5.0,
+        "color": "#161618"
+      },
+      {
+        "x": 103.0,
+        "y": 18.0,
+        "diameterMm": 5.0,
+        "color": "#161618"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://blokas.io/midihub/docs/device/",
+      "label": "Maker's documentation: ports, button, lights, 75 x 108 x 36 mm"
+    },
+    {
+      "url": "https://blokas.io/midihub/",
+      "label": "Maker's pictures of the top and the sides: places and colour, measured. Which DIN is A is taken from the order of the lights"
+    },
+    {
+      "url": "https://community.blokas.io/t/no-power-switch/5887",
+      "label": "Maker on its forum: the newer model has no power switch, as drawn; the button and the USB socket are placed as in the pictures of the older one"
+    }
+  ]
+}

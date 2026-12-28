@@ -1,0 +1,363 @@
+{
+  "id": "alm-busy-circuits/tyso-daiko",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Tyso Daiko",
+  "aliases": [
+    "ALM031",
+    "ALM-031"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Dual 12 bit wavetable drum voice with a swept pitch: one voice through a tilt EQ, the other through a wavefolder, with accent and choke. For kicks, snares and tuned percussion.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251205172412/https://assets.busycircuits.com/docs/alm031-manual.pdf",
+    "label": "Maker's manual, Internet Archive 2025-12-05: +12V 70mA max, -12V 35mA"
+  },
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.99
+    },
+    {
+      "x": 63.38,
+      "y": 2.99
+    },
+    {
+      "x": 7.5,
+      "y": 125.1
+    },
+    {
+      "x": 63.38,
+      "y": 125.1
+    }
+  ],
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/Oct",
+      "xMm": 5.45,
+      "yMm": 21.07,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "endCv",
+      "label": "End CV",
+      "xMm": 17.39,
+      "yMm": 21.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "extIn",
+      "label": "Ext in",
+      "xMm": 42.18,
+      "yMm": 20.94,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "eqCv",
+      "label": "EQ CV",
+      "xMm": 65.69,
+      "yMm": 20.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "startCv",
+      "label": "Start CV",
+      "xMm": 5.83,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "rateCv",
+      "label": "Rate CV",
+      "xMm": 17.39,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "waveCv",
+      "label": "Wave CV",
+      "xMm": 28.95,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "releaseCv",
+      "label": "Release CV",
+      "xMm": 41.03,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "surfaceCv",
+      "label": "Surface CV",
+      "xMm": 53.49,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 65.43,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "trig1",
+      "label": "Trig 1",
+      "xMm": 5.7,
+      "yMm": 108.71,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "accent",
+      "label": "Acc",
+      "xMm": 17.26,
+      "yMm": 108.71,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "choke",
+      "label": "Choke",
+      "xMm": 29.08,
+      "yMm": 108.71,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "trig2",
+      "label": "Trig 2",
+      "xMm": 41.41,
+      "yMm": 108.71,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 53.49,
+      "yMm": 108.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 65.56,
+      "yMm": 108.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "end",
+      "label": "End",
+      "xMm": 20.6,
+      "yMm": 33.29,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "eq",
+      "label": "EQ",
+      "xMm": 54.52,
+      "yMm": 34.07,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "start",
+      "label": "Start",
+      "xMm": 9.94,
+      "yMm": 53.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "wave",
+      "label": "Wave",
+      "xMm": 29.72,
+      "yMm": 53.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "surface",
+      "label": "Surface",
+      "xMm": 48.61,
+      "yMm": 53.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 20.22,
+      "yMm": 72.17,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "xMm": 40.13,
+      "yMm": 72.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 60.04,
+      "yMm": 72.17,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251205172412/https://assets.busycircuits.com/docs/alm031-manual.pdf",
+      "label": "Maker's manual, Internet Archive 2025-12-05: 14 HP, 32 mm, jacks, controls, power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/alm-busy-circuits-tyso-daiko",
+      "label": "Dealer's page: the front picture from which places are measured"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from a dealer picture."
+}
