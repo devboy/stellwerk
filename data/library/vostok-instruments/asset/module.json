@@ -1,0 +1,575 @@
+{
+  "id": "vostok-instruments/asset",
+  "manufacturer": "Vostok Instruments",
+  "model": "Asset",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Six attenuators that can each invert their signal and add a positive or negative offset of up to 10 V. Unpatched inputs take the signal of the one above, and with nothing patched a channel is a voltage source.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://vostokinstruments.com/s/Asset_User_Manual.pdf",
+    "label": "Vostok Instruments manual: 50 mA +12V, 50 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.6,
+      "yMm": 15.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.7,
+      "yMm": 15.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.6,
+      "yMm": 33.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.7,
+      "yMm": 33.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 6.6,
+      "yMm": 52.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 15.7,
+      "yMm": 52.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 6.6,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 15.7,
+      "yMm": 70.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 6.6,
+      "yMm": 88.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 15.7,
+      "yMm": 88.85,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 6.6,
+      "yMm": 107.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 15.7,
+      "yMm": 107.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 15.4,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset1",
+      "label": "Offset 1",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 15.4,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert1",
+      "label": "Attenuate / invert 1",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 24.9,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity1",
+      "label": "Offset polarity 1",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 24.9,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 33.8,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset2",
+      "label": "Offset 2",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 33.8,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert2",
+      "label": "Attenuate / invert 2",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 43.3,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity2",
+      "label": "Offset polarity 2",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 43.3,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 52.1,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset3",
+      "label": "Offset 3",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 52.1,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert3",
+      "label": "Attenuate / invert 3",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 61.6,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity3",
+      "label": "Offset polarity 3",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 61.6,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 70.4,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset4",
+      "label": "Offset 4",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 70.4,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert4",
+      "label": "Attenuate / invert 4",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 79.9,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity4",
+      "label": "Offset polarity 4",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 79.9,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 88.85,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset5",
+      "label": "Offset 5",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 88.85,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert5",
+      "label": "Attenuate / invert 5",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 98.35,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity5",
+      "label": "Offset polarity 5",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 98.35,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "kind": "knob",
+      "xMm": 27.4,
+      "yMm": 107.2,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "offset6",
+      "label": "Offset 6",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 107.2,
+      "diameterMm": 10.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "invert6",
+      "label": "Attenuate / invert 6",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 6.55,
+      "yMm": 116.7,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "polarity6",
+      "label": "Offset polarity 6",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 16.55,
+      "yMm": 116.7,
+      "axis": "horizontal",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "+",
+      "diameterMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "travelMm": 5.6,
+      "color": "#1c1c1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 43.0,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.vostokinstruments.com/asset",
+      "label": "Vostok Instruments product page and product picture: colours of panel, lettering, nuts and knobs"
+    },
+    {
+      "url": "https://vostokinstruments.com/s/Asset_User_Manual.pdf",
+      "label": "Vostok Instruments manual: panel drawing, jacks, controls, 30 mm deep, current"
+    }
+  ],
+  "annotationStatus": "Places of jacks and controls follow the maker's manual drawing; sizes and screw places are estimated from its product picture."
+}

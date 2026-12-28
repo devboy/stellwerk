@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "dato/drum.back": {
+      "panel": "#5f8f86",
+      "ink": "#f0f0f0",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "print": []
+}

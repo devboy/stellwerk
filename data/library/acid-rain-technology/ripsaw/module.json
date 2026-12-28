@@ -1,0 +1,217 @@
+{
+  "id": "acid-rain-technology/ripsaw",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Ripsaw",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo super oscillator with four voices of seven detunable waves each, morphing from saw to square, with hard sync and a pitch input per voice. Patch one to four pitch signals for leads, chords and wide pads.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 42,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://acidraintechnology.com/pages/ripsaw-manual",
+    "label": "Acid Rain Technology manual: 42 mA +12V, 5 mA -12V"
+  },
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.11
+    },
+    {
+      "x": 7.64,
+      "y": 125.22
+    }
+  ],
+  "screens": [
+    {
+      "x": 16.28,
+      "y": 13.6,
+      "width": 12.13,
+      "height": 9.18,
+      "color": "#1c2350"
+    }
+  ],
+  "ports": [
+    {
+      "id": "shapeCv",
+      "label": "shape CV",
+      "xMm": 5.15,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "spreadCv",
+      "label": "spread CV",
+      "xMm": 15.53,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "shiftCv",
+      "label": "shift CV",
+      "xMm": 25.58,
+      "yMm": 87.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct2",
+      "label": "v/o 2",
+      "xMm": 5.15,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct3",
+      "label": "v/o 3",
+      "xMm": 15.53,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "outL",
+      "label": "out L",
+      "xMm": 25.58,
+      "yMm": 100.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct1",
+      "label": "v/o 1",
+      "xMm": 5.15,
+      "yMm": 111.62,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct4",
+      "label": "v/o 4",
+      "xMm": 15.53,
+      "yMm": 111.62,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "outR",
+      "label": "out R",
+      "xMm": 25.58,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "root pitch (push: cents)",
+      "xMm": 7.56,
+      "yMm": 17.78,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 11.4,
+      "color": "#f2f2f0",
+      "bodyColor": "#1c1c1e",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape",
+      "label": "shape",
+      "xMm": 23.17,
+      "yMm": 34.99,
+      "kind": "knob",
+      "mark": "line",
+      "markColor": "#1c1c1e",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f2f2f0",
+      "bodyColor": "#1c1c1e",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.82
+    },
+    {
+      "id": "spread",
+      "label": "spread",
+      "xMm": 7.47,
+      "yMm": 53.68,
+      "kind": "knob",
+      "mark": "line",
+      "markColor": "#1c1c1e",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f2f2f0",
+      "bodyColor": "#1c1c1e",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.82
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 23.01,
+      "yMm": 71.87,
+      "kind": "knob",
+      "mark": "line",
+      "markColor": "#1c1c1e",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f2f2f0",
+      "bodyColor": "#1c1c1e",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acidraintechnology.com/pages/ripsaw-manual",
+      "label": "Acid Rain Technology manual: jacks, controls, 6 HP, 25 mm, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/acid-rain-technology-ripsaw",
+      "label": "SchneidersLaden product page: front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

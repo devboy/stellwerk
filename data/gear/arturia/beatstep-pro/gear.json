@@ -1349,7 +1349,7 @@
         "yMm": 9.5,
         "direction": "out",
         "physicalType": "jack",
-        "signal": "cv",
+        "signal": "CV",
         "diameterMm": 6.0,
         "color": "#2f9e78"
       },
@@ -1382,7 +1382,7 @@
         "yMm": 9.5,
         "direction": "out",
         "physicalType": "jack",
-        "signal": "cv",
+        "signal": "CV",
         "diameterMm": 6.0,
         "color": "#d3a62a"
       },

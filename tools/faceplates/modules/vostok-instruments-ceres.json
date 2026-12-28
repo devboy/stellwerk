@@ -1,0 +1,470 @@
+{
+  "variants": {
+    "vostok-instruments/ceres": {
+      "panel": "#161618",
+      "ink": "#ececea",
+      "gold": "#e3bd58",
+      "dim": "#5c5d62",
+      "lamp": "#3a3b40",
+      "finish": "anodised"
+    }
+  },
+  "print": [
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        22.8
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        22.8
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        22.8
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        22.8
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "1",
+      "at": [
+        33.4,
+        22.8
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        41.199999999999996
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        41.199999999999996
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        41.199999999999996
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        41.199999999999996
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        33.4,
+        41.199999999999996
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        59.5
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        59.5
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        59.5
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        59.5
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "3",
+      "at": [
+        33.4,
+        59.5
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        77.80000000000001
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        77.80000000000001
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        77.80000000000001
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        77.80000000000001
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "4",
+      "at": [
+        33.4,
+        77.80000000000001
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        96.25
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        96.25
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        96.25
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        96.25
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "5",
+      "at": [
+        33.4,
+        96.25
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.2,
+        114.60000000000001
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "CV",
+      "at": [
+        17.35,
+        114.60000000000001
+      ],
+      "cap": 1.9,
+      "length": 3.12,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        26.5,
+        114.60000000000001
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.8,
+        "height": 2.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        40.9,
+        114.60000000000001
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "6",
+      "at": [
+        33.4,
+        114.60000000000001
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "MIX",
+      "at": [
+        26.5,
+        117.4
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          6.6,
+          8.9
+        ],
+        [
+          7.699999999999999,
+          8.9
+        ],
+        [
+          8.7,
+          10.1
+        ],
+        [
+          10.0,
+          10.1
+        ]
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "line": [
+        [
+          8.6,
+          8.9
+        ],
+        [
+          10.0,
+          8.9
+        ]
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0,
+      "arrow": "end",
+      "headStyle": "open"
+    }
+  ],
+  "title": {
+    "text": "Ceres",
+    "at": [
+      25.25,
+      4.6
+    ],
+    "cap": 3.4,
+    "length": 11.75,
+    "weight": 350
+  },
+  "sign": {
+    "text": "VOSTOK",
+    "at": [
+      25.25,
+      123.9
+    ],
+    "cap": 2.9,
+    "length": 15,
+    "weight": 350
+  },
+  "name": "Ceres",
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": []
+}

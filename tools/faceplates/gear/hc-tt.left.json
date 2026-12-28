@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "landscape/hc-tt.left": {
+      "panel": "#c8c579",
+      "ink": "#4a4520",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "print": [],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

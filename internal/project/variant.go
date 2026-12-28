@@ -54,6 +54,8 @@ type ControlLook struct {
 	Bezel      string `json:"bezel,omitempty" yaml:"bezel,omitempty"`
 	Collar     string `json:"collar,omitempty" yaml:"collar,omitempty"`
 	NutColor   string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
+	// TurnDeg is how far a toggle's hex nut is turned on this faceplate; upright, 0, says something too.
+	TurnDeg *float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
 	// Skirt changes the skirt the control has, or gives it one.
 	Skirt *SkirtLook `json:"skirt,omitempty" yaml:"skirt,omitempty"`
 	// Other knobs come with some faceplates; where they are stays the module's.
@@ -132,6 +134,9 @@ func (d Definition) Shown(variant string) Definition {
 		controls[i].Grip, controls[i].Flutes = cmp.Or(look.Grip, c.Grip), cmp.Or(look.Flutes, c.Flutes)
 		controls[i].Mark, controls[i].FaceShare = cmp.Or(look.Mark, c.Mark), cmp.Or(look.FaceShare, c.FaceShare)
 		controls[i].NutColor = cmp.Or(look.NutColor, c.NutColor)
+		if look.TurnDeg != nil {
+			controls[i].TurnDeg = *look.TurnDeg
+		}
 		controls[i].Skirt = changedSkirt(c.Skirt, look.Skirt)
 		controls[i].DiameterMM = cmp.Or(look.DiameterMM, c.DiameterMM)
 		controls[i].XMM, controls[i].YMM = moved(look.XMM, look.YMM, c.XMM, c.YMM)

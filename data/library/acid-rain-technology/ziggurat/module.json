@@ -1,0 +1,463 @@
+{
+  "id": "acid-rain-technology/ziggurat",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Ziggurat",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A four-channel quantizer with a note-mask keyboard, sample and hold, slew, chain sequences, random notes from a lone gate and 35 save slots. It turns control voltages and gates into pitched melodies.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://acidraintechnology.com/pages/ziggurat-manual",
+    "label": "Acid Rain Technology manual: 90 mA +12V, 10 mA -12V"
+  },
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 3.11
+    },
+    {
+      "x": 63.39,
+      "y": 3.11
+    },
+    {
+      "x": 7.65,
+      "y": 125.39
+    },
+    {
+      "x": 63.39,
+      "y": 125.39
+    }
+  ],
+  "ports": [
+    {
+      "id": "out1",
+      "label": "output I",
+      "xMm": 7.56,
+      "yMm": 15.73,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out2",
+      "label": "output II",
+      "xMm": 17.51,
+      "yMm": 15.73,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out3",
+      "label": "output III",
+      "xMm": 27.54,
+      "yMm": 15.73,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out4",
+      "label": "output IV",
+      "xMm": 37.49,
+      "yMm": 15.73,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv1",
+      "label": "CV input I",
+      "xMm": 7.56,
+      "yMm": 28.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv2",
+      "label": "CV input II",
+      "xMm": 17.51,
+      "yMm": 28.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv3",
+      "label": "CV input III",
+      "xMm": 27.54,
+      "yMm": 28.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv4",
+      "label": "CV input IV",
+      "xMm": 37.49,
+      "yMm": 28.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate1",
+      "label": "gate I",
+      "xMm": 7.56,
+      "yMm": 40.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate2",
+      "label": "gate II",
+      "xMm": 17.51,
+      "yMm": 40.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate3",
+      "label": "gate III",
+      "xMm": 27.54,
+      "yMm": 40.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate4",
+      "label": "gate IV",
+      "xMm": 37.49,
+      "yMm": 40.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "mod",
+      "label": "mod",
+      "xMm": 49.66,
+      "yMm": 15.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [
+    {
+      "id": "save",
+      "label": "save",
+      "xMm": 7.48,
+      "yMm": 68.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "load",
+      "label": "load",
+      "xMm": 21.54,
+      "yMm": 68.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "ch1",
+      "label": "channel I",
+      "xMm": 35.6,
+      "yMm": 68.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "slew",
+      "label": "slew",
+      "xMm": 7.48,
+      "yMm": 83.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "modMenu",
+      "label": "mod",
+      "xMm": 21.54,
+      "yMm": 83.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "ch2",
+      "label": "channel II",
+      "xMm": 35.6,
+      "yMm": 83.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "root",
+      "label": "root",
+      "xMm": 7.48,
+      "yMm": 98.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "offset",
+      "label": "offset",
+      "xMm": 21.54,
+      "yMm": 98.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "ch3",
+      "label": "channel III",
+      "xMm": 35.6,
+      "yMm": 98.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "chain",
+      "label": "chain",
+      "xMm": 7.48,
+      "yMm": 113.09,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "range",
+      "label": "range",
+      "xMm": 21.54,
+      "yMm": 113.09,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "ch4",
+      "label": "channel IV",
+      "xMm": 35.6,
+      "yMm": 113.09,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note1",
+      "label": "note C",
+      "xMm": 63.56,
+      "yMm": 113.09,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note2",
+      "label": "note C#",
+      "xMm": 49.58,
+      "yMm": 105.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#8e8f92",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note3",
+      "label": "note D",
+      "xMm": 63.56,
+      "yMm": 98.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note4",
+      "label": "note D#",
+      "xMm": 49.58,
+      "yMm": 90.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note5",
+      "label": "note E",
+      "xMm": 63.56,
+      "yMm": 83.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#8e8f92",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note6",
+      "label": "note F",
+      "xMm": 63.56,
+      "yMm": 68.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note7",
+      "label": "note F#",
+      "xMm": 49.58,
+      "yMm": 60.81,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note8",
+      "label": "note G",
+      "xMm": 63.56,
+      "yMm": 53.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#8e8f92",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note9",
+      "label": "note G#",
+      "xMm": 49.58,
+      "yMm": 45.81,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note10",
+      "label": "note A",
+      "xMm": 63.56,
+      "yMm": 38.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note11",
+      "label": "note A#",
+      "xMm": 49.58,
+      "yMm": 30.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#8e8f92",
+      "bezel": "#3a3b42"
+    },
+    {
+      "id": "note12",
+      "label": "note B",
+      "xMm": 63.56,
+      "yMm": 23.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9d0f4",
+      "bezel": "#3a3b42"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acidraintechnology.com/pages/ziggurat-manual",
+      "label": "Acid Rain Technology manual: jacks, buttons, 14 HP, 25 mm, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/acid-rain-technology-ziggurat",
+      "label": "SchneidersLaden product page: front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

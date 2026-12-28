@@ -1,0 +1,175 @@
+{
+  "variants": {
+    "bubblesound-instruments/mix6": {
+      "panel": "#35363b",
+      "ink": "#f1f1ef",
+      "finish": "satin"
+    }
+  },
+  "screwStyle": "hole",
+  "name": "6x1v2(3x1)",
+  "title": {
+    "text": "6x1v2(3x1)",
+    "at": [
+      12.5,
+      8
+    ],
+    "cap": 3,
+    "length": 21,
+    "weight": 800
+  },
+  "sign": {
+    "text": "BUBBLESOUND",
+    "at": [
+      15.6,
+      122
+    ],
+    "cap": 1.3,
+    "length": 13
+  },
+  "print": [
+    {
+      "box": [
+        0.7,
+        50.1,
+        10.4,
+        9.4
+      ],
+      "radius": 1.2,
+      "fill": "$ink",
+      "color": "$ink",
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        107,
+        10.4,
+        9.4
+      ],
+      "radius": 1.2,
+      "fill": "$ink",
+      "color": "$ink",
+      "free": true
+    },
+    {
+      "text": "MIX",
+      "at": [
+        5.8,
+        61.8
+      ],
+      "cap": 2.9,
+      "length": 8,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "MIX",
+      "at": [
+        5.8,
+        118.7
+      ],
+      "cap": 2.9,
+      "length": 8,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "6X1",
+      "at": [
+        19.7,
+        56.1
+      ],
+      "cap": 2.3,
+      "length": 5.2,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "3X1",
+      "at": [
+        19.7,
+        67.4
+      ],
+      "cap": 2.3,
+      "length": 5.2,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "1",
+      "at": [
+        11.8,
+        17.15
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        11.8,
+        30.2
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "3",
+      "at": [
+        11.8,
+        43.7
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "4",
+      "at": [
+        11.8,
+        73.6
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "5",
+      "at": [
+        11.8,
+        86.9
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "6",
+      "at": [
+        11.8,
+        99.8
+      ],
+      "cap": 2.8,
+      "length": 1.6,
+      "color": "$ink",
+      "weight": 700
+    }
+  ],
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": []
+}
