@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "boredbrain-music/patchulator-pro.back": {
+   "panel": "#161618",
+   "ink": "#f2f2ee",
+   "finish": "powder"
+  }
+ },
+ "maker": "Boredbrain Music",
+ "name": "Patchulator Pro",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

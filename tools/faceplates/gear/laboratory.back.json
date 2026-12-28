@@ -1,0 +1,44 @@
+{
+ "variants": {
+  "body-synths/laboratory.back": {
+   "panel": "#161618",
+   "ink": "#f2f2ee",
+   "finish": "powder"
+  }
+ },
+ "maker": "Body Synths",
+ "name": "Laboratory",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    95.81,
+    21
+   ],
+   "r": 4,
+   "color": "#050506",
+   "fill": "#050506"
+  },
+  {
+   "ring": [
+    95.81,
+    21
+   ],
+   "r": 1.2,
+   "color": "#b8babd",
+   "fill": "#b8babd"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

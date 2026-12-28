@@ -1,0 +1,591 @@
+{
+  "id": "boredbrain-music/patchulator-pro",
+  "manufacturer": "Boredbrain Music",
+  "model": "Patchulator Pro",
+  "description": "Passive ten-channel effects patchbay with a switchable instrument channel",
+  "kind": [
+    "utility"
+  ],
+  "size": {
+    "widthMm": 254,
+    "heightMm": 58,
+    "depthMm": 76
+  },
+  "body": {
+    "widthMm": 254,
+    "depthMm": 70,
+    "heightMm": 47,
+    "edgeMm": 1.5,
+    "feetMm": 4,
+    "color": "#141416"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "rcv1",
+        "label": "RCV 1",
+        "xMm": 17.3,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd1",
+        "label": "SND 1",
+        "xMm": 17.3,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv2",
+        "label": "RCV 2",
+        "xMm": 35.9,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd2",
+        "label": "SND 2",
+        "xMm": 35.9,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv3",
+        "label": "RCV 3",
+        "xMm": 54.6,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd3",
+        "label": "SND 3",
+        "xMm": 54.6,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv4",
+        "label": "RCV 4",
+        "xMm": 73.3,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd4",
+        "label": "SND 4",
+        "xMm": 73.3,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv5",
+        "label": "RCV 5",
+        "xMm": 92.0,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd5",
+        "label": "SND 5",
+        "xMm": 92.0,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv6",
+        "label": "RCV 6",
+        "xMm": 162.2,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd6",
+        "label": "SND 6",
+        "xMm": 162.2,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv7",
+        "label": "RCV 7",
+        "xMm": 180.9,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd7",
+        "label": "SND 7",
+        "xMm": 180.9,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv8",
+        "label": "RCV 8",
+        "xMm": 199.6,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd8",
+        "label": "SND 8",
+        "xMm": 199.6,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv9",
+        "label": "RCV 9",
+        "xMm": 218.3,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd9",
+        "label": "SND 9",
+        "xMm": 218.3,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "rcv10",
+        "label": "RCV 10",
+        "xMm": 236.9,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "snd10",
+        "label": "SND 10",
+        "xMm": 236.9,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "mainRcv1",
+        "label": "Instrument RCV, chain 1",
+        "xMm": 110.5,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "mainSnd1",
+        "label": "Instrument SND, chain 1",
+        "xMm": 110.5,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "mainRcv2",
+        "label": "Instrument RCV, chain 2",
+        "xMm": 143.5,
+        "yMm": 34.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "mainSnd2",
+        "label": "Instrument SND, chain 2",
+        "xMm": 143.5,
+        "yMm": 50.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      }
+    ],
+    "controls": [
+      {
+        "id": "outputSource",
+        "label": "Output source",
+        "xMm": 127,
+        "yMm": 50.2,
+        "kind": "switch",
+        "diameterMm": 4,
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": [
+          "chain 1",
+          "bypass",
+          "chain 2"
+        ],
+        "default": "bypass",
+        "travelMm": 7,
+        "capWidthMm": 5,
+        "capLengthMm": 4,
+        "color": "#0b0b0d"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "return10",
+        "label": "Return 10",
+        "xMm": 14.5,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send10",
+        "label": "Send 10",
+        "xMm": 14.5,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return9",
+        "label": "Return 9",
+        "xMm": 33.3,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send9",
+        "label": "Send 9",
+        "xMm": 33.3,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return8",
+        "label": "Return 8",
+        "xMm": 52.1,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send8",
+        "label": "Send 8",
+        "xMm": 52.1,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return7",
+        "label": "Return 7",
+        "xMm": 70.9,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send7",
+        "label": "Send 7",
+        "xMm": 70.9,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return6",
+        "label": "Return 6",
+        "xMm": 89.7,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send6",
+        "label": "Send 6",
+        "xMm": 89.7,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return5",
+        "label": "Return 5",
+        "xMm": 164.3,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send5",
+        "label": "Send 5",
+        "xMm": 164.3,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return4",
+        "label": "Return 4",
+        "xMm": 183.1,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send4",
+        "label": "Send 4",
+        "xMm": 183.1,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return3",
+        "label": "Return 3",
+        "xMm": 201.9,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send3",
+        "label": "Send 3",
+        "xMm": 201.9,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return2",
+        "label": "Return 2",
+        "xMm": 220.7,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send2",
+        "label": "Send 2",
+        "xMm": 220.7,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "return1",
+        "label": "Return 1",
+        "xMm": 239.5,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "send1",
+        "label": "Send 1",
+        "xMm": 239.5,
+        "yMm": 32.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      },
+      {
+        "id": "mainIn",
+        "label": "Instrument in",
+        "xMm": 110,
+        "yMm": 17,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#19191b"
+      },
+      {
+        "id": "mainOut",
+        "label": "Instrument out",
+        "xMm": 141,
+        "yMm": 17,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#d6d7d9"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.boredbrainmusic.com/User%20Guides/Patchulator_Pro-UserGuide_1.0.pdf",
+      "label": "Maker's user guide: 10 x 3 x 2.3 in, 22 6.35 mm and 24 3.5 mm TRS jacks, the channels and the switch"
+    },
+    {
+      "url": "https://schneidersladen.de/en/boredbrain-music-patchulator-pro",
+      "label": "Dealer's pictures of the top and the back"
+    }
+  ]
+}
