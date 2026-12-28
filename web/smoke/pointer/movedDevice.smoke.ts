@@ -17,16 +17,22 @@ scenario(
   'pointer: 3D shows a device where the flat view has put it',
   startServer,
   async (server, newProfile) => {
-    // The views fold into each other only with animations on.
     const { page } = await newProfile(
         // As little as can be drawn: each move folds the desk twice, which takes many frames, seconds each in software.
-        { animations: true, sharpness3D: 'lighter', cables: 'none' },
+        { sharpness3D: 'lighter', cables: 'none' },
         { viewport: { width: 480, height: 360 } },
       ),
       app = studio(page),
       hand = handIn3D(page),
       device = page.getByTestId('rack2d').locator(`[data-thing-id="${DEVICE}"]`);
 
+    // The views fold into each other only with animations on. They are on for the folds alone: with them, all else takes
+    // minutes where 3D is drawn in software.
+    const animations = async () => {
+      await page.getByRole('button', { name: 'Display' }).click();
+      await page.getByRole('switch', { name: 'Animations' }).click();
+      await page.keyboard.press('Escape');
+    };
     const storedX = async () => {
       const { desks } = (await (await fetch(`${server.url}api/desks`)).json()) as {
         desks: { desk: { things: { id: string; place: { x: number } }[] } }[];
@@ -51,9 +57,11 @@ scenario(
       stored = await storedX();
     const stale: number[] = [];
     for (let move = 1; move <= MOVES; move += 1) {
+      await animations();
       await page.keyboard.press('v');
       await page.locator('.rack3d-layer--shown').waitFor({ state: 'detached' });
       await app.see2D();
+      await animations();
       const before = await storedX(),
         at = await app.restingPlace(device);
       await page.mouse.click(at.x, at.y);
@@ -69,7 +77,10 @@ scenario(
       await page.getByTestId('desk-from-above').waitFor({ state: 'detached' });
       await page.keyboard.press('Escape');
       await page.waitForTimeout(PAUSES_MS[move % PAUSES_MS.length]!);
+      await animations();
       await page.keyboard.press('v');
+      await app.seeIn3D();
+      await animations();
       const seen = await shownX(),
         now = await storedX();
       assert.notEqual(now, before, `move ${move} was not stored`);

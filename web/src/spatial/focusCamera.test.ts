@@ -261,7 +261,7 @@ function createScene(
   );
   const follow = createUpdates({
     rack() {
-      views.remember();
+      views.recall();
       for (const id of IDS) set(id, homes.get(id)!);
       views.refresh();
     },
@@ -475,7 +475,8 @@ test('a module moved within its rack travels there; one of another rack with the
   assert.equal(scene.views.away(), false);
 });
 
-test('a device moved on the desk while an open view has it elsewhere is back at its new place afterwards', () => {
+/** A desk with a device that the signal world takes in, which is moved while the view still has it elsewhere. */
+function movedWhileAway(close: boolean) {
   const device = new THREE.Group();
   const wired = {
     ...PROJECT,
@@ -510,12 +511,20 @@ test('a device moved on the desk while an open view has it elsewhere is back at 
   signal(scene, true);
   scene.run(SETTLE);
   assert.notEqual(device.position.length(), 0, 'the view has taken it elsewhere');
+  // Closed in one step, the view is no longer open, and has the device until a frame brings it home.
+  if (close) signal(scene, false);
   scene.views.recall();
   device.position.set(100, 0, 0);
   device.updateMatrixWorld(true);
   scene.views.refresh();
   scene.run(SETTLE);
-  signal(scene, false);
+  if (!close) signal(scene, false);
   scene.run(SETTLE);
   assert.deepEqual(device.position.toArray(), [100, 0, 0]);
-});
+}
+
+test('a device moved on the desk while an open view has it elsewhere is back at its new place afterwards', () =>
+  movedWhileAway(false));
+
+test('so is one moved right after the view was closed in one step, before a frame has brought it home', () =>
+  movedWhileAway(true));

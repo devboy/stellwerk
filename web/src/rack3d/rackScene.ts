@@ -411,7 +411,6 @@ export function createRackScene(
     yield* applyRack();
   }
   function* applyRack(): Generator<void, void> {
-    views.remember();
     for (const { unit } of things.standing()) {
       yield* unit.sync(false);
       unit.adoptPanels();
