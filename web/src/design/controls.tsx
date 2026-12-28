@@ -1,3 +1,5 @@
+import type { Kind } from './kindDrawings';
+import { KindIcon } from './kinds';
 import { rimStyle } from '../model/cableColor';
 import {
   useEffect,
@@ -353,6 +355,7 @@ export type RadioOption<Value> = {
    * only a reload brings it.
    */
   picture?: ReactNode;
+  /** On a card: whether it offers a desk, a rack or a device. */ kind?: Kind;
 };
 
 /**
@@ -417,7 +420,10 @@ export function RadioChoice<Value extends string | number>({
               ) : (
                 <i aria-hidden="true" />
               )}
-              <strong>{option.label}</strong>
+              <strong>
+                {option.kind && <KindIcon kind={option.kind} size={18} />}
+                {option.label}
+              </strong>
               <small id={`${name}-${index}`}>{option.detail}</small>
             </span>
           ) : (

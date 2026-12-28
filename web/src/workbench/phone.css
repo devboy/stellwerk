@@ -8,6 +8,7 @@
 .phone-bar h1 { display: flex; flex: 1; min-width: 0; font-size: var(--text-m); font-weight: 620; }
 .phone-bar .k-menu-trigger { min-height: var(--finger); max-width: 100%; gap: 6px; padding: 0 6px; }
 .phone-bar .rack-name { max-width: none; min-width: 0; }
+.phone-bar__probe { position: absolute; visibility: hidden; white-space: nowrap; }
 .phone-bar .k-choice { flex: none; flex-wrap: nowrap; }
 .phone-bar .k-choice span { justify-content: center; min-width: var(--finger); min-height: var(--finger); padding: 0 8px; }
 .phone-bar .k-icon-button, .phone-list .k-icon-button, .studio[data-look-only] .zoom-control .k-icon-button { width: var(--finger); height: var(--finger); }

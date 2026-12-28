@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
+import { Icon, KindIcon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
 import { useRackName } from '../client/rackNames';
 import type { Project } from '../generated/contracts';
 import type { Action, Feature, Workbench } from './api';
 import { rackInBar } from './visiting';
-import { menuEntries, rackMenu, STUDIO_MENU, visitMenu } from './projectMenus';
-import { DeskBar, DeskName, type BarThings } from '../desk/DeskBar';
+import { deskMenu, menuEntries, rackMenu, STUDIO_MENU, visitMenu } from './projectMenus';
+import { DeskBar, DeskName, DeskTitle, type BarThings } from '../desk/DeskBar';
 import { sizeOf } from '../model/caseChange';
 import { counted } from '../model/counted';
+import { deskTitle } from '../model/desk/deskTitle';
 
 /** What there is to say about saving. */
 export type SaveState = { text: string; problem?: boolean };
@@ -21,8 +22,9 @@ function headingOf(name: string, { instances, case: inCase }: Project) {
 
 /** Who this is, what stands on the desk and in which state the rack at hand is, and the main menu. */
 export function ProjectBar({
-  workbench: { rack, shown, deskName },
+  workbench: { rack, shown, deskName, namedDesk, desk: keptDesk },
   title: given,
+  namingDesk,
   state,
   sign,
   actions,
@@ -31,25 +33,55 @@ export function ProjectBar({
   workbench: Workbench;
   desk: BarThings;
   title: Feature['title'];
+  namingDesk: Feature['namingDesk'];
   state: SaveState | null;
   sign: Feature['sign'];
   actions: readonly Action[];
 }) {
   // Without a rack in view, and none that is only looked at, the bar names the desk and has no menu of a rack.
   const rackName = useRackName(rack?.id ?? ''),
-    { title, project } = rackInBar({ shown, title: given, rackName: deskName ?? rackName, project: rack?.project }),
+    { title, project } = rackInBar({
+      shown,
+      title: given,
+      rackName: rack ? rackName : (deskName ?? rackName),
+      project: rack?.project,
+    }),
     heading = project && headingOf(title.text, project);
+  const naming = namingDesk && (
+    <BarName
+      key={keptDesk?.id}
+      testId="desk-naming"
+      label="Name of the desk"
+      name={namedDesk ?? ''}
+      unnamed={deskTitle({ racks: desk.racks.map(({ name }) => name), devices: desk.gear.map(({ name }) => name) })}
+      {...namingDesk}
+    />
+  );
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>
       <Logo />
       <i />
+      {namedDesk !== null && (
+        <>
+          {naming || (
+            <DeskTitle
+              name={namedDesk}
+              mark={shown?.visit ? given?.mark : undefined}
+              entries={shown?.visit ? menuEntries(visitMenu(namedDesk), actions) : deskMenu(actions)}
+            />
+          )}
+          <i className="desk-title__rule" />
+        </>
+      )}
+      {namedDesk === null && naming}
       <DeskBar
         {...desk}
+        titled={namedDesk !== null}
         atHand={
           heading === undefined ? (
             <DeskName name={title.text} mark={title.mark} gear={desk.gear} />
           ) : title.naming ? (
-            <RackName key={title.text} name={title.text} {...title.naming} />
+            <BarName key={title.text} testId="rack-name" label="Name of the rack" name={title.text} {...title.naming} />
           ) : (
             <RackMenu
               mark={title.mark}
@@ -96,6 +128,7 @@ function RackMenu({
   return (
     <h1 data-testid="rack-menu">
       <MenuButton label="Rack" name={spoken} align="start" tip={cut ? text : undefined} entries={entries}>
+        <KindIcon kind="rack" size={18} />
         {mark && <span className="rack-mark">{mark}</span>}
         {locked && <Icon name="lock" size={18} />}
         <span ref={words} className="rack-name">
@@ -106,8 +139,25 @@ function RackMenu({
   );
 }
 
-/** The name of the rack being typed where it stands. Enter or leaving the field keeps it, Escape the old one. */
-function RackName({ name, onName, onClose }: { name: string } & NonNullable<NonNullable<Feature['title']>['naming']>) {
+/**
+ * A name being typed where it stands. Enter or leaving the field keeps it, Escape the old one. With `unnamed`, what it
+ * is called without a name, the field may be left empty.
+ */
+function BarName({
+  testId,
+  label,
+  name,
+  unnamed,
+  onName,
+  onClose,
+}: {
+  testId: string;
+  label: string;
+  name: string;
+  unnamed?: string;
+  onName(name: string): void;
+  onClose(): void;
+}) {
   const [typed, setTyped] = useState(name),
     field = useRef<HTMLInputElement>(null),
     done = useRef(false);
@@ -119,17 +169,18 @@ function RackName({ name, onName, onClose }: { name: string } & NonNullable<NonN
     if (done.current) return;
     done.current = true;
     const wanted = typed.trim();
-    if (keep && wanted && wanted !== name) onName(wanted);
+    if (keep && wanted !== name && (wanted || unnamed !== undefined)) onName(wanted);
     onClose();
   };
   return (
-    <h1 data-testid="rack-name">
+    <h1 data-testid={testId}>
       <input
         ref={field}
         className="rack-naming"
         type="text"
-        aria-label="Name of the rack"
+        aria-label={label}
         value={typed}
+        placeholder={unnamed}
         maxLength={200}
         autoComplete="off"
         spellCheck={false}

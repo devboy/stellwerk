@@ -46,7 +46,7 @@ export async function readHistory(rack: string | undefined): Promise<KeptHistory
   }
 }
 
-/** What a desk keeps beside itself, by its own keys in the same store: its history and its journal. */
+/** What is kept beside racks' own histories, by its own keys in the same store: the history of a desk and the steps. */
 export async function keepDeskRecord(key: string, record: unknown): Promise<void> {
   try {
     await withStore('readwrite', store => store.put(record, key));
@@ -58,6 +58,21 @@ export async function keepDeskRecord(key: string, record: unknown): Promise<void
 export async function readDeskRecord<Kept>(key: string): Promise<Kept | null> {
   try {
     return (await withStore<Kept | undefined>('readonly', store => store.get(key))) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** All records whose key begins like this, by the rest of it, or null if they cannot be read. */
+export async function readDeskRecords<Kept>(prefix: string): Promise<ReadonlyMap<string, Kept> | null> {
+  try {
+    const range = IDBKeyRange.bound(prefix, `${prefix}\uffff`);
+    let keys!: IDBRequest<IDBValidKey[]>, records!: IDBRequest<Kept[]>;
+    await transaction(DATABASE, [STORE], 'readonly', at => {
+      keys = at(STORE).getAllKeys(range);
+      records = at(STORE).getAll(range);
+    });
+    return new Map(keys.result.map((key, index) => [String(key).slice(prefix.length), records.result[index]!]));
   } catch {
     return null;
   }

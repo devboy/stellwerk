@@ -9,6 +9,7 @@ import type { Definition, Endpoint, Instance, Project } from '../generated/contr
 import type { RowReport } from '../casing/places.ts';
 import type { Point as DeskPoint } from '../model/desk/outline.ts';
 import type { DeskScene } from './desk.ts';
+import type { OpenMenu } from './openMenu.ts';
 import { NOTHING_PATCHED, type Patched } from '../model/patched.ts';
 
 export type ScenePresentation = {
@@ -166,14 +167,12 @@ export interface SceneActions extends RackHandlers {
   onPullPlug(cableId: string, side: CableSide): void;
 }
 
-/** What belongs beside a cable or around a module; the views only keep it in its place. */
+/** What belongs beside what is chosen or around a module; the views only give it its place. */
 export type SceneSlots = {
-  cableMenu: ReactNode;
+  menu: OpenMenu | null;
   focusSheet: ((place: Ref<FollowsModule>) => ReactNode) | null;
   /** The + itself; the view puts its middle at `plusAt`. */
   plus?: ReactNode;
-  /** What belongs beside the chosen thing or desk cable. */
-  deskMenu?: ReactNode;
 };
 
 export type SceneProps = SceneState & SceneActions & SceneSlots;

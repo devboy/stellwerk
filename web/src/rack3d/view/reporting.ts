@@ -28,6 +28,8 @@ export type ScreenPlaces = {
   /** The thing of the desk that is in hand or chosen, and where the + stands. */
   thing: ScreenBox | null;
   plus: ScreenPoint | null;
+  /** The request to the camera, by its number, that has led to this picture; null while the camera is on its way. */
+  answers: number | undefined | null;
 };
 
 /** What the picture tells the page about itself. */
@@ -64,6 +66,8 @@ export type Seen = {
   elsewhere(): boolean;
   /** The space of the thing in hand or chosen, the + in the world, and the chosen cable between things. */
   desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null; cable: string | null };
+  /** The request to the camera that the picture is the answer to, or null while it is on its way. */
+  answers(): number | undefined | null;
   /** Whether the signal flow has the desk: its things are not where their handles would act on them. */
   flow(): boolean;
 };
@@ -166,6 +170,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
         hovered: hoveredAt && pointBox(hoveredAt, camera, view, 14),
         plugs: { from: plugAt('from'), to: plugAt('to') },
         focused: focused ? focusInPicture(focused, view) : null,
+        answers: seen.answers(),
       },
       { left: 0, top: 0, right: view.width, bottom: view.height },
     );

@@ -45,6 +45,9 @@ export class CameraStore {
   get destination() {
     return this.#flight?.to ?? this.#camera;
   }
+  get flying() {
+    return !!this.#flight;
+  }
   get stage() {
     return this.#stage;
   }

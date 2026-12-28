@@ -21,6 +21,8 @@ export {
 } from './controls';
 export { Icon, type IconName } from './icons';
 export { Keys } from './keys';
+export { type Kind } from './kindDrawings';
+export { KindIcon } from './kinds';
 export { ListRow, MenuButton, Search, type MenuEntry, type Result } from './lists';
 export { useStretch } from './useStretch';
 export { setMotion, TIMES, weighted, type Moving, type Spring } from './motion';

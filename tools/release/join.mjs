@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Joins pull requests that are ready, lets GitHub check the join, and makes exactly that commit the new main. The page
 // that was tried in a browser there is the one that is published. When a join of several is red, each goes in alone, so
-// that one with a fault holds up no other.
+// that one with a fault holds up no other. The worktrees of those that are in are removed.
 // Usage: node tools/release/join.mjs [--dry] <number>…   in the order in which they go in
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { refusals } from './guards.mjs';
 import { hindrances } from './readiness.mjs';
 import { gh, git, pullRequest, succeeds } from './tools.mjs';
+import { removeDone } from './worktrees.mjs';
 
 const repository = git(import.meta.dirname, 'rev-parse', '--show-toplevel');
 const dry = process.argv.includes('--dry'),
@@ -102,9 +103,10 @@ async function bringIn(pulls) {
   } finally {
     git(repository, 'push', '-q', 'origin', '--delete', branch);
   }
-  console.log(
-    `${names} on main as ${commit.slice(0, 8)}, ${(await checked('main', commit)) ? 'published' : 'NOT PUBLISHED'}`,
-  );
+  const published = await checked('main', commit);
+  console.log(`${names} on main as ${commit.slice(0, 8)}, ${published ? 'published' : 'NOT PUBLISHED'}`);
+  if (published)
+    for (const path of removeDone(repository, merged)) console.log(`removed ${path}: all of it is on main`);
 }
 
 const pulls = ready(numbers.map(pullRequest));

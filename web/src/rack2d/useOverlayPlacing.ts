@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
 import type { Patched } from '../model/patched.ts';
 import { panelPoint } from '../hardware/panelPoint';
 import type { Overlays } from '../overlays/RackOverlays';
@@ -103,6 +103,8 @@ type Options = {
   pointed: Picked;
   pointer: RefObject<Point>;
   desk: DeskPlaces;
+  /** The latest request to the camera, by its number. */
+  asked: number | undefined;
 };
 
 /** Keeps the names and menus over the rack, and the sheet of the focused module, where the camera shows what they belong to. */
@@ -119,10 +121,14 @@ export function useOverlayPlacing({
   pointed: { target, element },
   pointer,
   desk,
+  asked,
 }: Options) {
   const overlays = useRef<Overlays>(null),
     focusSheet = useRef<FollowsModule>(null),
     titles = useRef<readonly ScreenBox[]>([]);
+  /** The latest request the camera has set out for. */
+  const setOut = useRef(asked),
+    placeNow = useRef(() => {});
   // A cable is long, so its name goes where the pointer met it.
   const met = useMemo(() => ({ ...pointer.current }), [element]);
   const cable = useMemo(
@@ -171,6 +177,7 @@ export function useOverlayPlacing({
           },
           hovered: hovered(),
           thing,
+          answers: store.flying ? null : setOut.current,
           plus: desk.plus && plusOnScreen(now, desk.plus),
         },
         view,
@@ -178,9 +185,15 @@ export function useOverlayPlacing({
       );
       if (focusSheet.current) followFocus(focusSheet.current, store, now, focused, modules, neighbours);
     };
-    place(store.camera);
+    placeNow.current = () => place(store.camera);
+    placeNow.current();
     return store.onFrame(place);
   });
+  // The camera hears of a request in an effect before this one.
+  useEffect(() => {
+    setOut.current = asked;
+    placeNow.current();
+  }, [asked]);
   return { overlays, focusSheet, titles };
 }
 

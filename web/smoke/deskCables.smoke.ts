@@ -151,7 +151,7 @@ scenario('desk cables, from the rack to the device', startEarlierServer, async (
   await letGo(page, async () => {
     // It is tagged like a cable of the rack, in one step.
     await page.keyboard.press('s');
-    await page.getByRole('textbox', { name: 'Tag' }).fill('Gate');
+    await page.getByRole('combobox', { name: 'Tag' }).fill('Gate');
     await page.keyboard.press('Enter');
     await app.saved(/^Tagged 1 cable Gate/);
     const tag = page.getByRole('button', { name: 'Remove Gate' });

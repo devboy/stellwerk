@@ -74,7 +74,26 @@ A 1U module is entered like any other, and its panel height says which of the tw
 
 `make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier, and adds the new forms of modules to `internal/library/earlier.json`: run it after changing a module, or `make check` asks for it. `make build` builds the app.
 
-`make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+`make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the `*.smoke.ts` beside it. CI runs them when a change can affect them, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+
+### What CI runs
+
+A pull request runs only what its change can affect. The content check runs for every change, and `checks` is the one status that says whether all that ran has passed.
+
+| What changed | What runs |
+| --- | --- |
+| documentation, the licence, issue and pull request templates | the content check only |
+| one tool under `tools/` (content check, examples) | the tests of that tool |
+| the agent bridge | its tests, and the bridge with the page in a browser |
+| the agent panel (`web/src/agent/`) | the web tests, the page and the agent in a browser |
+| the web app | all web tests and everything in a browser; no Go tests |
+| Go code | the Go and web tests and everything in a browser |
+| one scenario under `web/smoke/` | that scenario |
+| `data/`, workflows, `tools/ci`, `tools/release`, the Makefile, packages, build settings, anything not listed | everything |
+
+What lands on `main` is chosen the same way, against the commit that was published last. Once a night everything runs, and so it does when the workflow is started by hand without a commit to start from.
+
+The list is `tools/ci/areas.mjs`, and nothing else says which job runs when. To add a part of the repository, add a line there: what it is, its paths, and what a change to them runs. The first line that fits counts, so a narrow one goes before a wide one, and without a line a change runs everything. `node --test tools/ci/*.test.mjs` fails when a suite imports or reads a file whose change would not run it. A new job takes a line in `ci.yml` with the others and a place in the list of `checks`.
 
 ### A test with the pointer
 

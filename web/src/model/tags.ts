@@ -147,17 +147,6 @@ export function joinTags<P extends Patched>(project: P, fromId: string, intoId: 
   return removeTag(into.annotation ? joined : changeTag(joined, intoId, { annotation: from.annotation }), fromId);
 }
 
-/**
- * The tags to offer for these cables first: those of the cable tagged last that isn't one of them, without the ones all
- * of them have. `tagged` lists cables, the last tagged one first.
- */
-export function offeredTags(project: Patched, tagged: readonly string[], cableIds: readonly string[]): Tag[] {
-  const last = tagged.find(id => !cableIds.includes(id) && tagsOfCable(project, id).length);
-  return last
-    ? tagsOfCable(project, last).filter(({ connectionIds }) => !cableIds.every(id => connectionIds.includes(id)))
-    : [];
-}
-
 /** The cables that carry every one of these tags, or null if none is asked for. */
 export function cablesWithAll({ patch: { paths } }: Patched, tagIds: readonly string[]): ReadonlySet<string> | null {
   const asked = paths.filter(({ id }) => tagIds.includes(id));

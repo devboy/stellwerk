@@ -23,7 +23,7 @@ type PatchActions = Pick<
 
 /** Everything that can be done with saved patches and the cables of the open rack. Without one only the list changes. */
 export function patchActions(
-  { latest, store, workspace, openId, attempt, say, list, undoTo, changeable }: PlannerContext,
+  { latest, store, workspace, openId, attempt, say, list, undoing, changeable }: PlannerContext,
   rack: RackInView | null,
   leftovers: ReturnType<typeof useLeftovers>,
 ): PatchActions {
@@ -82,14 +82,8 @@ export function patchActions(
         ]
           .filter(Boolean)
           .join(', ');
-        say(
-          facts,
-          placed.ops.length
-            ? () => latest.current.undo()
-            : placed.project === rack.project
-              ? undefined
-              : undoTo(openId, rack.project),
-        );
+        const changed = !!placed.ops.length || placed.project !== rack.project;
+        say(facts, changed ? undoing(latest.current.nextStep()) : undefined);
         return true;
       }),
     clearCables: () =>

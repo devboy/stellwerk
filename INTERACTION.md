@@ -36,7 +36,7 @@ On the first visit of the public page a card stands low over the picture once th
 
 ## Names, grips and the cable menu
 
-Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.
+Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A menu beside a cable or a thing on the desk opens where it covers least and stands there until it is closed, whatever moves under it; only when it grows past the edge of the picture does it make way for that. While the menu of a cable is open, the picture names, lifts and lights nothing under the pointer, and a press means what it always does. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.
 
 ## Keyboard and screen readers
 
@@ -87,8 +87,10 @@ In a window narrower than 1280 px the logo is its mark alone.
 
 A tag is any word. A cable can have any number of them, and there is nothing else: no groups, no types, no list to choose from. Tagging never changes the colour of a cable; a tag has a colour and a note of its own, a new one the palette colour the fewest tags have. The project stores a tag as a patch path, so what was called a signal before is a tag. A cable between things on the desk takes tags in the same way: the desk stores them, and a tag of the same name as one of the rack at hand is that tag, in one list, with one filter. Changing it changes it for both, in one step. Another rack keeps its own until it is at hand.
 
-- **S** or "Tag" in the cable menu opens the field. Typing offers the tags there are, Enter or a comma adds and the field stays, Backspace in the empty field takes the last one away, Escape closes. Upper and lower case make no difference.
-- The tags of the cable tagged before are offered first, and Enter in the empty field takes all of them over. Nothing is tagged by itself. A copied cable gets the tags of the original, and a cable that is plugged from the rack onto the desk, or back, keeps its own.
+- **S**, "Tag" or a click on an offered tag in the cable menu opens the field. After each tag it is empty, has the keyboard and offers more, so several go on in a row. What the cable has is not offered again. Upper and lower case make no difference.
+- With nothing typed the field offers the tags used lately, the latest first and also those of other racks, then the rest there are. Typing narrows them: tags that are here first, then those from elsewhere, last the text itself as a new one. Enter or Tab takes the marked one, which is the first as soon as something is typed; the arrows mark another. A comma adds just what is typed.
+- Backspace in the empty field takes the last tag off again. Escape closes the field, and once more the menu.
+- Nothing is tagged by itself. A copied cable gets the tags of the original, and a cable that is plugged from the rack onto the desk, or back, keeps its own.
 - With several cables selected the menu shows their tags; a dashed one is only on some of them, and a click on its word puts it on all. The colour row and keys colour all of them, Remove and Delete remove all of them. Every step is one undo.
 - The patch overview (P) lists all tags with their number of cables. A click shows only the cables with this tag, a click on another one only those with both; a tag that would leave none is quiet. The others step back in 2D, 3D and the signal world, a line at the top says what is shown, and its button or Escape shows all again. Search finds a tag and shows its cables. This only looks and saves nothing.
 - A tag is renamed, coloured, noted and deleted in the overview. Taking the name of another tag joins the two, after asking. Deleting a tag leaves its cables.

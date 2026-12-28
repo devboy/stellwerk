@@ -1,6 +1,6 @@
 import { isKind } from '../../backend/errors.ts';
 import type { Project } from '../../generated/contracts';
-import type { Taken } from '../desk/journal.ts';
+import type { Taken } from '../history/history.ts';
 import { reconcile } from '../reconcile.ts';
 import type { HeldRack, Racks } from '../session.ts';
 import type { SessionHistory } from './history.ts';

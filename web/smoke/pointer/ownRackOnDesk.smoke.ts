@@ -11,7 +11,7 @@ scenario('pointer: one of your racks is put on the desk', startServer, async (se
   await page.goto(server.url);
   await app.see2D();
   await page.keyboard.press('b');
-  await racks.getByRole('button', { name: /^Night Shift\b/ }).hover();
+  await racks.getByRole('button', { name: /^Night Shift\b.*module/ }).hover();
   await racks.getByRole('button', { name: 'Duplicate as variation' }).first().click();
   await page.getByRole('textbox', { name: 'Name of the rack' }).fill('Spare');
   await page.keyboard.press('Enter');

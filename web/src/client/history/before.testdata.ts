@@ -1,4 +1,7 @@
 /**
+ * The rules of undo as they were before there was one list for all desks, for the tests of a page of before that is still
+ * open beside one of now. They stay as they were.
+ *
  * The order in which steps were made in the documents of one desk, so that they are taken back in that order. Each
  * document keeps its own undo; the journal only says whose turn it is. A rack that shares no desk has one of its own.
  */
@@ -179,3 +182,45 @@ export function createJournal(
   };
 }
 export type Journal = ReturnType<typeof createJournal>;
+
+/** A page of before on one desk: its racks and the desk are its documents, and one of them is at hand. */
+export function pageOfBefore(
+  desk: string,
+  atHand: string,
+  records: Map<string, unknown>,
+  documents: (id: string) => Promise<Undoable | null>,
+  setDeleted: (racks: readonly string[], deleted: boolean) => Promise<void>,
+  gone: Gone,
+) {
+  type Deletions = Partial<Record<Way, readonly string[]>> & { desks?: Partial<Record<Way, readonly string[]>> };
+  const key = `journal ${desk}`;
+  const journal = createJournal(
+    documents,
+    {
+      read: async () => structuredClone((records.get(key) as Stacks | undefined) ?? null),
+      keep: async stacks => void records.set(key, structuredClone(stacks)),
+    },
+    gone,
+  );
+  let deletions = structuredClone((records.get('deletions') as Deletions | undefined) ?? {});
+  const keepDeletions = (next: Deletions) => void records.set('deletions', structuredClone((deletions = next)));
+  return {
+    async make(id: string, make: () => Promise<boolean>) {
+      if (deletions.undo || deletions.redo) keepDeletions({});
+      const document = (await documents(id))!,
+        from = document.revision();
+      const made = await make();
+      if (made) await journal.did([{ id, from, to: document.revision() }]);
+      return made;
+    },
+    async step(way: Way): Promise<boolean> {
+      const racks = deletions[way];
+      if (!racks) return (await journal.step(way, atHand, false)).done;
+      const on = deletions.desks?.[way] ?? [];
+      await setDeleted(racks, way === 'redo');
+      for (const id of on) await journal.step(way, `desk/${id}`, false);
+      keepDeletions({ [other(way)]: racks, ...(on.length && { desks: { [other(way)]: on } }) });
+      return true;
+    },
+  };
+}

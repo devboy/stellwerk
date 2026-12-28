@@ -32,6 +32,7 @@ import { createDetail } from './view/pipeline.ts';
 import { createPointerWorld } from './view/pointerWorld.ts';
 import { createReporting, type Reports } from './view/reporting.ts';
 import type { SpecialViews, ViewsHost } from './view/specialViews.ts';
+import { pointerHeld } from '../views/openMenu.ts';
 import { createUpdates, type RackSceneProps } from './view/updates.ts';
 
 export type RackSceneEvents = Reports & {
@@ -310,6 +311,7 @@ export function createRackScene(
     surroundings,
     desk: () => (active && !costume.worn() ? (props().desk ?? null) : null),
     cableInHand: () => !!props().cableInHand,
+    pointerHeld: () => pointerHeld(props()),
     aimHand(ray, jack) {
       patching.aimHand(ray, jack, false);
       loop.schedule();
@@ -342,6 +344,8 @@ export function createRackScene(
       schedule: loop.schedule,
     }),
   );
+  /** The latest request the camera has set out for, by its number. */
+  let setOut = ownProps().cameraRequest?.serial;
   const reporting = createReporting(
     {
       host,
@@ -370,6 +374,7 @@ export function createRackScene(
       },
       stands,
       hovered: look.hovered,
+      answers: () => (director.flying() ? null : setOut),
       besideFocus: views.besideFocus,
       elsewhere: views.occupied,
       flow: views.showsDesk,
@@ -612,7 +617,9 @@ export function createRackScene(
 
   return {
     update() {
-      follow(ownProps());
+      const next = ownProps();
+      follow(next);
+      setOut = next.cameraRequest?.serial;
       heedDesk();
     },
     followPress: pointer.followPress,

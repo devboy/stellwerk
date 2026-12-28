@@ -74,7 +74,7 @@ export function usePlanning(workbench: Workbench): Feature {
       actions: [
         {
           id: 'planning.racks',
-          title: 'Racks',
+          title: 'Desks and racks',
           group: 'Plan',
           keys: ['b', 'o', 'm', 't', 'i'],
           run: () => openSheet(RACKS),
@@ -84,7 +84,7 @@ export function usePlanning(workbench: Workbench): Feature {
       layer:
         facts.sheet ??
         (sheet === RACKS && (
-          <Sheet size="beside" title="Racks" onClose={() => openSheet(null)}>
+          <Sheet size="beside" title="Desks and racks" onClose={() => openSheet(null)}>
             <p role="status">{text}</p>
             <p className="planning-actions">
               {problem && (
@@ -104,6 +104,7 @@ export function usePlanning(workbench: Workbench): Feature {
     locked,
     patchName: planner.openPatch?.name,
     title: linked.title ?? imported.title ?? racks.title,
+    namingDesk: racks.namingDesk,
     forPatch: patches.forPatch,
     opens: file.opens,
     opensExample: file.opensExample,

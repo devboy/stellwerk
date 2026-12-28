@@ -47,10 +47,9 @@ const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   animations: null,
   pullsPlugs: null,
   cableFact: null,
-  cableMenu: null,
+  menu: null,
   focusSheet: null,
   plus: null,
-  deskMenu: null,
   turnOf: null,
 };
 /** The same for what there is of a rack, which is made anew with every render. */

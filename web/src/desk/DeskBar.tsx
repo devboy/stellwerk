@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Count, IconButton, MenuButton, type MenuEntry } from '../design';
+import { useRef, type ReactNode } from 'react';
+import { Count, IconButton, KindIcon, MenuButton, useIsCut, type Kind, type MenuEntry } from '../design';
 import { counted } from '../model/counted.ts';
 import { useMedia } from '../workbench/useMedia';
 import { ADD_TO_DESK } from './words.ts';
@@ -34,18 +34,20 @@ function ThingList({ label, name, list, align = 'start', children }: ListProps) 
 }
 
 /** Things of one sort that are too many to name: the word for them and how many there are. */
-function CountedList({ word, one, list }: { word: string; one: string; list: MenuEntry[] }) {
+function CountedList({ word, one, kind, list }: { word: string; one: string; kind: Kind; list: MenuEntry[] }) {
   return (
     <ThingList label={word} name={`${word}, ${counted(list.length, one)}`} list={list}>
+      <KindIcon kind={kind} size={18} />
       <span>{word}</span>
       <Count>{list.length}</Count>
     </ThingList>
   );
 }
 
-function Name({ thing: { name, go } }: { thing: BarThing }) {
+function Name({ thing: { name, go }, kind }: { thing: BarThing; kind: Kind }) {
   return (
     <button type="button" className="k-menu-trigger desk-bar__name" onClick={go}>
+      <KindIcon kind={kind} size={18} />
       <span className="rack-name">{name}</span>
     </button>
   );
@@ -58,6 +60,7 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
 export function DeskName({ name, mark, gear }: { name: string; mark?: string; gear: readonly BarThing[] }) {
   const words = (
     <>
+      <KindIcon kind="desk" size={18} />
       {mark && <span className="rack-mark">{mark}</span>}
       <span className="rack-name">{name}</span>
     </>
@@ -80,25 +83,60 @@ export function DeskName({ name, mark, gear }: { name: string; mark?: string; ge
   );
 }
 
+/** The name the user gave the desk, in front of what stands on it. It opens what is about the desk as a whole. */
+export function DeskTitle({ name, mark, entries }: { name: string; mark?: string; entries: readonly MenuEntry[] }) {
+  const words = useRef<HTMLSpanElement>(null),
+    cut = useIsCut(words);
+  return (
+    <h1 className="desk-title" data-testid="desk-title">
+      <MenuButton
+        label="Desk"
+        name={`${mark ? `${mark} ` : ''}${name}, desk menu`}
+        align="start"
+        tip={cut ? name : undefined}
+        entries={entries}
+      >
+        <KindIcon kind="desk" />
+        {mark && <span className="rack-mark">{mark}</span>}
+        <span ref={words} className="rack-name">
+          {name}
+        </span>
+      </MenuButton>
+    </h1>
+  );
+}
+
 /** What stands on the desk: the racks, the gear, and the way to more. The rack at hand brings its own menu. */
 export function DeskBar({
   racks,
   gear,
   add,
   atHand,
-}: BarThings & { /** The name of the rack at hand, or of a desk without one. */ atHand: ReactNode }) {
+  titled,
+}: BarThings & {
+  /** The name of the rack at hand, or of a desk without one. */ atHand: ReactNode;
+  /** The desk's name stands in front, so what is on it is held together. */ titled?: boolean;
+}) {
   const narrow = useMedia(NARROW);
-  // Without a rack the desk's name stands for all of it, and opens the list of devices.
+  const plus = <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />;
+  const devices =
+    gear.length === 1 ? (
+      <Name thing={gear[0]!} kind="device" />
+    ) : (
+      <CountedList word="Gear" one="device" kind="device" list={entries(gear, 'Gear')} />
+    );
+  // Without a rack the desk's name stands for all of it, and opens the list of devices; a title has said it already.
   if (!racks.length)
     return (
       <>
-        {atHand}
-        <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
+        {titled ? gear.length > 0 && <span className="desk-bar__group">{devices}</span> : atHand}
+        {plus}
       </>
     );
   const others = racks.filter(rack => !rack.atHand);
   const together = narrow ? others.length + gear.length : 0;
-  return (
+  const beside = racks.length > 1 || (titled && gear.length > 0);
+  const things = (
     <>
       {!narrow && racks.length <= SIDE_BY_SIDE ? (
         racks.map(rack =>
@@ -107,7 +145,7 @@ export function DeskBar({
             // Its name opens its menu, and choosing it brings the camera to it as any name does.
             <span
               key={rack.id}
-              className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}
+              className={beside ? 'desk-bar__at-hand' : undefined}
               onClick={event => {
                 if ((event.target as Element).closest('[aria-haspopup]')) rack.go();
               }}
@@ -115,13 +153,13 @@ export function DeskBar({
               {atHand}
             </span>
           ) : (
-            <Name key={rack.id} thing={rack} />
+            <Name key={rack.id} thing={rack} kind="rack" />
           ),
         )
       ) : (
         <>
-          {atHand}
-          {!narrow && <CountedList word="Racks" one="rack" list={entries(racks, 'Racks on the desk')} />}
+          {beside && titled ? <span className="desk-bar__at-hand">{atHand}</span> : atHand}
+          {!narrow && <CountedList word="Racks" one="rack" kind="rack" list={entries(racks, 'Racks on the desk')} />}
         </>
       )}
       {narrow
@@ -138,15 +176,16 @@ export function DeskBar({
           )
         : gear.length > 0 && (
             <>
-              <i />
-              {gear.length === 1 ? (
-                <Name thing={gear[0]!} />
-              ) : (
-                <CountedList word="Gear" one="device" list={entries(gear, 'Gear')} />
-              )}
+              {!titled && <i />}
+              {devices}
             </>
           )}
-      <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
+    </>
+  );
+  return (
+    <>
+      {titled ? <span className="desk-bar__group">{things}</span> : things}
+      {plus}
     </>
   );
 }

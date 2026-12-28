@@ -4,7 +4,7 @@ import type { Desk, Studio } from './studio.ts';
 export type Scene = {
   name: string;
   desk: Desk;
-  /** One of the few that every change is held against; the others before a release. */
+  /** One of the few that every change is held against, in software; the others every night, on a Mac. */
   quick?: true;
   welcome?: true;
   size?: { width: number; height: number };
@@ -44,7 +44,8 @@ export const SCENES: readonly Scene[] = [
   { name: 'vile-2d', desk: 'vile', go: keys('v') },
   { name: 'vile-orbit', desk: 'vile', go: orbit },
   { name: 'vile-focus', desk: 'vile', quick: true, go: focus },
-  { name: 'vile-cable', desk: 'vile', quick: true, go: keys('c') },
+  // Not for every change: drawn in software, the desk never comes to rest with a cable in the hand.
+  { name: 'vile-cable', desk: 'vile', go: keys('c') },
   { name: 'signal-first', desk: 'first', go: keys('x') },
   { name: 'vile-signal', desk: 'vile', quick: true, go: keys('x') },
   { name: 'guide', desk: 'first', go: keys('t') },

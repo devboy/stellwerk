@@ -54,7 +54,8 @@ type RackActions = Pick<
 
 /** Everything that can be done with racks and variations. `takeOver` is told of the two ways a rack may then be built. */
 export function rackActions(context: PlannerContext, takeOver: (agreed: readonly Project[]) => void): RackActions {
-  const { latest, store, workspace, openId, attempt, say, list, undoTo, show, settle, changeable, lockShown } = context;
+  const { latest, store, workspace, openId, attempt, say, list, undoing, show, settle, changeable, lockShown } =
+    context;
   const version = (id: string) => workspace.versions.find(item => item.id === id) ?? workspace.versions[0]!;
   const freeName = (wanted: string) => freeAmong(wanted, versions(workspace));
   /** Does something to the modules of a rack that was agreed to, also while they are locked. */
@@ -162,10 +163,9 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           return false;
         }
         if (spare) await store.change(current => deleteVersions(current, [spare]));
-        const undo = undoTo(id, before);
-        say(`${target} is now as in the file`, () => {
-          if (spare) void list(current => restoreVersions(current, [spare]));
-          undo();
+        const undo = undoing(latest.current.nextStep());
+        say(`${target} is now as in the file`, async () => {
+          if ((await undo()) && spare) await list(current => restoreVersions(current, [spare]));
         });
         return true;
       }),
@@ -212,9 +212,9 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         if (inView && !stays && !(await openRack(besideDeleted(workspace, id).id))) return false;
         const devices = desk?.things.filter(thing => thing.gear).length ?? 0;
         await store.change(current => deleteVersions(current, ids));
-        await latest.current.deletedRacks(ids);
+        const step = await latest.current.deletedRacks(ids);
         const left = stays ? `. Its desk stays, with ${counted(devices, 'device')}` : '';
-        say(`Deleted ${version(id).name}${left}`, () => latest.current.undo());
+        say(`Deleted ${version(id).name}${left}`, undoing(step));
       }),
     restore: ids =>
       attempt(async () => {
@@ -246,7 +246,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         );
         if (!rebuilt) return false;
         takeOver([before, wanted]);
-        say(`${target} is now like ${source}. How it was is kept as ${kept}.`, undoTo(targetId, before));
+        say(`${target} is now like ${source}. How it was is kept as ${kept}.`, undoing(latest.current.nextStep()));
       }),
     needsRebuilding: async (targetId, sourceId) => {
       if (!isLocked(workspace, targetId)) return false;

@@ -4,7 +4,10 @@ import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
 import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
-import { useRackName } from '../client/rackNames';
+import { rackNameOf, useRackName } from '../client/rackNames';
+import { askGear } from '../client/gear';
+import type { Elsewhere } from '../client/desk/racks';
+import { elsewhereNotice } from './elsewhereNotice';
 import { NOTHING_PATCHED } from '../model/patched';
 import { useProject } from '../client/useProject';
 import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
@@ -55,7 +58,14 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const selected = useSelection(saved),
     { selection, part, select, box, menuField, editMenu } = selected;
   const [followed, setFollowed] = useState<string | null>(null);
-  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify, dismiss }),
+  const editing = useEditing(store, {
+      shown,
+      stopShowing: () => showing.show(null),
+      locked,
+      notify,
+      dismiss,
+      elsewhere: place => void sayElsewhere(place),
+    }),
     { canChange, change, carryOut, refuse, refuseLocked } = editing;
   const hand = useHand({
     project: saved,
@@ -142,7 +152,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   /** No rack stands on the desk in view, which then goes by what does. */
   const alone = store.inView.rack === null,
     devices = desk.bar.gear.map(({ name }) => name),
-    deskName = visit ? (visit.rack === null ? shown!.name : null) : alone ? deskTitle(devices) : null;
+    // Nothing of one's own is named while a new desk is chosen, or somebody else's is looked at.
+    namedDesk = (visit ? visit.table.desk.name : shown?.bare ? undefined : store.desk?.desk.name) ?? null,
+    deskName = visit
+      ? visit.rack === null
+        ? shown!.name
+        : namedDesk
+      : (namedDesk ?? (alone ? deskTitle({ devices }) : null));
   const rack = useRackInView({
     id: rackId,
     document,
@@ -167,7 +183,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (!table) return project;
     return taggedTogether(project ?? NOTHING_PATCHED, table);
   }, [project, table?.cables, table?.tags]);
-  const tagging = useTagging(tagged, carryOut, editing.changeTags),
+  const tagging = useTagging(carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
   const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);
@@ -181,8 +197,21 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
   const fromHand = (work: () => void) => {
     if (desk.held) desk.putBack();
-    else if (hand.hand.kind === 'empty') work();
+    // A cable that is being saved is made, though the hand still shows it: Undo waits its turn and takes that back.
+    else if (hand.hand.kind === 'empty' || hand.saving()) work();
     else hand.putBack();
+  };
+  /** Says where the last change was made, with the way there; going there takes nothing back. */
+  const sayElsewhere = async (place: Elsewhere) => {
+    // Without the list of gear a device is called by its id.
+    const list = 'desk' in place && place.desk.things.some(thing => thing.gear) ? await askGear().catch(() => []) : [],
+      gear = new Map(list.map(device => [device.id, device]));
+    const goThere = () => {
+      openSheet(null);
+      const there = 'rack' in place ? workbench.openDocument(place.document) : workbench.openDesk(place.desk.id);
+      void there.then(done => done && camera({ to: 'rack' in place ? 'rack' : 'desk' }));
+    };
+    notify(elsewhereNotice(place, rackNameOf, gear, goThere));
   };
   /** Nothing that was about the rack in view goes along to another one. */
   const leaveRack = () => {
@@ -212,6 +241,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const workbench: WorkbenchInside = {
     rack,
     deskName,
+    namedDesk,
     bare: alone && !visit && !devices.length,
     wiring,
     carryOut,
@@ -236,11 +266,22 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       showing.show(next);
     },
     undo: () => fromHand(editing.undo),
+    nextStep: store.nextStep,
+    undoStep(step) {
+      let undone = Promise.resolve(false);
+      fromHand(() => void (undone = editing.undoStep(step)));
+      return undone;
+    },
     redo: () => fromHand(editing.redo),
     deletedRacks: store.deletedRacks,
     broughtBack: store.broughtBack,
     deletedElsewhere: store.deletedElsewhere,
     deleteDesk: store.deleteDesk,
+    renameDesk: (id, name) =>
+      // The one in view takes it like any change, also before it is kept.
+      id === store.inView.desk
+        ? editing.carryOut({ name: 'rename_desk', params: { name } })
+        : store.renameDesk(id, name),
     deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
     patchName: shown?.name ?? pluggedIn ?? deskName ?? rackName,

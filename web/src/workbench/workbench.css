@@ -13,14 +13,57 @@
 .top-right { right: calc(var(--edge) - 6px); }
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
 .desk-bar__name { color: var(--light-3); font: inherit; }
-.desk-bar__empty { display: flex; align-items: center; padding: 0 var(--gap-1); color: var(--light-2); }
+.desk-bar__empty { display: flex; align-items: center; gap: var(--gap-1); padding: 0 var(--gap-1); color: var(--light-2); }
 .desk-bar__at-hand .k-menu-trigger:not([aria-expanded='true']) { background: var(--lit); }
 .top-left h1 .k-menu-trigger, .desk-bar__list .k-menu-trigger { color: var(--light); }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 1279px) { .rack-name { max-width: 112px; } }
+/* A desk with a name: the largest thing in the bar, a line as high as the bar, and what stands on it held together. */
+.top-left h1.desk-title { font-size: var(--text-l); font-weight: 660; }
+.desk-title .rack-name { max-width: 260px; }
+/*
+ * Where the bar has no room, the way to more and the menu stay in the window and the rest gives way, in this order: what
+ * else is on the desk folds into "+n" (DeskBar), the desk's name shortens down to a few letters, then the rack's.
+ */
+.top-left { max-width: calc(100vw - 2 * var(--edge) + 28px); }
+.top-left > * { flex: none; }
+.top-left > :is(h1, .desk-bar__group, .rack-state) { flex: 0 1 auto; min-width: 0; }
+.top-left > :is(h1, .desk-bar__group) :is(.desk-bar__at-hand, h1, .desk-bar__name, .k-menu-button, .k-tip, .k-menu-trigger, .rack-name, .rack-naming) { min-width: 0; }
+.top-left > h1.desk-title { flex-shrink: 1000; min-width: 80px; }
+.rack-state { overflow: hidden; text-overflow: ellipsis; }
+.top-left > i.desk-title__rule { align-self: stretch; height: auto; margin: -4px 8px -4px 6px; background: var(--hairline); }
+.desk-bar__group { display: flex; align-items: center; gap: 2px; border-radius: var(--round-2); outline: 1px solid var(--hairline-faint); outline-offset: -1px; }
+.desk-bar__group .k-menu-trigger { padding-inline: 13px; }
+.desk-bar__group :is(.desk-bar__name, .desk-bar__list .k-menu-trigger) { color: var(--light-3); }
+@media (max-width: 1279px) { .rack-name { max-width: 112px; } .desk-title .rack-name { max-width: 170px; } }
+/* Below this a bar that names more than one thing has no room for the drawings of the kinds: names would be cut for them. */
+@media (max-width: 1099px) { .top-left:has(> .desk-title, .desk-bar__name, .desk-bar__list) .k-icon[data-kind] { display: none; } }
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }
+  /* A menu of the bar hangs from the bar's left end: from a button near the right edge it would leave the window. */
+  .top-left .k-menu-button { position: static; }
+  .top-left .k-menu-button > .k-menu { box-sizing: border-box; right: auto; left: 0; max-width: calc(100vw - 2 * var(--edge) + 12px); }
+}
+/* The desk's name makes the bar longer: beside the one at the right it keeps clear of it, and sooner that one goes below. */
+@media (min-width: 761px) {
+  .top-left:has(> .desk-title) { max-width: calc(100vw - 2 * var(--edge) - 250px); }
+}
+@media (max-width: 760px) {
+  .studio:has(.desk-title) .top-right { top: 66px; }
+  .top-left:has(> .desk-title) .k-menu-button { position: static; }
+  .top-left:has(> .desk-title) .k-menu-button > .k-menu { right: auto; left: 0; }
+}
+/* With the desk's name in it the bar also closes up, so that each name keeps some letters. */
+@media (max-width: 480px) {
+  .top-left:has(> .desk-title) .k-menu-trigger { gap: 4px; padding-inline: 6px; }
+  .top-left:has(> .desk-title) .k-logo { padding: 0 2px; }
+  .top-left:has(> .desk-title) > i.desk-title__rule { margin-inline: 2px; }
+}
+/* At the narrowest the mark goes as well. */
+@media (max-width: 379px) {
+  .top-left:has(> .desk-title) > :is(.k-logo, .k-logo + i) { display: none; }
+  .top-left:has(> .desk-title) .k-menu-trigger { padding-inline: 4px; }
+  .top-left > h1.desk-title { min-width: 72px; }
 }
 .rack-naming { box-sizing: border-box; width: 240px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--round-2); background: var(--lit-more); color: var(--light); font: inherit; }
 .rack-mark { padding: 1px 7px; border-radius: var(--round); background: var(--light); color: var(--ink); font-size: var(--text-s); font-weight: 600; }
@@ -49,6 +92,8 @@
 .studio[data-look-only] :is(.floating, .k-keys) { display: none; }
 .notice-place { pointer-events: none; position: absolute; z-index: var(--over-notice); left: 50%; bottom: 78px; transform: translateX(-50%); }
 .notice-place > :not(.k-notice--passing) { pointer-events: auto; }
+/* Centred from the middle it would be given half the window, which on a phone is too narrow for a sentence. */
+@media (max-width: 600px) { .notice-place { width: max-content; } }
 .search-place { position: absolute; z-index: var(--over-search); inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: start; align-items: start; padding: min(15vh, 150px) 0 96px var(--list-left); background: linear-gradient(90deg, rgb(6 6 7 / .9) 0 38%, rgb(6 6 7 / .62) 62%); animation: dusk-falls var(--move) ease-out; }
 /* In 3D the light in the room does this. The dark behind the list ends with it, because the modules begin right there. */
 .studio:has(.rack3d-layer--shown) .search-place { background: linear-gradient(90deg, rgb(6 6 7 / .86) calc(var(--list-left) + var(--list-width) * .7), transparent calc(var(--list-left) + var(--list-width))); }
@@ -84,7 +129,15 @@
 .cable-menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cable-tags { display: grid; gap: var(--gap-2); }
 .cable-tags .cable-menu__row { gap: 6px 10px; }
-.cable-tags__take { color: var(--light-3); }
+.cable-tags[data-open] > .cable-menu__row { min-height: 26px; }
+.cable-tags__none { color: var(--light-3); }
+.tag-entry { display: grid; gap: var(--gap-2); }
+/* Two lines, however many there are: the menu keeps its height while one types. */
+.tag-entry__list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; height: 56px; overflow-y: auto; scrollbar-width: none; }
+.tag-entry__list .chip-button { height: 26px; padding: 0 9px; border-radius: 99px; background: var(--lit); }
+.tag-entry__list [aria-selected=true] { background: var(--light); }
+.tag-entry__list [aria-selected=true] .k-chip { color: var(--dusk); }
+.cable-menu .tag-entry__keys { overflow: hidden; color: var(--light-3); text-overflow: ellipsis; white-space: nowrap; }
 /* Its place is measured, see useBarPlace; there it wraps rather than go under anything. */
 .tag-line { position: absolute; z-index: var(--over-labels); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--gap-2); width: fit-content; margin-inline: auto; padding: 4px 4px 4px var(--gap-3); font-size: var(--text-s); white-space: nowrap; }
 .tag-line[data-row] { flex-wrap: nowrap; }
@@ -95,7 +148,6 @@
 .cable-menu__note { display: inline-flex; align-items: center; gap: 6px; }
 .cable-menu__note, .chip-button { padding: 0; border: 0; background: none; color: var(--light-2); font: inherit; text-align: left; cursor: pointer; }
 .chip-button[data-offered] { opacity: .66; }
-.chip-button[data-offered='before'] { opacity: 1; }
 .chip-button:is(:hover, :focus-visible) { opacity: 1; filter: brightness(1.25); }
 .chip-button:focus-visible, .cable-menu__note:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; border-radius: 3px; }
 

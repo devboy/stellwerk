@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHub, type HeldDocument } from './hub.ts';
-import type { Taken, Way } from './journal.ts';
+import type { Taken } from '../history/history.ts';
+import type { Way } from '../history/steps.ts';
 
 /** A document that holds one word. Like a desk it keeps, of each step, what takes it back. */
 function fake(id: string) {
@@ -54,7 +55,7 @@ async function desk() {
     warm: 4,
     refuse: why => refusals.push(why),
     trouble: () => trouble.last,
-    gone: async () => deleted,
+    list: { deleted: async () => deleted, setDeleted: async () => {} },
   });
   hub.share('desk/1', ['desk/1', 'low', 'high']);
   await hub.take('low');
@@ -158,7 +159,7 @@ test('a step whose second part cannot be made leaves nothing behind', async () =
       return false;
     },
   };
-  assert.equal(await hub.together([set('high', 'newer'), refused]), false);
+  assert.equal(await hub.together([set('high', 'newer'), refused]), null);
   assert.deepEqual(values(), ['', '', '']);
   assert.equal(await hub.step('redo'), false);
   assert.deepEqual(refusals, ['no room on the desk'], 'said again after the parts were taken back');
