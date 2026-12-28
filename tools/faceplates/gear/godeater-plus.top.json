@@ -1,0 +1,475 @@
+{
+ "variants": {
+  "animal-factory/godeater-plus.top": {
+   "panel": "#131315",
+   "ink": "#e8e8e6",
+   "finish": "brushed"
+  }
+ },
+ "maker": "Animal Factory",
+ "name": "Godeater+",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "GAIN",
+   "at": [
+    29.91,
+    30.54
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": -42,
+   "weight": 800
+  },
+  {
+   "text": "CLIP 1",
+   "at": [
+    46.76,
+    30.45
+   ],
+   "cap": 1.8,
+   "color": "$ink",
+   "rotate": 8,
+   "weight": 800
+  },
+  {
+   "text": "TONE",
+   "at": [
+    69.2,
+    33.61
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "CLIP 2",
+   "at": [
+    91.81,
+    30.45
+   ],
+   "cap": 1.8,
+   "color": "$ink",
+   "rotate": -8,
+   "weight": 800
+  },
+  {
+   "text": "DIRTY",
+   "at": [
+    109.02,
+    31.35
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": 40,
+   "weight": 800
+  },
+  {
+   "text": "PREGAIN",
+   "at": [
+    16.67,
+    54.78
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": -8,
+   "weight": 800
+  },
+  {
+   "text": "CUTOFF",
+   "at": [
+    43.79,
+    52.98
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": 75,
+   "weight": 800
+  },
+  {
+   "text": "BASS",
+   "at": [
+    94.79,
+    52.8
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": -75,
+   "weight": 800
+  },
+  {
+   "text": "CLEAN",
+   "at": [
+    121.45,
+    55.86
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": 6,
+   "weight": 800
+  },
+  {
+   "text": "FREQ",
+   "at": [
+    36.49,
+    74.06
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "SENS",
+   "at": [
+    69.02,
+    74.06
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    101.63,
+    74.06
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "DIRECTION",
+   "at": [
+    16.31,
+    74.33
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 800,
+   "length": 16.5
+  },
+  {
+   "box": [
+    10.0,
+    76.31,
+    11.62,
+    2.62
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "XOVER",
+   "at": [
+    15.86,
+    77.67
+   ],
+   "cap": 2.0,
+   "color": "$panel",
+   "weight": 800,
+   "length": 9.6
+  },
+  {
+   "text": "TARGET",
+   "at": [
+    121.54,
+    74.6
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 800,
+   "length": 11.4
+  },
+  {
+   "box": [
+    116.77,
+    76.49,
+    9.64,
+    2.71
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "SWAP",
+   "at": [
+    121.64,
+    77.85
+   ],
+   "cap": 2.0,
+   "color": "$panel",
+   "weight": 800,
+   "length": 8
+  },
+  {
+   "shape": [
+    [
+     35.39,
+     100.37
+    ],
+    [
+     31.39,
+     107.3
+    ],
+    [
+     23.39,
+     107.3
+    ],
+    [
+     19.39,
+     100.37
+    ],
+    [
+     23.39,
+     93.44
+    ],
+    [
+     31.39,
+     93.44
+    ]
+   ],
+   "fill": "#c4c7ca",
+   "color": "#8d9093"
+  },
+  {
+   "ring": [
+    27.39,
+    100.37
+   ],
+   "r": 5.75,
+   "fill": "#a9acaf",
+   "color": "#77797c"
+  },
+  {
+   "text": "SIDECHAIN",
+   "at": [
+    34.42,
+    93.88
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": 42,
+   "weight": 800
+  },
+  {
+   "shape": [
+    [
+     120.99,
+     100.73
+    ],
+    [
+     116.99,
+     107.66
+    ],
+    [
+     108.99,
+     107.66
+    ],
+    [
+     104.99,
+     100.73
+    ],
+    [
+     108.99,
+     93.8
+    ],
+    [
+     116.99,
+     93.8
+    ]
+   ],
+   "fill": "#c4c7ca",
+   "color": "#8d9093"
+  },
+  {
+   "ring": [
+    112.99,
+    100.73
+   ],
+   "r": 5.75,
+   "fill": "#a9acaf",
+   "color": "#77797c"
+  },
+  {
+   "text": "BYPASS",
+   "at": [
+    104.16,
+    94.42
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "rotate": -62,
+   "weight": 800
+  },
+  {
+   "text": "G",
+   "at": [
+    34.24,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "O",
+   "at": [
+    44.42,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "D",
+   "at": [
+    54.51,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "E",
+   "at": [
+    64.51,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "A",
+   "at": [
+    74.06,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "T",
+   "at": [
+    83.97,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "E",
+   "at": [
+    93.97,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "R",
+   "at": [
+    104.07,
+    9.73
+   ],
+   "cap": 3.2,
+   "color": "$ink",
+   "weight": 500
+  },
+  {
+   "text": "ANIMAL FACTORY",
+   "at": [
+    68.03,
+    54.78
+   ],
+   "cap": 1.1,
+   "color": "$ink",
+   "weight": 700,
+   "length": 18
+  },
+  {
+   "text": "AMPLIFICATION",
+   "at": [
+    68.12,
+    57.3
+   ],
+   "cap": 1.1,
+   "color": "$ink",
+   "weight": 700,
+   "length": 16
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 39.37,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 49.37,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 59.47,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 69.47,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 79.47,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 89.56,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  },
+  {
+   "x": 99.56,
+   "y": 9.1,
+   "d": 1.6,
+   "color": "#ff9a5c",
+   "lit": true
+  }
+ ]
+}

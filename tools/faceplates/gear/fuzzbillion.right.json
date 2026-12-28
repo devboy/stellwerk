@@ -1,0 +1,88 @@
+{
+ "variants": {
+  "teaching-machines/fuzzbillion.right": {
+   "panel": "#161618",
+   "ink": "#ecece8",
+   "black": "#08080a",
+   "finish": "powder"
+  }
+ },
+ "maker": "Teaching Machines",
+ "name": "Fuzzbillion",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "INPUT",
+   "at": [
+    79.7,
+    27.76
+   ],
+   "cap": 3.8,
+   "color": "$ink",
+   "length": 15
+  },
+  {
+   "text": "Guitar Level",
+   "at": [
+    26.72,
+    49.93
+   ],
+   "cap": 2.1,
+   "color": "$ink",
+   "length": 18
+  },
+  {
+   "text": "Line Level",
+   "at": [
+    25.36,
+    53.29
+   ],
+   "cap": 2.1,
+   "color": "$ink",
+   "length": 14
+  },
+  {
+   "box": [
+    11.03,
+    48.92,
+    5.46,
+    1.42
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 1.2
+  },
+  {
+   "box": [
+    11.03,
+    51.66,
+    5.46,
+    3.05
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 1.2
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 22.4,
+   "y": 41.19,
+   "d": 4.5,
+   "color": "#ff3b1f",
+   "lit": true
+  }
+ ]
+}

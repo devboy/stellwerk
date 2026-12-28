@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "fieldtone/weaver-handheld.front": {
+   "panel": "#3c431f",
+   "ink": "#f2f0e4",
+   "sun": "#f0602a",
+   "dark": "#101113",
+   "finish": "powder"
+  }
+ },
+ "maker": "Fieldtone",
+ "name": "Weaver",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

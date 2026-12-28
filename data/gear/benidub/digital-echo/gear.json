@@ -1,0 +1,275 @@
+{
+  "id": "benidub/digital-echo",
+  "manufacturer": "Benidub",
+  "model": "Digital Echo",
+  "description": "Dub echo with a playable delay time, time modulation and two analogue filters",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 150,
+    "heightMm": 60,
+    "depthMm": 120
+  },
+  "body": {
+    "widthMm": 150,
+    "depthMm": 120,
+    "heightMm": 40,
+    "edgeMm": 3,
+    "feetMm": 3,
+    "color": "#121214"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "loop",
+        "label": "Loop on / off",
+        "xMm": 23.7,
+        "yMm": 18.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#111113",
+        "riseMm": 4,
+        "bezel": "#f4f4f0",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      },
+      {
+        "id": "quantize",
+        "label": "Beat multiply linear / quantized",
+        "xMm": 54.61,
+        "yMm": 18.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#111113",
+        "riseMm": 4,
+        "bezel": "#f4f4f0",
+        "options": [
+          "Linear",
+          "Quantized"
+        ],
+        "default": "Linear"
+      },
+      {
+        "id": "depth",
+        "label": "Time modulation depth",
+        "xMm": 18.48,
+        "yMm": 45.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 17.6,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "rate",
+        "label": "Time modulation rate",
+        "xMm": 49.24,
+        "yMm": 45.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 17.6,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "beatMultiply",
+        "label": "Beat multiply",
+        "xMm": 87.34,
+        "yMm": 40.86,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 32,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "bpm",
+        "label": "Delay BPM",
+        "xMm": 128.54,
+        "yMm": 44.92,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 24,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "mute",
+        "label": "Mute on / off",
+        "xMm": 85.22,
+        "yMm": 72.11,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#111113",
+        "riseMm": 4,
+        "bezel": "#111113",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      },
+      {
+        "id": "feedback",
+        "label": "Feedback",
+        "xMm": 18.63,
+        "yMm": 95.66,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "diameterMm": 17.6,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 57.71,
+        "yMm": 91.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "diameterMm": 27,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "highPass",
+        "label": "High pass",
+        "xMm": 96.94,
+        "yMm": 95.66,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 1,
+        "diameterMm": 17.6,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      },
+      {
+        "id": "lowPass",
+        "label": "Low pass",
+        "xMm": 130.8,
+        "yMm": 95.66,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 9,
+        "diameterMm": 17.6,
+        "color": "#f4f4f0",
+        "bodyColor": "#111113",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#111113",
+        "faceShare": 0.66,
+        "riseMm": 17
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "input",
+        "label": "Audio in (mono)",
+        "xMm": 127.71,
+        "yMm": 20,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "dryWet",
+        "label": "Dry / wet out (mono)",
+        "xMm": 48.69,
+        "yMm": 20,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "output",
+        "label": "Delay out (mono)",
+        "xMm": 22.59,
+        "yMm": 20,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "http://benidub.com/wp-content/uploads/2022/04/Benidub-Digital-Echo-2021-User-manual.pdf",
+      "label": "Maker's manual: 120 x 150 x 60 mm, 12 V, mono jacks, every control"
+    },
+    {
+      "url": "https://benidub.com/wp-content/uploads/2022/04/Echo-Specifications.png",
+      "label": "Maker's drawing of the top"
+    }
+  ]
+}

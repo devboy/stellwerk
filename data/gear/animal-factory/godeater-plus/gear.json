@@ -1,0 +1,529 @@
+{
+  "id": "animal-factory/godeater-plus",
+  "manufacturer": "Animal Factory Amplification",
+  "model": "Godeater+",
+  "description": "Bass distortion pedal with a filter-keyed sidechain, crossover and MIDI",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 140,
+    "heightMm": 57,
+    "depthMm": 121
+  },
+  "body": {
+    "widthMm": 140,
+    "depthMm": 121,
+    "heightMm": 40,
+    "frontHeightMm": 32,
+    "edgeMm": 3,
+    "feetMm": 2,
+    "color": "#131315"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "gain",
+        "label": "Gain",
+        "xMm": 22.89,
+        "yMm": 23.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "clip1",
+        "label": "Clip 1",
+        "xMm": 46.49,
+        "yMm": 23.97,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 6.4,
+        "color": "#b9bcbf",
+        "bodyColor": "#b9bcbf",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "tone",
+        "label": "Tone",
+        "xMm": 69.02,
+        "yMm": 23.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 6,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "clip2",
+        "label": "Clip 2",
+        "xMm": 92.08,
+        "yMm": 23.97,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 6.4,
+        "color": "#b9bcbf",
+        "bodyColor": "#b9bcbf",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "dirty",
+        "label": "Dirty",
+        "xMm": 115.96,
+        "yMm": 23.52,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 8,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "pregain",
+        "label": "Pregain",
+        "xMm": 15.68,
+        "yMm": 46.04,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 8,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "cutoff",
+        "label": "Cutoff",
+        "xMm": 51.36,
+        "yMm": 48.74,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "bass",
+        "label": "Bass",
+        "xMm": 87.13,
+        "yMm": 48.74,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "clean",
+        "label": "Clean",
+        "xMm": 122.9,
+        "yMm": 46.31,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "diameterMm": 13.6,
+        "color": "#0d0d0f",
+        "bodyColor": "#0d0d0f",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.86,
+        "riseMm": 17
+      },
+      {
+        "id": "freq",
+        "label": "Sidechain frequency",
+        "xMm": 36.4,
+        "yMm": 68.12,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 6.4,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "sens",
+        "label": "Sidechain sensitivity",
+        "xMm": 69.11,
+        "yMm": 68.3,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 6.4,
+        "color": "#b9bcbf",
+        "bodyColor": "#b9bcbf",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#ffffff",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "decay",
+        "label": "Sidechain decay",
+        "xMm": 102.17,
+        "yMm": 68.12,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 6.4,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "direction",
+        "label": "Sidechain direction (hold: crossover)",
+        "xMm": 16.04,
+        "yMm": 68.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6,
+        "color": "#b9bcbf",
+        "riseMm": 5,
+        "options": [
+          "Positive",
+          "Negative"
+        ],
+        "default": "Positive"
+      },
+      {
+        "id": "target",
+        "label": "Sidechain target (hold: swap low / high pass)",
+        "xMm": 122.36,
+        "yMm": 68.57,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6,
+        "color": "#b9bcbf",
+        "riseMm": 5,
+        "options": [
+          "Pregain",
+          "Cutoff",
+          "Tone"
+        ],
+        "default": "Pregain"
+      },
+      {
+        "id": "sidechain",
+        "label": "Sidechain footswitch",
+        "xMm": 27.39,
+        "yMm": 100.37,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#d5d8da",
+        "riseMm": 16,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      },
+      {
+        "id": "bypass",
+        "label": "Bypass footswitch",
+        "xMm": 112.99,
+        "yMm": 100.73,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#d5d8da",
+        "riseMm": 16,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 11.17,
+        "y": 11.17,
+        "diameterMm": 5.2,
+        "color": "#1c1d1f",
+        "drive": "hex"
+      },
+      {
+        "x": 128.66,
+        "y": 11.53,
+        "diameterMm": 5.2,
+        "color": "#1c1d1f",
+        "drive": "hex"
+      },
+      {
+        "x": 10.99,
+        "y": 109.38,
+        "diameterMm": 5.2,
+        "color": "#1c1d1f",
+        "drive": "hex"
+      },
+      {
+        "x": 128.84,
+        "y": 109.74,
+        "diameterMm": 5.2,
+        "color": "#1c1d1f",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "midi",
+        "label": "MIDI in (TRS type A)",
+        "xMm": 36.02,
+        "yMm": 23.52,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 7.6,
+        "midiType": "A",
+        "nut": "round"
+      },
+      {
+        "id": "mainIn",
+        "label": "Main in",
+        "xMm": 52.26,
+        "yMm": 27.44,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "scIn",
+        "label": "Sidechain in",
+        "xMm": 71.49,
+        "yMm": 27.44,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 12.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "auxOut",
+        "label": "Aux out (balanced, or split clean)",
+        "xMm": 90.72,
+        "yMm": 27.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "mainOut",
+        "label": "Main out (mix, or split dirty)",
+        "xMm": 109.94,
+        "yMm": 27.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.5,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [],
+    "sockets": [
+      {
+        "socket": "usb-c",
+        "x": 36.02,
+        "y": 32.09,
+        "widthMm": 9
+      }
+    ]
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "envOut",
+        "label": "Envelope out (0-5 V)",
+        "xMm": 8.78,
+        "yMm": 30.61,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8
+      }
+    ],
+    "controls": [
+      {
+        "id": "balancedSource",
+        "label": "Balanced output: mix / dirty / clean",
+        "xMm": 38.39,
+        "yMm": 29.35,
+        "kind": "switch",
+        "options": [
+          "Mix",
+          "Dirty",
+          "Clean"
+        ],
+        "default": "Mix",
+        "diameterMm": 14,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 5.5
+        },
+        "axis": "horizontal"
+      },
+      {
+        "id": "outputConfig",
+        "label": "Output config: split / normal",
+        "xMm": 74.82,
+        "yMm": 29.35,
+        "kind": "switch",
+        "options": [
+          "Split",
+          "Normal"
+        ],
+        "default": "Normal",
+        "diameterMm": 14,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 5.5
+        },
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "sidechainInput",
+        "label": "Sidechain input: CV or expression / audio",
+        "xMm": 49.77,
+        "yMm": 28.84,
+        "kind": "switch",
+        "options": [
+          "CV / expr",
+          "Audio"
+        ],
+        "default": "Audio",
+        "diameterMm": 14,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 5.5
+        },
+        "axis": "horizontal"
+      },
+      {
+        "id": "sidechainFilter",
+        "label": "Sidechain filter: low / band / high pass",
+        "xMm": 83.28,
+        "yMm": 28.84,
+        "kind": "switch",
+        "options": [
+          "LP",
+          "BP",
+          "HP"
+        ],
+        "default": "LP",
+        "diameterMm": 14,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 5.5
+        },
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1249/5173/files/MAN-P6-GE3-Godeater_Quick_Start_Print_Manual.pdf",
+      "label": "Maker's quick start: controls, rear and side panels, power"
+    },
+    {
+      "url": "https://animalfactoryamps.com/products/godeater-v3-2023-dynamic-bass-distortion",
+      "label": "Maker's page and pictures"
+    },
+    {
+      "url": "https://www.perfectcircuit.com/animal-factory-godeater-plus.html",
+      "label": "Size 121 x 140 x 57 mm, as a web search summary quoted the listing (not fetched)"
+    }
+  ]
+}

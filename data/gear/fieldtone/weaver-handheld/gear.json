@@ -1,0 +1,133 @@
+{
+  "id": "fieldtone/weaver-handheld",
+  "manufacturer": "Fieldtone",
+  "model": "Weaver Handheld",
+  "description": "Handheld sampler with one big knob that turns two seconds of sound into loops",
+  "kind": [
+    "sampler"
+  ],
+  "size": {
+    "widthMm": 66,
+    "heightMm": 60,
+    "depthMm": 133
+  },
+  "body": {
+    "widthMm": 66,
+    "depthMm": 122,
+    "heightMm": 36,
+    "edgeMm": 4,
+    "feetMm": 0,
+    "color": "#3c431f"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "mode",
+        "label": "Texture / rhythm",
+        "xMm": 44.7,
+        "yMm": 19.5,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6.5,
+        "options": [
+          "Texture",
+          "Rhythm"
+        ],
+        "default": "Texture",
+        "axis": "horizontal"
+      },
+      {
+        "id": "weave",
+        "label": "Weave (turn to randomise, record and reset at the ends)",
+        "xMm": 38.2,
+        "yMm": 82.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 34,
+        "color": "#0b0c0e",
+        "bodyColor": "#0b0c0e",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.7,
+        "riseMm": 19,
+        "startDeg": -135,
+        "endDeg": 135
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "clock",
+        "label": "Clock in (5 V sync)",
+        "xMm": 16.8,
+        "yMm": 17,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 8,
+        "nut": "round"
+      },
+      {
+        "id": "input",
+        "label": "Line in",
+        "xMm": 51.3,
+        "yMm": 17,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Stereo out / phones",
+        "xMm": 15.6,
+        "yMm": 17,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round"
+      }
+    ],
+    "controls": [
+      {
+        "id": "volume",
+        "label": "On / off and level",
+        "xMm": 49.5,
+        "yMm": 17,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 6,
+        "diameterMm": 11,
+        "color": "#111214",
+        "bodyColor": "#111214",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.8,
+        "riseMm": 11
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.fieldtone.uk/products/weaver-forest-green",
+      "label": "Maker's page: jacks, 9 V supply or battery, clock input, pictures of the forest green one"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "cosmotronic/messor-pedal.right": {
+   "panel": "#16230f",
+   "ink": "#eef0ea",
+   "finish": "satin"
+  }
+ },
+ "maker": "Cosmotronic",
+ "name": "Messor",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

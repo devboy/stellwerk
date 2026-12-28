@@ -1,0 +1,489 @@
+{
+ "variants": {
+  "snd/fb-14-mk2.front": {
+   "panel": "#333a41",
+   "ink": "#f0f2f2",
+   "hole": "#0c0e10",
+   "finish": "powder"
+  }
+ },
+ "maker": "SND",
+ "name": "FB-14 Mk2",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "dial": [
+    42.57,
+    26.2
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "Input Gain",
+   "at": [
+    42.57,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    69.58,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "35 Hz",
+   "at": [
+    69.58,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    96.12,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "65 Hz",
+   "at": [
+    96.12,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    122.65,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "105 Hz",
+   "at": [
+    122.65,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    149.34,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "160 Hz",
+   "at": [
+    149.34,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    175.88,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "240 Hz",
+   "at": [
+    175.88,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    202.57,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "360 Hz",
+   "at": [
+    202.57,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    229.26,
+    25.89
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "540 Hz",
+   "at": [
+    229.26,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    255.9,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "800 Hz",
+   "at": [
+    255.9,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    282.63,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "1.2 kHz",
+   "at": [
+    282.63,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    308.88,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "1.8 kHz",
+   "at": [
+    308.88,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    335.45,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "2.7 kHz",
+   "at": [
+    335.45,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    362.18,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "4 kHz",
+   "at": [
+    362.18,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    388.59,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "7 kHz",
+   "at": [
+    388.59,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    415.0,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "12 kHz",
+   "at": [
+    415.0,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "dial": [
+    441.57,
+    26.34
+   ],
+   "r": 9.4,
+   "count": 11,
+   "length": 2.0,
+   "color": "$ink",
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "Output Level",
+   "at": [
+    441.57,
+    11.27
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "FB-14 Mk2",
+   "at": [
+    42.89,
+    5.87
+   ],
+   "cap": 2.8,
+   "color": "$ink",
+   "weight": 800,
+   "length": 17
+  },
+  {
+   "text": "Discrete Inductive Fixed Filter Bank",
+   "at": [
+    242.47,
+    7.14
+   ],
+   "cap": 2.8,
+   "color": "$ink",
+   "weight": 700,
+   "length": 70
+  },
+  {
+   "text": "SND",
+   "at": [
+    441.41,
+    8.1
+   ],
+   "cap": 3.0,
+   "color": "$ink",
+   "weight": 850,
+   "length": 8
+  },
+  {
+   "text": "+ 20 dB −",
+   "at": [
+    243.08,
+    36.53
+   ],
+   "cap": 1.8,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "text": "Bypass",
+   "at": [
+    428.05,
+    8.57
+   ],
+   "cap": 1.6,
+   "color": "$ink",
+   "weight": 800
+  },
+  {
+   "box": [
+    3.8,
+    3.38,
+    10.49,
+    6.56
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3,
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    3.8,
+    35.16,
+    10.49,
+    6.56
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3,
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    469.5,
+    5.92,
+    10.49,
+    6.56
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3,
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    469.5,
+    37.52,
+    10.49,
+    6.56
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3,
+   "fill": "$hole"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 56.08,
+   "y": 9.84,
+   "d": 3.6,
+   "color": "#ff3522",
+   "lit": true
+  }
+ ]
+}

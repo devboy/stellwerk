@@ -1,0 +1,55 @@
+{
+ "variants": {
+  "fieldtone/weaver-handheld.back": {
+   "panel": "#3c431f",
+   "ink": "#f2f0e4",
+   "sun": "#f0602a",
+   "dark": "#101113",
+   "finish": "powder"
+  }
+ },
+ "maker": "Fieldtone",
+ "name": "Weaver",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    34,
+    17
+   ],
+   "r": 4.2,
+   "color": "#0c0d0f",
+   "fill": "#0c0d0f"
+  },
+  {
+   "ring": [
+    34,
+    17
+   ],
+   "r": 2.2,
+   "color": "#2b2c30",
+   "fill": "#2b2c30"
+  },
+  {
+   "ring": [
+    34,
+    17
+   ],
+   "r": 0.8,
+   "color": "#b9bcbf",
+   "fill": "#b9bcbf"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

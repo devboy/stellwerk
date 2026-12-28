@@ -1,0 +1,311 @@
+{
+ "variants": {
+  "teaching-machines/wellspring.back": {
+   "panel": "#141416",
+   "ink": "#eeeeea",
+   "finish": "powder"
+  }
+ },
+ "maker": "Teaching Machines",
+ "name": "Wellspring",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "WELLSPRING",
+   "at": [
+    59.54,
+    78.63
+   ],
+   "cap": 9,
+   "color": "$ink",
+   "weight": 400,
+   "length": 66
+  },
+  {
+   "text": "analogue stereo spring reverb system",
+   "at": [
+    59.54,
+    87.65
+   ],
+   "cap": 2.7,
+   "color": "$ink",
+   "slant": 10,
+   "length": 64
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    177.45,
+    62.47
+   ],
+   "cap": 4,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    166.3,
+    57.19,
+    22.59,
+    10.56
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.3
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    276.88,
+    62.47
+   ],
+   "cap": 4,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    263.38,
+    57.19,
+    27.57,
+    10.56
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.3
+  },
+  {
+   "text": "L/MONO",
+   "at": [
+    156.92,
+    98.52
+   ],
+   "cap": 2.8,
+   "color": "$ink"
+  },
+  {
+   "text": "R",
+   "at": [
+    195.63,
+    98.52
+   ],
+   "cap": 2.8,
+   "color": "$ink"
+  },
+  {
+   "text": "L",
+   "at": [
+    257.52,
+    98.52
+   ],
+   "cap": 2.8,
+   "color": "$ink"
+  },
+  {
+   "text": "R",
+   "at": [
+    295.94,
+    98.52
+   ],
+   "cap": 2.8,
+   "color": "$ink"
+  },
+  {
+   "text": "MADE IN",
+   "at": [
+    227.01,
+    79.88
+   ],
+   "cap": 3.4,
+   "color": "$ink"
+  },
+  {
+   "text": "WALES",
+   "at": [
+    227.01,
+    85.16
+   ],
+   "cap": 3.4,
+   "color": "$ink"
+  },
+  {
+   "text": "−5 – +5v",
+   "at": [
+    326.74,
+    65.89
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "MODULATION",
+   "at": [
+    326.74,
+    69.93
+   ],
+   "cap": 2.2,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    395.08,
+    83.29
+   ],
+   "r": 4.6,
+   "color": "#9a9da0",
+   "fill": "#9a9da0"
+  },
+  {
+   "ring": [
+    395.08,
+    83.29
+   ],
+   "r": 3.4,
+   "color": "#0c0c0e",
+   "fill": "#0c0c0e"
+  },
+  {
+   "ring": [
+    395.08,
+    83.29
+   ],
+   "r": 1.1,
+   "color": "#c0c3c6",
+   "fill": "#c0c3c6"
+  },
+  {
+   "text": "1A",
+   "at": [
+    394.78,
+    55.32
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    389.8,
+    60.61
+   ],
+   "r": 1.4,
+   "color": "$ink"
+  },
+  {
+   "text": "−",
+   "at": [
+    389.8,
+    60.61
+   ],
+   "cap": 1.4,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    399.77,
+    60.61
+   ],
+   "r": 1.4,
+   "color": "$ink"
+  },
+  {
+   "text": "+",
+   "at": [
+    399.77,
+    60.61
+   ],
+   "cap": 1.4,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     391.56,
+     60.61
+    ],
+    [
+     393.61,
+     60.61
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     396.25,
+     60.61
+    ],
+    [
+     398.01,
+     60.61
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "arc": [
+    394.78,
+    60.61
+   ],
+   "r": 1.0,
+   "color": "$ink",
+   "weight": 0.3,
+   "from": 130,
+   "to": 410
+  },
+  {
+   "text": "12v–35v",
+   "at": [
+    394.78,
+    65.58
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "centre positive",
+   "at": [
+    394.78,
+    69.62
+   ],
+   "cap": 2.2,
+   "color": "$ink"
+  },
+  {
+   "text": "TEACHING",
+   "at": [
+    412.09,
+    14.61
+   ],
+   "cap": 3.6,
+   "color": "$ink",
+   "slant": 10,
+   "weight": 400,
+   "length": 22
+  },
+  {
+   "text": "MACHINES",
+   "at": [
+    411.21,
+    20.51
+   ],
+   "cap": 3.6,
+   "color": "$ink",
+   "slant": 10,
+   "weight": 800,
+   "length": 24
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

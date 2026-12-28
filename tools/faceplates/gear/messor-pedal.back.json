@@ -1,0 +1,53 @@
+{
+ "variants": {
+  "cosmotronic/messor-pedal.back": {
+   "panel": "#16230f",
+   "ink": "#eef0ea",
+   "finish": "satin"
+  }
+ },
+ "maker": "Cosmotronic",
+ "name": "Messor",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    31.31,
+    19
+   ],
+   "r": 4.6,
+   "color": "#101012",
+   "fill": "#101012"
+  },
+  {
+   "ring": [
+    31.31,
+    19
+   ],
+   "r": 2.6,
+   "color": "#2b2c30",
+   "fill": "#2b2c30"
+  },
+  {
+   "ring": [
+    31.31,
+    19
+   ],
+   "r": 0.9,
+   "color": "#b9bcbf",
+   "fill": "#b9bcbf"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
