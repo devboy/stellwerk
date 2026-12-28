@@ -1,0 +1,217 @@
+{
+  "id": "4ms-company/mini-peg",
+  "manufacturer": "4ms Company",
+  "model": "Mini PEG",
+  "aliases": [
+    "Mini Pingable Envelope Generator",
+    "MPEG"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "The single-channel, compact Pingable Envelope Generator: envelope and LFO times follow a tapped or patched clock, divided or multiplied, with voltage control over division and shape.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/media/MPEG/manual/MiniPEG-manual-v1.0.pdf",
+    "label": "Maker manual, specifications: +12V: 55mA, -12V: 30mA"
+  },
+  "ports": [
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 28.0,
+      "yMm": 13.91,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "envOut",
+      "label": "ENV OUT",
+      "xMm": 20.45,
+      "yMm": 79.36,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "eof",
+      "label": "EOF",
+      "xMm": 7.73,
+      "yMm": 86.36,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "env5v",
+      "label": "5V ENV",
+      "xMm": 32.91,
+      "yMm": 86.36,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 20.45,
+      "yMm": 95.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 8.0,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cycleIn",
+      "label": "CYCLE",
+      "xMm": 32.73,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "divCv",
+      "label": "DIV",
+      "xMm": 20.45,
+      "yMm": 110.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pingButton",
+      "label": "PING",
+      "xMm": 10.73,
+      "yMm": 14.09,
+      "kind": "button",
+      "diameterMm": 8.0,
+      "physicalType": "pushbutton",
+      "color": "#f2f2ee",
+      "capFinish": "clear"
+    },
+    {
+      "id": "cycle",
+      "label": "CYCLE",
+      "xMm": 32.73,
+      "yMm": 28.18,
+      "kind": "button",
+      "diameterMm": 8.0,
+      "physicalType": "pushbutton",
+      "color": "#f4c23a",
+      "capFinish": "clear"
+    },
+    {
+      "id": "divMult",
+      "label": "DIV/MULT",
+      "xMm": 13.0,
+      "yMm": 30.91,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 13.0,
+      "yMm": 55.0,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 32.45,
+      "yMm": 47.0,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "default": 10,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "offset",
+      "label": "OFFSET",
+      "xMm": 32.45,
+      "yMm": 67.09,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.18
+    },
+    {
+      "x": 33.27,
+      "y": 2.18
+    },
+    {
+      "x": 7.27,
+      "y": 126.27
+    },
+    {
+      "x": 33.27,
+      "y": 126.27
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/mpeg",
+      "label": "Maker page and front picture: width, jacks and controls"
+    },
+    {
+      "url": "https://4mscompany.com/media/MPEG/manual/MiniPEG-manual-v1.0.pdf",
+      "label": "Maker manual: jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

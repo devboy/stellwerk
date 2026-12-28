@@ -1,0 +1,388 @@
+{
+  "variants": {
+    "sovage-engineering/l-ecorcheur": {
+      "panel": "#222327",
+      "ink": "#eceae6",
+      "finish": "powder",
+      "slot": "#0a0a0c"
+    }
+  },
+  "maker": "SOVAGE ENGINEERING",
+  "name": "",
+  "title": false,
+  "sign": {
+    "at": [
+      25.36,
+      126.09
+    ],
+    "cap": 1.6,
+    "length": 24.4,
+    "weight": 700
+  },
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "L’ÉCORCHEUR",
+      "at": [
+        25.09,
+        2.55
+      ],
+      "cap": 1.55,
+      "weight": 800,
+      "length": 22.18
+    },
+    {
+      "text": "MANGLING DISTORTION",
+      "at": [
+        25.27,
+        4.55
+      ],
+      "cap": 1.36,
+      "weight": 700,
+      "length": 22.36
+    },
+    {
+      "text": "FILTER",
+      "at": [
+        25.18,
+        6.64
+      ],
+      "cap": 1.36,
+      "weight": 700,
+      "length": 5.45
+    },
+    {
+      "text": [
+        "ZONE",
+        "DIZZ",
+        "MODE"
+      ],
+      "at": [
+        19.64,
+        21.64
+      ],
+      "cap": 1.27,
+      "weight": 700,
+      "align": "middle",
+      "length": 5.09
+    },
+    {
+      "text": "–FOCUS",
+      "at": [
+        28.36,
+        20.91
+      ],
+      "cap": 1.45,
+      "weight": 600,
+      "length": 7.45
+    },
+    {
+      "text": "–LOOSE",
+      "at": [
+        28.45,
+        22.82
+      ],
+      "cap": 1.45,
+      "weight": 600,
+      "length": 7.27
+    },
+    {
+      "text": "REZ",
+      "at": [
+        8.91,
+        28.36
+      ],
+      "cap": 3.09,
+      "weight": 500,
+      "length": 3.82
+    },
+    {
+      "text": [
+        "ZONE",
+        "DIZZ"
+      ],
+      "at": [
+        42.73,
+        28.18
+      ],
+      "cap": 2.73,
+      "weight": 500,
+      "length": 6.73
+    },
+    {
+      "text": "ZONE",
+      "at": [
+        25.36,
+        59.55
+      ],
+      "cap": 3.45,
+      "weight": 500,
+      "length": 11.82
+    },
+    {
+      "text": [
+        "INPUT",
+        "OVERDRIVE"
+      ],
+      "at": [
+        9.36,
+        77.27
+      ],
+      "cap": 2.82,
+      "weight": 500,
+      "length": 10.91
+    },
+    {
+      "text": [
+        "CLIPPER/",
+        "LIMITER"
+      ],
+      "at": [
+        40.55,
+        77.27
+      ],
+      "cap": 2.91,
+      "weight": 500,
+      "length": 9.09
+    },
+    {
+      "text": "OFFSET_",
+      "at": [
+        19.45,
+        86.73
+      ],
+      "cap": 1.55,
+      "weight": 600,
+      "length": 7.45
+    },
+    {
+      "text": "GLITCHZR / CV 3",
+      "at": [
+        25.36,
+        89.55
+      ],
+      "cap": 2.45,
+      "weight": 500,
+      "length": 14.91
+    },
+    {
+      "text": "IN CV 3 ZONE",
+      "at": [
+        25.36,
+        92.55
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 14.55
+    },
+    {
+      "line": [
+        [
+          3.82,
+          100.0
+        ],
+        [
+          6.36,
+          100.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          13.64,
+          100.0
+        ],
+        [
+          16.18,
+          100.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          14.91,
+          98.73
+        ],
+        [
+          14.91,
+          101.27
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "CV 1 ZONE",
+      "at": [
+        10.0,
+        102.91
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 11.64
+    },
+    {
+      "text": "CV 2 ZONE",
+      "at": [
+        40.64,
+        102.91
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 11.64
+    },
+    {
+      "text": "INPUT",
+      "at": [
+        5.0,
+        120.64
+      ],
+      "cap": 2.82,
+      "weight": 500,
+      "length": 6.0
+    },
+    {
+      "text": [
+        "IN CV 1",
+        "ZONE"
+      ],
+      "at": [
+        15.09,
+        120.45
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 7.64
+    },
+    {
+      "text": [
+        "IN CV 2",
+        "ZONE"
+      ],
+      "at": [
+        25.27,
+        120.45
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 7.64
+    },
+    {
+      "text": [
+        "ZONE",
+        "OUTPUT"
+      ],
+      "at": [
+        35.45,
+        120.45
+      ],
+      "cap": 1.73,
+      "weight": 600,
+      "length": 8.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [
+        45.73,
+        120.64
+      ],
+      "cap": 2.82,
+      "weight": 500,
+      "length": 8.18
+    },
+    {
+      "line": [
+        [
+          2.91,
+          49.45
+        ],
+        [
+          6.18,
+          47.82
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    },
+    {
+      "line": [
+        [
+          2.91,
+          51.09
+        ],
+        [
+          6.18,
+          49.45
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    },
+    {
+      "line": [
+        [
+          2.91,
+          52.73
+        ],
+        [
+          6.18,
+          51.09
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    },
+    {
+      "line": [
+        [
+          44.55,
+          47.82
+        ],
+        [
+          47.82,
+          49.45
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    },
+    {
+      "line": [
+        [
+          44.55,
+          49.45
+        ],
+        [
+          47.82,
+          51.09
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    },
+    {
+      "line": [
+        [
+          44.55,
+          51.09
+        ],
+        [
+          47.82,
+          52.73
+        ]
+      ],
+      "weight": "heavy",
+      "color": "$slot"
+    }
+  ]
+}

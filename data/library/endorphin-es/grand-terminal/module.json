@@ -1,0 +1,607 @@
+{
+  "id": "endorphin-es/grand-terminal",
+  "manufacturer": "Endorphin.es",
+  "model": "Grand Terminal",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Two multimode filters that double as gates, two looping envelope generators and a stereo effect processor with a line and headphone output. Together with an oscillator it makes a whole voice.",
+  "does": [
+    "filter",
+    "modulation",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 230,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/grand-terminal",
+    "label": "Maker product page: 230 mA +12V, 65 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "pressureCv",
+      "label": "CABIN PRESSURE CV IN",
+      "xMm": 10.73,
+      "yMm": 15.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "monoOut",
+      "label": "MONO OUT",
+      "xMm": 52.27,
+      "yMm": 15.64,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "phonesOut",
+      "label": "STEREO LINE / PHONES OUT",
+      "xMm": 80.0,
+      "yMm": 15.64,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "feverCv",
+      "label": "CABIN FEVER CV IN",
+      "xMm": 121.36,
+      "yMm": 15.64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "gateA",
+      "label": "TO THE GATES A",
+      "xMm": 55.0,
+      "yMm": 45.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "gateB",
+      "label": "TO THE GATES B",
+      "xMm": 77.09,
+      "yMm": 45.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "xCvA",
+      "label": "X CV IN A",
+      "xMm": 55.18,
+      "yMm": 62.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "xCvB",
+      "label": "X CV IN B",
+      "xMm": 77.09,
+      "yMm": 62.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "yCvA",
+      "label": "Y CV IN A",
+      "xMm": 54.55,
+      "yMm": 115.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "yCvB",
+      "label": "Y CV IN B",
+      "xMm": 77.27,
+      "yMm": 115.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "biExitA",
+      "label": "EXIT -5...+5V A",
+      "xMm": 11.09,
+      "yMm": 30.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "uniExitA",
+      "label": "EXIT 0...+8V A",
+      "xMm": 32.55,
+      "yMm": 30.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "checkInA",
+      "label": "CHECK-IN A",
+      "xMm": 10.91,
+      "yMm": 45.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "keyInA",
+      "label": "KEY IN 1V/OCT A",
+      "xMm": 10.73,
+      "yMm": 62.0,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "endOfStageA",
+      "label": "END OF STAGE(S) A",
+      "xMm": 33.18,
+      "yMm": 62.0,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "riseCvA",
+      "label": "RISE CV IN A",
+      "xMm": 10.45,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "fallCvA",
+      "label": "FALL CV IN A",
+      "xMm": 33.18,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "biExitB",
+      "label": "EXIT -5...+5V B",
+      "xMm": 98.91,
+      "yMm": 30.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "uniExitB",
+      "label": "EXIT 0...+8V B",
+      "xMm": 121.09,
+      "yMm": 30.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "checkInB",
+      "label": "CHECK-IN B",
+      "xMm": 99.27,
+      "yMm": 45.45,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "keyInB",
+      "label": "KEY IN 1V/OCT B",
+      "xMm": 99.09,
+      "yMm": 62.0,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "endOfStageB",
+      "label": "END OF STAGE(S) B",
+      "xMm": 121.18,
+      "yMm": 62.0,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "riseCvB",
+      "label": "RISE CV IN B",
+      "xMm": 99.09,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "fallCvB",
+      "label": "FALL CV IN B",
+      "xMm": 121.36,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cabinPressure",
+      "label": "CABIN PRESSURE",
+      "xMm": 24.09,
+      "yMm": 14.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "xMm": 65.64,
+      "yMm": 14.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cabinFever",
+      "label": "CABIN FEVER",
+      "xMm": 108.0,
+      "yMm": 14.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "xMm": 38.36,
+      "yMm": 15.91,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 93.45,
+      "yMm": 15.91,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "modeA",
+      "label": "MODE A",
+      "xMm": 55.0,
+      "yMm": 30.73,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "modeB",
+      "label": "MODE B",
+      "xMm": 77.09,
+      "yMm": 30.73,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "trimA",
+      "label": "A TRIM",
+      "xMm": 88.36,
+      "yMm": 38.91,
+      "kind": "knob",
+      "diameterMm": 5.0,
+      "default": 0,
+      "color": "#1a1b1e",
+      "bodyColor": "#1a1b1e",
+      "mark": "none"
+    },
+    {
+      "id": "trimB",
+      "label": "B TRIM",
+      "xMm": 88.36,
+      "yMm": 47.45,
+      "kind": "knob",
+      "diameterMm": 5.0,
+      "default": 0,
+      "color": "#1a1b1e",
+      "bodyColor": "#1a1b1e",
+      "mark": "none"
+    },
+    {
+      "id": "tripA",
+      "label": "TRIP SELECTOR A",
+      "xMm": 32.55,
+      "yMm": 45.45,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "Loop",
+        "Transient",
+        "Cruise"
+      ],
+      "default": "Transient",
+      "axis": "horizontal"
+    },
+    {
+      "id": "tripB",
+      "label": "TRIP SELECTOR B",
+      "xMm": 121.09,
+      "yMm": 45.0,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "Loop",
+        "Transient",
+        "Cruise"
+      ],
+      "default": "Transient",
+      "axis": "horizontal"
+    },
+    {
+      "id": "riseA",
+      "label": "RISE A",
+      "xMm": 9.82,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallA",
+      "label": "FALL A",
+      "xMm": 32.27,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "xA",
+      "label": "X A",
+      "xMm": 54.55,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "xB",
+      "label": "X B",
+      "xMm": 77.27,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "riseB",
+      "label": "RISE B",
+      "xMm": 99.55,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallB",
+      "label": "FALL B",
+      "xMm": 121.82,
+      "yMm": 76.82,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "riseShapeA",
+      "label": "RISE SHAPE A",
+      "xMm": 9.82,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallShapeA",
+      "label": "FALL SHAPE A",
+      "xMm": 32.27,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yA",
+      "label": "Y A",
+      "xMm": 54.73,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 0,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yB",
+      "label": "Y B",
+      "xMm": 77.27,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 0,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "riseShapeB",
+      "label": "RISE SHAPE B",
+      "xMm": 99.82,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallShapeB",
+      "label": "FALL SHAPE B",
+      "xMm": 122.0,
+      "yMm": 99.55,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.91
+    },
+    {
+      "x": 124.82,
+      "y": 2.82
+    },
+    {
+      "x": 7.45,
+      "y": 125.64
+    },
+    {
+      "x": 124.82,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/grand-terminal",
+      "label": "Maker page: width, depth, current and the black front picture"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Grand_Terminal_manual.pdf",
+      "label": "Maker manual: jacks, controls, trip selector positions, outputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

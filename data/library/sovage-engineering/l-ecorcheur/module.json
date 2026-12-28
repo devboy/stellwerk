@@ -1,0 +1,268 @@
+{
+  "id": "sovage-engineering/l-ecorcheur",
+  "manufacturer": "Sovage Engineering",
+  "model": "L'Écorcheur",
+  "aliases": [
+    "L'Ecorcheur",
+    "Ecorcheur",
+    "Écorcheur"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "An aggressive filter between two stages of distortion: input overdrive, a resonant low- to band-pass \"zone\", glitching feedback suboctaves and a diode clipper at the output.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.sovageengineering.com/product-page/leadzr-filtr",
+    "label": "Maker product page: current consumption +12v 20ma, -12v 20ma"
+  },
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 5.0,
+      "yMm": 111.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    },
+    {
+      "id": "cv1",
+      "label": "IN CV 1 ZONE",
+      "xMm": 15.0,
+      "yMm": 111.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    },
+    {
+      "id": "cv2",
+      "label": "IN CV 2 ZONE",
+      "xMm": 25.0,
+      "yMm": 111.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    },
+    {
+      "id": "zoneOut",
+      "label": "ZONE OUTPUT",
+      "xMm": 35.27,
+      "yMm": 111.36,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 45.73,
+      "yMm": 111.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    },
+    {
+      "id": "cv3",
+      "label": "IN CV 3 ZONE",
+      "xMm": 25.0,
+      "yMm": 99.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#c6c8cb"
+    }
+  ],
+  "controls": [
+    {
+      "id": "zoneDizzMode",
+      "label": "ZONE DIZZ MODE",
+      "xMm": 25.45,
+      "yMm": 14.73,
+      "kind": "switch",
+      "diameterMm": 7.6,
+      "physicalType": "toggle",
+      "options": [
+        "LOOSE",
+        "FOCUS"
+      ],
+      "default": "LOOSE"
+    },
+    {
+      "id": "rez",
+      "label": "REZ",
+      "xMm": 9.55,
+      "yMm": 13.18,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "default": 0,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "zoneDizz",
+      "label": "ZONE DIZZ",
+      "xMm": 41.18,
+      "yMm": 13.18,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "default": 0,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "zone",
+      "label": "ZONE",
+      "xMm": 25.45,
+      "yMm": 39.45,
+      "kind": "knob",
+      "diameterMm": 26.6,
+      "default": 9,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "none",
+      "skirt": {
+        "color": "#bfc1c5",
+        "knob": 0.6,
+        "dot": "#141416",
+        "sign": "triangle"
+      }
+    },
+    {
+      "id": "inputOverdrive",
+      "label": "INPUT OVERDRIVE",
+      "xMm": 9.73,
+      "yMm": 62.27,
+      "kind": "knob",
+      "diameterMm": 14.0,
+      "default": 0,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "clipper",
+      "label": "CLIPPER / LIMITER",
+      "xMm": 40.91,
+      "yMm": 62.27,
+      "kind": "knob",
+      "diameterMm": 14.0,
+      "default": 0,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "glitchzr",
+      "label": "GLITCHZR / CV 3",
+      "xMm": 25.45,
+      "yMm": 78.91,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "default": 0,
+      "color": "#d6d7da",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv1Zone",
+      "label": "CV 1 ZONE",
+      "xMm": 9.36,
+      "yMm": 93.64,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "default": 5,
+      "color": "#77797d",
+      "bodyColor": "#77797d",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2Zone",
+      "label": "CV 2 ZONE",
+      "xMm": 40.91,
+      "yMm": 93.64,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "default": 5,
+      "color": "#77797d",
+      "bodyColor": "#77797d",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.73
+    },
+    {
+      "x": 43.64,
+      "y": 2.73
+    },
+    {
+      "x": 7.27,
+      "y": 125.73
+    },
+    {
+      "x": 43.64,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sovageengineering.com/product-page/leadzr-filtr",
+      "label": "Maker product page: controls, jacks, width, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20251009235708/https://static.wixstatic.com/media/aa5d46_5bcbcc354b364898a5e545fc4bf29528~mv2.png",
+      "label": "Maker front picture, Internet Archive snapshot of 2025-10-09"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

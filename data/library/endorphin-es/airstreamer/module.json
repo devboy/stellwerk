@@ -1,0 +1,200 @@
+{
+  "id": "endorphin-es/airstreamer",
+  "manufacturer": "Endorphin.es",
+  "model": "Airstreamer",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A looping envelope generator with rise and fall times and curve shapes under voltage control. It runs as attack-decay, attack-sustain-release or a cycling LFO and tracking oscillator, with a VCA input that can invert it.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Airstreamer_manual_200506.pdf",
+    "label": "Maker manual: power requirements +12V 60mA, -12V 15mA"
+  },
+  "ports": [
+    {
+      "id": "biOut",
+      "label": "OUT -5...+5V",
+      "xMm": 6.36,
+      "yMm": 15.91,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "uniOut",
+      "label": "OUT 0...+5V",
+      "xMm": 24.73,
+      "yMm": 15.91,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "checkIn",
+      "label": "CHECK-IN",
+      "xMm": 7.73,
+      "yMm": 27.55,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "endOfStage",
+      "label": "END OF STAGE(S)",
+      "xMm": 7.45,
+      "yMm": 40.64,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV IN",
+      "xMm": 22.45,
+      "yMm": 40.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "fallCv",
+      "label": "FALL CV IN",
+      "xMm": 22.55,
+      "yMm": 102.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "riseCv",
+      "label": "RISE CV IN",
+      "xMm": 7.73,
+      "yMm": 114.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "keyIn",
+      "label": "KEY IN 1V/OCT",
+      "xMm": 22.45,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tripSelect",
+      "label": "TRIP SELECT",
+      "xMm": 23.0,
+      "yMm": 27.55,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "Loop",
+        "Transient",
+        "Sustain"
+      ],
+      "default": "Transient",
+      "axis": "horizontal"
+    },
+    {
+      "id": "fall",
+      "label": "FALL / DECAY",
+      "xMm": 21.36,
+      "yMm": 57.0,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rise",
+      "label": "RISE / ATTACK",
+      "xMm": 8.91,
+      "yMm": 71.82,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fallShape",
+      "label": "FALL SHAPE",
+      "xMm": 21.36,
+      "yMm": 84.36,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "riseShape",
+      "label": "RISE SHAPE",
+      "xMm": 8.91,
+      "yMm": 97.55,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.09,
+      "y": 2.91
+    },
+    {
+      "x": 23.45,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/discontinued/p/airstreamer",
+      "label": "Maker page: width, depth and the black front picture"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Airstreamer_manual_200506.pdf",
+      "label": "Maker manual: jacks, controls, trip selector positions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

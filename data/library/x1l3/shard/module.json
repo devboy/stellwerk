@@ -1,0 +1,506 @@
+{
+  "id": "x1l3/shard",
+  "manufacturer": "x1l3",
+  "model": "Shard",
+  "aliases": [
+    "SH4RD"
+  ],
+  "variant": "",
+  "hp": 15,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "A noise, drone and artefact generator made for power electronics and harsh noise: three oscillators that fragment or shard, a row of touch plates that disrupts them, and an audio input to fold into the chaos.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://x1l3.bigcartel.com/product/shard-power-electronics-hnw-eurorack-module",
+    "label": "Maker product page: current draw V+ 50mA, V- 10mA"
+  },
+  "ports": [
+    {
+      "id": "frag1",
+      "label": "FRAG 1",
+      "xMm": 31.91,
+      "yMm": 88.18,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "shard1",
+      "label": "SHARD 1",
+      "xMm": 41.45,
+      "yMm": 88.18,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "pitch1",
+      "label": "PITCH 1",
+      "xMm": 51.0,
+      "yMm": 88.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 60.55,
+      "yMm": 88.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "frag2",
+      "label": "FRAG 2",
+      "xMm": 31.91,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "shard2",
+      "label": "SHARD 2",
+      "xMm": 41.45,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "pitch2",
+      "label": "PITCH 2",
+      "xMm": 51.0,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 60.55,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "frag3",
+      "label": "FRAG 3",
+      "xMm": 31.91,
+      "yMm": 113.64,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "shard3",
+      "label": "SHARD 3",
+      "xMm": 41.45,
+      "yMm": 113.64,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "pitch3",
+      "label": "PITCH 3",
+      "xMm": 51.0,
+      "yMm": 113.64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 60.55,
+      "yMm": 113.64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "atrophyCv",
+      "label": "ATROPHY CV",
+      "xMm": 8.91,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 70.0,
+      "yMm": 100.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 70.0,
+      "yMm": 113.64,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "color": "#a9adb1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode1",
+      "label": "OSCILLATOR 1 MODE",
+      "xMm": 9.0,
+      "yMm": 22.55,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Fragment",
+        "Null",
+        "Shard"
+      ],
+      "default": "Null"
+    },
+    {
+      "id": "mode2",
+      "label": "OSCILLATOR 2 MODE",
+      "xMm": 9.0,
+      "yMm": 37.73,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Fragment",
+        "Null",
+        "Shard"
+      ],
+      "default": "Null"
+    },
+    {
+      "id": "mode3",
+      "label": "OSCILLATOR 3 MODE",
+      "xMm": 9.0,
+      "yMm": 54.27,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Fragment",
+        "Null",
+        "Shard"
+      ],
+      "default": "Null"
+    },
+    {
+      "id": "pitch1",
+      "label": "PITCH 1",
+      "xMm": 42.73,
+      "yMm": 22.55,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 65.91,
+      "yMm": 22.55,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pitch2",
+      "label": "PITCH 2",
+      "xMm": 42.73,
+      "yMm": 46.82,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 65.91,
+      "yMm": 46.82,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pitch3",
+      "label": "PITCH 3",
+      "xMm": 42.73,
+      "yMm": 71.82,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 65.91,
+      "yMm": 71.82,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "atrophy",
+      "label": "ATROPHY",
+      "xMm": 20.45,
+      "yMm": 72.45,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 0,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "disruption1",
+      "label": "DISRUPTION 1",
+      "xMm": 22.09,
+      "yMm": 21.45,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption2",
+      "label": "DISRUPTION 2",
+      "xMm": 22.09,
+      "yMm": 26.55,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption3",
+      "label": "DISRUPTION 3",
+      "xMm": 22.09,
+      "yMm": 31.64,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption4",
+      "label": "DISRUPTION 4",
+      "xMm": 22.09,
+      "yMm": 36.73,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption5",
+      "label": "DISRUPTION 5",
+      "xMm": 22.09,
+      "yMm": 41.82,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption6",
+      "label": "DISRUPTION 6",
+      "xMm": 22.09,
+      "yMm": 46.91,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "disruption7",
+      "label": "DISRUPTION 7",
+      "xMm": 22.09,
+      "yMm": 51.91,
+      "kind": "button",
+      "diameterMm": 13.0,
+      "physicalType": "touchpad",
+      "color": "#8fa690",
+      "keycap": {
+        "widthMm": 13.0,
+        "heightMm": 4.1,
+        "flat": true
+      }
+    },
+    {
+      "id": "charge",
+      "label": "CHARGE",
+      "xMm": 5.45,
+      "yMm": 72.91,
+      "kind": "button",
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#0c0c0e"
+    },
+    {
+      "id": "chaos",
+      "label": "CHAOS",
+      "xMm": 8.91,
+      "yMm": 87.09,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "inputLevel",
+      "label": "INPUT LEVEL",
+      "xMm": 20.91,
+      "yMm": 93.82,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3.18
+    },
+    {
+      "x": 68.36,
+      "y": 3.18
+    },
+    {
+      "x": 7.45,
+      "y": 125.73
+    },
+    {
+      "x": 68.36,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://x1l3.bigcartel.com/product/shard-power-electronics-hnw-eurorack-module",
+      "label": "Maker product page and its front pictures: jacks, controls, touch plates, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

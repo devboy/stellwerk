@@ -1,0 +1,139 @@
+{
+  "id": "der-mann-mit-der-maschine/x7",
+  "manufacturer": "Der Mann mit der Maschine",
+  "model": "X7 MIDI and USB Expander",
+  "aliases": [
+    "X7",
+    "DROID X7"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "An expander for the DROID master that adds MIDI over USB and TRS in and out, four gate outputs and access to the master's SD card from a computer.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 94,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+    "label": "Maker manual, hardware section: X7 expander +12 V rail 94 mA, -12 V 0 mA (raise of the master's draw)"
+  },
+  "ports": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 10.18,
+      "yMm": 73.91,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9.6,
+      "socket": "usb-c"
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 5.0,
+      "yMm": 86.82,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.0,
+      "midiType": "both",
+      "nut": "hex",
+      "color": "#cbb183"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 15.18,
+      "yMm": 86.82,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "color": "#cbb183"
+    },
+    {
+      "id": "g9",
+      "label": "GATE 9",
+      "xMm": 5.0,
+      "yMm": 99.73,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "color": "#cbb183"
+    },
+    {
+      "id": "g10",
+      "label": "GATE 10",
+      "xMm": 15.18,
+      "yMm": 99.73,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "color": "#cbb183"
+    },
+    {
+      "id": "g11",
+      "label": "GATE 11",
+      "xMm": 5.0,
+      "yMm": 112.73,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "color": "#cbb183"
+    },
+    {
+      "id": "g12",
+      "label": "GATE 12",
+      "xMm": 15.18,
+      "yMm": 112.73,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "color": "#cbb183"
+    }
+  ],
+  "controls": [
+    {
+      "id": "usbMode",
+      "label": "USB MODE",
+      "xMm": 10.64,
+      "yMm": 15.45,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "SD card",
+        "Off",
+        "MIDI"
+      ],
+      "default": "Off",
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.36,
+      "y": 3.0
+    },
+    {
+      "x": 7.36,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+      "label": "Maker manual, chapter 8 and hardware section: front picture, jacks, switch, width, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

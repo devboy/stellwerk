@@ -1,0 +1,282 @@
+{
+  "id": "wmd/overseer",
+  "manufacturer": "WMD",
+  "model": "Overseer",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A stereo filter in the manner of a DJ mixer: one knob sweeps from low-pass through open to high-pass, with resonance, a stereo tilt and a bypass. For the master bus of a set.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20191118070011/https://wmdevices.com/products/overseer",
+    "label": "Maker product page, Internet Archive snapshot of 2019-11-18: Power: +12V = 100mA; -12V = 100mA"
+  },
+  "ports": [
+    {
+      "id": "hpCv",
+      "label": "HP CV",
+      "xMm": 7.45,
+      "yMm": 89.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "lpCv",
+      "label": "LP CV",
+      "xMm": 20.18,
+      "yMm": 89.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "tiltCv",
+      "label": "TILT CV",
+      "xMm": 32.91,
+      "yMm": 89.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 7.45,
+      "yMm": 101.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 20.18,
+      "yMm": 101.82,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 32.91,
+      "yMm": 101.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "masterCv",
+      "label": "MASTER CV",
+      "xMm": 7.45,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 20.18,
+      "yMm": 114.73,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "round"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 32.91,
+      "yMm": 114.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "round",
+      "color": "#d5d7d9"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 15.18,
+      "yMm": 17.09,
+      "kind": "knob",
+      "diameterMm": 19.0,
+      "default": 5,
+      "color": "#2e2f33",
+      "bodyColor": "#2e2f33",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f2f2f0",
+      "skirt": {
+        "color": "#2e2f33",
+        "knob": 0.66
+      }
+    },
+    {
+      "id": "bypass",
+      "label": "BYPASS",
+      "xMm": 34.73,
+      "yMm": 17.55,
+      "kind": "button",
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#f2f2f0"
+    },
+    {
+      "id": "limit",
+      "label": "CUTOFF RANGE",
+      "xMm": 31.09,
+      "yMm": 29.55,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "LIMITED",
+        "FULL"
+      ],
+      "default": "LIMITED",
+      "travelMm": 2.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#16161a",
+      "axis": "horizontal"
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "xMm": 9.36,
+      "yMm": 42.45,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "default": 0,
+      "color": "#2e2f33",
+      "bodyColor": "#2e2f33",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "tilt",
+      "label": "TILT",
+      "xMm": 31.09,
+      "yMm": 42.45,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "default": 5,
+      "color": "#2e2f33",
+      "bodyColor": "#2e2f33",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "hpLp",
+      "label": "HP-LP LINK",
+      "xMm": 9.36,
+      "yMm": 60.09,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "travelMm": 2.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#16161a",
+      "axis": "horizontal"
+    },
+    {
+      "id": "tiltSwitch",
+      "label": "TILT FILTERS",
+      "xMm": 31.18,
+      "yMm": 56.18,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BOTH",
+        "HP"
+      ],
+      "default": "BOTH",
+      "travelMm": 2.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#16161a",
+      "axis": "horizontal"
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 9.45,
+      "yMm": 70.73,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "default": 5,
+      "color": "#2e2f33",
+      "bodyColor": "#2e2f33",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 31.09,
+      "yMm": 70.45,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "default": 5,
+      "color": "#2e2f33",
+      "bodyColor": "#2e2f33",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3.18
+    },
+    {
+      "x": 7.55,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191118070011/https://wmdevices.com/products/overseer",
+      "label": "Maker product page, Internet Archive snapshot of 2019-11-18: controls, jacks, width, depth, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/wmd-overseer",
+      "label": "Dealer's product page: the front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

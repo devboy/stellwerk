@@ -1,0 +1,312 @@
+{
+  "id": "endorphin-es/shuttle-control",
+  "manufacturer": "Endorphin.es",
+  "model": "Shuttle Control",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A USB MIDI to CV interface with sixteen freely assignable outputs, host and device ports and its own power supply for the case. It brings a sequencer, keyboard or computer into the rack.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Shuttle_Control_manual_170327.pdf",
+    "label": "Maker manual: max. 200 mA from +12V and max. 100 mA from -12V, excluding powered USB gear"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "CV 1",
+      "xMm": 10.18,
+      "yMm": 34.09,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out2",
+      "label": "CV 2",
+      "xMm": 10.18,
+      "yMm": 45.0,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out3",
+      "label": "CV 3",
+      "xMm": 10.18,
+      "yMm": 56.18,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out4",
+      "label": "CV 4",
+      "xMm": 10.18,
+      "yMm": 67.27,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out5",
+      "label": "CV 5",
+      "xMm": 10.18,
+      "yMm": 81.55,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out6",
+      "label": "CV 6",
+      "xMm": 10.18,
+      "yMm": 92.27,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out7",
+      "label": "CV 7",
+      "xMm": 10.18,
+      "yMm": 103.45,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out8",
+      "label": "CV 8",
+      "xMm": 10.18,
+      "yMm": 114.73,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out9",
+      "label": "CV 9",
+      "xMm": 37.73,
+      "yMm": 34.09,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out10",
+      "label": "CV 10",
+      "xMm": 37.73,
+      "yMm": 45.0,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out11",
+      "label": "CV 11",
+      "xMm": 37.73,
+      "yMm": 56.18,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out12",
+      "label": "CV 12",
+      "xMm": 37.73,
+      "yMm": 67.27,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out13",
+      "label": "CV 13",
+      "xMm": 37.73,
+      "yMm": 81.55,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out14",
+      "label": "CV 14",
+      "xMm": 37.73,
+      "yMm": 92.27,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out15",
+      "label": "CV 15",
+      "xMm": 37.73,
+      "yMm": 103.45,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "out16",
+      "label": "CV 16",
+      "xMm": 37.73,
+      "yMm": 114.73,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "slotted",
+      "color": "#e7dcb4"
+    },
+    {
+      "id": "device",
+      "label": "USB DEVICE",
+      "xMm": 49.09,
+      "yMm": 61.91,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9.0,
+      "socket": "usb-b",
+      "turnDeg": 90,
+      "color": "#16161a"
+    },
+    {
+      "id": "host",
+      "label": "USB HOST",
+      "xMm": 51.18,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "USB / MIDI",
+      "diameterMm": 13.0,
+      "socket": "usb-a",
+      "turnDeg": 90,
+      "color": "#16161a"
+    },
+    {
+      "id": "usbPower",
+      "label": "USB POWER",
+      "xMm": 51.18,
+      "yMm": 109.09,
+      "direction": "out",
+      "signal": "USB",
+      "diameterMm": 13.0,
+      "socket": "usb-a",
+      "turnDeg": 90,
+      "color": "#16161a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "presetUp",
+      "label": "PRESET UP",
+      "xMm": 32.55,
+      "yMm": 15.45,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "presetDown",
+      "label": "PRESET DOWN",
+      "xMm": 24.36,
+      "yMm": 23.45,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "power",
+      "label": "POWER ON",
+      "xMm": 48.82,
+      "yMm": 16.18,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.73
+    },
+    {
+      "x": 53.82,
+      "y": 2.73
+    },
+    {
+      "x": 7.27,
+      "y": 125.73
+    },
+    {
+      "x": 53.82,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/discontinued/p/shuttle-control",
+      "label": "Maker page: width, depth and the black front picture"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Shuttle_Control_manual_170327.pdf",
+      "label": "Maker manual: outputs, USB ports, buttons, power switch, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 6.36,
+      "y": 12.45,
+      "width": 9.09,
+      "height": 12.09,
+      "color": "#cdd6da"
+    }
+  ]
+}
