@@ -20,7 +20,7 @@ export function jobs(checks) {
     ...['types', 'format'].filter(check => checks.includes(check)).map(check => `check-${check}`),
     ...(tests.length ? ['check-node'] : []),
   ];
-  const run = checks.filter(check => !check.startsWith('test:'));
+  const run = checks.filter(check => !check.startsWith('test:') && check !== 'pictures');
   if (targets.length || checks.includes('sounds')) run.push('unit');
   const faces = run.some(job => APP.includes(job));
   return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' '), faces };

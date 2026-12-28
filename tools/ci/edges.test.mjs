@@ -15,8 +15,11 @@ const SOURCE = /\.(ts|tsx|mjs)$/;
 /** A relative path a file imports, loads or opens by `new URL`. */
 const NAMED = /(?:\bfrom\s+|\bimport\s*\(?\s*|\bnew URL\(\s*)(['"])(\.{1,2}\/[^'"]*)\1/g;
 
+/** An import of types alone, which is gone once built; the type check covers it, which every change to code runs. */
+const TYPES_ONLY = /\bimport\s+type\b[^;'"]*['"][^'"]*['"]/g;
+
 const imports = file =>
-  [...readFileSync(join(ROOT, file), 'utf8').matchAll(NAMED)].flatMap(([, , named]) => {
+  [...readFileSync(join(ROOT, file), 'utf8').replace(TYPES_ONLY, '').matchAll(NAMED)].flatMap(([, , named]) => {
     const to = posix.join(dirname(file), named.replace(/\?.*$/, ''));
     return [to, `${to}.ts`, `${to}.tsx`, `${to}/index.ts`].find(path => FILES.has(path)) ?? [];
   });
@@ -45,10 +48,12 @@ const SCENARIOS = {
   agent: [/^web\/(smoke\/agent\.smoke|bridge\/pack)\.ts$/, BUILD],
   page: [/^(web\/smoke\/(browserMode|mainPaths|phone)\.smoke\.ts|tools\/wall\/site\.smoke\.mjs)$/, BUILD],
   sounds: [/^web\/smoke\/sounds\.smoke\.ts$/, []],
+  // No job of ci.yml: the Pictures workflow asks for it through drawn.mjs.
+  pictures: [/^web\/tools\/pictures\/(take|quick)\.ts$/, BUILD],
 };
 /** Built into every page but dead without an agent, which only the page and the agent's own scenarios are built with. */
 const ASLEEP = { server: /^web\/src\/agent\/(?!wire\/)/, desk: /^web\/src\/agent\/(?!wire\/)/ };
-ASLEEP.pointer = ASLEEP.server;
+ASLEEP.pointer = ASLEEP.pictures = ASLEEP.server;
 
 for (const [job, [own, also]] of Object.entries(SCENARIOS))
   test(`the ${job} job runs when something it takes in changes`, () => {
