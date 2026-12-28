@@ -2,8 +2,9 @@
 import type { DeskCable, DeskOp, Project } from '../../generated/contracts.ts';
 import { recolorCables, removeCables } from '../commands.ts';
 import { counted } from '../counted.ts';
-import { tagsOfDesk, tagStep, taggedTogether } from '../desk/cableTags.ts';
+import { tagsOfDesk, tagStep, taggedTogether, type TagEdit } from '../desk/cableTags.ts';
 import { NAME_LENGTH } from '../limits.ts';
+import { NOTHING_PATCHED, type Patched } from '../patched.ts';
 import { assignTag, findTag, sameName, tagCables } from '../tags.ts';
 import { colorRefusal } from './colors.ts';
 import { allTags, findCable, openRacks, type OpenRack } from './desk.ts';
@@ -81,26 +82,27 @@ export function colorCables({ cables, color }: ParamsOf<'color_cable'>, snapshot
 }
 
 /** The rack whose tags are read and changed as one with the desk's: the one at hand, if it is concerned. */
-function tagRack({ desk, racks }: Chosen, snapshot: Snapshot): OpenRack {
+function tagRack({ desk, racks }: Chosen, snapshot: Snapshot): OpenRack | undefined {
   const held = racks.find(({ rack }) => rack.id === snapshot.rack) ?? (desk.length ? undefined : racks[0]);
-  return held?.rack ?? openRacks(snapshot)[0]!;
+  return held?.rack ?? openRacks(snapshot)[0];
 }
 
 /** One change of tags on cables of any rack and of the desk. */
 function retagged(
   found: Chosen,
   snapshot: Snapshot,
-  edit: (project: Project, ids: readonly string[]) => Project,
+  edit: <P extends Patched>(project: P, ids: readonly string[]) => P,
 ): Planned {
   const home = tagRack(found, snapshot),
-    others = found.racks.filter(({ rack }) => rack.id !== home.id),
+    others = found.racks.filter(({ rack }) => rack.id !== home?.id),
     ids = [
-      ...found.racks.flatMap(({ rack, ids }) => (rack.id === home.id ? ids : [])),
+      ...found.racks.flatMap(({ rack, ids }) => (rack.id === home?.id ? ids : [])),
       ...found.desk.map(({ id }) => id),
     ],
-    step = tagStep(home.project, snapshot.desk, tagged => edit(tagged, ids)),
+    onHome: TagEdit = tagged => edit(tagged, ids),
+    step = tagStep(home?.project ?? null, snapshot.desk, onHome),
     racks = changed(others, edit);
-  if (step.rack) racks.set(home.id, step.rack(home.project));
+  if (home && step.rack) racks.set(home.id, step.rack(home.project));
   return { racks, ops: step.ops, ...(step.ops.length && { title: step.title }) };
 }
 
@@ -116,9 +118,10 @@ export function untagCable({ cables, tag }: ParamsOf<'untag_cable'>, snapshot: S
   const found = chosen(snapshot, cables);
   if ('refused' in found) return found;
   const home = tagRack(found, snapshot),
-    lists = [taggedTogether(home.project, snapshot.desk), ...found.racks.map(({ rack }) => rack.project)].map(
-      project => project.patch.paths,
-    ),
+    lists = [
+      taggedTogether(home?.project ?? NOTHING_PATCHED, snapshot.desk),
+      ...found.racks.map(({ rack }) => rack.project),
+    ].map(project => project.patch.paths),
     // A tag of the desk that the rack has too goes by the rack's id in the one list, and may still be asked for by its own.
     named =
       [...lists, tagsOfDesk(snapshot.desk), allTags(snapshot)].flat().find(({ id }) => id === tag) ??
