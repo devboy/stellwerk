@@ -36,7 +36,9 @@ export function PhoneBar({
   const [listed, setListed] = useState(false),
     // A desk's name takes the place of the rack's only where it is seen whole.
     { probe, fits } = useFits(namedDesk),
-    said = fits ? namedDesk! : offer.name;
+    said = fits ? namedDesk! : offer.name,
+    // On a desk with a name the word on a link is on that name, and a phone has one name to carry it.
+    mark = shown?.visit ? given?.mark : offer.mark;
   // Which example is in view is said in the list, so they are asked for as the bar comes.
   useEffect(() => examples?.load(), []);
   useWholeDesk(desk, () => camera({ to: 'desk' }));
@@ -57,7 +59,7 @@ export function PhoneBar({
             aria-expanded={listed}
             onClick={() => setListed(!listed)}
           >
-            {offer.mark && <span className="rack-mark">{offer.mark}</span>}
+            {mark && <span className="rack-mark">{mark}</span>}
             <span className="rack-name">{said || 'Look at'}</span>
             <Icon name="down" size={16} />
           </button>
