@@ -105,7 +105,7 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
           ? { target: { on: 'cable', cableId: picked.cable.cableId }, exact: picked.cable.exact }
           : null,
     },
-    collecting,
+    { collecting, holding: !!cableInHand },
   );
   // Beside all rings, what is dragged goes exactly where the pointer is: onto a plug as it is drawn, or onto a jack.
   const target: RackTarget = ring
