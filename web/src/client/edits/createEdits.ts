@@ -12,14 +12,11 @@ import { isRefusal, needsOf, plan, type Planned, type Snapshot } from '../../mod
 import { listedModules } from '../../model/listing.ts';
 import type { Tag } from '../../model/tags.ts';
 import { rackPower } from '../../planning/model/rackPower.ts';
-import { RACK_ID } from '../../planning/model/workspace.ts';
 import type { createRacks } from '../desk/racks.ts';
+import { keyOf } from '../inView/inView.ts';
 import type { Change } from '../session.ts';
 
 export type Racks = ReturnType<typeof createRacks>;
-
-/** What is carried out here always has a rack at hand. */
-type InRack = Snapshot & { rack: string };
 
 /** What an edit needs to know that the open racks do not say. */
 export type Sources = {
@@ -55,8 +52,6 @@ const UNCHANGED: Outcome = { done: false, refused: 'Nothing was changed', why: '
 const refusedBy = (refusal: Refusal): Outcome => ({ done: false, ...refusal });
 
 export function createEdits(racks: Racks, sources: Sources): Edits {
-  const atHand = () => racks.state().document?.rack ?? RACK_ID;
-
   /** A rack being read or written takes no change, and until its desk is found it is not known what stands beside it. */
   const settled = () => {
     const { busy, snapshot } = racks.state();
@@ -77,18 +72,23 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     if (!reads) {
       const refusal = sources.mayChange();
       if (refusal) return refusedBy(refusal);
-      if (atHand() !== madeIn)
-        return { done: false, refused: `That change was not made, because ${sources.names(atHand())} is open now` };
+      const inView = racks.inView();
+      if (keyOf(inView) !== madeIn) {
+        const now = inView.rack === null ? 'another desk' : sources.names(inView.rack);
+        return { done: false, refused: `That change was not made, because ${now} is open now` };
+      }
     }
     const { snapshot, error } = racks.state();
-    if (!snapshot) return { done: false, refused: error || 'No rack is open' };
-    return seen && snapshot.project !== seen ? UNCHANGED : null;
+    // Without a rack in view the desk is what is open.
+    if (!snapshot && !(racks.inView().rack === null && racks.desk()))
+      return { done: false, refused: error || 'No rack is open' };
+    return seen && snapshot?.project !== seen ? UNCHANGED : null;
   }
 
   /** What is open now. */
   const look = () => ({
-    rack: atHand(),
-    project: racks.state().snapshot!.project,
+    rack: racks.inView().rack,
+    project: racks.state().snapshot?.project,
     kept: racks.desk()?.desk,
     others: racks.others(),
   });
@@ -99,10 +99,12 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     racks.desk()?.desk === view.kept &&
     racks.others() === view.others;
 
-  async function snapshotOf(edit: Edit, view: View, { newId, brings }: CarryOptions): Promise<InRack> {
-    const desk = view.kept ?? deskOfOne(view.rack),
-      open = new Map([...view.others, [view.rack, view.project]]),
-      needs = needsOf(edit, { rack: view.rack, racks: open, desk });
+  async function snapshotOf(edit: Edit, view: View, { newId, brings }: CarryOptions): Promise<Snapshot> {
+    const { rack, project } = view,
+      // Without a rack in view the desk is there, or nothing would be open.
+      desk = view.kept ?? deskOfOne(rack!),
+      open = rack !== null && project ? new Map([...view.others, [rack, project]]) : view.others,
+      needs = needsOf(edit, { rack, racks: open, desk });
     const [full, listed, gear, footprints, deleted] = await Promise.all([
       needs.modules.length ? sources.library.load(needs.modules) : [],
       needs.library ? sources.library.list() : [],
@@ -111,7 +113,7 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
       needs.deleted ? sources.deleted() : new Set<string>(),
     ]);
     return {
-      rack: view.rack,
+      rack,
       racks: open,
       desk,
       gear: new Map(gear.map(device => [device.id, device])),
@@ -142,15 +144,17 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     return error ? { done: false, refused: error, why: 'failed' } : UNCHANGED;
   }
 
-  async function write(edit: Edit, snapshot: InRack, options: CarryOptions): Promise<Outcome> {
+  async function write(edit: Edit, snapshot: Snapshot, options: CarryOptions): Promise<Outcome> {
     let planned: Planned | Refusal;
     try {
       planned = judged(edit, snapshot);
     } catch (cause) {
-      // What the commands throw is shown by the session, as for any change.
-      await racks.commit(() => {
-        throw cause;
-      });
+      // What the commands throw is shown by the session, as for any change; without a rack the page says it.
+      if (snapshot.rack === null) racks.fail(messageOf(cause));
+      else
+        await racks.commit(() => {
+          throw cause;
+        });
       return notWritten();
     }
     if (isRefusal(planned)) return refusedBy(planned);
@@ -189,16 +193,17 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
         racks: changed.map(id => ({ id, change: changeOf(id), arrived: [] })),
       });
     } else if (!changed.length) written = await racks.changeDesk(ops, title!);
-    else if (ops.length) written = await racks.changeBoth(changeOf(here), ops, title!);
+    else if (ops.length) written = await racks.changeBoth(changeOf(changed[0]!), ops, title!);
     else {
       title = options.title ?? title;
-      written = await racks.commit(changeOf(here), lead, title ? { title } : undefined);
+      written = await racks.commit(changeOf(changed[0]!), lead, title ? { title } : undefined);
     }
     if (refusal) return refusedBy(refusal);
     if (!written) return notWritten();
     return {
       done: true,
-      said: title ?? describeChange(snapshot.racks.get(here)!, made.racks.get(here)!, lead) ?? '',
+      // Only a change of the rack at hand alone may come without a title.
+      said: title ?? describeChange(snapshot.racks.get(changed[0]!)!, made.racks.get(changed[0]!)!, lead) ?? '',
       value: made.value,
     };
   }
@@ -224,7 +229,7 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
   let last: Promise<unknown> = Promise.resolve();
   return {
     carryOut(edit, options = {}) {
-      const madeIn = atHand();
+      const madeIn = keyOf(racks.inView());
       const outcome = last
         .then(() => carry(edit, options, madeIn))
         .catch((cause): Outcome => ({ done: false, refused: messageOf(cause) }));

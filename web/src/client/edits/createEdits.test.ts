@@ -57,6 +57,7 @@ function fake() {
       return () => void listeners.delete(listener);
     },
     desk: () => ({ desk }),
+    inView: () => ({ rack: at, desk: desk.id }),
     others: () => others,
     deskSought: () => true,
     commit: async (change: Change, _lead?: ReadonlySet<string>, named?: { title?: string }) =>

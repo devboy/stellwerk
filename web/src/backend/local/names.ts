@@ -13,3 +13,5 @@ export const SITE_CHANNEL = 'stellwerk';
 export const SITE_LOCK = 'stellwerk';
 /** The key of the rack a window had open, in the session and in the browser's own storage. */
 export const OPEN_RACK_KEY = 'stellwerk.openRack';
+/** The key of the desk by itself that a window had in view, in the same two places. */
+export const OPEN_DESK_KEY = 'stellwerk.openDesk';

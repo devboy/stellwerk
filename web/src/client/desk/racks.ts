@@ -1,9 +1,9 @@
 /**
- * The racks that are open, as one thing: the state of the one in view and of its desk, and what can be done with them.
- * Which those are is said by `inView`.
+ * The racks that are open, as one thing: the state of the one in view and of its desk, or of a desk by itself, and what
+ * can be done with them. Which those are is said by `inView`.
  */
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
-import { tagStep } from '../../model/desk/cableTags.ts';
+import { tagStep, type TagEdit } from '../../model/desk/cableTags.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
@@ -57,6 +57,15 @@ const WARM = 4;
 /** A session knows the first rack as no document of its own. */
 const documentOf = (rack: RackId): Document | null => (rack === RACK_ID ? null : { rack });
 
+type Held = Session | DeskDocument;
+const sessionOf = (held: Held | null): Session | null => (held && 'rack' in held ? held : null);
+/** A part of a step that only the document of a rack can make. */
+const inRack = (make: (rack: Session) => Promise<boolean>) => (held: Held) =>
+  'rack' in held ? make(held) : Promise.resolve(false);
+/** The same of a desk. */
+const onDesk = (make: (desk: DeskDocument) => Promise<boolean>) => (held: Held) =>
+  'apply' in held ? make(held) : Promise.resolve(false);
+
 export function createRacks(
   racks: Racks,
   histories: Histories,
@@ -70,7 +79,7 @@ export function createRacks(
     deskDocuments.set(id, document);
     return document;
   };
-  const hub = createHub<Session | DeskDocument>({
+  const hub = createHub<Held>({
     create: id =>
       id.startsWith(DESK)
         ? openDesk(id.slice(DESK.length))
@@ -81,21 +90,26 @@ export function createRacks(
     journal: desk => desks.journal(desk.slice(DESK.length)),
     gone: () => desks.deletedRacks(),
   });
-  const view = createInView({
+  const view = createInView<Held>({
     hub,
+    named: rack => held => sessionOf(held)?.take(documentOf(rack)),
     desksNow: async () => (await desks.store.desksNow()).desks.map(({ desk }) => desk),
     deskDocument: desk => deskDocuments.get(desk),
     stepsLeft: async desk => (await desks.histories.read(desk))?.etag === '',
+    deleted: () => desks.deletedRacks(),
     refuse: error => page.set({ error }),
   });
-  const session = () => view.document() as Session | null;
+  const session = () => sessionOf(hub.atHand());
   const deskDocument = () => {
     const { desk } = view.now();
     return desk === null ? null : (deskDocuments.get(desk) ?? null);
   };
   const gathered = async (made: Promise<boolean>) => {
     const done = await made;
-    if (done) await view.gather();
+    if (done) {
+      await view.gather();
+      await view.stay(false);
+    }
     return done;
   };
 
@@ -119,21 +133,23 @@ export function createRacks(
     const racks = deletions[way];
     if (!racks) return gathered(hub.step(way));
     keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: racks });
-    // The one that goes may have been taken to hand again meanwhile.
-    if (way === 'redo' && racks.includes(view.now().rack)) {
-      const next =
-        deskDocument()
-          ?.state()
-          .desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack ?? RACK_ID;
-      if (!(await take(documentOf(next)))) return false;
+    const inView = view.now().rack,
+      // The one that goes may have been taken to hand again meanwhile.
+      goes = way === 'redo' && inView !== null && racks.includes(inView);
+    if (goes) {
+      const kept = deskDocument()?.state(),
+        next = kept?.desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack;
+      // A kept desk stays; a rack without one gives way to the first one.
+      if ((next || !kept?.revision) && !(await take(next ? documentOf(next) : null))) return false;
     }
     await desks.setDeleted(racks, way === 'redo');
     await view.gather();
+    if (goes) await view.stay(true);
     return true;
   }
 
   const take = (document: Document | null) =>
-    view.take(document?.rack ?? RACK_ID, held => (held as Session).take(document));
+    view.take(document?.rack ?? RACK_ID, held => sessionOf(held)?.take(document));
 
   /** The latest change of any document on the desk at hand, with the rack it was in if that is another one. */
   function latestChange(): LastChange | null {
@@ -141,8 +157,9 @@ export function createRacks(
     for (const document of hub.beside()) {
       const change = document.state().lastChange;
       if (!change || change.serial <= (latest?.serial ?? 0)) continue;
-      const isHere = document === session() || document === deskDocument();
-      latest = isHere ? change : { ...change, in: (document as Session).rack };
+      const isHere = document === session() || document === deskDocument(),
+        other = isHere ? null : sessionOf(document);
+      latest = other ? { ...change, in: other.rack } : change;
     }
     return latest;
   }
@@ -153,7 +170,7 @@ export function createRacks(
     const inView = view.now().rack,
       next = new Map(
         (deskDocument()?.state().desk.things ?? []).flatMap(({ rack }): [string, Project][] => {
-          const held = rack && rack !== inView ? (hub.document(rack) as Session | null) : null,
+          const held = rack && rack !== inView ? sessionOf(hub.document(rack)) : null,
             project = held?.state().snapshot?.project;
           return project ? [[rack!, project]] : [];
         }),
@@ -166,6 +183,7 @@ export function createRacks(
     session: SessionState | null;
     page: PageState;
     opening: boolean;
+    saving: boolean;
     serial?: number;
     state: SessionState;
   } | null = null;
@@ -173,10 +191,13 @@ export function createRacks(
     const own = session()?.state() ?? null,
       opening = hub.opening(),
       common = page.state(),
+      // A desk by itself has no session that would say it is being saved.
+      saving = !own && !!deskDocument()?.state().busy,
       lastChange = latestChange();
     if (
       shown?.session !== own ||
       shown.opening !== opening ||
+      shown.saving !== saving ||
       shown.page !== common ||
       shown.serial !== lastChange?.serial
     ) {
@@ -184,17 +205,19 @@ export function createRacks(
       shown = {
         session: own,
         opening,
+        saving,
         page: common,
         serial: lastChange?.serial,
-        state: { ...held, lastChange, busy: held.busy || opening },
+        state: { ...held, lastChange, busy: held.busy || opening || saving },
       };
     }
     return shown.state;
   };
 
   function commit(change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) {
+    if (!session()) return Promise.resolve(false);
     anew();
-    return hub.make(held => (held as Session).commit(change, lead, named));
+    return hub.make(inRack(rack => rack.commit(change, lead, named)));
   }
   /** One change of the desk, which is one undo. */
   async function changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
@@ -202,23 +225,20 @@ export function createRacks(
     const desk = await view.ensureDesk();
     return (
       desk !== null &&
-      gathered(
-        hub.together([
-          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
-        ]),
-      )
+      gathered(hub.together([{ id: desk.key, make: onDesk(held => held.apply([...desk.first, ...ops], title)) }]))
     );
   }
   /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
   async function changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
+    const { rack } = view.now();
+    if (rack === null) return false;
     anew();
-    const { rack } = view.now(),
-      desk = await view.ensureDesk();
+    const desk = await view.ensureDesk();
     return (
       desk !== null &&
       hub.together([
-        { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
-        { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+        { id: rack, make: inRack(held => held.commit(change, undefined, { title })) },
+        { id: desk.key, make: onDesk(held => held.apply([...desk.first, ...ops], title)) },
       ])
     );
   }
@@ -230,38 +250,48 @@ export function createRacks(
       return () => unheard.forEach(stop => stop());
     },
     take,
-    /** Reads the rack at hand again. */
-    reload: () => session()?.load() ?? take(documentOf(view.wanted())),
+    /** Opens a desk, with a rack that stands on it at hand if one can be read. */
+    takeDesk: view.takeDesk,
+    /** What is in view; the same value for as long as nothing of it changed. */
+    inView: view.now,
+    /** Reads the rack at hand again, or the desk by itself. */
+    reload: () => session()?.load() ?? view.again(),
     /** Another window has saved something, maybe the desk itself. */
     async follow() {
       await hub.follow();
       await view.findDesk();
+      // It may have deleted the rack in view.
+      await view.stay(true);
     },
     commit,
     applyBundle(bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) {
       anew();
-      return hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches));
+      return hub.make(inRack(rack => rack.applyBundle(bundle, choices, target, matches)));
     },
     /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
     deleted(racks: readonly string[]) {
       keepDeletions({ undo: racks });
+      const { rack } = view.now();
+      if (rack !== null && racks.includes(rack)) void view.stay(true);
     },
+    /** Says what went wrong where no document does. */
+    fail: (error: string) => page.set({ error }),
     /** Whether the desk of the rack at hand has been looked for, so that having none means there is none. */
     deskSought: view.sought,
-    /** The desk of the rack at hand, or null while it has none. */
+    /** The desk in view or that of the rack at hand, or null while there is none. */
     desk: () => deskDocument()?.state() ?? null,
     others: beside,
     changeDesk,
     changeBoth,
     /**
      * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
-     * as they are when its turn comes.
+     * or the desk's alone where no rack is in view, as they are when its turn comes.
      */
-    async changeTags(edit: Change, title?: string): Promise<boolean> {
-      const rack = session()?.state().snapshot?.project,
+    async changeTags(edit: TagEdit, title?: string): Promise<boolean> {
+      const rack = session()?.state().snapshot?.project ?? null,
         desk = deskDocument()?.state().desk,
         about = title === undefined ? undefined : { title };
-      if (!rack || !desk) return commit(edit, undefined, about);
+      if (!desk) return commit(edit, undefined, about);
       const step = tagStep(rack, desk, edit),
         name = title ?? step.title;
       if (!step.ops.length) return commit(step.rack ?? (current => current), undefined, about);
@@ -273,14 +303,13 @@ export function createRacks(
       for (const rack of members) view.join(id, rack, members);
       const parts = changed.map(({ id, change, arrived }) => ({
         id,
-        make(held: Session | DeskDocument) {
-          const rack = held as Session;
+        make: inRack(rack => {
           // One that was not at hand yet has to be told which it is.
-          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id });
+          if (rack !== session()) rack.take(documentOf(id));
           return rack.commit(change, undefined, { title, arrived });
-        },
+        }),
       }));
-      if (ops.length) parts.push({ id: DESK + id, make: held => (held as DeskDocument).apply(ops, title) });
+      if (ops.length) parts.push({ id: DESK + id, make: onDesk(held => held.apply(ops, title)) });
       return !parts.length || gathered(hub.together(parts));
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
@@ -289,8 +318,7 @@ export function createRacks(
       if (deletions[way]) return [];
       return (await hub.upcoming(way)).flatMap(id => {
         if (id.startsWith(DESK)) return [];
-        const held = hub.document(id) as Session | null,
-          state = held?.state(),
+        const state = sessionOf(hub.document(id))?.state(),
           then = state?.[way === 'undo' ? 'past' : 'future'].at(-1);
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });

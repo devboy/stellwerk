@@ -180,3 +180,27 @@ test('“Use the speakers” is taken back and made again, and what was done bef
   assert.equal(await racks.undo(), true, racks.state().error);
   assert.deepEqual(seen(racks), { ...back, cables: ['c1 #e7bb68'] });
 });
+
+test('a desk of devices is kept by the core, and a rack put on it comes into view', async t => {
+  const { backend } = await core(t),
+    racks = await browser(backend)();
+  assert.equal(await racks.takeDesk('mine'), true);
+  const view = () => [racks.inView().rack, racks.desk()!.desk.things.map(thing => thing.id)];
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  assert.equal(await racks.changeDesk([{ put: { thing: gear } }], 'Added'), true, racks.state().error);
+  assert.deepEqual(view(), [null, ['octa']]);
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual(view(), [null, []]);
+  assert.equal(await racks.redo(), true, racks.state().error);
+  assert.deepEqual(view(), [null, ['octa']]);
+
+  const rack = deskOfOne('rack').things[0]!;
+  assert.equal(await racks.changeDesk([{ put: { thing: rack } }], 'Put the rack on'), true, racks.state().error);
+  assert.deepEqual(view(), ['rack', ['octa', 'rack']]);
+  assert.deepEqual(
+    rackOf(racks).instances.map(({ id }) => id),
+    ['maths', 'mon'],
+  );
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual(view(), [null, ['octa']]);
+});

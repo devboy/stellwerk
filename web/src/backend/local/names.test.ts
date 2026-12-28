@@ -11,6 +11,7 @@ test('the browser keeps its data and windows under the names users already have'
       SITE_CHANNEL: 'stellwerk',
       SITE_LOCK: 'stellwerk',
       OPEN_RACK_KEY: 'stellwerk.openRack',
+      OPEN_DESK_KEY: 'stellwerk.openDesk',
     },
   );
 });
