@@ -1,4 +1,5 @@
-import type { Endpoint, Port, Project } from '../../generated/contracts.ts';
+import type { Endpoint, Port } from '../../generated/contracts.ts';
+import type { Patched } from '../../model/patched.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isMidi } from '../../model/cableWords.ts';
 import { KINDS, type SignalKind } from './signalKinds.ts';
@@ -60,7 +61,7 @@ const TELLING: Record<SignalKind, number> = {
 };
 const moreTelling = (a: SignalKind, b: SignalKind) => (TELLING[b] > TELLING[a] ? b : a);
 
-export function readSignals(project: Project): SignalGraph {
+export function readSignals(project: Patched): SignalGraph {
   const { instances, definitionOf } = indexProject(project);
   const portAt = ({ instanceId, portId }: Endpoint) => definitionOf(instanceId)?.ports.find(({ id }) => id === portId);
   const streams = project.patch.connections.flatMap((cable): Stream[] => {

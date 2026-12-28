@@ -7,6 +7,7 @@ import { followStream } from './followStream.ts';
 import { readSignals } from './signalGraph.ts';
 import { routeStream } from './streamRoute.ts';
 import { deskPatch, type WiredDesk } from '../../model/desk/wiring.ts';
+import { NOTHING_PATCHED } from '../../model/patched.ts';
 
 const port = (id: string, direction: Port['direction'], signal?: string, label = id): Port => ({
   id,
@@ -266,4 +267,40 @@ test('a signal is followed from a sequencer through one HDMI cable and the modul
   assert.equal(followStream(graph, null, 'onwards', null), 'link');
   assert.equal(followStream(graph, 'link', 'onwards', null), 'cv');
   assert.equal(followStream(graph, 'cv', 'back', null), 'link');
+});
+
+test('a desk without a rack is one patch of its devices and speakers, and its cable is followed', () => {
+  const device = (id: string, out: Port, into: Port) =>
+    ({
+      id,
+      name: id,
+      kind: 'gear',
+      gear: { manufacturer: 'm', model: id, body: { widthMm: 300 }, top: { ports: [] }, back: { ports: [out, into] } },
+    }) as unknown as WiredDesk['things'][number];
+  const desk: WiredDesk = {
+    atHand: null,
+    things: [
+      device('drums', port('audio', 'out', 'audio'), port('sync', 'in', 'clock')),
+      device('mixer', port('send', 'out', 'audio'), port('in', 'in', 'audio')),
+    ],
+    cables: [
+      {
+        id: 'x',
+        from: { thing: 'mixer', port: 'in' },
+        to: { thing: 'drums', port: 'audio' },
+        loose: { from: false, to: false },
+      },
+    ],
+  };
+  const wired = deskPatch(NOTHING_PATCHED, desk);
+  assert.deepEqual(
+    wired.instances.map(({ id }) => id),
+    ['drums', 'mixer', 'speakers'],
+  );
+  const { streams, moduleIds } = readSignals(wired);
+  assert.deepEqual(
+    streams.map(({ cableId, source, destination, kind }) => [cableId, source.instanceId, destination.instanceId, kind]),
+    [['x', 'drums', 'mixer', 'audio']],
+  );
+  assert.deepEqual(moduleIds, ['drums', 'mixer']);
 });

@@ -1,4 +1,4 @@
-import type { Project } from '../../generated/contracts.ts';
+import type { Patched } from '../../model/patched.ts';
 import { readSignals, type SignalGraph } from './signalGraph.ts';
 import { KINDS, type SignalKind } from './signalKinds.ts';
 
@@ -13,7 +13,7 @@ export const cablesOfKind = ({ streams }: SignalGraph, group: SignalKind): Reado
   new Set(streams.filter(({ kind }) => KINDS[kind].group === group).map(({ cableId }) => cableId));
 
 /** Names the kind of any cable of a patch. */
-export function cableKindNames(project: Project): (cableId: string) => string | undefined {
+export function cableKindNames(project: Patched): (cableId: string) => string | undefined {
   const names = new Map(readSignals(project).streams.map(({ cableId, kind }) => [cableId, KINDS[kind].name]));
   return cableId => names.get(cableId);
 }

@@ -1,5 +1,5 @@
 /* A phone has one bar, one list under its name, and nothing else over the picture. Everything is a finger wide. */
-.phone-bar, .phone-list { --finger: 44px; }
+.phone-bar, .phone-list, .studio[data-look-only] .zoom-control { --finger: 44px; }
 .phone-bar {
   position: absolute; z-index: var(--over-sheet); display: flex; align-items: center; gap: var(--gap-1);
   top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
@@ -10,9 +10,11 @@
 .phone-bar .rack-name { max-width: none; min-width: 0; }
 .phone-bar .k-choice { flex: none; flex-wrap: nowrap; }
 .phone-bar .k-choice span { justify-content: center; min-width: var(--finger); min-height: var(--finger); padding: 0 8px; }
-.phone-bar .k-icon-button, .phone-list .k-icon-button { width: var(--finger); height: var(--finger); }
+.phone-bar .k-icon-button, .phone-list .k-icon-button, .studio[data-look-only] .zoom-control .k-icon-button { width: var(--finger); height: var(--finger); }
 /* A finger leaves no pointer behind to take a name away again. */
-.phone-bar .k-tip__text, .phone-list .k-tip__text { display: none; }
+.phone-bar .k-tip__text, .phone-list .k-tip__text, .studio[data-look-only] .zoom-control .k-tip__text { display: none; }
+/* There is no line of hints below, and the corner is free. */
+.studio[data-look-only] .zoom-control { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); }
 
 .phone-scrim { position: absolute; z-index: var(--over-notice); inset: 0; background: rgb(6 6 7 / .4); }
 .phone-list {

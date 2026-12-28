@@ -1,4 +1,5 @@
 import type { TogetherStep } from '../client/desk/racks';
+import type { Placed } from '../model/patched';
 /**
  * The public side of the workbench. Everything that is added to the studio - planning, sharing, or a new command - needs
  * only this file. A feature is a hook that gets the workbench and returns its actions and what it shows above the rack:
@@ -175,7 +176,7 @@ export type Notice = {
 };
 
 export type Wiring = {
-  project: Project;
+  project: Placed;
   /** The rack a module stands in, where that isn't the rack at hand. */
   rackOf(instanceId: string): string | undefined;
 };

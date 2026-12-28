@@ -123,7 +123,7 @@ test('names settings, and stays quiet about anything outside rack and patch', ()
   assert.equal(describeChange(base, instances({ values: { pitch: 4 } })), 'Set Ballista Blast PITCH to 4');
   assert.equal(describeChange(base, instances({ locked: true })), 'Locked Ballista Blast');
   assert.equal(describeChange(base, noteModule(base, 'a', 'loud')), 'Changed the note on Ballista Blast');
-  assert.equal(describeChange(base, { ...base, name: 'Other' }), null);
+  assert.equal(describeChange(base, { ...base, name: 'Other' } as typeof base), null);
   assert.equal(describeChange(base, base), null);
 });
 

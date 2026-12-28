@@ -56,11 +56,12 @@ export function scenario<Site extends Served>(
   });
 }
 
+/** The files bear the name of the scenario, without what GitHub refuses in the name of a file it keeps. */
 async function keepEvidence(name: string, profiles: readonly Profile[]) {
   await mkdir(ARTIFACTS, { recursive: true });
   await Promise.all(
     profiles.map(async ({ page, console, problems }, index) => {
-      const file = join(ARTIFACTS, `${name.replaceAll(' ', '-')}-${index + 1}`);
+      const file = join(ARTIFACTS, `${name.replaceAll(/[^\p{L}\p{N}]+/gu, '-')}-${index + 1}`);
       await writeFile(`${file}.log`, [...console, ...problems].join('\n'));
       // A page that hangs must not hide the failure that led here.
       await page.screenshot({ path: `${file}.png`, timeout: 30_000 }).catch(() => {});
