@@ -1,14 +1,16 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Button, followWindow } from '../design';
 import { endStartScreen } from '../startScreen';
 import { ErrorBoundary } from '../views/ErrorBoundary';
 import { useInterfaceSize } from './useDisplay';
 import { Room } from './Room';
+import { createStudioEdits, EditsProvider } from './studioEdits';
 import { useProject } from '../client/useProject';
 
 export function Studio() {
   const store = useProject(),
-    { project, error, load } = store;
+    { project, error, load } = store,
+    [edits] = useState(() => createStudioEdits(store.racks));
   const [size] = useInterfaceSize();
   useLayoutEffect(() => followWindow(size), [size]);
   useLayoutEffect(() => {
@@ -17,7 +19,9 @@ export function Studio() {
   if (project)
     return (
       <ErrorBoundary wholeApp>
-        <Room store={store} />
+        <EditsProvider value={edits}>
+          <Room store={store} />
+        </EditsProvider>
       </ErrorBoundary>
     );
   // Until the project is there the start screen is all there is to see.

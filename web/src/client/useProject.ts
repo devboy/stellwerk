@@ -89,6 +89,7 @@ export function useProject() {
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 
   return {
+    racks,
     project: snapshot?.project,
     warnings: snapshot?.warnings ?? [],
     document: state.document,

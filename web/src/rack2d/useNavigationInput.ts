@@ -16,6 +16,8 @@ export function useNavigationInput(
   canvas: RefObject<HTMLElement | null>,
   camera: RackCamera,
   spaceHeld: RefObject<boolean>,
+  /** Whether two fingers have the picture: their pinch is read from the fingers themselves then. */
+  pinching: () => boolean,
 ) {
   useEffect(() => {
     const element = root.current!;
@@ -39,7 +41,8 @@ export function useNavigationInput(
     const onGesture = (event: Event) => {
       event.preventDefault();
       const gesture = event as GestureEvent;
-      if (event.type === 'gesturechange') camera.store.zoomAt(at(gesture), gesture.scale / pinched);
+      // Safari on a phone says both; counted twice, a pinch would run away.
+      if (event.type === 'gesturechange' && !pinching()) camera.store.zoomAt(at(gesture), gesture.scale / pinched);
       pinched = event.type === 'gestureend' ? 1 : gesture.scale;
     };
     // Not passive: the page must neither zoom, scroll nor go back under the rack.

@@ -98,7 +98,7 @@ smoke:
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
-	node --experimental-strip-types --test --test-concurrency 1 web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts
+	node --experimental-strip-types --test --test-concurrency=1 web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 # ONLY runs the scenarios whose name holds it.

@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from 'react';
 import type { CableInHand } from '../model/cableInHand';
+import { createPinch } from '../views/pinch';
 import { capturing, listenBeyondView, sampleOf } from '../views/pressDom';
 import { createPressMachine, type PressHandlers } from '../views/pressMachine';
 import { meaningOfPress, performClick, type HandFull, type PointerAt } from '../views/rackGesture';
@@ -69,18 +70,29 @@ export function useRackPress(options: Options) {
       },
     }),
   );
+  const [pinch] = useState(() =>
+    createPinch({
+      began: firstPointerId => press.cancel(firstPointerId),
+      moved({ spread, dx, dy, x, y }) {
+        const { store, canvas } = latest.current,
+          { left, top } = canvas.current!.getBoundingClientRect();
+        store.panBy(dx, dy);
+        store.zoomAt({ x: x - left, y: y - top }, spread);
+      },
+    }),
+  );
   useEffect(() => listenBeyondView(press), [press]);
   useEffect(() => press.cableChanged(options.cable?.kind ?? null), [options.cable?.kind]);
 
   const events = {
     onPointerDown(event: PointerEvent) {
-      press.down(sampleOf(event));
+      if (!pinch.take(event)) press.down(sampleOf(event));
     },
     onPointerUp(event: PointerEvent) {
-      press.up(sampleOf(event));
+      if (!pinch.take(event)) press.up(sampleOf(event));
     },
     onPointerCancel(event: PointerEvent) {
-      press.cancel(event.pointerId);
+      if (!pinch.take(event)) press.cancel(event.pointerId);
     },
     onLostPointerCapture(event: PointerEvent) {
       press.lostCapture(event.pointerId, event.buttons);
@@ -108,10 +120,11 @@ export function useRackPress(options: Options) {
   };
   /** Returns false for a move of a second pointer, which is not to point either. */
   const move = (event: PointerEvent): boolean => {
+    if (pinch.take(event)) return false;
     const at = sampleOf(event);
     if (!press.move(at)) return false;
     press.follow(at);
     return true;
   };
-  return { events, move, moving, followPress: press.grip };
+  return { events, move, moving, followPress: press.grip, pinching: pinch.active };
 }

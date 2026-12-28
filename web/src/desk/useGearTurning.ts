@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { gearControls } from '../hardware/gearFace.ts';
-import type { DeskOp, Gear } from '../generated/contracts.ts';
+import type { Gear } from '../generated/contracts.ts';
 import { clickedOn, movedBy, notchesFor, type Position } from '../model/knobPosition.ts';
 import type { Turn } from '../views/rackGesture.ts';
-import { controlDisplayLabel } from '../model/libraryDraft.ts';
+import type { Workbench } from '../workbench/api.ts';
 
 /** A control of a device as it is kept: of which thing, and where it stands. */
 export type GearControl = { thing: string; control: string };
@@ -17,15 +17,12 @@ type Draft = GearControl & { value: Position | undefined };
  * Turning knobs, pulling faders and clicking switches of gear, as on a module: the picture follows at once, and the desk
  * changes once, when the turn is over.
  */
-export function useGearTurning(
-  device: (thing: string) => DeviceThing | null,
-  change: (ops: DeskOp[], title: string) => Promise<boolean>,
-) {
+export function useGearTurning(device: (thing: string) => DeviceThing | null, carryOut: Workbench['carryOut']) {
   const [draft, setDraft] = useState<Draft | null>(null);
   const now = useRef<Draft | null>(null),
     rest = useRef<number>(undefined),
-    latest = useRef({ device, change });
-  latest.current = { device, change };
+    latest = useRef({ device, carryOut });
+  latest.current = { device, carryOut };
   const hold = (next: Draft | null) => {
     now.current = next;
     setDraft(next);
@@ -46,11 +43,11 @@ export function useGearTurning(
     if (!turn || !held) return;
     const { thing, control, value } = turn;
     if (held.values[control] === value) return hold(null);
-    const named = gearControls(held.gear).find(({ id }) => id === control)!;
     void latest.current
-      .change(
-        [{ set: { thing, ...(value === undefined ? { forget: [control] } : { values: { [control]: value } }) } }],
-        `Set ${held.gear.model} ${controlDisplayLabel([...gearControls(held.gear)], named)}`,
+      .carryOut(
+        value === undefined
+          ? { name: 'forget_knob', params: { thing, control } }
+          : { name: 'set_knob', params: { thing, control, value } },
       )
       .then(() => {
         if (now.current === turn) hold(null);
