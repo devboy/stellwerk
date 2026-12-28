@@ -74,4 +74,7 @@ scenario('pointer: a named desk', startServer, async (server, newProfile) => {
   const list = page.getByTestId('planning-racks');
   await list.getByRole('button', { name: /^Rehearsal room Nothing on it yet/ }).waitFor();
   await list.getByRole('button', { name: /^Live set Open now · 1 rack, 2 devices/ }).waitFor();
+  // The keys of the list are about the open rack, not the desk it stands on: one of them deletes.
+  await page.keyboard.press('r');
+  assert.equal(await list.getByRole('textbox', { name: 'Name' }).inputValue(), 'Night Shift');
 });
