@@ -189,6 +189,7 @@ export type ControlLook = {
   bezel?: string;
   collar?: string;
   nutColor?: string;
+  turnDeg?: number;
   skirt?: SkirtLook;
   diameterMm?: number;
   grip?: string;
