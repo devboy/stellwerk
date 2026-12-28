@@ -40,7 +40,9 @@ Enter with nothing selected selects the first module, the arrows go on from ther
 
 ## Phones
 
-A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two: no bars, no selecting, and one card that says to open it on a computer. For a rack from a link, the same card names it, offers nothing but to look, and the rack stands clear of it.
+A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two, and one bar at the top: the mark, the name of what is shown and 2D or 3D. Nothing there selects or changes anything, and there is no menu.
+
+The name opens a list at the foot of the window: the examples, on a desk with more than one thing the whole desk and each rack and device to go to, and that one's own is built on a laptop. A desk that comes into view this way is seen whole. A rack from a link has the same bar, marked "Link", and the list says what it is.
 
 ## The bar at the top left
 
@@ -153,7 +155,8 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A selected module offers "On the desk" (D) and "Remove" (Delete). Only one that is owned can lie on the desk. A locked module or rack refuses both and offers to unlock.
 - What is of the studio is always wholly on the desk: where the desk shrinks or moves from under one, it goes to the nearest free place; the desk never grows for it. Where the app chooses its place, that is never before a rack or a device, seen from the seat; put there by hand, it stays.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
-- A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is not chosen or moved, it hangs at its rack; plant, lamp, cactus and headphones have no action, and a click chooses them.
+- A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So a click on a cable in the holder takes it, and only a click on its steel chooses it; plant, lamp, cactus and headphones have no action, and a click chooses them.
+- The cable holder hangs at the left of the first rack. Chosen, it offers "Other side" and "Stand on the desk"; as a stand it is moved like the rest of the studio (G) and offers "Hang on the rack". A case too low to hang it on has the stand only. It holds no cables that count: it is there to take a new one from.
 
 ## Modules in the hand
 

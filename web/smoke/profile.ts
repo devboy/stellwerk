@@ -1,5 +1,5 @@
 // A clean browser profile with one page, which notes everything that should not happen on it.
-import type { Browser, Page } from 'playwright-core';
+import type { Browser, BrowserContextOptions, Page } from 'playwright-core';
 
 export type Profile = Awaited<ReturnType<typeof openProfile>>;
 
@@ -15,10 +15,17 @@ const PATIENCE_MS = 120_000;
 /** Without a request for this long, the page is done loading. */
 const QUIET_MS = 1000;
 
-export async function openProfile(browser: Browser, origin: string, preferences: Record<string, unknown> = {}) {
+export async function openProfile(
+  browser: Browser,
+  origin: string,
+  preferences: Record<string, unknown> = {},
+  /** Another screen than a small desktop window, such as a phone's. */
+  device: BrowserContextOptions = {},
+) {
   const context = await browser.newContext({
     viewport: { width: 900, height: 640 },
     permissions: ['clipboard-read', 'clipboard-write'],
+    ...device,
   });
   context.setDefaultTimeout(PATIENCE_MS);
   await context.addInitScript(

@@ -12,10 +12,11 @@ import (
 
 // Format counts the changes that an older reader would get wrong. A newer one is not read. A desk says the oldest one
 // that can say all of it: the second only once it says where something of the studio stands, the third only once its
-// cables have tags.
+// cables have tags, the fourth once it says where the holder of the cables is.
 const (
-	Format       = 3
-	formatStudio = 2
+	Format       = 4
+	formatTags   = 3
+	FormatStudio = 2
 	FormatPlain  = 1
 )
 
@@ -52,6 +53,14 @@ type Desk struct {
 	// Studio says by kind where each thing of the studio on the desk stands, or that it is off. Without a word about
 	// one it stands at its starting place, which the client writes down with the first change that could move it.
 	Studio []StudioThing `json:"studio,omitempty"`
+	// Holder is where the holder of the cables is, if not where it always is: at the left side of the first rack.
+	Holder *Holder `json:"holder,omitempty"`
+}
+
+// Holder hangs at the right side of the first rack, or stands on the desk at Stand, where it was put.
+type Holder struct {
+	Right bool   `json:"right,omitempty"`
+	Stand *Place `json:"stand,omitempty"`
 }
 
 // UnmarshalJSON passes over what format 2 once also said, where the holder of the cables was moved to: it is gone with
@@ -146,11 +155,13 @@ func Empty(id string) Desk {
 
 // format is the oldest one that can say all of the desk.
 func (d Desk) format() int {
-	if len(d.Tags) > 0 {
+	switch {
+	case d.Holder != nil:
 		return Format
-	}
-	if len(d.Studio) > 0 {
-		return formatStudio
+	case len(d.Tags) > 0:
+		return formatTags
+	case len(d.Studio) > 0:
+		return FormatStudio
 	}
 	return FormatPlain
 }
@@ -159,7 +170,7 @@ func (d Desk) format() int {
 // are no reason to keep it.
 func (d Desk) Bare() bool {
 	alone := len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
-	return alone && len(d.Studio) == 0
+	return alone && len(d.Studio) == 0 && d.Holder == nil
 }
 
 // Revision names this state of the desk.

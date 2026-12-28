@@ -23,6 +23,7 @@ import type { Around } from '../model/desk/around.ts';
 import type { RackScene } from '../rack3d/rackScene.ts';
 import type { RowReport } from '../casing/places.ts';
 import type { Selection } from '../model/selection.ts';
+import type { ExampleItem } from '../files/exampleList.ts';
 import type { TagFilter } from './useTagFilter.ts';
 import type { Tagging } from './useTagging.ts';
 
@@ -103,7 +104,7 @@ export type Feature = {
     text: string;
     /** What it names, if that is not the rack at hand. */ project?: Project;
     locked?: boolean;
-    /** A sentence on what kind of rack this is, for the card of a phone, which has no bar to say it. */
+    /** A sentence on what kind of rack this is, for the list of a phone, which has no room to say it otherwise. */
     about?: string;
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
@@ -120,6 +121,12 @@ export type Feature = {
   opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
   /** Opens the file of an example under its title, or the copy of it that is here and unchanged. */
   opensExample?(file: File, title: string): Promise<unknown>;
+  /** What is shipped to look at, for who offers it outside the page of files. */
+  examples?: {
+    /** Empty until asked for. */ items: readonly ExampleItem[];
+    load(): void;
+    open(name: string): unknown;
+  };
   /** What it can put into a file. */
   saves?: readonly Saving[];
   /** What more there is to say about a cable that is pointed at. */
@@ -161,6 +168,8 @@ export type Notice = {
   stays?: boolean;
   /** It answers nothing the user did, so it waits for empty hands and for other help to be done. */
   uninvited?: boolean;
+  /** It tells of one's own racks and what became of them. A phone, where one only looks, is not told. */
+  ofOwnRacks?: boolean;
 };
 
 export type Wiring = {

@@ -12,7 +12,7 @@ import { handlersOf, handOf } from '../views/deskHandlers.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { ScreenBox } from '../overlays/placement.ts';
 import { aimAlong, type Aimed } from './aim.ts';
-import { createPinch } from './pinch.ts';
+import { createPinch } from '../views/pinch.ts';
 import type { PickCable } from './cablePicker.ts';
 import type { CameraRig } from './cameraRig.ts';
 import type { Picker } from './picker.ts';
