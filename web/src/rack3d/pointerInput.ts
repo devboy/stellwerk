@@ -7,6 +7,7 @@ import { coveredBy } from '../views/covering.ts';
 import { wheelTravel } from '../views/wheelTravel.ts';
 import { capturing, listenBeyondView, sampleOf } from '../views/pressDom.ts';
 import { createPressMachine } from '../views/pressMachine.ts';
+import { pointerHeld } from '../views/openMenu.ts';
 import type { SceneProps } from '../views/scene.ts';
 import { handlersOf, handOf } from '../views/deskHandlers.ts';
 import type { Point } from '../model/moduleInHand.ts';
@@ -135,7 +136,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       device = world.desk.hover(ray),
       over = device?.site && { instanceId: device.instanceId!, portId: device.site.id };
     // As long as letting go would only put the plug back, no jack is named.
-    const counts = press.meansSomething(at);
+    const counts = press.meansSomething(at) && !pointerHeld(world.props());
     if (full === 'cable') world.onHand(ray, counts ? (snap ?? over ?? jackOf(target)) : null, zoomed);
     zoomed = false;
     canvas.style.cursor =
@@ -143,9 +144,11 @@ export function createPointerInput(world: PointerWorld): PointerInput {
         ? 'grabbing'
         : spaceHeld
           ? 'grab'
-          : target.on === 'plug' && !onPlug
-            ? 'pointer'
-            : cursorOver(target, full);
+          : pointerHeld(world.props())
+            ? 'default'
+            : target.on === 'plug' && !onPlug
+              ? 'pointer'
+              : cursorOver(target, full);
     world.props().onPoint(pointed);
     world.onHover(counts ? (device ?? hover) : null);
   };

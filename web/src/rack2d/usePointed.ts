@@ -7,7 +7,7 @@ type Options = {
   canvas: RefObject<HTMLElement | null>;
   store: CameraStore;
   pick(event: { clientX: number; clientY: number }): Picked;
-  /** Something is being dragged, so nothing is pointed at. */ busy: boolean;
+  /** Something is being dragged, or a menu has the pointer, so nothing is pointed at. */ busy: boolean;
 };
 
 /** Follows what the pointer or the keyboard focus is on, and marks its element with `data-pointed`. */

@@ -3,6 +3,7 @@ import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
 import { focusOf, FocusSheet } from '../views/focus/FocusSheet';
+import type { OpenMenu } from '../views/openMenu';
 import { unheard, type SceneSlots } from '../views/scene';
 import { useDefinitionEditor } from '../catalog/useDefinitionEditor';
 import type { useProject } from '../client/useProject';
@@ -94,22 +95,31 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     focused = focusOf(workbench),
     menuCableId = scene?.menuCableId ?? null;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
+  const menuCables = scene && menuCableId ? [...scene.selectedCableIds] : [];
+  const rackMenu: OpenMenu | null =
+    menuCables.length && workbench.rack
+      ? {
+          of: menuCables.join(),
+          beside: 'cable',
+          holdsPointer: true,
+          content: (
+            <CableMenu
+              key={menuCables.join()}
+              workbench={workbench}
+              rack={workbench.rack}
+              cableIds={menuCables}
+              field={view.menuField}
+            />
+          ),
+        }
+      : null;
   const slots: SceneSlots = {
-    cableMenu: scene && menuCableId && workbench.rack && (
-      <CableMenu
-        key={[...scene.selectedCableIds].join()}
-        workbench={workbench}
-        rack={workbench.rack}
-        cableIds={[...scene.selectedCableIds]}
-        field={view.menuField}
-      />
-    ),
+    menu: rackMenu ?? view.desk.menu(workbench),
     focusSheet:
       focused && hand.kind !== 'modules'
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
         : null,
     plus: lookOnly || alone ? null : view.desk.plus,
-    deskMenu: view.desk.menu(workbench),
   };
   const parts = scene && {
     ...scene,

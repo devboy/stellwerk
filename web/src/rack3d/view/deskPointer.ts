@@ -38,6 +38,8 @@ export type DeskPointerParts = {
   surroundings: Surroundings;
   desk(): DeskScene | null;
   cableInHand(): boolean;
+  /** An open menu has the pointer: only a press means something here. */
+  pointerHeld(): boolean;
   /** Moves the cable in hand to where the ray points, onto a jack if given. */
   aimHand(ray: THREE.Ray, jack: Endpoint | null): void;
   /** The pointer left the rack for the desk, where it is on this jack or on none. */
@@ -94,6 +96,7 @@ export function createDeskPointer({
   surroundings,
   desk,
   cableInHand,
+  pointerHeld,
   aimHand,
   leftRack,
   cameraTaken,
@@ -346,6 +349,10 @@ export function createDeskPointer({
             return true;
           }
           if (event.buttons) return false;
+          if (pointerHeld()) {
+            point(null);
+            return false;
+          }
           const ray = rayAt(at),
             found = hit(ray);
           point(found?.target ?? null);

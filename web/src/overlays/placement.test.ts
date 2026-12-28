@@ -57,7 +57,14 @@ test('after plugging in, the name of the far plug stands clear of both grips and
   const floating: Floating[] = [
     { key: 'from', as: 'plug-grip', box: box(330, 370, 356, 396), size: { width: 48, height: 32 } },
     { key: 'to', as: 'plug-grip', box: box(700, 300, 726, 326), size: { width: 48, height: 32 } },
-    { key: 'menu', as: 'menu', box: box(515, 325, 535, 345), size: { width: 340, height: 190 } },
+    {
+      key: 'menu',
+      as: 'menu',
+      of: 'c1',
+      beside: 'cable',
+      box: box(515, 325, 535, 345),
+      size: { width: 340, height: 190 },
+    },
     { key: 'pointed', as: 'label', box: box(699, 299, 727, 327), size: { width: 380, height: 26 } },
   ];
   clear(floating, createArrangement()(floating, view));
@@ -90,4 +97,53 @@ test('what has no place is hidden and takes no room', () => {
   const places = createArrangement()(floating, view);
   assert.equal(places.get('gone'), null);
   assert.deepEqual(places.get('title'), { left: 300, top: 166 });
+});
+
+const menu = (of: string, at: ScreenBox | null, height = 190): Floating => ({
+  key: 'menu',
+  as: 'menu',
+  of,
+  beside: 'cable',
+  box: at,
+  size: { width: 340, height },
+});
+
+test('an open menu stands where it opened, whatever moves, grows or comes to lie there', () => {
+  const arrange = createArrangement(),
+    opened = arrange([menu('c1', box(500, 300, 520, 320))], view).get('menu')!;
+  const grip: Floating = {
+    key: 'from',
+    as: 'plug-grip',
+    box: box(opened.left, opened.top, opened.left + 20, opened.top + 20),
+    size: { width: 48, height: 32 },
+  };
+  for (const later of [
+    [menu('c1', box(80, 600, 100, 620))],
+    [menu('c1', null)],
+    [menu('c1', box(500, 300, 520, 320), 240)],
+    [grip, menu('c1', box(500, 300, 520, 320))],
+  ]) {
+    const places = arrange(later, view, [box(opened.left, opened.top, opened.left + 50, opened.top + 50)]);
+    assert.deepEqual(places.get('menu'), opened);
+  }
+  // Another cable, or the same one chosen again, opens it anew.
+  assert.notDeepEqual(arrange([menu('c2', box(80, 600, 100, 620))], view).get('menu'), opened);
+  arrange([], view);
+  assert.deepEqual(arrange([menu('c1', box(500, 300, 520, 320))], view).get('menu'), opened);
+});
+
+test('a menu that outgrows the picture goes up once and does not come down again', () => {
+  const arrange = createArrangement(),
+    at = box(500, 560, 520, 580),
+    top = (height: number) => arrange([menu('c1', at, height)], view).get('menu')!.top;
+  const opened = top(190),
+    grown = top(460);
+  assert.ok(grown < opened);
+  assert.equal(top(190), grown);
+});
+
+test('a menu whose cable is out of sight waits to open', () => {
+  const arrange = createArrangement();
+  assert.equal(arrange([menu('c1', null)], view).get('menu'), null);
+  assert.ok(arrange([menu('c1', box(500, 300, 520, 320))], view).get('menu'));
 });

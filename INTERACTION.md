@@ -36,7 +36,7 @@ On the first visit of the public page a card stands low over the picture once th
 
 ## Names, grips and the cable menu
 
-Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.
+Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A menu beside a cable or a thing on the desk opens where it covers least and stands there until it is closed, whatever moves under it; only when it grows past the edge of the picture does it make way for that. While the menu of a cable is open, the picture names, lifts and lights nothing under the pointer, and a press means what it always does. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.
 
 ## Keyboard and screen readers
 
