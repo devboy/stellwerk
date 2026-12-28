@@ -35,6 +35,7 @@ export const AREAS = [
 
   ['documentation and licence', /\.md$|^docs\/|^LICENSE$/, []],
   ['issue templates', /^\.github\/ISSUE_TEMPLATE\//, []],
+  ['tests of the picture tools', /^web\/tools\/pictures\/.*\.test\.ts$/, [...CODE, 'test:web/tools', 'test:web/walk']],
   ['how pictures are taken', /^\.github\/workflows\/pictures\.yml$/, EVERYTHING],
   ['CI, the choice of its jobs and releasing', /^(\.github|tools\/ci|tools\/release)\//, UNDRAWN],
   ['tests of the faces tool', /^tools\/faceplates\/.*\.test\.mjs$/, ['format', 'test:tools/faceplates']],

@@ -8,8 +8,9 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request takes over. Runs of main have a group each and are never cut off.
 concurrency:
-  group: pictures-${{ github.ref }}
+  group: pictures-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 # Mesa draws in software here. It takes minutes, but two of these machines draw alike to well below what counts.
@@ -55,16 +56,21 @@ jobs:
           fi
           echo "sides=[$sides]" >> "$GITHUB_OUTPUT"
 
+  # Pictures take many machines for many minutes. Over all runs together, building and taking them has four at a time,
+  # so that checks and joins find free ones; the others wait in line. `drawn` waits for nobody.
   page:
     needs: drawn
     if: needs.drawn.outputs.sides != '[]'
+    concurrency:
+      group: pictures-machine-${{ strategy.job-index }}
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       matrix:
         side: ${{ fromJSON(needs.drawn.outputs.sides) }}
     outputs:
-      scenes: ${{ steps.scenes.outputs.scenes }}
+      shots: ${{ steps.shots.outputs.shots }}
     env:
       VITE_TEST_HOOKS: 1
     steps:
@@ -73,8 +79,15 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - uses: ./.github/actions/toolchain
-      - id: scenes
-        run: echo "scenes=$(node --experimental-strip-types web/tools/pictures/quick.ts)" >> "$GITHUB_OUTPUT"
+      # Every picture of every side, each given one of the four machines.
+      - id: shots
+        env:
+          SIDES: ${{ needs.drawn.outputs.sides }}
+        run: |
+          scenes=$(node --experimental-strip-types web/tools/pictures/quick.ts)
+          shots=$(jq -cn --argjson sides "$SIDES" --argjson scenes "$scenes" \
+            '[$sides[] as $side | $scenes[] as $scene | {$side, $scene}] | to_entries | map(.value + {machine: (.key % 4)})')
+          echo "shots=$shots" >> "$GITHUB_OUTPUT"
       - if: matrix.side == 'before' && github.event_name == 'pull_request'
         run: |
           git checkout -q 'HEAD^1'
@@ -92,13 +105,15 @@ jobs:
   take:
     needs: [drawn, page]
     name: ${{ matrix.scene }} (${{ matrix.side }})
+    concurrency:
+      group: pictures-machine-${{ matrix.machine }}
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        side: ${{ fromJSON(needs.drawn.outputs.sides) }}
-        scene: ${{ fromJSON(needs.page.outputs.scenes) }}
+        include: ${{ fromJSON(needs.page.outputs.shots) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
