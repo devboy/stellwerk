@@ -1,0 +1,363 @@
+{
+  "id": "shakmat/bishop-s-miscellany-mk2",
+  "manufacturer": "Shakmat",
+  "model": "Bishop's Miscellany mk2",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "A two-channel recorder and player of stepped CV and gates: it records sequences from outside, processes them with slide, ratchet, gate length, vibrato and noise, and generates or regenerates them, with storage and playlists on an SD card.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/bm2/BM2-User_Manual_1.1.0.pdf",
+    "label": "Maker manual, specifications: 70 mA @ +12V, 5 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 5.13,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv1In",
+      "label": "CV 1 IN",
+      "xMm": 15.21,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate1In",
+      "label": "GATE 1 IN",
+      "xMm": 25.3,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv2In",
+      "label": "CV 2 IN",
+      "xMm": 35.47,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate2In",
+      "label": "GATE 2 IN",
+      "xMm": 45.55,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "acvA",
+      "label": "ACV A",
+      "xMm": 55.73,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "acvB",
+      "label": "ACV B",
+      "xMm": 65.72,
+      "yMm": 15.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.13,
+      "yMm": 27.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv1Out",
+      "label": "CV 1 OUT",
+      "xMm": 15.21,
+      "yMm": 27.74,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate1Out",
+      "label": "GATE 1 OUT",
+      "xMm": 25.3,
+      "yMm": 27.74,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv2Out",
+      "label": "CV 2 OUT",
+      "xMm": 35.47,
+      "yMm": 27.74,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gate2Out",
+      "label": "GATE 2 OUT",
+      "xMm": 45.55,
+      "yMm": 27.74,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "acvC",
+      "label": "ACV C",
+      "xMm": 55.73,
+      "yMm": 27.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "acvD",
+      "label": "ACV D",
+      "xMm": 65.72,
+      "yMm": 27.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "regenX",
+      "label": "(RE)GEN X",
+      "kind": "knob",
+      "xMm": 12.42,
+      "yMm": 47.46,
+      "diameterMm": 13.8,
+      "default": 2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "grip": "fluted",
+      "flutes": 14,
+      "mark": "bar",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "regenY",
+      "label": "(RE)GEN Y",
+      "kind": "knob",
+      "xMm": 12.42,
+      "yMm": 71.64,
+      "diameterMm": 13.8,
+      "default": 2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "grip": "fluted",
+      "flutes": 14,
+      "mark": "bar",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "process",
+      "label": "PROCESS",
+      "kind": "knob",
+      "xMm": 58.88,
+      "yMm": 71.64,
+      "diameterMm": 13.8,
+      "default": 2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "grip": "fluted",
+      "flutes": 14,
+      "mark": "bar",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "ENCODER",
+      "kind": "knob",
+      "xMm": 58.52,
+      "yMm": 47.46,
+      "diameterMm": 13.8,
+      "default": 5,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "grip": "fluted",
+      "flutes": 14,
+      "mark": "none",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "regen",
+      "label": "(RE)GEN button",
+      "kind": "button",
+      "xMm": 12.42,
+      "yMm": 95.19,
+      "diameterMm": 15.4,
+      "color": "#18181a"
+    },
+    {
+      "id": "processButton",
+      "label": "PROCESS button",
+      "kind": "button",
+      "xMm": 58.88,
+      "yMm": 95.19,
+      "diameterMm": 15.4,
+      "color": "#18181a"
+    },
+    {
+      "id": "nav",
+      "label": "NAV",
+      "kind": "button",
+      "xMm": 35.65,
+      "yMm": 78.67,
+      "diameterMm": 9.4,
+      "color": "#18181a"
+    },
+    {
+      "id": "erase",
+      "label": "ERASE",
+      "kind": "button",
+      "xMm": 27.46,
+      "yMm": 91.72,
+      "diameterMm": 9.4,
+      "color": "#18181a"
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "kind": "button",
+      "xMm": 43.84,
+      "yMm": 91.72,
+      "diameterMm": 9.4,
+      "color": "#18181a"
+    },
+    {
+      "id": "recInt",
+      "label": "REC INT",
+      "kind": "button",
+      "xMm": 12.51,
+      "yMm": 113.08,
+      "diameterMm": 9.6,
+      "color": "#18181a"
+    },
+    {
+      "id": "recExt",
+      "label": "REC EXT",
+      "kind": "button",
+      "xMm": 58.88,
+      "yMm": 113.08,
+      "diameterMm": 9.6,
+      "color": "#18181a"
+    },
+    {
+      "id": "channel1",
+      "label": "CHANNEL 1",
+      "kind": "button",
+      "xMm": 27.55,
+      "yMm": 110.06,
+      "diameterMm": 8.2,
+      "color": "#909193"
+    },
+    {
+      "id": "channel2",
+      "label": "CHANNEL 2",
+      "kind": "button",
+      "xMm": 43.93,
+      "yMm": 110.06,
+      "diameterMm": 8.2,
+      "color": "#909193"
+    }
+  ],
+  "screens": [
+    {
+      "x": 29.26,
+      "y": 45.81,
+      "width": 13.23,
+      "height": 24.37,
+      "color": "#2c2e31"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 25.48,
+      "y": 35.59,
+      "diameterMm": 3.2
+    },
+    {
+      "x": 45.64,
+      "y": 35.59,
+      "diameterMm": 3.2
+    },
+    {
+      "x": 3.69,
+      "y": 87.16,
+      "diameterMm": 3.2
+    },
+    {
+      "x": 67.34,
+      "y": 87.16,
+      "diameterMm": 3.2
+    },
+    {
+      "x": 3.69,
+      "y": 108.97,
+      "diameterMm": 3.2
+    },
+    {
+      "x": 67.43,
+      "y": 108.88,
+      "diameterMm": 3.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.01
+    },
+    {
+      "x": 63.65,
+      "y": 3.01
+    },
+    {
+      "x": 7.29,
+      "y": 126.13
+    },
+    {
+      "x": 63.83,
+      "y": 125.85
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/doc/bm2/BM2-User_Manual_1.1.0.pdf",
+      "label": "Maker manual v1.1.0: jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://shakmat.com/products/bishop-miscellany-mk2/",
+      "label": "Maker product page: current version and picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

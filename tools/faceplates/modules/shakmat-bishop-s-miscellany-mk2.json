@@ -1,0 +1,587 @@
+{
+  "variants": {
+    "shakmat/bishop-s-miscellany-mk2": {
+      "finish": "brushed",
+      "panel": "#dcdddf",
+      "ink": "#1b1b1d",
+      "grey": "#77787a",
+      "red": "#c9202b",
+      "wash": "#c6c7ca"
+    }
+  },
+  "screwStyle": "hole",
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        11.52,
+        25.1,
+        6.12,
+        6.57
+      ],
+      "free": true,
+      "fill": "$wash",
+      "radius": 1
+    },
+    {
+      "box": [
+        21.79,
+        22.91,
+        27.9,
+        8.76
+      ],
+      "free": true,
+      "fill": "$wash",
+      "radius": 1
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        5.13,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 6.2
+    },
+    {
+      "text": "CV 1",
+      "at": [
+        15.21,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 5.0
+    },
+    {
+      "text": "GATE 1",
+      "at": [
+        25.3,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 7.5
+    },
+    {
+      "text": "CV 2",
+      "at": [
+        35.47,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 5.0
+    },
+    {
+      "text": "GATE 2",
+      "at": [
+        45.55,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 7.5
+    },
+    {
+      "text": "ACV A",
+      "at": [
+        55.73,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 6.2
+    },
+    {
+      "text": "ACV B",
+      "at": [
+        65.72,
+        21.01
+      ],
+      "cap": 1.6,
+      "length": 6.2
+    },
+    {
+      "text": "RESET",
+      "at": [
+        4.86,
+        33.24
+      ],
+      "cap": 1.6,
+      "length": 6.8
+    },
+    {
+      "text": "ACV C",
+      "at": [
+        55.73,
+        33.06
+      ],
+      "cap": 1.6,
+      "length": 6.4
+    },
+    {
+      "text": "ACV D",
+      "at": [
+        65.81,
+        33.06
+      ],
+      "cap": 1.6,
+      "length": 6.4
+    },
+    {
+      "text": "SD CARD",
+      "at": [
+        35.56,
+        37.17
+      ],
+      "cap": 1.6,
+      "length": 9.6
+    },
+    {
+      "box": [
+        29.35,
+        39.97,
+        12.78,
+        1.56
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.7
+    },
+    {
+      "text": "BISHOP'S",
+      "at": [
+        29.08,
+        1.92
+      ],
+      "cap": 2.0,
+      "length": 15,
+      "align": "start",
+      "weight": 750
+    },
+    {
+      "text": "MK2",
+      "at": [
+        44.74,
+        2.51
+      ],
+      "cap": 1.0,
+      "length": 2.2,
+      "align": "start"
+    },
+    {
+      "text": "MISCELLANY",
+      "at": [
+        29.08,
+        4.57
+      ],
+      "cap": 2.0,
+      "length": 20.6,
+      "align": "start",
+      "weight": 750
+    },
+    {
+      "text": "DUAL CV/GATE ENGINE",
+      "at": [
+        23.41,
+        7.28
+      ],
+      "cap": 1.5,
+      "length": 20.8,
+      "align": "start",
+      "weight": 400
+    },
+    {
+      "dial": [
+        12.42,
+        47.46
+      ],
+      "r": 7.48,
+      "count": 60,
+      "length": 1.1,
+      "from": 0,
+      "to": 354
+    },
+    {
+      "dial": [
+        58.52,
+        47.46
+      ],
+      "r": 7.48,
+      "count": 60,
+      "length": 1.1,
+      "from": 0,
+      "to": 354
+    },
+    {
+      "dial": [
+        12.42,
+        71.64
+      ],
+      "r": 7.48,
+      "count": 60,
+      "length": 1.1,
+      "from": 0,
+      "to": 354
+    },
+    {
+      "dial": [
+        58.88,
+        71.64
+      ],
+      "r": 7.48,
+      "count": 60,
+      "length": 1.1,
+      "from": 0,
+      "to": 354
+    },
+    {
+      "box": [
+        5.76,
+        56.68,
+        13.33,
+        2.55
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.5
+    },
+    {
+      "text": "(RE)GEN X",
+      "at": [
+        12.42,
+        57.79
+      ],
+      "cap": 1.6,
+      "length": 12.4,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        5.76,
+        80.59,
+        13.33,
+        2.55
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.5
+    },
+    {
+      "text": "(RE)GEN Y",
+      "at": [
+        12.42,
+        81.7
+      ],
+      "cap": 1.6,
+      "length": 12.4,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        52.21,
+        80.4,
+        13.33,
+        2.56
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.5
+    },
+    {
+      "text": "PROCESS",
+      "at": [
+        58.88,
+        81.52
+      ],
+      "cap": 1.6,
+      "length": 11,
+      "color": "$panel"
+    },
+    {
+      "line": [
+        [
+          12.42,
+          59.5
+        ],
+        [
+          12.42,
+          63.61
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          12.42,
+          83.51
+        ],
+        [
+          12.42,
+          87.34
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          58.88,
+          83.23
+        ],
+        [
+          58.88,
+          87.34
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "NAV",
+      "at": [
+        35.65,
+        84.53
+      ],
+      "cap": 1.6,
+      "length": 5
+    },
+    {
+      "text": "ERASE",
+      "at": [
+        27.46,
+        97.58
+      ],
+      "cap": 1.6,
+      "length": 7.4
+    },
+    {
+      "text": "HOLD",
+      "at": [
+        43.93,
+        97.58
+      ],
+      "cap": 1.6,
+      "length": 6
+    },
+    {
+      "line": [
+        [
+          32.5,
+          91.9
+        ],
+        [
+          33.94,
+          91.9
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          37.45,
+          91.9
+        ],
+        [
+          38.89,
+          91.9
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "box": [
+        34.12,
+        90.44,
+        3.15,
+        3.01
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.6
+    },
+    {
+      "icon": "left",
+      "at": [
+        35.7,
+        91.9
+      ],
+      "size": 1.9,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        25.48,
+        99.11,
+        19.8,
+        2.28
+      ],
+      "free": true,
+      "color": "$grey",
+      "radius": 0.5
+    },
+    {
+      "icon": "right",
+      "at": [
+        27.64,
+        100.3
+      ],
+      "size": 1.6,
+      "color": "$grey"
+    },
+    {
+      "text": "PLAYLIST",
+      "at": [
+        35.74,
+        100.11
+      ],
+      "cap": 1.3,
+      "length": 9,
+      "color": "$grey"
+    },
+    {
+      "icon": "right",
+      "at": [
+        43.84,
+        100.3
+      ],
+      "size": 1.6,
+      "color": "$grey"
+    },
+    {
+      "ring": [
+        12.51,
+        113.08
+      ],
+      "r": 5.75,
+      "fill": "$red",
+      "free": true
+    },
+    {
+      "ring": [
+        58.88,
+        113.08
+      ],
+      "r": 5.75,
+      "fill": "$red",
+      "free": true
+    },
+    {
+      "box": [
+        7.29,
+        119.1,
+        10.44,
+        2.56
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.5
+    },
+    {
+      "box": [
+        7.29,
+        121.66,
+        10.44,
+        0.54
+      ],
+      "free": true,
+      "fill": "$red",
+      "radius": 0.1
+    },
+    {
+      "text": "REC INT",
+      "at": [
+        12.51,
+        120.13
+      ],
+      "cap": 1.6,
+      "length": 8.8,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        53.84,
+        118.92,
+        10.44,
+        2.55
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 0.5
+    },
+    {
+      "box": [
+        53.84,
+        121.47,
+        10.44,
+        0.55
+      ],
+      "free": true,
+      "fill": "$red",
+      "radius": 0.1
+    },
+    {
+      "text": "REC EXT",
+      "at": [
+        59.06,
+        119.94
+      ],
+      "cap": 1.6,
+      "length": 8.8,
+      "color": "$panel"
+    },
+    {
+      "text": "CHANNEL 1",
+      "at": [
+        27.55,
+        115.74
+      ],
+      "cap": 1.6,
+      "length": 12.4
+    },
+    {
+      "text": "CHANNEL 2",
+      "at": [
+        43.93,
+        115.74
+      ],
+      "cap": 1.6,
+      "length": 12.4
+    },
+    {
+      "ring": [
+        3.69,
+        108.97
+      ],
+      "r": 2.28,
+      "fill": "$red",
+      "free": true
+    },
+    {
+      "ring": [
+        67.43,
+        108.97
+      ],
+      "r": 2.28,
+      "fill": "$red",
+      "free": true
+    },
+    {
+      "text": "Shakmat",
+      "at": [
+        35.74,
+        122.87
+      ],
+      "cap": 3.6,
+      "length": 21,
+      "weight": 800
+    }
+  ]
+}

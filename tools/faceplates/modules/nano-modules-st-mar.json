@@ -1,0 +1,649 @@
+{
+  "variants": {
+    "nano-modules/st-mar": {
+      "panel": "#131315",
+      "ink": "#f2f2ee",
+      "gold": "#e8bc4c",
+      "white": "#dddee0",
+      "dark": "#141416",
+      "dim": "#77777c",
+      "red": "#c9352c",
+      "finish": "satin"
+    }
+  },
+  "title": {
+    "text": "ST·MAR",
+    "at": [
+      38.5,
+      3.4
+    ],
+    "cap": 2.5,
+    "length": 12.6,
+    "weight": 800,
+    "align": "end"
+  },
+  "sign": {
+    "text": "NANO",
+    "at": [
+      16.15,
+      125.3
+    ],
+    "cap": 2.3,
+    "length": 8.6,
+    "color": "$dark",
+    "over": true
+  },
+  "name": "ST·MAR",
+  "print": [
+    {
+      "box": [
+        0.2,
+        121.8,
+        39.9,
+        6.5
+      ],
+      "free": true,
+      "fill": "$white",
+      "color": "$white",
+      "radius": 0
+    },
+    {
+      "box": [
+        4.0,
+        1.05,
+        6.6,
+        4.3
+      ],
+      "radius": 2.15,
+      "color": "$gold",
+      "weight": 0.7,
+      "free": true
+    },
+    {
+      "box": [
+        29.9,
+        123.65,
+        6.6,
+        4.3
+      ],
+      "radius": 2.15,
+      "color": "$gold",
+      "weight": 0.7,
+      "free": true
+    },
+    {
+      "box": [
+        0.9,
+        104.5,
+        18.7,
+        8.6
+      ],
+      "radius": 4.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "line": [
+        [
+          2.9,
+          8.5
+        ],
+        [
+          37.9,
+          8.5
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0,
+      "dash": "dotted"
+    },
+    {
+      "box": [
+        1.1,
+        10.6,
+        18.4,
+        8.5
+      ],
+      "radius": 4.25,
+      "color": "$ink",
+      "weight": "hair",
+      "free": true
+    },
+    {
+      "icon": "right",
+      "at": [
+        10.25,
+        14.8
+      ],
+      "size": 1.5,
+      "color": "$gold"
+    },
+    {
+      "text": "L",
+      "at": [
+        5.2,
+        21.0
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "R",
+      "at": [
+        15.3,
+        21.0
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.2,
+        33.9
+      ],
+      "cap": 1.8,
+      "length": 2.9,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "box",
+        "width": 4.4,
+        "height": 2.5,
+        "r": 1.25
+      }
+    },
+    {
+      "text": "MUTE",
+      "at": [
+        15.3,
+        33.9
+      ],
+      "cap": 1.9,
+      "length": 5.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "arc": [
+        15.3,
+        27.8
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 20,
+      "to": 160
+    },
+    {
+      "arc": [
+        15.3,
+        27.8
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 200,
+      "to": 340
+    },
+    {
+      "dial": [
+        30.45,
+        20.6
+      ],
+      "r": 6.8,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$ink",
+      "from": -135
+    },
+    {
+      "text": "1",
+      "at": [
+        30.45,
+        30.1
+      ],
+      "cap": 1.9,
+      "length": 1.1,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "circle",
+        "r": 1.6
+      }
+    },
+    {
+      "line": [
+        [
+          5.2,
+          35.6
+        ],
+        [
+          5.2,
+          36.6
+        ],
+        [
+          30.45,
+          36.6
+        ],
+        [
+          30.45,
+          32.6
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0,
+      "dash": "dotted"
+    },
+    {
+      "icon": "right",
+      "at": [
+        10.25,
+        42.3
+      ],
+      "size": 1.5,
+      "color": "$gold"
+    },
+    {
+      "text": "L",
+      "at": [
+        5.2,
+        48.5
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "R",
+      "at": [
+        15.3,
+        48.5
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.2,
+        61.35
+      ],
+      "cap": 1.8,
+      "length": 2.9,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "box",
+        "width": 4.4,
+        "height": 2.5,
+        "r": 1.25
+      }
+    },
+    {
+      "text": "MUTE",
+      "at": [
+        15.3,
+        61.35
+      ],
+      "cap": 1.9,
+      "length": 5.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "arc": [
+        15.3,
+        55.25
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 20,
+      "to": 160
+    },
+    {
+      "arc": [
+        15.3,
+        55.25
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 200,
+      "to": 340
+    },
+    {
+      "dial": [
+        30.45,
+        48.2
+      ],
+      "r": 6.8,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$ink",
+      "from": -135
+    },
+    {
+      "text": "2",
+      "at": [
+        30.45,
+        57.7
+      ],
+      "cap": 1.9,
+      "length": 1.1,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "circle",
+        "r": 1.6
+      }
+    },
+    {
+      "line": [
+        [
+          5.2,
+          63
+        ],
+        [
+          5.2,
+          64
+        ],
+        [
+          30.45,
+          64
+        ],
+        [
+          30.45,
+          60.2
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0,
+      "dash": "dotted"
+    },
+    {
+      "icon": "right",
+      "at": [
+        10.25,
+        69.7
+      ],
+      "size": 1.5,
+      "color": "$gold"
+    },
+    {
+      "text": "L",
+      "at": [
+        5.2,
+        75.9
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "R",
+      "at": [
+        15.3,
+        75.9
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.2,
+        88.8
+      ],
+      "cap": 1.8,
+      "length": 2.9,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "box",
+        "width": 4.4,
+        "height": 2.5,
+        "r": 1.25
+      }
+    },
+    {
+      "text": "MUTE",
+      "at": [
+        15.3,
+        88.8
+      ],
+      "cap": 1.9,
+      "length": 5.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "arc": [
+        15.3,
+        82.7
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 20,
+      "to": 160
+    },
+    {
+      "arc": [
+        15.3,
+        82.7
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": 200,
+      "to": 340
+    },
+    {
+      "dial": [
+        30.45,
+        75.7
+      ],
+      "r": 6.8,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$ink",
+      "from": -135
+    },
+    {
+      "text": "3",
+      "at": [
+        30.45,
+        85.2
+      ],
+      "cap": 1.9,
+      "length": 1.1,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "circle",
+        "r": 1.6
+      }
+    },
+    {
+      "line": [
+        [
+          5.2,
+          90.5
+        ],
+        [
+          5.2,
+          91.5
+        ],
+        [
+          30.45,
+          91.5
+        ],
+        [
+          30.45,
+          87.7
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0,
+      "dash": "dotted"
+    },
+    {
+      "text": "CLIP",
+      "at": [
+        10.3,
+        95.5
+      ],
+      "cap": 1.9,
+      "length": 4.8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "SIGNAL",
+      "at": [
+        10.3,
+        99.9
+      ],
+      "cap": 1.9,
+      "length": 7.2,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "L",
+      "at": [
+        5.2,
+        115.5
+      ],
+      "cap": 2.1,
+      "length": 1.3,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "R",
+      "at": [
+        15.3,
+        115.5
+      ],
+      "cap": 2.1,
+      "length": 1.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "dial": [
+        30.45,
+        102.9
+      ],
+      "r": 7,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$gold",
+      "from": -135
+    },
+    {
+      "text": "MASTER",
+      "at": [
+        30.45,
+        112.3
+      ],
+      "cap": 1.9,
+      "length": 8.4,
+      "color": "$ink",
+      "weight": 700
+    }
+  ],
+  "leds": [
+    {
+      "x": 4.2,
+      "y": 95.5,
+      "d": 2.9,
+      "color": "$red"
+    },
+    {
+      "x": 16.3,
+      "y": 95.5,
+      "d": 2.9,
+      "color": "$red"
+    },
+    {
+      "x": 4.2,
+      "y": 99.9,
+      "d": 2.9,
+      "color": "#e9e6d8"
+    },
+    {
+      "x": 16.3,
+      "y": 99.9,
+      "d": 2.9,
+      "color": "#e9e6d8"
+    }
+  ],
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ]
+}

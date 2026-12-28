@@ -1,0 +1,240 @@
+{
+  "variants": {
+    "doepfer/dark-time.back": {
+      "panel": "#2b2c2f",
+      "ink": "#f0f0ec",
+      "wood": "#a5532c",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [0.0, 0.0, 12.5, 65.0],
+      "free": true,
+      "radius": 1,
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "box": [235.5, 0.0, 12.5, 65.0],
+      "free": true,
+      "radius": 1,
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "text": "St/St Out",
+      "at": [31.17, 25.67],
+      "cap": 1.6,
+      "length": 11.7,
+      "rotate": -90
+    },
+    {
+      "text": "St/St In",
+      "at": [37.17, 25.67],
+      "cap": 1.6,
+      "length": 10.4,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [31.17, 33.33],
+        [31.17, 48.0],
+        [33.37, 50.4]
+      ]
+    },
+    {
+      "text": "Reset Out",
+      "at": [43.5, 25.67],
+      "cap": 1.6,
+      "length": 11.7,
+      "rotate": -90
+    },
+    {
+      "text": "Reset In",
+      "at": [49.67, 25.67],
+      "cap": 1.6,
+      "length": 10.4,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [43.5, 33.33],
+        [43.5, 48.0],
+        [45.7, 50.4]
+      ]
+    },
+    {
+      "text": "Clk Out",
+      "at": [56.17, 25.67],
+      "cap": 1.6,
+      "length": 9.1,
+      "rotate": -90
+    },
+    {
+      "text": "Clk In",
+      "at": [62.5, 25.67],
+      "cap": 1.6,
+      "length": 7.8,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [56.17, 33.33],
+        [56.17, 48.0],
+        [58.37, 50.4]
+      ]
+    },
+    {
+      "text": "Gate 2 Out",
+      "at": [68.5, 25.67],
+      "cap": 1.6,
+      "length": 13.0,
+      "rotate": -90
+    },
+    {
+      "text": "Gate 1 Out",
+      "at": [75.0, 25.67],
+      "cap": 1.6,
+      "length": 13.0,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [68.5, 33.33],
+        [68.5, 48.0],
+        [70.7, 50.4]
+      ]
+    },
+    {
+      "text": "CV2 Out",
+      "at": [81.33, 25.67],
+      "cap": 1.6,
+      "length": 9.1,
+      "rotate": -90
+    },
+    {
+      "text": "CV1 Out",
+      "at": [87.67, 25.67],
+      "cap": 1.6,
+      "length": 9.1,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [81.33, 33.33],
+        [81.33, 48.0],
+        [83.53, 50.4]
+      ]
+    },
+    {
+      "text": "CV2 In",
+      "at": [94.0, 25.67],
+      "cap": 1.6,
+      "length": 7.8,
+      "rotate": -90
+    },
+    {
+      "text": "CV1 In",
+      "at": [100.17, 25.67],
+      "cap": 1.6,
+      "length": 7.8,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [94.0, 33.33],
+        [94.0, 48.0],
+        [96.2, 50.4]
+      ]
+    },
+    {
+      "text": "Analog Interface",
+      "at": [68.0, 13.83],
+      "cap": 1.9,
+      "length": 22.0
+    },
+    {
+      "line": [
+        [29.5, 18.0],
+        [29.5, 16.0],
+        [106.67, 16.0],
+        [106.67, 18.0]
+      ]
+    },
+    {
+      "text": "DOEPFER",
+      "at": [140.0, 17.33],
+      "cap": 8.6,
+      "length": 52.0,
+      "weight": 400,
+      "slant": 12
+    },
+    {
+      "text": "DARK TIME",
+      "at": [196.33, 15.67],
+      "cap": 4.4,
+      "length": 40.0,
+      "weight": 850
+    },
+    {
+      "text": "ANALOG SEQUENCER",
+      "at": [196.33, 22.83],
+      "cap": 2.8,
+      "length": 45.0
+    },
+    {
+      "text": "Midi In",
+      "at": [163.83, 35.83],
+      "cap": 2,
+      "length": 12.04
+    },
+    {
+      "text": "Midi Out",
+      "at": [183.67, 35.83],
+      "cap": 2,
+      "length": 13.76
+    },
+    {
+      "text": "USB",
+      "at": [200.33, 35.83],
+      "cap": 2,
+      "length": 5.16
+    },
+    {
+      "text": "12V AC",
+      "at": [213.0, 32.67],
+      "cap": 2,
+      "length": 10.32
+    },
+    {
+      "text": "400mA",
+      "at": [213.0, 36.5],
+      "cap": 2,
+      "length": 8.6
+    },
+    {
+      "ring": [213.0, 47.83],
+      "r": 3.4,
+      "weight": "heavy"
+    },
+    {
+      "dot": [213.0, 47.83],
+      "r": 1.1
+    }
+  ]
+}

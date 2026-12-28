@@ -1,0 +1,89 @@
+{
+  "variants": {
+    "after-later-audio/enigma": {
+      "finish": "satin",
+      "panel": "#111113",
+      "ink": "#f2f1ec",
+      "gold": "#d8bc84",
+      "black": "#111113"
+    }
+  },
+  "screwStyle": "oval",
+  "title": {
+    "at": [
+      10.16,
+      8.22
+    ],
+    "cap": 2.6,
+    "length": 12,
+    "color": "$gold",
+    "weight": 850
+  },
+  "name": "ENIGMA",
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        2.34,
+        106.2,
+        8.99,
+        12.64
+      ],
+      "free": true,
+      "fill": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        2.72,
+        115.68,
+        8.24,
+        2.8
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.7
+    },
+    {
+      "text": "OUT",
+      "at": [
+        6.84,
+        116.86
+      ],
+      "cap": 1.6,
+      "length": 4.4,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        9.24,
+        0.5,
+        6.8,
+        4.6
+      ],
+      "fill": "$gold",
+      "radius": 2.3,
+      "free": true
+    },
+    {
+      "box": [
+        3.15,
+        122.86,
+        6.8,
+        4.6
+      ],
+      "fill": "$gold",
+      "radius": 2.3,
+      "free": true
+    }
+  ]
+}

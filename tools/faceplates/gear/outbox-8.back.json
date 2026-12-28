@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "elektron/outbox-8.back": {
+      "panel": "#1d1e1f",
+      "ink": "#eceeec",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "1",
+      "at": [155.78, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "2",
+      "at": [140.7, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "3",
+      "at": [125.62, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "4",
+      "at": [110.54, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "5",
+      "at": [95.46, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "6",
+      "at": [80.37, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "7",
+      "at": [65.29, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "8",
+      "at": [50.21, 21.0],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "line": [
+        [18.05, 20.4],
+        [21.65, 20.4]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [18.05, 21.4],
+        [21.65, 21.4]
+      ],
+      "weight": "rule",
+      "dash": "dotted"
+    },
+    {
+      "box": [33.25, 19.7, 3.0, 1.9],
+      "free": true,
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [32.65, 22.1],
+        [36.85, 22.1]
+      ],
+      "weight": "rule"
+    }
+  ]
+}

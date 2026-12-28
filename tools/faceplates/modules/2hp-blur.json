@@ -1,0 +1,128 @@
+{
+  "variants": {
+    "2hp/blur": {
+      "panel": "#1c1b1a",
+      "ink": "#f4f4f0",
+      "finish": "anodised"
+    }
+  },
+  "maker": "2hp",
+  "sheen": 0,
+  "screwStyle": "hole",
+  "title": {
+    "text": "Blur",
+    "at": [
+      4.64,
+      6.91
+    ],
+    "cap": 3,
+    "length": 6.18,
+    "weight": 500
+  },
+  "sign": {
+    "text": "2hp",
+    "at": [
+      6.0,
+      122.09
+    ],
+    "cap": 2.6,
+    "length": 4.73
+  },
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "print": [
+    {
+      "text": "IN",
+      "at": [
+        4.64,
+        20.73
+      ],
+      "cap": 2.18,
+      "length": 2.55
+    },
+    {
+      "text": "TIME",
+      "at": [
+        4.64,
+        47.36
+      ],
+      "cap": 2.18,
+      "length": 6.18
+    },
+    {
+      "text": "VIBE",
+      "at": [
+        4.64,
+        75.55
+      ],
+      "cap": 2.18,
+      "length": 5.64
+    },
+    {
+      "text": "MIX",
+      "at": [
+        4.64,
+        104.36
+      ],
+      "cap": 2.18,
+      "length": 4.73
+    },
+    {
+      "text": "OUT",
+      "at": [
+        4.64,
+        119.0
+      ],
+      "cap": 2.18,
+      "length": 5.09
+    },
+    {
+      "line": [
+        [
+          4.64,
+          32.45
+        ],
+        [
+          4.64,
+          37.36
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [
+          4.64,
+          59.09
+        ],
+        [
+          4.64,
+          64.73
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [
+          4.64,
+          88.91
+        ],
+        [
+          4.64,
+          93.45
+        ]
+      ],
+      "weight": 0.3
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

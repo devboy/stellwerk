@@ -1,0 +1,625 @@
+{
+  "variants": {
+    "retrokits/rk-008.top": {
+      "panel": "#dcdcd8",
+      "ink": "#232325",
+      "orange": "#e8622a",
+      "light": "#f4f4f1",
+      "dark": "#101012",
+      "soft": "#8d8d8a",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 62.2,
+      "y": 47.6,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 62.2,
+      "y": 60.1,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 11.5,
+      "y": 87.55,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 29.0,
+      "y": 87.55,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 46.5,
+      "y": 87.55,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 64.5,
+      "y": 87.55,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 11.5,
+      "y": 100.85,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 29.0,
+      "y": 100.85,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 46.5,
+      "y": 100.85,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 64.5,
+      "y": 100.85,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 16.7,
+      "y": 115.6,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    },
+    {
+      "x": 61.0,
+      "y": 115.6,
+      "w": 4.6,
+      "h": 1,
+      "color": "#8a8a86",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "text": "1",
+      "at": [10.2, 39.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "LENGTH",
+      "at": [10.2, 42.7],
+      "cap": 1.4,
+      "length": 7.5,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "2",
+      "at": [27.5, 39.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "COPY",
+      "at": [27.5, 42.7],
+      "cap": 1.4,
+      "length": 5.0,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "3",
+      "at": [44.7, 39.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "MERGE",
+      "at": [44.7, 42.7],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "4",
+      "at": [10.2, 51.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "FILTER",
+      "at": [10.2, 55.2],
+      "cap": 1.4,
+      "length": 7.5,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "5",
+      "at": [27.5, 51.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "TRANS",
+      "at": [27.5, 55.2],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "6",
+      "at": [44.7, 51.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "QUANT",
+      "at": [44.7, 55.2],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "7",
+      "at": [10.2, 64.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "OUTPUT",
+      "at": [10.2, 67.7],
+      "cap": 1.4,
+      "length": 7.5,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "8",
+      "at": [27.5, 64.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "TEMPO",
+      "at": [27.5, 67.7],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "9",
+      "at": [44.7, 64.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "SYSTEM",
+      "at": [44.7, 67.7],
+      "cap": 1.4,
+      "length": 7.5,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": " ",
+      "at": [10.2, 76.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "DEC",
+      "at": [10.2, 80.2],
+      "cap": 1.4,
+      "length": 3.75,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "0",
+      "at": [27.5, 76.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "ERASE",
+      "at": [27.5, 80.2],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": " ",
+      "at": [44.7, 76.5],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "INC",
+      "at": [44.7, 80.2],
+      "cap": 1.4,
+      "length": 3.75,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "icon": "left",
+      "at": [10.2, 76.6],
+      "size": 2.8,
+      "color": "$light",
+      "over": true
+    },
+    {
+      "icon": "right",
+      "at": [44.7, 76.6],
+      "size": 2.8,
+      "color": "$light",
+      "over": true
+    },
+    {
+      "text": "MODE",
+      "at": [62.2, 40.5],
+      "cap": 2.2,
+      "length": 7.57,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "ROUTE",
+      "at": [62.2, 53.0],
+      "cap": 2.2,
+      "length": 9.46,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "LOOP",
+      "at": [62.2, 65.5],
+      "cap": 2.2,
+      "length": 7.57,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "ALT",
+      "at": [62.2, 78.0],
+      "cap": 2.2,
+      "length": 5.68,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "1",
+      "at": [11.5, 93.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "2",
+      "at": [29.0, 93.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "3",
+      "at": [46.5, 93.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "4",
+      "at": [64.5, 93.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "5",
+      "at": [11.5, 106.3],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "6",
+      "at": [29.0, 106.3],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "7",
+      "at": [46.5, 106.3],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "8",
+      "at": [64.5, 106.3],
+      "cap": 2.2,
+      "length": 1.89,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "PLAY",
+      "at": [16.7, 120.0],
+      "cap": 2.2,
+      "length": 7.57,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "STEP",
+      "at": [16.7, 123.7],
+      "cap": 1.4,
+      "length": 5.0,
+      "over": true,
+      "color": "$dark"
+    },
+    {
+      "text": "STOP",
+      "at": [38.7, 120.0],
+      "cap": 2.2,
+      "length": 7.57,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "ABORT",
+      "at": [38.7, 123.7],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$orange"
+    },
+    {
+      "text": "REC",
+      "at": [61.0, 120.0],
+      "cap": 2.2,
+      "length": 5.68,
+      "over": true,
+      "color": "$light"
+    },
+    {
+      "text": "ENTER",
+      "at": [61.0, 123.7],
+      "cap": 1.4,
+      "length": 6.25,
+      "over": true,
+      "color": "$dark"
+    },
+    {
+      "box": [56.3, 7.2, 15.0, 18.2],
+      "free": true,
+      "radius": 1,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "text": "RK",
+      "at": [63.8, 10.4],
+      "cap": 3.6,
+      "length": 9.0,
+      "color": "$light",
+      "over": true,
+      "weight": 850
+    },
+    {
+      "text": "008",
+      "at": [63.8, 19.0],
+      "cap": 4.4,
+      "length": 11.5,
+      "color": "$light",
+      "over": true,
+      "weight": 500
+    },
+    {
+      "text": "REALTIME MULTITRACK MIDI RECORDER",
+      "at": [45.0, 29.4],
+      "cap": 1.9,
+      "length": 49.0,
+      "color": "$soft",
+      "weight": 700,
+      "slant": 9
+    },
+    {
+      "box": [5.2, 12.0, 11.8, 0.9],
+      "free": true,
+      "radius": 0.45,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "box": [5.2, 14.25, 11.8, 0.9],
+      "free": true,
+      "radius": 0.45,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "box": [5.2, 16.5, 11.8, 0.9],
+      "free": true,
+      "radius": 0.45,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "box": [5.2, 18.75, 11.8, 0.9],
+      "free": true,
+      "radius": 0.45,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "box": [5.2, 21.0, 11.8, 0.9],
+      "free": true,
+      "radius": 0.45,
+      "fill": "$dark",
+      "color": "$dark"
+    },
+    {
+      "line": [
+        [4.5, 85.2],
+        [71.2, 85.2]
+      ]
+    },
+    {
+      "line": [
+        [5.2, 113.1],
+        [73.0, 113.1]
+      ]
+    },
+    {
+      "text": "1",
+      "at": [17.6, 4.8],
+      "cap": 1.8,
+      "length": 1.0
+    },
+    {
+      "text": "2",
+      "at": [27.8, 4.8],
+      "cap": 1.8,
+      "length": 1.0
+    },
+    {
+      "text": "1",
+      "at": [44.0, 4.8],
+      "cap": 1.8,
+      "length": 1.0
+    },
+    {
+      "text": "2",
+      "at": [54.8, 4.8],
+      "cap": 1.8,
+      "length": 1.0
+    },
+    {
+      "icon": "down",
+      "at": [22.8, 4.8],
+      "size": 1.8
+    },
+    {
+      "icon": "up",
+      "at": [49.4, 4.8],
+      "size": 1.8
+    },
+    {
+      "line": [
+        [19.0, 4.8],
+        [20.8, 4.8]
+      ]
+    },
+    {
+      "line": [
+        [24.8, 4.8],
+        [26.4, 4.8]
+      ]
+    },
+    {
+      "line": [
+        [45.6, 4.8],
+        [47.4, 4.8]
+      ]
+    },
+    {
+      "line": [
+        [51.6, 4.8],
+        [53.4, 4.8]
+      ]
+    },
+    {
+      "line": [
+        [68.5, 5.2],
+        [69.7, 5.2],
+        [69.7, 3.8],
+        [70.8, 3.8],
+        [70.8, 5.2],
+        [72.0, 5.2]
+      ]
+    }
+  ]
+}

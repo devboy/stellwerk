@@ -64,6 +64,9 @@
 	"2hp/arp": [
 		"5070db986fe1b969"
 	],
+	"2hp/blur": [
+		"e8c240fe07f5ed17"
+	],
 	"2hp/buff": [
 		"df5f51a3f9c05a80"
 	],
@@ -229,6 +232,9 @@
 		"36e6f9f037c0e1cc",
 		"3a8502fd8f68e01c"
 	],
+	"addac-system/addac406-clock-bender": [
+		"e89fb4c7e7a0bc1d"
+	],
 	"addac-system/addac507-random-bezier-waves": [
 		"05011c75fae6fae7",
 		"1d9668c78291f4d3",
@@ -270,6 +276,9 @@
 		"5b59630056881182",
 		"f76ab5375f04f61e"
 	],
+	"after-later-audio/enigma": [
+		"1bd61bb1722ed4b4"
+	],
 	"after-later-audio/filthy-1u": [
 		"413da1f4758cf1f6",
 		"bdac8dae919fb624"
@@ -277,11 +286,17 @@
 	"after-later-audio/flip": [
 		"d617777ad04e4346"
 	],
+	"after-later-audio/g-and-t": [
+		"ff29725b75f2e99a"
+	],
 	"after-later-audio/knit": [
 		"40cdbd63c957a821"
 	],
 	"after-later-audio/monsoon": [
 		"7ef583ac16571af5"
+	],
+	"after-later-audio/morcom": [
+		"75721e9dff7acb67"
 	],
 	"after-later-audio/mult": [
 		"b6b53ef9890cd4fa"
@@ -305,6 +320,9 @@
 	],
 	"after-later-audio/resonate": [
 		"16ef6db5ea7d9e42"
+	],
+	"after-later-audio/sends": [
+		"3ec03fa4024fd7ee"
 	],
 	"after-later-audio/shth-1u": [
 		"afa9eccc62324c0c"
@@ -366,6 +384,9 @@
 		"169de46802d7b26a",
 		"34f5444ddefe45ed",
 		"803781c366a4e514"
+	],
+	"alm-busy-circuits/bits-happen": [
+		"a1a7359ec9c959a3"
 	],
 	"alm-busy-circuits/boss-bow-two": [
 		"28eb6f98a87ec20b",
@@ -452,6 +473,9 @@
 		"bc84ee28bb27713f",
 		"de72759f9cd0d246",
 		"efb679649ee06606"
+	],
+	"alm-busy-circuits/ppexp2": [
+		"6f732256c73cab7c"
 	],
 	"alm-busy-circuits/sbg": [
 		"a22d5e88875bdeb9",
@@ -555,6 +579,9 @@
 		"b8e10b6799c93adc",
 		"e405658d360e783a"
 	],
+	"befaco/atte": [
+		"8313876358728374"
+	],
 	"befaco/bf-22": [
 		"a93376c10f57b6f0",
 		"fb608c5e10d5c39d"
@@ -593,6 +620,9 @@
 		"8b9d16f1a3ce0660",
 		"a6156147ee963cd0"
 	],
+	"befaco/iroi": [
+		"4113b41adae36152"
+	],
 	"befaco/kickall": [
 		"88c689e036b24797"
 	],
@@ -615,6 +645,9 @@
 	"befaco/motion-mtr-1u": [
 		"4a36063a479b66c6",
 		"c334e4af38c57ff0"
+	],
+	"befaco/mudi": [
+		"fa904c1bf73587d3"
 	],
 	"befaco/muxlicer": [
 		"285c75bcfcf2e87d"
@@ -928,6 +961,9 @@
 	],
 	"boredbrain-music/xcelon": [
 		"3a029302fc36aa38"
+	],
+	"bubblesound-instruments/mix6": [
+		"2e853e57987fe44c"
 	],
 	"calsynth/nanorings": [
 		"137c28758ce87107",
@@ -1800,6 +1836,9 @@
 		"9d47085c309b966f",
 		"9eec71c307098269"
 	],
+	"flame/bridge": [
+		"bf09d3fbc888af83"
+	],
 	"flame/c-1u-knobrekorder": [
 		"273c8a92466cc350"
 	],
@@ -1981,6 +2020,9 @@
 	],
 	"instruo/eas": [
 		"ff3d9fa7d3edc77c"
+	],
+	"instruo/gloc": [
+		"89b51a6957391fa8"
 	],
 	"instruo/harmonaig": [
 		"390f7a86c61bfe92",
@@ -2415,8 +2457,14 @@
 		"8d0bc85b747cb124",
 		"d17bfd8f9849db6a"
 	],
+	"joranalogue-audio-design/walk-4": [
+		"d6e84d3e41ce930e"
+	],
 	"klavis/caltrans": [
 		"008aa0f9b2b68790"
+	],
+	"klavis/flexshaper": [
+		"ff2fcc64d30e2ebd"
 	],
 	"klavis/quadigy": [
 		"05ec37e0a38e6b36"
@@ -3013,6 +3061,9 @@
 		"8ddf7784f81622c0",
 		"906621b0eb0a88f5"
 	],
+	"nano-modules/alt": [
+		"1bb3fab6bc3574cf"
+	],
 	"nano-modules/font": [
 		"e0cabe924e00a001"
 	],
@@ -3022,6 +3073,15 @@
 	],
 	"nano-modules/quart": [
 		"6db7a15bf13ae0e6"
+	],
+	"nano-modules/st-font": [
+		"42555100d1f7ed6a"
+	],
+	"nano-modules/st-mar": [
+		"22ce36815b240773"
+	],
+	"nano-modules/st-out": [
+		"f3a84425cb534799"
 	],
 	"neuzeit-instruments/warp": [
 		"42138292c65072e6",
@@ -3607,6 +3667,9 @@
 		"951165f283d0a26d",
 		"f2e2d8e93b71a1f8"
 	],
+	"shakmat/bishop-s-miscellany-mk2": [
+		"378c2bac8ad9d590"
+	],
 	"shakmat/clock-o-pawn-mk2": [
 		"4719c2d5b5f1abf6"
 	],
@@ -3696,6 +3759,9 @@
 	"steady-state-fate/dplr": [
 		"b174a8999e6651f2"
 	],
+	"steady-state-fate/entity-metalloid-percussion": [
+		"2f7c34d8e9262aea"
+	],
 	"steady-state-fate/entity-ultra-kick": [
 		"bd99af4ae473fc61"
 	],
@@ -3716,6 +3782,9 @@
 	],
 	"steady-state-fate/spectrum": [
 		"13dfd1489d773ab2"
+	],
+	"steady-state-fate/ssg-stereo-field": [
+		"f971cc3b1f3b58f4"
 	],
 	"steady-state-fate/steady-state-gate": [
 		"f929054e3c5fc1c7"
@@ -4013,6 +4082,15 @@
 	],
 	"vermona/melodicer": [
 		"9c6ac693d5978497"
+	],
+	"vostok-instruments/asset": [
+		"9190540644d2dd43"
+	],
+	"vostok-instruments/ceres": [
+		"1c111d6063f59488"
+	],
+	"vostok-instruments/hive": [
+		"6c00ff0fe85cd44c"
 	],
 	"vpme-de/euclidean-circles-v2": [
 		"81277b2536493194",

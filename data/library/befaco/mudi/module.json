@@ -1,0 +1,140 @@
+{
+  "id": "befaco/mudi",
+  "manufacturer": "Befaco",
+  "model": "MuDi",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A buffered clock multiple and divider: the clock comes out three times as it is and divided by 2, 4, 8 and 16. A ring contact on the input resets the count.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250314135003/https://www.befaco.org/docs/MuDi/MuDi_User_Manual.pdf",
+    "label": "Befaco MuDi user manual (Internet Archive, 14 Mar 2025): +12V: 60mA, -12: 0mA, 5v: 0"
+  },
+  "ports": [
+    {
+      "id": "clockReset",
+      "label": "CLK/RST",
+      "xMm": 4.91,
+      "yMm": 15.0,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "mult1",
+      "label": "F 1",
+      "xMm": 4.91,
+      "yMm": 29.27,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "mult2",
+      "label": "F 2",
+      "xMm": 4.91,
+      "yMm": 43.09,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "mult3",
+      "label": "F 3",
+      "xMm": 4.91,
+      "yMm": 56.91,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "div2",
+      "label": "1/2 F",
+      "xMm": 4.91,
+      "yMm": 70.73,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "div4",
+      "label": "1/4 F",
+      "xMm": 4.91,
+      "yMm": 84.36,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "div8",
+      "label": "1/8 F",
+      "xMm": 4.91,
+      "yMm": 98.0,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "div16",
+      "label": "1/16 F",
+      "xMm": 4.91,
+      "yMm": 111.64,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.36,
+      "y": 2.73
+    },
+    {
+      "x": 7.36,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250314135003/https://www.befaco.org/docs/MuDi/MuDi_User_Manual.pdf",
+      "label": "Befaco user manual, archived 14 Mar 2025: jacks, 2 HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250310222039/https://www.befaco.org/wp-content/uploads/2025/02/MuDi_fron_web.png",
+      "label": "Befaco front picture, archived 10 Mar 2025: layout"
+    },
+    {
+      "url": "https://schneidersladen.de/en/befaco-mudi",
+      "label": "SchneidersLaden product page: size, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

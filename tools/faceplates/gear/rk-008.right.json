@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "retrokits/rk-008.right": {
+      "panel": "#5b3124",
+      "ink": "#c9c9c4",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": []
+}

@@ -1,0 +1,188 @@
+{
+  "id": "elektron/outbox-8",
+  "manufacturer": "Elektron",
+  "model": "Outbox 8",
+  "description": "Audio and CV breakout box with eight outputs, fed over USB",
+  "kind": ["interface"],
+  "size": {
+    "widthMm": 176,
+    "heightMm": 28,
+    "depthMm": 90
+  },
+  "body": {
+    "widthMm": 176,
+    "depthMm": 90,
+    "heightMm": 26,
+    "edgeMm": 1.5,
+    "feetMm": 2,
+    "color": "#1b1c1d"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usbPower",
+        "label": "USB power",
+        "xMm": 19.85,
+        "yMm": 14.89,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      },
+      {
+        "id": "usbData",
+        "label": "USB data",
+        "xMm": 34.75,
+        "yMm": 14.89,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      },
+      {
+        "id": "out8",
+        "label": "Audio/CV out 8",
+        "xMm": 50.21,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out7",
+        "label": "Audio/CV out 7",
+        "xMm": 65.29,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out6",
+        "label": "Audio/CV out 6",
+        "xMm": 80.37,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out5",
+        "label": "Audio/CV out 5",
+        "xMm": 95.46,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out4",
+        "label": "Audio/CV out 4",
+        "xMm": 110.54,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out3",
+        "label": "Audio/CV out 3",
+        "xMm": 125.62,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out2",
+        "label": "Audio/CV out 2",
+        "xMm": 140.7,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      },
+      {
+        "id": "out1",
+        "label": "Audio/CV out 1",
+        "xMm": 155.78,
+        "yMm": 11.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 11,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#242527"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 6,
+        "y": 13,
+        "diameterMm": 4,
+        "color": "#2b2c2e",
+        "drive": "hex"
+      },
+      {
+        "x": 170,
+        "y": 13,
+        "diameterMm": 4,
+        "color": "#2b2c2e",
+        "drive": "hex"
+      }
+    ]
+  },
+  "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.elektron.se/media/2026/10/Outbox-8-User-ManualENG_OS1.00E_260930.pdf",
+      "label": "User manual OS 1.00E, pp. 6-7 and 20: front, back and size"
+    },
+    {
+      "url": "https://www.elektron.se/explore/outbox-8",
+      "label": "Maker's product page and photos of the top and back"
+    }
+  ]
+}

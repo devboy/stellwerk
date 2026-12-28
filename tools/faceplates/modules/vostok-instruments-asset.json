@@ -1,0 +1,446 @@
+{
+  "variants": {
+    "vostok-instruments/asset": {
+      "panel": "#161618",
+      "ink": "#ececea",
+      "gold": "#e3bd58",
+      "dim": "#5c5d62",
+      "lamp": "#3a3b40",
+      "finish": "anodised"
+    }
+  },
+  "print": [
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        21.8
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        21.8
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        22.9
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        22.9
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "1",
+      "at": [
+        34.6,
+        22.9
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        40.199999999999996
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        40.199999999999996
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        41.3
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        41.3
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        34.6,
+        41.3
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        58.5
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        58.5
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        59.6
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        59.6
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "3",
+      "at": [
+        34.6,
+        59.6
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        76.80000000000001
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        76.80000000000001
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        77.9
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        77.9
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "4",
+      "at": [
+        34.6,
+        77.9
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        95.25
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        95.25
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        96.35
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        96.35
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "5",
+      "at": [
+        34.6,
+        96.35
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "text": "+|−",
+      "at": [
+        6.55,
+        113.60000000000001
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "+|−",
+      "at": [
+        16.55,
+        113.60000000000001
+      ],
+      "cap": 1.7,
+      "length": 4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        27.4,
+        114.7
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFFSET",
+      "at": [
+        41.75,
+        114.7
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "6",
+      "at": [
+        34.6,
+        114.7
+      ],
+      "cap": 6.4,
+      "length": 3.6,
+      "color": "$dim",
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          2.4,
+          8.8
+        ],
+        [
+          3.5,
+          8.8
+        ],
+        [
+          4.5,
+          10.0
+        ],
+        [
+          5.8,
+          10.0
+        ]
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "line": [
+        [
+          4.4,
+          8.8
+        ],
+        [
+          5.8,
+          8.8
+        ]
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "text": "IN",
+      "at": [
+        8.6,
+        9.4
+      ],
+      "cap": 2.1,
+      "length": 2.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        15.7,
+        9.4
+      ],
+      "cap": 2,
+      "length": 4.92,
+      "color": "$panel",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.2,
+        "height": 3,
+        "r": 0.6
+      }
+    }
+  ],
+  "title": {
+    "text": "Asset",
+    "at": [
+      25.25,
+      4.6
+    ],
+    "cap": 3.4,
+    "length": 11.75,
+    "weight": 350
+  },
+  "sign": {
+    "text": "VOSTOK",
+    "at": [
+      25.25,
+      123.9
+    ],
+    "cap": 2.9,
+    "length": 15,
+    "weight": 350
+  },
+  "name": "Asset",
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": []
+}

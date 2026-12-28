@@ -1,0 +1,391 @@
+{
+  "id": "joranalogue-audio-design/walk-4",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Walk 4",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Four voltage accumulators that step up or down at each trigger, with an own clock, noise and shared trend, volatility and constrain: staircases, subharmonics and random walks.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/walk-4-user-manual.pdf",
+    "label": "Joranalogue Walk 4 user manual of 10 Feb 2026: +12 V: 105 mA, -12 V: 85 mA"
+  },
+  "ports": [
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 15.0,
+      "yMm": 64.55,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "constrainCv",
+      "label": "CONS. CV",
+      "xMm": 25.09,
+      "yMm": 64.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "volatilityCv",
+      "label": "VOL. CV",
+      "xMm": 35.09,
+      "yMm": 64.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "trendCv",
+      "label": "TREND CV",
+      "xMm": 45.18,
+      "yMm": 64.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "value1",
+      "label": "VALUE INPUT 1",
+      "xMm": 15.0,
+      "yMm": 78.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "value2",
+      "label": "VALUE INPUT 2",
+      "xMm": 25.09,
+      "yMm": 78.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "value3",
+      "label": "VALUE INPUT 3",
+      "xMm": 35.09,
+      "yMm": 78.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "value4",
+      "label": "VALUE INPUT 4",
+      "xMm": 45.18,
+      "yMm": 78.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger1",
+      "label": "TRIGGER INPUT 1",
+      "xMm": 15.0,
+      "yMm": 91.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger2",
+      "label": "TRIGGER INPUT 2",
+      "xMm": 25.09,
+      "yMm": 91.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger3",
+      "label": "TRIGGER INPUT 3",
+      "xMm": 35.09,
+      "yMm": 91.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger4",
+      "label": "TRIGGER INPUT 4",
+      "xMm": 45.18,
+      "yMm": 91.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "ACCUMULATOR OUTPUT 1",
+      "xMm": 15.0,
+      "yMm": 111.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "ACCUMULATOR OUTPUT 2",
+      "xMm": 25.09,
+      "yMm": 111.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "ACCUMULATOR OUTPUT 3",
+      "xMm": 35.09,
+      "yMm": 111.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "ACCUMULATOR OUTPUT 4",
+      "xMm": 45.18,
+      "yMm": 111.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.0,
+      "yMm": 71.18,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "clock",
+      "label": "CLK",
+      "xMm": 5.0,
+      "yMm": 91.64,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "add",
+      "label": "ADD",
+      "xMm": 5.0,
+      "yMm": 111.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "AUDIO / LOW",
+      "xMm": 5.0,
+      "yMm": 23.73,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "Audio"
+      ],
+      "default": "Low",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "autoReset",
+      "label": "AUTO RESET",
+      "xMm": 5.0,
+      "yMm": 44.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 20.09,
+      "yMm": 23.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "trend",
+      "label": "TREND",
+      "xMm": 40.09,
+      "yMm": 23.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "constrain",
+      "label": "CONSTRAIN",
+      "xMm": 20.09,
+      "yMm": 44.18,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "volatility",
+      "label": "VOLATILITY",
+      "xMm": 40.09,
+      "yMm": 44.18,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "xMm": 10.09,
+      "yMm": 13.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "drive": "slot",
+      "color": "#c2a86a"
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "xMm": 20.09,
+      "yMm": 13.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "drive": "slot",
+      "color": "#c2a86a"
+    },
+    {
+      "id": "gain3",
+      "label": "GAIN 3",
+      "xMm": 30.0,
+      "yMm": 13.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "drive": "slot",
+      "color": "#c2a86a"
+    },
+    {
+      "id": "gain4",
+      "label": "GAIN 4",
+      "xMm": 40.0,
+      "yMm": 13.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "drive": "slot",
+      "color": "#c2a86a"
+    },
+    {
+      "id": "voct",
+      "label": "V/OCT.",
+      "xMm": 30.0,
+      "yMm": 33.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "drive": "slot",
+      "color": "#c2a86a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.91
+    },
+    {
+      "x": 42.73,
+      "y": 2.91
+    },
+    {
+      "x": 7.27,
+      "y": 125.73
+    },
+    {
+      "x": 42.73,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/walk-4-user-manual.pdf",
+      "label": "Joranalogue user manual: jacks, controls, 10 HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20251010183808/https://joranalogue.com/products/walk-4",
+      "label": "Joranalogue product page, archived 10 Oct 2025"
+    },
+    {
+      "url": "https://schneidersladen.de/en/joranalogue-audio-design-walk-4",
+      "label": "SchneidersLaden product page: front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwColor": "#202022"
+}

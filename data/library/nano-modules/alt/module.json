@@ -1,0 +1,267 @@
+{
+  "id": "nano-modules/alt",
+  "manufacturer": "NANO Modules",
+  "model": "ALT",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four linear VCAs, three of them with a gain knob and an attenuverter for the control voltage, the fourth open until a voltage is patched. Outputs cascade to the right, so it mixes up to four signals.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 58,
+    "minus12Ma": 31,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2021/10/ALT-Manual.pdf",
+    "label": "NANO Modules manual: 58 mA +12V, 31 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.25,
+      "yMm": 82.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.25,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.25,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 15.3,
+      "yMm": 82.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.3,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.3,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 25.35,
+      "yMm": 82.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 25.35,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 25.35,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 35.4,
+      "yMm": 82.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 35.4,
+      "yMm": 95.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 35.4,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "kind": "knob",
+      "xMm": 31.4,
+      "yMm": 18.5,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "cvAmount1",
+      "label": "CV 1 attenuverter",
+      "kind": "knob",
+      "xMm": 7.3,
+      "yMm": 18.5,
+      "diameterMm": 6.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 18
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "kind": "knob",
+      "xMm": 9.3,
+      "yMm": 41.0,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "cvAmount2",
+      "label": "CV 2 attenuverter",
+      "kind": "knob",
+      "xMm": 33.3,
+      "yMm": 41.0,
+      "diameterMm": 6.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 18
+    },
+    {
+      "id": "gain3",
+      "label": "Gain 3",
+      "kind": "knob",
+      "xMm": 31.4,
+      "yMm": 63.7,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "cvAmount3",
+      "label": "CV 3 attenuverter",
+      "kind": "knob",
+      "xMm": 7.3,
+      "yMm": 63.7,
+      "diameterMm": 6.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 18
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3.2
+    },
+    {
+      "x": 33.2,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/alt/",
+      "label": "NANO Modules product page: 8 HP"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/10/ALT-Manual.pdf",
+      "label": "NANO Modules manual: panel drawing, jacks, controls, 20 mm deep, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2022/06/ALT-cuadrado-Store.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls follow the maker's manual drawing and product picture and are approximate."
+}

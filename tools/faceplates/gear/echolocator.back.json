@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "erica-synths/echolocator.back": {
+      "panel": "#17171a",
+      "ink": "#f1f1ee",
+      "red": "#b32029",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "12V DC",
+      "at": [12.65, 8.9],
+      "cap": 2,
+      "length": 9.6
+    },
+    {
+      "text": "ON/OFF",
+      "at": [32.32, 8.9],
+      "cap": 2,
+      "length": 9.6
+    },
+    {
+      "text": "R OUT",
+      "at": [59.95, 8.9],
+      "cap": 2,
+      "length": 8.0
+    },
+    {
+      "text": "L OUT",
+      "at": [79.16, 8.9],
+      "cap": 2,
+      "length": 8.0
+    },
+    {
+      "text": "FOOTSWITCH",
+      "at": [100.7, 8.9],
+      "cap": 2,
+      "length": 16.0
+    },
+    {
+      "text": "MIDI THRU",
+      "at": [126.0, 8.9],
+      "cap": 2,
+      "length": 14.4
+    },
+    {
+      "text": "MIDI IN",
+      "at": [147.54, 8.9],
+      "cap": 2,
+      "length": 11.2
+    },
+    {
+      "text": "USB",
+      "at": [170.49, 8.9],
+      "cap": 2,
+      "length": 4.8
+    },
+    {
+      "text": "R IN",
+      "at": [191.1, 8.9],
+      "cap": 2,
+      "length": 6.4
+    },
+    {
+      "text": "L IN (MONO)",
+      "at": [211.24, 8.9],
+      "cap": 2,
+      "length": 17.6
+    },
+    {
+      "box": [8.65, 19.42, 8.0, 8.0],
+      "free": true,
+      "radius": 4,
+      "fill": "#050506",
+      "color": "#050506"
+    },
+    {
+      "ring": [12.65, 23.42],
+      "r": 2.6,
+      "weight": "frame"
+    },
+    {
+      "ring": [12.65, 23.42],
+      "r": 0.8,
+      "weight": "frame"
+    },
+    {
+      "text": "erica synths × 112dB",
+      "at": [102.11, 37.47],
+      "cap": 4.2,
+      "length": 62.0
+    }
+  ]
+}

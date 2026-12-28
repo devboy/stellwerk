@@ -1,0 +1,245 @@
+{
+  "id": "bubblesound-instruments/mix6",
+  "manufacturer": "Bubblesound Instruments",
+  "model": "MIX6",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A DC coupled mixer used as two three channel mixers or one of six. The first three inputs feed the second three while these are unpatched, which makes a small stereo mixer of it.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/bubblesound-instruments-mix6",
+    "label": "SchneidersLaden's listing (dealer; the maker gives no figure): 24 mA +12V, 7 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.8,
+      "yMm": 16.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.8,
+      "yMm": 29.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.8,
+      "yMm": 42.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 5.8,
+      "yMm": 72.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 5.8,
+      "yMm": 85.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 5.8,
+      "yMm": 98.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "mixTop",
+      "label": "MIX 1-3",
+      "xMm": 5.8,
+      "yMm": 54.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "mixBottom",
+      "label": "MIX 4-6",
+      "xMm": 5.8,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 16.0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 31.9,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 47.7,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 73.4,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 89.5,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "kind": "knob",
+      "xMm": 18.4,
+      "yMm": 105.2,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 24
+    },
+    {
+      "id": "mode",
+      "label": "6x1 / 3x1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 19.9,
+      "yMm": 61.7,
+      "diameterMm": 5.2,
+      "options": [
+        "3X1",
+        "6X1"
+      ],
+      "default": "6X1",
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bubblesound-instruments.com/",
+      "label": "Bubblesound Instruments' page: what the inputs, outputs and switch do"
+    },
+    {
+      "url": "https://schneidersladen.de/en/bubblesound-instruments-mix6",
+      "label": "SchneidersLaden's listing: 5 HP, 25 mm deep, current"
+    },
+    {
+      "url": "https://schneidersladen.de/media/42/83/38/1771439100/bubblesound_instruments_bubblesound_mix6_200032_1.webp",
+      "label": "Dealer's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured on a dealer picture and approximate.",
+  "aliases": [
+    "6X1(3X1)"
+  ]
+}

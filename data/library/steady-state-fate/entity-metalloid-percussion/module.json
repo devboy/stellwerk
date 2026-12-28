@@ -1,0 +1,469 @@
+{
+  "id": "steady-state-fate/entity-metalloid-percussion",
+  "manufacturer": "Steady State Fate",
+  "model": "Entity Metalloid Percussion",
+  "aliases": [
+    "Metalloid",
+    "Entity Metalloid"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "Two metallic percussion voices from three ring-modulated square oscillators, each with its own decay, filter and VCA. One can choke the other; A-OUT mixes both until B-OUT is used.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 72,
+    "minus12Ma": 125,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/steady-state-fate-entity-metalloid-percussion",
+    "label": "SchneidersLaden product page: +12V 72 mA, -12V 125 mA"
+  },
+  "ports": [
+    {
+      "id": "tuneCv",
+      "label": "TUNE",
+      "xMm": 23.45,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "aTrig",
+      "label": "A-TRIG",
+      "xMm": 6.0,
+      "yMm": 97.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 19
+    },
+    {
+      "id": "bTrig",
+      "label": "B-TRIG",
+      "xMm": 17.73,
+      "yMm": 97.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 38
+    },
+    {
+      "id": "variantCv",
+      "label": "VARIANT",
+      "xMm": 30.09,
+      "yMm": 97.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 57
+    },
+    {
+      "id": "materialCv",
+      "label": "MATERIAL",
+      "xMm": 41.36,
+      "yMm": 97.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 16
+    },
+    {
+      "id": "bVcaCv",
+      "label": "B-VCA CV",
+      "xMm": 53.18,
+      "yMm": 97.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "bOut",
+      "label": "B-OUT",
+      "xMm": 65.09,
+      "yMm": 97.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 54
+    },
+    {
+      "id": "aCutoffCv",
+      "label": "A-CUTOFF",
+      "xMm": 6.0,
+      "yMm": 110.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 13
+    },
+    {
+      "id": "bCutoffCv",
+      "label": "B-CUTOFF",
+      "xMm": 17.73,
+      "yMm": 110.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 32
+    },
+    {
+      "id": "aDecayCv",
+      "label": "A-DECAY",
+      "xMm": 30.09,
+      "yMm": 110.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 51
+    },
+    {
+      "id": "bDecayCv",
+      "label": "B-DECAY",
+      "xMm": 41.36,
+      "yMm": 110.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "aVcaCv",
+      "label": "A-VCA CV",
+      "xMm": 53.18,
+      "yMm": 110.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 29
+    },
+    {
+      "id": "aOut",
+      "label": "A-OUT (MIX)",
+      "xMm": 65.09,
+      "yMm": 110.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 48
+    }
+  ],
+  "controls": [
+    {
+      "id": "variant",
+      "label": "VARIANT",
+      "xMm": 8.27,
+      "yMm": 17.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 30.0,
+      "yMm": 17.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "material",
+      "label": "MATERIAL",
+      "xMm": 50.09,
+      "yMm": 17.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "aDecay",
+      "label": "A-DECAY",
+      "xMm": 8.27,
+      "yMm": 39.09,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "aFilterMod",
+      "label": "A-FILTER MOD",
+      "xMm": 30.0,
+      "yMm": 39.09,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "aCutoff",
+      "label": "A-CUTOFF",
+      "xMm": 50.09,
+      "yMm": 39.09,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "bDecay",
+      "label": "B-DECAY",
+      "xMm": 8.27,
+      "yMm": 60.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "bFilterMod",
+      "label": "B-FILTER MOD",
+      "xMm": 30.0,
+      "yMm": 60.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "bCutoff",
+      "label": "B-CUTOFF",
+      "xMm": 50.09,
+      "yMm": 60.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7
+    },
+    {
+      "id": "aLevel",
+      "label": "A-LEVEL",
+      "xMm": 7.27,
+      "yMm": 80.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.4,
+      "color": "#18181a",
+      "bodyColor": "#18181a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "bLevel",
+      "label": "B-LEVEL",
+      "xMm": 62.36,
+      "yMm": 80.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.4,
+      "color": "#18181a",
+      "bodyColor": "#18181a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "materialMode",
+      "label": "MATERIAL mode",
+      "xMm": 65.64,
+      "yMm": 18.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1",
+      "diameterMm": 3.4,
+      "travelMm": 3.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "aFilterType",
+      "label": "A filter type",
+      "xMm": 65.64,
+      "yMm": 39.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 3.4,
+      "travelMm": 3.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "bFilterType",
+      "label": "B filter type",
+      "xMm": 65.64,
+      "yMm": 61.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 3.4,
+      "travelMm": 3.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "choke",
+      "label": "CHOKE",
+      "xMm": 43.09,
+      "yMm": 80.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "A",
+        "OFF",
+        "B"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.4,
+      "travelMm": 3.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b",
+      "axis": "horizontal"
+    },
+    {
+      "id": "aButton",
+      "label": "A trigger button",
+      "xMm": 19.27,
+      "yMm": 28.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#a9a7a2",
+      "bezel": "#c9a56a"
+    },
+    {
+      "id": "bButton",
+      "label": "B trigger button",
+      "xMm": 40.09,
+      "yMm": 28.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#a9a7a2",
+      "bezel": "#c9a56a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.91
+    },
+    {
+      "x": 63.36,
+      "y": 2.91
+    },
+    {
+      "x": 7.55,
+      "y": 125.27
+    },
+    {
+      "x": 63.36,
+      "y": 125.27
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/Metalloid_Quickstart_rev1.0.pdf?v=1701472927",
+      "label": "SSF Metalloid Quickstart: inputs, outputs, controls, normalling"
+    },
+    {
+      "url": "https://web.archive.org/web/20261128123455/https://steadystatefate.com/en-de/products/metalloid-percussion-entity",
+      "label": "SSF product page, archived 28 Nov 2026: width, depth"
+    },
+    {
+      "url": "https://schneidersladen.de/en/steady-state-fate-entity-metalloid-percussion",
+      "label": "SchneidersLaden product page: front pictures, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

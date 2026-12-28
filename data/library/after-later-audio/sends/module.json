@@ -1,0 +1,932 @@
+{
+  "id": "after-later-audio/sends",
+  "manufacturer": "After Later Audio",
+  "model": "Sends",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "description": "Expander for Bartender V2 and Barback V2 that adds four stereo sends and returns, each channel taken before or after its fader, with a direct output per channel. On its own it is a 4 by 8 stereo matrix mixer that takes its inputs at those outputs.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250712162453/https://afterlateraudio.com/products/sends",
+    "label": "Maker shop page (archived 2025-07-12): 24 HP, 12V: 35mA, -12V: 35mA"
+  },
+  "ports": [
+    {
+      "id": "ch1L",
+      "label": "CH1 OUT L",
+      "xMm": 6.78,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch1R",
+      "label": "CH1 OUT R",
+      "xMm": 6.78,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch2L",
+      "label": "CH2 OUT L",
+      "xMm": 19.68,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch2R",
+      "label": "CH2 OUT R",
+      "xMm": 19.68,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch3L",
+      "label": "CH3 OUT L",
+      "xMm": 32.57,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch3R",
+      "label": "CH3 OUT R",
+      "xMm": 32.57,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch4L",
+      "label": "CH4 OUT L",
+      "xMm": 45.47,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch4R",
+      "label": "CH4 OUT R",
+      "xMm": 45.47,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch5L",
+      "label": "CH5 OUT L",
+      "xMm": 58.36,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch5R",
+      "label": "CH5 OUT R",
+      "xMm": 58.36,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch6L",
+      "label": "CH6 OUT L",
+      "xMm": 71.26,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch6R",
+      "label": "CH6 OUT R",
+      "xMm": 71.26,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch7L",
+      "label": "CH7 OUT L",
+      "xMm": 84.15,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch7R",
+      "label": "CH7 OUT R",
+      "xMm": 84.15,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch8L",
+      "label": "CH8 OUT L",
+      "xMm": 97.05,
+      "yMm": 105.13,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ch8R",
+      "label": "CH8 OUT R",
+      "xMm": 97.05,
+      "yMm": 114.19,
+      "direction": "both",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send3L",
+      "label": "SEND 3 L",
+      "xMm": 107.77,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send3R",
+      "label": "SEND 3 R",
+      "xMm": 116.73,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret3L",
+      "label": "RET3 L",
+      "xMm": 107.77,
+      "yMm": 27.28,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret3R",
+      "label": "RET3 R",
+      "xMm": 116.73,
+      "yMm": 27.28,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send4L",
+      "label": "SEND 4 L",
+      "xMm": 107.77,
+      "yMm": 39.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send4R",
+      "label": "SEND 4 R",
+      "xMm": 116.73,
+      "yMm": 39.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret4L",
+      "label": "RET4 L",
+      "xMm": 107.77,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret4R",
+      "label": "RET4 R",
+      "xMm": 116.73,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send5L",
+      "label": "SEND 5 L",
+      "xMm": 107.77,
+      "yMm": 63.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send5R",
+      "label": "SEND 5 R",
+      "xMm": 116.73,
+      "yMm": 63.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret5L",
+      "label": "RET5 L",
+      "xMm": 107.77,
+      "yMm": 75.52,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret5R",
+      "label": "RET5 R",
+      "xMm": 116.73,
+      "yMm": 75.52,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send6L",
+      "label": "SEND 6 L",
+      "xMm": 107.77,
+      "yMm": 87.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "send6R",
+      "label": "SEND 6 R",
+      "xMm": 116.73,
+      "yMm": 87.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret6L",
+      "label": "RET6 L",
+      "xMm": 107.77,
+      "yMm": 99.72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ret6R",
+      "label": "RET6 R",
+      "xMm": 116.73,
+      "yMm": 99.72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retSumL",
+      "label": "RET SUM L",
+      "xMm": 107.77,
+      "yMm": 111.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retSumR",
+      "label": "RET SUM R",
+      "xMm": 116.73,
+      "yMm": 111.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Send3",
+      "label": "CH1 SEND3",
+      "kind": "knob",
+      "xMm": 6.11,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch1Send4",
+      "label": "CH1 SEND4",
+      "kind": "knob",
+      "xMm": 6.11,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch1Send5",
+      "label": "CH1 SEND5",
+      "kind": "knob",
+      "xMm": 6.11,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch1Send6",
+      "label": "CH1 SEND6",
+      "kind": "knob",
+      "xMm": 6.11,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch1Tap",
+      "label": "CH1 POST / PRE",
+      "kind": "switch",
+      "xMm": 6.45,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch2Send3",
+      "label": "CH2 SEND3",
+      "kind": "knob",
+      "xMm": 19.01,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch2Send4",
+      "label": "CH2 SEND4",
+      "kind": "knob",
+      "xMm": 19.01,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch2Send5",
+      "label": "CH2 SEND5",
+      "kind": "knob",
+      "xMm": 19.01,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch2Send6",
+      "label": "CH2 SEND6",
+      "kind": "knob",
+      "xMm": 19.01,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch2Tap",
+      "label": "CH2 POST / PRE",
+      "kind": "switch",
+      "xMm": 19.34,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch3Send3",
+      "label": "CH3 SEND3",
+      "kind": "knob",
+      "xMm": 31.9,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch3Send4",
+      "label": "CH3 SEND4",
+      "kind": "knob",
+      "xMm": 31.9,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch3Send5",
+      "label": "CH3 SEND5",
+      "kind": "knob",
+      "xMm": 31.9,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch3Send6",
+      "label": "CH3 SEND6",
+      "kind": "knob",
+      "xMm": 31.9,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch3Tap",
+      "label": "CH3 POST / PRE",
+      "kind": "switch",
+      "xMm": 32.24,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch4Send3",
+      "label": "CH4 SEND3",
+      "kind": "knob",
+      "xMm": 44.8,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch4Send4",
+      "label": "CH4 SEND4",
+      "kind": "knob",
+      "xMm": 44.8,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch4Send5",
+      "label": "CH4 SEND5",
+      "kind": "knob",
+      "xMm": 44.8,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch4Send6",
+      "label": "CH4 SEND6",
+      "kind": "knob",
+      "xMm": 44.8,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch4Tap",
+      "label": "CH4 POST / PRE",
+      "kind": "switch",
+      "xMm": 45.13,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch5Send3",
+      "label": "CH5 SEND3",
+      "kind": "knob",
+      "xMm": 57.69,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch5Send4",
+      "label": "CH5 SEND4",
+      "kind": "knob",
+      "xMm": 57.69,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch5Send5",
+      "label": "CH5 SEND5",
+      "kind": "knob",
+      "xMm": 57.69,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch5Send6",
+      "label": "CH5 SEND6",
+      "kind": "knob",
+      "xMm": 57.69,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch5Tap",
+      "label": "CH5 POST / PRE",
+      "kind": "switch",
+      "xMm": 58.03,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch6Send3",
+      "label": "CH6 SEND3",
+      "kind": "knob",
+      "xMm": 70.59,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch6Send4",
+      "label": "CH6 SEND4",
+      "kind": "knob",
+      "xMm": 70.59,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch6Send5",
+      "label": "CH6 SEND5",
+      "kind": "knob",
+      "xMm": 70.59,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch6Send6",
+      "label": "CH6 SEND6",
+      "kind": "knob",
+      "xMm": 70.59,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch6Tap",
+      "label": "CH6 POST / PRE",
+      "kind": "switch",
+      "xMm": 70.92,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch7Send3",
+      "label": "CH7 SEND3",
+      "kind": "knob",
+      "xMm": 83.49,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch7Send4",
+      "label": "CH7 SEND4",
+      "kind": "knob",
+      "xMm": 83.49,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch7Send5",
+      "label": "CH7 SEND5",
+      "kind": "knob",
+      "xMm": 83.49,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch7Send6",
+      "label": "CH7 SEND6",
+      "kind": "knob",
+      "xMm": 83.49,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch7Tap",
+      "label": "CH7 POST / PRE",
+      "kind": "switch",
+      "xMm": 83.82,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    },
+    {
+      "id": "ch8Send3",
+      "label": "CH8 SEND3",
+      "kind": "knob",
+      "xMm": 96.38,
+      "yMm": 13.97,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch8Send4",
+      "label": "CH8 SEND4",
+      "kind": "knob",
+      "xMm": 96.38,
+      "yMm": 35.76,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch8Send5",
+      "label": "CH8 SEND5",
+      "kind": "knob",
+      "xMm": 96.38,
+      "yMm": 57.72,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch8Send6",
+      "label": "CH8 SEND6",
+      "kind": "knob",
+      "xMm": 96.38,
+      "yMm": 79.51,
+      "diameterMm": 9.4,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "ch8Tap",
+      "label": "CH8 POST / PRE",
+      "kind": "switch",
+      "xMm": 96.72,
+      "yMm": 94.4,
+      "diameterMm": 6.0,
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "POST",
+      "nut": "round",
+      "nutColor": "#b09355"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.91
+    },
+    {
+      "x": 114.47,
+      "y": 2.91
+    },
+    {
+      "x": 7.54,
+      "y": 125.26
+    },
+    {
+      "x": 114.47,
+      "y": 125.26
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250712162453/https://afterlateraudio.com/products/sends",
+      "label": "Maker shop page (archived; the live shop answered 429): width, power, functions, picture. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

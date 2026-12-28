@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "doepfer/dark-time.front": {
+      "panel": "#2b2c2f",
+      "ink": "#f0f0ec",
+      "wood": "#a5532c",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [],
+  "leds": [],
+  "print": [
+    {
+      "box": [0.0, 0.0, 12.5, 65.0],
+      "free": true,
+      "radius": 1,
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "box": [235.5, 0.0, 12.5, 65.0],
+      "free": true,
+      "radius": 1,
+      "fill": "$wood",
+      "color": "$wood"
+    }
+  ]
+}
