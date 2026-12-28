@@ -78,5 +78,8 @@ export function coveredEdges(picture: Element, home = false): Covered {
   };
 }
 
+/** Everything that stands along an edge of the picture: the bars and what is in the corners. */
+export const edgeThings = (): DOMRect[] => [...document.querySelectorAll('[data-covers], [data-corner]')].map(atRest);
+
 /** Where the things in the corners stand. */
 export const cornerThings = (): DOMRect[] => [...document.querySelectorAll('[data-corner]')].map(atRest);
