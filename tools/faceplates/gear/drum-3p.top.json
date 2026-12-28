@@ -1,0 +1,1231 @@
+{
+  "variants": {
+    "nord/drum-3p.top": {
+      "panel": "#a9132c",
+      "ink": "#f4f1ee",
+      "field": "#1a1a1d",
+      "accent": "#e8354d",
+      "lamp": "#ff3b30",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 65.47,
+      "y": 7.08,
+      "d": 2.49,
+      "color": "#8fe03a"
+    },
+    {
+      "x": 82.31,
+      "y": 7.08,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 168.26,
+      "y": 7.08,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 183.0,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 183.19,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 209.04,
+      "y": 61.45,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 64.51,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 64.51,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 81.47,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 81.47,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 98.43,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 98.43,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 115.39,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 115.39,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 132.35,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 132.35,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 149.31,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 149.31,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 166.27,
+      "y": 26.99,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    },
+    {
+      "x": 166.27,
+      "y": 45.18,
+      "d": 2.3,
+      "color": "#3a3a3e"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        60.3,
+        4.79,
+        166.92,
+        62.21
+      ],
+      "fill": "$field",
+      "radius": 2
+    },
+    {
+      "shape": [
+        [
+          7.47,
+          16.65
+        ],
+        [
+          26.23,
+          16.65
+        ],
+        [
+          49.58,
+          40.01
+        ],
+        [
+          60.3,
+          40.01
+        ],
+        [
+          60.3,
+          53.02
+        ],
+        [
+          43.84,
+          53.02
+        ],
+        [
+          22.4,
+          31.01
+        ],
+        [
+          7.47,
+          31.01
+        ]
+      ],
+      "fill": "$field",
+      "color": "$field",
+      "radius": 1.5
+    },
+    {
+      "ring": [
+        44.6,
+        45.75
+      ],
+      "r": 9.57,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        180.32,
+        24.89,
+        17.99,
+        15.12
+      ],
+      "fill": "$panel",
+      "radius": 0.4
+    },
+    {
+      "box": [
+        180.32,
+        43.26,
+        17.99,
+        19.91
+      ],
+      "fill": "$panel",
+      "radius": 0.4
+    },
+    {
+      "text": "A",
+      "at": [
+        106.81,
+        15.89
+      ],
+      "cap": 6.2,
+      "length": 5.17,
+      "color": "$lamp",
+      "over": true
+    },
+    {
+      "text": "1",
+      "at": [
+        129.21,
+        15.89
+      ],
+      "cap": 6.2,
+      "length": 2.11,
+      "color": "$lamp",
+      "over": true
+    },
+    {
+      "text": "PHONES",
+      "at": [
+        16.08,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 8.61,
+      "weight": 700
+    },
+    {
+      "text": "LEFT OUT",
+      "at": [
+        35.8,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 9.57,
+      "weight": 700
+    },
+    {
+      "text": "RIGHT OUT",
+      "at": [
+        52.07,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 11.1,
+      "weight": 700
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        232.58,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 8.04,
+      "weight": 700
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [
+        254.02,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 10.34,
+      "weight": 700
+    },
+    {
+      "text": "OFF/ON",
+      "at": [
+        273.55,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 7.85,
+      "weight": 700
+    },
+    {
+      "text": "DC 12V",
+      "at": [
+        287.14,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 7.66,
+      "weight": 700
+    },
+    {
+      "text": "500mA",
+      "at": [
+        287.14,
+        8.42
+      ],
+      "cap": 1.5,
+      "length": 7.66,
+      "weight": 700
+    },
+    {
+      "text": "−",
+      "at": [
+        283.88,
+        10.91
+      ],
+      "cap": 1.4,
+      "length": 1.15,
+      "weight": 700
+    },
+    {
+      "text": "+",
+      "at": [
+        290.77,
+        10.91
+      ],
+      "cap": 1.4,
+      "length": 1.34,
+      "weight": 700
+    },
+    {
+      "ring": [
+        287.14,
+        10.91
+      ],
+      "r": 0.96
+    },
+    {
+      "dot": [
+        287.14,
+        10.91
+      ],
+      "r": 0.29
+    },
+    {
+      "line": [
+        [
+          285.03,
+          10.91
+        ],
+        [
+          286.18,
+          10.91
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          288.09,
+          10.91
+        ],
+        [
+          289.43,
+          10.91
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "box": [
+        211.14,
+        4.59,
+        6.89,
+        3.06
+      ],
+      "fill": "$accent",
+      "radius": 0.3
+    },
+    {
+      "text": "KICK",
+      "at": [
+        214.59,
+        6.13
+      ],
+      "cap": 1.5,
+      "length": 5.17,
+      "weight": 700
+    },
+    {
+      "box": [
+        7.85,
+        17.42,
+        16.46,
+        2.87
+      ],
+      "fill": "$accent",
+      "radius": 0.3
+    },
+    {
+      "text": "LOWER PARAM",
+      "at": [
+        16.08,
+        18.95
+      ],
+      "cap": 1.4,
+      "length": 15.12,
+      "weight": 700
+    },
+    {
+      "text": "PANIC",
+      "at": [
+        16.46,
+        29.67
+      ],
+      "cap": 1.5,
+      "length": 6.32,
+      "weight": 700
+    },
+    {
+      "text": "DRUM KIT",
+      "at": [
+        73.12,
+        7.08
+      ],
+      "cap": 1.4,
+      "length": 9.95,
+      "weight": 700
+    },
+    {
+      "text": "SELECT",
+      "at": [
+        73.12,
+        9.57
+      ],
+      "cap": 1.4,
+      "length": 7.66,
+      "weight": 700
+    },
+    {
+      "text": "STORE KIT",
+      "at": [
+        70.83,
+        20.67
+      ],
+      "cap": 1.5,
+      "length": 11.87,
+      "weight": 700
+    },
+    {
+      "text": "DRUM",
+      "at": [
+        88.44,
+        7.08
+      ],
+      "cap": 1.4,
+      "length": 6.51,
+      "weight": 700
+    },
+    {
+      "text": "SELECT",
+      "at": [
+        88.44,
+        9.57
+      ],
+      "cap": 1.4,
+      "length": 7.66,
+      "weight": 700
+    },
+    {
+      "text": "STORE DRUM",
+      "at": [
+        87.86,
+        20.67
+      ],
+      "cap": 1.5,
+      "length": 13.78,
+      "weight": 700
+    },
+    {
+      "text": "DRUM KIT / VALUE",
+      "at": [
+        116.19,
+        6.51
+      ],
+      "cap": 2,
+      "length": 31.58,
+      "weight": 700
+    },
+    {
+      "text": "CH SELECT",
+      "at": [
+        154.1,
+        7.08
+      ],
+      "cap": 1.6,
+      "length": 12.63,
+      "weight": 700
+    },
+    {
+      "icon": "left",
+      "at": [
+        146.06,
+        7.08
+      ],
+      "size": 1.8
+    },
+    {
+      "icon": "right",
+      "at": [
+        162.14,
+        7.08
+      ],
+      "size": 1.8
+    },
+    {
+      "text": "PAD FOLLOW",
+      "at": [
+        154.1,
+        9.76
+      ],
+      "cap": 1.3,
+      "length": 13.02,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "MONO GROUP",
+      "at": [
+        145.67,
+        21.44
+      ],
+      "cap": 1.5,
+      "length": 14.55,
+      "weight": 700
+    },
+    {
+      "text": "EDIT ALL CH",
+      "at": [
+        163.09,
+        21.44
+      ],
+      "cap": 1.5,
+      "length": 13.4,
+      "weight": 700
+    },
+    {
+      "text": "CHANNELS",
+      "at": [
+        188.94,
+        9.0
+      ],
+      "cap": 1.5,
+      "length": 11.87,
+      "weight": 700
+    },
+    {
+      "text": "1",
+      "at": [
+        175.34,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        180.51,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "3",
+      "at": [
+        185.68,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "4",
+      "at": [
+        192.0,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "5",
+      "at": [
+        197.17,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "6",
+      "at": [
+        202.34,
+        19.91
+      ],
+      "cap": 1.5,
+      "length": 0.96,
+      "weight": 700
+    },
+    {
+      "text": "PEAK/FOCUS",
+      "at": [
+        212.48,
+        13.02
+      ],
+      "cap": 1.3,
+      "length": 13.78,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "TRIG/MONO",
+      "at": [
+        211.52,
+        16.08
+      ],
+      "cap": 1.3,
+      "length": 11.87,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "NOISE",
+      "at": [
+        87.86,
+        24.12
+      ],
+      "cap": 1.6,
+      "length": 7.27,
+      "weight": 800
+    },
+    {
+      "text": "CLICK",
+      "at": [
+        121.75,
+        24.12
+      ],
+      "cap": 1.6,
+      "length": 6.89,
+      "weight": 800
+    },
+    {
+      "text": "TONE",
+      "at": [
+        104.71,
+        42.11
+      ],
+      "cap": 1.6,
+      "length": 6.51,
+      "weight": 800
+    },
+    {
+      "text": "MIX",
+      "at": [
+        163.86,
+        42.11
+      ],
+      "cap": 1.6,
+      "length": 4.59,
+      "weight": 800
+    },
+    {
+      "text": "REVERB",
+      "at": [
+        189.32,
+        22.97
+      ],
+      "cap": 1.6,
+      "length": 9.19,
+      "weight": 800
+    },
+    {
+      "text": "DELAY",
+      "at": [
+        189.32,
+        41.35
+      ],
+      "cap": 1.6,
+      "length": 8.04,
+      "weight": 800
+    },
+    {
+      "text": "RESONANCE",
+      "at": [
+        72.36,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 11.49,
+      "weight": 700
+    },
+    {
+      "text": "FILT TYPE",
+      "at": [
+        72.36,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 11.1,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "FREQ",
+      "at": [
+        89.32,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 5.51,
+      "weight": 700
+    },
+    {
+      "text": "DYN FILTER",
+      "at": [
+        89.32,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 11.1,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        106.28,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 6.89,
+      "weight": 700
+    },
+    {
+      "text": "MODE",
+      "at": [
+        106.28,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        123.24,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 6.89,
+      "weight": 700
+    },
+    {
+      "text": "TYPE",
+      "at": [
+        123.24,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "EQ FREQ",
+      "at": [
+        140.2,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 9.65,
+      "weight": 700
+    },
+    {
+      "text": "EQ GAIN",
+      "at": [
+        140.2,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 9.38,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "DIST",
+      "at": [
+        157.16,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 5.51,
+      "weight": 700
+    },
+    {
+      "text": "TYPE",
+      "at": [
+        157.16,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "REVERB",
+      "at": [
+        174.12,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 8.27,
+      "weight": 700
+    },
+    {
+      "text": "DELAY",
+      "at": [
+        174.12,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 6.7,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "COLOR",
+      "at": [
+        191.08,
+        26.8
+      ],
+      "cap": 1.25,
+      "length": 6.89,
+      "weight": 700
+    },
+    {
+      "text": "TYPE",
+      "at": [
+        191.08,
+        29.86
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "SPECTRA",
+      "at": [
+        72.36,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 9.65,
+      "weight": 700
+    },
+    {
+      "text": "WAVE",
+      "at": [
+        72.36,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "FREQ",
+      "at": [
+        89.32,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 5.51,
+      "weight": 700
+    },
+    {
+      "text": "DYN FILTER",
+      "at": [
+        89.32,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 11.1,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        106.28,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 6.89,
+      "weight": 700
+    },
+    {
+      "text": "MODE",
+      "at": [
+        106.28,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "BEND",
+      "at": [
+        123.24,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 5.51,
+      "weight": 700
+    },
+    {
+      "text": "TIME",
+      "at": [
+        123.24,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 5.36,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        140.2,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 6.89,
+      "weight": 700
+    },
+    {
+      "text": "SCL PRE",
+      "at": [
+        140.2,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 9.38,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "NOISE LVL",
+      "at": [
+        157.16,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 11.49,
+      "weight": 700
+    },
+    {
+      "text": "TONE LVL",
+      "at": [
+        157.16,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 10.72,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "CH LEVEL",
+      "at": [
+        174.12,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 11.03,
+      "weight": 700
+    },
+    {
+      "text": "PAN",
+      "at": [
+        174.12,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 4.02,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "RATE",
+      "at": [
+        191.08,
+        44.98
+      ],
+      "cap": 1.25,
+      "length": 5.51,
+      "weight": 700
+    },
+    {
+      "text": "FEEDBACK",
+      "at": [
+        191.08,
+        48.05
+      ],
+      "cap": 1.25,
+      "length": 10.72,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "COPY",
+      "at": [
+        70.83,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 5.21,
+      "weight": 700
+    },
+    {
+      "text": "PASTE",
+      "at": [
+        87.79,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 6.51,
+      "weight": 700
+    },
+    {
+      "text": "SYSTEM",
+      "at": [
+        104.75,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 7.81,
+      "weight": 700
+    },
+    {
+      "text": "MIDI",
+      "at": [
+        121.71,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 5.21,
+      "weight": 700
+    },
+    {
+      "text": "PAD MODE",
+      "at": [
+        138.67,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 10.41,
+      "weight": 700
+    },
+    {
+      "text": "PAD THRES",
+      "at": [
+        155.63,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 11.72,
+      "weight": 700
+    },
+    {
+      "text": "PAD SENS",
+      "at": [
+        172.59,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 10.41,
+      "weight": 700
+    },
+    {
+      "text": "BPM",
+      "at": [
+        189.55,
+        59.92
+      ],
+      "cap": 1.5,
+      "length": 3.91,
+      "weight": 700
+    },
+    {
+      "text": "SWAP",
+      "at": [
+        79.44,
+        63.55
+      ],
+      "cap": 1.3,
+      "length": 5.74,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "INIT SOUND",
+      "at": [
+        163.86,
+        63.55
+      ],
+      "cap": 1.3,
+      "length": 12.63,
+      "weight": 700,
+      "color": "$accent"
+    },
+    {
+      "text": "SHIFT/EXIT",
+      "at": [
+        217.27,
+        29.86
+      ],
+      "cap": 1.5,
+      "length": 11.87,
+      "weight": 700
+    },
+    {
+      "text": "TRIG/",
+      "at": [
+        217.27,
+        45.18
+      ],
+      "cap": 1.5,
+      "length": 6.13,
+      "weight": 700
+    },
+    {
+      "text": "TAP BPM",
+      "at": [
+        217.27,
+        47.86
+      ],
+      "cap": 1.5,
+      "length": 9.19,
+      "weight": 700
+    },
+    {
+      "text": "SOLO PART",
+      "at": [
+        217.65,
+        61.26
+      ],
+      "cap": 1.5,
+      "length": 11.87,
+      "weight": 700
+    },
+    {
+      "text": "MASTER LEVEL",
+      "at": [
+        274.5,
+        16.85
+      ],
+      "cap": 1.5,
+      "length": 16.08,
+      "weight": 700
+    },
+    {
+      "text": "nord drum 3P",
+      "at": [
+        266.27,
+        60.3
+      ],
+      "cap": 6,
+      "length": 32.92,
+      "weight": 600
+    },
+    {
+      "text": "modeling percussion synthesizer",
+      "at": [
+        266.27,
+        66.42
+      ],
+      "cap": 1.7,
+      "length": 32.92,
+      "weight": 700
+    },
+    {
+      "text": "HANDMADE IN SWEDEN BY CLAVIA DMI AB  v2.0",
+      "at": [
+        90.93,
+        69.1
+      ],
+      "cap": 1.3,
+      "length": 58.58,
+      "weight": 700
+    }
+  ]
+}

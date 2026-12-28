@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blokas/midihub.back": {
+      "panel": "#77797c",
+      "ink": "#f4f4f2",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": []
+}

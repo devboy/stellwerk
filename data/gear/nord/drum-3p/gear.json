@@ -1,0 +1,643 @@
+{
+  "id": "nord/drum-3p",
+  "manufacturer": "Nord",
+  "model": "Drum 3P",
+  "description": "Six channel modeling percussion synthesizer with six pads, a kick trigger input and MIDI",
+  "kind": [
+    "drum-machine"
+  ],
+  "size": {
+    "widthMm": 299,
+    "heightMm": 48.5,
+    "depthMm": 281
+  },
+  "body": {
+    "widthMm": 299,
+    "depthMm": 281,
+    "heightMm": 36,
+    "frontHeightMm": 22,
+    "edgeMm": 1.5,
+    "feetMm": 0,
+    "color": "#a9132c"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "lowerParam",
+        "label": "Lower Param / Panic",
+        "xMm": 16.46,
+        "yMm": 24.12,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "kitSelect",
+        "label": "Drum Kit Select / Store Kit",
+        "xMm": 70.83,
+        "yMm": 14.93,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "drumSelect",
+        "label": "Drum Select / Store Drum",
+        "xMm": 87.86,
+        "yMm": 14.93,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "chLeft",
+        "label": "Ch Select left / Mono Group",
+        "xMm": 145.67,
+        "yMm": 14.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "chRight",
+        "label": "Ch Select right / Edit All Ch",
+        "xMm": 162.71,
+        "yMm": 14.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "resonance",
+        "label": "Noise Resonance / Filt Type",
+        "xMm": 70.83,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "noiseFreq",
+        "label": "Noise Freq / Dyn Filter",
+        "xMm": 87.79,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "noiseDecay",
+        "label": "Noise Decay / Mode",
+        "xMm": 104.75,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "click",
+        "label": "Click Level / Type",
+        "xMm": 121.71,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "eq",
+        "label": "EQ Freq / EQ Gain",
+        "xMm": 138.67,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "dist",
+        "label": "Dist / Type",
+        "xMm": 155.63,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "reverb",
+        "label": "Reverb / Delay amount",
+        "xMm": 172.59,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "color",
+        "label": "Reverb Color / Type",
+        "xMm": 189.55,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "spectra",
+        "label": "Tone Spectra / Wave / Copy",
+        "xMm": 70.83,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "toneFreq",
+        "label": "Tone Freq / Dyn Filter / Paste",
+        "xMm": 87.79,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "toneDecay",
+        "label": "Tone Decay / Mode / System",
+        "xMm": 104.75,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "bend",
+        "label": "Bend / Time / MIDI",
+        "xMm": 121.71,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "pitch",
+        "label": "Pitch / Scl Pre / Pad Mode",
+        "xMm": 138.67,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "noiseLevel",
+        "label": "Noise Lvl / Tone Lvl / Pad Thres",
+        "xMm": 155.63,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "chLevel",
+        "label": "Ch Level / Pan / Pad Sens",
+        "xMm": 172.59,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "rate",
+        "label": "Delay Rate / Feedback / BPM",
+        "xMm": 189.55,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "shift",
+        "label": "Shift / Exit",
+        "xMm": 217.27,
+        "yMm": 35.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "tap",
+        "label": "Trig / Tap BPM / Solo Part",
+        "xMm": 217.27,
+        "yMm": 53.02,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8,
+        "keycap": {
+          "widthMm": 11.4,
+          "heightMm": 5.6
+        },
+        "color": "#b9bbbd"
+      },
+      {
+        "id": "dial",
+        "label": "Dial",
+        "xMm": 44.6,
+        "yMm": 45.75,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "master",
+        "label": "Master Level",
+        "xMm": 274.5,
+        "yMm": 28.14,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "diameterMm": 13.5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "flutes": 20,
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pad1",
+        "label": "Pad 1",
+        "xMm": 52.85,
+        "yMm": 126.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      },
+      {
+        "id": "pad2",
+        "label": "Pad 2",
+        "xMm": 150.63,
+        "yMm": 126.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      },
+      {
+        "id": "pad3",
+        "label": "Pad 3",
+        "xMm": 247.78,
+        "yMm": 126.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      },
+      {
+        "id": "pad4",
+        "label": "Pad 4",
+        "xMm": 52.85,
+        "yMm": 224,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      },
+      {
+        "id": "pad5",
+        "label": "Pad 5",
+        "xMm": 150.63,
+        "yMm": 224,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      },
+      {
+        "id": "pad6",
+        "label": "Pad 6",
+        "xMm": 247.78,
+        "yMm": 224,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "grip": "pad",
+        "diameterMm": 90,
+        "keycap": {
+          "widthMm": 95,
+          "heightMm": 95
+        },
+        "color": "#232326",
+        "riseMm": 4
+      }
+    ],
+    "screens": [
+      {
+        "x": 99.16,
+        "y": 9.95,
+        "width": 15.89,
+        "height": 11.49,
+        "color": "#4a0b10"
+      },
+      {
+        "x": 118.11,
+        "y": 9.95,
+        "width": 15.89,
+        "height": 11.49,
+        "color": "#4a0b10"
+      },
+      {
+        "x": 173.62,
+        "y": 10.91,
+        "width": 13.78,
+        "height": 6.51,
+        "color": "#0e0e10"
+      },
+      {
+        "x": 190.47,
+        "y": 10.91,
+        "width": 13.78,
+        "height": 6.51,
+        "color": "#0e0e10"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "midiOut",
+        "label": "MIDI OUT",
+        "xMm": 45.2,
+        "yMm": 18.94,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.5,
+        "socket": "din"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI IN",
+        "xMm": 64.9,
+        "yMm": 18.94,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.5,
+        "socket": "din"
+      },
+      {
+        "id": "kick",
+        "label": "KICK trigger input",
+        "xMm": 83.59,
+        "yMm": 17.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "outL",
+        "label": "LEFT OUT",
+        "xMm": 246.72,
+        "yMm": 17.68,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "outR",
+        "label": "RIGHT OUT",
+        "xMm": 263.64,
+        "yMm": 17.68,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      },
+      {
+        "id": "phones",
+        "label": "PHONES",
+        "xMm": 283.08,
+        "yMm": 15.91,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "OFF/ON",
+        "xMm": 24.75,
+        "yMm": 12.12,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "On",
+        "keycap": {
+          "widthMm": 7,
+          "heightMm": 4
+        },
+        "axis": "horizontal",
+        "color": "#1a1a1d"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 7.58,
+        "y": 3.03,
+        "diameterMm": 5.56,
+        "color": "#1a1a1d"
+      },
+      {
+        "x": 114.39,
+        "y": 3.03,
+        "diameterMm": 5.56,
+        "color": "#1a1a1d"
+      },
+      {
+        "x": 189.39,
+        "y": 3.03,
+        "diameterMm": 5.56,
+        "color": "#1a1a1d"
+      },
+      {
+        "x": 291.41,
+        "y": 3.03,
+        "diameterMm": 5.56,
+        "color": "#1a1a1d"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.nordkeyboards.com/products/nord-drum-3p/specifications/",
+      "label": "Maker's specifications: 299 x 48.5 x 281 mm, connections"
+    },
+    {
+      "url": "https://web.archive.org/web/20240902135238/https://www.nordkeyboards.com/wt/documents/97/Nord%20Drum%203P%20English%20User%20Manual%20v1.x%20Edition%20C.pdf",
+      "label": "Maker's manual, Internet Archive 2024-09-02: controls, order of the rear jacks"
+    },
+    {
+      "url": "https://web.archive.org/web/20261001091706/https://assets.nordkeyboards.com/media/original_images/Drum_3P_-_Panel.jpg",
+      "label": "Maker's pictures of the panel and the back, Internet Archive 2026-10-01: places and colours, measured; the height of the back is read from them and that of the front edge estimated"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "variants": {
+    "nord/drum-3p.back": {
+      "panel": "#a9132c",
+      "ink": "#f4f1ee",
+      "field": "#1a1a1d",
+      "accent": "#e8354d",
+      "lamp": "#ff3b30",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        6.06,
+        9.6,
+        9.6,
+        10.1
+      ],
+      "fill": "$field",
+      "radius": 0.5
+    },
+    {
+      "ring": [
+        10.86,
+        14.9
+      ],
+      "r": 2.53,
+      "fill": "$panel",
+      "color": "$panel"
+    },
+    {
+      "ring": [
+        10.86,
+        14.9
+      ],
+      "r": 0.76,
+      "fill": "$ink",
+      "color": "$ink"
+    },
+    {
+      "text": "nord drum 3P",
+      "at": [
+        165.91,
+        16.67
+      ],
+      "cap": 11,
+      "length": 135.1,
+      "weight": 500
+    }
+  ]
+}
