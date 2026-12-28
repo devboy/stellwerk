@@ -1,0 +1,283 @@
+{
+  "id": "qu-bit-electronix/tri-ger",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Tri-ger",
+  "aliases": [
+    "Triger"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Three-channel pattern recorder: play rhythms on three large buttons, loop them unquantised with tempo, roll, mute and punch-in recording, and clock the rest of the system from the loop length.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 37,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://static1.squarespace.com/static/56feccc7a3360c08ffa34ed4/t/570fcbf960b5e9bed4e6e932/1460653053119/Tri-ger_Manual.pdf",
+    "label": "Maker manual: max current +12V 160mA, -12V 37mA"
+  },
+  "ports": [
+    {
+      "id": "playGate",
+      "label": "Play/pause gate",
+      "xMm": 15.0,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "clockOut",
+      "label": "clock out",
+      "xMm": 35.1,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "out 1",
+      "xMm": 55.7,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "retriggerGate",
+      "label": "retrigger gate",
+      "xMm": 7.0,
+      "yMm": 29.0,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "rollGate",
+      "label": "roll gate",
+      "xMm": 22.8,
+      "yMm": 29.0,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "clockDivisionCv",
+      "label": "clock division CV",
+      "xMm": 35.6,
+      "yMm": 29.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "out 2",
+      "xMm": 48.3,
+      "yMm": 29.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "out 3",
+      "xMm": 63.8,
+      "yMm": 29.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "tempoCv",
+      "label": "tempo CV",
+      "xMm": 35.6,
+      "yMm": 42.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "rollRateCv",
+      "label": "roll rate CV",
+      "xMm": 35.6,
+      "yMm": 56.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "play",
+      "label": "Play/pause",
+      "xMm": 15.0,
+      "yMm": 42.8,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#eceeee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "retrigger",
+      "label": "retrigger",
+      "xMm": 7.0,
+      "yMm": 56.6,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#eceeee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "roll",
+      "label": "roll",
+      "xMm": 23.0,
+      "yMm": 56.6,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#eceeee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "rec",
+      "label": "rec",
+      "xMm": 11.2,
+      "yMm": 68.7,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#eceeee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "alt",
+      "label": "alt",
+      "xMm": 59.8,
+      "yMm": 68.7,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#eceeee",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "arcade1",
+      "label": "Channel 1 button",
+      "xMm": 35.5,
+      "yMm": 81.2,
+      "kind": "button",
+      "diameterMm": 24.0,
+      "physicalType": "pushbutton",
+      "color": "#f7f7f5",
+      "capFinish": "plastic",
+      "bezel": "#cfd4d4"
+    },
+    {
+      "id": "arcade2",
+      "label": "Channel 2 button",
+      "xMm": 21.6,
+      "yMm": 107.2,
+      "kind": "button",
+      "diameterMm": 24.0,
+      "physicalType": "pushbutton",
+      "color": "#f7f7f5",
+      "capFinish": "plastic",
+      "bezel": "#cfd4d4"
+    },
+    {
+      "id": "arcade3",
+      "label": "Channel 3 button",
+      "xMm": 49.4,
+      "yMm": 107.2,
+      "kind": "button",
+      "diameterMm": 24.0,
+      "physicalType": "pushbutton",
+      "color": "#f7f7f5",
+      "capFinish": "plastic",
+      "bezel": "#cfd4d4"
+    },
+    {
+      "id": "clockDivision",
+      "label": "clock division",
+      "xMm": 56.1,
+      "yMm": 42.5,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tempo",
+      "label": "tempo",
+      "xMm": 47.9,
+      "yMm": 56.5,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rollRate",
+      "label": "roll rate",
+      "xMm": 63.9,
+      "yMm": 56.5,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#18191b",
+      "bodyColor": "#18191b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/legacy",
+      "label": "Qu-Bit legacy page: the module and its manual"
+    },
+    {
+      "url": "https://static1.squarespace.com/static/56feccc7a3360c08ffa34ed4/t/570fcbf960b5e9bed4e6e932/1460653053119/Tri-ger_Manual.pdf",
+      "label": "Tri-ger manual: front picture, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

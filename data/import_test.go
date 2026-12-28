@@ -26,6 +26,8 @@ var listedUnderOthers = []listing{
 	{hexinverter, "Mutant Bassdrum", 13, "erica-synths/mutant-bassdrum"},
 	{hexinverter, "Mutant Brain", 8, "erica-synths/mutant-brain"},
 	{hexinverter, "Mindphaser", 30, "erica-synths/mindphaser"},
+	{hexinverter, "Mutant BD9", 13, "erica-synths/mutant-bd9"},
+	{hexinverter, "Mutant Clap", 13, "erica-synths/mutant-clap"},
 	{soundhack, "Echophon", 20, "make-noise/echophon"},
 	{soundhack, "Erbe-Verb", 20, "make-noise/erbe-verb"},
 	{soundhack, "Mimeophon", 16, "make-noise/mimeophon"},

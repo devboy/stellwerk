@@ -1,0 +1,421 @@
+{
+  "id": "orthogonal-devices/er-102",
+  "manufacturer": "Orthogonal Devices",
+  "model": "ER-102",
+  "aliases": [
+    "ER-102 Sequencer Controller"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Expander for the ER-101: up to 99 parts chosen by voltage, step groups with transforms and three modulation buses, step, real-time and alter recording from CV and gate inputs, and storage on a microSD card.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.orthogonaldevices.com/er-102",
+    "label": "Maker page: max 80mA from +12V only"
+  },
+  "screens": [
+    {
+      "x": 10.99,
+      "y": 28.66,
+      "width": 14.4,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 10.99,
+      "y": 44.76,
+      "width": 14.4,
+      "height": 8.38,
+      "color": "#560000"
+    }
+  ],
+  "ports": [
+    {
+      "id": "select",
+      "label": "SELECT",
+      "xMm": 49.59,
+      "yMm": 32.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "activate",
+      "label": "ACTIVATE",
+      "xMm": 63.6,
+      "yMm": 32.85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modXCv",
+      "label": "mod X CV",
+      "xMm": 49.59,
+      "yMm": 48.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modXGate",
+      "label": "mod X GATE",
+      "xMm": 63.6,
+      "yMm": 48.81,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modYCv",
+      "label": "mod Y CV",
+      "xMm": 49.59,
+      "yMm": 64.78,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modYGate",
+      "label": "mod Y GATE",
+      "xMm": 63.6,
+      "yMm": 64.78,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modZCv",
+      "label": "mod Z CV",
+      "xMm": 49.59,
+      "yMm": 80.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "modZGate",
+      "label": "mod Z GATE",
+      "xMm": 63.6,
+      "yMm": 80.88,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "a1",
+      "label": "A-1 (cv-a)",
+      "xMm": 21.59,
+      "yMm": 97.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "a2",
+      "label": "A-2 (cv-b)",
+      "xMm": 35.59,
+      "yMm": 97.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "ad1",
+      "label": "AD-1 (gate)",
+      "xMm": 49.59,
+      "yMm": 97.37,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "punch",
+      "label": "PUNCH IN/OUT",
+      "xMm": 63.6,
+      "yMm": 97.37,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "d1",
+      "label": "D-1 (insert)",
+      "xMm": 21.59,
+      "yMm": 113.33,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "d2",
+      "label": "D-2 (delete)",
+      "xMm": 35.59,
+      "yMm": 113.33,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "ad2",
+      "label": "AD-2 (duration)",
+      "xMm": 49.59,
+      "yMm": 113.33,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "resetTo",
+      "label": "RESET TO",
+      "xMm": 7.45,
+      "yMm": 16.88,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "transition",
+      "label": "TRANSITION",
+      "xMm": 21.85,
+      "yMm": 16.88,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "last",
+        "first",
+        "user"
+      ],
+      "default": "first"
+    },
+    {
+      "id": "transitionFocus",
+      "label": "TRANSITION focus",
+      "xMm": 35.59,
+      "yMm": 16.88,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "storage",
+      "label": "STORAGE",
+      "xMm": 48.15,
+      "yMm": 16.88,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "eject",
+        "admin",
+        "user"
+      ],
+      "default": "user"
+    },
+    {
+      "id": "partFocus",
+      "label": "PART focus",
+      "xMm": 35.59,
+      "yMm": 32.85,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "groupFocus",
+      "label": "GROUP focus",
+      "xMm": 35.59,
+      "yMm": 48.81,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "deselect",
+      "label": "(DE)SELECT",
+      "xMm": 7.45,
+      "yMm": 64.78,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "invert",
+      "label": "INVERT",
+      "xMm": 21.59,
+      "yMm": 64.78,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "rotate",
+      "label": "ROTATE",
+      "xMm": 35.59,
+      "yMm": 64.78,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "modifier",
+      "label": "GROUP MODIFIERS shape",
+      "xMm": 7.72,
+      "yMm": 81.14,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "low",
+        "slope",
+        "high"
+      ],
+      "default": "slope"
+    },
+    {
+      "id": "channel",
+      "label": "GROUP MODIFIERS channel",
+      "xMm": 18.84,
+      "yMm": 81.14,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "Z",
+        "Y",
+        "X"
+      ],
+      "default": "Y"
+    },
+    {
+      "id": "modifierFocus",
+      "label": "GROUP MODIFIERS focus",
+      "xMm": 35.59,
+      "yMm": 80.88,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "arm",
+      "label": "ARM",
+      "xMm": 7.45,
+      "yMm": 98.15,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#d42a22",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "recordMode",
+      "label": "RECORD MODE",
+      "xMm": 7.72,
+      "yMm": 113.6,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "real-time",
+        "step",
+        "alter"
+      ],
+      "default": "step"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 63.6,
+      "yMm": 113.33,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#d42a22",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.orthogonaldevices.com/er-102",
+      "label": "Orthogonal Devices product page: width, depth, current"
+    },
+    {
+      "url": "https://docs.orthogonaldevices.com/images/er-102-manual-v2.04.pdf",
+      "label": "ER-102 user manual, firmware 2.04: front panel drawing, jacks, controls, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

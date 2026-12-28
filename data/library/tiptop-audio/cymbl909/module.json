@@ -1,0 +1,219 @@
+{
+  "id": "tiptop-audio/cymbl909",
+  "manufacturer": "Tiptop Audio",
+  "model": "CYMBL909",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "The TR-909 crash and ride as two voices, each with level, tune with voltage control, accent with its own input, gate input and output.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 33,
+    "minus12Ma": 22,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20201202122438/http://tiptopaudio.com/909-2/",
+    "label": "Maker page, archived 2020-12-02: Size 8HP, Depth 36mm, +12V 33mA / -12V 22mA"
+  },
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "ports": [
+    {
+      "id": "crVcTune",
+      "label": "CRASH VC-TUNE",
+      "xMm": 10.1,
+      "yMm": 50.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "crAccentIn",
+      "label": "CRASH ACCENT IN",
+      "xMm": 10.1,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "crGate",
+      "label": "CR GATE",
+      "xMm": 10.1,
+      "yMm": 98.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "crOut",
+      "label": "CR OUT",
+      "xMm": 10.1,
+      "yMm": 113.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "rdVcTune",
+      "label": "RIDE VC-TUNE",
+      "xMm": 30.45,
+      "yMm": 50.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "rdAccentIn",
+      "label": "RIDE ACCENT IN",
+      "xMm": 30.45,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "CV / gate",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "rdGate",
+      "label": "RD GATE",
+      "xMm": 30.45,
+      "yMm": 98.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "rdOut",
+      "label": "RD OUT",
+      "xMm": 30.45,
+      "yMm": 113.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    }
+  ],
+  "controls": [
+    {
+      "id": "crLevel",
+      "label": "CRASH LEVEL",
+      "xMm": 10.1,
+      "yMm": 14.7,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "crTune",
+      "label": "CRASH TUNE",
+      "xMm": 10.1,
+      "yMm": 33.35,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "crAccent",
+      "label": "CRASH ACCENT",
+      "xMm": 10.1,
+      "yMm": 68.5,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rdLevel",
+      "label": "RIDE LEVEL",
+      "xMm": 30.45,
+      "yMm": 14.7,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rdTune",
+      "label": "RIDE TUNE",
+      "xMm": 30.45,
+      "yMm": 33.35,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rdAccent",
+      "label": "RIDE ACCENT",
+      "xMm": 30.45,
+      "yMm": 68.5,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#2a2b2d",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20201202122438/http://tiptopaudio.com/909-2/",
+      "label": "Tiptop Audio 909 drum modules page, archived 2020-12-02: width, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20210411154255/https://www.tiptopaudio.com/manuals/Tiptop_Audio_CYMBL909_ns.pdf",
+      "label": "CYMBL909 user guide, archived 2021-04-11: white front picture, jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

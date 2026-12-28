@@ -1044,6 +1044,9 @@
 	"cosmotronic/messor": [
 		"12520fe6ee3ea2e4"
 	],
+	"cosmotronic/peradam": [
+		"84a34c1939b6632a"
+	],
 	"cre8audio/cellz": [
 		"16912aec8b348502",
 		"6138705fb22f2f6d"
@@ -1778,12 +1781,18 @@
 		"62b1b40cac748d70",
 		"efa02a37c6c5c42c"
 	],
+	"erica-synths/mutant-bd9": [
+		"3ababf61e93d075f"
+	],
 	"erica-synths/mutant-brain": [
 		"2bf8e4be3bc052a1",
 		"7844d9c4fdee1e21",
 		"a322b838deb5c8d2",
 		"c9a3eaf842e6b041",
 		"d538b907dd94b6c9"
+	],
+	"erica-synths/mutant-clap": [
+		"5af5b593852ce62c"
 	],
 	"erica-synths/mutant-hihats": [
 		"01e7bb2c24f2cd4d",
@@ -2820,6 +2829,9 @@
 	"make-noise/xpo": [
 		"38822b6323e1734b"
 	],
+	"malekko-heavy-industry/anti-oscillator": [
+		"a3d2773bf8421b56"
+	],
 	"malekko-heavy-industry/mix-4": [
 		"39b8c6b552299d1d"
 	],
@@ -3372,6 +3384,12 @@
 	"ohmforce/bohm-performer": [
 		"edfa55cd0541756c"
 	],
+	"orthogonal-devices/er-101": [
+		"22567028c9f514a8"
+	],
+	"orthogonal-devices/er-102": [
+		"26647407903f4e85"
+	],
 	"orthogonal-devices/er-301": [
 		"263b0f4e0e9b15a8",
 		"730e9ae7cb36f301"
@@ -3680,6 +3698,9 @@
 	],
 	"qu-bit-electronix/surface": [
 		"1cfe80b78a9d0b11"
+	],
+	"qu-bit-electronix/tri-ger": [
+		"a805bd125038a438"
 	],
 	"rabid-elephant/natural-gate": [
 		"510151a194789c13"
@@ -4111,6 +4132,9 @@
 	],
 	"tiptop-audio/cp909": [
 		"83fef2a131d72a11"
+	],
+	"tiptop-audio/cymbl909": [
+		"d9e302435c442ed6"
 	],
 	"tiptop-audio/fold-processor": [
 		"ac0fed69b95b7d53"

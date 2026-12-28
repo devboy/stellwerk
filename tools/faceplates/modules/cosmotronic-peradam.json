@@ -1,0 +1,378 @@
+{
+ "variants": {
+  "cosmotronic/peradam": {
+   "panel": "#201f1e",
+   "ink": "#f2f2ee",
+   "finish": "powder"
+  }
+ },
+ "maker": "COSMOTRONIC",
+ "title": {
+  "text": "PERADAM",
+  "at": [
+   25.4,
+   3.2
+  ],
+  "cap": 2.6,
+  "weight": 800,
+  "length": 14.4
+ },
+ "screwStyle": "oval",
+ "sign": {
+  "at": [
+   25.4,
+   125.4
+  ],
+  "cap": 2.4,
+  "weight": 800,
+  "slant": 9
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    4.1,
+    47.5,
+    4.4,
+    29.4
+   ],
+   "radius": 0.5,
+   "weight": 0.55
+  },
+  {
+   "box": [
+    16.9,
+    47.5,
+    4.4,
+    29.4
+   ],
+   "radius": 0.5,
+   "weight": 0.55
+  },
+  {
+   "box": [
+    29.6,
+    47.5,
+    4.4,
+    29.4
+   ],
+   "radius": 0.5,
+   "weight": 0.55
+  },
+  {
+   "box": [
+    42.2,
+    47.5,
+    4.4,
+    29.4
+   ],
+   "radius": 0.5,
+   "weight": 0.55
+  },
+  {
+   "text": "DRIVE",
+   "at": [
+    25.8,
+    28.1
+   ],
+   "cap": 2.0,
+   "weight": 800
+  },
+  {
+   "arc": [
+    10.8,
+    35.5
+   ],
+   "r": 7.6,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "arc": [
+    40.0,
+    35.5
+   ],
+   "r": 7.6,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "text": "90",
+   "at": [
+    10.8,
+    28.0
+   ],
+   "cap": 1.35,
+   "weight": 700,
+   "badge": {
+    "fill": "$panel",
+    "shape": "box",
+    "width": 3.2,
+    "height": 2.0,
+    "radius": 0
+   }
+  },
+  {
+   "text": "135",
+   "at": [
+    2.9,
+    30.6
+   ],
+   "cap": 1.35,
+   "weight": 700,
+   "badge": {
+    "fill": "$panel",
+    "shape": "box",
+    "width": 3.6,
+    "height": 2.0,
+    "radius": 0
+   }
+  },
+  {
+   "text": "45",
+   "at": [
+    18.9,
+    30.6
+   ],
+   "cap": 1.35,
+   "weight": 700,
+   "badge": {
+    "fill": "$panel",
+    "shape": "box",
+    "width": 2.8,
+    "height": 2.0,
+    "radius": 0
+   }
+  },
+  {
+   "text": "180",
+   "at": [
+    5.4,
+    41.7
+   ],
+   "cap": 1.35,
+   "weight": 700
+  },
+  {
+   "text": "0",
+   "at": [
+    16.2,
+    41.7
+   ],
+   "cap": 1.35,
+   "weight": 700
+  },
+  {
+   "text": "PHASE",
+   "at": [
+    10.8,
+    44.4
+   ],
+   "cap": 2.0,
+   "weight": 800
+  },
+  {
+   "text": "BOTH",
+   "at": [
+    40.0,
+    28.0
+   ],
+   "cap": 1.35,
+   "weight": 700,
+   "badge": {
+    "fill": "$panel",
+    "shape": "box",
+    "width": 5.6,
+    "height": 2.0,
+    "radius": 0
+   }
+  },
+  {
+   "text": "ODD",
+   "at": [
+    33.9,
+    41.7
+   ],
+   "cap": 1.35,
+   "weight": 700
+  },
+  {
+   "text": "EVEN",
+   "at": [
+    46.3,
+    41.7
+   ],
+   "cap": 1.35,
+   "weight": 700
+  },
+  {
+   "text": "HARMONICS",
+   "at": [
+    39.9,
+    44.4
+   ],
+   "cap": 2.0,
+   "weight": 800
+  },
+  {
+   "text": "FEEDBACK",
+   "at": [
+    10.9,
+    68.6
+   ],
+   "cap": 1.8,
+   "weight": 800,
+   "rotate": -90
+  },
+  {
+   "text": "BLEND",
+   "at": [
+    39.9,
+    71.0
+   ],
+   "cap": 1.8,
+   "weight": 800,
+   "rotate": -90
+  },
+  {
+   "text": "LOW",
+   "at": [
+    19.1,
+    79.0
+   ],
+   "cap": 2.0,
+   "weight": 800
+  },
+  {
+   "text": "HIGH",
+   "at": [
+    31.9,
+    79.0
+   ],
+   "cap": 2.0,
+   "weight": 800
+  },
+  {
+   "shape": [
+    [
+     28.0,
+     82.3
+    ],
+    [
+     29.5,
+     84.1
+    ],
+    [
+     28.0,
+     85.9
+    ]
+   ],
+   "fill": "$ink"
+  },
+  {
+   "text": "+6dB",
+   "at": [
+    25.7,
+    88.1
+   ],
+   "cap": 1.6,
+   "weight": 800
+  },
+  {
+   "text": "FB",
+   "at": [
+    9.5,
+    97.6
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "DRIVE",
+   "at": [
+    41.3,
+    97.6
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "PHASE",
+   "at": [
+    20.3,
+    105.9
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "HARM",
+   "at": [
+    30.5,
+    105.9
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "IN",
+   "at": [
+    5.2,
+    119.7
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "FB",
+   "at": [
+    15.2,
+    119.7
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "INJECT",
+   "at": [
+    25.3,
+    119.7
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "DRIVE",
+   "at": [
+    35.5,
+    119.7
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "text": "OUT",
+   "at": [
+    45.6,
+    119.7
+   ],
+   "cap": 1.8,
+   "weight": 800
+  },
+  {
+   "box": [
+    41.3,
+    108.3,
+    8.6,
+    13.5
+   ],
+   "radius": 1.0,
+   "weight": 0.3
+  }
+ ]
+}
