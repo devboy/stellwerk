@@ -31,15 +31,24 @@ export type Standing = {
   place: Place;
   loose?: readonly Loose[];
   hangs?: boolean;
+  /** It is deleted: nothing of it is seen, and its place is kept for when it is brought back. */
+  deleted?: boolean;
 } & Footprint;
 export type Measured = Pick<Standing, 'size' | 'beside' | 'loose' | 'hangs'>;
 
 /** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
 export const present = (
   things: readonly Thing[],
-  atHand: string | null | null,
+  atHand: string | null,
   deleted: ReadonlySet<string>,
 ): readonly Thing[] => things.filter(({ rack }) => !rack || rack === atHand || !deleted.has(rack));
+
+/** The ones `present` leaves out. */
+export const absent = (
+  things: readonly Thing[],
+  atHand: string | null,
+  deleted: ReadonlySet<string>,
+): readonly Thing[] => things.filter(({ rack }) => rack && rack !== atHand && deleted.has(rack));
 
 /** The things with what it takes to draw and measure them; one whose rack or gear is not there is left out. */
 export const standingOf = (
@@ -56,6 +65,16 @@ export const standingOf = (
     if (!taken) return [];
     return [{ thing, name: device?.model ?? rackName(thing.rack!), ...taken, place: inMillimetres(thing.place) }];
   });
+
+/**
+ * The places that deleted racks keep. Whatever looks for a free place is told of them along with what stands there, and
+ * nothing that draws or counts is.
+ */
+export const keptPlaces = (
+  away: readonly Thing[],
+  footprints: ReadonlyMap<string, Measured>,
+  rackName: (rack: string) => string,
+): Standing[] => standingOf(away, new Map(), footprints, rackName).map(item => ({ ...item, deleted: true }));
 
 export const partsOf = (
   things: readonly Thing[],
@@ -92,7 +111,10 @@ export function whyNot(wanted: Standing, standing: readonly Standing[]): string 
   const own = outlinesOf(wanted),
     others = standing.filter(({ thing }) => thing.id !== wanted.thing.id),
     hit = others.find(other => outlinesOf(other).some(taken => own.some(part => !fits(part, taken))));
-  if (hit) return `Too close to the ${hit.name}`;
+  if (hit)
+    return hit.deleted
+      ? `That place is kept for ${hit.name}, which is deleted and can be brought back`
+      : `Too close to the ${hit.name}`;
   if (!others.length) return null;
   // The desk is measured from the first thing, also while that is the one being moved.
   const known = standing.some(({ thing }) => thing.id === wanted.thing.id),

@@ -20,10 +20,11 @@ import {
   type SessionState,
 } from '../session.ts';
 import { createKeptSteps, type StepRecords } from '../history/keptSteps.ts';
-import type { Step, Way } from '../history/steps.ts';
+import type { Moved, Step, Way } from '../history/steps.ts';
 import { createInView, DESK, type RackId } from '../inView/inView.ts';
 import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { rackNameOf } from '../rackNames.ts';
+import { nextSerial } from '../session/history.ts';
 import { createPage, type PageState } from '../session/page.ts';
 import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskStore } from './deskDocument.ts';
 import { createHub } from './hub.ts';
@@ -136,21 +137,37 @@ export function createRacks(
 
   async function step(way: Way, only?: number | null): Promise<boolean> {
     const sight = hub.inSight(),
-      next = way === 'redo' ? await hub.upcoming(way, sight) : null,
+      next = await hub.upcoming(way, sight),
       inView = view.now().rack,
       // The one that goes may have been taken to hand again meanwhile.
-      goes = inView !== null && !!next?.deleted?.includes(inView);
+      goes = way === 'redo' && inView !== null && !!next?.deleted?.includes(inView);
     if (goes && !next!.parts.length) {
       const kept = deskDocument()?.state(),
         gone = await desks.deletedRacks(),
         other = kept?.desk.things.find(({ rack }) => rack && !next!.deleted!.includes(rack) && !gone.has(rack))?.rack;
-      // A kept desk stays; a rack without one gives way to the first one.
-      if ((other || !kept?.revision) && !(await take(other ? documentOf(other) : null))) return false;
+      // A kept desk stays; a rack without one gives way to the one it did before, or else to the first one.
+      const instead = other ?? next!.moved?.to ?? RACK_ID;
+      if ((other || !kept?.revision) && !(await take(documentOf(instead)))) return false;
     }
     if (!(await hub.step(way, sight, only))) return false;
     await view.gather();
     await view.stay(goes);
+    if (way === 'undo' && next?.moved) await take(documentOf(next.moved.from));
+    // A step of the list may change no document in view, which would say nothing.
+    listChange = next?.deleted
+      ? { serial: nextSerial(), how: way === 'undo' ? 'undone' : 'redone', title: next.title ?? 'Deleted a rack' }
+      : null;
+    listeners.forEach(listener => listener());
     return true;
+  }
+
+  /** The last step of the list of desks and racks that was taken back or made again. */
+  let listChange: LastChange | null = null;
+  function dismissLastChange() {
+    hub.beside().forEach(document => document.dismissLastChange());
+    if (!listChange) return;
+    listChange = null;
+    listeners.forEach(listener => listener());
   }
 
   let deletedElsewhere: RackId | null = null;
@@ -181,9 +198,9 @@ export function createRacks(
   const take = (document: Document | null) =>
     view.take(document?.rack ?? RACK_ID, held => sessionOf(held)?.take(document));
 
-  /** The latest change of any document on the desk at hand, with the rack it was in if that is another one. */
+  /** The latest change of the list or of any document on the desk at hand, with its rack if that is another one. */
   function latestChange(): LastChange | null {
-    let latest: LastChange | null = null;
+    let latest = listChange;
     for (const document of hub.beside()) {
       const change = document.state().lastChange;
       if (!change || change.serial <= (latest?.serial ?? 0)) continue;
@@ -336,10 +353,10 @@ export function createRacks(
      * These racks have just been deleted in the list, which is one step of Undo. The desk they stood on keeps their places,
      * and stays in view without them.
      */
-    async deleted(racks: readonly string[]): Promise<number> {
+    async deleted(racks: readonly string[], moved?: Moved): Promise<number> {
       // A deletion is said once, by who asked for it: what was said before it would come up again with its Undo.
-      hub.beside().forEach(document => document.dismissLastChange());
-      const noted = hub.together([], { title: 'Deleted a rack', deleted: racks }),
+      dismissLastChange();
+      const noted = hub.together([], { title: 'Deleted a rack', deleted: racks, moved }),
         { rack } = view.now();
       if (rack !== null && racks.includes(rack)) await view.stay(true);
       // A step of no parts is always made.
@@ -376,7 +393,7 @@ export function createRacks(
         racks,
       );
       // Said once, like that of a rack.
-      if (step !== null) hub.beside().forEach(document => document.dismissLastChange());
+      if (step !== null) dismissLastChange();
       return step;
     },
     /** Names a desk that is not in view; the one in view is named by the edit, like any change of it. */
@@ -435,6 +452,6 @@ export function createRacks(
     redo: () => step('redo'),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),
-    dismissLastChange: () => hub.beside().forEach(document => document.dismissLastChange()),
+    dismissLastChange,
   };
 }

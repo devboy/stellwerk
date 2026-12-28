@@ -1,5 +1,5 @@
 /** What an edit would do to the racks and the desk, with every rule that may refuse it. Nothing is written here. */
-import type { Definition, Desk, DeskOp, Gear, Project } from '../../generated/contracts.ts';
+import type { Definition, Desk, DeskOp, Gear, Project, Thing } from '../../generated/contracts.ts';
 import type { Measured } from '../desk/layout.ts';
 import type { Tag } from '../tags.ts';
 import { colorCables, tagCable, unplugCables, untagCable } from './cableEdits.ts';
@@ -19,6 +19,8 @@ export type Snapshot = {
   racks: ReadonlyMap<string, Project>;
   /** As it is seen, or that of the rack alone while none is kept. */
   desk: Desk;
+  /** The things of deleted racks, which the desk as it is seen leaves out; their places stay theirs. */
+  away?: readonly Thing[];
   gear: ReadonlyMap<string, Gear>;
   /** What `needsOf` asked for: full modules by id, and/or the listed library. */
   library: readonly Definition[];

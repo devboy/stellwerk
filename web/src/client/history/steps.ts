@@ -10,6 +10,9 @@ export const otherWay = (way: Way): Way => (way === 'undo' ? 'redo' : 'undo');
 
 /** What a document is called here: a rack by its id, a desk with `desk/` before it. */
 export type DocumentId = string;
+/** The rack that was in view and was deleted, and the one taken instead; none if its desk stayed in view. */
+export type Moved = { from: string; to?: string };
+
 /** What one step did to one document: its revision before and after, where they are known. */
 export type Part = { id: DocumentId; from: string | undefined; to: string | undefined };
 
@@ -23,6 +26,8 @@ export type Step = {
   parts: readonly Part[];
   /** The racks it deleted. Set, even if to none, it was done in the list of desks and racks, which counts on every desk. */
   deleted?: readonly string[];
+  /** Where a deletion changed what is in view: Undo goes back there. */
+  moved?: Moved;
   /** The desk it was made on, or the rack where that stood on none. A deletion is of no single one. */
   on?: DocumentId;
 };

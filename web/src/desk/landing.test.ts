@@ -16,7 +16,14 @@ const ids = () => {
 };
 
 test('a rack asked for from a rack that stood alone starts the desk with both, beside one another', () => {
-  const from = { desk: null, rack: 'rack', standing: [standing('rack', 'rack')], studio: [], known: new Set(['rack']) };
+  const from = {
+    desk: null,
+    rack: 'rack',
+    standing: [standing('rack', 'rack')],
+    studio: [],
+    keptPlaces: [],
+    known: new Set(['rack']),
+  };
   const step = landing(from, 'fresh', 'New rack', { width: 500, depth: 300 }, ids())!;
   assert.deepEqual(step.desk, { ownOf: 'rack' });
   assert.deepEqual(step.members, ['rack', 'fresh']);
@@ -27,7 +34,14 @@ test('a rack asked for from a rack that stood alone starts the desk with both, b
 
 test('on a desk that is there it adds only the new one, and says nothing without room', () => {
   const desk = { format: 1, id: 'd', things: [{ id: 't', rack: 'rack', place: { x: 0, z: 0 } }], cables: [] };
-  const from = { desk, rack: 'rack', standing: [standing('t', 'rack')], studio: [], known: new Set(['rack']) };
+  const from = {
+    desk,
+    rack: 'rack',
+    standing: [standing('t', 'rack')],
+    studio: [],
+    keptPlaces: [],
+    known: new Set(['rack']),
+  };
   const step = landing(from, 'fresh', 'New rack', { width: 500, depth: 300 }, ids())!;
   assert.deepEqual(
     step.ops.map(op => op.put!.thing.rack),
