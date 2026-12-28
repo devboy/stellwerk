@@ -1,0 +1,405 @@
+{
+  "id": "wmd/cosmic-debris",
+  "manufacturer": "WMD",
+  "model": "Cosmic Debris",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A stereo delay and reverb made with Infrasonic Audio: sixteen delay lines with filters, moving from tight echoes to wide ambience or shimmer. It is meant to be played, with blast, freeze, kill and a saved snapshot under buttons.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/cosmic-debris",
+    "label": "Maker manual, typical power: +12V 130mA, -12V 8mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 4.38,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 14.47,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 41
+    },
+    {
+      "id": "killIn",
+      "label": "KILL !",
+      "xMm": 24.89,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 82
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 35.06,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 33
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME",
+      "xMm": 45.32,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 74
+    },
+    {
+      "id": "sprayCv",
+      "label": "SPRAY",
+      "xMm": 55.57,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "scatterCv",
+      "label": "SCATTER",
+      "xMm": 65.83,
+      "yMm": 101.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 66
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 75.67,
+      "yMm": 101.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 17
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 4.38,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE",
+      "xMm": 14.47,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 41
+    },
+    {
+      "id": "modCv",
+      "label": "MOD",
+      "xMm": 24.89,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 82
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FBACK",
+      "xMm": 35.06,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 33
+    },
+    {
+      "id": "widthCv",
+      "label": "WIDTH",
+      "xMm": 45.32,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 74
+    },
+    {
+      "id": "centerCv",
+      "label": "CENTER",
+      "xMm": 55.57,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX",
+      "xMm": 65.83,
+      "yMm": 113.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 66
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 75.67,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 17
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 12.74,
+      "yMm": 30.19,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "spray",
+      "label": "SPRAY",
+      "xMm": 40.36,
+      "yMm": 30.35,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "scatter",
+      "label": "SCATTER",
+      "xMm": 67.48,
+      "yMm": 30.27,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 9.1,
+      "yMm": 55.08,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 71.2,
+      "yMm": 55.08,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 9.26,
+      "yMm": 80.3,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "center",
+      "label": "CENTER",
+      "xMm": 60.54,
+      "yMm": 78.4,
+      "kind": "knob",
+      "diameterMm": 11.8,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 40.19,
+      "yMm": 57.15,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#f4f4f2",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4",
+      "faceShare": 0.66
+    },
+    {
+      "id": "width",
+      "label": "WIDTH",
+      "xMm": 40.77,
+      "yMm": 84.44,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#2c2c30",
+      "bodyColor": "#232327",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 5.71,
+      "yMm": 12.9,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    },
+    {
+      "id": "blast",
+      "label": "BLAST",
+      "xMm": 36.97,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 49.87,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    },
+    {
+      "id": "kill",
+      "label": "KILL !",
+      "xMm": 62.69,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 75.59,
+      "yMm": 17.2,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    },
+    {
+      "id": "snapshot",
+      "label": "SNAPSHOT",
+      "xMm": 75.26,
+      "yMm": 86.67,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#f1f1ef"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 73.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 73.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/cosmic-debris",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
