@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
 import { useRackName } from '../client/rackNames';
-import { RACK_ID } from '../planning/model/workspace';
+import type { Project } from '../generated/contracts';
 import type { Action, Feature, Workbench } from './api';
 import { rackInBar } from './visiting';
 import { menuEntries, rackMenu, STUDIO_MENU, visitMenu } from './projectMenus';
@@ -13,7 +13,7 @@ import { counted } from '../model/counted';
 export type SaveState = { text: string; problem?: boolean };
 
 /** A rack's menu says whose it is, and how large. */
-function headingOf(name: string, { instances, case: inCase }: Workbench['project']) {
+function headingOf(name: string, { instances, case: inCase }: Project) {
   const size = sizeOf(inCase),
     modules = counted(instances.length, 'module');
   return [name, modules, size && `${size.hp} HP`].filter(Boolean).join(' · ');
@@ -21,7 +21,7 @@ function headingOf(name: string, { instances, case: inCase }: Workbench['project
 
 /** Who this is, what stands on the desk and in which state the rack at hand is, and the main menu. */
 export function ProjectBar({
-  workbench: { document, project: own, shown },
+  workbench: { rack, shown },
   title: given,
   state,
   sign,
@@ -35,9 +35,10 @@ export function ProjectBar({
   sign: Feature['sign'];
   actions: readonly Action[];
 }) {
-  const rackName = useRackName(document?.rack ?? RACK_ID),
-    { title, project } = rackInBar({ shown, title: given, rackName, project: own }),
-    heading = headingOf(title.text, project);
+  // Without a rack in view, and none that is only looked at, the bar names no rack and has no menu of one.
+  const rackName = useRackName(rack?.id ?? ''),
+    { title, project } = rackInBar({ shown, title: given, rackName, project: rack?.project }),
+    heading = project && headingOf(title.text, project);
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>
       <Logo />
@@ -45,7 +46,7 @@ export function ProjectBar({
       <DeskBar
         {...desk}
         atHand={
-          title.naming ? (
+          heading === undefined ? null : title.naming ? (
             <RackName key={title.text} name={title.text} {...title.naming} />
           ) : (
             <RackMenu

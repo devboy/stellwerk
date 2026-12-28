@@ -1,15 +1,12 @@
-import { backend } from '../../backend';
-import type { Project } from '../../generated/contracts';
-import { RACK_ID } from '../model/workspace';
+import { backend } from '../../backend/index.ts';
+import type { Project } from '../../generated/contracts.ts';
+import { RACK_ID } from '../model/workspace.ts';
 
 /** Stands for the real rack as it was when it was locked. It can only be looked at. */
 export const AS_LOCKED = 'locked';
 
 /** The rack a version is, as operations name it. Undefined stands for the current rack itself, as in the workbench. */
 export const rackOfVersion = (id: string): string | undefined => (id === RACK_ID ? undefined : id);
-
-/** All desks as they are kept, also those of racks that are not open. */
-export const keptDesks = async () => (await backend().loadDesks()).desks.map(({ desk }) => desk);
 
 /**
  * What a file holds, and how its rack stands to those here; `target` names the rack to hold it against, and `member`

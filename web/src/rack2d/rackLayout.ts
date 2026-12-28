@@ -58,6 +58,22 @@ export function union(a: Bounds, b: Bounds): Bounds {
   };
 }
 
+/** The picture of a desk without a rack: no case, no row and nothing of a rack's own, only where the things are. */
+export function caseless(content: Bounds, things: ReadonlyMap<string, Bounds>): RackLayout {
+  const nothing = { x: content.x, y: content.y, width: 0, height: 0 };
+  return {
+    caseBounds: nothing,
+    rows: [],
+    rowById: new Map(),
+    deskItems: [],
+    deskBounds: nothing,
+    content,
+    home: content,
+    things,
+    modules: new Map(),
+  };
+}
+
 /** The panel's place in a row, centred between the rails. */
 export function placedBounds(row: RowLayout, definition: Definition, xHp: number): Bounds {
   const size = moduleSize(definition);

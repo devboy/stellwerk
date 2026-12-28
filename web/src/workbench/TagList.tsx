@@ -1,3 +1,4 @@
+import { NOTHING_PATCHED } from '../model/patched';
 import { useState } from 'react';
 import { Button, IconButton, Swatch, TextArea, TextField } from '../design';
 import { createNames } from '../model/names';
@@ -11,7 +12,7 @@ import { useSavedText } from '../views/useSavedText';
 export type DeskLine = { id: string; color: string; title: string };
 
 function TagEditor({
-  workbench: { project, tags, tagFilter },
+  workbench: { rack, tags, tagFilter },
   between,
   tag,
 }: {
@@ -33,7 +34,8 @@ function TagEditor({
   const note = useSavedText(tag.annotation, annotation =>
     tags.change(current => changeTag(current, tag.id, { annotation })),
   );
-  const names = createNames(project),
+  const project = rack?.project ?? NOTHING_PATCHED,
+    names = createNames(project),
     cables: DeskLine[] = [
       ...project.patch.connections.map(({ id, color = '', from, to }) => ({
         id,

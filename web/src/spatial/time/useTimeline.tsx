@@ -20,20 +20,15 @@ const touched = ({ modules, cables, controls }: RackComparison) => [
  * is one save and one step to undo.
  */
 export function useTimeline(workbench: Workbench): Feature {
-  const {
-      project,
-      history: { past, future },
-      sheet,
-      openSheet,
-      show,
-      light,
-      showCables,
-      change,
-      canChange,
-      shown,
-    } = workbench,
-    open = sheet === HISTORY;
-  const states = useMemo(() => (open ? historyStates(past, project, future) : []), [open, past, project, future]),
+  const { rack, sheet, openSheet, show, light, showCables, canChange, shown } = workbench,
+    open = !!rack && sheet === HISTORY;
+  const project = rack?.project,
+    past = rack?.history.past,
+    future = rack?.history.future;
+  const states = useMemo(
+      () => (open && project ? historyStates(past!, project, future!) : []),
+      [open, past, project, future],
+    ),
     now = states.findIndex(({ current }) => current);
   const [chosen, setChosen] = useState<number | null>(null),
     at = Math.max(0, Math.min(states.length - 1, chosen ?? now));
@@ -82,8 +77,9 @@ export function useTimeline(workbench: Workbench): Feature {
   useEffect(() => {
     if (!wanted || shown || !canChange) return;
     setWanted(null);
-    void change(() => wanted);
+    void rack?.change(() => wanted);
   }, [wanted, shown, canChange]);
+  if (!rack) return { actions: [] };
 
   const go = (index: number) => setChosen(Math.max(0, Math.min(states.length - 1, index)));
   const bringBack = () => {
@@ -100,7 +96,7 @@ export function useTimeline(workbench: Workbench): Feature {
       words: 'history time undo scrub back',
       group: 'Plan',
       keys: ['z'],
-      when: () => past.length + future.length > 0 && !shown,
+      when: () => rack.history.past.length + rack.history.future.length > 0 && !shown,
       run: () => openSheet(HISTORY),
     },
     {

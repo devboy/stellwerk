@@ -1,4 +1,6 @@
-import { SPEAKERS, type DeskEnd, type Project } from '../generated/contracts.ts';
+import { SPEAKERS, type DeskEnd } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
+import { LEAST_WIDTH_MM, leastAcross } from '../views/subject.ts';
 import { scoped } from '../model/desk/ends.ts';
 import { yawOf } from '../model/desk/place.ts';
 import { indexProject } from '../model/projectIndex.ts';
@@ -7,7 +9,7 @@ import { boardOffsets, moved, movedLayout, unionOf, type BoardPiece } from './bo
 import type { Bounds, Point } from './camera';
 import { gearLayout, type GearLayout } from './gearLayout.ts';
 import { speakerLayout } from './speakers.ts';
-import { layoutRack, union, type RackLayout } from './rackLayout.ts';
+import { caseless, layoutRack, union, type RackLayout } from './rackLayout.ts';
 
 /** A thing beside the rack at hand, drawn where it lies on the board. */
 export type BoardThing = { bounds: Bounds } & (
@@ -44,22 +46,39 @@ function onTheDesk({
 const rackExtent = (layout: RackLayout) =>
   layout.deskItems.length ? union(layout.caseBounds, layout.deskBounds) : layout.caseBounds;
 
+/** As large as a bare desk is drawn, about the middle of which the + stands. */
+const BARE: Bounds = {
+  x: -LEAST_WIDTH_MM / 2,
+  y: -LEAST_WIDTH_MM / 5,
+  width: LEAST_WIDTH_MM,
+  height: (2 * LEAST_WIDTH_MM) / 5,
+};
+
+/** All that is drawn of the things of a desk without a rack, never narrower than a picture of it may be. */
+function around(things: readonly Bounds[]): Bounds {
+  if (!things.length) return BARE;
+  const all = unionOf(things),
+    [left, right] = leastAcross(all.x, all.x + all.width);
+  return { ...all, x: left, width: right - left };
+}
+
 /**
  * It takes only what moves something on the board, so that the picture is laid out anew for nothing else: a pointer on
  * the desk changes much of the scene, but none of this.
  */
 export function layBoard(
   standing: DeskScene['things'],
-  atHandId: string,
+  atHandId: string | null,
   speakers: boolean,
-  atHand: RackLayout,
+  /** Null without a rack at hand. */
+  atHand: RackLayout | null,
 ): Board {
   const drawn = standing.map(thing => {
     if (thing.kind === 'gear') {
       const layout = gearLayout(thing.gear);
       return { kind: 'gear' as const, thing, layout, extent: layout.extent };
     }
-    const layout = thing.id === atHandId ? atHand : layoutRack(thing.project);
+    const layout = thing.id === atHandId ? atHand! : layoutRack(thing.project);
     return { kind: 'rack' as const, thing, layout, extent: rackExtent(layout) };
   });
   const pieces = drawn.map(({ thing, extent }): BoardPiece => ({
@@ -81,14 +100,16 @@ export function layBoard(
     // Each knows that it stands among others, so that an empty strip of its own is not drawn.
     else others.push({ kind: 'rack', thing: item.thing, bounds, layout: { ...movedLayout(item.layout, by), things } });
   }
-  const home = things.get(atHandId)!;
+  const home = atHandId === null ? undefined : things.get(atHandId)!;
   if (speakers) {
     const layout = speakerLayout(unionOf([...things.values()])),
       thing = { id: SPEAKERS, name: 'Speakers', values: {} };
     things.set(SPEAKERS, layout.extent);
     others.push({ kind: 'gear', thing, bounds: layout.extent, layout });
   }
-  return { others, desk: origin, layout: { ...atHand, home, content: unionOf([...things.values()]), things } };
+  if (atHandId === null) return { others, desk: origin, layout: caseless(around([...things.values()]), things) };
+  const content = unionOf([...things.values()]);
+  return { others, desk: origin, layout: { ...atHand!, home: home!, content, things } };
 }
 
 const movedGear = ({ parts, extent, ...look }: GearLayout, by: Point): GearLayout => ({
@@ -102,21 +123,21 @@ const movedGear = ({ parts, extent, ...look }: GearLayout, by: Point): GearLayou
  * plugs, rings and the cable in hand. A device's sides are modules of it.
  */
 export function joinedDesk(
-  atHand: string,
-  project: Project,
+  atHand: string | null,
+  project: Patched,
   places: ReadonlyMap<string, Bounds>,
   others: readonly BoardThing[],
 ) {
-  const definitions: Project['definitions'] = [],
-    instances: Project['instances'] = [],
+  const definitions: Patched['definitions'][number][] = [],
+    instances: Patched['instances'][number][] = [],
     modules = new Map<string, Bounds>();
   // Definitions are shared as they are, so that what is worked out for one is worked out once.
   const known = new Set<string>();
-  const define = (definition: Project['definitions'][number]) => {
+  const define = (definition: Patched['definitions'][number]) => {
     if (!known.has(definition.id)) (known.add(definition.id), definitions.push(definition));
     return definition.id;
   };
-  const addRack = (idOf: (instance: string) => string, rack: Project, at: ReadonlyMap<string, Bounds>) => {
+  const addRack = (idOf: (instance: string) => string, rack: Patched, at: ReadonlyMap<string, Bounds>) => {
     const { drawn } = indexProject(rack);
     for (const instance of rack.instances) {
       const definition = drawn(instance),
@@ -148,7 +169,7 @@ export function joinedDesk(
     return { instanceId: thing === atHand ? own : scoped(thing, own), portId: port };
   };
   return {
-    project: { ...project, definitions, instances, patch: { connections: [], paths: [] } } as Project,
+    project: { definitions, instances, patch: { connections: [], paths: [] } } as Patched,
     modules: modules as ReadonlyMap<string, Bounds>,
     endpoint,
   };

@@ -81,26 +81,30 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
   };
 
   const opens: Feature['opens'] = planner
-    ? { rack: openRack, desk: openDesk, project: addProject, modulargrid: importSheet }
+    ? { rack: openRack, desk: openDesk, project: addProject, ...(workbench.rack && { modulargrid: importSheet }) }
     : {};
   const open = workbench.desk,
-    rackName = planner?.open.name ?? '';
+    rackName = planner?.open?.name;
   const saves: readonly Saving[] = planner
     ? [
-        {
-          id: 'rack',
-          title: 'This rack',
-          detail: `${rackName}, with its case, cables, knobs and notes.`,
-          name: rackName,
-          save: name => planner.saveRackFile(name),
-        },
+        ...(rackName === undefined
+          ? []
+          : [
+              {
+                id: 'rack' as const,
+                title: 'This rack',
+                detail: `${rackName}, with its case, cables, knobs and notes.`,
+                name: rackName,
+                save: (name: string) => planner.saveRackFile(name),
+              },
+            ]),
         ...(open
           ? [
               {
                 id: 'desk' as const,
                 title: 'This desk',
                 detail: 'Its racks and gear, where they stand and how they are cabled.',
-                name: rackName,
+                name: rackName ?? 'desk',
                 save: (name: string) => planner.saveDeskFile(open.id, name),
               },
             ]

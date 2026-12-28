@@ -2,6 +2,7 @@ import { SPEAKERS, type Project } from '../../generated/contracts.ts';
 import { topDepthMm } from '../../hardware/gearFace.ts';
 import { scoped } from '../../model/desk/ends.ts';
 import { deskPatch } from '../../model/desk/wiring.ts';
+import type { Patched } from '../../model/patched.ts';
 import { joinedDesk, layBoard, type Board } from '../../rack2d/board.ts';
 import { toWorld, type Bounds, type Point } from '../../rack2d/camera.ts';
 import { hangingCurve, pluggedCables } from '../../rack2d/plugs.ts';
@@ -49,7 +50,7 @@ export function planFlat(project: Project, { camera, size }: FlatView, desk?: De
 }
 
 /** What is drawn, with what the cables are plugged into: a device moves as one piece, but its jacks are on its sides. */
-type Drawn = Pick<FlatPlan, 'modules' | 'rows' | 'extent'> & { wiring: Project; panels: ReadonlyMap<string, Bounds> };
+type Drawn = Pick<FlatPlan, 'modules' | 'rows' | 'extent'> & { wiring: Patched; panels: ReadonlyMap<string, Bounds> };
 
 /** The ids of a rack's modules row by row, the ones on its desk apart. */
 const rowsOf = (project: Project, { rows, deskItems }: RackLayout) => ({
@@ -117,7 +118,7 @@ function onBoard(project: Project, desk: DeskScene, { layout, others }: Board): 
 }
 
 /** The desk's cables, each end at the side of a device that has its jack. */
-function wiredOnBoard(project: Project, desk: DeskScene, others: Board['others']) {
+function wiredOnBoard(project: Patched, desk: DeskScene, others: Board['others']) {
   const onSide = ({ instanceId, portId }: { instanceId: string; portId: string }) => {
     const gear = others.find(other => other.kind === 'gear' && other.thing.id === instanceId);
     const side =

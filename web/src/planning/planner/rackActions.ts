@@ -1,11 +1,12 @@
-import { backend } from '../../backend';
-import { asHere, deskOps } from '../../model/desk/arrival';
-import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk';
-import type { Project, RackVersion } from '../../generated/contracts';
-import { sameContent } from '../../model/preserveProjectReferences';
-import { download } from '../../workbench/fileActions';
-import { sameBuild } from '../model/build';
-import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks';
+import { backend } from '../../backend/index.ts';
+import { asHere, deskOps } from '../../model/desk/arrival.ts';
+import { pageDesks } from '../../client/store/pageDesks.ts';
+import { ownDeskId } from '../../model/desk/ownDesk.ts';
+import type { Project, RackVersion } from '../../generated/contracts.ts';
+import { sameContent } from '../../model/preserveProjectReferences.ts';
+import { download } from '../../workbench/fileActions.ts';
+import { sameBuild } from '../model/build.ts';
+import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks.ts';
 import {
   deleteVersions,
   detachVersion,
@@ -19,10 +20,10 @@ import {
   unlockRealRack,
   unmarkRealRack,
   versions,
-} from '../model/workspace';
-import { loadVersionStateNow, noteFile, rackOfVersion, restateRack } from '../store/planningClient';
-import type { PlannerContext } from './context';
-import type { Planner } from '../usePlanner';
+} from '../model/workspace.ts';
+import { loadVersionStateNow, noteFile, rackOfVersion, restateRack } from '../store/planningClient.ts';
+import type { PlannerContext } from './context.ts';
+import type { Planner } from '../usePlanner.ts';
 
 type RackActions = Pick<
   Planner,
@@ -83,9 +84,11 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
+    // A new rack takes its module library from the one in view, so without one none is made.
     newRack: async (name, inCase) => {
       let made: string | null = null;
       await attempt(async () => {
+        if (openId === null) return false;
         await settle(openId);
         const id = await store.empty(openId, name, inCase);
         if (!(await show({ id }))) return false;
@@ -97,6 +100,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     importRack: async (name, inCase, csv, choices) => {
       let made: string | null = null;
       await attempt(async () => {
+        if (openId === null) return false;
         await settle(openId);
         const id = await store.imported(openId, name, inCase, csv, choices);
         if (!(await show({ id }))) return false;
@@ -119,6 +123,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     },
     saveRackFile: called =>
       attempt(async () => {
+        if (openId === null) return false;
         await settle(openId);
         const name = download(await backend().saveRackFile({ rack: rackOfVersion(openId) }), called);
         say(`${version(openId).name} is in ${name}`);
@@ -147,12 +152,12 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const id = found.target!,
           target = version(id).name;
         if (!(await openRack(id)) || !(await changeable(id))) return false;
-        const before = latest.current.project;
+        const before = latest.current.rack!.project;
         if (!sameContent(before, seen)) throw new Error(`${target} has changed meanwhile. Open the file once more.`);
         // A project file doesn't say which rack it is, so there is nothing to note.
         const arrived = spare ? [] : await noteFile(file, id);
         const about = { title: `Took the newer ${target}`, arrived };
-        if (!(await latest.current.change(() => found.taken!, undefined, about))) {
+        if (!(await latest.current.rack!.change(() => found.taken!, undefined, about))) {
           await restateRack(id, arrived, false);
           return false;
         }
@@ -185,15 +190,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
         const own = ownDeskId(first!, []);
-        await backend().changeDesk({
-          id: crypto.randomUUID(),
-          desk: own,
-          base: '',
-          ops: deskOps(
-            emptyDesk(own),
-            asHere(desk, null, own, member => here.get(member)!),
-          ),
-        });
+        await pageDesks.bringDesk(asHere(desk, null, own, member => here.get(member)!));
         if (!(await show(others.find(({ id }) => id === first)!))) return false;
         say('The desk is yours now');
         return true;
@@ -207,7 +204,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         if (!canDelete(workspace, id))
           throw new Error('This is your only rack. Start another one before you delete it.');
         const ids = goesWith(workspace, id).map(item => item.id);
-        if (ids.includes(openId) && !(await openRack(besideDeleted(workspace, id).id))) return false;
+        if (openId !== null && ids.includes(openId) && !(await openRack(besideDeleted(workspace, id).id))) return false;
         await store.change(current => deleteVersions(current, ids));
         latest.current.deletedRacks(ids);
         say(`Deleted ${version(id).name}`, () => latest.current.undo());
@@ -232,11 +229,11 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           source = version(sourceId).name,
           kept = freeName(`${target} before ${source}`);
         await store.copy(targetId, kept);
-        const before = latest.current.project;
+        const before = latest.current.rack!.project;
         const rebuilt = await rebuild(
           targetId,
           async () =>
-            (await latest.current.change(() => wanted, undefined, { title: `Made ${target} like ${source}` })) &&
+            (await latest.current.rack!.change(() => wanted, undefined, { title: `Made ${target} like ${source}` })) &&
             sameBuild((await loadVersionStateNow(targetId)).project, wanted),
         );
         if (!rebuilt) return false;
@@ -255,6 +252,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         await store.change(current => unlockRealRack(current, false));
       }),
     setLocked: async locked => {
+      if (openId === null) return false;
       takeOver([]);
       const other = workspace.realRack?.versionId;
       const saved = await list(current => (locked ? markRealRack(current, openId) : unmarkRealRack(current)));

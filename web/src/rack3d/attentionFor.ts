@@ -37,8 +37,8 @@ const boxPlace = (
 
 type Lightable = { object: THREE.Object3D; bounds: THREE.Box3 };
 type Places = {
-  /** The case and everything mounted in it. */
-  rack: Lightable;
+  /** The case and everything mounted in it, if a rack is at hand. */
+  rack: Lightable | null;
   /** Where a module in focus stands in front of the rack, with its neighbours and the cables between them. */
   closeUp?: Lightable | null;
   panelOf(instanceId: string): PickPanel | undefined;
@@ -50,7 +50,7 @@ export function attentionFor(
   { rack, closeUp, panelOf }: Places,
 ): LitScene {
   const wide = [
-    boxPlace('rack', rack, dusk.rack, AROUND_CASE_MM, POOL_MM),
+    ...(rack ? [boxPlace('rack', rack, dusk.rack, AROUND_CASE_MM, POOL_MM)] : []),
     ...(closeUp ? [boxPlace('close-up', closeUp, LIT.cables, 0, CLOSE_UP_SOFT_MM)] : []),
   ];
   return {

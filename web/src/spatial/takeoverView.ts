@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import type { Project } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
 import type { LitScene } from '../rack3d/attention.ts';
 import type { CameraPose, CameraRig } from '../rack3d/cameraRig.ts';
 import type { KeyPlace } from '../rack3d/lighting.ts';
@@ -10,10 +11,12 @@ import type { Director } from './motion/director.ts';
 
 /** The rack as it is in the project, with everything where it belongs. */
 export type RackAtHome = {
-  project: Project;
+  project: Patched;
+  /** The rack at hand by itself; null without one. */
+  rack: Project | null;
   caseBounds: THREE.Box3;
-  /** Where all of a desk takes part: the project is its whole wiring then, and these are what it was read from. */
-  desk?: { atHand: Project; scene: DeskScene };
+  /** Where all of a desk takes part, what it was read from; the project is its whole wiring then. */
+  desk?: DeskScene;
 };
 
 /** A view that takes the rack over, driven once per frame while it is active, and not at all otherwise. */

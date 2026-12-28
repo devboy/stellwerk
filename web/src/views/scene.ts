@@ -9,6 +9,7 @@ import type { Definition, Endpoint, Instance, Project } from '../generated/contr
 import type { RowReport } from '../casing/places.ts';
 import type { Point as DeskPoint } from '../model/desk/outline.ts';
 import type { DeskScene } from './desk.ts';
+import { NOTHING_PATCHED, type Patched } from '../model/patched.ts';
 
 export type ScenePresentation = {
   faceplateOpacity: number;
@@ -36,6 +37,8 @@ export type CameraRequest = { serial: number } & (
         | 'down'
         | 'holder'
         | 'actual'
+        /** Everything out of view that the cable in hand can go to. */
+        | 'reach'
         /** The whole desk. */
         | 'desk';
     }
@@ -80,15 +83,35 @@ export type FoundModules = {
   close(): void;
 };
 
-/** What both views show. */
-export type SceneState = {
-  /** Names what is shown: what a view remembers, such as where its camera was, holds for that alone. */
-  opened: string;
+/** What the views show only of a rack at hand. */
+export type SceneRack = {
   /** With whatever is in the user's hand already in it. */
   project: Project;
   selectedInstanceId: string | null;
   selectedIds: ReadonlySet<string>;
   part: ModulePart | null;
+  /** Set in case mode: the views say with it where the upright rows are, for the handles on the case. */
+  reportCase: RowReport | null;
+  /** The side of the case is being dragged. */
+  resizingCase: boolean;
+  modulesInHand: ModulesInHand | null;
+  drop: DropPlan | null;
+  /** What stands out in a project that is only being looked at. */
+  marks: readonly RackMark[];
+  /** What a search has found, to stand in front of the rack. */
+  found: FoundModules | null;
+  /** Free stretches the modules in hand would fit into. */
+  fitting: readonly RowStretch[];
+  /** The module the camera stays with while everything else steps back. */
+  focusedId: string | null;
+};
+
+/** What both views show. */
+export type SceneState = {
+  /** Names what is shown: what a view remembers, such as where its camera was, holds for that alone. */
+  opened: string;
+  /** Null without a rack in view. */
+  rack: SceneRack | null;
   selectedCableId: string | null;
   /** All selected cables; `selectedCableId` is set only while there is one. */
   selectedCableIds: ReadonlySet<string>;
@@ -99,25 +122,13 @@ export type SceneState = {
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
   cableInHand: CableInHand | null;
-  /** Set in case mode: the views say with it where the upright rows are, for the handles on the case. */
-  reportCase: RowReport | null;
   /** Counts the clicks with this cable that hit no jack. */
   missedJack: number;
-  modulesInHand: ModulesInHand | null;
-  drop: DropPlan | null;
-  /** What stands out in a project that is only being looked at. */
-  marks: readonly RackMark[];
   /** The modules and jacks in the light; null while everything is. */
   lit: StageLight | null;
-  /** What a search has found, to stand in front of the rack. */
-  found: FoundModules | null;
-  /** Free stretches the modules in hand would fit into. */
-  fitting: readonly RowStretch[];
   presentation: ScenePresentation;
   /** Lets things swing, slide and light up. The user's own choice, whatever the system prefers. */
   animations: boolean;
-  /** The module the camera stays with while everything else steps back. */
-  focusedId: string | null;
   cameraRequest?: CameraRequest;
   /** Whether a plug comes out when it is dragged. */
   pullsPlugs: boolean;
@@ -130,6 +141,13 @@ export type SceneState = {
   /** The pointer or the keyboard is at the +. */
   plusNear?: boolean;
 };
+
+/** The rack as a view hears of it that is not the one asked for: it does not say where the case is. */
+export const unheard = (rack: SceneRack | null, asked: boolean) =>
+  rack && !asked ? { ...rack, reportCase: null } : rack;
+
+/** The patch of the rack at hand, which without one has nothing patched. */
+export const patchOf = ({ rack }: Pick<SceneState, 'rack'>): Patched => rack?.project ?? NOTHING_PATCHED;
 
 /** What both views ask for. */
 export interface SceneActions extends RackHandlers {

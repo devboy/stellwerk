@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react';
-import type { Endpoint, Project } from '../generated/contracts';
+import type { Patched } from '../model/patched.ts';
+import type { Endpoint } from '../generated/contracts';
 import type { JackRing } from '../model/jackRing';
 import { getSceneModules } from '../model/projectIndex';
 import type { Bounds } from './camera';
@@ -25,7 +26,7 @@ export const InvitingJacks = memo(function InvitingJacks({
   ringOf,
   within,
 }: {
-  project: Project;
+  project: Patched;
   modules: ReadonlyMap<string, Bounds>;
   ringOf: (end: Endpoint) => JackRing | null;
   /** Only what stands here can be patched; null for everything. */ within: ReadonlyMap<string, Bounds> | null;

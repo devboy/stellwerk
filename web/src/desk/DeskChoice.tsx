@@ -24,11 +24,11 @@ type Props = {
   /** What of the studio is off the desk, to be set back. */
   studio: readonly { kind: string; name: string }[];
   onStudio(kind: string): void;
-  /** For a rack that isn't in the list yet. */
-  onNewRack(): void;
+  /** For a rack that isn't in the list yet. Left out where none can be made. */
+  onNewRack?: () => void;
   onRackFile(): void;
-  /** The way over to what goes into a rack. */
-  onModules(): void;
+  /** The way over to what goes into a rack, while there is one. */
+  onModules?: () => void;
   onClose(): void;
 };
 
@@ -84,7 +84,7 @@ export function DeskChoice({
     </button>
   );
   const studioFound = studio.filter(({ name }) => matches(name, sought));
-  const take: Readonly<Record<RackWay, () => void>> = {
+  const take: Readonly<Record<RackWay, (() => void) | undefined>> = {
     new: onNewRack,
     file: onRackFile,
     own: () => setPicking(true),
@@ -94,9 +94,11 @@ export function DeskChoice({
   return (
     <Sheet title={ADD_TO_DESK} detail="Everything is to scale" onClose={onClose}>
       <div ref={list} className="desk-choice" data-testid="desk-choice" onKeyDown={move}>
-        <button type="button" className="chip-button desk-choice__over" onClick={onModules}>
-          Add a module instead
-        </button>
+        {onModules && (
+          <button type="button" className="chip-button desk-choice__over" onClick={onModules}>
+            Add a module instead
+          </button>
+        )}
         <div ref={find}>
           <TextField
             label="Find gear"
@@ -112,12 +114,14 @@ export function DeskChoice({
           <section aria-label="A rack">
             <h3 className="k-heading">A rack</h3>
             <div>
-              {rackWays(racks.length).map(way => (
-                <button key={way} type="button" className="desk-offer" onClick={take[way]}>
-                  <strong>{WAYS[way][0]}</strong>
-                  <small>{WAYS[way][1]}</small>
-                </button>
-              ))}
+              {rackWays(racks.length)
+                .filter(way => take[way])
+                .map(way => (
+                  <button key={way} type="button" className="desk-offer" onClick={take[way]}>
+                    <strong>{WAYS[way][0]}</strong>
+                    <small>{WAYS[way][1]}</small>
+                  </button>
+                ))}
             </div>
           </section>
         )}

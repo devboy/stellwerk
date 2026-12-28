@@ -13,16 +13,26 @@ export function download({ name, content }: { name: string; content: Blob }, cho
 }
 
 /** The longer jobs that have their own sheet. */
-export function fileActions({ openSheet }: Workbench): Action[] {
+export function fileActions({ openSheet, rack }: Workbench): Action[] {
   return [
-    {
-      id: 'library',
-      title: 'Module library',
-      words: 'edit definition import bundle',
-      group: 'Studio',
-      run: () => openSheet('library'),
-    },
-    { id: 'case', title: 'Case settings', words: 'rows geometry hp', group: 'Studio', run: () => openSheet('case') },
+    ...(rack
+      ? ([
+          {
+            id: 'library',
+            title: 'Module library',
+            words: 'edit definition import bundle',
+            group: 'Studio',
+            run: () => openSheet('library'),
+          },
+          {
+            id: 'case',
+            title: 'Case settings',
+            words: 'rows geometry hp',
+            group: 'Studio',
+            run: () => openSheet('case'),
+          },
+        ] satisfies Action[])
+      : []),
     {
       id: 'about',
       title: 'About Stellwerk',

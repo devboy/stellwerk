@@ -1,4 +1,5 @@
 import { LIGHT } from '../design/scene.ts';
+import { patchOf } from '../views/scene.ts';
 import type { KeyPlace } from '../rack3d/lighting.ts';
 import { roomForWords } from '../views/focus/roomForWords.ts';
 import { roomForList } from '../views/searchPlace.ts';
@@ -38,7 +39,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     canvas: host.canvas,
     camera: rig.camera,
     search,
-    found: () => (host.pointerIsFree() ? props().found : null),
+    found: () => (host.pointerIsFree() ? (props().rack?.found ?? null) : null),
     wake: host.wake,
   });
   /** Where to look from at what the search found. */
@@ -64,7 +65,8 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
   const closeUp = (id: string, animated: boolean): CloseShot | null => {
     const request = {
       id,
-      project: props().project,
+      // Only a module of the rack at hand is ever in focus.
+      project: props().rack!.project,
       caseBounds: host.caseBounds(),
       aspect: rig.camera.aspect,
       words: roomForWords(host.viewport().width),
@@ -76,7 +78,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
   };
   /** The module that is to be in focus. */
   const wantedInFocus = () => {
-    const { found, focusedId, modulesInHand } = props();
+    const { found, focusedId = null, modulesInHand } = props().rack ?? {};
     return found || modulesInHand ? null : focusedId;
   };
   /** The views say where their light goes as seen from the rack; the lamps are in the world. */
@@ -87,12 +89,13 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       onto: key.onto.clone().applyMatrix4(host.stands()),
     };
   const showFound = () => {
-    const { project, found, presentation } = props();
+    const { rack, presentation } = props(),
+      found = rack?.found;
     foundFrom =
       takeovers.active() || !found
         ? null
         : search.show({
-            project,
+            project: rack!.project,
             instances: found.instances,
             chosen: found.chosen,
             drawn: found.drawn,
@@ -105,7 +108,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
   };
   /** Puts the module in focus where the props say, and ends a search that they no longer list. */
   const followProps = (animated: boolean) => {
-    const { found, modulesInHand } = props(),
+    const { found, modulesInHand } = props().rack ?? {},
       wanted = wantedInFocus();
     // What was picked up is needed in the hand at once.
     if (!takeovers.active() && wanted !== focus.focused() && !(wanted && closeUp(wanted, animated)))
@@ -144,7 +147,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     remember: takeovers.remember,
     recall: takeovers.recall,
     handOver() {
-      const { modulesInHand } = props();
+      const modulesInHand = props().rack?.modulesInHand;
       if (!modulesInHand) {
         search.emptyHand();
         return;
@@ -155,13 +158,15 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       modules.withhold(search.borrowed());
     },
     refresh() {
-      const { project, opened, animations: moves, modulesInHand, found } = props(),
+      const { rack, opened, animations: moves } = props(),
+        { modulesInHand, found } = rack ?? {},
         // Another rack can know its modules by the same names: nothing travels from the one that was there before.
         animations = moves && opened === refreshedFor;
       refreshedFor = opened;
       // What the hand or a search holds is where they want it.
-      takeovers.refresh(project, host.caseBounds(), animations && !modulesInHand && !found);
-      focus.refresh(project, host.caseBounds(), animations);
+      const home = { project: patchOf(props()), rack: rack?.project ?? null, caseBounds: host.caseBounds() };
+      takeovers.refresh(home, animations && !modulesInHand && !found);
+      if (rack) focus.refresh(rack.project, home.caseBounds, animations);
       if (found) showFound();
     },
     showFound,
@@ -216,7 +221,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     lendSignals() {
       const world = takeovers.signalWorld;
       rack.settle();
-      world.read(props().project, host.caseBounds());
+      world.read(patchOf(props()), host.caseBounds());
       if (world.empty()) return null;
       // Whatever the user last picked out, a film shows all cables alike.
       world.bringForward(null);

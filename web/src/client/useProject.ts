@@ -7,8 +7,9 @@ import { withPositionsRead } from '../model/knobPosition';
 import { RACK_ID } from '../planning/model/workspace';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
+import { pageDesks } from './store/pageDesks';
 import { learnRackNames } from './rackNames';
-import { lastRack, rememberRack } from './lastRack';
+import { openLastRack, rememberWhileShown } from './inView/lastRack';
 import { pageRackList } from './store/pageRackList';
 
 export type { LastChange } from './session';
@@ -39,10 +40,7 @@ export function useProject() {
       },
       HISTORIES,
       {
-        store: {
-          loadDesks: () => backend().loadDesks(),
-          changeDesk: change => backend().changeDesk(change),
-        },
+        store: pageDesks,
         histories: {
           read: desk => readDeskRecord(`desk/${desk}`),
           keep: (desk, history) => keepDeskRecord(`desk/${desk}`, history),
@@ -64,19 +62,9 @@ export function useProject() {
   const desk = useSyncExternalStore(racks.subscribe, racks.desk),
     otherRacks = useSyncExternalStore(racks.subscribe, racks.others),
     deskSought = useSyncExternalStore(racks.subscribe, racks.deskSought);
-  useEffect(() => {
-    // The one used last may be gone, as after other data was opened.
-    void racks.take(lastRack()).then(opened => opened || racks.take(null));
-  }, [racks]);
+  useEffect(() => void openLastRack(racks.take), [racks]);
   const isThere = !!state.snapshot;
-  useEffect(() => {
-    if (!isThere) return;
-    // Switching to a rack uses it, and so does coming back to its window.
-    const remember = () => rememberRack(state.document);
-    remember();
-    window.addEventListener('focus', remember);
-    return () => window.removeEventListener('focus', remember);
-  }, [isThere, state.document]);
+  useEffect(() => (isThere ? rememberWhileShown(state.document) : undefined), [isThere, state.document]);
   useEffect(() => onSavedElsewhere(() => void racks.follow()), [racks]);
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 

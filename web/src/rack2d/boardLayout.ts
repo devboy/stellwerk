@@ -19,7 +19,7 @@ export type BoardPiece = {
   words: number;
 };
 
-/** Where each thing's own origin lies, and where the desk's does, both counted from the origin of the thing at hand. */
+/** Where each thing's own origin lies, and where the desk's does, both counted from the origin of the thing at hand, or without one from the desk's. */
 export type Board = { offsets: ReadonlyMap<string, Point>; desk: Point };
 
 /**
@@ -27,7 +27,7 @@ export type Board = { offsets: ReadonlyMap<string, Point>; desk: Point };
  * one another. Only what stands behind something else makes way upwards; what stands beside it makes way aside.
  * The thing at hand keeps the origin, so that with it alone every number is what it always was.
  */
-export function boardOffsets(pieces: readonly BoardPiece[], atHand: string): Board {
+export function boardOffsets(pieces: readonly BoardPiece[], atHand: string | null): Board {
   const boxes = new Map(
     pieces.map(piece => {
       const { width, height } = piece.extent;
@@ -58,7 +58,7 @@ export function boardOffsets(pieces: readonly BoardPiece[], atHand: string): Boa
       return [piece.id, { x: box.x + piece.words - piece.extent.x, y: box.y + NAME_MM - piece.extent.y }];
     }),
   );
-  const origin = offsets.get(atHand)!,
+  const origin = atHand === null ? { x: 0, y: 0 } : offsets.get(atHand)!,
     from = ({ x, y }: Point) => ({ x: x - origin.x, y: y - origin.y });
   return { offsets: new Map([...offsets].map(([id, at]) => [id, from(at)])), desk: from({ x: 0, y: 0 }) };
 }

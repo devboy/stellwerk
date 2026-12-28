@@ -1,4 +1,5 @@
-import type { Case, Project } from '../generated/contracts';
+import type { Case } from '../generated/contracts';
+import type { RackInView } from '../workbench/api';
 import { makersWord, type MakersWord } from '../model/caseChange';
 import { counted } from '../model/counted';
 import { FormSection } from '../views/ui/FormSection';
@@ -37,7 +38,7 @@ function Specification({ manufacturer, finish, build }: MakersWord) {
 }
 
 export function CaseSettings({
-  project,
+  rack: { project },
   warnings,
   open,
   disabled,
@@ -46,7 +47,7 @@ export function CaseSettings({
   onResize,
   onClose,
 }: {
-  project: Project;
+  rack: RackInView;
   warnings: readonly string[];
   open: boolean;
   disabled: boolean;

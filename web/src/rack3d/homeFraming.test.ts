@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import * as THREE from 'three';
 import { directionOf } from './cameraLimits.ts';
 import { boxCorners, framePoints, type CameraPose } from './cameraRig.ts';
-import { homeFraming } from './homeFraming.ts';
+import { LEAST_WIDTH_MM } from '../views/subject.ts';
+import { deskFraming, homeFraming } from './homeFraming.ts';
 
 const VIEW = { yaw: 0.2, pitch: 0.26, margin: 1.04 };
 const box = (x: number, width: number, height = 500) =>
@@ -50,4 +51,28 @@ test('with the bottom of the picture covered, all of it lands above that', () =>
     home = homeFraming(rack, devices, VIEW, 1.6, { width: 1, height: 0.7, raise: 0.15 });
   assert.ok(seen(all, home, 1.6, 0.3));
   assert.ok(!seen(all, homeFraming(rack, devices, VIEW, 1.6), 1.6, 0.3));
+});
+
+const table = boxCorners(new THREE.Box3(new THREE.Vector3(-800, 0, -200), new THREE.Vector3(800, 0, 500)));
+const sides = (points: readonly THREE.Vector3[]) => new THREE.Box3().setFromPoints([...points]);
+
+test('devices alone are all in the picture, however far apart they stand', () => {
+  const far = [box(0, 340, 60), box(2600, 220, 60)],
+    home = deskFraming(far, table, VIEW, 1.6);
+  assert.ok(seen(far.flat(), home, 1.6));
+  assert.deepEqual([home.yaw, home.pitch], [VIEW.yaw, VIEW.pitch]);
+});
+
+test('one small device is not blown up to fill the picture', () => {
+  const small = box(0, 170, 40),
+    home = deskFraming([small], table, VIEW, 1.6),
+    middle = sides(small).getCenter(new THREE.Vector3()).x;
+  assert.ok(seen(small, home, 1.6));
+  const wide = box(middle - LEAST_WIDTH_MM / 2, LEAST_WIDTH_MM, 40);
+  assert.ok(seen(wide, home, 1.6), 'the least width is in the picture');
+  assert.ok(framePoints(small, VIEW, 1.6).distance < home.distance / 2);
+});
+
+test('a desk with nothing on it is seen as its table', () => {
+  assert.deepEqual(deskFraming([], table, VIEW, 1.6), framePoints(table, VIEW, 1.6));
 });

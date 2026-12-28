@@ -69,9 +69,10 @@ export function useStayingPut(
   store: CameraStore,
   content: Bounds,
   origin: Point | undefined,
-  atHand: string | undefined,
+  /** Null on a desk without a rack at hand, undefined without a desk. */
+  atHand: string | null | undefined,
 ) {
-  const before = useRef<{ atHand: string; origin: Point } | null>(null);
+  const before = useRef<{ atHand: string | null; origin: Point } | null>(null);
   useLayoutEffect(() => {
     const was = before.current;
     before.current = origin && atHand !== undefined ? { atHand, origin } : null;

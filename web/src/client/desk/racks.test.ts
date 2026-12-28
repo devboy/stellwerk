@@ -8,6 +8,7 @@ import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
 import { tagsOfDesk } from '../../model/desk/cableTags.ts';
 import { namesOnCable, tagCables } from '../../model/tags.ts';
+import { openLastRack } from '../inView/lastRack.ts';
 import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
 
 const project = (name: string): Project => ({
@@ -26,7 +27,7 @@ function deskShelf(): DeskKeeping {
   const revision = (desk: Desk) => JSON.stringify(desk);
   return {
     store: {
-      loadDesks: async () => ({
+      desksNow: async () => ({
         desks: [...desks.values()].map(desk => ({ desk: structuredClone(desk), revision: revision(desk) })),
         damaged: [],
       }),
@@ -101,6 +102,10 @@ function open(
 ) {
   let loads = 0,
     offline = false;
+  const lost = new Set<string>(),
+    stalled = new Map<string, Promise<void>>(),
+    /** How a save of the project of this name is answered. */
+    faults = new Map<string, BackendError['kind']>();
   const at = (rack: string | undefined) => {
     const id = rack ?? 'rack';
     if (!stored.has(id)) stored.set(id, { project: project(`${id} 0`), revision: 0 });
@@ -113,12 +118,16 @@ function open(
   });
   const store: Racks = {
     async loadRack({ rack }) {
+      await stalled.get(rack ?? 'rack');
       if (offline) throw new TypeError('offline');
+      if (lost.has(rack ?? 'rack')) throw new BackendError({ kind: 'missing', error: 'It is gone.' });
       loads++;
       return answer(rack);
     },
     async saveRack({ rack, revision, project }) {
       if (revision !== answer(rack).revision) throw new BackendError({ kind: 'conflict', error: 'It has changed.' });
+      const fault = faults.get(project.name);
+      if (fault) throw new BackendError({ kind: fault, error: 'Not like that.' });
       stored.set(rack ?? 'rack', { project: structuredClone(project), revision: at(rack).revision + 1 });
       return answer(rack);
     },
@@ -137,8 +146,16 @@ function open(
   );
   return {
     racks,
+    faults,
     loads: () => loads,
     cutOff: () => (offline = true),
+    lose: (rack: string) => lost.add(rack),
+    /** Holds back reading this rack until the function it gives is called. */
+    stall(rack: string) {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      stalled.set(rack, promise);
+      return resolve;
+    },
     name: (rack: string) => at(rack).project.name,
     rename: (name: string) => () => project(name),
     take: (id: string) => racks.take(id === 'rack' ? null : { rack: id }),
@@ -294,14 +311,14 @@ test('taking the last device off leaves no desk kept, and Undo brings it back, a
   const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
   await first.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
   await first.racks.changeDesk([{ takeAway: { thing: 'octa' } }], 'Took the Octatrack MKII off the desk');
-  assert.deepEqual((await desks.store.loadDesks()).desks, []);
+  assert.deepEqual((await desks.store.desksNow()).desks, []);
 
   const again = open(desks, stored, kept);
   await again.take('rack');
   await settled();
   await again.racks.undo();
   assert.deepEqual(
-    (await desks.store.loadDesks()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
+    (await desks.store.desksNow()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
     ['rack', 'elektron/octatrack-mkii'],
   );
 });
@@ -534,4 +551,187 @@ test('tagging a cable of the rack and one of the desk is one step, taken back an
   await racks.undo();
   await racks.undo();
   assert.deepEqual(labels(), both);
+});
+
+const gearOnly = (id: string): DeskOp[] => [{ put: { thing: { id, gear: 'x/y', place: { x: 9, z: 0 } } } }];
+const standing = (racks: ReturnType<typeof open>['racks']) =>
+  racks.desk()?.desk.things.map(thing => thing.rack ?? thing.id) ?? null;
+
+test('a last rack that is gone at the start gives way to the first one, with its desk', async t => {
+  const desks = deskShelf();
+  const before = open(desks);
+  await before.take('rack');
+  await before.racks.changeDesk(gearOnly('box'), 'gear');
+  const { racks, shown, lose } = open(desks);
+  lose('b');
+  const storage = { getItem: () => JSON.stringify({ rack: 'b' }) };
+  Object.assign(globalThis, { window: { sessionStorage: storage } });
+  t.after(() => void delete (globalThis as { window?: unknown }).window);
+  assert.equal(await openLastRack(racks.take), true);
+  await settled();
+  assert.deepEqual([shown(), racks.state().document, standing(racks)], ['rack 0', null, ['rack', 'box']]);
+});
+
+test('of two racks taken one after the other only the last is in view, with its desk', async () => {
+  const desks = deskShelf();
+  const before = open(desks);
+  for (const id of ['b', 'c']) {
+    await before.take(id);
+    await before.racks.changeDesk(gearOnly(`of-${id}`), 'gear');
+  }
+  const { racks, take, shown } = open(desks);
+  await take('rack');
+  await Promise.all([take('b'), take('c')]);
+  await settled();
+  assert.deepEqual([shown(), standing(racks), [...racks.others()]], ['c 0', ['c', 'of-c'], []]);
+  assert.equal(racks.state().busy, false);
+});
+
+test('a rack another window puts on a desk is shown on it, with what else stands there', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>();
+  const here = open(desks, stored);
+  await here.take('rack');
+  await settled();
+  assert.equal(here.racks.desk(), null);
+  const there = open(desks, stored);
+  await there.take('rack');
+  await there.racks.changeDesk([beside('b')], 'Put b on the desk');
+
+  await here.racks.follow();
+  assert.deepEqual(standing(here.racks), ['rack', 'b']);
+  assert.equal(here.racks.others().get('b')?.name, 'b 0');
+});
+
+test('until its desk has been looked for a rack says so, and a change made meanwhile lands on that desk', async () => {
+  const desks = deskShelf();
+  const gear = gearOnly('box')[0]!;
+  await desks.store.changeDesk({
+    id: 'seed',
+    desk: 'theirs',
+    base: '',
+    ops: [{ put: { thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } } } }, gear],
+  });
+  const { promise, resolve: find } = Promise.withResolvers<void>(),
+    { desksNow } = desks.store;
+  let looks = 0;
+  desks.store.desksNow = async () => {
+    if (!looks++) await promise;
+    return desksNow();
+  };
+  const { racks, take } = open(desks);
+  await take('rack');
+  await settled();
+  assert.deepEqual([racks.deskSought(), racks.desk()], [false, null]);
+  assert.equal(await racks.changeDesk(gearOnly('second'), 'more gear'), true);
+  assert.equal(racks.desk()?.desk.id, 'theirs');
+  find();
+  await settled();
+  assert.equal(racks.deskSought(), true);
+  assert.deepEqual(standing(racks), ['rack', 'box', 'second']);
+  assert.equal((await desksNow()).desks.length, 1);
+});
+
+test('the rack in view stays, with its desk, until the next one has been read', async () => {
+  const desks = deskShelf();
+  const before = open(desks);
+  await before.take('rack');
+  await before.racks.changeDesk([beside('b')], 'Put b on the desk');
+  const { racks, take, shown, stall } = open(desks);
+  await take('rack');
+  await settled();
+  const read = stall('c'),
+    seen = () => [shown(), standing(racks), racks.others().get('b')?.name],
+    here = ['rack 0', ['rack', 'b'], 'b 0'];
+  const taken = take('c');
+  assert.equal(racks.state().busy, true);
+  await settled();
+  assert.deepEqual(seen(), here);
+  read();
+  await taken;
+  await settled();
+  assert.deepEqual([shown(), racks.desk(), racks.others().size], ['c 0', null, 0]);
+});
+
+const dropped = (past: string) => `That step cannot be ${past} any more, so it was dropped: Not like that.`;
+
+test('a step a rule refuses is said once and goes, also from the history kept for another window', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  for (const name of ['a1', 'a2', 'a3']) await first.racks.commit(first.rename(name));
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  again.faults.set('a2', 'invalid');
+  assert.equal(await again.racks.undo(), false);
+  assert.deepEqual([again.name('rack'), again.racks.state().error], ['a3', dropped('undone')]);
+  assert.deepEqual(
+    kept.get(undefined)!.past.map(({ name }) => name),
+    ['rack 0', 'a1'],
+  );
+  assert.equal(await again.racks.undo(), true);
+  assert.equal(again.name('rack'), 'a1');
+
+  again.faults.set('a3', 'invalid');
+  assert.equal(await again.racks.redo(), false);
+  assert.deepEqual([again.name('rack'), again.racks.state().error], ['a1', dropped('redone')]);
+  assert.equal(await again.racks.redo(), false, 'nothing is left to make again');
+});
+
+test('a step of rack and desk that a rule refuses leaves both as they are, and the one below is next', async () => {
+  const { racks, take, rename, name, faults } = open();
+  await take('rack');
+  const box = (id: string, x: number) => [{ put: { thing: { id, gear: 'maker/box', place: { x, z: 0 } } } }];
+  const boxes = () => racks.desk()!.desk.things.flatMap(thing => (thing.gear ? [thing.id] : []));
+  await racks.changeBoth(rename('a1'), box('one', 500), 'Put a box on the desk');
+  await racks.changeBoth(rename('a2'), box('two', 900), 'Put another box on the desk');
+  faults.set('a1', 'invalid');
+  // The desk is taken back first, and comes again when the rack cannot follow.
+  assert.equal(await racks.undo(), false);
+  assert.deepEqual([name('rack'), boxes(), racks.state().error], ['a2', ['one', 'two'], dropped('undone')]);
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual([name('rack'), boxes()], ['rack 0', ['two']]);
+});
+
+test('a step of the desk that a rule refuses is said once and goes', async () => {
+  const desks = deskShelf(),
+    { changeDesk } = desks.store;
+  let ruled = false;
+  desks.store.changeDesk = async change => {
+    if (ruled) throw new BackendError({ kind: 'invalid', error: 'Not like that.' });
+    return changeDesk(change);
+  };
+  const { racks, take } = open(desks);
+  await take('rack');
+  for (const [id, x] of [
+    ['one', 500],
+    ['two', 900],
+  ] as const)
+    await racks.changeDesk([{ put: { thing: { id, gear: 'maker/box', place: { x, z: 0 } } } }], `Put ${id} there`);
+  const boxes = () => racks.desk()!.desk.things.flatMap(thing => (thing.gear ? [thing.id] : []));
+  ruled = true;
+  assert.equal(await racks.undo(), false);
+  assert.deepEqual([boxes(), racks.state().error], [['one', 'two'], dropped('undone')]);
+  ruled = false;
+  // Further back is the step that put the first one there; the second one stays.
+  assert.equal(await racks.undo(), true, racks.state().error);
+  assert.deepEqual(boxes(), ['two']);
+});
+
+test('a step that fails for a passing reason is still the next one afterwards', async () => {
+  for (const kind of ['locked', 'storage', 'missing', 'conflict'] as const) {
+    const { racks, take, rename, name, faults } = open();
+    await take('rack');
+    await racks.commit(rename('a1'));
+    await racks.commit(rename('a2'));
+    faults.set('a1', kind);
+    assert.equal(await racks.undo(), false);
+    faults.clear();
+    racks.discardRecovery();
+    assert.equal(await racks.undo(), true, kind);
+    assert.equal(name('rack'), 'a1', kind);
+  }
 });

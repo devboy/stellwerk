@@ -1,6 +1,6 @@
 /** Reads all that a file with a desk holds, and what of one's own it touches. */
-import { backend } from '../../backend';
 import { askGear } from '../../client/gear';
+import { pageDesks } from '../../client/store/pageDesks';
 import type { Desk, DeskEnd, FileContent, Gear, Project } from '../../generated/contracts';
 import { lostCables } from '../../model/desk/arrival';
 import { endName } from '../../model/desk/cables';
@@ -18,7 +18,7 @@ export async function readDeskFile(file: File, found: FileContent): Promise<Desk
       return asks(member) ? { ...member, seen: await loadVersionNow(member.found.target!) } : member;
     }),
   );
-  const [{ desks }, gear] = await Promise.all([backend().loadDesks(), gearById()]);
+  const [{ desks }, gear] = await Promise.all([pageDesks.desksNow(), gearById()]);
   return { file, desk: found.desk!, members, desks: desks.map(({ desk }) => desk), gear };
 }
 
@@ -46,7 +46,7 @@ export async function twinOf(
  * named by the jacks they have now.
  */
 export async function lostOnDesk(rack: string, seen: Project, next: Project): Promise<string[]> {
-  const [{ desks }, gear] = await Promise.all([backend().loadDesks(), gearById()]);
+  const [{ desks }, gear] = await Promise.all([pageDesks.desksNow(), gearById()]);
   const desk: Desk | undefined = desks
     .map(state => state.desk)
     .find(item => item.things.some(thing => thing.rack === rack));

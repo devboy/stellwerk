@@ -3,8 +3,8 @@ import type { HandFull, RackTarget } from './rackGesture.ts';
 import type { SceneProps } from './scene.ts';
 
 /** What the hand is full of, for what a press means. */
-export const handOf = ({ cableInHand, modulesInHand, desk }: SceneProps): HandFull =>
-  cableInHand || desk?.cableInHand ? 'cable' : modulesInHand ? 'modules' : desk?.inHand ? 'thing' : 'empty';
+export const handOf = ({ cableInHand, rack, desk }: SceneProps): HandFull =>
+  cableInHand || desk?.cableInHand ? 'cable' : rack?.modulesInHand ? 'modules' : desk?.inHand ? 'thing' : 'empty';
 
 /** What a press can do: the rack's own, and with a desk also what is done beside it. */
 export function handlersOf(props: SceneProps) {

@@ -45,16 +45,18 @@ export function SavePage({ savings, first, formats, onClose }: Props) {
         <Button look="main" submit disabled={busy}>
           Save
         </Button>
-        <footer className="files-more">
-          <p className="k-small">Other formats</p>
-          <div className="files-formats">
-            {formats.map(({ id, title, run }) => (
-              <Button key={id} onClick={run}>
-                {title}
-              </Button>
-            ))}
-          </div>
-        </footer>
+        {formats.length > 0 && (
+          <footer className="files-more">
+            <p className="k-small">Other formats</p>
+            <div className="files-formats">
+              {formats.map(({ id, title, run }) => (
+                <Button key={id} onClick={run}>
+                  {title}
+                </Button>
+              ))}
+            </div>
+          </footer>
+        )}
       </form>
     </Sheet>
   );

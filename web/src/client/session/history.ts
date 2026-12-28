@@ -1,6 +1,8 @@
 import type { Project } from '../../generated/contracts';
 import { UNDO_STEPS } from '../../model/limits.ts';
 import { preserveProjectReferences } from '../../model/preserveProjectReferences.ts';
+import { withRepairs } from '../../model/repairs.ts';
+import type { Way } from '../desk/journal.ts';
 import type { KeptHistory } from '../historyStore';
 import { pushUndoSnapshot, recordRedoApplied, recordUndoApplied } from '../projectHistory.ts';
 import type { About, HeldRack, Histories, History, LastChange } from '../session.ts';
@@ -49,6 +51,22 @@ export function createSessionHistory(rack: string | undefined, store: SessionSto
     /** What a file brought with the step that leads to this state. */
     arrivedWith: (target: Project) => about.get(target)?.arrived,
     forget: () => show({ past: [], future: [] }),
+    /** The state the next step that way leads to from `current`, as it can be saved. */
+    leadsTo(way: Way, current: Project): Project | undefined {
+      const kept = store.state()[way === 'undo' ? 'past' : 'future'].at(-1);
+      if (!kept) return undefined;
+      const target = withRepairs(kept, current);
+      if (target !== kept) about.set(target, about.get(kept) ?? {});
+      return target;
+    },
+    /** Lets go of the next step that way, which can never be taken. */
+    drop(way: Way) {
+      const { past, future, snapshot } = store.state();
+      record(
+        way === 'undo' ? { past: past.slice(0, -1), future } : { past, future: future.slice(0, -1) },
+        snapshot!.project,
+      );
+    },
     /** Takes over what was stored, keeping what did not change as it was. */
     adopt(answer: HeldRack) {
       const { snapshot } = store.state();

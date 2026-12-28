@@ -1,10 +1,10 @@
-import type { CablesShown, SceneProps } from '../views/scene.ts';
+import type { CablesShown, FoundModules } from '../views/scene.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { CableToBe } from '../model/cableInHand.ts';
 import { cableActions } from './actions/cableActions.ts';
 import { chosenOf } from './actions/chosen.ts';
 import { lookActions } from './actions/lookActions.ts';
-import { moduleActions } from './actions/moduleActions.ts';
+import { copyPointedCable, handActions, moduleActions } from './actions/moduleActions.ts';
 import { knobActions } from '../views/focus/knobActions.ts';
 import type { Action, Workbench } from './api.ts';
 /** What only the workbench itself can do. */
@@ -22,7 +22,7 @@ export type WorkbenchInside = Workbench & {
   aimAt(rowId: string, xHp: number): void;
   setCablesShown(shown: CablesShown): void;
   /** Lets the modules found by the search stand in front of the rack. */
-  showFound(found: SceneProps['found']): void;
+  showFound(found: FoundModules | null): void;
   editMenu(field: 'tags' | 'note'): void;
   /** Leaves whatever is on top: a sheet, the hand, the menu, the focus, the selection. */
   back(): void;
@@ -37,7 +37,8 @@ export type WorkbenchInside = Workbench & {
 
 /** Everything the workbench itself can do, in the order in which it takes keys. */
 export function coreActions(w: WorkbenchInside): Action[] {
-  const chosen = chosenOf(w);
+  const chosen = chosenOf(w),
+    { rack } = w;
   const { primary, cables, empty, carriesCable, carriesModules } = chosen;
   return [
     {
@@ -55,7 +56,8 @@ export function coreActions(w: WorkbenchInside): Action[] {
     },
     ...knobActions(w, chosen.knob),
     ...cableActions(w, chosen),
-    ...moduleActions(w, chosen),
+    // Without a rack the hand still copies cables and is emptied.
+    ...(rack ? moduleActions(w, rack, chosen) : handActions(w, chosen, () => void copyPointedCable(w))),
     ...lookActions(w, chosen),
 
     {

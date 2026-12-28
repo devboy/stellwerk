@@ -49,9 +49,11 @@ export function RacksSheet({
   const { open, families, workspace } = planner,
     deleted = deletedGroups(workspace);
   const looking = (name: string) => `Looking at ${name}.`,
-    atRest = open.deletedAt
-      ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
-      : `${open.name} is open.`;
+    atRest = !open
+      ? 'No rack is open.'
+      : open.deletedAt
+        ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
+        : `${open.name} is open.`;
   const row = (version: RackVersion, isVariation: boolean) => {
     const size = sizes.of(version.id),
       locked = isLocked(workspace, version.id);
@@ -101,14 +103,14 @@ export function RacksSheet({
           }}
           title={version.name}
           detail={[
-            version.id === open.id && 'Open now',
+            version.id === open?.id && 'Open now',
             size && counted(size.modules, 'module'),
             locked && 'Modules locked',
           ]
             .filter(Boolean)
             .join(' · ')}
           icon={locked ? 'lock' : isVariation ? 'versions' : 'rack'}
-          on={version.id === open.id}
+          on={version.id === open?.id}
           onClick={() => onOpen(version.id)}
         />
       </RowWithTools>
