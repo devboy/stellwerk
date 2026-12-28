@@ -11,6 +11,7 @@
     "modulation",
     "utility"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 28,
     "minus12Ma": 32,

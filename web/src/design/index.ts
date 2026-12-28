@@ -4,6 +4,7 @@ import './surfaces.css';
 import './forms.css';
 
 export { Logo } from './brand';
+export { Outside } from './Outside';
 export {
   Button,
   Chip,

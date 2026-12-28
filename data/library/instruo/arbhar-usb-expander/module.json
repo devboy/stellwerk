@@ -7,6 +7,7 @@
   "panelHeightMm": 128.5,
   "description": "Passive 2 HP panel that brings arbhar's rear USB port to the front, for loading and saving samples without pulling the module. It needs arbhar to do anything.",
   "does": ["connection", "utility"],
+  "accessory": true,
   "passive": true,
   "sockets": [
     {

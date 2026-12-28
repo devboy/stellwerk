@@ -10,6 +10,7 @@
   "does": [
     "connection"
   ],
+  "accessory": true,
   "passive": true,
   "ports": [
     {

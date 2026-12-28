@@ -11,6 +11,7 @@
     "sequencer",
     "modulation"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 75,
     "minus12Ma": 35,

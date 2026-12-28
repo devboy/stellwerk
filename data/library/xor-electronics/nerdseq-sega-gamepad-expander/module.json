@@ -8,6 +8,7 @@
   "depthMm": 25,
   "description": "Small NerdSEQ expander that carries only a port for a Sega Genesis gamepad. It adds pad control to a system without a MIDI expander or beside the Multi-IO.",
   "does": ["connection"],
+  "accessory": true,
   "ports": [],
   "controls": [],
   "sources": [

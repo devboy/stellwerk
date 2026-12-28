@@ -31,6 +31,8 @@ type Entry struct {
 	// Does is what the module does, the main kind first; Aliases are other names it is known by.
 	Does    []project.ModuleKind `json:"does,omitempty"`
 	Aliases []string             `json:"aliases,omitempty"`
+	// Accessory marks one that is made to go with another module.
+	Accessory bool `json:"accessory,omitempty"`
 	// CoMakers are those a file may list it under besides its manufacturer.
 	CoMakers []string `json:"coMakers,omitempty"`
 	// Faces are its faceplates, where there is more than one to choose from.
@@ -56,7 +58,7 @@ func EntryOf(d project.Definition) Entry {
 	e := Entry{
 		ID: d.ID, Manufacturer: d.Manufacturer, Model: d.Model, Variant: d.Variant, HP: d.HP, PanelHeightMM: d.PanelHeightMM,
 		DepthMM: d.DepthMM, Power: d.Power, Description: d.Description, Jacks: strings.Join(labels, " "), DefaultVariant: d.DefaultVariant,
-		Does: d.Does, Aliases: d.Aliases, CoMakers: d.CoMakers,
+		Does: d.Does, Accessory: d.Accessory, Aliases: d.Aliases, CoMakers: d.CoMakers,
 	}
 	for _, v := range d.Variants {
 		e.Faces = append(e.Faces, Face{ID: v.ID, Name: v.Name, Finish: v.Finish, PanelMaker: v.PanelMaker})

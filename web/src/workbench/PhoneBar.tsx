@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRackName } from '../client/rackNames';
-import { Choice, Icon, IconButton, ListRow, Logo } from '../design';
+import { Choice, Icon, IconButton, ListRow, Logo, Outside } from '../design';
 import type { BarThings } from '../desk/DeskBar';
-import { FEEDBACK } from './addresses';
+import { FEEDBACK } from '../addresses';
 import type { Feature, View, Workbench } from './api';
-import { Outside } from './Outside';
 import { phoneOffer, type PhoneOffer } from './phoneOffer';
 import { rackInBar } from './visiting';
 import './phone.css';

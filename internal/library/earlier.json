@@ -165,6 +165,7 @@
 		"35465bf5c84cb6fd",
 		"61eb638c8f642b53",
 		"68ebc5f6bba84ce6",
+		"c4225d329033e9f4",
 		"ed54efd86bb479dd"
 	],
 	"4ms-company/quad-pingable-lfo": [
@@ -175,7 +176,8 @@
 		"9491cc56bbffe9bc",
 		"ead8f7e4cbc4f79a",
 		"f089c6cea302428f",
-		"f503c478cdf749bf"
+		"f503c478cdf749bf",
+		"f65b1c24be7f7629"
 	],
 	"4ms-company/rotating-clock-divider": [
 		"71f42630220c65bb",
@@ -295,7 +297,8 @@
 		"f76ab5375f04f61e"
 	],
 	"after-later-audio/enigma": [
-		"1bd61bb1722ed4b4"
+		"1bd61bb1722ed4b4",
+		"98e02b655a9c6b3e"
 	],
 	"after-later-audio/filthy-1u": [
 		"413da1f4758cf1f6",
@@ -314,6 +317,7 @@
 		"7ef583ac16571af5"
 	],
 	"after-later-audio/morcom": [
+		"1f9e1bedf4f1f942",
 		"75721e9dff7acb67"
 	],
 	"after-later-audio/mult": [
@@ -340,6 +344,7 @@
 		"16ef6db5ea7d9e42"
 	],
 	"after-later-audio/sends": [
+		"3359c8552e62aef5",
 		"3ec03fa4024fd7ee"
 	],
 	"after-later-audio/shth-1u": [
@@ -396,7 +401,8 @@
 	],
 	"alm-busy-circuits/axon-2": [
 		"1f449792aebab1e3",
-		"34dcb8f5e5ea7c3a"
+		"34dcb8f5e5ea7c3a",
+		"aa13f196a5de65ad"
 	],
 	"alm-busy-circuits/beasts-chalkboard": [
 		"169de46802d7b26a",
@@ -452,6 +458,7 @@
 		"f89f74c43ff77f0a"
 	],
 	"alm-busy-circuits/pamelas-disco": [
+		"35afe2685adaf517",
 		"a9e1f00797d75ac0",
 		"bf27355908afcf11"
 	],
@@ -476,7 +483,8 @@
 	"alm-busy-circuits/pexp-1": [
 		"2b92bced25e1d2ec",
 		"7904c447de547cc3",
-		"efd54b73595b1efd"
+		"efd54b73595b1efd",
+		"feb4e02d4b8372f9"
 	],
 	"alm-busy-circuits/pip-slope": [
 		"55b26d76aa11045c",
@@ -488,11 +496,13 @@
 		"8d7ecd308bd709fc"
 	],
 	"alm-busy-circuits/ppexp1": [
+		"998e3ca9b3e48a12",
 		"bc84ee28bb27713f",
 		"de72759f9cd0d246",
 		"efb679649ee06606"
 	],
 	"alm-busy-circuits/ppexp2": [
+		"4e4dfbbd973b6bda",
 		"6f732256c73cab7c"
 	],
 	"alm-busy-circuits/sbg": [
@@ -649,6 +659,7 @@
 	],
 	"befaco/hexpander": [
 		"060a6b3b8fc94722",
+		"ad7add18b431d54c",
 		"c144d7a81ed6a3cf"
 	],
 	"befaco/inamp": [
@@ -666,6 +677,7 @@
 		"88c689e036b24797"
 	],
 	"befaco/mex": [
+		"baccf04905eec667",
 		"e3e9227d7c00af19"
 	],
 	"befaco/midi-thing-v2": [
@@ -984,10 +996,12 @@
 		"5e1b67a1b56c9cca"
 	],
 	"bela/trails-outputs": [
+		"a81f341a0942e045",
 		"f3dd77d1a6011b19"
 	],
 	"bela/trails-outputs-1u": [
-		"9ab845b8bc93e489"
+		"9ab845b8bc93e489",
+		"c1e54044595770c3"
 	],
 	"black-corporation/deckards-voice": [
 		"53c3be4d5452acfc"
@@ -1089,6 +1103,7 @@
 		"90cd3089e2be38b2"
 	],
 	"der-mann-mit-der-maschine/db8e": [
+		"ae64980c17f7c9d1",
 		"bfde851afba260f3"
 	],
 	"der-mann-mit-der-maschine/droid": [
@@ -1096,15 +1111,18 @@
 		"da6e736df5293ea7"
 	],
 	"der-mann-mit-der-maschine/e4": [
+		"8a220facd4084e8a",
 		"8fa8cca755e34938",
 		"e380d8a95c525ac6"
 	],
 	"der-mann-mit-der-maschine/p2b8": [
 		"091f2d0c8c2de2de",
-		"3ed0c0572e7d59be"
+		"3ed0c0572e7d59be",
+		"c709d44139172fbb"
 	],
 	"der-mann-mit-der-maschine/x7": [
-		"02d1872779652f3e"
+		"02d1872779652f3e",
+		"3ccca84580d4f375"
 	],
 	"divkid/divskip": [
 		"384ced7928c32dbd"
@@ -1125,6 +1143,7 @@
 	],
 	"divkid/ochd-expander": [
 		"1c5e03efc8dec00f",
+		"4f1918a5d00b3311",
 		"9cd2e8235071c97c"
 	],
 	"divkid/output-bus": [
@@ -1919,6 +1938,7 @@
 	],
 	"expert-sleepers/es-5": [
 		"35e323e0ca8e0f38",
+		"4d72ab4d94b9605b",
 		"54a8b34e5b8e70b6"
 	],
 	"expert-sleepers/es-6": [
@@ -1950,9 +1970,11 @@
 	],
 	"expert-sleepers/fhx-8cv": [
 		"389eac512115d017",
+		"695f9ab23404d643",
 		"cb738ec3fa7ee68c"
 	],
 	"expert-sleepers/fhx-8gt": [
+		"0148535ecf461132",
 		"563680186e46ee72",
 		"d93f0140a645dda1"
 	],
@@ -1962,11 +1984,13 @@
 	],
 	"expert-sleepers/midi-breakout": [
 		"09f0b7b770a2d9a3",
+		"1b31608220987deb",
 		"3a2f8223a0e185db"
 	],
 	"expert-sleepers/tiny-midi-breakout": [
 		"504ae181f8d6a3ee",
 		"aef4f073942f09e1",
+		"b474ff93fcde88ba",
 		"e9de9c74f6ab9b89"
 	],
 	"fancy-synthesis/k-accumulator": [
@@ -2152,11 +2176,13 @@
 		"d4f8a7f5e416ad0f"
 	],
 	"instruo/arbhar-cv-expander": [
+		"0a2f41e335219d7f",
 		"669462130a56ac17",
 		"693fd685176485ce"
 	],
 	"instruo/arbhar-usb-expander": [
 		"00ac286a72b1ace9",
+		"8e480f24df27551a",
 		"d40361b525f9644a"
 	],
 	"instruo/ceis": [
@@ -2188,6 +2214,7 @@
 		"a0eb9921c4d98079"
 	],
 	"instruo/lubadh-cv-expander": [
+		"6f7a4a94dd64a2ee",
 		"8444d7b26ca72601",
 		"9bcdbf73cba09bc7"
 	],
@@ -2228,7 +2255,8 @@
 	],
 	"intellijel/atlx-1u": [
 		"12ee9769d02911c7",
-		"1da0f05393ae3af2"
+		"1da0f05393ae3af2",
+		"bf7272b810451bab"
 	],
 	"intellijel/att-1u": [
 		"0b18d3ed14d7dc56"
@@ -2243,6 +2271,7 @@
 		"e207e65e1a5d5127"
 	],
 	"intellijel/audio-io-jacks-1u": [
+		"d26073ac88675303",
 		"f1a6720dfccc3e34"
 	],
 	"intellijel/aux-mix-1u": [
@@ -2259,6 +2288,7 @@
 		"224f2aa258dd87bf"
 	],
 	"intellijel/cvx-1u": [
+		"5fbaf6172c5e771e",
 		"ac80b3d662e5e223"
 	],
 	"intellijel/digiverb-1u": [
@@ -2289,6 +2319,7 @@
 	],
 	"intellijel/gx": [
 		"0c297007a11462b0",
+		"54775437e684441e",
 		"e63303759d43c9b4"
 	],
 	"intellijel/headphones-1u": [
@@ -2364,6 +2395,7 @@
 		"a4fa0250a88c6aef"
 	],
 	"intellijel/pedal-io-jacks-1u": [
+		"201b96236751c1d3",
 		"493cd7f2914f8d5b"
 	],
 	"intellijel/planar2": [
@@ -2393,6 +2425,7 @@
 		"b7dcd25e55c28f30"
 	],
 	"intellijel/quadra-expander": [
+		"2f1214cd26da2dc4",
 		"3f7b9cf9091094c2"
 	],
 	"intellijel/quadratt-1u": [
@@ -2403,7 +2436,8 @@
 		"973400118eb9c507"
 	],
 	"intellijel/qx": [
-		"80017030a97e2bd5"
+		"80017030a97e2bd5",
+		"afdcf768e1345da5"
 	],
 	"intellijel/rainmaker": [
 		"a5eb693f9a7b5a6b",
@@ -2451,6 +2485,7 @@
 		"6f270226b7c087ca"
 	],
 	"intellijel/stereo-line-in-jacks-1u": [
+		"3d4996b91369c658",
 		"50f5c13bd10eb3e5"
 	],
 	"intellijel/stereo-line-out-1u": [
@@ -2458,6 +2493,7 @@
 		"5fe4979e6a9c0b20"
 	],
 	"intellijel/stereo-line-out-jacks-1u": [
+		"6edd372604982396",
 		"d02eb3d1582b7f9f"
 	],
 	"intellijel/stereo-mixer-1u": [
@@ -2478,6 +2514,7 @@
 	],
 	"intellijel/tete": [
 		"5441c7a48e4ae84f",
+		"d939762ac11c5f2e",
 		"f1b5c5e854a7a5a2"
 	],
 	"intellijel/tetrapad": [
@@ -2508,6 +2545,7 @@
 	],
 	"intellijel/umidi-jacks-1u": [
 		"b136a6cd69349601",
+		"df8227ede6c82e7e",
 		"f8d702dd61694c57",
 		"f9a7dec29dd503bb"
 	],
@@ -2905,6 +2943,7 @@
 		"ec509ae75da9fb67"
 	],
 	"mannequins/ppm": [
+		"c36dee2e198f63a5",
 		"e97c9e567e190d59"
 	],
 	"mannequins/rip": [
@@ -3112,6 +3151,7 @@
 		"8a38462df3b9094a"
 	],
 	"motley-modular/disting-ex-flush-external-display": [
+		"5035ad31e984e5ae",
 		"9a6995c1c9312c22"
 	],
 	"music-thing-modular/mikrophonie": [
@@ -3124,7 +3164,8 @@
 	],
 	"music-thing-modular/pulses": [
 		"313213915c1292fc",
-		"594a4751d4abb210"
+		"594a4751d4abb210",
+		"d2093c5fb42b489d"
 	],
 	"music-thing-modular/radio-music": [
 		"294c476c25304711",
@@ -3138,6 +3179,7 @@
 	],
 	"music-thing-modular/volts": [
 		"79fc3f6625589535",
+		"a82372582e963382",
 		"d2ee957951c72378"
 	],
 	"mutable-instruments/beads": [
@@ -3276,6 +3318,7 @@
 	"neuzeit-instruments/warpex": [
 		"76fcd123eeb3d3e8",
 		"7f1d27d39f80d553",
+		"acddbb9dd6a8ad92",
 		"c1779cf6d80a89ce"
 	],
 	"noise-engineering/basimilus-iteritas-alia": [
@@ -3406,16 +3449,19 @@
 		"fa12abbba5fb5143"
 	],
 	"ohmforce/bohm-groove": [
-		"288d9fc495c90293"
+		"288d9fc495c90293",
+		"7d7327ea53b320b8"
 	],
 	"ohmforce/bohm-performer": [
+		"387772cb2b1a1bf7",
 		"edfa55cd0541756c"
 	],
 	"orthogonal-devices/er-101": [
 		"22567028c9f514a8"
 	],
 	"orthogonal-devices/er-102": [
-		"26647407903f4e85"
+		"26647407903f4e85",
+		"7d964757374e9d26"
 	],
 	"orthogonal-devices/er-301": [
 		"263b0f4e0e9b15a8",
@@ -3440,11 +3486,13 @@
 		"201be764eeeac0b0",
 		"69a39dc193b3c21a",
 		"b28a17f0d082dd7f",
-		"f20e63163bf9cea6"
+		"f20e63163bf9cea6",
+		"f4c74b400a1cd713"
 	],
 	"oxi-instruments/pipe-mkii": [
 		"1f162535609de1e2",
 		"7a35c71af33de9dd",
+		"baad3714b1025e5f",
 		"c19832c9847364d8",
 		"cc64caf6a17e308a"
 	],
@@ -3519,9 +3567,11 @@
 		"f62a3b379b046336"
 	],
 	"plum-audio/ex12-cv-expander": [
+		"4cc53bc1dafe3161",
 		"bd19e6f753025887"
 	],
 	"plum-audio/ex6-cv-expander": [
+		"a17730d1cdb336d4",
 		"f0e68a7e4a70a96e"
 	],
 	"plum-audio/mix": [
@@ -4023,7 +4073,8 @@
 		"79841fce3246ba7a"
 	],
 	"steady-state-fate/v-cv": [
-		"4af8a23be53812e6"
+		"4af8a23be53812e6",
+		"d106c5179edbfc4e"
 	],
 	"steady-state-fate/vortices": [
 		"350601d412054acb"
@@ -4341,7 +4392,8 @@
 	"vpme-de/six-switches": [
 		"4eda06f47d9e2df2",
 		"9b5f793b777bd1b4",
-		"9e5f1eb884f569e3"
+		"9e5f1eb884f569e3",
+		"c77c88cf0d6cc964"
 	],
 	"vpme-de/t43": [
 		"ac7ad37641e4c97f"
@@ -4470,10 +4522,12 @@
 		"ad8514f153568893"
 	],
 	"wmd/pm-mkii-direct-outs": [
-		"70cf1755512f5766"
+		"70cf1755512f5766",
+		"eae64070202b75b3"
 	],
 	"wmd/pm-mkii-returns": [
-		"42a2691dfeea9b42"
+		"42a2691dfeea9b42",
+		"d9904b5573d31830"
 	],
 	"wmd/pro-output": [
 		"b210457becdb7849"
@@ -4492,7 +4546,8 @@
 		"a2ff6f47b77d0cf0"
 	],
 	"wmd/voltera": [
-		"1d17d00de2ec4ea7"
+		"1d17d00de2ec4ea7",
+		"ec2845eb2d7aaac7"
 	],
 	"worng-electronics/lrmsmslr": [
 		"1f8a02e3e9e75ef1",
@@ -4521,6 +4576,7 @@
 		"f2598217ee19b393"
 	],
 	"xaoc-devices/hel": [
+		"2b57fee151e81323",
 		"316cf4f19d3fcc87"
 	],
 	"xaoc-devices/kamieniec-ii": [
@@ -4545,17 +4601,20 @@
 		"cd701db5288990bd"
 	],
 	"xaoc-devices/nin": [
+		"ddb9299707ee5f0c",
 		"de819ea0c43e5d9d"
 	],
 	"xaoc-devices/odessa": [
 		"00315d30152657e8"
 	],
 	"xaoc-devices/poti": [
+		"d8d2e7f98ec47d2c",
 		"e211e070cad25860"
 	],
 	"xaoc-devices/poti-ii": [
 		"0d9a216d8eb27cd6",
-		"19381808d62d435f"
+		"19381808d62d435f",
+		"e52b4c27703f8899"
 	],
 	"xaoc-devices/praga": [
 		"31ee1a58cbd90d8e"
@@ -4623,6 +4682,7 @@
 		"1c7f63de5dd48c57",
 		"59c9ac73ed4a6f3f",
 		"a8a2b30bbb10dd80",
+		"e66a48ef81799ba8",
 		"fee3e13736db4c3e"
 	],
 	"xor-electronics/nerdseq": [
@@ -4634,14 +4694,17 @@
 	"xor-electronics/nerdseq-cv16-expander": [
 		"3843f7b00a804640",
 		"61ce3b0851f0705a",
+		"61d6b6fef6f94437",
 		"9ca251b19f98453b"
 	],
 	"xor-electronics/nerdseq-midi-io-expander": [
-		"509315433bd71a4a"
+		"509315433bd71a4a",
+		"52588a2248786f6b"
 	],
 	"xor-electronics/nerdseq-multi-io-expander": [
 		"1951acded65a4af9",
 		"1c1838507ca148ad",
+		"bba6529f4eb7c30b",
 		"c20a374f8cc4f5eb",
 		"ce26b17939223684",
 		"d04fdade6f7eb2a1",
@@ -4649,16 +4712,19 @@
 		"feb8cc81041fad64"
 	],
 	"xor-electronics/nerdseq-sega-gamepad-expander": [
-		"3ee4dd026010489d"
+		"3ee4dd026010489d",
+		"9ccc132932c36cf0"
 	],
 	"xor-electronics/nerdseq-trs-a-midi-expander": [
 		"3496057bc36cc94e",
 		"72d0adc54706d2bc",
 		"9d785154bbb971cb",
+		"cb2bc2e07a35c608",
 		"de53396e92524391",
 		"f77c36371e4cbcfd"
 	],
 	"xor-electronics/nerdseq-video-io-expander": [
+		"5a886c144e7fe566",
 		"fcd66a987be0c00d"
 	],
 	"zlob/diode-chaos": [

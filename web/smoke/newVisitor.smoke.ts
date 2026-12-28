@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import desk from '../../data/examples/night-shift/desk.json' with { type: 'json' };
 import begun from '../../data/examples/night-shift/rack.json' with { type: 'json' };
-import { FEEDBACK } from '../src/workbench/addresses.ts';
+import { FEEDBACK } from '../src/addresses.ts';
 import { studio } from './app.ts';
 import { devicesOn, followGuide, idsOf } from './beginning.ts';
 import { ROOT, scenario } from './scenario.ts';

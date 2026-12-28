@@ -10,6 +10,7 @@
     "sequencer",
     "utility"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 15,
     "minus12Ma": 0,

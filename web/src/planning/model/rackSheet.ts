@@ -1,5 +1,5 @@
 /** A rack from a ModularGrid file before it is saved: the case it is offered and what of it has a place there. */
-import type { Candidate, Case, Item, Sheet } from '../../generated/contracts.ts';
+import type { Candidate, Case, Item, Project, Sheet } from '../../generated/contracts.ts';
 import { caseWithRow, newCase } from '../../model/caseChange.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { LibraryCase } from '../../model/libraryCases.ts';
@@ -44,25 +44,47 @@ export function caseFor(
   return withShallowRows(newCase(entry, entry.sizing.holding(hp, rows)), formats);
 }
 
-/** How many modules of the file go on the desk in this case. */
-export function onDesk({ items, formats }: Sheet, into: Case): number {
-  // The rows of each format take the rows of the file in that format, from the top.
-  const taken = new Map<string | undefined, number>();
-  const rows = formats.map(({ format }) => {
-    const nth = taken.get(format) ?? 0;
-    taken.set(format, nth + 1);
-    return into.rows.filter(row => row.format === format)[nth];
+export type Unplaced = {
+  name: string;
+  /** It reaches past the end of its row, so a wider case has room for more of it. */ pastEnd: boolean;
+};
+
+/**
+ * The modules of the file that have no place in the rack to come and lie on the desk, with the widths of the modules that
+ * were found or picked. `items` are those of the sheet it was built from; it has one instance for each that is not left
+ * out, in their order.
+ */
+export function unplaced(items: readonly Item[], { instances, definitions, case: { rows } }: Project): Unplaced[] {
+  const brought = items.filter(({ status }) => status !== 'left-out'),
+    widest = Math.max(0, ...rows.map(row => row.capacityHp));
+  return instances.flatMap(({ status, definitionId }, index) => {
+    if (status !== 'off-rack') return [];
+    const { model, hp } = definitions.find(({ id }) => id === definitionId)!,
+      item = brought[index]!;
+    return [{ name: model, pastEnd: item.xHp + Math.max(item.hp, hp) > widest }];
   });
-  return items.filter(item => {
-    if (item.status === 'left-out') return false;
-    const row = rows[item.row - 1];
-    return (
-      item.overlaps ||
-      !row ||
-      item.xHp + item.hp > row.capacityHp ||
-      (!!item.module && item.module.format !== row.format)
-    );
-  }).length;
+}
+
+/** So many are named; of more, one fewer and the number of the others. */
+const NAMED = 4;
+
+const named = (list: readonly Unplaced[]): string => {
+  const names = list.map(({ name }) => name);
+  if (names.length > NAMED) names.splice(NAMED - 1, names.length, `${list.length - NAMED + 1} more`);
+  const last = names.pop()!;
+  return names.length ? `${names.join(', ')} and ${last}` : last;
+};
+
+/** What is said before the rack is started of those that will lie on the desk, or null if all have a place. */
+export function willLieOnDesk(list: readonly Unplaced[]): string | null {
+  if (!list.length) return null;
+  return `${named(list)} ${list.length === 1 ? 'does' : 'do'} not fit this case and will lie on the desk.`;
+}
+
+/** The same, once the rack is there. */
+export function lieOnDesk(list: readonly Unplaced[]): string | null {
+  if (!list.length) return null;
+  return `${named(list)} did not fit the case and ${list.length === 1 ? 'lies' : 'lie'} on the desk.`;
 }
 
 export type Kind = { item: Item; count: number };

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
-import { FEEDBACK } from '../src/workbench/addresses.ts';
+import { FEEDBACK } from '../src/addresses.ts';
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
