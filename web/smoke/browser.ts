@@ -15,12 +15,12 @@ const CHIP = HAS_CHIP ? ['--use-angle=metal', '--enable-gpu'] : SOFTWARE;
 /** `chip` draws with the graphics chip where there is one; `only chip` runs nowhere else, as it takes minutes in software. */
 export type Graphics = 'software' | 'chip' | 'only chip';
 
-export const openChrome = (graphics: Graphics) =>
+export const openChrome = (graphics: Graphics, ...more: string[]) =>
   chromium.launch({
     channel: 'chrome',
     executablePath: process.env.CHROME,
     headless: !onX,
-    args: [...(graphics === 'software' ? SOFTWARE : CHIP), '--ignore-gpu-blocklist'],
+    args: [...(graphics === 'software' ? SOFTWARE : CHIP), '--ignore-gpu-blocklist', ...more],
   });
 
 /** The engines of Firefox and Safari, as Playwright builds them: `npx playwright-core install firefox webkit`. */

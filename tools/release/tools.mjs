@@ -1,11 +1,12 @@
-// The two programs the release tools drive.
+// The programs the release tools drive.
 import { execFileSync } from 'node:child_process';
 
-const run = (program, args, options) =>
-  execFileSync(program, args, { encoding: 'utf8', stdio: 'pipe', ...options }).trim();
+/** What the program says; it has to end well. */
+export const output = (program, ...args) =>
+  execFileSync(program, args, { encoding: 'utf8', stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 }).trim();
 
-export const git = (cwd, ...args) => run('git', ['-C', cwd, ...args]);
-export const gh = (...args) => run('gh', args);
+export const git = (cwd, ...args) => output('git', '-C', cwd, ...args);
+export const gh = (...args) => output('gh', ...args);
 /** Whether the program ends well; what it says goes to the terminal. */
 export function succeeds(program, ...args) {
   try {

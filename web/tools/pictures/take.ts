@@ -8,7 +8,8 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { chromium, type Browser } from 'playwright-core';
+import type { Browser } from 'playwright-core';
+import { openChrome } from '../../smoke/browser.ts';
 import { serveFolder } from '../../smoke/staticSite.ts';
 import { SCENES, type Scene } from './scenes.ts';
 import { openStudio } from './studio.ts';
@@ -57,13 +58,9 @@ async function timed(name: string, work: () => Promise<void> | void) {
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const site = await serveFolder(resolve(folder), '/'),
-  browser = await chromium.launch({
-    channel: 'chrome',
-    executablePath: process.env.CHROME,
-    args: ['--use-angle=metal', '--enable-gpu', '--hide-scrollbars'],
-  });
+  browser = await openChrome('chip', '--hide-scrollbars');
 try {
-  // One after the other: two pages drawing at once take the graphics card from each other.
+  // One after the other: two pages drawing at once take the graphics card, or the processor, from each other.
   for (const scene of scenes)
     await timed(scene.name, async () =>
       writeFile(join(out, `${scene.name}.png`), await take(browser, site.url, scene)),

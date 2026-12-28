@@ -3,6 +3,8 @@ import type { Browser, Page } from 'playwright-core';
 
 export type Desk = 'first' | 'vile';
 const LOOK_MS = 900;
+/** In software a frame of the large desk takes seconds, and until it holds still it takes minutes. */
+const PATIENCE_MS = 10 * 60_000;
 
 const REPORT = () => (window as unknown as { __stellwerkTest?: { studio(): Report } }).__stellwerkTest?.studio();
 type Report = { atRest: boolean; backsStill: boolean; view: '2D' | '3D'; hung(): number };
@@ -14,7 +16,7 @@ export async function openStudio(
   { desk, welcome }: { desk: Desk; welcome: boolean },
 ) {
   const context = await browser.newContext({ viewport: size, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-  context.setDefaultTimeout(60_000);
+  context.setDefaultTimeout(PATIENCE_MS);
   await context.addInitScript(welcome => {
     const chosen = { animations: false, slow3D: true, ...(welcome ? {} : { welcome: 'done' }) };
     for (const [name, value] of Object.entries(chosen))
@@ -29,7 +31,7 @@ export async function openStudio(
   context.on('requestfinished', request => pending.delete(request));
   context.on('requestfailed', request => pending.delete(request));
   await page.goto(url);
-  await page.locator('.rack3d-layer[data-ready]').waitFor({ state: 'attached', timeout: 180_000 });
+  await page.locator('.rack3d-layer[data-ready]').waitFor({ state: 'attached' });
   const studio = { page, faults, press, still, close: () => context.close() };
 
   /**
@@ -37,7 +39,7 @@ export async function openStudio(
    * faces arrive after the picture has first come to rest.
    */
   async function still(): Promise<Buffer> {
-    const end = Date.now() + 120_000;
+    const end = Date.now() + PATIENCE_MS;
     let before: Buffer | null = null,
       same = 0,
       cables = -1;
