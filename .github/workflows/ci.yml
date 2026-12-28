@@ -247,10 +247,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/toolchain
+      - id: tools
+        uses: ./.github/actions/toolchain
       - uses: ./.github/actions/make-with-faces
         with:
           target: warm
+      # Plain steps, after the work: the saving that an action does by itself when the job ends loses what it was told
+      # where it sits inside actions of our own.
+      - if: steps.tools.outputs.npm-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.tools.outputs.npm-cache }}
+          key: ${{ steps.tools.outputs.npm-key }}
+      - if: steps.tools.outputs.go-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ steps.tools.outputs.go-modules }}
+            ${{ steps.tools.outputs.go-build }}
+          key: ${{ steps.tools.outputs.go-key }}
 
   # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
