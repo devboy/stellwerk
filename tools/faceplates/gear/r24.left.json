@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "grp-synthesizer/r24.left": {
+   "panel": "#6e2c14",
+   "ink": "#f2f2f2",
+   "finish": "satin"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": []
+}

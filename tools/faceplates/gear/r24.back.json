@@ -1,0 +1,171 @@
+{
+ "variants": {
+  "grp-synthesizer/r24.back": {
+   "panel": "#1a1a1c",
+   "ink": "#f2f2f2",
+   "finish": "powder",
+   "white": "#e8e8e6",
+   "black": "#141416"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "ring": [
+    49.16,
+    34.68
+   ],
+   "r": 4.5,
+   "color": "$black",
+   "fill": "$black"
+  },
+  {
+   "ring": [
+    49.16,
+    34.68
+   ],
+   "r": 1.2,
+   "color": "$white"
+  },
+  {
+   "box": [
+    25.62,
+    14.22,
+    42.58,
+    13.18
+   ],
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "text": "Grp Synthesizer",
+   "at": [
+    46.74,
+    16.65
+   ],
+   "cap": 2.2,
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "MODEL R24",
+   "at": [
+    46.74,
+    20.81
+   ],
+   "cap": 1.6,
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "MADE IN ITALY",
+   "at": [
+    46.74,
+    24.62
+   ],
+   "cap": 1.6,
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "Grp Synthesizer",
+   "at": [
+    213.96,
+    27.75
+   ],
+   "cap": 21,
+   "length": 273.51,
+   "weight": 800
+  },
+  {
+   "text": "MIDI INTERFACE",
+   "at": [
+    384.29,
+    18.03
+   ],
+   "cap": 2
+  },
+  {
+   "line": [
+    [
+     368.37,
+     22.2
+    ],
+    [
+     368.37,
+     20.46
+    ],
+    [
+     400.22,
+     20.46
+    ],
+    [
+     400.22,
+     21.5
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "text": "MIDI IN",
+   "at": [
+    368.37,
+    26.01
+   ],
+   "cap": 1.8
+  },
+  {
+   "text": "MIDI OUT R24",
+   "at": [
+    398.83,
+    23.58
+   ],
+   "cap": 1.7
+  },
+  {
+   "text": "MIDI THRU A2",
+   "at": [
+    398.83,
+    27.05
+   ],
+   "cap": 1.7
+  },
+  {
+   "text": "HOST",
+   "at": [
+    425.84,
+    30.87
+   ],
+   "cap": 2
+  },
+  {
+   "text": "CE",
+   "at": [
+    441.42,
+    39.88
+   ],
+   "cap": 3.4
+  },
+  {
+   "text": "RoHS",
+   "at": [
+    426.53,
+    18.73
+   ],
+   "cap": 2.6
+  }
+ ]
+}

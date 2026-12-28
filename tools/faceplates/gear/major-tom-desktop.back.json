@@ -1,0 +1,38 @@
+{
+ "variants": {
+  "nono-modular/major-tom-desktop.back": {
+   "panel": "#ecebe8",
+   "ink": "#232326",
+   "finish": "powder",
+   "black": "#1b1b1d"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": [
+  {
+   "ring": [
+    330.0,
+    20.0
+   ],
+   "r": 5,
+   "color": "$black",
+   "fill": "$black"
+  },
+  {
+   "ring": [
+    330.0,
+    20.0
+   ],
+   "r": 1.2,
+   "color": "$panel"
+  }
+ ]
+}

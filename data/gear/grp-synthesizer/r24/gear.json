@@ -1,0 +1,2826 @@
+{
+  "id": "grp-synthesizer/r24",
+  "manufacturer": "Grp Synthesizer",
+  "model": "R24",
+  "description": "Analogue 3 x 8 step sequencer with MIDI and CV/gate in wooden cheeks",
+  "kind": [
+    "sequencer"
+  ],
+  "size": {
+    "widthMm": 475,
+    "heightMm": 85,
+    "depthMm": 240
+  },
+  "body": {
+    "widthMm": 475,
+    "depthMm": 240,
+    "heightMm": 60,
+    "edgeMm": 4,
+    "feetMm": 3,
+    "color": "#1a1a1c",
+    "recesses": [
+      {
+        "side": "top",
+        "marginsMm": {
+          "left": 20,
+          "right": 20
+        },
+        "depthMm": 6,
+        "cornerMm": 0
+      }
+    ]
+  },
+  "top": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "firstGateA",
+        "label": "Row A first gate out",
+        "xMm": 358.04,
+        "yMm": 39.24,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate2A",
+        "label": "Gate 2 out A+B+C",
+        "xMm": 377.86,
+        "yMm": 39.24,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "cvOutA",
+        "label": "CV out A+B+C",
+        "xMm": 397.41,
+        "yMm": 39.24,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "stepRepeatInA",
+        "label": "Row A step repeat CV in",
+        "xMm": 416.96,
+        "yMm": 39.24,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "advDivInA",
+        "label": "Row A advance division CV in",
+        "xMm": 436.52,
+        "yMm": 39.24,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "endGateA",
+        "label": "Row A end gate out",
+        "xMm": 358.04,
+        "yMm": 59.94,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate1A",
+        "label": "Gate 1 out A+B+C",
+        "xMm": 377.86,
+        "yMm": 59.94,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "orderInA",
+        "label": "Row A order CV in",
+        "xMm": 397.41,
+        "yMm": 59.94,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "rowRepeatInA",
+        "label": "Row A row repeat CV in",
+        "xMm": 416.96,
+        "yMm": 59.94,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "transposeInA",
+        "label": "Transpose CV in A+B+C",
+        "xMm": 436.52,
+        "yMm": 59.94,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "firstGateB",
+        "label": "Row B first gate out",
+        "xMm": 358.04,
+        "yMm": 89.68,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate2B",
+        "label": "Gate 2 out B",
+        "xMm": 377.86,
+        "yMm": 89.68,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "cvOutB",
+        "label": "CV out B",
+        "xMm": 397.41,
+        "yMm": 89.68,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "stepRepeatInB",
+        "label": "Row B step repeat CV in",
+        "xMm": 416.96,
+        "yMm": 89.68,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "advDivInB",
+        "label": "Row B advance division CV in",
+        "xMm": 436.52,
+        "yMm": 89.68,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "endGateB",
+        "label": "Row B end gate out",
+        "xMm": 358.04,
+        "yMm": 110.38,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate1B",
+        "label": "Gate 1 out B",
+        "xMm": 377.86,
+        "yMm": 110.38,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "orderInB",
+        "label": "Row B order CV in",
+        "xMm": 397.41,
+        "yMm": 110.38,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "rowRepeatInB",
+        "label": "Row B row repeat CV in",
+        "xMm": 416.96,
+        "yMm": 110.38,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "transposeInB",
+        "label": "Transpose CV in B",
+        "xMm": 436.52,
+        "yMm": 110.38,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "firstGateC",
+        "label": "Row C first gate out",
+        "xMm": 358.04,
+        "yMm": 140.12,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate2C",
+        "label": "Gate 2 out C",
+        "xMm": 377.86,
+        "yMm": 140.12,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "cvOutC",
+        "label": "CV out C",
+        "xMm": 397.41,
+        "yMm": 140.12,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "stepRepeatInC",
+        "label": "Row C step repeat CV in",
+        "xMm": 416.96,
+        "yMm": 140.12,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "advDivInC",
+        "label": "Row C advance division CV in",
+        "xMm": 436.52,
+        "yMm": 140.12,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "endGateC",
+        "label": "Row C end gate out",
+        "xMm": 358.04,
+        "yMm": 160.82,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "gate1C",
+        "label": "Gate 1 out C",
+        "xMm": 377.86,
+        "yMm": 160.82,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "orderInC",
+        "label": "Row C order CV in",
+        "xMm": 397.41,
+        "yMm": 160.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "rowRepeatInC",
+        "label": "Row C row repeat CV in",
+        "xMm": 416.96,
+        "yMm": 160.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "transposeInC",
+        "label": "Transpose CV in C",
+        "xMm": 436.52,
+        "yMm": 160.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "runStop",
+        "label": "Run / stop in",
+        "xMm": 358.04,
+        "yMm": 187.35,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "loopOnOff",
+        "label": "Loop on / off in",
+        "xMm": 377.86,
+        "yMm": 187.35,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "clockIn",
+        "label": "Clock in",
+        "xMm": 397.41,
+        "yMm": 187.35,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "advModeIn",
+        "label": "Advance mode CV in",
+        "xMm": 416.96,
+        "yMm": 187.35,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "seqClkModIn",
+        "label": "Sequencer clock mod CV in",
+        "xMm": 436.52,
+        "yMm": 187.35,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "resetIn",
+        "label": "Reset in (momentary switch)",
+        "xMm": 358.04,
+        "yMm": 205.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "glideOnOff",
+        "label": "Glide on / off in",
+        "xMm": 377.86,
+        "yMm": 205.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "clockOut",
+        "label": "Clock out",
+        "xMm": 397.41,
+        "yMm": 205.42,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "seqModeIn",
+        "label": "Sequencer mode CV in",
+        "xMm": 416.96,
+        "yMm": 205.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      },
+      {
+        "id": "seqPwModIn",
+        "label": "Sequencer pulse width mod CV in",
+        "xMm": 436.52,
+        "yMm": 205.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c9a86a"
+      }
+    ],
+    "controls": [
+      {
+        "id": "portaA",
+        "label": "Row A portamento",
+        "xMm": 42.23,
+        "yMm": 44.78,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "rangeA",
+        "label": "Row A range",
+        "xMm": 34.73,
+        "yMm": 67.81,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "X8",
+          "X4",
+          "X2"
+        ],
+        "default": "X4",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "holdA",
+        "label": "Row A portamento S&H",
+        "xMm": 44.91,
+        "yMm": 67.81,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "intA",
+        "label": "Row A portamento INT",
+        "xMm": 54.55,
+        "yMm": 67.81,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step1",
+        "label": "Step 1 voltage",
+        "xMm": 83.21,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step1Gate",
+        "label": "Step 1 gate",
+        "xMm": 74.91,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step1Fnc",
+        "label": "Step 1 function",
+        "xMm": 85.09,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step1Skip",
+        "label": "Step 1 end / skip",
+        "xMm": 95.27,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step2",
+        "label": "Step 2 voltage",
+        "xMm": 113.7,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step2Gate",
+        "label": "Step 2 gate",
+        "xMm": 105.39,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step2Fnc",
+        "label": "Step 2 function",
+        "xMm": 115.57,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step2Skip",
+        "label": "Step 2 end / skip",
+        "xMm": 125.75,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step3",
+        "label": "Step 3 voltage",
+        "xMm": 144.18,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step3Gate",
+        "label": "Step 3 gate",
+        "xMm": 135.88,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step3Fnc",
+        "label": "Step 3 function",
+        "xMm": 146.05,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step3Skip",
+        "label": "Step 3 end / skip",
+        "xMm": 156.23,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step4",
+        "label": "Step 4 voltage",
+        "xMm": 174.66,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step4Gate",
+        "label": "Step 4 gate",
+        "xMm": 166.36,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step4Fnc",
+        "label": "Step 4 function",
+        "xMm": 176.54,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step4Skip",
+        "label": "Step 4 end / skip",
+        "xMm": 186.71,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step5",
+        "label": "Step 5 voltage",
+        "xMm": 205.14,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step5Gate",
+        "label": "Step 5 gate",
+        "xMm": 196.84,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step5Fnc",
+        "label": "Step 5 function",
+        "xMm": 207.02,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step5Skip",
+        "label": "Step 5 end / skip",
+        "xMm": 217.2,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step6",
+        "label": "Step 6 voltage",
+        "xMm": 235.62,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step6Gate",
+        "label": "Step 6 gate",
+        "xMm": 227.32,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step6Fnc",
+        "label": "Step 6 function",
+        "xMm": 237.5,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step6Skip",
+        "label": "Step 6 end / skip",
+        "xMm": 247.68,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step7",
+        "label": "Step 7 voltage",
+        "xMm": 266.11,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step7Gate",
+        "label": "Step 7 gate",
+        "xMm": 257.8,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step7Fnc",
+        "label": "Step 7 function",
+        "xMm": 267.98,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step7Skip",
+        "label": "Step 7 end / skip",
+        "xMm": 278.16,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step8",
+        "label": "Step 8 voltage",
+        "xMm": 296.59,
+        "yMm": 44.49,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step8Gate",
+        "label": "Step 8 gate",
+        "xMm": 288.29,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step8Fnc",
+        "label": "Step 8 function",
+        "xMm": 298.46,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step8Skip",
+        "label": "Step 8 end / skip",
+        "xMm": 308.64,
+        "yMm": 67.52,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "portaB",
+        "label": "Row B portamento",
+        "xMm": 42.23,
+        "yMm": 96.68,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "rangeB",
+        "label": "Row B range",
+        "xMm": 34.73,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "X8",
+          "X4",
+          "X2"
+        ],
+        "default": "X4",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "holdB",
+        "label": "Row B portamento S&H",
+        "xMm": 44.91,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "intB",
+        "label": "Row B portamento INT",
+        "xMm": 54.55,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step9",
+        "label": "Step 9 voltage",
+        "xMm": 83.21,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step9Gate",
+        "label": "Step 9 gate",
+        "xMm": 74.91,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step9Fnc",
+        "label": "Step 9 function",
+        "xMm": 85.09,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step9Skip",
+        "label": "Step 9 end / skip",
+        "xMm": 95.27,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step10",
+        "label": "Step 10 voltage",
+        "xMm": 113.7,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step10Gate",
+        "label": "Step 10 gate",
+        "xMm": 105.39,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step10Fnc",
+        "label": "Step 10 function",
+        "xMm": 115.57,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step10Skip",
+        "label": "Step 10 end / skip",
+        "xMm": 125.75,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step11",
+        "label": "Step 11 voltage",
+        "xMm": 144.18,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step11Gate",
+        "label": "Step 11 gate",
+        "xMm": 135.88,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step11Fnc",
+        "label": "Step 11 function",
+        "xMm": 146.05,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step11Skip",
+        "label": "Step 11 end / skip",
+        "xMm": 156.23,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step12",
+        "label": "Step 12 voltage",
+        "xMm": 174.66,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step12Gate",
+        "label": "Step 12 gate",
+        "xMm": 166.36,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step12Fnc",
+        "label": "Step 12 function",
+        "xMm": 176.54,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step12Skip",
+        "label": "Step 12 end / skip",
+        "xMm": 186.71,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step13",
+        "label": "Step 13 voltage",
+        "xMm": 205.14,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step13Gate",
+        "label": "Step 13 gate",
+        "xMm": 196.84,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step13Fnc",
+        "label": "Step 13 function",
+        "xMm": 207.02,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step13Skip",
+        "label": "Step 13 end / skip",
+        "xMm": 217.2,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step14",
+        "label": "Step 14 voltage",
+        "xMm": 235.62,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step14Gate",
+        "label": "Step 14 gate",
+        "xMm": 227.32,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step14Fnc",
+        "label": "Step 14 function",
+        "xMm": 237.5,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step14Skip",
+        "label": "Step 14 end / skip",
+        "xMm": 247.68,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step15",
+        "label": "Step 15 voltage",
+        "xMm": 266.11,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step15Gate",
+        "label": "Step 15 gate",
+        "xMm": 257.8,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step15Fnc",
+        "label": "Step 15 function",
+        "xMm": 267.98,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step15Skip",
+        "label": "Step 15 end / skip",
+        "xMm": 278.16,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step16",
+        "label": "Step 16 voltage",
+        "xMm": 296.59,
+        "yMm": 96.38,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step16Gate",
+        "label": "Step 16 gate",
+        "xMm": 288.29,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step16Fnc",
+        "label": "Step 16 function",
+        "xMm": 298.46,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step16Skip",
+        "label": "Step 16 end / skip",
+        "xMm": 308.64,
+        "yMm": 119.13,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "portaC",
+        "label": "Row C portamento",
+        "xMm": 42.23,
+        "yMm": 146.82,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "rangeC",
+        "label": "Row C range",
+        "xMm": 34.73,
+        "yMm": 168.69,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "X8",
+          "X4",
+          "X2"
+        ],
+        "default": "X4",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "holdC",
+        "label": "Row C portamento S&H",
+        "xMm": 44.91,
+        "yMm": 168.69,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "intC",
+        "label": "Row C portamento INT",
+        "xMm": 54.55,
+        "yMm": 168.69,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step17",
+        "label": "Step 17 voltage",
+        "xMm": 83.21,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step17Gate",
+        "label": "Step 17 gate",
+        "xMm": 74.91,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step17Fnc",
+        "label": "Step 17 function",
+        "xMm": 85.09,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step17Skip",
+        "label": "Step 17 end / skip",
+        "xMm": 95.27,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step18",
+        "label": "Step 18 voltage",
+        "xMm": 113.7,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step18Gate",
+        "label": "Step 18 gate",
+        "xMm": 105.39,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step18Fnc",
+        "label": "Step 18 function",
+        "xMm": 115.57,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step18Skip",
+        "label": "Step 18 end / skip",
+        "xMm": 125.75,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step19",
+        "label": "Step 19 voltage",
+        "xMm": 144.18,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step19Gate",
+        "label": "Step 19 gate",
+        "xMm": 135.88,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step19Fnc",
+        "label": "Step 19 function",
+        "xMm": 146.05,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step19Skip",
+        "label": "Step 19 end / skip",
+        "xMm": 156.23,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step20",
+        "label": "Step 20 voltage",
+        "xMm": 174.66,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step20Gate",
+        "label": "Step 20 gate",
+        "xMm": 166.36,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step20Fnc",
+        "label": "Step 20 function",
+        "xMm": 176.54,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step20Skip",
+        "label": "Step 20 end / skip",
+        "xMm": 186.71,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step21",
+        "label": "Step 21 voltage",
+        "xMm": 205.14,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step21Gate",
+        "label": "Step 21 gate",
+        "xMm": 196.84,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step21Fnc",
+        "label": "Step 21 function",
+        "xMm": 207.02,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step21Skip",
+        "label": "Step 21 end / skip",
+        "xMm": 217.2,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step22",
+        "label": "Step 22 voltage",
+        "xMm": 235.62,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step22Gate",
+        "label": "Step 22 gate",
+        "xMm": 227.32,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step22Fnc",
+        "label": "Step 22 function",
+        "xMm": 237.5,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step22Skip",
+        "label": "Step 22 end / skip",
+        "xMm": 247.68,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step23",
+        "label": "Step 23 voltage",
+        "xMm": 266.11,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step23Gate",
+        "label": "Step 23 gate",
+        "xMm": 257.8,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step23Fnc",
+        "label": "Step 23 function",
+        "xMm": 267.98,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step23Skip",
+        "label": "Step 23 end / skip",
+        "xMm": 278.16,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step24",
+        "label": "Step 24 voltage",
+        "xMm": 296.59,
+        "yMm": 146.53,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "step24Gate",
+        "label": "Step 24 gate",
+        "xMm": 288.29,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "Gate 2",
+          "Off",
+          "Gate 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step24Fnc",
+        "label": "Step 24 function",
+        "xMm": 298.46,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "FNC 2",
+          "Off",
+          "FNC 1"
+        ],
+        "default": "Off",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "step24Skip",
+        "label": "Step 24 end / skip",
+        "xMm": 308.64,
+        "yMm": 168.1,
+        "kind": "switch",
+        "diameterMm": 5.4,
+        "options": [
+          "End step",
+          "Normal",
+          "Skip"
+        ],
+        "default": "Normal",
+        "physicalType": "toggle"
+      },
+      {
+        "id": "orderA",
+        "label": "Row A order button",
+        "xMm": 314.11,
+        "yMm": 66.06,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "stepRepeatA",
+        "label": "Row A stp rpt button",
+        "xMm": 324.18,
+        "yMm": 66.06,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "rowRepeatA",
+        "label": "Row A row rpt button",
+        "xMm": 334.25,
+        "yMm": 66.06,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advDivA",
+        "label": "Row A adv div button",
+        "xMm": 344.32,
+        "yMm": 66.06,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "orderB",
+        "label": "Row B order button",
+        "xMm": 314.11,
+        "yMm": 117.23,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "stepRepeatB",
+        "label": "Row B stp rpt button",
+        "xMm": 324.18,
+        "yMm": 117.23,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "rowRepeatB",
+        "label": "Row B row rpt button",
+        "xMm": 334.25,
+        "yMm": 117.23,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advDivB",
+        "label": "Row B adv div button",
+        "xMm": 344.32,
+        "yMm": 117.23,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "orderC",
+        "label": "Row C order button",
+        "xMm": 314.11,
+        "yMm": 165.19,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "stepRepeatC",
+        "label": "Row C stp rpt button",
+        "xMm": 324.18,
+        "yMm": 165.19,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "rowRepeatC",
+        "label": "Row C row rpt button",
+        "xMm": 334.25,
+        "yMm": 165.19,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advDivC",
+        "label": "Row C adv div button",
+        "xMm": 344.32,
+        "yMm": 165.19,
+        "kind": "button",
+        "diameterMm": 5.4,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "down",
+        "label": "Value down",
+        "xMm": 38.21,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "pushbutton",
+        "color": "#19191b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "up",
+        "label": "Value up",
+        "xMm": 55.89,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "pushbutton",
+        "color": "#19191b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "program",
+        "label": "Program",
+        "xMm": 73.3,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "pushbutton",
+        "color": "#19191b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "store",
+        "label": "Store",
+        "xMm": 89.64,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 10,
+        "physicalType": "pushbutton",
+        "color": "#e0231b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "assignA",
+        "label": "Assign row A",
+        "xMm": 116.16,
+        "yMm": 186.18,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "assignB",
+        "label": "Assign row B",
+        "xMm": 116.16,
+        "yMm": 200.17,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "assignC",
+        "label": "Assign row C",
+        "xMm": 116.16,
+        "yMm": 213.59,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "frequency",
+        "label": "Clock frequency",
+        "xMm": 148.04,
+        "yMm": 200.76,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "clockSelect",
+        "label": "Clock select",
+        "xMm": 172.95,
+        "yMm": 187.06,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "clockMod",
+        "label": "Clock mod",
+        "xMm": 172.95,
+        "yMm": 212.71,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advFw",
+        "label": "Advance forward",
+        "xMm": 192.5,
+        "yMm": 186.18,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advBw",
+        "label": "Advance backward",
+        "xMm": 210.18,
+        "yMm": 186.18,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advFwBw",
+        "label": "Advance forward / backward",
+        "xMm": 192.5,
+        "yMm": 200.17,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advPndl",
+        "label": "Advance pendulum",
+        "xMm": 210.18,
+        "yMm": 200.17,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advAlt",
+        "label": "Advance alternate",
+        "xMm": 192.5,
+        "yMm": 213.0,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "advRnd",
+        "label": "Advance random",
+        "xMm": 210.18,
+        "yMm": 213.0,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "seqMode",
+        "label": "Sequencer mode",
+        "xMm": 232.14,
+        "yMm": 185.89,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "globalLoop",
+        "label": "Global loop",
+        "xMm": 264.29,
+        "yMm": 185.89,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 296.43,
+        "yMm": 185.89,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      },
+      {
+        "id": "stepAdvance",
+        "label": "Step advance",
+        "xMm": 232.14,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#19191b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "run",
+        "label": "Run / stop",
+        "xMm": 264.29,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#e0231b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "reset",
+        "label": "Reset",
+        "xMm": 296.43,
+        "yMm": 208.92,
+        "kind": "button",
+        "diameterMm": 11,
+        "physicalType": "pushbutton",
+        "color": "#19191b",
+        "bezel": "#c9a86a"
+      },
+      {
+        "id": "gateWidth",
+        "label": "Gate width",
+        "xMm": 330.18,
+        "yMm": 200.76,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e6e5df",
+        "bodyColor": "#141416",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f4f4f4",
+        "faceShare": 0.72,
+        "riseMm": 20,
+        "capFinish": "metal"
+      },
+      {
+        "id": "pwMod",
+        "label": "Pulse width mod",
+        "xMm": 313.84,
+        "yMm": 213.0,
+        "kind": "button",
+        "diameterMm": 6,
+        "physicalType": "pushbutton",
+        "color": "#e9e7de",
+        "bezel": "#8d8f93"
+      }
+    ],
+    "screens": [
+      {
+        "x": 40.89,
+        "y": 179.48,
+        "width": 48.75,
+        "height": 15.45,
+        "color": "#2a0806"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 34.73,
+        "y": 188.22,
+        "diameterMm": 5,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 93.93,
+        "y": 188.22,
+        "diameterMm": 5,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 81.07,
+        "y": 12.42,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 81.07,
+        "y": 227.58,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 172.95,
+        "y": 12.42,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 172.95,
+        "y": 227.58,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 295.36,
+        "y": 12.42,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 295.36,
+        "y": 227.58,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 393.12,
+        "y": 12.42,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      },
+      {
+        "x": 393.12,
+        "y": 227.58,
+        "diameterMm": 7,
+        "color": "#2a2a2d"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 367.67,
+        "yMm": 37.46,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out / thru",
+        "xMm": 398.14,
+        "yMm": 37.46,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15,
+        "socket": "din"
+      },
+      {
+        "id": "usbHost",
+        "label": "USB host",
+        "xMm": 425.84,
+        "yMm": 39.19,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b"
+      }
+    ],
+    "controls": []
+  },
+  "left": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "right": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.grpsynthesizer.it/index.php/en/products/grp-synthesizer-r24-en.html",
+      "label": "Maker's page: size, photos of the front, back and side"
+    },
+    {
+      "url": "http://greatsynthesizers.com/wp/wp-content/uploads/2016/12/Grp-R24-Man-ENGLISH.pdf",
+      "label": "Maker's manual v1.2, hosted by GreatSynthesizers: connections and switches"
+    }
+  ]
+}

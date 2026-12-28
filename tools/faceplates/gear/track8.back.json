@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "thingstone/track8.back": {
+   "panel": "#56512a",
+   "ink": "#e9e6d8",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": []
+}

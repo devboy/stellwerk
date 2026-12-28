@@ -1,0 +1,950 @@
+{
+ "variants": {
+  "reliq-instruments/reliq.top": {
+   "panel": "#141416",
+   "ink": "#eeeeef",
+   "finish": "satin",
+   "glass": "#0a0a0c",
+   "row": "#6e7076",
+   "row2": "#3f4147",
+   "orange": "#f39a1d",
+   "label": "#e8e8e8",
+   "labelInk": "#151517"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    43.99,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    63.56,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    83.12,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    102.69,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    122.26,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    141.83,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    161.4,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    180.97,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    200.53,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    220.1,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    239.67,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    259.24,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    278.81,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    298.38,
+    125.67,
+    9.04,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    317.94,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "box": [
+    337.51,
+    125.67,
+    9.05,
+    1.23
+   ],
+   "fill": "$label",
+   "color": "$label",
+   "over": true
+  },
+  {
+   "text": "1",
+   "at": [
+    21.79,
+    147.02
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "2",
+   "at": [
+    21.79,
+    162.74
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "3",
+   "at": [
+    21.79,
+    178.46
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "4",
+   "at": [
+    21.79,
+    194.17
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "5",
+   "at": [
+    21.79,
+    209.89
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "6",
+   "at": [
+    21.79,
+    225.61
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "7",
+   "at": [
+    21.79,
+    241.32
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "8",
+   "at": [
+    21.79,
+    257.04
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "9",
+   "at": [
+    21.79,
+    272.76
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "10",
+   "at": [
+    21.79,
+    288.47
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "11",
+   "at": [
+    21.79,
+    304.19
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "12",
+   "at": [
+    21.79,
+    319.91
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "13",
+   "at": [
+    21.79,
+    335.62
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "14",
+   "at": [
+    21.79,
+    351.34
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "15",
+   "at": [
+    21.79,
+    367.06
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "16",
+   "at": [
+    21.79,
+    382.77
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "SHIFT",
+   "at": [
+    23.02,
+    128.95
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "SAVE",
+   "at": [
+    375.33,
+    95.28
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "<",
+   "at": [
+    367.11,
+    110.88
+   ],
+   "cap": 2.6,
+   "over": true
+  },
+  {
+   "text": ">",
+   "at": [
+    383.56,
+    110.88
+   ],
+   "cap": 2.6,
+   "over": true
+  },
+  {
+   "text": "FX",
+   "at": [
+    375.75,
+    146.2
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "SELECT",
+   "at": [
+    375.75,
+    193.43
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "MUTE",
+   "at": [
+    375.75,
+    224.64
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "SOLO",
+   "at": [
+    375.75,
+    240.25
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "UNDO",
+   "at": [
+    376.16,
+    272.28
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "REDO",
+   "at": [
+    376.16,
+    287.89
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "COPY",
+   "at": [
+    376.16,
+    303.49
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "text": "PASTE",
+   "at": [
+    376.16,
+    319.1
+   ],
+   "cap": 2,
+   "over": true
+  },
+  {
+   "ring": [
+    376.57,
+    350.72
+   ],
+   "r": 1.6,
+   "color": "$ink",
+   "over": true
+  },
+  {
+   "box": [
+    374.51,
+    364.27,
+    4.11,
+    4.11
+   ],
+   "color": "$ink",
+   "over": true
+  },
+  {
+   "shape": [
+    [
+     374.51,
+     379.06
+    ],
+    [
+     380.27,
+     382.34
+    ],
+    [
+     374.51,
+     385.63
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink",
+   "over": true
+  },
+  {
+   "text": "MODE",
+   "at": [
+    48.92,
+    37.78
+   ],
+   "cap": 1.8,
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "QUANTISE",
+   "at": [
+    68.65,
+    37.78
+   ],
+   "cap": 1.8,
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "OVERDUB",
+   "at": [
+    87.98,
+    37.78
+   ],
+   "cap": 1.8,
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "OCTAVE",
+   "at": [
+    283.25,
+    37.78
+   ],
+   "cap": 1.8,
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "LINK",
+   "at": [
+    341.62,
+    37.78
+   ],
+   "cap": 1.8,
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "KEY",
+   "at": [
+    48.92,
+    42.3
+   ],
+   "cap": 2.4,
+   "over": true
+  },
+  {
+   "text": "NONE",
+   "at": [
+    68.65,
+    42.3
+   ],
+   "cap": 2.4,
+   "over": true
+  },
+  {
+   "text": "ACTIVE",
+   "at": [
+    87.98,
+    42.3
+   ],
+   "cap": 2.4,
+   "over": true
+  },
+  {
+   "text": "4",
+   "at": [
+    283.25,
+    42.3
+   ],
+   "cap": 2.4,
+   "over": true
+  },
+  {
+   "text": "ROOT",
+   "at": [
+    302.57,
+    36.96
+   ],
+   "cap": 1.8,
+   "color": "$row",
+   "over": true
+  },
+  {
+   "text": "SCALE",
+   "at": [
+    322.3,
+    36.96
+   ],
+   "cap": 1.8,
+   "color": "$row",
+   "over": true
+  },
+  {
+   "text": "C",
+   "at": [
+    302.57,
+    41.48
+   ],
+   "cap": 2.4,
+   "color": "$row",
+   "over": true
+  },
+  {
+   "text": "Chromatic",
+   "at": [
+    322.3,
+    41.48
+   ],
+   "cap": 2.4,
+   "color": "$row",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     39.47,
+     45.17
+    ],
+    [
+     351.08,
+     45.17
+    ]
+   ],
+   "color": "$orange",
+   "weight": "frame",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    47.23,
+    311.61,
+    2.46
+   ],
+   "fill": "$row2",
+   "color": "$row2",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    51.25,
+    311.61,
+    2.47
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    55.28,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    59.3,
+    311.61,
+    2.47
+   ],
+   "fill": "$row2",
+   "color": "$row2",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    63.33,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    67.35,
+    311.61,
+    2.47
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    71.38,
+    311.61,
+    2.46
+   ],
+   "fill": "$row2",
+   "color": "$row2",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    75.4,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    79.43,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    83.45,
+    311.61,
+    2.46
+   ],
+   "fill": "$row2",
+   "color": "$row2",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    87.47,
+    311.61,
+    2.47
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    91.5,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    95.52,
+    311.61,
+    2.47
+   ],
+   "fill": "$row2",
+   "color": "$row2",
+   "over": true
+  },
+  {
+   "box": [
+    39.47,
+    99.55,
+    311.61,
+    2.46
+   ],
+   "fill": "$row",
+   "color": "$row",
+   "over": true
+  },
+  {
+   "text": "120 bpm",
+   "at": [
+    68.65,
+    109.65
+   ],
+   "cap": 2.2,
+   "over": true
+  },
+  {
+   "box": [
+    47.69,
+    108.01,
+    3.29,
+    3.28
+   ],
+   "color": "$ink",
+   "over": true
+  },
+  {
+   "text": "MATRIX",
+   "at": [
+    49.33,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "MIX",
+   "at": [
+    68.65,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "SEQ",
+   "at": [
+    88.39,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "CLIP",
+   "at": [
+    107.71,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "LFO",
+   "at": [
+    146.76,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "ENV",
+   "at": [
+    166.08,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "DAW",
+   "at": [
+    185.82,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "text": "SONG",
+   "at": [
+    205.55,
+    115.4
+   ],
+   "cap": 2.1,
+   "color": "$row",
+   "over": true
+  },
+  {
+   "text": "SETTINGS",
+   "at": [
+    263.93,
+    115.4
+   ],
+   "cap": 2.1,
+   "over": true
+  },
+  {
+   "box": [
+    117.57,
+    112.11,
+    19.74,
+    6.58
+   ],
+   "fill": "$orange",
+   "color": "$orange",
+   "over": true
+  },
+  {
+   "text": "KEYS",
+   "at": [
+    127.44,
+    115.4
+   ],
+   "cap": 2.3,
+   "color": "$glass",
+   "over": true
+  },
+  {
+   "text": "New",
+   "at": [
+    283.66,
+    110.06
+   ],
+   "cap": 2.2,
+   "over": true
+  },
+  {
+   "text": "Project",
+   "at": [
+    283.66,
+    114.58
+   ],
+   "cap": 2.2,
+   "over": true
+  },
+  {
+   "text": "Track 1",
+   "at": [
+    303.39,
+    112.11
+   ],
+   "cap": 2.2,
+   "over": true
+  },
+  {
+   "text": "Clip 1",
+   "at": [
+    322.71,
+    112.11
+   ],
+   "cap": 2.2,
+   "over": true
+  }
+ ]
+}
