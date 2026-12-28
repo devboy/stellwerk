@@ -103,8 +103,11 @@ async function studio() {
     first = await all.at('rack');
   await first.racks.changeDesk([...rackThing('b'), ...device('one')], 'Put b and a device on the desk');
   await settled();
-  const remove = (window: Awaited<ReturnType<typeof all.at>>, ...racks: string[]) =>
-    window.racks.deleteRacks(racks, () => all.shelf.setDeleted(racks, true));
+  /** Deletes racks as the list of racks does it. */
+  const remove = async (window: Awaited<ReturnType<typeof all.at>>, ...racks: string[]) => {
+    await all.shelf.setDeleted(racks, true);
+    await window.racks.deleted(racks);
+  };
   return { ...all, first, remove };
 }
 
@@ -142,9 +145,9 @@ test('a deletion is taken back in its turn among the changes of racks and desk, 
 test('several deletions in a row are taken back one by one, wherever one is', async () => {
   const { at, seen, first, remove } = await studio();
   await remove(first, 'b');
-  // The last one of its desk leaves the desk, which stays with its device.
+  // The desk keeps the places of both.
   await remove(first, 'rack');
-  assert.deepEqual(seen().desks, { 'on-rack': ['one'] });
+  assert.deepEqual(seen().desks, { 'on-rack': ['b', 'one', 'rack'] });
   const elsewhere = await at('c');
   assert.equal(await elsewhere.racks.undo(), true, elsewhere.racks.state().error);
   assert.deepEqual([seen().deleted, seen().desks['on-rack']], [['b'], ['b', 'one', 'rack']]);
@@ -157,18 +160,36 @@ test('several deletions in a row are taken back one by one, wherever one is', as
   }
 });
 
-test('a deletion that changed a desk is taken back after what was done there since', async () => {
-  const { at, seen, first, remove } = await studio();
-  await remove(first, 'b', 'rack');
-  const left = await at('desk/on-rack');
-  await left.racks.changeDesk(device('two'), 'Added a device');
+test('a deleted desk comes back after what was put there since is taken off', async () => {
+  const { at, seen, first } = await studio();
+  assert.equal(await first.racks.deleteDesk('on-rack', ['b', 'rack']), true);
+  assert.deepEqual([seen().desks, seen().deleted], [{}, ['b', 'rack']]);
+  const there = await at('desk/on-rack');
+  await there.racks.changeDesk(device('two'), 'Added a device');
   const elsewhere = await at('c');
   assert.equal(await elsewhere.racks.undo(), false, 'its turn comes on the desk');
-  await left.racks.takeDesk('on-rack');
-  assert.equal(await left.racks.undo(), true);
-  assert.deepEqual(seen().desks['on-rack'], ['one']);
-  assert.equal(await left.racks.undo(), true, left.racks.state().error);
+  await there.racks.takeDesk('on-rack');
+  assert.equal(await there.racks.undo(), true);
+  assert.deepEqual(seen().desks, {});
+  assert.equal(await there.racks.undo(), true, there.racks.state().error);
   assert.deepEqual([seen().desks['on-rack'], seen().deleted], [['b', 'one', 'rack'], []]);
+});
+
+test('racks deleted here are the next Undo here, whatever another window did since; there its own change is', async () => {
+  const { at, seen, first, remove } = await studio(),
+    second = await at('rack');
+  for (const window of [first, second]) {
+    await remove(first, 'b');
+    await second.racks.follow();
+    await second.racks.changeDesk(device('two'), 'Added a device');
+    await first.racks.follow();
+    assert.equal(await window.racks.undo(), true, window.racks.state().error);
+    assert.deepEqual(
+      [seen().deleted, seen().desks['on-rack']!.includes('two')],
+      window === first ? [[], true] : [['b'], false],
+    );
+    if (window === first) await first.racks.undo();
+  }
 });
 
 test('something new on a desk leaves what can be made again on another one', async () => {
@@ -256,15 +277,15 @@ test('a page of before and one of now take steps of the same desk in turn', asyn
   assert.equal(await now.racks.redo(), true, now.racks.state().error);
   assert.equal(seen().racks.rack, 'a3');
 
-  // A deletion of now is taken back by a page of before, with what it did to the desk, and made again here.
-  await remove(now, 'b', 'rack');
-  assert.deepEqual([seen().deleted, seen().desks['on-rack']], [['b', 'rack'], ['one']]);
+  // A desk deleted now with its racks is brought back by a page of before, and deleted again here.
+  await now.racks.deleteDesk('on-rack', ['b', 'rack']);
+  assert.deepEqual([seen().deleted, seen().desks], [['b', 'rack'], {}]);
   const later = openBefore();
   assert.equal(await later.step('undo'), true);
   assert.deepEqual([seen().deleted, seen().desks['on-rack']], [[], ['b', 'one', 'rack']]);
   const last = await at('rack');
   assert.equal(await last.racks.redo(), true, last.racks.state().error);
-  assert.deepEqual([seen().deleted, seen().desks['on-rack']], [['b', 'rack'], ['one']]);
+  assert.deepEqual([seen().deleted, seen().desks], [['b', 'rack'], {}]);
   assert.equal(await last.racks.undo(), true, last.racks.state().error);
   for (const rack of ['a2', 'a1', 'rack 0']) {
     assert.equal(await last.racks.undo(), true, last.racks.state().error);
@@ -276,7 +297,7 @@ test('a page of before and one of now take steps of the same desk in turn', asyn
 
 test('a change by a page of before after a deletion is taken back before it', async () => {
   const { at, seen, records, first, remove } = await studio();
-  await remove(first, 'b', 'rack');
+  await first.racks.deleteDesk('on-rack', ['b', 'rack']);
   // That page was open before the deletion, so it lists its step on top and leaves the deletion as it is.
   const desk = await at('desk/on-rack'),
     kept = structuredClone(records.get('deletions'));
@@ -286,7 +307,7 @@ test('a change by a page of before after a deletion is taken back before it', as
   records.set('deletions', kept);
   const now = await at('desk/on-rack');
   assert.equal(await now.racks.undo(), true, now.racks.state().error);
-  assert.deepEqual([seen().desks['on-rack'], seen().deleted], [['one'], ['b', 'rack']]);
+  assert.deepEqual([seen().desks, seen().deleted], [{}, ['b', 'rack']]);
   assert.equal(await now.racks.undo(), true, now.racks.state().error);
   assert.deepEqual([seen().desks['on-rack'], seen().deleted], [['b', 'one', 'rack'], []]);
 });
@@ -325,8 +346,8 @@ test('closed in the middle of taking back rack and desk, the step is refused onc
 });
 
 test('a deletion that cannot be taken back now stays the next step, and nothing of it is done', async () => {
-  const { shelf, seen, first, remove } = await studio();
-  await remove(first, 'b', 'rack');
+  const { shelf, seen, first } = await studio();
+  await first.racks.deleteDesk('on-rack', ['b', 'rack']);
   const deleted = seen(),
     { changeDesk } = shelf.store,
     { setDeleted } = shelf;
@@ -349,7 +370,7 @@ test('a deletion that cannot be taken back now stays the next step, and nothing 
 test('a deletion a rule refuses to take back is said once and dropped, and the step below is next', async () => {
   const { shelf, seen, first, remove } = await studio();
   await first.racks.commit(first.rename('a1'));
-  await remove(first, 'b', 'rack');
+  await first.racks.deleteDesk('on-rack', ['b', 'rack']);
   const deleted = seen(),
     { changeDesk } = shelf.store;
   shelf.store.changeDesk = async () => {

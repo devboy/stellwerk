@@ -25,11 +25,13 @@ test('what has left is let go of and what has come is taken up, also while other
     );
   rack.settle();
   // Away, it is not noted anew: where it belongs is where it was.
+  rack.place('stays', new THREE.Matrix4());
+  placed.length = 0;
   stays.object.position.x = 500;
   stays.object.updateMatrixWorld(true);
   there.delete('leaves');
   there.set('comes', part(placed, 'comes'));
-  rack.follow();
+  rack.settle();
   for (const id of ['stays', 'leaves', 'comes']) rack.place(id, new THREE.Matrix4());
   assert.deepEqual(placed, ['stays', 'comes']);
   assert.equal(rack.homeMatrix('stays')!.elements[12], 0);

@@ -42,7 +42,9 @@ export function deskShelf(desks = new Map<string, Desk>(), records = new Map<str
           } else if (takeAway) {
             const thing = next.things.find(item => item.id === takeAway.thing)!;
             next.things = next.things.filter(item => item !== thing);
-            back.unshift({ put: { thing } });
+            const plugged = next.cables.filter(({ from, to }) => [from.thing, to.thing].includes(thing.id));
+            next.cables = next.cables.filter(cable => !plugged.includes(cable));
+            back.unshift({ put: { thing } }, ...plugged.map(cable => ({ connect: { cable } })));
           } else if (connect) {
             next.cables.push(connect.cable);
             back.unshift({ disconnect: { cable: connect.cable.id } });

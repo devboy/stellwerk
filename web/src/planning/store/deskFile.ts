@@ -1,15 +1,23 @@
 /** Reads all that a file with a desk holds, and what of one's own it touches. */
 import { askGear } from '../../client/gear';
 import { pageDesks } from '../../client/store/pageDesks';
+import { pageRackList } from '../../client/store/pageRackList';
 import type { Desk, DeskEnd, FileContent, Gear, Project } from '../../generated/contracts';
 import { lostCables } from '../../model/desk/arrival';
 import { endName } from '../../model/desk/cables';
+import { deskInSight } from '../../model/desk/inSight';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { asks, racksOfTwin, type DeskArrival } from '../model/deskArrival';
 import { loadVersionNow, readFile } from './planningClient';
 
 export const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
   new Map((await askGear()).map(device => [device.id, device]));
+
+/** One's own desks as they are seen: a deleted rack is in no file, and what a file brings leaves its place alone. */
+async function desksInSight(): Promise<Desk[]> {
+  const [{ desks }, deleted] = await Promise.all([pageDesks.desksNow(), pageRackList.deletedRacks()]);
+  return desks.map(({ desk }) => deskInSight(desk, deleted));
+}
 
 export async function readDeskFile(file: File, found: FileContent): Promise<DeskArrival> {
   const members = await Promise.all(
@@ -18,8 +26,8 @@ export async function readDeskFile(file: File, found: FileContent): Promise<Desk
       return asks(member) ? { ...member, seen: await loadVersionNow(member.found.target!) } : member;
     }),
   );
-  const [{ desks }, gear] = await Promise.all([pageDesks.desksNow(), gearById()]);
-  return { file, desk: found.desk!, members, desks: desks.map(({ desk }) => desk), gear };
+  const [desks, gear] = await Promise.all([desksInSight(), gearById()]);
+  return { file, desk: found.desk!, members, desks, gear };
 }
 
 /** The first rack of a desk that is here just as this file would bring it, though nothing says that it came from there. */
@@ -46,10 +54,8 @@ export async function twinOf(
  * named by the jacks they have now.
  */
 export async function lostOnDesk(rack: string, seen: Project, next: Project): Promise<string[]> {
-  const [{ desks }, gear] = await Promise.all([pageDesks.desksNow(), gearById()]);
-  const desk: Desk | undefined = desks
-    .map(state => state.desk)
-    .find(item => item.things.some(thing => thing.rack === rack));
+  const [desks, gear] = await Promise.all([desksInSight(), gearById()]);
+  const desk = desks.find(item => item.things.some(thing => thing.rack === rack));
   if (!desk) return [];
   const others = await Promise.all(
     desk.things.flatMap(thing =>

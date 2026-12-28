@@ -72,6 +72,12 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
     return result;
   }
 
+  /**
+   * When racks were deleted here, for as long as that is the last thing done in this window: then it is what Undo means
+   * here, whatever another window has done since. It touches no document, so nothing can be built on it.
+   */
+  let deletedHere: number | null = null;
+
   /** Without the deletions whose racks came back or went without them, so that nothing is left of them to take. */
   function withoutIdle(steps: Steps, way: Way, away: Found['away']): Steps {
     const idle = ({ deleted, parts }: Step) =>
@@ -86,6 +92,9 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
   async function find(way: Way, { atHand, beside }: InSight): Promise<Found | null> {
     const away = await list.deleted();
     let steps = withoutIdle(await kept.read(), way, away);
+    const own =
+      way === 'undo' && steps.undo.find(({ at, deleted, parts }) => at === deletedHere && deleted && !parts.length);
+    if (own) return { steps, step: own, documents: [], away };
     for (;;) {
       const found = next(steps, way, beside, away);
       if (!found.step && !found.mayOwn(atHand)) return null;
@@ -116,7 +125,12 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
   }
 
   async function take(way: Way, sight: InSight): Promise<Outcome> {
-    const found = await find(way, sight);
+    let found: Found | null;
+    try {
+      found = await find(way, sight);
+    } catch (cause) {
+      return { ...NOTHING, refused: messageOf(cause) };
+    }
     if (!found) return NOTHING;
     const { step, documents } = found,
       { parts, deleted } = step,
@@ -187,13 +201,18 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
     const { title } = step;
     const did = { parts: marks, ...(title !== undefined && { title }), ...(deleted ? { deleted } : { on: sight.on }) };
     await kept.keep(taken(steps, way, step, did, Date.now()));
+    deletedHere = null;
     return { done: true };
   }
 
   return {
     /** A step was made in these places. */
     did: (step: Omit<Step, 'at'>, places: readonly Place[]): Promise<void> =>
-      inTurn(async () => kept.keep(withNew(await kept.read(), step, places, Date.now()))),
+      inTurn(async () => {
+        const steps = withNew(await kept.read(), step, places, Date.now());
+        await kept.keep(steps);
+        deletedHere = step.deleted && !step.parts.length ? steps.undo.at(-1)!.at : null;
+      }),
     /** A step was made and taken back at once. Each document is where it was, which may be stored as another revision. */
     gaveUp: (
       parts: readonly { id: DocumentId; was: string | undefined; is: string | undefined }[],
@@ -205,7 +224,8 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
       }),
     /** The next step that way, or null without one. */
     upcoming: (way: Way, sight: InSight): Promise<Step | null> =>
-      inTurn(async () => (await find(way, sight))?.step ?? null),
+      // What cannot be read is said by whoever takes the step.
+      inTurn(async () => (await find(way, sight).catch(() => null))?.step ?? null),
     /** Takes one step back or forth. */
     step: (way: Way, sight: InSight): Promise<Outcome> => inTurn(() => take(way, sight)),
   };

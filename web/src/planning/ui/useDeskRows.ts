@@ -1,10 +1,14 @@
 import { useRef } from 'react';
 import { useGear } from '../../client/gear';
 import { pageDesks } from '../../client/store/pageDesks';
+import { pageRackList } from '../../client/store/pageRackList';
 import { useKept } from '../../client/store/useKept';
 import { counted } from '../../model/counted';
 import { deskTitle, devicesOn } from '../../model/desk/deskTitle';
+import { deskInSight } from '../../model/desk/inSight';
+import { goesByItself } from '../../model/desk/leftDesk';
 import type { Workbench } from '../../workbench/api';
+import { deletedOnes } from '../model/workspace';
 
 /** A desk without a rack as the list of racks names it. */
 export type DeskRow = { id: string; name: string; detail: string; openNow: boolean };
@@ -15,15 +19,17 @@ export type DeskRow = { id: string; name: string; detail: string; openNow: boole
  */
 export function useDeskRows(workbench: Workbench, shown: boolean) {
   const desks = useKept(pageDesks, held => held, shown),
+    list = useKept(pageRackList, held => held.value, shown),
     gear = useGear(shown);
   const latest = useRef(workbench);
   latest.current = workbench;
   const known = new Map(gear.map(device => [device.id, device]));
+  const deleted = new Set(list && deletedOnes(list).versions.map(({ id }) => id));
   // Until the gear is read, a device has no name to be called by.
-  const rows: readonly DeskRow[] = ((gear.length && desks.value?.desks) || []).flatMap(({ desk }) => {
-    const devices = devicesOn(desk, known);
-    // One that names a rack stands with that rack, also while the rack is deleted.
-    if (!devices.length || desk.things.some(({ rack }) => rack)) return [];
+  const rows: readonly DeskRow[] = ((gear.length && list && desks.value?.desks) || []).flatMap(({ desk: kept }) => {
+    const desk = deskInSight(kept, deleted),
+      devices = devicesOn(desk, known);
+    if (!devices.length || !goesByItself(kept, list!.versions)) return [];
     const openNow = workbench.deskName !== null && desk.id === workbench.desk?.id;
     const holds = [counted(devices.length, 'device'), desk.cables.length && counted(desk.cables.length, 'cable')];
     return [

@@ -212,15 +212,14 @@ export interface Workbench {
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   undo(): void;
-  /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
-  deletedRacks(racks: readonly string[]): void;
-  /**
-   * Deletes racks, by `remove`, as one step of Undo; a desk with devices that is left without a rack stays without them.
-   * False, or what `remove` threw, and nothing is deleted.
-   */
-  deleteRacks(racks: readonly string[], remove: () => Promise<unknown>): Promise<boolean>;
-  /** Takes all that stands on a desk off it, as one step of Undo. */
-  deleteDesk(desk: string): Promise<boolean>;
+  /** These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again. */
+  deletedRacks(racks: readonly string[]): Promise<void>;
+  /** Racks have just been brought back in the list: those of the desk in view are there again. */
+  broughtBack(): Promise<void>;
+  /** The id of the rack that was in view when another window deleted it, until it is brought back. */
+  deletedElsewhere: string | null;
+  /** Takes all that stands on a desk off it, and deletes these racks with it, as one step of Undo. */
+  deleteDesk(desk: string, racks?: readonly string[]): Promise<boolean>;
   redo(): void;
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;
@@ -244,7 +243,7 @@ export interface Workbench {
   openDesk(desk: string): Promise<boolean>;
   /** The desk in view if more than the open rack stands on it, else null. */
   deskId: string | null;
-  /** The desk of the open rack, once something stands or is plugged beside it. */
+  /** The desk of the open rack as it is seen, once something stands or is plugged beside it. */
   desk: Desk | null;
   /** Says whether the next rack that is new here is to stand on this desk once it is there. */
   putNextRackOnDesk(wanted: boolean): void;

@@ -5,7 +5,7 @@ import { ownDeskId } from '../../model/desk/ownDesk.ts';
 import type { Project, RackVersion } from '../../generated/contracts.ts';
 import { sameContent } from '../../model/preserveProjectReferences.ts';
 import { counted } from '../../model/counted.ts';
-import { leftWithoutRack } from '../../model/desk/leftDesk.ts';
+import { staysWithout } from '../../model/desk/leftDesk.ts';
 import { download } from '../../workbench/fileActions.ts';
 import { sameBuild } from '../model/build.ts';
 import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks.ts';
@@ -207,19 +207,19 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const ids = goesWith(workspace, id).map(item => item.id),
           inView = openId !== null && ids.includes(openId),
           { desk } = latest.current,
-          deleted = new Set(workspace.versions.filter(item => item.deletedAt).map(item => item.id)),
           // The desk in view stays without a rack, so there is no other one to go to.
-          stays = inView && !!desk && leftWithoutRack([desk], new Set(ids), deleted).length > 0;
+          stays = inView && !!desk && staysWithout(desk, new Set(ids));
         if (inView && !stays && !(await openRack(besideDeleted(workspace, id).id))) return false;
         const devices = desk?.things.filter(thing => thing.gear).length ?? 0;
-        if (!(await latest.current.deleteRacks(ids, () => store.change(current => deleteVersions(current, ids)))))
-          return false;
+        await store.change(current => deleteVersions(current, ids));
+        await latest.current.deletedRacks(ids);
         const left = stays ? `. Its desk stays, with ${counted(devices, 'device')}` : '';
         say(`Deleted ${version(id).name}${left}`, () => latest.current.undo());
       }),
     restore: ids =>
       attempt(async () => {
         await store.change(current => restoreVersions(current, ids));
+        await latest.current.broughtBack();
         say(`${version(ids[0]!).name} is back`);
       }),
     detach: id =>
