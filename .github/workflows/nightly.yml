@@ -113,9 +113,10 @@ jobs:
         with:
           name: pages
           path: build/night
+      # The report names a picture that could not be taken.
       - run: |
           for day in before now; do
-            node --experimental-strip-types web/tools/pictures/take.ts "build/night/$day" "build/pictures/$day"
+            node --experimental-strip-types web/tools/pictures/take.ts "build/night/$day" "build/pictures/$day" || true
           done
       - run: |
           node --experimental-strip-types web/tools/pictures/report.ts build/pictures/before build/pictures/now build/pictures/out > build/pictures/report.txt || true
