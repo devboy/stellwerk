@@ -1,0 +1,726 @@
+{
+ "variants": {
+  "tc-electronic/finalizer-express.back": {
+   "panel": "#1d1c20",
+   "ink": "#eeeeea",
+   "glass": "#08090a",
+   "slot": "#050506",
+   "slot0": "#020203",
+   "edge": "#4a4a50",
+   "finish": "anodised"
+  }
+ },
+ "maker": "TC Electronic",
+ "name": "Finalizer Express",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "box": [
+    27.42,
+    11.09,
+    29.88,
+    16.63
+   ],
+   "free": true,
+   "color": "$edge",
+   "radius": 4,
+   "fill": "$slot"
+  },
+  {
+   "box": [
+    35.12,
+    18.17,
+    1.23,
+    4.31
+   ],
+   "free": true,
+   "color": "#9a9da0",
+   "radius": 0.3,
+   "fill": "#9a9da0"
+  },
+  {
+   "box": [
+    41.58,
+    15.71,
+    1.23,
+    4.31
+   ],
+   "free": true,
+   "color": "#9a9da0",
+   "radius": 0.3,
+   "fill": "#9a9da0"
+  },
+  {
+   "box": [
+    48.05,
+    18.17,
+    1.23,
+    4.31
+   ],
+   "free": true,
+   "color": "#9a9da0",
+   "radius": 0.3,
+   "fill": "#9a9da0"
+  },
+  {
+   "text": "100-240V~AC  50-60Hz  20W",
+   "at": [
+    32.96,
+    35.42
+   ],
+   "cap": 1.5,
+   "color": "$ink",
+   "length": 40
+  },
+  {
+   "text": "NRTL/C",
+   "at": [
+    71.46,
+    18.17
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "text": "UL1419",
+   "at": [
+    71.46,
+    20.95
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "text": "EN 60065",
+   "at": [
+    71.46,
+    23.72
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "text": "PROFESSIONAL",
+   "at": [
+    71.46,
+    28.34
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "text": "AUDIO",
+   "at": [
+    71.46,
+    31.11
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "text": "EQUIPMENT",
+   "at": [
+    71.46,
+    33.88
+   ],
+   "cap": 1.3,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     80.71,
+     1.85
+    ],
+    [
+     80.71,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     136.77,
+     1.85
+    ],
+    [
+     136.77,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     189.13,
+     1.85
+    ],
+    [
+     189.13,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     245.81,
+     1.85
+    ],
+    [
+     245.81,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     379.5,
+     1.85
+    ],
+    [
+     379.5,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     450.04,
+     1.85
+    ],
+    [
+     450.04,
+     40.97
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "box": [
+    82.55,
+    1.85,
+    52.98,
+    4.31
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "BALANCED INPUTS",
+   "at": [
+    109.04,
+    4.0
+   ],
+   "cap": 1.7,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    138.31,
+    1.85,
+    49.59,
+    4.31
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "BALANCED OUTPUTS",
+   "at": [
+    163.1,
+    4.0
+   ],
+   "cap": 1.7,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    87.17,
+    36.04,
+    12.32,
+    4.0
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "weight": "hair"
+  },
+  {
+   "text": "LEFT",
+   "at": [
+    93.33,
+    38.2
+   ],
+   "cap": 1.5,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    116.13,
+    36.04,
+    12.32,
+    4.0
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "weight": "hair"
+  },
+  {
+   "text": "RIGHT",
+   "at": [
+    122.29,
+    38.2
+   ],
+   "cap": 1.5,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    142.62,
+    36.04,
+    12.32,
+    4.0
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "weight": "hair"
+  },
+  {
+   "text": "LEFT",
+   "at": [
+    148.78,
+    38.2
+   ],
+   "cap": 1.5,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    171.27,
+    36.04,
+    12.32,
+    4.0
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "weight": "hair"
+  },
+  {
+   "text": "RIGHT",
+   "at": [
+    177.43,
+    38.2
+   ],
+   "cap": 1.5,
+   "color": "$ink"
+  },
+  {
+   "text": "PIN2+/PIN3−",
+   "at": [
+    107.81,
+    40.04
+   ],
+   "cap": 1.0,
+   "color": "$ink"
+  },
+  {
+   "text": "PIN2+/PIN3−",
+   "at": [
+    162.95,
+    40.04
+   ],
+   "cap": 1.0,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    194.06,
+    2.46,
+    48.05,
+    8.01
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.3,
+   "fill": "$ink"
+  },
+  {
+   "text": "CAUTION",
+   "at": [
+    218.4,
+    6.47
+   ],
+   "cap": 2.8,
+   "color": "$panel",
+   "weight": 850
+  },
+  {
+   "text": "RISK OF ELECTRIC SHOCK - DO NOT OPEN",
+   "at": [
+    218.09,
+    12.32
+   ],
+   "cap": 1.2,
+   "color": "$ink",
+   "length": 42
+  },
+  {
+   "text": "AVIS: RISQUE DE CHOC ELECTRIQUE-NE PAS OUVRIR",
+   "at": [
+    218.09,
+    14.79
+   ],
+   "cap": 1.0,
+   "color": "$ink",
+   "length": 44
+  },
+  {
+   "text": "WARNING: TO REDUCE THE RISK OF FIRE OR ELECTRIC",
+   "at": [
+    194.06,
+    17.25
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 42
+  },
+  {
+   "text": "SHOCK DO NOT EXPOSE THIS EQUIPMENT TO",
+   "at": [
+    194.06,
+    19.1
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 34
+  },
+  {
+   "text": "RAIN OR MOISTURE.",
+   "at": [
+    194.06,
+    20.95
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 14
+  },
+  {
+   "text": "THIS CLASS B DIGITAL DEVICE MEETS ALL REQUIREMENTS",
+   "at": [
+    194.06,
+    23.72
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 45
+  },
+  {
+   "text": "OF THE CANADIAN INTERFERENCE-CAUSING EQUIPMENT",
+   "at": [
+    194.06,
+    25.57
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 41
+  },
+  {
+   "text": "REGULATIONS AND COMPLIES WITH PART 15 OF THE FCC RULES",
+   "at": [
+    194.06,
+    27.42
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 48
+  },
+  {
+   "text": "OPERATION SUBJECT TO CONDITIONS STATED IN THE MANUAL",
+   "at": [
+    194.06,
+    29.26
+   ],
+   "cap": 0.8,
+   "color": "$ink",
+   "align": "start",
+   "length": 46
+  },
+  {
+   "text": "MADE IN DENMARK",
+   "at": [
+    194.06,
+    32.34
+   ],
+   "cap": 1.2,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "TYPE: V005",
+   "at": [
+    194.06,
+    34.81
+   ],
+   "cap": 1.2,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "SERIAL NO.",
+   "at": [
+    194.06,
+    37.89
+   ],
+   "cap": 1.2,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "box": [
+    246.43,
+    1.85,
+    117.05,
+    4.31
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "DIGITAL AUDIO",
+   "at": [
+    304.96,
+    4.0
+   ],
+   "cap": 1.7,
+   "color": "$panel"
+  },
+  {
+   "text": "DI",
+   "at": [
+    255.67,
+    8.32
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DO",
+   "at": [
+    272.3,
+    8.32
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DI",
+   "at": [
+    327.13,
+    8.01
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DO",
+   "at": [
+    355.78,
+    8.01
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DI",
+   "at": [
+    360.4,
+    18.79
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DO",
+   "at": [
+    361.02,
+    33.88
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "OPTO",
+   "at": [
+    263.99,
+    37.58
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "AES/EBU",
+   "at": [
+    330.52,
+    37.58
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "S/PDIF",
+   "at": [
+    369.03,
+    37.58
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    255.98,
+    17.56
+   ],
+   "r": 1.6,
+   "fill": "#3a3b3f",
+   "color": "#3a3b3f"
+  },
+  {
+   "ring": [
+    272.61,
+    17.56
+   ],
+   "r": 1.6,
+   "fill": "#3a3b3f",
+   "color": "#3a3b3f"
+  },
+  {
+   "box": [
+    381.96,
+    1.85,
+    65.3,
+    4.31
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    414.62,
+    4.0
+   ],
+   "cap": 1.7,
+   "color": "$panel"
+  },
+  {
+   "text": "IN",
+   "at": [
+    394.59,
+    8.62
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "THRU",
+   "at": [
+    416.77,
+    8.62
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    438.95,
+    8.62
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    452.81,
+    1.85,
+    18.48,
+    7.39
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.2,
+   "fill": "$ink"
+  },
+  {
+   "text": "EXTERNAL",
+   "at": [
+    462.05,
+    4.0
+   ],
+   "cap": 1.4,
+   "color": "$panel"
+  },
+  {
+   "text": "FADER",
+   "at": [
+    462.05,
+    7.08
+   ],
+   "cap": 1.4,
+   "color": "$panel"
+  },
+  {
+   "text": "IN",
+   "at": [
+    462.05,
+    12.01
+   ],
+   "cap": 1.6,
+   "color": "$ink"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

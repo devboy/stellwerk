@@ -1,0 +1,170 @@
+{
+  "id": "endorphin-es/autopilot",
+  "manufacturer": "Endorphin.es",
+  "model": "Autopilot",
+  "aliases": [
+    "Autopilot (black)",
+    "Autopilot (silver)"
+  ],
+  "variant": "",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "screws": [
+        {
+          "x": 12.1,
+          "y": 3
+        },
+        {
+          "x": 7.3,
+          "y": 122.4
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "screws": [
+        {
+          "x": 7.5,
+          "y": 3
+        },
+        {
+          "x": 12.6,
+          "y": 122.6
+        }
+      ]
+    }
+  ],
+  "defaultVariant": "silver",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two tuners for analogue oscillators, the 3U version: patch a reference tone, put each in line with the pitch voltage and tap its button. It pulls the oscillator to the nearest A or C.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Autopilot_1U_3U_manual.pdf",
+    "label": "Endorphin.es manual, technical specifications: 3U version 25 mA +12V, 15 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "pitchOut1",
+      "label": "pitch out 1",
+      "xMm": 9.84,
+      "yMm": 15.88,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "vOct1",
+      "label": "1V/Oct in 1",
+      "xMm": 9.84,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "refOsc1",
+      "label": "ref. osc. 1",
+      "xMm": 9.84,
+      "yMm": 36.44,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "refOsc2",
+      "label": "ref. osc. 2",
+      "xMm": 9.84,
+      "yMm": 91.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "vOct2",
+      "label": "1V/Oct in 2",
+      "xMm": 9.84,
+      "yMm": 101.88,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "pitchOut2",
+      "label": "pitch out 2",
+      "xMm": 9.84,
+      "yMm": 112.16,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune1",
+      "label": "TUNE 1",
+      "xMm": 9.84,
+      "yMm": 50.67,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#202226",
+      "bezel": "#2c2e32"
+    },
+    {
+      "id": "tune2",
+      "label": "TUNE 2",
+      "xMm": 9.84,
+      "yMm": 78.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#202226",
+      "bezel": "#2c2e32"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.1,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 122.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/autopilot",
+      "label": "Endorphin.es product page: 4 HP, 25 mm deep, current, front pictures of the silver and black panel"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Autopilot_1U_3U_manual.pdf",
+      "label": "Endorphin.es manual: jacks, buttons, lamps, A or C reference"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,299 @@
+{
+ "variants": {
+  "roland/system-1m.back": {
+   "panel": "#1a1b1e",
+   "ink": "#eef0ef",
+   "glow": "#3ec862",
+   "slot": "#050506",
+   "recess": "#101113",
+   "clip": "#232529",
+   "hole": "#08090a",
+   "finish": "satin"
+  }
+ },
+ "maker": "Roland",
+ "name": "SYSTEM-1m",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "box": [
+    113.0,
+    21.24,
+    299.53,
+    31.59
+   ],
+   "free": true,
+   "color": "$recess",
+   "radius": 2,
+   "fill": "$recess"
+  },
+  {
+   "text": "Roland",
+   "at": [
+    32.13,
+    13.89
+   ],
+   "cap": 6.2,
+   "color": "$ink",
+   "weight": 850,
+   "length": 40
+  },
+  {
+   "text": "SYSTEM-1m",
+   "at": [
+    101.57,
+    13.89
+   ],
+   "cap": 6,
+   "color": "$ink",
+   "weight": 850,
+   "length": 82
+  },
+  {
+   "text": "DC IN",
+   "at": [
+    187.61,
+    8.71
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "USE ROLAND PSD ADAPTOR",
+   "at": [
+    187.61,
+    11.98
+   ],
+   "cap": 1.3,
+   "color": "$ink",
+   "length": 30
+  },
+  {
+   "text": "OR EURO RACK POWER ONLY",
+   "at": [
+    187.61,
+    14.57
+   ],
+   "cap": 1.3,
+   "color": "$ink",
+   "length": 30
+  },
+  {
+   "text": "(SEE OWNER'S MANUAL)",
+   "at": [
+    187.61,
+    17.15
+   ],
+   "cap": 1.3,
+   "color": "$ink",
+   "length": 26
+  },
+  {
+   "box": [
+    148.4,
+    26.69,
+    10.35,
+    23.96
+   ],
+   "free": true,
+   "color": "$clip",
+   "radius": 1.5,
+   "fill": "$clip"
+  },
+  {
+   "ring": [
+    153.58,
+    39.21
+   ],
+   "r": 2.4,
+   "fill": "#4a4c50",
+   "color": "#4a4c50"
+  },
+  {
+   "box": [
+    183.53,
+    30.5,
+    8.99,
+    11.71
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 1,
+   "fill": "$hole"
+  },
+  {
+   "ring": [
+    187.89,
+    35.4
+   ],
+   "r": 3.2,
+   "fill": "#3b3d41",
+   "color": "#3b3d41"
+  },
+  {
+   "ring": [
+    187.89,
+    35.4
+   ],
+   "r": 1.1,
+   "fill": "#9a9da0",
+   "color": "#9a9da0"
+  },
+  {
+   "text": "POWER",
+   "at": [
+    213.76,
+    12.25
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "ON  OFF",
+   "at": [
+    214.03,
+    15.25
+   ],
+   "cap": 1.5,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    211.58,
+    17.97
+   ],
+   "r": 0.4,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    215.93,
+    17.97
+   ],
+   "r": 0.4,
+   "color": "$ink"
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    284.83,
+    12.25
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     267.4,
+     12.25
+    ],
+    [
+     279.11,
+     12.25
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     290.82,
+     12.25
+    ],
+    [
+     302.25,
+     12.25
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "text": "OUT",
+   "at": [
+    274.75,
+    15.79
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "IN",
+   "at": [
+    294.9,
+    15.79
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    322.95,
+    12.25
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     309.61,
+     12.25
+    ],
+    [
+     315.32,
+     12.25
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     330.57,
+     12.25
+    ],
+    [
+     336.56,
+     12.25
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "text": "R",
+   "at": [
+    315.32,
+    15.79
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "L/MONO",
+   "at": [
+    330.3,
+    15.79
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
