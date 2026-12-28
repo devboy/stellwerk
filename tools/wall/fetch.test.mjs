@@ -12,7 +12,7 @@ test('fetching the wall leaves a full clone its whole history', t => {
   const origin = join(root, 'origin'),
     clone = join(root, 'clone');
   const git = (cwd, ...args) =>
-    execFileSync('git', ['-c', 'user.name=a', '-c', 'user.email=a@b.invalid', '-c', 'commit.gpgsign=false', ...args], {
+    execFileSync('git', ['-c', 'user.name=a', '-c', 'user.email=nobody', '-c', 'commit.gpgsign=false', ...args], {
       cwd,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
