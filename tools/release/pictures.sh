@@ -31,4 +31,7 @@ for side in base head; do
   echo "pictures of $side"
   node --experimental-strip-types "$pictures/take.ts" "$work/$side/site" "$work/$side/pictures" "$@"
 done
-exec node --experimental-strip-types "$pictures/report.ts" "$work/base/pictures" "$work/head/pictures" "$work/out"
+# What stays is the report, the pictures that differ, and the drawn faces for the next time.
+trap 'rm -rf "${work:?}"/{base,head}/{site,pictures}' EXIT
+node --experimental-strip-types "$pictures/report.ts" "$work/base/pictures" "$work/head/pictures" "$work/out" |
+  tee "$work/report.txt"

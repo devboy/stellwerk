@@ -1,4 +1,4 @@
-.PHONY: pictures wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
+.PHONY: pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -140,6 +140,10 @@ FROM ?= origin/main
 TO ?= HEAD
 pictures: web/node_modules
 	tools/release/pictures.sh $(FROM) $(TO) $(if $(QUICK),--quick)
+
+# Frees the disk of what is all on main or can be made again: tools/release/README.md says what goes.
+tidy:
+	node tools/release/tidy.mjs
 
 run: build
 	./build/stellwerk -addr 127.0.0.1:8123 -data .studio/project.json -web web/dist

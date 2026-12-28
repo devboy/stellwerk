@@ -10,8 +10,16 @@ A check that goes red and then green on the same commit is not to be trusted: it
 
 ## Pictures
 
-Every pull request has six pictures of the app taken on one of GitHub's Macs (`.github/workflows/pictures.yml`) and held against those of `main`, which are taken once per commit and kept. Pictures of different Macs are alike to well below the limit, so nothing is stored in the repository. The run says for each scene how much of it differs, and keeps before, after and the differing pixels side by side.
+Every pull request that changes something drawn has five pictures of the app taken on GitHub's Linux machines, one on each (`.github/workflows/pictures.yml`), and held against those of `main`, which are taken once per commit and kept. They are drawn in software, by Mesa: two machines draw alike to well below the limit, so nothing is stored in the repository. The run says for each scene how much of it differs, and keeps before, after and the differing pixels side by side.
 
-A difference is not yet a fault: look at the picture. What counts is set in `web/tools/pictures/compare.ts`, the scenes are in `scenes.ts` beside it.
+A difference is not yet a fault: look at the picture. What counts is set in `web/tools/pictures/compare.ts`, the scenes are in `scenes.ts` beside it. The whole list, with a cable in the hand and in 4K, is taken every night on a Mac, whose graphics card draws it as people see it.
 
-Macs are few at GitHub. Where none comes within ten minutes, `pictures.sh <base-ref> <head-ref> --quick` (or `make pictures FROM=… TO=… QUICK=1`) builds both commits and does the same on this machine, in about four minutes. Without `--quick` it takes the whole list, in about twelve: before an announcement. Names of scenes after the refs take those alone.
+`pictures.sh <base-ref> <head-ref>` (or `make pictures FROM=… TO=…`) builds both commits and takes the whole list on this machine, in about twelve minutes with a graphics card: before an announcement. `--quick` (or `QUICK=1`) takes the five, and names of scenes after the refs take those alone. It leaves the report, the pictures that differ and the drawn faces, which make the next run shorter.
+
+## What is cleared away
+
+- **By `join.mjs`, once a piece is published:** the worktree of its branch with all builds in it, if it is at the very commit that went in.
+- **By `make tidy`, for all pieces that are in:** the same; every other worktree whose commit is on `main` and in which nothing was done for a day (its branch stays); in every other worktree what the make targets wrote into `build/` and have not written anew for three days; and Go's build cache once it is over 10 GB.
+- **By `node tools/release/keepCited.mjs <folder>`, after somebody has looked at a build:** everything in that folder but what is written there (`.md`) and the files it names. `--dry` only counts.
+
+A worktree with a change that is not committed always stays, as does one that is locked or that a program is at work in, and the first checkout is never touched. Files that git ignores, such as the racks of a trial run in `.studio/`, go with their worktree.
