@@ -1,13 +1,14 @@
+import { NOTHING_PATCHED } from '../model/patched';
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { HintLine, Swatch } from '../design';
 import { describeDrop } from '../model/dropDescription';
 import { fittingPlaces } from '../model/moduleInHand';
 import { isOffered } from '../model/offeredRows';
-import type { Placement } from '../generated/contracts';
+import type { Placement, Project } from '../generated/contracts';
 import { heldCable } from '../model/cableInHand';
 import { createNames } from '../model/names';
 import { colorKey, colorName, PALETTE, rimStyle } from '../model/cableColor';
-import type { Action, ActionGroup, Workbench } from './api';
+import type { Action, ActionGroup } from './api';
 import type { WorkbenchInside } from './coreActions';
 import { hintsOf, keyNames } from './keys';
 import { roomFor, type Room } from './noRoom';
@@ -21,14 +22,15 @@ const HANDLING: ReadonlySet<ActionGroup> = new Set(['Cables', 'Modules', 'Studio
 
 /** The cable in the hand and what a click here would do. */
 function CableInHandLead({
-  workbench: { hand, project, color },
+  workbench: { hand, rack, color },
   elsewhere,
 }: {
   workbench: WorkbenchInside;
   /** Where the cable comes from, if that is not a jack of this rack. */ elsewhere: string | null;
 }) {
   if (hand.kind !== 'cable') return null;
-  const held = heldCable(project, hand.cable),
+  const project = rack?.project ?? NOTHING_PATCHED,
+    held = heldCable(project, hand.cable),
     names = createNames(project),
     from = elsewhere ?? (held?.plugged && names.place(held.plugged));
   return (
@@ -115,23 +117,24 @@ export function Hints({
 }: {
   workbench: WorkbenchInside;
   actions: readonly Action[];
-  /** The project with the hand in it. */
-  shown: Workbench['project'];
+  /** The rack with the hand in it, if one is in view. */
+  shown: Project | undefined;
   /** Shows a newcomer around while the hand is empty. */
   guide: ReactNode;
   desk: Pick<DeskControl, 'held' | 'cableFrom'>;
 }) {
   const { hand } = workbench,
     carried = hand.kind === 'modules' ? hand.modules : null;
-  const room = useMemo((): Room | null => carried && roomFor(shown, carried), [shown, carried]);
+  // Modules are only carried over a rack, so there is one wherever some are.
+  const room = useMemo((): Room | null => carried && roomFor(shown!, carried), [shown, carried]);
   const stuck = room?.room === false ? room : null;
   const pointed = usePointedModule(workbench),
-    refusal = hand.kind === 'cable' ? refusalAt(shown, pointed) : null;
-  const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown, hand.modules, hand.drop) : null;
+    refusal = hand.kind === 'cable' && shown ? refusalAt(shown, pointed) : null;
+  const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown!, hand.modules, hand.drop) : null;
   const offeredPlace = useMemo(
     () =>
-      carried && shown.case.rows.some(row => isOffered(row.id))
-        ? fittingPlaces(shown, carried).find(place => isOffered(place.rowId))
+      carried && shown!.case.rows.some(row => isOffered(row.id))
+        ? fittingPlaces(shown!, carried).find(place => isOffered(place.rowId))
         : undefined,
     [shown, carried],
   );
@@ -143,7 +146,7 @@ export function Hints({
   ) : stuck ? (
     <NoRoomLead
       workbench={workbench}
-      what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown).module(carried!.leader)}
+      what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown!).module(carried!.leader)}
       widerHp={stuck.widerHp}
     />
   ) : drop ? (

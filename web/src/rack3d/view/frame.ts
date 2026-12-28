@@ -137,8 +137,28 @@ export function createFrame(parts: FrameParts, due: Due) {
     picture.draw(scene, rig.camera);
     for (const object of culled) object.frustumCulled = true;
   };
+  /** Shows the room as the camera sees it now, and fades what stands in the way; at once where `now` is null. */
+  const showRoom = (now: number | null) => {
+    room.showRoom(look.attention.roomSeen());
+    const faded = room.look(rig.camera, now);
+    surroundings.hideSpeakers(faded.gone);
+    if (faded.moving) invalidate();
+  };
   return {
     updateShadows,
+    /**
+     * Brings the rack, its light and the room to where the views are now, as frames would over time, without drawing: for
+     * a picture that is taken while no frame runs.
+     */
+    settle() {
+      stepViews(0, false, false);
+      due.hand = false;
+      positions.show();
+      look.show();
+      look.attention.step(0, false);
+      showRoom(null);
+      updateShadows();
+    },
     prepare(now: number) {
       pipeline.pump(now, drawnAt, director.flying() || views.travelling() || look.arrival.running());
       const animated = props().animations;
@@ -198,10 +218,7 @@ export function createFrame(parts: FrameParts, due: Due) {
       if (updateShadows()) invalidate();
       handShadow.draw(scene, areaLight.key[0]!);
       look.attention.follow(rig.camera);
-      room.showRoom(look.attention.roomSeen());
-      const faded = room.look(rig.camera, props().animations ? performance.now() : null);
-      surroundings.hideSpeakers(faded.gone);
-      if (faded.moving) invalidate();
+      showRoom(props().animations ? performance.now() : null);
       reporting.report();
       views.tellPlaces(rig.camera, host.clientWidth, host.clientHeight);
       if (whole) drawWhole();

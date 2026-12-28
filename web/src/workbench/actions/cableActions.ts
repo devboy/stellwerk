@@ -1,4 +1,5 @@
 import { colorKey, colorName, PALETTE } from '../../model/cableColor.ts';
+import { NOTHING_PATCHED } from '../../model/patched.ts';
 import { createNames } from '../../model/names.ts';
 import { NOTHING } from '../../model/selection.ts';
 import { jackStack, restack } from '../../model/stacks.ts';
@@ -13,7 +14,8 @@ export function cableActions(
   w: WorkbenchInside,
   { empty, primary, cables, marked, cable, jack, carriesCable, change }: Chosen,
 ): Action[] {
-  const { project, hand } = w,
+  const { hand } = w,
+    project = w.rack?.project ?? NOTHING_PATCHED,
     names = createNames(project);
   const theCables = cables.length > 1 ? `the ${cables.length} cables` : 'the cable';
   /** The jack under the pointer comes first, then the selected one. */

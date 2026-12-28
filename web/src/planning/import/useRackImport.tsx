@@ -30,6 +30,9 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     isOpen = workbench.sheet === RACK_IMPORT;
   const [typed, setTyped] = useState('');
   const choose = async (brought: File) => {
+    // The modules of the file are looked for with the library of the rack in view.
+    const at = workbench.rack;
+    if (!at) return;
     const file = await asUtf8Sheet(brought);
     const next = { file, text: '', sheet: null, problem: '' };
     setChosen(next);
@@ -39,7 +42,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     let read: Partial<Chosen>;
     try {
       read = {
-        sheet: await backend().previewRackSheet({ rack: workbench.document?.rack, csv: file }),
+        sheet: await backend().previewRackSheet({ rack: at.document?.rack, csv: file }),
         text: await file.text(),
       };
     } catch (cause) {
@@ -48,11 +51,12 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
     setChosen(current => (current?.file === file ? { ...current, ...read } : current));
   };
   useEffect(() => {
-    if (!isOpen || !wanted || !chosen?.text) return;
+    const at = workbench.rack;
+    if (!isOpen || !at || !wanted || !chosen?.text) return;
     let late = false;
     void backend()
       .buildRackSheet({
-        rack: workbench.document?.rack,
+        rack: at.document?.rack,
         csv: chosen.text,
         case: wanted.inCase,
         choices: wanted.choices,
@@ -86,7 +90,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   };
   const latest = useRef(planner);
   latest.current = planner;
-  if (!planner) return { actions: [], sheet: null, start, choose };
+  if (!planner || !workbench.rack) return { actions: [], sheet: null, start, choose };
 
   // While the rack to come is shown, the bar names that one and not the open one.
   const title =

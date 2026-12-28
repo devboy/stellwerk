@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
 import type { Patched } from '../model/patched.ts';
 import type { Connection, Endpoint } from '../generated/contracts';
-import { heldCable, type CableInHand, type CableSide } from '../model/cableInHand';
+import { continues, heldCable, savedCable, type CableInHand, type CableSide } from '../model/cableInHand';
 import type { Rope } from '../hardware/rope';
 import { equalEndpoints } from '../model/projectIndex';
 import { jackStack } from '../model/stacks';
@@ -119,19 +119,15 @@ function HeldCable({
   );
 }
 
-/** The cable in hand once it is part of the project, or a pulled one once its loose end is somewhere else. */
-function pluggedIn(before: Patched, now: Patched, hand: CableInHand): Connection | null {
-  const known = new Map(before.patch.connections.map(cable => [cable.id, cable]));
-  if (hand.kind === 'loose') return null;
-  if (hand.kind === 'new')
-    return (
-      now.patch.connections.find(
-        ({ id, from, to }) => !known.has(id) && (equalEndpoints(from, hand.from) || equalEndpoints(to, hand.from)),
-      ) ?? null
-    );
-  const cable = now.patch.connections.find(({ id }) => id === hand.cableId),
-    old = known.get(hand.cableId);
-  return cable && old && !equalEndpoints(cable[hand.side], old[hand.side]) ? cable : null;
+/** What the cable in hand was taken from: the cables there were, and the jack its other end is in. */
+type Taken = { hand: CableInHand; saved: readonly Connection[]; plugged: Endpoint | null };
+
+/** The cable in hand once it is saved; a pulled one that is still there, only once its loose end is somewhere else. */
+function pluggedIn({ hand, saved: before, plugged }: Taken, now: readonly Connection[]): Connection | null {
+  const cable = savedCable(before, now, hand, plugged);
+  if (!cable || hand.kind !== 'replug' || cable.id !== hand.cableId) return cable;
+  const old = before.find(({ id }) => id === cable.id);
+  return old && !equalEndpoints(cable[hand.side], old[hand.side]) ? cable : null;
 }
 
 /** Hands the released shape over to the cable that is drawn in the rack from now on. */
@@ -156,33 +152,47 @@ function land({ rope }: Released, cable: Connection, plugged: Endpoint, scene: E
 }
 
 /** Shows the cable in hand, and what becomes of it: it sinks into place, goes back to its jack, or falls. */
-export function CableHandling({ hand, ...props }: Props & { hand: CableInHand | null }) {
+export function CableHandling({
+  hand,
+  saved,
+  farEnd,
+  ...props
+}: Props & {
+  hand: CableInHand | null;
+  /** Every cable there is, those between things too. */
+  saved: readonly Connection[];
+  /** The jack on the desk the other end is in, if the hand itself doesn't say. */
+  farEnd: Endpoint | null;
+}) {
   const { project, animated } = props;
   const floor = useRef<SVGGElement>(null),
     released = useRef<Released | null>(null);
-  const taken = useRef<{ hand: CableInHand; project: Patched } | null>(null);
-  // The project may already have the cable while the hand still holds it.
-  const holds =
-    hand && !(taken.current?.hand === hand && pluggedIn(taken.current.project, project, hand)) ? hand : null;
+  const taken = useRef<Taken | null>(null);
+  // The cable may already be saved while the hand still holds it.
+  const same = (hand: CableInHand) => !!taken.current && continues(taken.current.hand, hand),
+    holds = hand && !(same(hand) && pluggedIn(taken.current!, saved)) ? hand : null;
   useLayoutEffect(() => {
-    if (hand && taken.current?.hand !== hand) taken.current = { hand, project };
-  }, [hand]);
+    if (!hand) return;
+    const plugged = heldCable(project, hand)?.plugged ?? farEnd;
+    // What was there when it was taken stays, also while the view describes the same cable anew.
+    if (same(hand)) Object.assign(taken.current!, { hand, plugged });
+    else taken.current = { hand, saved, plugged };
+  }, [hand, farEnd?.instanceId, farEnd?.portId]);
   useLayoutEffect(() => {
     const cable = released.current,
       ground = floor.current;
     released.current = null;
     if (holds || !cable || !ground || !animated || !taken.current) return;
-    const { hand: last, project: before } = taken.current,
-      plugged = heldCable(before, last)?.plugged;
-    const placed =
-      last.kind === 'new'
-        ? pluggedIn(before, project, last)
-        : last.kind === 'replug'
-          ? project.patch.connections.find(({ id }) => id === last.cableId)
-          : null;
+    const { hand: last, saved: before, plugged } = taken.current,
+      // A pulled one that is back where it was sinks into place as well.
+      placed = savedCable(before, saved, last, plugged);
     if (placed && plugged) land(cable, placed, plugged, ground.ownerSVGElement!);
     else dropRope(cable.rope, cable.cable, ground);
   }, [holds]);
+  // After the above has read it: the next cable is taken anew, also from the same jack.
+  useLayoutEffect(() => {
+    if (!hand) taken.current = null;
+  }, [hand]);
   return (
     <>
       {holds && <HeldCable {...props} hand={holds} released={released} />}

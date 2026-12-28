@@ -1,6 +1,6 @@
 import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Workbench } from '../../workbench/api.ts';
+import type { RackInView, Workbench } from '../../workbench/api.ts';
 import { readAddress } from '../page/address.ts';
 import { publicDesk } from '../page/publicDesk.ts';
 import { publicPatch } from '../page/publicPatch.ts';
@@ -8,6 +8,7 @@ import { descriptionOf } from '../page/SharePage.tsx';
 import { createPageCamera } from '../page/shootPage.ts';
 import { revealPage, writePage, type MadePage } from '../page/writePage.ts';
 import { download } from './save.ts';
+import { pictureStatus } from '../studio/pictureWait.ts';
 import { usePhotoStudio } from './usePhotoStudio.ts';
 
 export type PageSettings = {
@@ -22,10 +23,12 @@ export type PageSettings = {
 export type PageWork = { label: string; part: number | null } | null;
 
 /** Makes a share page: what goes in, how its link will look, and the finished folder. */
-export function usePageDesk(workbench: Workbench) {
-  const project = useMemo(() => workbench.shown?.project ?? workbench.project, []),
+export function usePageDesk(workbench: Workbench, rack: RackInView) {
+  const project = useMemo(() => workbench.shown?.project ?? rack.project, []),
     { openSheet, notify } = workbench;
-  const studio = usePhotoStudio(workbench, project),
+  /** The picture was given up: the link can still be copied, a page can't be made. */
+  const [refused, setRefused] = useState(false);
+  const studio = usePhotoStudio(workbench, project, () => setRefused(true)),
     leaving = useRef(new AbortController()),
     stop = useRef<AbortController | null>(null);
   // Outside photos belong to their makers, so the page starts with the app's own drawings.
@@ -52,6 +55,7 @@ export function usePageDesk(workbench: Workbench) {
     if (!studio) return;
     const outdated = new AbortController();
     setFresh(false);
+    setRefused(false);
     studio
       .work(signal => createPageCamera(studio, settings.addedPictures, signal).preview(), outdated.signal)
       .then(blob => {
@@ -61,7 +65,7 @@ export function usePageDesk(workbench: Workbench) {
       .catch(error => {
         if (outdated.signal.aborted || leaving.current.signal.aborted) return;
         console.error(error);
-        notify({ text: 'The preview picture could not be taken.', tone: 'problem' });
+        setRefused(true);
       });
     return () => outdated.abort();
   }, [studio, settings.addedPictures]);
@@ -119,6 +123,7 @@ export function usePageDesk(workbench: Workbench) {
     text,
     preview,
     fresh,
+    pictureStatus: pictureStatus(fresh, refused),
     work,
     written,
     canWrite,

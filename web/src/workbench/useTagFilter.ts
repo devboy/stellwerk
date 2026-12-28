@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Narrowing } from './api.ts';
-import type { Project } from '../generated/contracts';
+import type { Patched } from '../model/patched';
 import { cablesWithAll, toggleTag } from '../model/tags';
 
 export type TagFilter = {
@@ -19,7 +19,7 @@ export type TagFilter = {
 const NONE: readonly string[] = [];
 
 /** Which cables are looked at by their tags. It only looks, so it is not part of the project. */
-export function useTagFilter(project: Project | undefined): TagFilter {
+export function useTagFilter(project: Patched | undefined): TagFilter {
   // A deleted tag is asked for again once an undo brings it back.
   const [chosen, choose] = useState(NONE);
   const ids = useMemo(() => chosen.filter(id => project?.patch.paths.some(tag => tag.id === id)), [project, chosen]);

@@ -3,7 +3,7 @@ import { hasAddedPicture } from '../../model/moduleLook.ts';
 import { createTransport } from '../film/timeline.ts';
 import { photoCamera } from './photoCamera.ts';
 import { useFilmPreview } from './useFilmPreview.ts';
-import type { Workbench } from '../../workbench/api.ts';
+import type { RackInView, Workbench } from '../../workbench/api.ts';
 import type { CaptionText } from '../darkroom/caption.ts';
 import type { Lens } from '../darkroom/lens.ts';
 import { filmOf, FILM_SECONDS, type FilmId } from '../film/films.ts';
@@ -32,10 +32,18 @@ import { useShooting } from './useShooting.ts';
 import type { ViewfinderHandle } from './Viewfinder.tsx';
 
 /** Everything photo mode can do, for its controls and its keys alike. It never touches the project. */
-export function usePhotoMode(workbench: Workbench) {
-  const project = useMemo(() => workbench.shown?.project ?? workbench.project, []),
+export function usePhotoMode(workbench: Workbench, rack: RackInView) {
+  const project = useMemo(() => workbench.shown?.project ?? rack.project, []),
     { animations, notify, openSheet, selection } = workbench;
-  const studio = usePhotoStudio(workbench, project),
+  const studio = usePhotoStudio(
+      workbench,
+      project,
+      why => {
+        openSheet(null);
+        notify({ text: why, tone: 'problem' });
+      },
+      true,
+    ),
     viewfinder = useRef<ViewfinderHandle>(null);
   const [settings, setSettings] = useState<Settings>(() => ({ ...START, title: workbench.patchName, detail: '' }));
   const [lens, setLens] = useState<Lens>({ focalMm: 50, stop: 2, focusMm: 1000 }),

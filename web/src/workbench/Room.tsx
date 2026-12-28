@@ -88,20 +88,21 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       ?.run();
   useTestHook(workbench, scene, actions, busy);
 
-  /** The rack that is written and spoken about, as it is drawn. */
-  const shown = scene.rack?.project ?? workbench.project,
+  /** The rack that is written and spoken about, as it is drawn; none without one in view. */
+  const shown = scene.rack?.project,
     focused = focusOf(workbench),
     { menuCableId } = scene;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
-    cableMenu: menuCableId ? (
+    cableMenu: menuCableId && workbench.rack && (
       <CableMenu
         key={[...scene.selectedCableIds].join()}
         workbench={workbench}
+        rack={workbench.rack}
         cableIds={[...scene.selectedCableIds]}
         field={view.menuField}
       />
-    ) : null,
+    ),
     focusSheet:
       focused && hand.kind !== 'modules'
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
@@ -172,10 +173,10 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           </Rack3DLayer>
         </ErrorBoundary>
         <p id="rack-summary" className="k-unseen">
-          {rackSummary(shown, workbench.shown?.told)}
+          {shown && rackSummary(shown, workbench.shown?.told)}
         </p>
         <p className="k-unseen" role="status">
-          {view.desk.spoken ?? spokenState(shown, workbench)}
+          {view.desk.spoken ?? (shown && spokenState(shown, workbench))}
         </p>
       </main>
       {lookOnly ? (

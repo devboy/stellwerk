@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DeskCable, DeskEnd, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
-import { cableHome, endName, type DeskParts } from '../model/desk/cables.ts';
+import { cableHome, endName, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
 import { jackRefusal } from '../model/edits/jacks.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
@@ -11,8 +11,8 @@ type Options = {
   project: Project | undefined;
   parts: DeskParts;
   cables: readonly DeskCable[];
-  /** The thing that is the rack at hand. */
-  atHand: string;
+  /** The thing that is the rack at hand, or null. */
+  atHand: string | null;
   carryOut: Workbench['carryOut'];
   notify(text: string): void;
   /** A cable between things went in. */
@@ -27,14 +27,16 @@ type Away = { plugged: DeskEnd; moving: DeskCable | null };
  * said about a cable in the hand goes on holding; only what a jack does is decided here.
  */
 export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, notify, onPlugged }: Options) {
-  const [away, setAway] = useState<Away | null>(null);
+  const [away, setAway] = useState<Away | null>(null),
+    saving = useRef(false);
   const carried = hand.hand.kind === 'cable' ? hand.hand.cable : null;
   useEffect(() => {
     if (!carried) setAway(null);
   }, [!carried]);
 
   const rackEnd = ({ instanceId, portId }: Endpoint): DeskEnd => ({
-    thing: atHand,
+    // Every way here begins at a jack of the rack, so there is one.
+    thing: atHand!,
     instance: instanceId,
     port: portId,
   });
@@ -54,7 +56,7 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
-    if (!carried || !project) return;
+    if (!carried || saving.current) return;
     if (!plugged) {
       setAway({ plugged: to, moving: null });
       return;
@@ -70,20 +72,24 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
       cable = moving?.id ?? rackCable?.id,
       ends = { from: jackRef(plugged), to: jackRef(to), color },
       title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`;
-    hand.putBack();
+    // As with a cable of the rack, the hand keeps it until it is saved, so that there is never none to see.
+    saving.current = true;
     const made = await carryOut(
       cable ? { name: 'replug_cable', params: { cable, ...ends } } : { name: 'plug_cable', params: ends },
       { title, brings: carried.kind === 'replug' ? undefined : carried.tags },
-    );
+    ).finally(() => (saving.current = false));
+    if (!made.done && made.why !== 'unchanged') return;
+    hand.putBack();
     if (made.done && home === 'desk') onPlugged(made.value as string);
     // Back where it was, it is still the one that was last in the hand.
-    else if (!made.done && made.why === 'unchanged' && cable && home === 'desk') onPlugged(cable);
+    else if (!made.done && cable && home === 'desk') onPlugged(cable);
   }
 
   return {
     plugged,
     color,
-    moving: away?.moving ?? null,
+    /** The cable of the desk that is out, for as long as it is as it was. */
+    moving: away?.moving && savedAsIs(cables, away.moving) ? away.moving : null,
     /** Set while a click on a jack of the rack at hand is not the rack's own business. */
     takesRackJack: !!away,
     connect,

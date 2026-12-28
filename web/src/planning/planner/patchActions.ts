@@ -1,12 +1,13 @@
-import type { Project } from '../../generated/contracts';
+import type { Project } from '../../generated/contracts.ts';
 import { cablesAt } from '../../model/desk/around.ts';
 import { withoutCables } from '../../model/desk/cableTags.ts';
 import { counted } from '../../model/counted.ts';
-import { capturePatch, clearPatch, countChangedSettings, placePatch, type PlacedPatch } from '../model/savedPatch';
-import { addPatch, deletePatch, notePatch, renamePatch, replacePatch, restorePatch } from '../model/workspace';
-import type { Planner } from '../usePlanner';
-import type { PlannerContext } from './context';
-import type { useLeftovers } from './useLeftovers';
+import type { RackInView } from '../../workbench/api.ts';
+import { capturePatch, clearPatch, countChangedSettings, placePatch, type PlacedPatch } from '../model/savedPatch.ts';
+import { addPatch, deletePatch, notePatch, renamePatch, replacePatch, restorePatch } from '../model/workspace.ts';
+import type { Planner } from '../usePlanner.ts';
+import type { PlannerContext } from './context.ts';
+import type { useLeftovers } from './useLeftovers.ts';
 
 type PatchActions = Pick<
   Planner,
@@ -20,25 +21,27 @@ type PatchActions = Pick<
   | 'clearCables'
 >;
 
-/** Everything that can be done with saved patches and the cables of the open rack. */
+/** Everything that can be done with saved patches and the cables of the open rack. Without one only the list changes. */
 export function patchActions(
   { latest, store, workspace, openId, attempt, say, list, undoTo, changeable }: PlannerContext,
-  project: Project,
+  rack: RackInView | null,
   leftovers: ReturnType<typeof useLeftovers>,
 ): PatchActions {
   const patch = (id: string) => workspace.patches.find(item => item.id === id)!;
   return {
     savePatch: name =>
       attempt(async () => {
+        if (!rack) return false;
         await store.change(current =>
-          addPatch(current, `patch-${crypto.randomUUID()}`, name, capturePatch(project, latest.current.around)),
+          addPatch(current, `patch-${crypto.randomUUID()}`, name, capturePatch(rack.project, rack.around)),
         );
         say(`Saved ${name}`);
       }),
     updatePatch: id =>
       attempt(async () => {
+        if (!rack) return false;
         const { name, patch: cables, modules, away } = patch(id);
-        await store.change(current => replacePatch(current, id, capturePatch(project, latest.current.around)));
+        await store.change(current => replacePatch(current, id, capturePatch(rack.project, rack.around)));
         say(
           `${name} now has the cables of this rack`,
           () => void list(current => replacePatch(current, id, { patch: cables, modules, away })),
@@ -55,23 +58,23 @@ export function patchActions(
     plugPatch: id =>
       attempt(async () => {
         const saved = patch(id);
-        if (!(await changeable(openId))) return false;
+        if (!rack || openId === null || !(await changeable(openId))) return false;
         const title = `Opened patch ${saved.name}`,
-          around = latest.current.around;
+          { around, project: now, change } = latest.current.rack!;
         const seen: { placed?: PlacedPatch } = {};
-        const rack = (current: Project) => (seen.placed = placePatch(current, saved, around)).project;
+        const plugged = (current: Project) => (seen.placed = placePatch(current, saved, around)).project;
         // What the desk has to change is one step with the rack's part.
-        const desk = placePatch(latest.current.project, saved, around);
+        const desk = placePatch(now, saved, around);
         if (desk.ops.length) {
           seen.placed = desk;
-          const changesRack = desk.project !== latest.current.project;
-          if (!(await latest.current.changeCables(changesRack ? rack : null, desk.ops, title))) return false;
-        } else await latest.current.change(rack, undefined, { title });
+          const changesRack = desk.project !== now;
+          if (!(await latest.current.changeCables(changesRack ? plugged : null, desk.ops, title))) return false;
+        } else await change(plugged, undefined, { title });
         const { placed } = seen;
         if (!placed) return false;
         const { missing } = placed,
-          settings = countChangedSettings(project, placed.project);
-        leftovers.note(placed, saved.name, openId, project);
+          settings = countChangedSettings(rack.project, placed.project);
+        leftovers.note(placed, saved.name, openId, rack.project);
         const facts = [
           `${saved.name} opened`,
           settings && counted(settings, 'setting') + ' changed',
@@ -83,21 +86,21 @@ export function patchActions(
           facts,
           placed.ops.length
             ? () => latest.current.undo()
-            : placed.project === project
+            : placed.project === rack.project
               ? undefined
-              : undoTo(openId, project),
+              : undoTo(openId, rack.project),
         );
         return true;
       }),
     clearCables: () =>
       attempt(async () => {
         leftovers.forget();
-        if (!(await changeable(openId))) return false;
+        if (openId === null || !(await changeable(openId))) return false;
         const title = 'Took all cables out',
-          { around } = latest.current,
-          { ops } = withoutCables(around ?? { cables: [] }, new Set(cablesAt(around).map(({ id }) => id)));
-        if (!ops.length) return latest.current.change(clearPatch, undefined, { title });
-        const hasRackCables = clearPatch(latest.current.project) !== latest.current.project;
+          { around, project, change } = latest.current.rack!,
+          { ops } = withoutCables(around, new Set(cablesAt(around).map(({ id }) => id)));
+        if (!ops.length) return change(clearPatch, undefined, { title });
+        const hasRackCables = clearPatch(project) !== project;
         return latest.current.changeCables(hasRackCables ? clearPatch : null, ops, title);
       }),
   };

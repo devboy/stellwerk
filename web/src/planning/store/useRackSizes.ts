@@ -14,7 +14,7 @@ const sizeOf = ({ case: { placements }, patch }: Project): RackSize => ({
  * keep what was last read while they are read again. A rack that cannot be read says why when it is opened; here it
  * just has no facts.
  */
-export function useRackSizes(open: { id: string; project: Project }, wanted: readonly string[]) {
+export function useRackSizes(open: { id: string; project: Project } | null, wanted: readonly string[]) {
   const key = wanted.join();
   const source = useMemo(() => pageRacks.many(wanted), [key]);
   const read = useKept(source, held => held.value);
@@ -23,7 +23,7 @@ export function useRackSizes(open: { id: string; project: Project }, wanted: rea
     if (read?.size)
       setSizes(current => new Map([...current, ...[...read].map(([id, rack]) => [id, sizeOf(rack)] as const)]));
   }, [read]);
-  const of = (id: string) => (id === open.id ? sizeOf(open.project) : sizes.get(id));
+  const of = (id: string) => (open && id === open.id ? sizeOf(open.project) : sizes.get(id));
   return { of };
 }
 export type RackSizes = ReturnType<typeof useRackSizes>;

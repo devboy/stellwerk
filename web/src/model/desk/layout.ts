@@ -37,7 +37,7 @@ export type Measured = Pick<Standing, 'size' | 'beside' | 'loose' | 'hangs'>;
 /** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
 export const present = (
   things: readonly Thing[],
-  atHand: string | null,
+  atHand: string | null | null,
   deleted: ReadonlySet<string>,
 ): readonly Thing[] => things.filter(({ rack }) => !rack || rack === atHand || !deleted.has(rack));
 

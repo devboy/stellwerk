@@ -56,6 +56,24 @@ export function heldCable(
   return cable ? { plugged: cable[otherSide(hand.side)], color: hand.color ?? cable.color, cable } : null;
 }
 
+/**
+ * The saved cable that the one in hand has become, whether it is one of a rack or of the desk. `before` are the cables as
+ * they were when it was taken, `now` as they are, and `plugged` is the jack its other end is in, wherever that is. A
+ * pulled cable that is still there under its own id may not have moved at all.
+ */
+export function savedCable(
+  before: readonly Connection[],
+  now: readonly Connection[],
+  hand: CableInHand,
+  plugged: Endpoint | null,
+): Connection | null {
+  const same = hand.kind === 'replug' ? now.find(({ id }) => id === hand.cableId) : undefined;
+  if (same) return same;
+  if (!plugged) return null;
+  const known = new Set(before.map(({ id }) => id));
+  return now.find(({ id, from, to }) => !known.has(id) && [from, to].some(end => equalEndpoints(end, plugged))) ?? null;
+}
+
 /** Whether plugging the held end in here changes nothing: it is its own other end, or the jack it was pulled out of. */
 export function putsBack(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
   const held = heldCable(project, hand);
@@ -74,7 +92,7 @@ export function plugIn(project: Project, hand: Exclude<CableInHand, { kind: 'loo
 }
 
 /** Why the held end cannot go into this jack, as its plug does not fit, or null. */
-export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: Endpoint): string | null {
+export function whyUnpluggable(project: Patched, hand: CableInHand, endpoint: Endpoint): string | null {
   const plugged = heldCable(project, hand)?.plugged,
     from = plugged && endpointInfo(project, plugged).port,
     to = endpointInfo(project, endpoint).port;
@@ -82,7 +100,7 @@ export function whyUnpluggable(project: Project, hand: CableInHand, endpoint: En
 }
 
 /** Whether a cable from the held one's other end to this jack is the usual thing to do. Unusual pairs still work. */
-export function makesSense(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
+export function makesSense(project: Patched, hand: CableInHand, endpoint: Endpoint): boolean {
   const plugged = heldCable(project, hand)?.plugged;
   if (!plugged) return true;
   if (equalEndpoints(plugged, endpoint) || whyUnpluggable(project, hand, endpoint)) return false;

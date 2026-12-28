@@ -6,7 +6,7 @@ import { whyNotNow } from '../model/edits/allowed';
 import type { Edit, Outcome } from '../model/edits/list';
 import { RACK_ID } from '../planning/model/workspace';
 import type { useProject } from '../client/useProject';
-import type { Locked, Workbench } from './api';
+import type { Locked, RackInView, Workbench } from './api';
 import { letsHistoryStep, type Shown } from '../model/marks';
 import { useQueue } from './useQueue';
 import { useEdits } from './studioEdits';
@@ -111,7 +111,7 @@ export function useEditing(
       return Promise.resolve(false);
     });
   };
-  const changeIn = (madeIn: string, ...[work, lead, about]: Parameters<Workbench['change']>) => {
+  const changeIn = (madeIn: string, ...[work, lead, about]: Parameters<RackInView['change']>) => {
     if (!canChange || opens.current !== null) {
       refuse();
       return Promise.resolve(false);
@@ -131,13 +131,13 @@ export function useEditing(
       madeIn,
     );
   };
-  const change: Workbench['change'] = (...asked) => changeIn(here, ...asked);
+  const change: RackInView['change'] = (...asked) => changeIn(here, ...asked);
   /** An edit may be refused long after its click, so what is said then is that of the latest render. */
   const latest = useRef({ refuse, refuseLocked, changeIn });
   latest.current = { refuse, refuseLocked, changeIn };
   /** `change` for the rack in view: the same function for as long as that rack is, deciding as of the latest render. */
   const changeRack = useMemo(
-    (): Workbench['change'] =>
+    (): RackInView['change'] =>
       (...asked) =>
         latest.current.changeIn(here, ...asked),
     [here],
@@ -197,7 +197,7 @@ export function useEditing(
     refuseLocked: locked?.rack === here ? refuseLocked : null,
     undo: () => step('undo'),
     redo: () => step('redo'),
-    open(next: Workbench['document']): Promise<boolean> {
+    open(next: RackInView['document']): Promise<boolean> {
       const request = (opens.current = { name: rackNameOf(next?.rack ?? RACK_ID) });
       setOpening(request.name);
       return queue(async ({ open }) => {

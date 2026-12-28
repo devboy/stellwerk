@@ -1,6 +1,7 @@
 import { gather } from './actions';
 import { AboutSheet } from './AboutSheet';
-import type { Action, Feature, Workbench } from './api';
+import type { Action, Feature } from './api';
+import type { Project } from '../generated/contracts';
 import { CommandSearch } from './CommandSearch';
 import { coreActions, type WorkbenchInside } from './coreActions';
 import { DisplaySheet } from './DisplaySheet';
@@ -15,7 +16,8 @@ import { DESK_CHOICE } from '../desk/useDesk';
 type Props = {
   workbench: WorkbenchInside;
   view: ReturnType<typeof useWorkbench>;
-  shown: Workbench['project'];
+  /** The rack as it is drawn, with the hand in it. */
+  shown: Project | undefined;
   features: readonly Feature[];
   files: Action[];
 };
@@ -35,7 +37,8 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
     case 'modules':
       return workbench.rack && <ModuleSearch workbench={workbench} rack={workbench.rack} />;
     case 'place':
-      return <PlaceSearch workbench={workbench} shown={shown} />;
+      // Only modules are placed, which there are with a rack alone.
+      return shown && <PlaceSearch workbench={workbench} shown={shown} />;
     case 'keys':
       return (
         <KeySheet
@@ -74,9 +77,9 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
           onStudio={putStudio}
           onGear={putGear}
           onRack={putRack}
-          onNewRack={ask(newRack)}
+          onNewRack={workbench.rack ? ask(newRack) : undefined}
           onRackFile={ask(() => openSheet('files.load:beside'))}
-          onModules={() => openSheet('modules')}
+          onModules={workbench.rack ? () => openSheet('modules') : undefined}
           onClose={close}
         />
       );

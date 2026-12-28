@@ -11,7 +11,7 @@ import type {
 } from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
 import { hasUnsavedCables, openPatchOf, type PlacedPatch } from './model/savedPatch';
-import { isLocked, RACK_ID, savedPatches } from './model/workspace';
+import { isLocked, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
 import { rackFamilies, type RackFamily } from './model/racks';
 import { plannerContext } from './planner/context';
@@ -22,7 +22,6 @@ import { useDeletedElsewhere } from './planner/useDeletedElsewhere';
 import { useLeftovers } from './planner/useLeftovers';
 import { useShownVersion } from './planner/useShownVersion';
 import { rackActions } from './planner/rackActions';
-import { rackOfVersion } from './store/planningClient';
 import { useOutsideChange } from './store/useOutsideChange';
 import { usePlanningWorkspace } from './store/usePlanningWorkspace';
 
@@ -37,7 +36,8 @@ export type Planner = {
   versions: readonly RackVersion[];
   families: readonly RackFamily[];
   patches: readonly SavedPatch[];
-  open: RackVersion;
+  /** The rack on the workbench as listed, or null while none is in view. */
+  open: RackVersion | null;
   locked: boolean;
   /** The rack whose modules are locked in place, wherever one is, by the id of its document. */
   heldRack: { rack: string; name: string } | null;
@@ -119,12 +119,12 @@ function heldRack(workspace: PlanningWorkspace) {
 export function usePlanner(workbench: Workbench): PlannerState {
   const store = usePlanningWorkspace(),
     { workspace } = store,
-    { document, project, around } = workbench;
+    { rack } = workbench;
   const latest = useRef(workbench);
   latest.current = workbench;
-  const openId = workspace?.versions.find(({ id }) => rackOfVersion(id) === document?.rack)?.id ?? RACK_ID;
+  const openId = rack?.id ?? null;
   const shown = useShownVersion(latest, workspace);
-  const leftovers = useLeftovers(openId, project);
+  const leftovers = useLeftovers(openId, rack?.project);
 
   /** The two ways the rack is meant to be built after one rack was made like another: undo and redo go between them, also while it is locked. */
   const [takenOver, setTakenOver] = useState<readonly Project[]>([]);
@@ -140,8 +140,8 @@ export function usePlanner(workbench: Workbench): PlannerState {
   useDeletedElsewhere(latest, store, workspace, openId, shown.attempt);
   const changedOutside = useOutsideChange(workspace?.realRack);
   const openPatch = useMemo(
-    () => workspace && openPatchOf(project, savedPatches(workspace), around),
-    [workspace, project, around],
+    () => workspace && rack && openPatchOf(rack.project, savedPatches(workspace), rack.around),
+    [workspace, rack?.project, rack?.around],
   );
 
   const createPlanner = (): Planner | null => {
@@ -154,18 +154,18 @@ export function usePlanner(workbench: Workbench): PlannerState {
       versions,
       families: rackFamilies(workspace),
       patches: savedPatches(workspace),
-      open: workspace.versions.find(item => item.id === openId) ?? workspace.versions[0]!,
-      locked: isLocked(workspace, openId),
+      open: openId === null ? null : (workspace.versions.find(item => item.id === openId) ?? workspace.versions[0]!),
+      locked: openId !== null && isLocked(workspace, openId),
       heldRack: heldRack(workspace),
       allowsWhileLocked,
       changedOutside,
       openPatch: openPatch ?? null,
-      unsavedCables: hasUnsavedCables(project, openPatch ?? null, around),
+      unsavedCables: !!rack && hasUnsavedCables(rack.project, openPatch ?? null, rack.around),
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
       ...rackActions(context, setTakenOver),
       ...deskFileActions(context),
-      ...patchActions(context, project, leftovers),
+      ...patchActions(context, rack, leftovers),
     };
   };
 

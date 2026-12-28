@@ -52,8 +52,11 @@ export type RackScene = {
   views: Pick<SpecialViews, 'signal' | 'fold' | 'stand'>;
   /** Lets one observer follow which frames are due and drawn. */
   watchFrames(observer: FrameObserver | null): void;
-  /** Hands the scene to someone who takes pictures of it, once it is complete. Null if it has gone or is lent already. */
-  lend(): Promise<LentScene | null>;
+  /**
+   * Hands the scene to someone who takes pictures of it, once it is complete. Null if it has gone or is lent already, or
+   * once `until` says nobody waits any more.
+   */
+  lend(until: AbortSignal): Promise<LentScene | null>;
   pictureFacts(): { pixelRatio: number; drawCalls: number; gpuMs: number | null };
   /** Whether the picture is complete and nothing moves. */
   atRest(): boolean;
@@ -390,6 +393,8 @@ export function createRackScene(
     sharpen,
     complete: () => complete,
     disposed: () => disposed,
+    inView: () => active,
+    settle: () => frame.settle(),
     sync,
     syncDue: () => due.rack,
     dressed(back) {
@@ -612,7 +617,7 @@ export function createRackScene(
     followPress: pointer.followPress,
     views,
     watchFrames: loop.observe,
-    lend: () => lend(ownProps),
+    lend: until => lend(ownProps, until),
     atRest: () => loaded && loop.atRest(),
     pictureFacts: () => ({ ...picture.stats(), drawCalls: renderer.info.render.calls }),
     // A build for browser tests can ask where things are; the app itself can't.

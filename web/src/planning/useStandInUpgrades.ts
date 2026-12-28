@@ -10,22 +10,25 @@ export function useStandInUpgrades(workbench: Workbench, planner: Planner | null
   const latest = useRef(workbench);
   latest.current = workbench;
   const looked = useRef(new Set<string>());
-  const rack = workbench.document?.rack;
-  const due = !!planner && !planner.locked && workbench.canChange && awaitsModules(workbench.project);
+  const id = workbench.rack?.id,
+    rack = workbench.rack?.document?.rack,
+    project = workbench.rack?.project;
+  const due = !!planner && !planner.locked && workbench.canChange && !!project && awaitsModules(project);
   useEffect(() => {
-    if (!due || looked.current.has(rack ?? '')) return;
-    looked.current.add(rack ?? '');
+    if (!due || id === undefined || looked.current.has(id)) return;
+    looked.current.add(id);
     void (async () => {
       const { upgrades } = await backend().standInUpgrades({ rack });
-      if (!upgrades.length || latest.current.document?.rack !== rack) return;
+      const at = latest.current.rack;
+      if (!upgrades.length || at?.id !== id) return;
       const ids = new Set(upgrades.map(upgrade => upgrade.standInId)),
-        count = latest.current.project.instances.filter(({ definitionId }) => ids.has(definitionId)).length;
+        count = at.project.instances.filter(({ definitionId }) => ids.has(definitionId)).length;
       const words = counted(count, 'module');
-      const changed = await latest.current.change(project => upgraded(project, upgrades), undefined, {
+      const changed = await at.change(project => upgraded(project, upgrades), undefined, {
         title: `Gave ${words} the real look`,
       });
       if (changed)
         latest.current.notify({ text: `${words} ${count === 1 ? 'now has its' : 'now have their'} real look` });
     })().catch(cause => console.error(cause));
-  }, [due, rack]);
+  }, [due, id]);
 }

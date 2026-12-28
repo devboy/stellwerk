@@ -16,6 +16,7 @@ import { plusPlace } from '../model/desk/plusPlace.ts';
 import { ownDeskId } from '../model/desk/ownDesk.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
+import type { WiredDesk } from '../model/desk/wiring.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId } from '../model/desk/decor.ts';
 import { type DeskScene, type DeskTarget } from '../views/desk.ts';
@@ -66,6 +67,8 @@ const NOTHING_OF_THE_STUDIO: DeskScene['studio'] = [];
 
 type Options = {
   store: Store;
+  /** The id of the rack in view, or null. */
+  rack: string | null;
   hand: HandControl;
   selected: ReturnType<typeof useSelection>;
   sheet: string | null;
@@ -85,11 +88,10 @@ type Options = {
 };
 
 export function useDesk(options: Options) {
-  const { store, hand, selected, sheet, openSheet, focusedId, lookOnly, camera, notify, changeDesk } = options;
+  const { store, rack, hand, selected, sheet, openSheet, focusedId, lookOnly, camera, notify, changeDesk } = options;
   const project = store.project,
     desk = store.desk?.desk ?? null,
-    rack = store.document?.rack ?? RACK_ID,
-    rackName = useRackName(rack);
+    rackName = useRackName(rack ?? '');
   const say = (text: string) => notify({ text });
   const change = (ops: DeskOp[], title: string) => changeDesk(operations => operations.changeDesk(ops, title));
 
@@ -168,7 +170,7 @@ export function useDesk(options: Options) {
     [hovered, setHovered] = useState<string | null>(null);
   const framedRack = useRef(false);
   /** There is a desk to show: something stands or is plugged beside the rack. */
-  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
+  const shown = !!desk && (rack === null || desk.things.length > 1 || desk.cables.length > 0);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
   const chosenCable = chosen?.on === 'cable' ? cables.find(({ id }) => id === chosen.cable) : undefined;
   const chosenDevice = chosen && 'thing' in chosen ? chosen.thing : null,
@@ -191,7 +193,7 @@ export function useDesk(options: Options) {
   const landed = standing.find(item => item.thing.rack === rack);
   useEffect(() => {
     const from = asked.current;
-    if (!from || rack === from.rack || !landed || !options.canChange) return;
+    if (!from || rack === null || rack === from.rack || !landed || !options.canChange) return;
     asked.current = null;
     if (from.known.has(rack)) return;
     const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
@@ -311,7 +313,7 @@ export function useDesk(options: Options) {
   const lines = useMemo(() => cableViews(cables, parts), [cables, parts]);
   const around = useMemo(
     (): Around | null =>
-      project
+      project && atHand !== null
         ? {
             thing: atHand,
             things: parts.things,
@@ -340,7 +342,7 @@ export function useDesk(options: Options) {
         : undefined;
   // In 3D the studio stands around a rack by itself too, and is there to be taken.
   const scene: DeskScene | null =
-    (shown || options.in3D) && project && views
+    (shown || options.in3D) && project && rack !== null && atHand !== null && views
       ? {
           // The room stands around a rack that is on no desk yet, in 3D.
           id: desk?.id ?? ownDeskId(rack, []),
@@ -390,6 +392,12 @@ export function useDesk(options: Options) {
         }
       : null;
 
+  /** What the wiring of a desk without a rack is read from, as there is no picture of it to read. */
+  const apart: WiredDesk | null = useMemo(
+    () => (rack === null && views ? { atHand: null, things: views, cables: lines, tags } : null),
+    [rack, views, lines, tags],
+  );
+
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
     const outlines = standing.flatMap(outlinesOf);
@@ -433,7 +441,7 @@ export function useDesk(options: Options) {
       take: thing => take(thing, null),
       takeAway,
       canTakeAway,
-      takeRackAway: () => takeAway(atHand),
+      takeRackAway: () => atHand !== null && takeAway(atHand),
       openRack: bring,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
@@ -480,6 +488,7 @@ export function useDesk(options: Options) {
   return {
     around,
     scene,
+    apart,
     /** The chosen cable, while its menu is up. */
     menuCableId: (hasMenu && chosenCable?.id) || null,
     /** The desk is still being looked for, or something on it is still being read. */
@@ -577,7 +586,9 @@ export function useDesk(options: Options) {
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
       askForRack(wanted = true) {
-        asked.current = wanted ? { desk, rack, standing, studio, known: new Set([rack, ...state.ownRacks]) } : null;
+        asked.current = wanted
+          ? { desk, rack, standing, studio, known: new Set([...(rack === null ? [] : [rack]), ...state.ownRacks]) }
+          : null;
       },
       putGear,
       /** What of the studio was taken off and can be put back, each once. */
