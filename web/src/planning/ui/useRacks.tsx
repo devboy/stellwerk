@@ -331,6 +331,7 @@ export function useRacks(
         onRenamed={() => setRenaming(null)}
         onDuplicate={duplicate}
         onDelete={askToDelete}
+        ready={deskRows.ready}
         desks={deskRows.rows}
         others={deskRows.others}
         onRenameDesk={deskRows.rename}

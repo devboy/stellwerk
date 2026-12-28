@@ -35,7 +35,7 @@ function plugTarget({ dataset }: SVGElement): PlugTarget {
 }
 
 /** Chooses among everything that lies on top of each other at one place. */
-export function pickAt(x: number, y: number, canvas: Element, collecting: boolean): Picked {
+export function pickAt(x: number, y: number, canvas: Element, how: { collecting: boolean; holding: boolean }): Picked {
   type Found<T> = { target: T; exact: boolean; element: Element };
   let jack: Found<OnModule> | undefined, control: Found<OnModule> | undefined, panel: Found<OnModule> | undefined;
   let plug: Found<PlugTarget> | undefined, cable: Found<CableTarget> | undefined;
@@ -60,7 +60,7 @@ export function pickAt(x: number, y: number, canvas: Element, collecting: boolea
     else if (module.target.on === 'control') control ??= found;
     else panel ??= found;
   }
-  const chosen = choosePatchTarget({ jack, plug, cable, control, panel: panel?.target ?? null }, collecting);
+  const chosen = choosePatchTarget({ jack, plug, cable, control, panel: panel?.target ?? null }, how);
   const found = [jack, plug, cable, control, panel].find(item => item && item.target === chosen);
   return found ? onDesk(found.target, found.element) : bodyAt(x, y, canvas);
 }

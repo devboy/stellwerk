@@ -80,7 +80,7 @@ A socket is a port only if a cable of the patch goes into it, with `socket` and 
 
 A MIDI jack of any size has `"signal": "MIDI"` (beside another use as `"clock / MIDI"`); a USB socket that carries it says `"USB / MIDI"`, one for power or other data only `"USB"`. On a 3.5 or 6.35 mm MIDI jack, `midiType` says `"A"`, `"B"`, `"switchable"` (a switch or setting) or `"both"` (takes either by itself) where the maker states it, and is left out where nothing does: it is never guessed.
 
-`level` is `"line"` or `"modular"` where the maker states what a jack works at; line outs, headphone outs and line inputs of output, input and mixer modules say `"line"`. It is never guessed. Without it a 6.35 mm, XLR, combo or RCA socket is line level, a jack of an ordinary module is modular, and a jack of a module that connects to the outside (`does` has `connection`) or is labelled main, master, line or phones is unknown, so that nothing is said about its level.
+`level` is `"line"` or `"modular"` where the maker states what a jack works at, and left out where nothing does: it is never guessed. Nothing reads it yet.
 
 ## The description
 

@@ -20,6 +20,8 @@ type Props = {
   showDeleted: boolean;
   onShowDeleted(show: boolean): void;
   onHere(id: string): void;
+  /** Whether it is known which rack stands on which desk; no row is shown before. */
+  ready: boolean;
   /** The desks that are listed, each with its racks, and the racks that stand on none of them. */
   desks: readonly DeskRow[];
   others: readonly ListedRack[];
@@ -50,6 +52,7 @@ export function RacksSheet({
   onRenamed,
   onDuplicate,
   onDelete,
+  ready,
   desks,
   others,
   onRenameDesk,
@@ -73,13 +76,18 @@ export function RacksSheet({
   const isVariationOf = new Map(
     planner.families.flatMap(({ variations }) => variations.map(({ id }) => [id, true] as const)),
   );
+  // A rack that goes to another desk or off one keeps its row, and with it the keyboard: it goes by its own id, except
+  // where it is listed a second time.
+  const listed = new Set<string>();
   const row = (version: RackVersion, inset: boolean, under = '') => {
+    const key = listed.has(version.id) ? under + version.id : version.id;
+    listed.add(version.id);
     const isVariation = isVariationOf.has(version.id),
       size = sizes.of(version.id),
       locked = isLocked(workspace, version.id);
     return (
       <RowWithTools
-        key={under + version.id}
+        key={key}
         inset={inset}
         onHere={() => onHere(version.id)}
         below={
@@ -154,74 +162,90 @@ export function RacksSheet({
             <Button onClick={() => void planner.acceptChange()}>That is fine</Button>
           </p>
         )}
-        <Rows label="Desks and racks">
-          {desks.flatMap(({ id, name, own, unnamed, detail, openNow, racks }) => [
-            <RowWithTools
-              key={id}
-              onHere={() => onHere(id)}
-              below={
-                renaming === id && (
-                  <NameForm
-                    label="Name"
-                    action="Rename"
-                    proposal={own}
-                    fallback={unnamed}
-                    onClose={onRenamed}
-                    onName={wanted => onRenameDesk(id, wanted).then(onRenamed)}
+        {ready && (
+          <>
+            <Rows label="Desks and racks">
+              {[
+                ...desks.flatMap(({ id, name, own, unnamed, detail, openNow, racks }) => [
+                  <RowWithTools
+                    key={id}
+                    onHere={() => onHere(id)}
+                    below={
+                      renaming === id && (
+                        <NameForm
+                          label="Name"
+                          action="Rename"
+                          proposal={own}
+                          fallback={unnamed}
+                          onClose={onRenamed}
+                          onName={wanted => onRenameDesk(id, wanted).then(onRenamed)}
+                        />
+                      )
+                    }
+                    tools={
+                      <>
+                        <IconButton icon="edit" label="Rename" keys={['R']} side="left" onClick={() => onRename(id)} />
+                        <IconButton
+                          icon="remove"
+                          label="Delete"
+                          keys={['⌫']}
+                          side="left"
+                          onClick={() => onDeleteDesk(id)}
+                        />
+                      </>
+                    }
+                  >
+                    <ListRow
+                      onPoint={pointed => {
+                        if (pointed) onHere(id);
+                      }}
+                      title={name}
+                      detail={detail}
+                      kind="desk"
+                      on={openNow}
+                      onClick={() => onOpenDesk(id)}
+                    />
+                  </RowWithTools>,
+                  ...racks.map(version => row(version, true, `${id}/`)),
+                ]),
+                desks.length > 0 && others.length > 0 && (
+                  <h3 key="others" className="k-heading planning-others">
+                    Other racks
+                  </h3>
+                ),
+                ...others.map(({ version, inset }) => row(version, inset)),
+              ]}
+            </Rows>
+            <div className="planning-actions">
+              <Button look="main" icon="plus" onClick={onNew}>
+                New rack…
+              </Button>
+            </div>
+            {deleted.length > 0 && (
+              <details
+                className="planning-deleted"
+                open={showDeleted}
+                onToggle={event => onShowDeleted(event.currentTarget.open)}
+              >
+                <summary>{deleted.length} deleted, can be brought back</summary>
+                {deleted.map(({ rack, variations }) => (
+                  <ListRow
+                    key={rack.id}
+                    kind="rack"
+                    title={rack.name}
+                    detail={[
+                      `Deleted ${when(rack.deletedAt!)}`,
+                      variations.length > 0 && `with ${counted(variations.length, 'variation')}`,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    fact="Bring back"
+                    onClick={() => void planner.restore([rack, ...variations].map(({ id }) => id))}
                   />
-                )
-              }
-              tools={
-                <>
-                  <IconButton icon="edit" label="Rename" keys={['R']} side="left" onClick={() => onRename(id)} />
-                  <IconButton icon="remove" label="Delete" keys={['⌫']} side="left" onClick={() => onDeleteDesk(id)} />
-                </>
-              }
-            >
-              <ListRow
-                onPoint={pointed => {
-                  if (pointed) onHere(id);
-                }}
-                title={name}
-                detail={detail}
-                kind="desk"
-                on={openNow}
-                onClick={() => onOpenDesk(id)}
-              />
-            </RowWithTools>,
-            ...racks.map(version => row(version, true, `${id}/`)),
-          ])}
-          {desks.length > 0 && others.length > 0 && <h3 className="k-heading planning-others">Other racks</h3>}
-          {others.map(({ version, inset }) => row(version, inset))}
-        </Rows>
-        <div className="planning-actions">
-          <Button look="main" icon="plus" onClick={onNew}>
-            New rack…
-          </Button>
-        </div>
-        {deleted.length > 0 && (
-          <details
-            className="planning-deleted"
-            open={showDeleted}
-            onToggle={event => onShowDeleted(event.currentTarget.open)}
-          >
-            <summary>{deleted.length} deleted, can be brought back</summary>
-            {deleted.map(({ rack, variations }) => (
-              <ListRow
-                key={rack.id}
-                kind="rack"
-                title={rack.name}
-                detail={[
-                  `Deleted ${when(rack.deletedAt!)}`,
-                  variations.length > 0 && `with ${counted(variations.length, 'variation')}`,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-                fact="Bring back"
-                onClick={() => void planner.restore([rack, ...variations].map(({ id }) => id))}
-              />
-            ))}
-          </details>
+                ))}
+              </details>
+            )}
+          </>
         )}
       </div>
     </Sheet>

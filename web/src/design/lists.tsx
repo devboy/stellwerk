@@ -75,6 +75,7 @@ export function ListRow({
   onPoint,
   ...row
 }: RowContent & { on?: boolean; disabled?: boolean; onClick(): void; onPoint?(pointed: boolean): void }) {
+  const underPointer = useRef(false);
   return (
     <button
       type="button"
@@ -82,8 +83,17 @@ export function ListRow({
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      onPointerEnter={() => onPoint?.(true)}
-      onPointerLeave={() => onPoint?.(false)}
+      // A row that comes up under a pointer at rest is not pointed at: the keys, the one to delete among them, stay
+      // where the keyboard is until the pointer moves.
+      onPointerMove={() => {
+        if (underPointer.current) return;
+        underPointer.current = true;
+        onPoint?.(true);
+      }}
+      onPointerLeave={() => {
+        underPointer.current = false;
+        onPoint?.(false);
+      }}
       onFocus={() => onPoint?.(true)}
       onBlur={() => onPoint?.(false)}
     >
