@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "on-rack",
   "things": [
     {
@@ -11,42 +11,42 @@
       }
     },
     {
+      "id": "drums",
+      "rack": "drums",
+      "place": {
+        "x": 37,
+        "z": 16
+      }
+    },
+    {
       "id": "octatrack-mkii",
       "gear": "elektron/octatrack-mkii",
       "place": {
-        "x": 20,
-        "z": 30
+        "x": 18,
+        "z": 31
       }
     },
     {
       "id": "boum",
       "gear": "oto/boum",
       "place": {
-        "x": 24,
-        "z": 18
+        "x": 19,
+        "z": 13
       }
     },
     {
       "id": "midi-thru-5",
       "gear": "kenton/midi-thru-5",
       "place": {
-        "x": 18,
-        "z": 9
-      }
-    },
-    {
-      "id": "drums",
-      "rack": "drums",
-      "place": {
-        "x": 43,
-        "z": 17
+        "x": 13,
+        "z": 12
       }
     },
     {
       "id": "oxi-one-mkii",
       "gear": "oxi-instruments/oxi-one-mkii",
       "place": {
-        "x": 45,
+        "x": 36,
         "z": 31
       }
     }
@@ -64,7 +64,8 @@
         "port": "midiIn",
         "was": "MIDI THRU-5, MIDI In"
       },
-      "color": "#f2eee2"
+      "color": "#f2eee2",
+      "annotation": "MIDI"
     },
     {
       "id": "desk-cable-2",
@@ -78,7 +79,8 @@
         "port": "midiIn",
         "was": "BOUM, MIDI in"
       },
-      "color": "#f2eee2"
+      "color": "#f2eee2",
+      "annotation": "MIDI"
     },
     {
       "id": "desk-cable-3",
@@ -93,7 +95,8 @@
         "port": "midiIn",
         "was": "NerdSEQ TRS-A MIDI · MIDI IN"
       },
-      "color": "#f2eee2"
+      "color": "#f2eee2",
+      "annotation": "MIDI"
     },
     {
       "id": "desk-cable-4",
@@ -108,7 +111,8 @@
         "port": "inputC",
         "was": "Octatrack MKII, Input C"
       },
-      "color": "#2b2c30"
+      "color": "#2b2c30",
+      "annotation": "Mix, left"
     },
     {
       "id": "desk-cable-5",
@@ -123,7 +127,8 @@
         "port": "inputD",
         "was": "Octatrack MKII, Input D"
       },
-      "color": "#2b2c30"
+      "color": "#2b2c30",
+      "annotation": "Mix, right"
     },
     {
       "id": "desk-cable-6",
@@ -137,7 +142,8 @@
         "port": "inR",
         "was": "BOUM, In R"
       },
-      "color": "#2b2c30"
+      "color": "#2b2c30",
+      "annotation": "Mix, right"
     },
     {
       "id": "desk-cable-7",
@@ -151,26 +157,11 @@
         "port": "inL",
         "was": "BOUM, In L"
       },
-      "color": "#2b2c30"
+      "color": "#2b2c30",
+      "annotation": "Mix, left"
     },
     {
       "id": "desk-cable-8",
-      "from": {
-        "thing": "drums",
-        "instance": "drums-bohm",
-        "port": "outL",
-        "was": "bohm · OUT L"
-      },
-      "to": {
-        "thing": "rack",
-        "instance": "synths-geminis-path",
-        "port": "externalIn",
-        "was": "Gemini's Path · EXT"
-      },
-      "color": "#2b2c30"
-    },
-    {
-      "id": "desk-cable-9",
       "from": {
         "thing": "oxi-one-mkii",
         "port": "pipe",
@@ -185,7 +176,7 @@
       "color": "#f2eee2"
     },
     {
-      "id": "desk-cable-10",
+      "id": "desk-cable-9",
       "from": {
         "thing": "midi-thru-5",
         "port": "midiThru3",
@@ -196,7 +187,91 @@
         "port": "midiIn",
         "was": "OXI One MKII, MIDI In"
       },
-      "color": "#e5484d"
+      "color": "#f2eee2"
+    },
+    {
+      "id": "desk-cable-10",
+      "from": {
+        "thing": "drums",
+        "instance": "drums-bohm",
+        "port": "outL",
+        "was": "Bohm · OUT L"
+      },
+      "to": {
+        "thing": "octatrack-mkii",
+        "port": "inputA",
+        "was": "Octatrack MKII, Input A"
+      },
+      "color": "#2b2c30",
+      "tags": [
+        "desk-tag-audio",
+        "desk-tag-left"
+      ]
+    },
+    {
+      "id": "desk-cable-11",
+      "from": {
+        "thing": "drums",
+        "instance": "drums-bohm",
+        "port": "outR",
+        "was": "Bohm · OUT R"
+      },
+      "to": {
+        "thing": "octatrack-mkii",
+        "port": "inputB",
+        "was": "Octatrack MKII, Input B"
+      },
+      "color": "#2b2c30",
+      "tags": [
+        "desk-tag-audio",
+        "desk-tag-right"
+      ]
+    },
+    {
+      "id": "desk-cable-12",
+      "from": {
+        "thing": "drums",
+        "instance": "drums-bohm",
+        "port": "outL",
+        "was": "Bohm · OUT L"
+      },
+      "to": {
+        "thing": "rack",
+        "instance": "synths-geminis-path",
+        "port": "externalIn",
+        "was": "Gemini's Path · EXT"
+      },
+      "color": "#2b2c30",
+      "tags": [
+        "desk-tag-audio",
+        "desk-tag-sidechain"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "id": "desk-tag-audio",
+      "label": "Audio",
+      "annotation": "",
+      "color": "#83bbff"
+    },
+    {
+      "id": "desk-tag-left",
+      "label": "Left",
+      "annotation": "",
+      "color": "#c6a3fb"
+    },
+    {
+      "id": "desk-tag-right",
+      "label": "Right",
+      "annotation": "",
+      "color": "#fa82a2"
+    },
+    {
+      "id": "desk-tag-sidechain",
+      "label": "Sidechain",
+      "annotation": "",
+      "color": "#f2eee2"
     }
   ],
   "studio": [
@@ -218,8 +293,8 @@
     {
       "kind": "plant",
       "place": {
-        "x": -19,
-        "z": 3
+        "x": 17,
+        "z": 4
       }
     }
   ]

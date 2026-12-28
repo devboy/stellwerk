@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cleanDesk, cleanRack, lacking, rackIds } from './clean.mjs';
+import { cleanDesk, cleanRack, lacking, rackIds, withCables } from './clean.mjs';
 
 const library = new Map(
   [
@@ -176,6 +176,44 @@ test('two racks of a desk share no id, and the cables of the desk follow what th
   );
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(lacking({ racks, desk }, library, gear), []);
+});
+
+test('the tags of the desk’s cables come along, and what is noted on them only when asked for', () => {
+  const place = { x: 0, z: 0 };
+  const own = {
+    format: 3,
+    id: 'mine',
+    things: [{ id: 'c', gear: 'maker/sampler', place }],
+    cables: [
+      {
+        id: 'z',
+        from: { thing: 'c', port: 'inL' },
+        to: { thing: 'speakers', port: 'left' },
+        annotation: 'Mix',
+        tags: ['t1'],
+      },
+    ],
+    tags: [
+      { id: 't1', label: 'Left side', annotation: 'ask Kim', color: '#fff' },
+      { id: 't2', label: 'On nothing', annotation: '', color: '#000' },
+    ],
+  };
+  const desk = cleanDesk(own, new Map());
+  assert.deepEqual(desk.tags, [{ id: 'desk-tag-left-side', label: 'Left side', annotation: '', color: '#fff' }]);
+  assert.deepEqual([desk.cables[0].tags, desk.cables[0].annotation], [['desk-tag-left-side'], undefined]);
+  const noted = cleanDesk(own, new Map(), { notes: true });
+  assert.deepEqual([noted.cables[0].annotation, noted.tags[0].annotation], ['Mix', 'ask Kim']);
+});
+
+test('one more cable ends in modules of the case, and in no others', () => {
+  const [last] = withCables(project(), ['x1.midiOut,x3.midiIn,#eee']).patch.connections.slice(-1);
+  assert.deepEqual(last, {
+    id: 'added-1',
+    from: { instanceId: 'x1', portId: 'midiOut' },
+    to: { instanceId: 'x3', portId: 'midiIn' },
+    color: '#eee',
+  });
+  assert.throws(() => withCables(project(), ['x1.out,spare.in,#eee']), /spare/);
 });
 
 test('what is not shipped is named, and each thing once', () => {

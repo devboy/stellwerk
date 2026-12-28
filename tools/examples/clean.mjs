@@ -3,6 +3,8 @@
 
 /** The rack that every example has goes by this id, as the current rack of everybody does. */
 const CURRENT = 'rack';
+/** The desk of an example goes by this id, as the desk of everybody's first rack does. */
+const DESK = 'on-rack';
 
 const slug = text =>
   text
@@ -46,6 +48,24 @@ function cleanCase({ banks, rows, body, name, specification, limits }, placement
     ...(limits && { limits }),
     placements,
   };
+}
+
+/**
+ * The rack with cables it does not have, each as `<module>.<jack>,<module>.<jack>,<colour>`. They go the way of the
+ * others from here on, so both ends have to be modules of its case.
+ */
+export function withCables(project, cables) {
+  const inCase = new Set(project.case.placements.map(({ instanceId }) => instanceId));
+  const added = cables.map((text, index) => {
+    const [from, to, color] = text.split(',').map((part, at) => {
+      if (at > 1) return part;
+      const [instanceId, portId] = part.split('.');
+      if (!inCase.has(instanceId)) throw new Error(`No module in the case for the cable ${text}: ${instanceId}`);
+      return { instanceId, portId };
+    });
+    return { id: `added-${index + 1}`, from, to, ...(color && { color }) };
+  });
+  return { ...project, patch: { ...project.patch, connections: [...project.patch.connections, ...added] } };
 }
 
 /**
@@ -124,8 +144,11 @@ export function cleanRack(project, { short, name, known, library, instead = new 
   };
 }
 
-/** The desk with its racks under their new ids. `racks` says for each rack its new id and what its modules are called now. */
-export function cleanDesk(desk, racks) {
+/**
+ * The desk with its racks under their new ids. `racks` says for each rack its new id and what its modules are called now.
+ * The tags of its cables come along; what is noted on a cable or a tag only with `notes`.
+ */
+export function cleanDesk(desk, racks, { notes = false } = {}) {
   const devices = named(
     desk.things.filter(thing => thing.gear),
     ({ gear }) => slug(gear.split('/')[1]),
@@ -145,16 +168,29 @@ export function cleanDesk(desk, racks) {
     port,
     ...(was && { was }),
   });
+  const worn = new Set(desk.cables.flatMap(cable => cable.tags ?? []));
+  const tags = (desk.tags ?? []).filter(({ id }) => worn.has(id)),
+    tag = new Map(tags.map(({ id, label }) => [id, `desk-tag-${slug(label)}`]));
   return {
     format: desk.format,
-    id: desk.id,
+    id: DESK,
     things,
-    cables: desk.cables.map(({ from, to, color }, index) => ({
+    cables: desk.cables.map(({ from, to, color, annotation, tags: own }, index) => ({
       id: `desk-cable-${index + 1}`,
       from: end(from),
       to: end(to),
       ...(color && { color }),
+      ...(notes && annotation && { annotation }),
+      ...(own?.length && { tags: own.map(id => tag.get(id)) }),
     })),
+    ...(tags.length && {
+      tags: tags.map(({ id, label, annotation, color }) => ({
+        id: tag.get(id),
+        label,
+        annotation: notes ? annotation : '',
+        color,
+      })),
+    }),
     ...(desk.studio && { studio: desk.studio }),
   };
 }

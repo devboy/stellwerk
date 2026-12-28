@@ -2,16 +2,19 @@
 // Writes an example from racks and a desk as the app answers them, without what is only their owner's.
 //
 //   node tools/examples/update.mjs data/examples/<name> --desk <desks.json> \
-//     --rack <id on the desk>=<rack.json>,<short name>,<name> [--rack …] [--instead <module>=<module>]
+//     --rack <id on the desk>=<rack.json>,<short name>,<name> [--rack …] [--instead <module>=<module>] [--desk-notes] \
+//     [--cable <id on the desk>=<module>.<jack>,<module>.<jack>,<colour> …]
 //
 // A rack file is the answer of /api/project or /api/planning/versions/<id>/project, the desk file that of /api/desks.
 // The first rack is the one an example opens with. The short name stands before every id in its rack. `--instead` names
-// the module of the library for one that is only here. Nothing is written while something it uses is not in data/.
+// the module of the library for one that is only here. `--desk-notes` takes the notes on the cables of the desk along,
+// which are otherwise their owner's: read them first. `--cable` patches one more into a rack, with the modules as its file
+// calls them, for a cable the rack should have and does not. Nothing is written while something it uses is not in data/.
 import { existsSync } from 'node:fs';
 import { glob, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { cleanDesk, cleanRack, lacking, rackIds } from './clean.mjs';
+import { cleanDesk, cleanRack, lacking, rackIds, withCables } from './clean.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const pair = text => {
@@ -38,6 +41,8 @@ const { values, positionals } = parseArgs({
     desk: { type: 'string' },
     rack: { type: 'string', multiple: true },
     instead: { type: 'string', multiple: true, default: [] },
+    'desk-notes': { type: 'boolean', default: false },
+    cable: { type: 'string', multiple: true, default: [] },
   },
 });
 const [folder] = positionals;
@@ -50,7 +55,8 @@ if (!folder || !values.desk || !values.rack) {
 
 const library = await shipped('data/library/*/*/module.json', module => module),
   gear = await shipped('data/gear/*/*/gear.json', jacksOf),
-  instead = new Map(values.instead.map(pair));
+  instead = new Map(values.instead.map(pair)),
+  more = values.cable.map(pair);
 const asked = values.rack.map(text => {
   const [own, rest] = pair(text),
     [file, short, ...name] = rest.split(',');
@@ -63,14 +69,16 @@ const racks = await Promise.all(
       id = ids[index],
       target = path.join(folder, `${id}.json`);
     const known = existsSync(target) ? await json(target) : undefined;
-    return { own, id, target, ...cleanRack(answer.project ?? answer, { short, name, known, library, instead }) };
+    const added = more.filter(([rack]) => rack === own).map(([, cable]) => cable),
+      patched = withCables(answer.project ?? answer, added);
+    return { own, id, target, ...cleanRack(patched, { short, name, known, library, instead }) };
   }),
 );
 const answer = await json(values.desk),
   desks = answer.desks?.map(({ desk }) => desk) ?? [answer],
   own = desks.find(({ things }) => racks.every(rack => things.some(thing => thing.rack === rack.own)));
 if (!own) throw new Error('No desk has all of these racks');
-const desk = cleanDesk(own, new Map(racks.map(rack => [rack.own, rack])));
+const desk = cleanDesk(own, new Map(racks.map(rack => [rack.own, rack])), { notes: values['desk-notes'] });
 
 const missing = lacking({ racks, desk }, library, gear);
 if (missing.length) {
