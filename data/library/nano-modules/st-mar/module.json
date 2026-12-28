@@ -1,0 +1,275 @@
+{
+  "id": "nano-modules/st-mar",
+  "manufacturer": "NANO Modules",
+  "model": "ST·MAR",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A stereo mixer of three channels with a volume knob, a CV input and a mute switch each, a master volume and clip and signal lamps.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 53,
+    "minus12Ma": 52,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2023/09/STMAR-Manual.pdf",
+    "label": "NANO Modules manual: 53 mA +12V, 52 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "inL1",
+      "label": "IN L 1",
+      "xMm": 5.2,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inR1",
+      "label": "IN R 1",
+      "xMm": 15.3,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.2,
+      "yMm": 27.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inL2",
+      "label": "IN L 2",
+      "xMm": 5.2,
+      "yMm": 42.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inR2",
+      "label": "IN R 2",
+      "xMm": 15.3,
+      "yMm": 42.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 5.2,
+      "yMm": 55.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inL3",
+      "label": "IN L 3",
+      "xMm": 5.2,
+      "yMm": 69.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inR3",
+      "label": "IN R 3",
+      "xMm": 15.3,
+      "yMm": 69.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 5.2,
+      "yMm": 82.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 5.2,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 15.3,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "volume1",
+      "label": "Volume 1",
+      "kind": "knob",
+      "xMm": 30.45,
+      "yMm": 20.6,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "mute1",
+      "label": "Mute 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.3,
+      "yMm": 27.8,
+      "diameterMm": 5.2,
+      "options": [
+        "MUTE",
+        "ON"
+      ],
+      "default": "ON",
+      "nut": "round"
+    },
+    {
+      "id": "volume2",
+      "label": "Volume 2",
+      "kind": "knob",
+      "xMm": 30.45,
+      "yMm": 48.2,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "mute2",
+      "label": "Mute 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.3,
+      "yMm": 55.25,
+      "diameterMm": 5.2,
+      "options": [
+        "MUTE",
+        "ON"
+      ],
+      "default": "ON",
+      "nut": "round"
+    },
+    {
+      "id": "volume3",
+      "label": "Volume 3",
+      "kind": "knob",
+      "xMm": 30.45,
+      "yMm": 75.7,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "mute3",
+      "label": "Mute 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.3,
+      "yMm": 82.7,
+      "diameterMm": 5.2,
+      "options": [
+        "MUTE",
+        "ON"
+      ],
+      "default": "ON",
+      "nut": "round"
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "kind": "knob",
+      "xMm": 30.45,
+      "yMm": 102.9,
+      "diameterMm": 12.7,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3.2
+    },
+    {
+      "x": 33.2,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/stmar/",
+      "label": "NANO Modules product page: 8 HP"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2023/09/STMAR-Manual.pdf",
+      "label": "NANO Modules manual: panel drawing, jacks, controls, 35 mm deep, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2023/07/ST-MAR-Front-Cuadrada.jpg",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls follow the maker's manual drawing and product picture and are approximate.",
+  "aliases": [
+    "ST.MAR",
+    "ST MAR",
+    "STMAR"
+  ]
+}

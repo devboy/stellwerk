@@ -960,6 +960,9 @@
 	"boredbrain-music/xcelon": [
 		"3a029302fc36aa38"
 	],
+	"bubblesound-instruments/mix6": [
+		"2e853e57987fe44c"
+	],
 	"calsynth/nanorings": [
 		"137c28758ce87107",
 		"a1b741739b4d2866"
@@ -3052,6 +3055,9 @@
 		"8ddf7784f81622c0",
 		"906621b0eb0a88f5"
 	],
+	"nano-modules/alt": [
+		"1bb3fab6bc3574cf"
+	],
 	"nano-modules/font": [
 		"e0cabe924e00a001"
 	],
@@ -3061,6 +3067,15 @@
 	],
 	"nano-modules/quart": [
 		"6db7a15bf13ae0e6"
+	],
+	"nano-modules/st-font": [
+		"42555100d1f7ed6a"
+	],
+	"nano-modules/st-mar": [
+		"22ce36815b240773"
+	],
+	"nano-modules/st-out": [
+		"f3a84425cb534799"
 	],
 	"neuzeit-instruments/warp": [
 		"42138292c65072e6",
@@ -4060,6 +4075,15 @@
 	],
 	"vermona/melodicer": [
 		"9c6ac693d5978497"
+	],
+	"vostok-instruments/asset": [
+		"9190540644d2dd43"
+	],
+	"vostok-instruments/ceres": [
+		"1c111d6063f59488"
+	],
+	"vostok-instruments/hive": [
+		"6c00ff0fe85cd44c"
 	],
 	"vpme-de/euclidean-circles-v2": [
 		"81277b2536493194",

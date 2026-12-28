@@ -1,0 +1,538 @@
+{
+  "variants": {
+    "nano-modules/st-out": {
+      "panel": "#131315",
+      "ink": "#f2f2ee",
+      "gold": "#e8bc4c",
+      "white": "#dddee0",
+      "dark": "#141416",
+      "dim": "#77777c",
+      "red": "#c9352c",
+      "finish": "satin"
+    }
+  },
+  "title": {
+    "text": "ST·OUT",
+    "at": [
+      28.2,
+      3.4
+    ],
+    "cap": 2.5,
+    "length": 12.6,
+    "weight": 800,
+    "align": "end"
+  },
+  "sign": {
+    "text": "NANO",
+    "at": [
+      11.0,
+      125.3
+    ],
+    "cap": 2.3,
+    "length": 8.6,
+    "color": "$dark",
+    "over": true
+  },
+  "name": "ST·OUT",
+  "print": [
+    {
+      "box": [
+        0.2,
+        121.8,
+        29.6,
+        6.5
+      ],
+      "free": true,
+      "fill": "$white",
+      "color": "$white",
+      "radius": 0
+    },
+    {
+      "box": [
+        3.9,
+        1.05,
+        6.6,
+        4.3
+      ],
+      "radius": 2.15,
+      "color": "$gold",
+      "weight": 0.7,
+      "free": true
+    },
+    {
+      "box": [
+        19.5,
+        123.75,
+        6.6,
+        4.3
+      ],
+      "radius": 2.15,
+      "color": "$gold",
+      "weight": 0.7,
+      "free": true
+    },
+    {
+      "text": "L",
+      "at": [
+        6.3,
+        23.8
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "icon": "down",
+      "at": [
+        6.3,
+        28.1
+      ],
+      "size": 1.6,
+      "color": "$gold"
+    },
+    {
+      "text": "R",
+      "at": [
+        6.3,
+        40.9
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$ink",
+        "shape": "circle",
+        "r": 1.55
+      }
+    },
+    {
+      "icon": "right",
+      "at": [
+        11.6,
+        17.4
+      ],
+      "size": 2.2,
+      "color": "$gold"
+    },
+    {
+      "icon": "right",
+      "at": [
+        11.6,
+        35.2
+      ],
+      "size": 2.2,
+      "color": "$gold"
+    },
+    {
+      "text": "L",
+      "at": [
+        21.2,
+        27.3
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "circle",
+        "r": 1.6
+      }
+    },
+    {
+      "text": "R",
+      "at": [
+        21.2,
+        48.8
+      ],
+      "cap": 1.9,
+      "length": 1.3,
+      "color": "$dark",
+      "weight": 700,
+      "badge": {
+        "fill": "$gold",
+        "shape": "circle",
+        "r": 1.6
+      }
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [
+        6.3,
+        49.8
+      ],
+      "cap": 1.3,
+      "length": 10.4,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "ring": [
+        6.3,
+        55.45
+      ],
+      "r": 4.3,
+      "color": "$gold",
+      "weight": 0.35
+    },
+    {
+      "text": "OUT",
+      "at": [
+        6.3,
+        61.8
+      ],
+      "cap": 1.9,
+      "length": 3.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          11.2,
+          57.4
+        ],
+        [
+          13.6,
+          58.3
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0,
+      "dash": "dotted"
+    },
+    {
+      "dial": [
+        21.2,
+        61
+      ],
+      "r": 6.8,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$gold",
+      "from": -135
+    },
+    {
+      "text": "PHONES",
+      "at": [
+        21.2,
+        69.7
+      ],
+      "cap": 1.9,
+      "length": 7.6,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "SOFT",
+      "at": [
+        6.3,
+        67.7
+      ],
+      "cap": 1.6,
+      "length": 3.8,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "HARD",
+      "at": [
+        6.3,
+        79.8
+      ],
+      "cap": 1.6,
+      "length": 3.8,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "text": "OFF",
+      "at": [
+        12,
+        73.8
+      ],
+      "cap": 1.5,
+      "length": 2.9,
+      "color": "$ink",
+      "weight": 700,
+      "rotate": 90
+    },
+    {
+      "text": "DRIVE",
+      "at": [
+        1.7,
+        73.8
+      ],
+      "cap": 1.5,
+      "length": 4.8,
+      "color": "$gold",
+      "weight": 700,
+      "rotate": -90
+    },
+    {
+      "arc": [
+        6.3,
+        73.8
+      ],
+      "r": 3.6,
+      "color": "$gold",
+      "weight": 0.35,
+      "from": -60,
+      "to": 240
+    },
+    {
+      "dial": [
+        21.2,
+        81.6
+      ],
+      "r": 6.8,
+      "count": 23,
+      "length": 0.8,
+      "to": 135,
+      "color": "$ink",
+      "from": -135
+    },
+    {
+      "line": [
+        [
+          21.2,
+          73.7
+        ],
+        [
+          21.2,
+          75
+        ]
+      ],
+      "color": "$gold",
+      "weight": "heavy",
+      "radius": 0
+    },
+    {
+      "text": "TILT EQ",
+      "at": [
+        21.2,
+        90
+      ],
+      "cap": 1.9,
+      "length": 7.8,
+      "color": "$ink",
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          14.2,
+          87.0
+        ],
+        [
+          15.1,
+          87.0
+        ],
+        [
+          16.0,
+          88.1
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          28.2,
+          87.0
+        ],
+        [
+          27.3,
+          87.0
+        ],
+        [
+          26.4,
+          88.1
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule",
+      "radius": 0
+    },
+    {
+      "text": "VOLUME",
+      "at": [
+        10.3,
+        102.5
+      ],
+      "cap": 1.5,
+      "length": 7.4,
+      "color": "$gold",
+      "weight": 700,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [
+          8.55,
+          93
+        ],
+        [
+          8.55,
+          113
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0
+    },
+    {
+      "dot": [
+        8.55,
+        93
+      ],
+      "r": 0.5,
+      "color": "$gold"
+    },
+    {
+      "dot": [
+        8.55,
+        113
+      ],
+      "r": 0.5,
+      "color": "$gold"
+    },
+    {
+      "text": "CLIP",
+      "at": [
+        21.1,
+        96.7
+      ],
+      "cap": 1.8,
+      "length": 4.6,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "0",
+      "at": [
+        21.1,
+        101.2
+      ],
+      "cap": 1.8,
+      "length": 1.48,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "−4",
+      "at": [
+        21.1,
+        105.7
+      ],
+      "cap": 1.8,
+      "length": 2.95,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "−10",
+      "at": [
+        21.1,
+        110.2
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$gold",
+      "weight": 700
+    },
+    {
+      "text": "−18",
+      "at": [
+        21.1,
+        114.7
+      ],
+      "cap": 1.8,
+      "length": 4.43,
+      "color": "$gold",
+      "weight": 700
+    }
+  ],
+  "leds": [
+    {
+      "x": 16.75,
+      "y": 96.7,
+      "d": 2.9,
+      "color": "$red"
+    },
+    {
+      "x": 25.45,
+      "y": 96.7,
+      "d": 2.9,
+      "color": "$red"
+    },
+    {
+      "x": 16.75,
+      "y": 101.2,
+      "d": 2.9,
+      "color": "#e6b931"
+    },
+    {
+      "x": 25.45,
+      "y": 101.2,
+      "d": 2.9,
+      "color": "#e6b931"
+    },
+    {
+      "x": 16.75,
+      "y": 105.7,
+      "d": 2.9,
+      "color": "#4fae52"
+    },
+    {
+      "x": 25.45,
+      "y": 105.7,
+      "d": 2.9,
+      "color": "#4fae52"
+    },
+    {
+      "x": 16.75,
+      "y": 110.2,
+      "d": 2.9,
+      "color": "#4fae52"
+    },
+    {
+      "x": 25.45,
+      "y": 110.2,
+      "d": 2.9,
+      "color": "#4fae52"
+    },
+    {
+      "x": 16.75,
+      "y": 114.7,
+      "d": 2.9,
+      "color": "#4fae52"
+    },
+    {
+      "x": 25.45,
+      "y": 114.7,
+      "d": 2.9,
+      "color": "#4fae52"
+    }
+  ],
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ]
+}

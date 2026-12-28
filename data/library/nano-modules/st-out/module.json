@@ -1,0 +1,172 @@
+{
+  "id": "nano-modules/st-out",
+  "manufacturer": "NANO Modules",
+  "model": "ST·OUT",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Brings a stereo pair out of the rack on balanced quarter inch jacks at line level, with a volume slider, tilt EQ, a soft or hard drive, a level meter and a headphone output.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2025/07/ST%C2%B7OUT-Manual1.pdf",
+    "label": "NANO Modules manual: 50 mA +12V, 50 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 6.3,
+      "yMm": 17.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 6.3,
+      "yMm": 34.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 21.2,
+      "yMm": 17.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14,
+      "nut": "hex",
+      "socket": "6.35",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 21.2,
+      "yMm": 38.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14,
+      "nut": "hex",
+      "socket": "6.35",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "phones",
+      "label": "Headphones out",
+      "xMm": 6.3,
+      "yMm": 55.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "phonesLevel",
+      "label": "Phones",
+      "kind": "knob",
+      "xMm": 21.2,
+      "yMm": 61,
+      "diameterMm": 12.7,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 6.3,
+      "yMm": 73.8,
+      "diameterMm": 5.2,
+      "options": [
+        "HARD",
+        "OFF",
+        "SOFT"
+      ],
+      "default": "OFF",
+      "nut": "round"
+    },
+    {
+      "id": "tilt",
+      "label": "Tilt EQ",
+      "kind": "knob",
+      "xMm": 21.2,
+      "yMm": 81.6,
+      "diameterMm": 12.7,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5,
+      "flutes": 8
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "kind": "fader",
+      "xMm": 5.5,
+      "yMm": 102.5,
+      "default": 7,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 2.2,
+      "capLengthMm": 5.6,
+      "color": "#1c1c1f",
+      "grip": "lit",
+      "markColor": "#e0352c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.2
+    },
+    {
+      "x": 22.8,
+      "y": 125.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/st-out/",
+      "label": "NANO Modules product page: 6 HP"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2025/07/ST%C2%B7OUT-Manual1.pdf",
+      "label": "NANO Modules manual: panel drawing, jacks, controls, 40 mm deep, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2025/06/ST%C2%B7OUT-Negro-Frontal-store-1.jpg",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls follow the maker's manual drawing and product picture and are approximate.",
+  "aliases": [
+    "ST OUT",
+    "ST-OUT"
+  ]
+}
