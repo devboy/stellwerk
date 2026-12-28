@@ -1,9 +1,33 @@
 name: Toolchain
 description: Go, Node and the npm packages, with their caches
+# For `warm` in ci.yml, which keeps on `main` what is missing.
+outputs:
+  go-modules:
+    description: See the Go action
+    value: ${{ steps.go.outputs.modules }}
+  go-build:
+    description: See the Go action
+    value: ${{ steps.go.outputs.build }}
+  go-key:
+    description: See the Go action
+    value: ${{ steps.go.outputs.key }}
+  go-hit:
+    description: See the Go action
+    value: ${{ steps.go.outputs.hit }}
+  npm-cache:
+    description: Where npm keeps the packages it has fetched
+    value: ${{ steps.npm.outputs.cache }}
+  npm-key:
+    description: What they are kept under
+    value: ${{ steps.kept.outputs.cache-primary-key }}
+  npm-hit:
+    description: "`true` where they were kept under exactly this"
+    value: ${{ steps.kept.outputs.cache-hit }}
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/go
+    - id: go
+      uses: ./.github/actions/go
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: 24
@@ -11,7 +35,8 @@ runs:
     - id: npm
       run: echo "cache=$(npm config get cache)" >> "$GITHUB_OUTPUT"
       shell: bash
-    - uses: ./.github/actions/kept
+    - id: kept
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.npm.outputs.cache }}
         key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('web/package-lock.json') }}

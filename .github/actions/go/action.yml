@@ -1,5 +1,19 @@
 name: Go
 description: Go with its modules and what it has compiled before
+# It only brings back: a branch could keep nothing that others can read, and `warm` in ci.yml keeps on `main`.
+outputs:
+  modules:
+    description: Where the modules are
+    value: ${{ steps.go.outputs.modules }}
+  build:
+    description: Where what has been compiled is
+    value: ${{ steps.go.outputs.build }}
+  key:
+    description: What both are kept under
+    value: ${{ steps.kept.outputs.cache-primary-key }}
+  hit:
+    description: "`true` where they were kept under exactly this"
+    value: ${{ steps.kept.outputs.cache-hit }}
 runs:
   using: composite
   steps:
@@ -15,7 +29,8 @@ runs:
           echo "build=$(go env GOCACHE)"
         } >> "$GITHUB_OUTPUT"
       shell: bash
-    - uses: ./.github/actions/kept
+    - id: kept
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           ${{ steps.go.outputs.modules }}
