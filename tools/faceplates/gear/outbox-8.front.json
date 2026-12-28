@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "elektron/outbox-8.front": {
+      "panel": "#1d1e1f",
+      "ink": "#eceeec",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [],
+  "leds": [
+    {
+      "x": 158.08,
+      "y": 13,
+      "d": 1.8,
+      "color": "#e8e8e4",
+      "lit": true
+    }
+  ],
+  "print": []
+}

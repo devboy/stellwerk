@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "elektron/outbox-8.top": {
+      "panel": "#1d1e1f",
+      "ink": "#eceeec",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [],
+  "leds": [],
+  "print": [
+    {
+      "text": "1",
+      "at": [18.9, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "2",
+      "at": [33.7, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "3",
+      "at": [48.9, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "4",
+      "at": [63.7, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "5",
+      "at": [78.9, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "6",
+      "at": [94.0, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "7",
+      "at": [109.2, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "text": "8",
+      "at": [124.0, 4.6],
+      "cap": 2,
+      "length": 1.72
+    },
+    {
+      "box": [138.3, 3.5, 3.0, 1.9],
+      "free": true,
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [137.7, 5.9],
+        [141.9, 5.9]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [153.2, 4.2],
+        [156.8, 4.2]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [153.2, 5.2],
+        [156.8, 5.2]
+      ],
+      "weight": "rule",
+      "dash": "dotted"
+    },
+    {
+      "text": "Outbox 8",
+      "at": [20.8, 81.5],
+      "cap": 5.4,
+      "length": 30.5,
+      "weight": 750
+    },
+    {
+      "text": "ELEKTRON",
+      "at": [161.6, 81.5],
+      "cap": 2.6,
+      "length": 17.0
+    }
+  ]
+}

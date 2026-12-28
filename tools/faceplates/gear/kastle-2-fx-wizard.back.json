@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "bastl-instruments/kastle-2-fx-wizard.back": {
+      "panel": "#19191b",
+      "ink": "#f2f2ef",
+      "silver": "#d9d3c8",
+      "dark": "#121214",
+      "header": "#050506",
+      "hole": "#2a2a2e",
+      "steel": "#a7a39a",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": []
+}

@@ -1,0 +1,112 @@
+{
+  "variants": {
+    "retrokits/rk-008.back": {
+      "panel": "#1b1b1d",
+      "ink": "#c9c9c4",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "SYNC",
+      "at": [8.87, 14.6],
+      "cap": 1.4,
+      "length": 5.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "pill",
+        "pad": 0.45
+      }
+    },
+    {
+      "text": "RUN",
+      "at": [17.19, 14.6],
+      "cap": 1.4,
+      "length": 4.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "pill",
+        "pad": 0.45
+      }
+    },
+    {
+      "text": "MIDI",
+      "at": [42.53, 14.6],
+      "cap": 1.5,
+      "length": 4.6
+    },
+    {
+      "text": "OUT",
+      "at": [29.14, 17.1],
+      "cap": 1.5,
+      "length": 4.0
+    },
+    {
+      "text": "IN",
+      "at": [55.57, 17.1],
+      "cap": 1.5,
+      "length": 2.2
+    },
+    {
+      "line": [
+        [23.35, 17.4],
+        [23.35, 14.6],
+        [39.46, 14.6]
+      ]
+    },
+    {
+      "line": [
+        [45.79, 14.6],
+        [61.54, 14.6],
+        [61.54, 17.4]
+      ]
+    },
+    {
+      "line": [
+        [17.19, 16.2],
+        [17.19, 20.6],
+        [19.91, 20.6]
+      ]
+    },
+    {
+      "line": [
+        [8.87, 16.2],
+        [8.87, 17.2]
+      ]
+    },
+    {
+      "box": [70.84, 17.6, 2.4, 6.0],
+      "free": true,
+      "radius": 1.2,
+      "fill": "#000000",
+      "color": "#000000"
+    },
+    {
+      "box": [71.14, 14.2, 1.8, 1.6],
+      "free": true,
+      "radius": 0.2,
+      "fill": "$ink",
+      "color": "$ink"
+    },
+    {
+      "ring": [72.04, 14],
+      "r": 0.65
+    }
+  ]
+}
