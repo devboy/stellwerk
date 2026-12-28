@@ -19,6 +19,7 @@ import { createStackCounts } from '../stackCounts.ts';
 import { createHandShadow } from '../hand/shadow.ts';
 import { createDeskOverlay } from '../desk/overlay.ts';
 import { createDeskThings } from './deskThings.ts';
+import { createNoRack, type AtHand } from './rackAtHand.ts';
 import { createHardwareLibraries } from './hardware.ts';
 import { createPipeline, type PipelineEvents } from './pipeline.ts';
 import { createSpeakerJacks } from './speakerJacks.ts';
@@ -59,7 +60,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
       libraries,
       caseKit,
       props: () => ({
-        project: props().project,
+        project: props().rack?.project ?? null,
         faceplateOpacity: props().presentation?.faceplateOpacity ?? 1,
         desk: props().desk ?? null,
       }),
@@ -68,9 +69,12 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
     speakers = createSpeakerJacks(libraries),
     overlay = createDeskOverlay(libraries);
   // What works on one rack works on whichever is at hand.
-  const model = following(() => things.hand()),
-    modules = following(() => things.hand().modules),
-    batches = following(() => things.hand().batches);
+  const none = createNoRack(libraries),
+    atHand = (): AtHand => things.hand() ?? none,
+    model = following(atHand),
+    modules = following(() => atHand().modules),
+    batches = following(() => atHand().batches);
+  instruments.add(none.object);
   const cables = createCableLayer(),
     counts = createStackCounts(),
     held = createHeldCable(cables.factory.createBody),
@@ -138,6 +142,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
       overlay.dispose();
       speakers.dispose();
       things.dispose();
+      none.dispose();
       libraries.dispose();
       held.dispose();
       counts.dispose();

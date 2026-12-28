@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Project } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
 import { plugTail } from '../rack3d/cableBody.ts';
 import type { CableLayer, CablePuppet } from '../rack3d/cableLayer.ts';
 import type { CableAnchor } from '../rack3d/cableRoute.ts';
@@ -27,7 +27,7 @@ export type FollowingCable = {
 
 export type FollowingCables = {
   /** Fixes all cables to their modules. Every module has to be known to the rack, and every cable has to hang. */
-  read(project: Project): void;
+  read(project: Patched): void;
   all(): Iterable<FollowingCable>;
   get(id: string): FollowingCable | undefined;
   /**

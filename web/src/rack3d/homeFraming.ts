@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { framePoints, type CameraPose, type FreeArea } from './cameraRig.ts';
+import { leastAcross } from '../views/subject.ts';
+import { boxCorners, framePoints, type CameraPose, type FreeArea } from './cameraRig.ts';
 
 /** The least of its size alone that the rack keeps on screen for the sake of what stands beside it. */
 const LEAST_SHARE = 0.55;
@@ -38,4 +39,22 @@ export function homeFraming(
     home = wider;
   }
   return home;
+}
+
+/**
+ * Where a desk without a rack is at home: all that stands on it in the picture, however far apart, and never closer than
+ * the least width. With nothing on it, the table.
+ */
+export function deskFraming(
+  standing: readonly (readonly THREE.Vector3[])[],
+  table: readonly THREE.Vector3[],
+  view: { yaw: number; pitch: number; margin: number },
+  aspect: number,
+  free?: FreeArea,
+): CameraPose {
+  const all = standing.flat();
+  if (!all.length) return framePoints(table, view, aspect, free);
+  const box = new THREE.Box3().setFromPoints(all);
+  [box.min.x, box.max.x] = leastAcross(box.min.x, box.max.x);
+  return framePoints([...all, ...boxCorners(box)], view, aspect, free);
 }

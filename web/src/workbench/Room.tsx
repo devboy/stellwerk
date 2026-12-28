@@ -3,7 +3,7 @@ import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
 import { focusOf, FocusSheet } from '../views/focus/FocusSheet';
-import type { SceneSlots } from '../views/scene';
+import { unheard, type SceneSlots } from '../views/scene';
 import { useDefinitionEditor } from '../catalog/useDefinitionEditor';
 import type { useProject } from '../client/useProject';
 import { gather } from './actions';
@@ -90,7 +90,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const focused = focusOf(workbench),
     menuCableId = scene?.menuCableId ?? null,
     /** The rack that is written and spoken about, as it is drawn. */
-    shown = scene?.project;
+    shown = scene?.rack?.project ?? workbench.rack?.project;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
     cableMenu: scene && menuCableId && workbench.rack && (
@@ -169,11 +169,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               onUnavailable={unavailable}
             >
               {/* Both views are there while one folds into the other; only the one asked for says where the case is. */}
-              <Rack2D
-                {...parts}
-                asked={workbench.view === '2D'}
-                reportCase={workbench.view === '2D' ? parts.reportCase : null}
-              />
+              <Rack2D {...parts} asked={workbench.view === '2D'} rack={unheard(parts.rack, workbench.view === '2D')} />
             </Rack3DLayer>
           </ErrorBoundary>
         )}

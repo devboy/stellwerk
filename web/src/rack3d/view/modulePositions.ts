@@ -6,7 +6,7 @@ import type { Picker } from '../picker.ts';
 import type { Patching } from './patching.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
-import type { RackModel } from './rackModel.ts';
+import type { AtHand } from './rackAtHand.ts';
 import type { SpecialViews } from './specialViews.ts';
 
 export type PositionParts = {
@@ -15,7 +15,7 @@ export type PositionParts = {
   speakers: SpeakerJacks;
   carried: CarriedModules;
   handShadow: HandShadow;
-  model: RackModel;
+  model: AtHand;
   patching: Patching;
   picker: Picker;
   views: SpecialViews;
@@ -65,7 +65,7 @@ export function createModulePositions({
       [...model.panels.values()].filter(({ instanceId }) => !closeUp || closeUp.modules.has(instanceId)),
     );
     patching.hang(atHome);
-    const { modulesInHand, drop } = props();
+    const { modulesInHand, drop } = props().rack ?? {};
     // Modules in hand stay where they are offered until the pointer really moves.
     if (!modulesInHand || drop?.aim.on === 'nowhere') refreshPointer();
     changed();

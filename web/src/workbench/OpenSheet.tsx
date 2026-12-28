@@ -1,6 +1,7 @@
+import type { Project } from '../generated/contracts';
 import { gather } from './actions';
 import { AboutSheet } from './AboutSheet';
-import type { Action, Feature } from './api';
+import type { Action, Feature, Workbench } from './api';
 import { CommandSearch } from './CommandSearch';
 import { coreActions, type WorkbenchInside } from './coreActions';
 import { DisplaySheet } from './DisplaySheet';
@@ -9,7 +10,6 @@ import { ModuleSearch } from './ModuleSearch';
 import { PatchSheet } from './PatchSheet';
 import { PlaceSearch } from './PlaceSearch';
 import type { useWorkbench } from './useWorkbench';
-import type { SceneProps } from '../views/scene';
 import { DeskChoice } from '../desk/DeskChoice';
 import { DESK_CHOICE } from '../desk/useDesk';
 
@@ -17,7 +17,7 @@ type Props = {
   workbench: WorkbenchInside;
   view: ReturnType<typeof useWorkbench>;
   /** The rack in view as it is drawn, or none. */
-  shown: SceneProps['project'] | undefined;
+  shown: Project | undefined;
   features: readonly Feature[];
   files: Action[];
 };

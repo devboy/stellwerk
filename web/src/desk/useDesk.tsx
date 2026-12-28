@@ -16,7 +16,6 @@ import { plusPlace } from '../model/desk/plusPlace.ts';
 import { ownDeskId } from '../model/desk/ownDesk.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
-import type { WiredDesk } from '../model/desk/wiring.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId } from '../model/desk/decor.ts';
 import { type DeskScene, type DeskTarget } from '../views/desk.ts';
@@ -340,12 +339,13 @@ export function useDesk(options: Options) {
       : holder?.placed
         ? holder.thing.place
         : undefined;
-  // In 3D the studio stands around a rack by itself too, and is there to be taken.
+  // A desk without a rack is all there is to draw. In 3D the studio stands around a rack by itself too.
+  const drawn = rack === null || ((shown || options.in3D) && !!project && atHand !== null);
   const scene: DeskScene | null =
-    (shown || options.in3D) && project && rack !== null && atHand !== null && views
+    drawn && views
       ? {
           // The room stands around a rack that is on no desk yet, in 3D.
-          id: desk?.id ?? ownDeskId(rack, []),
+          id: desk?.id ?? ownDeskId(rack ?? '', []),
           things: views,
           atHand,
           cables: lines,
@@ -391,12 +391,6 @@ export function useDesk(options: Options) {
           onPutBackThing: thingHand.putBack,
         }
       : null;
-
-  /** What the wiring of a desk without a rack is read from, as there is no picture of it to read. */
-  const apart: WiredDesk | null = useMemo(
-    () => (rack === null && views ? { atHand: null, things: views, cables: lines, tags } : null),
-    [rack, views, lines, tags],
-  );
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
@@ -488,7 +482,6 @@ export function useDesk(options: Options) {
   return {
     around,
     scene,
-    apart,
     /** The chosen cable, while its menu is up. */
     menuCableId: (hasMenu && chosenCable?.id) || null,
     /** The desk is still being looked for, or something on it is still being read. */

@@ -1,5 +1,5 @@
 import type { DeskScene } from '../../views/desk.ts';
-import type { CameraRequest, SceneProps } from '../../views/scene.ts';
+import type { CameraRequest, SceneProps, SceneRack } from '../../views/scene.ts';
 import type { RackScene } from '../rackScene.ts';
 import type { Sharpness } from '../sharpness.ts';
 import type { Framing } from '../views.ts';
@@ -8,8 +8,6 @@ import type { Framing } from '../views.ts';
 export type Scene3DProps = SceneProps & {
   /** The studio around the rack. */
   studioEnvironment: boolean;
-  /** The side of the case is being dragged. */
-  resizingCase: boolean;
   /** The 3D scene came or went. */
   onScene3D(scene: RackScene | null): void;
   /** Whether the cable holder can be reached in the picture itself. */
@@ -29,26 +27,15 @@ type Ask = 'rack' | 'search' | 'hand' | 'look';
 /** Every prop but the handlers, so that a new one can't be forgotten. Null where it has its own rule below or is only read when needed. */
 const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   opened: 'rack',
-  project: 'rack',
+  rack: null,
   presentation: 'rack',
   studioEnvironment: 'rack',
-  resizingCase: 'rack',
-  found: 'search',
-  selectedInstanceId: 'hand',
-  selectedIds: 'hand',
-  focusedId: 'hand',
-  cableInHand: 'hand',
-  modulesInHand: 'hand',
-  drop: 'hand',
-  part: 'look',
   selectedCableId: 'look',
   selectedCableIds: 'look',
   menuCableId: 'look',
   highlightedCables: 'look',
   lit: 'look',
-  marks: 'look',
-  fitting: 'look',
-  reportCase: 'look',
+  cableInHand: 'hand',
   desk: null,
   deskComing: null,
   plusAt: 'look',
@@ -66,7 +53,23 @@ const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   deskMenu: null,
   turnOf: null,
 };
-const PROPS = Object.keys(ASKS) as (keyof typeof ASKS)[];
+/** The same for what there is of a rack, which is made anew with every render. */
+const RACK_ASKS: Record<keyof SceneRack, Ask> = {
+  project: 'rack',
+  resizingCase: 'rack',
+  found: 'search',
+  selectedInstanceId: 'hand',
+  selectedIds: 'hand',
+  focusedId: 'hand',
+  modulesInHand: 'hand',
+  drop: 'hand',
+  part: 'look',
+  marks: 'look',
+  fitting: 'look',
+  reportCase: 'look',
+};
+const PROPS = Object.keys(ASKS) as (keyof typeof ASKS)[],
+  RACK_PROPS = Object.keys(RACK_ASKS) as (keyof SceneRack)[];
 
 export type Updates = Record<Ask, () => void> & {
   setActive(active: boolean): void;
@@ -98,6 +101,9 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
     last = next;
     const differs = (key: keyof RackSceneProps) => !before || before[key] !== next[key];
     for (const key of PROPS) if (ASKS[key] && differs(key)) asked.add(ASKS[key]);
+    // A rack that comes or goes changes all that stands; one that stays is compared part by part.
+    if (!before?.rack !== !next.rack) asked.add('rack');
+    else for (const key of RACK_PROPS) if (before?.rack?.[key] !== next.rack?.[key]) asked.add(RACK_ASKS[key]);
     if (differs('desk') && (next.desk || before?.desk)) asked.add(askedByDesk(before?.desk, next.desk));
     for (const ask of ['rack', 'search', 'hand', 'look'] as const) if (asked.has(ask)) todo[ask]();
     if (differs('desk')) todo.deskView(before?.desk, next.desk);
@@ -107,12 +113,14 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
     // The camera stays with what a search found, with the module in focus, or with the device looked at.
     const device = next.desk?.closeUp ?? null,
       elsewhere = device !== (before?.desk?.closeUp ?? null);
-    if (!before || (before.found === null) !== (next.found === null) || differs('focusedId') || elsewhere)
+    const found = !!next.rack?.found,
+      focused = next.rack?.focusedId ?? null;
+    if (!before || !!before.rack?.found !== found || (before.rack?.focusedId ?? null) !== focused || elsewhere)
       todo.visit(
-        next.found
+        found
           ? { kind: 'found' }
-          : next.focusedId
-            ? { kind: 'module', id: next.focusedId }
+          : focused
+            ? { kind: 'module', id: focused }
             : device
               ? { kind: 'thing', id: device }
               : null,

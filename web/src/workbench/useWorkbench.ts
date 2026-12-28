@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
-import type { SceneProps } from '../views/scene';
+import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
 import { useRackName } from '../client/rackNames';
 import { NOTHING_PATCHED } from '../model/patched';
@@ -111,6 +111,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   });
   // What is only looked at takes the place of one's own desk.
   const visit = shown?.visit;
+  /** A rack that is only looked at, over a desk without one, is shown by itself: the cables there are not its own. */
+  const byItself = store.inView.rack === null && !!shown?.project;
   const desk = visit
     ? {
         ...ownDesk,
@@ -128,7 +130,9 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         // The rest is about things of one's own that are not in the picture.
         actions: ownDesk.actions.filter(({ id }) => id === 'desk.frame' || id === 'desk.put.open'),
       }
-    : ownDesk;
+    : byItself
+      ? { ...ownDesk, scene: null, coming: false }
+      : ownDesk;
   const table = desk.scene;
   const rack = useRackInView({
     id: rackId,
@@ -140,22 +144,20 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     future: store.future,
     modulesLocked: !!refuseLocked,
   });
-  /** What the desk has cabled, which without a rack is all there is. */
-  const wired = table ?? desk.apart;
   const wiring = useMemo((): Wiring => {
     const own = saved ?? NOTHING_PATCHED;
     return {
-      project: wired ? deskPatch(own, wired) : own,
-      rackOf: id => (wired ? otherRackOf(wired, id) : undefined),
+      project: table ? deskPatch(own, table) : own,
+      rackOf: id => (table ? otherRackOf(table, id) : undefined),
     };
-  }, [saved, wired?.things, wired?.cables, wired?.tags, wired?.atHand]);
+  }, [saved, table?.things, table?.cables, table?.tags, table?.atHand]);
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
   const tagged = useMemo(() => {
-    if (!wired) return project;
-    return taggedTogether(project ?? NOTHING_PATCHED, wired);
-  }, [project, wired?.cables, wired?.tags]);
+    if (!table) return project;
+    return taggedTogether(project ?? NOTHING_PATCHED, table);
+  }, [project, table?.cables, table?.tags]);
   const tagging = useTagging(tagged, carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
@@ -225,7 +227,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     undo: () => fromHand(editing.undo),
     redo: () => fromHand(editing.redo),
     deletedRacks: store.deletedRacks,
-    deskId: (ownDesk.scene || ownDesk.apart) && !shown ? (store.desk?.desk.id ?? null) : null,
+    deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
     patchName: shown?.name ?? pluggedIn ?? rackName,
     desk: store.desk?.revision ? store.desk.desk : null,
@@ -336,7 +338,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
 
   /** Null while there is nothing to draw. */
   const scene =
-    project && rackId !== null
+    project || desk.scene
       ? sceneState({
           rack: rackId,
           project,
@@ -382,7 +384,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
 }
 
-const NOTHING_FOUND: SceneProps['found'] = {
+const NOTHING_FOUND: FoundModules = {
   instances: [],
   chosen: -1,
   drawn: () => undefined,

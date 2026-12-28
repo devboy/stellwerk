@@ -1,7 +1,7 @@
 import * as THREE from 'three';
+import type { Patched } from '../../model/patched.ts';
 import { SPEAKERS } from '../../generated/contracts.ts';
 import { LIGHT, LIT } from '../../design/scene.ts';
-import type { Project } from '../../generated/contracts.ts';
 import type { LitPlace, LitScene } from '../../rack3d/attention.ts';
 import { plugTail } from '../../rack3d/cableBody.ts';
 import { KEY_WHOLE_RAD, type KeyPlace } from '../../rack3d/lighting.ts';
@@ -30,7 +30,7 @@ export type SignalWorld = {
   /** What it adds to the scene. */
   object: THREE.Object3D;
   /** Reads the patch. Every module has to be where it belongs and every cable has to hang. */
-  read(project: Project, caseBounds: THREE.Box3): void;
+  read(project: Patched, caseBounds: THREE.Box3): void;
   /** Cables hang differently now, while modules stay as they are. */
   readCables(): void;
   /** Whether there is anything patched to show. */
@@ -115,7 +115,7 @@ export function createSignalWorld({
   object.visible = false;
   // Stays, because a shader is forgotten together with the last material that uses it.
   const sample = createStreamCoat({ color: '#ffffff', kind: 'audio', reversed: false, certain: true });
-  let project: Project | null = null,
+  let project: Patched | null = null,
     graph: SignalGraph = { streams: [], moduleIds: [] },
     arrangement: Arrangement | null = null,
     layout: Layout = { modules: new Map() };

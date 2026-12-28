@@ -4,7 +4,7 @@ import { scaled } from '../design/scale';
 import { overlayContent } from '../overlays/labels';
 import { RackOverlays } from '../overlays/RackOverlays';
 import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick } from '../views/rackGesture';
-import { type SceneProps } from '../views/scene';
+import { patchOf, type SceneProps, type SceneRack } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case, Endpoint } from '../generated/contracts';
@@ -47,20 +47,16 @@ export type Rack2DProps = SceneProps & {
 
 /** `asked` is false while the other view is asked for and this one only takes part in the change. */
 export function Rack2D(props: Rack2DProps & { asked: boolean }) {
-  const {
-    project,
-    selectedInstanceId,
-    selectedIds,
-    cableInHand,
-    modulesInHand,
-    menuCableId,
-    focusedId,
-    part,
-    animations,
-    presentation,
-    reportCase,
-    desk,
-  } = props;
+  const { rack: inView, cableInHand, menuCableId, animations, presentation, desk } = props,
+    project = patchOf(props),
+    {
+      selectedInstanceId = null,
+      selectedIds = NONE,
+      modulesInHand,
+      focusedId = null,
+      part = null,
+      reportCase = null,
+    } = inView ?? {};
   const root = useRef<HTMLElement>(null),
     canvas = useRef<HTMLDivElement>(null),
     scene = useRef<SVGSVGElement>(null),
@@ -70,22 +66,25 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
   const hand = handOf(props),
     added = modulesInHand?.added;
   // What is only in the hand takes no room on the desk.
-  const rack = useMemo(
-    () =>
-      layoutRack(
-        added?.length
-          ? { ...project, instances: project.instances.filter(instance => !added.some(({ id }) => id === instance.id)) }
-          : project,
-      ),
-    [project, added],
-  );
+  const rack = useMemo(() => {
+    const drawn = inView?.project;
+    return drawn
+      ? layoutRack(
+          added?.length
+            ? { ...drawn, instances: drawn.instances.filter(instance => !added.some(({ id }) => id === instance.id)) }
+            : drawn,
+        )
+      : null;
+  }, [inView?.project, added]);
   const speakers = !!desk && speakersShown(desk);
   const board = useMemo(
       () => (desk ? layBoard(desk.things, desk.atHand, speakers, rack) : null),
       [desk?.things, desk?.atHand, speakers, rack],
     ),
-    layout = board?.layout ?? rack;
-  const onStage = (picture: Size) => (focusedId ? flatStage(project, layout.modules, focusedId, picture) : null);
+    // Without a rack there is always a desk, which the picture is of.
+    layout = board?.layout ?? rack!;
+  const onStage = (picture: Size) =>
+    inView && focusedId ? flatStage(inView.project, layout.modules, focusedId, picture) : null;
   // A desk keeps its view while another of its racks is taken at hand.
   const camera = useRackCamera(
       canvas,
@@ -100,7 +99,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       props.asked,
     ),
     { store, settledScale } = camera;
-  useStayingPut(store, layout.content, board?.desk, desk?.atHand);
+  useStayingPut(store, layout.content, board?.desk, desk ? desk.atHand : undefined);
   const { carrying, focusStage, places, modules, carryTo, liftInto } = useCarrying({ latest, layout, store, onStage });
   const { jacks, dropping, pick, onRack } = usePicking({
     root,
@@ -130,7 +129,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
           thing = [...(layout.things ?? [])].find(([id, bounds]) => id !== desk?.atHand && contains(bounds, point));
         // A device is looked at closely; on a rack that is not a device's, nothing happens.
         if (thing) desk?.onLookAt(thing[0]);
-        else if (contains(layout.caseBounds, point)) props.onOpenCase();
+        else if (inView && contains(layout.caseBounds, point)) props.onOpenCase();
       },
     },
     pick,
@@ -154,7 +153,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       above.current?.aim(event);
       return;
     }
-    if (latest.current.modulesInHand) {
+    if (latest.current.rack?.modulesInHand) {
       carryTo(pointer.current);
       return;
     }
@@ -168,7 +167,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       },
     });
   };
-  useSceneTransform(scene, canvas, store, layout, props.project.case, props.reportCase);
+  useSceneTransform(scene, canvas, store, layout, inView?.project.case, reportCase);
 
   const joined = useMemo(
     () => board && joinedDesk(desk!.atHand, project, modules, board.others),
@@ -191,7 +190,8 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
     if (!desk) return ring;
     return ({ instanceId, portId }: Endpoint) => {
       const { thing, own } = unscoped(instanceId),
-        of = thing ?? desk.atHand,
+        // An id that names no thing is the rack at hand's own, or without one a device's or the speakers'.
+        of = thing ?? desk.atHand ?? instanceId,
         rackThing = desk.things.find(({ id }) => id === of)?.kind === 'rack';
       return ring(endpointOf({ thing: of, instance: rackThing ? own : undefined, port: portId }, desk.atHand));
     };
@@ -237,7 +237,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
         data-cursor={moving ? 'moving' : cursorOver(target, hand)}
         role="application"
         tabIndex={0}
-        aria-label={desk ? 'Desk' : `${project.case.name} rack`}
+        aria-label={desk ? 'Desk' : `${inView!.project.case.name} rack`}
         {...events}
         onPointerMove={event => {
           if (move(event)) report(event);
@@ -265,25 +265,27 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
             />
           )}
           {/* A click on the case of the rack at hand chooses it on the desk. */}
-          {desk && <rect {...layout.caseBounds} fill="transparent" data-thing-body={desk.atHand} />}
-          <RackScene
-            project={project}
-            layout={layout}
-            modules={modules}
-            carrying={carrying}
-            scale={settledScale}
-            selectedIds={selectedIds}
-            hand={cableInHand}
-            selectedCableIds={menuCableId ? props.selectedCableIds : NONE}
-            part={part}
-            fitting={props.fitting}
-            marks={props.marks}
-            faceplateOpacity={presentation.faceplateOpacity}
-            cables={cables}
-            stage={stage}
-            onStage={focusStage?.places ?? null}
-            activate={activate}
-          />
+          {desk?.atHand && <rect {...layout.caseBounds} fill="transparent" data-thing-body={desk.atHand} />}
+          {inView && (
+            <RackScene
+              project={inView.project}
+              layout={layout}
+              modules={modules}
+              carrying={carrying}
+              scale={settledScale}
+              selectedIds={selectedIds}
+              hand={cableInHand}
+              selectedCableIds={menuCableId ? props.selectedCableIds : NONE}
+              part={part}
+              fitting={inView.fitting}
+              marks={inView.marks}
+              faceplateOpacity={presentation.faceplateOpacity}
+              cables={cables}
+              stage={stage}
+              onStage={focusStage?.places ?? null}
+              activate={activate}
+            />
+          )}
           {/* What lies over the things steps back with the rack while one module is looked at. */}
           <g opacity={looksLike(stage.dusk.rack)}>
             {joined && (
@@ -317,10 +319,10 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
           />
         </svg>
       </div>
-      {!focusedId && !reportCase && (
+      {inView && !focusedId && !reportCase && (
         <AnnotationLayer
           store={store}
-          project={project}
+          project={inView.project}
           layout={layout}
           places={modules}
           hoveredId={moduleOf(target)}
@@ -366,8 +368,8 @@ function useSceneTransform(
   canvas: RefObject<HTMLElement | null>,
   store: CameraStore,
   layout: RackLayout,
-  of: Case,
-  reportCase: SceneProps['reportCase'],
+  of: Case | undefined,
+  reportCase: SceneRack['reportCase'],
 ) {
   useLayoutEffect(() => {
     const move = ({ x, y, scale }: Camera) => {
@@ -377,7 +379,7 @@ function useSceneTransform(
     return store.onFrame(move);
   }, [store]);
   useLayoutEffect(() => {
-    if (!reportCase) return;
+    if (!reportCase || !of) return;
     const report = (now: Camera) => reportCase(rowsOnScreen(of, layout, now, canvas.current!.getBoundingClientRect()));
     report(store.camera);
     return store.onFrame(report);

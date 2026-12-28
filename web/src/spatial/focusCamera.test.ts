@@ -19,6 +19,7 @@ import { createCameraDirector, type CameraDirector } from '../rack3d/view/camera
 import { createFrame, type Due, type FrameParts } from '../rack3d/view/frame.ts';
 import type { SpecialViews } from '../rack3d/view/specialViews.ts';
 import { createUpdates, type RackSceneProps } from '../rack3d/view/updates.ts';
+import type { SceneRack } from '../views/scene.ts';
 import { createSpecialViews } from './specialViews.ts';
 import { TAKEOVERS, type Takeover } from './takeoverViews.ts';
 
@@ -74,7 +75,7 @@ type Scene = {
   views: SpecialViews;
   director: CameraDirector;
   pose(): CameraPose;
-  update(next: Partial<RackSceneProps>): void;
+  update(next: Partial<RackSceneProps> & Partial<SceneRack>): void;
   run(seconds: number): void;
   /** Modules stand elsewhere in the project from now on. */
   move(id: string, x: number, opened?: string): void;
@@ -158,17 +159,13 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
 
   let project = PROJECT,
     props = {
-      project,
+      rack: { project, focusedId: null, found: null, modulesInHand: null, resizingCase: false },
       animations,
       active: true,
       studioEnvironment: false,
       presentation: { faceplateOpacity: 1, cables: 'all' },
-      found: null,
-      focusedId: null,
-      modulesInHand: null,
       cableInHand: null,
       cameraRequest: undefined,
-      resizingCase: false,
     } as unknown as RackSceneProps;
   const kit: ModuleKit = {
     geometry: createModuleGeometryLibrary(),
@@ -201,19 +198,20 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   });
   const stand = createCableStand(PALETTE);
   stand.arrange(CABINET, bounds.min.y);
+  const built = {
+    object: rack,
+    panels,
+    cabinet: CABINET,
+    layout: { topY: bounds.min.y },
+    caseKey: 'case',
+    rowSurface: () => null,
+  };
   director = createCameraDirector({
     host: host as never,
     rig,
-    model: {
-      object: rack,
-      panels,
-      cabinet: CABINET,
-      layout: { topY: bounds.min.y },
-      caseKey: 'case',
-      rowSurface: () => null,
-    } as never,
+    model: built as never,
     // A rack alone on its desk.
-    things: { standing: () => [{ kind: 'rack' }], of: () => null } as never,
+    things: { standing: () => [{ kind: 'rack' }], of: () => null, hand: () => built } as never,
     surroundings: {
       layout: { desk: { topY: bounds.min.y } },
       holderBounds: () => stand.bounds().applyMatrix4(rack.matrixWorld),
@@ -282,8 +280,9 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
     views,
     director,
     pose: rig.pose,
-    update(next) {
-      props = { ...props, ...next };
+    update({ focusedId, project: changed, ...next }) {
+      const inRack = { ...(focusedId !== undefined && { focusedId }), ...(changed && { project: changed }) };
+      props = { ...props, ...next, rack: { ...props.rack!, ...inRack } };
       follow(props);
     },
     run(seconds) {

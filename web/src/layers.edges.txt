@@ -142,7 +142,6 @@ spatial > workbench
 view3d > .
 view3d > client
 view3d > frames
-view3d > generated
 view3d > loading
 view3d > overlays
 view3d > rack3d

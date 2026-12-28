@@ -22,7 +22,6 @@ const STEPS: readonly [key: string, step: Step, title: string][] = [
 /** Shows how the signal flows through the patch. It only looks: what is patched here is patched as anywhere else. */
 export function useSignalWorld(workbench: Workbench): Feature {
   const {
-    rack,
     wiring,
     sheet,
     openSheet,
@@ -37,7 +36,7 @@ export function useSignalWorld(workbench: Workbench): Feature {
     tagFilter,
   } = workbench;
   const { project } = wiring,
-    open = !!rack && sheet === SIGNAL_SHEET,
+    open = sheet === SIGNAL_SHEET,
     signal = useSignalPort(scene3D, open);
   const [followed, setFollowed] = useState<string | null>(null);
   const graph = useMemo(() => (open ? readSignals(project) : null), [open, project]),
@@ -77,8 +76,6 @@ export function useSignalWorld(workbench: Workbench): Feature {
   useEffect(() => {
     if (open && (hand.kind === 'modules' || view === '2D')) openSheet(null);
   }, [open, hand.kind, view]);
-
-  if (!rack) return { actions: [] };
 
   const enter = () => {
     // The signal world shows the whole patch, so it takes over from a module in focus.

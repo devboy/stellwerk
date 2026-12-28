@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
+import type { Connection, Endpoint } from '../generated/contracts.ts';
 import { continues, heldCable, pluggedSide, type CableInHand } from '../model/cableInHand.ts';
 import { createRope, type Point3, type Rope } from '../hardware/rope.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
@@ -14,7 +15,7 @@ import { CONTACT_LENGTH } from './plugShapes.ts';
 export type HandPose = CableAnchor & { lift: number };
 
 export type HeldCableInput = {
-  project: Project;
+  project: Patched;
   hand: CableInHand | null;
   seats: CableSeats;
   obstacles: readonly Obstacle[];
@@ -193,7 +194,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     };
   };
   /** The cable in the project that this one has become, or null while it is still in the hand. */
-  const finished = ({ hand, known, pushed }: Held, project: Project, letGo: boolean): Connection | null => {
+  const finished = ({ hand, known, pushed }: Held, project: Patched, letGo: boolean): Connection | null => {
     const { connections } = project.patch;
     if (hand.kind === 'loose') return null;
     if (hand.kind === 'new')
