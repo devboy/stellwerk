@@ -501,6 +501,9 @@
 		"6ec02a3dc0f65d7e",
 		"77a0cec12ff2c873"
 	],
+	"alm-busy-circuits/tyso-daiko": [
+		"8d5afb926d2048eb"
+	],
 	"alright-devices/chronoblob": [
 		"f27e3d0cc8d674ed"
 	],
@@ -523,6 +526,9 @@
 	],
 	"arcus-audio/quad-attenumixer-1u": [
 		"39baf6a9d1feeeb4"
+	],
+	"audio-gear-obsession/summing-facility": [
+		"df34ebb9e996287d"
 	],
 	"avalon-harmonics/cvmod4": [
 		"931897d8d6afeaeb"
@@ -2566,6 +2572,9 @@
 		"16e9c4428b28f99e",
 		"77bd416b5c28436b"
 	],
+	"macbeth-studio-systems/x-series-dual-sv-filter": [
+		"e638c064dce969ad"
+	],
 	"macbeth-studio-systems/x-series-mk2-backend-filter": [
 		"d2744ab5b149e928"
 	],
@@ -2808,6 +2817,9 @@
 	],
 	"modbap-modular/osiris": [
 		"c508df2a7835ac26"
+	],
+	"modcan/dual-delay": [
+		"3fe145929f14ffcf"
 	],
 	"modulaire-maritime/aalat-x": [
 		"47c6741134f0206c"
@@ -4059,6 +4071,9 @@
 	"tlm-audio/oc-t4-0-1u": [
 		"c95894ae7edfa665",
 		"eaeb70c661866a10"
+	],
+	"touellskouarn/strakal-orsel": [
+		"4c14731ce2cc38a4"
 	],
 	"transient-modules/u1p": [
 		"6f83300d7e70239c"

@@ -1,0 +1,166 @@
+{
+  "id": "touellskouarn/strakal-orsel",
+  "manufacturer": "TouellSkouarn",
+  "model": "Strakal Orsel",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "Tube distortion with two valves, pentode or triode, and a feedback path that runs into oscillation; also a crude VCA, noise source and effect oscillator. Its heaters need +5 V.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 350
+  },
+  "powerSource": {
+    "url": "https://www.touellskouarn.fr/images/downloads/user_manuals/eurorack_modules/documentation_Strakal_Orsel.pdf",
+    "label": "Maker's manual: +12v 5 mA, -12v 5 mA, +5v 350 mA"
+  },
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 3.01
+    },
+    {
+      "x": 53.35,
+      "y": 3.01
+    },
+    {
+      "x": 7.5,
+      "y": 125.49
+    },
+    {
+      "x": 53.48,
+      "y": 125.49
+    }
+  ],
+  "ports": [
+    {
+      "id": "out",
+      "label": "Output",
+      "xMm": 9.33,
+      "yMm": 21.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in",
+      "label": "Input",
+      "xMm": 50.61,
+      "yMm": 21.18,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "cv",
+      "label": "Enkas Modulañ",
+      "xMm": 29.97,
+      "yMm": 109.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    }
+  ],
+  "controls": [
+    {
+      "id": "volumeFeedback",
+      "label": "Boukl Retroaktiñ amount",
+      "xMm": 30.62,
+      "yMm": 42.75,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 23,
+      "color": "#cf2231",
+      "bodyColor": "#cf2231",
+      "grip": "notched",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "plastic",
+      "faceShare": 0.72
+    },
+    {
+      "id": "triodenn",
+      "label": "Triodenn",
+      "xMm": 9.59,
+      "yMm": 43.4,
+      "kind": "switch",
+      "options": [
+        "Triode",
+        "Pentode"
+      ],
+      "default": "Pentode",
+      "physicalType": "toggle",
+      "diameterMm": 8,
+      "color": "#d5d7da"
+    },
+    {
+      "id": "feedback",
+      "label": "Boukl Retroaktiñ",
+      "xMm": 50.61,
+      "yMm": 43.14,
+      "kind": "switch",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "physicalType": "toggle",
+      "diameterMm": 8,
+      "color": "#d5d7da"
+    },
+    {
+      "id": "gounid",
+      "label": "Gounid",
+      "xMm": 12.46,
+      "yMm": 109.28,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797f",
+      "bodyColor": "#77797f",
+      "grip": "notched",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "plastic",
+      "faceShare": 0.78
+    },
+    {
+      "id": "ampled",
+      "label": "Ampled",
+      "xMm": 47.47,
+      "yMm": 109.54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#77797f",
+      "bodyColor": "#77797f",
+      "grip": "notched",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "capFinish": "plastic",
+      "faceShare": 0.78
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.touellskouarn.fr/en/eurorack/strakal-orsel",
+      "label": "Maker's page: 12 HP, functions, and the front pictures from which places are measured"
+    },
+    {
+      "url": "https://www.touellskouarn.fr/images/downloads/user_manuals/eurorack_modules/documentation_Strakal_Orsel.pdf",
+      "label": "Maker's manual: jacks, knobs, switches, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture; which way each switch is on is read from the manual and the lettering."
+}
