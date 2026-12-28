@@ -9,6 +9,7 @@ import {
   ROPE_POINTS,
   SHORTEST,
   STEP_S,
+  STRAIGHT_LEAD,
   STILL_DRAG,
   TAKE_IN,
 } from './ropeSettings.ts';
@@ -26,6 +27,8 @@ export type RopeOptions = {
   end: RopeEnd;
   /** The line it hangs along already, if it was a cable before. */
   from?: readonly Readonly<Point3>[];
+  /** The tightest it bends, so that it has no kinks however close its ends are. Unbounded without one. */
+  bendRadius?: number;
   /** False lets it follow without swinging. */
   swings?: boolean;
   /** Moves a point that got into something solid back to its surface. */
@@ -61,7 +64,9 @@ export function pointAlong(line: readonly Readonly<Point3>[], part: number): Poi
   return { x: a.x + (b.x - a.x) * rest, y: a.y + (b.y - a.y) * rest, z: a.z + (b.z - a.z) * rest };
 }
 /** A little longer than the way between its ends, like a cable one would choose for it. */
-const comfortableLength = (span: number) => Math.max(SHORTEST, span + 26 + Math.min(60, span * 0.14));
+const comfortableLength = (span: number, bendRadius: number) =>
+  // Enough to come round from one plug to the other without bending tighter than it may.
+  Math.max(SHORTEST, Math.PI * 2 * bendRadius + span * 0.5, span + 26 + Math.min(60, span * 0.14));
 
 const downFrom = ({ at }: RopeEnd): RopeEnd => ({
   at: { x: at.x, y: at.y - HANGING_LENGTH, z: at.z },
@@ -103,7 +108,7 @@ const approach = (from: Point3, to: Point3, part: number) => {
   from.z += (to.z - from.z) * part;
 };
 
-export function createRope({ start: heldStart, end, from, swings = true, pushOut }: RopeOptions): Rope {
+export function createRope({ start: heldStart, end, from, swings = true, bendRadius = 0, pushOut }: RopeOptions): Rope {
   const hangs = heldStart === null,
     start = heldStart ?? downFrom(end);
   const held = {
@@ -112,7 +117,7 @@ export function createRope({ start: heldStart, end, from, swings = true, pushOut
   };
   const target = copy(end.at),
     origin = copy(start.at);
-  const comfortable = comfortableLength(distance(start.at, end.at));
+  const comfortable = comfortableLength(distance(start.at, end.at), bendRadius);
   const { points, curved } = firstLine(start, end, comfortable, from);
   const body = createBody(points);
   let length = hangs ? HANGING_LENGTH : Math.max(comfortable, curved);
@@ -121,26 +126,27 @@ export function createRope({ start: heldStart, end, from, swings = true, pushOut
     calmFor = 0,
     resting = false;
 
-  const isHeld = (index: number) => !free && ((!hangs && index < 2) || index > LAST - 2);
+  /** How many segments at each held end go straight out of the plug. */
+  const leadOf = (segment: number) => Math.max(1, Math.round((bendRadius * STRAIGHT_LEAD) / segment));
 
   /** One fixed step. Returns the largest distance a point travelled. */
   const advance = (): number => {
     const span = distance(held.start.at, held.end.at),
-      wanted = comfortableLength(span);
+      wanted = comfortableLength(span, bendRadius);
     if (!free && !hangs)
       length = Math.max(length + (wanted - length) * (wanted > length ? PAY_OUT : TAKE_IN) * STEP_S, span * 1.03);
     const segment = length / LAST;
-    for (let index = 0; index < ROPE_POINTS; index += 1) body.moves[index] = isHeld(index) ? 0 : 1;
+    const lead = leadOf(segment);
+    for (let index = 0; index < ROPE_POINTS; index += 1)
+      body.moves[index] = !free && ((!hangs && index <= lead) || index >= LAST - lead) ? 0 : 1;
     glide(body, Math.exp(-(swings ? AIR_DRAG : STILL_DRAG) * STEP_S));
     if (!free) {
-      if (!hangs) {
-        pin(body, 0, held.start, 0);
-        pin(body, 1, held.start, segment);
+      for (let index = 0; index <= lead; index += 1) {
+        if (!hangs) pin(body, index, held.start, segment * index);
+        pin(body, LAST - index, held.end, segment * index);
       }
-      pin(body, LAST, held.end, 0);
-      pin(body, LAST - 1, held.end, segment);
     }
-    relax(body, segment, Math.min(1, segment / FULLY_STIFF_SEGMENT));
+    relax(body, segment, Math.min(1, segment / FULLY_STIFF_SEGMENT), bendRadius);
     return rest(body, pushOut);
   };
 

@@ -4,7 +4,7 @@ import type { DeskCableView, DeskScene } from '../views/desk';
 import type { Bounds } from './camera';
 import type { JoinedDesk } from './board';
 import { own, RackCables } from './cables';
-import { cableEnds, isLoose, type CableEnds } from './looseEnds';
+import { cableEnds, isLoose, wiredCables, type CableEnds } from './looseEnds';
 
 const SAG_MM = 24;
 
@@ -20,25 +20,14 @@ type Props = {
 
 /** The cables between things. */
 export function DeskWiring({ desk, joined, things, shown, lit }: Props) {
-  const { project, modules, endpoint } = joined;
+  const { project, modules } = joined;
   const held = desk.cableInHand?.cable;
   const { wired, loose } = useMemo(() => {
     const cables = desk.cables.filter(({ id }) => id !== held && (shown || id === desk.selectedCable));
     return {
       wired: {
         ...project,
-        patch: {
-          paths: [],
-          connections: cables
-            .filter(cable => !isLoose(cable))
-            .map(({ id, from, to, color, annotation }) => ({
-              id,
-              from: endpoint(from),
-              to: endpoint(to),
-              color,
-              annotation,
-            })),
-        },
+        patch: { paths: [], connections: wiredCables(cables, joined) },
       },
       loose: cables.filter(isLoose),
     };

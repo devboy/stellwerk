@@ -56,6 +56,24 @@ export function heldCable(
   return cable ? { plugged: cable[otherSide(hand.side)], color: hand.color ?? cable.color, cable } : null;
 }
 
+/**
+ * The saved cable that the one in hand has become, whether it is one of a rack or of the desk. `before` are the cables as
+ * they were when it was taken, `now` as they are, and `plugged` is the jack its other end is in, wherever that is. A
+ * pulled cable that is still there under its own id may not have moved at all.
+ */
+export function savedCable(
+  before: readonly Connection[],
+  now: readonly Connection[],
+  hand: CableInHand,
+  plugged: Endpoint | null,
+): Connection | null {
+  const same = hand.kind === 'replug' ? now.find(({ id }) => id === hand.cableId) : undefined;
+  if (same) return same;
+  if (!plugged) return null;
+  const known = new Set(before.map(({ id }) => id));
+  return now.find(({ id, from, to }) => !known.has(id) && [from, to].some(end => equalEndpoints(end, plugged))) ?? null;
+}
+
 /** Whether plugging the held end in here changes nothing: it is its own other end, or the jack it was pulled out of. */
 export function putsBack(project: Project, hand: CableInHand, endpoint: Endpoint): boolean {
   const held = heldCable(project, hand);
