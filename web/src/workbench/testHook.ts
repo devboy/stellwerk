@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { CableSide } from '../model/cableInHand';
 import type { FilmCamera } from '../rack3d/view/filmCamera';
+import type { FilmPlates } from '../rack3d/view/filmPlates';
 import type { Action, Workbench } from './api';
 
 export type WorkbenchReport = {
@@ -37,8 +38,8 @@ declare global {
   interface Window {
     __stellwerkTest?: {
       studio(): WorkbenchReport;
-      /** For a script that films the app; null outside 3D. */
-      camera(): FilmCamera | null;
+      /** In 3D: the camera for a script that films the app, see `tools/trailer`. */
+      camera(): (FilmCamera & FilmPlates) | null;
     };
   }
 }
