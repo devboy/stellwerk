@@ -1,4 +1,3 @@
-import { messageOf } from '../../loading/parts.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Case } from '../../generated/contracts';
 import { shapeOf } from '../../model/caseChange';
@@ -15,7 +14,8 @@ import { DeleteQuestion } from './DeleteQuestion';
 import { NewRackSheet } from './NewRackSheet';
 import { startRack } from './startRack';
 import { cablesInto } from '../../model/desk/around';
-import { keptDesks } from '../store/planningClient';
+import { pageDesks } from '../../client/store/pageDesks';
+import { useKept } from '../../client/store/useKept';
 import { RacksSheet } from './RacksSheet';
 import { allCables, useRested, useScenery } from './useScenery';
 
@@ -37,8 +37,8 @@ export function useRacks(
 ) {
   const [naming, setNaming] = useState<string | null>(null),
     [renaming, setRenaming] = useState<string | null>(null),
-    /** The rack that is asked about before it is deleted, with the desk cables that go with it. */
-    [doomed, setDoomed] = useState<{ id: string; between: number } | null>(null),
+    /** The rack that is asked about before it is deleted. */
+    [doomed, setDoomed] = useState<string | null>(null),
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false),
     [coming, setComing] = useState<Case | null>(null);
@@ -50,9 +50,7 @@ export function useRacks(
   const sizes = useRackSizes(
     { id: planner?.open.id ?? RACK_ID, project: workbench.project },
     // All of them are listed on the screen; the question names the size of the one.
-    (planner?.versions ?? [])
-      .map(({ id }) => id)
-      .filter(id => id !== planner!.open.id && (isOpen || id === doomed?.id)),
+    (planner?.versions ?? []).map(({ id }) => id).filter(id => id !== planner!.open.id && (isOpen || id === doomed)),
   );
   const { project } = useVersionProject(isOpen && seen ? seen.id : null, null);
   const shown = useMemo(
@@ -89,6 +87,14 @@ export function useRacks(
     if (!choosingCase) setComing(null);
     else if (coming && previews) workbench.camera({ to: 'rack' });
   }, [choosingCase, coming && shapeOf(coming)]);
+  // The question names the desk cables that go with the rack, so it waits for the desks.
+  const desks = useKept(pageDesks, held => held, doomed !== null);
+  useEffect(() => {
+    const { value, trouble } = pageDesks.held();
+    if (doomed === null || value || !trouble) return;
+    setDoomed(null);
+    workbench.notify({ text: trouble, tone: 'problem' });
+  }, [doomed, desks]);
   const latest = useRef(planner);
   latest.current = planner;
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
@@ -119,10 +125,7 @@ export function useRacks(
       workbench.notify({ text: `The modules of ${locked.name} are locked. Unlock them before you delete it.` });
       return;
     }
-    void keptDesks().then(
-      desks => setDoomed({ id, between: cablesInto(desks, goesWith(workspace, id)) }),
-      cause => workbench.notify({ text: messageOf(cause), tone: 'problem' }),
-    );
+    setDoomed(id);
   };
 
   const during = { during: RACKS, group: 'Plan', when: () => !renaming && !doomed } as const;
@@ -302,18 +305,22 @@ export function useRacks(
         }}
       />
     ) : null,
-    question: doomed ? (
-      <DeleteQuestion
-        planner={planner}
-        sizes={sizes}
-        id={doomed.id}
-        between={doomed.between}
-        onDelete={() => {
-          setDoomed(null);
-          void planner.remove(doomed.id);
-        }}
-        onCancel={() => setDoomed(null)}
-      />
-    ) : null,
+    question:
+      doomed && desks.value ? (
+        <DeleteQuestion
+          planner={planner}
+          sizes={sizes}
+          id={doomed}
+          between={cablesInto(
+            desks.value.desks.map(({ desk }) => desk),
+            goesWith(workspace, doomed),
+          )}
+          onDelete={() => {
+            setDoomed(null);
+            void planner.remove(doomed);
+          }}
+          onCancel={() => setDoomed(null)}
+        />
+      ) : null,
   };
 }

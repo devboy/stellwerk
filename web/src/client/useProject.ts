@@ -7,6 +7,7 @@ import { withPositionsRead } from '../model/knobPosition';
 import { RACK_ID } from '../planning/model/workspace';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
+import { pageDesks } from './store/pageDesks';
 import { learnRackNames } from './rackNames';
 import { lastRack, rememberRack } from './lastRack';
 import { pageRackList } from './store/pageRackList';
@@ -39,10 +40,7 @@ export function useProject() {
       },
       HISTORIES,
       {
-        store: {
-          loadDesks: () => backend().loadDesks(),
-          changeDesk: change => backend().changeDesk(change),
-        },
+        store: pageDesks,
         histories: {
           read: desk => readDeskRecord(`desk/${desk}`),
           keep: (desk, history) => keepDeskRecord(`desk/${desk}`, history),

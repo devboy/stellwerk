@@ -26,7 +26,7 @@ function deskShelf(): DeskKeeping {
   const revision = (desk: Desk) => JSON.stringify(desk);
   return {
     store: {
-      loadDesks: async () => ({
+      desksNow: async () => ({
         desks: [...desks.values()].map(desk => ({ desk: structuredClone(desk), revision: revision(desk) })),
         damaged: [],
       }),
@@ -294,14 +294,14 @@ test('taking the last device off leaves no desk kept, and Undo brings it back, a
   const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
   await first.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
   await first.racks.changeDesk([{ takeAway: { thing: 'octa' } }], 'Took the Octatrack MKII off the desk');
-  assert.deepEqual((await desks.store.loadDesks()).desks, []);
+  assert.deepEqual((await desks.store.desksNow()).desks, []);
 
   const again = open(desks, stored, kept);
   await again.take('rack');
   await settled();
   await again.racks.undo();
   assert.deepEqual(
-    (await desks.store.loadDesks()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
+    (await desks.store.desksNow()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
     ['rack', 'elektron/octatrack-mkii'],
   );
 });

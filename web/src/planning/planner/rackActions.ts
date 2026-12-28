@@ -1,6 +1,7 @@
 import { backend } from '../../backend';
 import { asHere, deskOps } from '../../model/desk/arrival';
-import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk';
+import { pageDesks } from '../../client/store/pageDesks';
+import { ownDeskId } from '../../model/desk/ownDesk';
 import type { Project, RackVersion } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
@@ -185,15 +186,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
         const own = ownDeskId(first!, []);
-        await backend().changeDesk({
-          id: crypto.randomUUID(),
-          desk: own,
-          base: '',
-          ops: deskOps(
-            emptyDesk(own),
-            asHere(desk, null, own, member => here.get(member)!),
-          ),
-        });
+        await pageDesks.bringDesk(asHere(desk, null, own, member => here.get(member)!));
         if (!(await show(others.find(({ id }) => id === first)!))) return false;
         say('The desk is yours now');
         return true;

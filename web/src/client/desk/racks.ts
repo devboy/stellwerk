@@ -104,9 +104,9 @@ export function createRacks(
     hub.share(key, []);
     tell();
   }
-  const keptDesks = async () => (await desks.store.loadDesks()).desks.map(({ desk }) => desk);
+  const desksNow = async () => (await desks.store.desksNow()).desks.map(({ desk }) => desk);
   /** The desk a rack stands on or is to stand on: the one it is known on, or else its own. */
-  const deskIdOf = async (rack: string) => onDesk.get(rack)?.slice(DESK.length) ?? ownDeskId(rack, await keptDesks());
+  const deskIdOf = async (rack: string) => onDesk.get(rack)?.slice(DESK.length) ?? ownDeskId(rack, await desksNow());
 
   /** Looks for the desk of the rack at hand, and reads it if there is one. */
   async function findDesk() {
@@ -115,7 +115,7 @@ export function createRacks(
       // One that is only now coming into being is not one that was taken away.
       wasKept = !!deskDocuments.get(before ?? '')?.revision();
     try {
-      const kept = await keptDesks(),
+      const kept = await desksNow(),
         id = ownDeskId(rack, kept),
         found = kept.find(desk => desk.id === id && desk.things.some(thing => thing.rack === rack)),
         // One that was left bare is not kept any more, but the steps that led there can still be taken back.
