@@ -19,9 +19,10 @@ import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId } from '../model/desk/decor.ts';
 import { type DeskScene, type DeskTarget } from '../views/desk.ts';
-import type { SceneProps } from '../views/scene.ts';
+import type { CameraRequest, SceneProps } from '../views/scene.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
+import { useLookingAround } from '../workbench/useLookingAround.ts';
 import type { useSelection } from '../workbench/useSelection.ts';
 import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
@@ -74,6 +75,8 @@ type Options = {
   /** The rack is only looked at: on a phone, as another state, or while its case is made. */
   lookOnly: boolean;
   camera: Workbench['camera'];
+  /** What the camera was last asked for. */
+  asked: CameraRequest | undefined;
   notify: Workbench['notify'];
   carryOut: Workbench['carryOut'];
   /** False also while another rack is being opened. */
@@ -166,7 +169,11 @@ export function useDesk(options: Options) {
   /** The device the pointer has come to with a cable. */
   const [pointed, setPointed] = useState<string | null>(null),
     [hovered, setHovered] = useState<string | null>(null);
-  const framedRack = useRef(false);
+  // The camera shows the whole desk while that is what it was last asked for, and nobody has moved it since.
+  const [leftAt, setLeftAt] = useState<number>(),
+    wholeShown = options.asked?.to === 'desk' && options.asked.serial !== leftAt;
+  useLookingAround(wholeShown, () => setLeftAt(options.asked!.serial));
+  useEffect(() => setLeftAt(options.asked?.serial), [options.in3D]);
   /** There is a desk to show: something stands or is plugged beside the rack. */
   const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
@@ -448,10 +455,8 @@ export function useDesk(options: Options) {
       color: colorCable,
       turnControl: turning.nudge,
       forgetControl: turning.forget,
-      frame() {
-        framedRack.current = !framedRack.current;
-        camera({ to: framedRack.current ? 'rack' : 'desk' });
-      },
+      frame: () => camera({ to: wholeShown ? 'rack' : 'desk' }),
+      wholeShown,
     },
   );
 

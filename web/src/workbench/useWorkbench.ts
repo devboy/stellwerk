@@ -99,6 +99,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     focusedId,
     lookOnly: display.lookOnly || !!shown || !!casing,
     camera,
+    asked: showing.cameraRequest,
     notify,
     carryOut,
     changeDesk: editing.changeDesk,

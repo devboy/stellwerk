@@ -62,7 +62,8 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   await app.saved(/^Added cable/);
 
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  const button = (name: string) => page.getByTestId('zoom-control').getByRole('button', { name, exact: true });
+  await button('Fit everything').click();
   // Only the cables of what is selected, so that none lies on the module or its grip.
   await page.keyboard.press('k');
   const stood = await app.placeOf('bluebox'),
@@ -75,14 +76,46 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   await page.mouse.up();
   await app.standsAt('bluebox', { rowId: stood.rowId, xHp: stood.xHp + 2 });
 
+  // Fit shows all there is on the desk first, and pressed again the rack at hand.
   await page.keyboard.press('Escape');
-  await page.keyboard.press('0');
-  await camera(page);
   const window = page.viewportSize()!;
-  for (const module of await flat.locator('.rack2d-module').all()) {
-    const { x, y, width, height } = (await module.boundingBox())!;
-    assert.ok(x >= 0 && y >= 0 && x + width <= window.width && y + height <= window.height, 'the whole rack in sight');
+  const inSight = async (things: Locator) => {
+    await camera(page);
+    for (const thing of await things.all()) {
+      const { x, y, width, height } = (await thing.boundingBox())!;
+      if (x < 0 || y < 0 || x + width > window.width || y + height > window.height) return false;
+    }
+    return true;
+  };
+  await button('Fit everything').click();
+  assert.ok((await inSight(flat.locator('.rack2d-module'))) && (await inSight(app.gearOnDesk())), 'all on the desk');
+  const everything = await camera(page);
+  await button('Fit this rack').click();
+  assert.ok(await inSight(flat.locator('.rack2d-module')), 'the rack at hand');
+  assert.notEqual(await camera(page), everything);
+
+  // The control and the time line never share a place.
+  for (const size of [window, { width: 1440, height: 900 }, { width: 800, height: 640 }]) {
+    await page.setViewportSize(size);
+    await page.keyboard.press('z');
+    const line = page.locator('.timeline');
+    await line.waitFor();
+    await page
+      .getByTestId('zoom-control')
+      .evaluate(control => Promise.all(control.getAnimations().map(a => a.finished)));
+    for (const part of await line.locator(':scope > *').all()) {
+      const [a, b] = [(await part.boundingBox())!, (await page.getByTestId('zoom-control').boundingBox())!];
+      const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+      assert.ok(apart, `the control lies on the time line at ${size.width} px`);
+    }
+    const before = await camera(page);
+    await button('Zoom in').click();
+    assert.notEqual(await camera(page), before, 'the control works beside the time line');
+    await page.keyboard.press('z');
+    await line.waitFor({ state: 'detached' });
   }
+  await page.setViewportSize(window);
+  await page.keyboard.press('0');
 
   const left = await pinch(page, await middle(bluebox), -20, 6);
   await page.keyboard.press('v');
@@ -91,4 +124,22 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   await page.keyboard.press('v');
   await app.see2D();
   assert.equal(await camera(page), left, 'the view is where it was left');
+
+  // With a cable in hand the button still fits, and leaves the cable its colour; the key 0 colours it and moves nothing.
+  const inHand = page.getByRole('group', { name: 'Colour' }),
+    chosen = () => inHand.locator('[aria-pressed="true"]').getAttribute('aria-label');
+  await pinch(page, await middle(jack('out5')), -30, 8);
+  await page.keyboard.press('c');
+  await jack('out5').click();
+  const colour = await chosen(),
+    close = await camera(page);
+  await button('Fit everything').click();
+  assert.ok((await inSight(flat.locator('.rack2d-module'))) && (await inSight(app.gearOnDesk())), 'all with a cable');
+  assert.notEqual(await camera(page), close);
+  assert.equal(await chosen(), colour, 'the cable keeps its colour');
+  await pinch(page, await middle(jack('out5')), -30, 8);
+  const held = await camera(page);
+  await page.keyboard.press('0');
+  await inHand.locator('[aria-label="Colour 10, black"][aria-pressed="true"]').waitFor();
+  assert.equal(await camera(page), held, 'the key moves nothing');
 });
