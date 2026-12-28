@@ -20,6 +20,7 @@ import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { studioId } from '../model/desk/decor.ts';
 import { type DeskScene, type DeskTarget } from '../views/desk.ts';
+import type { OpenMenu } from '../views/openMenu.ts';
 import type { CameraRequest, SceneProps } from '../views/scene.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
@@ -44,7 +45,7 @@ import {
 } from '../model/desk/studio.ts';
 import type { HolderWay } from './DeskMenu.tsx';
 import { STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
-import { DeskMenus } from './DeskMenus.tsx';
+import { openDeskMenu } from './openDeskMenu.tsx';
 import { deskDoings } from './doings.ts';
 import { inSteps, obstaclesOf, outlinesOf, type Standing } from '../model/desk/layout.ts';
 import { patchLines } from './patchList.ts';
@@ -512,31 +513,30 @@ export function useDesk(options: Options) {
     plusAt: quiet ? plusAt : null,
     plusNear,
     plus: quiet ? <DeskPlus onClick={openChoice} onNear={setPlusNear} /> : null,
-    menu: (workbench: Workbench) =>
-      !hasMenu ? null : (
-        <DeskMenus
-          workbench={workbench}
-          cable={lines.find(({ id }) => id === chosenCable?.id)}
-          thing={
-            chosen?.on === 'thing' && chosenThing
-              ? {
-                  id: chosenThing.thing.id,
-                  name: chosenThing.name,
-                  leaves: canTakeAway(chosenThing.thing.id),
-                  ...(chosenThing.thing.id === studioId(HOLDER) && { moves: !holder?.hung, ways: holderWays }),
-                }
-              : undefined
-          }
-          name={name}
-          field={selected.menuField}
-          onColor={colorCable}
-          onNote={changes.noteCable}
-          onUnplug={(item, side) => cable.pull(item, side)}
-          onRemoveCable={removeCable}
-          onTake={id => take(id, null)}
-          onTakeAway={takeAway}
-        />
-      ),
+    menu: (workbench: Workbench): OpenMenu | null =>
+      hasMenu
+        ? openDeskMenu({
+            workbench,
+            cable: lines.find(({ id }) => id === chosenCable?.id),
+            thing:
+              chosen?.on === 'thing' && chosenThing
+                ? {
+                    id: chosenThing.thing.id,
+                    name: chosenThing.name,
+                    leaves: canTakeAway(chosenThing.thing.id),
+                    ...(chosenThing.thing.id === studioId(HOLDER) && { moves: !holder?.hung, ways: holderWays }),
+                  }
+                : undefined,
+            name,
+            field: selected.menuField,
+            onColor: colorCable,
+            onNote: changes.noteCable,
+            onUnplug: (item, side) => cable.pull(item, side),
+            onRemoveCable: removeCable,
+            onTake: id => take(id, null),
+            onTakeAway: takeAway,
+          })
+        : null,
     actions: [
       ...speakerActions,
       ...deskActions(doings),

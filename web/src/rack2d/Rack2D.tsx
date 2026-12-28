@@ -4,6 +4,7 @@ import { scaled } from '../design/scale';
 import { overlayContent } from '../overlays/labels';
 import { RackOverlays } from '../overlays/RackOverlays';
 import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick } from '../views/rackGesture';
+import { pointerHeld } from '../views/openMenu';
 import { patchOf, type SceneProps, type SceneRack } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
@@ -148,7 +149,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       canvas,
       store,
       pick,
-      busy: moving || hand === 'modules' || hand === 'thing',
+      busy: moving || hand === 'modules' || hand === 'thing' || pointerHeld(props),
     }),
     { target } = pointed;
   const { stage, cables } = useShownCables(props, target, hand, focusStage);
@@ -236,6 +237,7 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
     pointed,
     pointer,
     desk: deskFloats,
+    asked: props.cameraRequest?.serial,
   });
 
   const onFocus = (event: FocusEvent) => {
@@ -362,12 +364,12 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
         ref={overlays}
         content={overlayContent(props, target, true)}
         large={hand === 'cable'}
-        menu={menuCableId ? props.cableMenu : null}
+        menu={props.menu}
+        asked={props.cameraRequest?.serial}
         onTake={id => props.onTakeModules(id, null)}
         onPull={props.onPullPlug}
         onCarry={followPress}
         plus={!focusedId && !reportCase && props.plus}
-        deskMenu={!focusedId && !reportCase && !desk?.inHand && props.deskMenu}
         onTakeThing={desk ? id => desk.onTakeThing(id, null) : undefined}
       />
       {focusedId && props.focusSheet?.(focusSheet)}

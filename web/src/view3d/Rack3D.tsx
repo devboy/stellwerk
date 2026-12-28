@@ -108,7 +108,7 @@ export function Rack3D(props: Rack3DProps) {
   // After every render; the scene works out itself what a change asks of it.
   useEffect(() => sceneRef.current?.update());
 
-  const { cableInHand, menuCableId, rack, active } = props,
+  const { cableInHand, rack, active } = props,
     project = patchOf(props),
     focusedId = rack?.focusedId ?? null;
   const carry = (pointerId: number, at: { x: number; y: number }, time: number) =>
@@ -122,9 +122,9 @@ export function Rack3D(props: Rack3DProps) {
             ref={overlays}
             content={overlayContent(props, targetOf(project, hovered), false)}
             large={!!cableInHand}
-            menu={menuCableId ? props.cableMenu : null}
+            menu={props.menu}
+            asked={props.cameraRequest?.serial}
             plus={props.plus}
-            deskMenu={props.deskMenu}
             onTake={id => props.onTakeModules(id, null)}
             onTakeThing={id => props.desk?.onTakeThing(id, null)}
             onPull={props.onPullPlug}

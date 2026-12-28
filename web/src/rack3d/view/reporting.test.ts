@@ -32,6 +32,7 @@ function told(flow: boolean): ScreenPlaces {
         plus: new THREE.Vector3(100, 0, 0),
         cable: null,
       }),
+      answers: () => undefined,
       flow: () => flow,
     },
     { onPlacesMoved: next => (places = next), onHolderSeen: () => {}, onRackInView: () => {} },

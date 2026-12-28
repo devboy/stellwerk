@@ -61,7 +61,10 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   await page.mouse.click(input.x, input.y);
   await app.saved(/^Added cable/);
 
+  // The new cable's menu opens a moment later. It stands where it is, so it is closed before anything under it is wanted.
+  await app.cableMenu.waitFor();
   await page.keyboard.press('Escape');
+  await app.cableMenu.waitFor({ state: 'detached' });
   const button = (name: string) => page.getByTestId('zoom-control').getByRole('button', { name, exact: true });
   await button('Fit everything').click();
   // Only the cables of what is selected, so that none lies on the module or its grip.
