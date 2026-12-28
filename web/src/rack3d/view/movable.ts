@@ -11,6 +11,8 @@ type PanelSize = { width: number; height: number };
 
 /** Something that stands somewhere and is seen as a flat panel, which the views can have somewhere else for a while. */
 export type MovablePart = {
+  /** Its surfaces find their light point by point, where a module is in the light as a whole. */
+  litByPoint?: boolean;
   object: THREE.Object3D;
   size: PanelSize;
   /** The top left corner of its panel, as it is seen, in the space of its object. */

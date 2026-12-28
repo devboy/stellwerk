@@ -54,6 +54,11 @@ export function useRackCamera(
   focusedId: string | null,
   /** The device looked at closely. */
   closeUp: string | null,
+  /**
+   * A cable is in the hand, which is being aimed: the view stays exactly as it is, whatever comes or goes. Only the user
+   * moves it. What has changed meanwhile is framed once the cable is down.
+   */
+  holding: boolean,
   request?: CameraRequest,
 ): RackCamera {
   // The rack is kept clear of the bars, of sheets and of the bottom line.
@@ -73,6 +78,8 @@ export function useRackCamera(
   const framing = cameraFraming(store, canvas, latest, animated);
   const stageNow = useRef(stageOf);
   stageNow.current = stageOf;
+  const holdingNow = useRef(holding);
+  holdingNow.current = holding;
   /** Holds the camera to the module in focus, if there is one. Returns the camera that shows it. */
   const holdFocus = () => {
     const { view } = store.stage,
@@ -90,6 +97,7 @@ export function useRackCamera(
     return framed.current.camera;
   };
   const onCover = () => {
+    if (holdingNow.current) return store.coverChanged();
     const was = covered.current,
       now = coveredStage(canvas.current!);
     covered.current = now;
@@ -162,6 +170,8 @@ export function useRackCamera(
 
   const whole = useRef(layout.content);
   useEffect(() => {
+    // What has grown can be scrolled to at once.
+    if (holding) return store.setStage({ content: layout.content, view: store.stage.view });
     const before = whole.current;
     whole.current = layout.content;
     // A desk that was in the picture as a whole stays so when it grows or shrinks, unless the user has looked elsewhere.
@@ -175,9 +185,9 @@ export function useRackCamera(
     if (!showsAll) return;
     framed.current = framing.shot([]);
     store.flyTo(framed.current.camera, animated);
-  }, [store, layout]);
+  }, [store, layout, holding]);
 
-  useSpeakerFit(store, framing, layout, animated);
+  useSpeakerFit(store, framing, layout, animated, holding);
   // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
   useCloseFlight(store, framing, latest, closeUp, animated, focusedNow);
@@ -224,10 +234,12 @@ function useSpeakerFit(
   framing: ReturnType<typeof cameraFraming>,
   layout: RackLayout,
   animated: boolean,
+  holding: boolean,
 ) {
   const moved = useRef<{ from: Camera; to: Camera } | null>(null),
     speakers = layout.things?.get(SPEAKERS);
   useEffect(() => {
+    if (holding) return;
     if (speakers) {
       if (store.stage.focus || inSight(store.destination, speakers, store.limits)) return;
       moved.current = { from: moved.current?.from ?? store.destination, to: framing.over(layout.content) };
@@ -237,7 +249,7 @@ function useSpeakerFit(
       moved.current = null;
       if (sameCamera(store.destination, to)) store.flyTo(from, animated);
     }
-  }, [speakers?.x, speakers?.y, speakers?.width]);
+  }, [speakers?.x, speakers?.y, speakers?.width, holding]);
 }
 
 /** Flies close to a device and back to where the camera was before. */

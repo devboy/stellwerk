@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { chromium } from 'playwright-core';
+import { chromium, type BrowserContextOptions } from 'playwright-core';
 import { openProfile, type Profile } from './profile.ts';
 
 /**
@@ -21,7 +21,10 @@ export type Served = { url: string; close(): Promise<void> };
 export function scenario<Site extends Served>(
   name: string,
   serve: () => Promise<Site>,
-  run: (site: Site, newProfile: (preferences?: Record<string, unknown>) => Promise<Profile>) => Promise<void>,
+  run: (
+    site: Site,
+    newProfile: (preferences?: Record<string, unknown>, device?: BrowserContextOptions) => Promise<Profile>,
+  ) => Promise<void>,
 ) {
   // Only against a hang: every wait inside has its own end.
   test(name, { timeout: 900_000 }, async () => {
@@ -34,8 +37,8 @@ export function scenario<Site extends Served>(
       args: [...SOFTWARE_3D, '--ignore-gpu-blocklist'],
     });
     try {
-      await run(site, async preferences => {
-        const profile = await openProfile(browser, new URL(site.url).origin, preferences);
+      await run(site, async (preferences, device) => {
+        const profile = await openProfile(browser, new URL(site.url).origin, preferences, device);
         profiles.push(profile);
         return profile;
       });

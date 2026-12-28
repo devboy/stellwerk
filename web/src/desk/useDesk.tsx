@@ -16,7 +16,8 @@ import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import { studioId, type DeskScene, type DeskTarget } from '../views/desk.ts';
+import { studioId } from '../model/desk/decor.ts';
+import { type DeskScene, type DeskTarget } from '../views/desk.ts';
 import type { SceneProps } from '../views/scene.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
@@ -28,11 +29,11 @@ import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
 import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
-import { arrangement, givingWay, STUDIO_KINDS, studioStanding } from './studio.ts';
+import { arrangement, givingWay, STUDIO_KINDS, studioStanding } from '../model/desk/studio.ts';
 import { STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
+import { inSteps, obstaclesOf, outlinesOf, type Standing } from '../model/desk/layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -63,7 +64,7 @@ type Options = {
   lookOnly: boolean;
   camera: Workbench['camera'];
   notify: Workbench['notify'];
-  change: Workbench['change'];
+  carryOut: Workbench['carryOut'];
   /** False also while another rack is being opened. */
   canChange: boolean;
   in3D: boolean;
@@ -91,7 +92,7 @@ export function useDesk(options: Options) {
   /** What can be taken in hand. */
   const handled = useMemo(() => [...standing, ...studio], [standing, studio]);
   const makeWay = (after: readonly Standing[]) => givingWay(studio, after);
-  const changes = deskChanges({ change, standing, makeWay, cables, gear, say });
+  const changes = deskChanges({ change, standing, makeWay, cables, say });
   const thingHand = useThingHand(handled, makeWay, change, say);
   useEffect(() => thingHand.putBack(), [rack]);
   const cable = useDeskCable({
@@ -99,12 +100,8 @@ export function useDesk(options: Options) {
     project,
     parts,
     cables,
-    tags,
     atHand,
-    change,
-    changeBoth: (work: (current: Project) => Project, ops, title) =>
-      changeDesk(operations => operations.changeBoth(work, ops, title)),
-    changeRack: (work, title) => options.change(work, undefined, { title }),
+    carryOut: options.carryOut,
     notify: say,
     // As in the rack, the cable just plugged in is the one that is chosen.
     onPlugged: id => choose({ on: 'cable', cable: id }),
@@ -114,7 +111,7 @@ export function useDesk(options: Options) {
       device = thing?.gear ? gear.get(thing.gear) : undefined;
     return device ? { gear: device, values: thing!.values ?? {} } : null;
   };
-  const turning = useGearTurning(deviceAt, change);
+  const turning = useGearTurning(deviceAt, options.carryOut);
   /** The device the pointer has come to with a cable. */
   const [pointed, setPointed] = useState<string | null>(null),
     [hovered, setHovered] = useState<string | null>(null);
@@ -134,8 +131,10 @@ export function useDesk(options: Options) {
   };
   const removeCable = (id: string) => {
     choose(null);
-    void changes.removeCable(id);
+    void options.carryOut({ name: 'unplug_cable', params: { cables: [id] } });
   };
+  const colorCable = (id: string, color: string) =>
+    void options.carryOut({ name: 'color_cable', params: { cables: [id], color } });
   /** Set from asking for a rack that isn't there yet until it stands on the desk it was asked for from. */
   const asked = useRef<Asked | null>(null);
   const landed = standing.find(item => item.thing.rack === rack);
@@ -183,6 +182,8 @@ export function useDesk(options: Options) {
         [...makeWay(standing), { studio: { kind: taken.studio, off: true } }],
         `Took ${aThing(taken.name)} off the desk`,
       );
+    if (standing.some(item => item.thing.id === id && item.thing.gear))
+      return void options.carryOut({ name: 'remove_device', params: { thing: id } });
     // The rack at hand leaves its desk first, and another one of that desk comes to hand.
     void changes.takeAway(id).then(done => {
       if (done && next) void openRack(next);
@@ -197,7 +198,11 @@ export function useDesk(options: Options) {
   const putGear = (id: string) => {
     changePreference<string[]>(RECENT_GEAR, [], used => [id, ...used.filter(other => other !== id)].slice(0, RECENT));
     openSheet(null);
-    arrived(changes.putGear(id));
+    arrived(
+      options
+        .carryOut({ name: 'add_device', params: { gear: id } })
+        .then(made => (made.done ? (made.value as string) : null)),
+    );
   };
 
   const [lookedAtId, setLookedAt] = useState<string | null>(null);
@@ -378,7 +383,7 @@ export function useDesk(options: Options) {
         hand.putBack();
         removeCable(id);
       },
-      color: (id, color) => void changes.styleCable(id, { color }),
+      color: colorCable,
       turnControl: turning.nudge,
       forgetControl: turning.forget,
       frame() {
@@ -433,7 +438,8 @@ export function useDesk(options: Options) {
           }
           name={name}
           field={selected.menuField}
-          onStyle={changes.styleCable}
+          onColor={colorCable}
+          onNote={changes.noteCable}
           onUnplug={(item, side) => cable.pull(item, side)}
           onRemoveCable={removeCable}
           onTake={id => take(id, null)}

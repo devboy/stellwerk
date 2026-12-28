@@ -1,12 +1,12 @@
-import { FIELDS, matchModule } from '../catalog/moduleMatch.ts';
+import { FIELDS, matchModule } from './moduleMatch.ts';
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
-import { MONITOR_MODULE } from '../model/desk/speakers.ts';
-import { jackWords, listedModules } from '../model/listing.ts';
-import { panelChoices, panelOptions, withPanel, type PanelOption } from '../model/moduleLook.ts';
-import { createNames } from '../model/names.ts';
-import { formatOf, type RowFormat } from '../model/rowFormat.ts';
-import { isReal } from '../model/placement.ts';
-import { getSceneModules, indexProject } from '../model/projectIndex.ts';
+import { MONITOR_MODULE } from './desk/speakers.ts';
+import { jackWords, listedModules } from './listing.ts';
+import { panelChoices, panelOptions, withPanel, type PanelOption } from './moduleLook.ts';
+import { createNames } from './names.ts';
+import { formatOf, type RowFormat } from './rowFormat.ts';
+import { isReal } from './placement.ts';
+import { getSceneModules, indexProject } from './projectIndex.ts';
 
 /** Which modules someone means: words anywhere, and a width such as `8hp`, `<=12hp` or `fits`. */
 export type ModuleQuery = { words: readonly string[]; hp: { from: number; to: number } | null; fits: boolean };

@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { DeskCable, DeskEnd, DeskOp, DeskTag, Endpoint, Project } from '../generated/contracts.ts';
+import type { DeskCable, DeskEnd, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
-import { unpluggable } from '../model/cableWords.ts';
-import { taggedTogether } from '../model/desk/cableTags.ts';
-import { plugStep } from '../model/desk/plugging.ts';
-import { tagsOfCable } from '../model/tags.ts';
-import { endName, portAt, sameEnd, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
+import { cableHome, endName, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
+import { jackRefusal } from '../model/edits/jacks.ts';
+import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {
@@ -13,13 +11,9 @@ type Options = {
   project: Project | undefined;
   parts: DeskParts;
   cables: readonly DeskCable[];
-  tags: readonly DeskTag[];
   /** The thing that is the rack at hand. */
   atHand: string;
-  change(ops: DeskOp[], title: string): Promise<boolean>;
-  /** The rack's part and the desk's part of one step. */
-  changeBoth(rack: (project: Project) => Project, ops: DeskOp[], title: string): Promise<boolean>;
-  changeRack(work: (project: Project) => Project, title: string): Promise<boolean>;
+  carryOut: Workbench['carryOut'];
   notify(text: string): void;
   /** A cable between things went in. */
   onPlugged(cableId: string): void;
@@ -32,19 +26,7 @@ type Away = { plugged: DeskEnd; moving: DeskCable | null };
  * A cable in the hand on a desk. The rack's hand carries it, loose where the desk has its other end, so that everything
  * said about a cable in the hand goes on holding; only what a jack does is decided here.
  */
-export function useDeskCable({
-  hand,
-  project,
-  parts,
-  cables,
-  tags,
-  atHand,
-  change,
-  changeBoth,
-  changeRack,
-  notify,
-  onPlugged,
-}: Options) {
+export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, notify, onPlugged }: Options) {
   const [away, setAway] = useState<Away | null>(null),
     saving = useRef(false);
   const carried = hand.hand.kind === 'cable' ? hand.hand.cable : null;
@@ -69,20 +51,7 @@ export function useDeskCable({
           ? rackEnd(rackCable[pluggedSide(carried as Extract<typeof carried, { kind: 'replug' }>)])
           : null));
   const color = !carried ? hand.color : (carried.color ?? rackCable?.color ?? away?.moving?.color ?? hand.color);
-  /** The cable that is being moved, and where it is kept. */
-  const was = away?.moving
-    ? { id: away.moving.id, home: 'desk' as const }
-    : rackCable
-      ? { id: rackCable.id, home: 'rack' as const }
-      : null;
-  /** The tags the cable in hand has, or a new one is to get. */
-  const carriedTags = (rack: Project) =>
-    was
-      ? tagsOfCable(taggedTogether(rack, { cables, tags }), was.id)
-      : carried && carried.kind !== 'replug'
-        ? (carried.tags ?? [])
-        : [];
-  const named = (end: DeskEnd): DeskEnd => ({ ...end, was: endName(parts, end) });
+  const jackRef = ({ thing, instance, port }: DeskEnd) => ({ thing, instance, jack: port });
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
@@ -91,41 +60,28 @@ export function useDeskCable({
       setAway({ plugged: to, moving: null });
       return;
     }
-    const moving = away?.moving ?? null;
-    if (sameEnd(plugged, to)) {
-      notify('A cable needs two jacks');
+    const moving = away?.moving ?? null,
+      refused = jackRefusal(parts, plugged, to, cables, moving?.id);
+    if (refused) {
+      if (refused.misses) hand.missJack();
+      notify(refused.text);
       return;
     }
-    const joins = ({ from, to: other }: DeskCable) =>
-      (sameEnd(from, plugged) && sameEnd(other, to)) || (sameEnd(from, to) && sameEnd(other, plugged));
-    if (cables.some(cable => cable.id !== moving?.id && joins(cable))) {
-      notify('These two are joined already');
-      return;
-    }
-    const ports = [portAt(parts, plugged), portAt(parts, to)];
-    const why = ports[0] && ports[1] ? unpluggable(ports[0], ports[1]) : null;
-    if (why) {
-      hand.missJack();
-      notify(why);
-      return;
-    }
-    const title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`,
-      { rack, ops, onDesk } = plugStep({
-        rack: project,
-        desk: { things: parts.things, cables, tags },
-        from: named(plugged),
-        to: named(to),
-        like: { color, annotation: (moving ?? rackCable)?.annotation, tags: carriedTags(project) },
-        was,
-      });
+    const home = cableHome(parts.things, plugged, to),
+      cable = moving?.id ?? rackCable?.id,
+      ends = { from: jackRef(plugged), to: jackRef(to), color },
+      title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`;
     // As with a cable of the rack, the hand keeps it until it is saved, so that there is never none to see.
     saving.current = true;
-    const done = await (
-      rack && ops.length ? changeBoth(rack, ops, title) : rack ? changeRack(rack, title) : change(ops, title)
+    const made = await carryOut(
+      cable ? { name: 'replug_cable', params: { cable, ...ends } } : { name: 'plug_cable', params: ends },
+      { title, brings: carried.kind === 'replug' ? undefined : carried.tags },
     ).finally(() => (saving.current = false));
-    if (!done) return;
+    if (!made.done && made.why !== 'unchanged') return;
     hand.putBack();
-    if (onDesk) onPlugged(onDesk);
+    if (made.done && home === 'desk') onPlugged(made.value as string);
+    // Back where it was, it is still the one that was last in the hand.
+    else if (!made.done && cable && home === 'desk') onPlugged(cable);
   }
 
   return {

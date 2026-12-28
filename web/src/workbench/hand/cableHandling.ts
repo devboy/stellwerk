@@ -1,7 +1,6 @@
-import type { Endpoint } from '../../generated/contracts';
+import type { Endpoint, Project } from '../../generated/contracts';
 import {
   heldCable,
-  plugIn,
   putsBack,
   takeLooseCable,
   takeNewCable,
@@ -10,11 +9,26 @@ import {
   type CableToBe,
   whyUnpluggable,
 } from '../../model/cableInHand';
+import type { Edit } from '../../model/edits/list';
 import { equalEndpoints } from '../../model/projectIndex';
 import { EMPTY, type HandCore } from './held';
 
+const jackRef = ({ instanceId, portId }: Endpoint) => ({ instance: instanceId, jack: portId });
+
+/** Plugging the held end in here, as an edit. */
+function plugging(project: Project, taken: Exclude<CableInHand, { kind: 'loose' }>, jack: Endpoint): Edit {
+  if (taken.kind === 'new')
+    return { name: 'plug_cable', params: { from: jackRef(taken.from), to: jackRef(jack), color: taken.color } };
+  const cable = heldCable(project, taken)!.cable!,
+    { from, to } = taken.side === 'from' ? { from: jack, to: cable.to } : { from: cable.from, to: jack };
+  return {
+    name: 'replug_cable',
+    params: { cable: taken.cableId, from: jackRef(from), to: jackRef(to), color: taken.color },
+  };
+}
+
 /** Taking a cable, pulling a plug, and putting either into a jack. */
-export function cableHandling({ project, now, hold, ready, save, notify, miss, onPlugged }: HandCore) {
+export function cableHandling({ project, now, hold, ready, send, notify, miss, onPlugged }: HandCore) {
   const holdCable = (next: CableInHand | null) => hold({ ...EMPTY, cable: next });
   const plugInto = async (jack: Endpoint, again: boolean) => {
     const taken = now().cable;
@@ -34,15 +48,12 @@ export function cableHandling({ project, now, hold, ready, save, notify, miss, o
       notify({ text: why, tone: 'problem' });
       return;
     }
-    let plugged = taken.kind === 'replug' ? taken.cableId : '';
-    const saved = await save(current => {
-      const next = plugIn(current, taken, jack);
-      if (taken.kind === 'new') plugged = next.patch.connections.at(-1)!.id;
-      return next;
+    const made = await send(plugging(project, taken, jack), {
+      brings: taken.kind === 'new' ? taken.tags : undefined,
     });
-    if (!saved) return;
+    if (!made.done) return;
     holdCable(again && taken.kind === 'new' ? takeLooseCable(taken) : null);
-    onPlugged(plugged);
+    onPlugged(made.value as string);
   };
   return {
     takeCable(like: CableToBe, from?: Endpoint) {

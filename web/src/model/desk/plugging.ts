@@ -11,10 +11,13 @@ type Plugging = {
   from: DeskEnd;
   to: DeskEnd;
   /** What the cable is like, a new one as well as one that is moved. */
-  like: { color: string; annotation?: string; tags: readonly Tag[] };
+  like: { color?: string; annotation?: string; tags: readonly Tag[] };
   /** The cable that is moved, by where it was kept; a new one was nowhere. */
   was: { id: string; home: 'rack' | 'desk' } | null;
 };
+
+/** The ids a desk takes for its cables. */
+const DESK_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
 export type PlugStep = {
   rack: ((current: Project) => Project) | null;
@@ -46,7 +49,7 @@ export function plugStep(
         return bringTags(annotateCable(next, id, annotation ?? ''), onCable(tags, id));
       },
     };
-  const id = was?.id ?? newId(),
+  const id = was && DESK_ID.test(was.id) ? was.id : newId(),
     cable: DeskCable = { id, from, to, color, annotation },
     plugged = { tags: desk.tags, cables: [...desk.cables.filter(other => other.id !== was?.id), cable] };
   return {

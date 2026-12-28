@@ -35,6 +35,9 @@ export function listLibrary(): Promise<void> {
   }));
 }
 
+/** The list of the library, once it is here. */
+export const listedLibrary = (): Promise<readonly Definition[]> => listLibrary().then(() => listed!);
+
 /** A module of the library in full, if it is here already. */
 export const libraryModule = (id: string): Definition | undefined => full.get(id);
 

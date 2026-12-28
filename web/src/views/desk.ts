@@ -108,6 +108,3 @@ export type DeskActions = {
 };
 
 export type DeskScene = DeskState & DeskActions;
-
-/** The id a thing of the studio goes by wherever things of the desk are meant. */
-export const studioId = (kind: string) => `studio:${kind}`;

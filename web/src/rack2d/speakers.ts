@@ -12,12 +12,12 @@ const { width: WIDTH_MM, height: HEIGHT_MM, jack } = SPEAKER_MM,
 
 /**
  * Whether the flat view shows the speakers: while they matter, with a cable in one of them or with one in the hand that
- * could go there. Otherwise it draws racks and devices only.
+ * could still end there, which a cable with no end plugged always can. Otherwise it draws racks and devices only.
  */
 export function speakersShown(desk: DeskScene): boolean {
   if (desk.cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS)) return true;
   const atHand = desk.things.find(({ id }) => id === desk.atHand);
-  if (!desk.cableInHand?.plugged || atHand?.kind !== 'rack') return false;
+  if (!desk.cableInHand || atHand?.kind !== 'rack') return false;
   const ringOf = cableRings(atHand.project, desk, null);
   return SPEAKER_JACKS.some(({ id }) => {
     const ring = ringOf({ instanceId: SPEAKERS, portId: id });
