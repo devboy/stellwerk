@@ -1,0 +1,201 @@
+{
+  "id": "jomox/mbase11",
+  "manufacturer": "JoMoX",
+  "model": "MBase11",
+  "description": "Analog bass drum module with MIDI and an audio trigger input",
+  "kind": [
+    "drum-machine",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 145,
+    "heightMm": 50,
+    "depthMm": 155
+  },
+  "body": {
+    "widthMm": 145,
+    "depthMm": 155,
+    "heightMm": 33,
+    "edgeMm": 3,
+    "feetMm": 3,
+    "color": "#4c6466"
+  },
+  "top": {
+    "finish": "blue",
+    "ports": [],
+    "controls": [
+      {
+        "id": "value",
+        "label": "Value",
+        "xMm": 72.65,
+        "yMm": 55.68,
+        "kind": "knob",
+        "diameterMm": 14,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#16181a",
+        "bodyColor": "#101213",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#e9eded",
+        "faceShare": 0.8,
+        "riseMm": 17
+      },
+      {
+        "id": "encoder",
+        "label": "Value / Load / Enter",
+        "xMm": 72.15,
+        "yMm": 126.76,
+        "kind": "encoder",
+        "diameterMm": 14,
+        "color": "#16181a",
+        "bodyColor": "#101213",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#3a4042",
+        "riseMm": 14
+      },
+      {
+        "id": "play",
+        "label": "Play",
+        "xMm": 72.45,
+        "yMm": 107.87,
+        "kind": "button",
+        "diameterMm": 9,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "pageUp",
+        "label": "Sound parameter up",
+        "xMm": 126.34,
+        "yMm": 126.47,
+        "kind": "button",
+        "diameterMm": 9,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "pageDown",
+        "label": "Sound parameter down",
+        "xMm": 108.38,
+        "yMm": 134.22,
+        "kind": "button",
+        "diameterMm": 9,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "masterUp",
+        "label": "Master parameter up",
+        "xMm": 39.1,
+        "yMm": 126.17,
+        "kind": "button",
+        "diameterMm": 9,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "masterDown",
+        "label": "Master parameter down",
+        "xMm": 21.24,
+        "yMm": 133.92,
+        "kind": "button",
+        "diameterMm": 9,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screens": [
+      {
+        "x": 53.1,
+        "y": 69.3,
+        "width": 39.0,
+        "height": 17.1,
+        "color": "#4a0508"
+      }
+    ]
+  },
+  "back": {
+    "finish": "blue",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "Midi In",
+        "xMm": 90.31,
+        "yMm": 16.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din",
+        "color": "#1b1d1f"
+      },
+      {
+        "id": "midiOut",
+        "label": "Midi Out",
+        "xMm": 57.56,
+        "yMm": 16.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din",
+        "color": "#1b1d1f"
+      },
+      {
+        "id": "xTrig",
+        "label": "X Trig In",
+        "xMm": 35.83,
+        "yMm": 16.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / trigger",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "audioOut",
+        "label": "Audio Out",
+        "xMm": 15.48,
+        "yMm": 16.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "On / off",
+        "xMm": 131.3,
+        "yMm": 16.5,
+        "kind": "button",
+        "diameterMm": 7.5,
+        "color": "#111315",
+        "bezel": "#22282a",
+        "physicalType": "pushbutton"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.jomox.de/product_details.php?lang=1&category=1&product_id=12",
+      "label": "Maker's product page: size"
+    },
+    {
+      "url": "https://www.jomox.de/upload/manuals/MBase11_E.pdf",
+      "label": "Operating manual: connections, controls, photograph of the top, power"
+    }
+  ]
+}

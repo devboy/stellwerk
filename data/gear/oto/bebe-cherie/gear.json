@@ -1,0 +1,852 @@
+{
+  "id": "oto/bebe-cherie",
+  "manufacturer": "OTO Machines",
+  "model": "BÉBÉ CHÉRIE",
+  "description": "Six-channel stereo desktop mixer with compressor and Bliss",
+  "kind": [
+    "mixer"
+  ],
+  "size": {
+    "widthMm": 290,
+    "heightMm": 62,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 290,
+    "depthMm": 145,
+    "heightMm": 40,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#f8769f"
+  },
+  "top": {
+    "finish": "pink",
+    "ports": [
+      {
+        "id": "phonesOut",
+        "label": "Headphones out",
+        "xMm": 229.08,
+        "yMm": 114.66,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.6
+      }
+    ],
+    "controls": [
+      {
+        "id": "ch1Gain",
+        "label": "Channel 1 Gain",
+        "xMm": 29.83,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch1Tilt",
+        "label": "Channel 1 Tilt",
+        "xMm": 29.83,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch1Level",
+        "label": "Channel 1 Level",
+        "xMm": 29.83,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on1",
+        "label": "Channel 1 on / off",
+        "xMm": 29.83,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#e8e4e4",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "ch2Gain",
+        "label": "Channel 2 Gain",
+        "xMm": 60.71,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch2Tilt",
+        "label": "Channel 2 Tilt",
+        "xMm": 60.71,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch2Level",
+        "label": "Channel 2 Level",
+        "xMm": 60.71,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on2",
+        "label": "Channel 2 on / off",
+        "xMm": 60.71,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#5a5356",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "ch3Gain",
+        "label": "Channel 3 Gain",
+        "xMm": 91.38,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch3Tilt",
+        "label": "Channel 3 Tilt",
+        "xMm": 91.38,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch3Level",
+        "label": "Channel 3 Level",
+        "xMm": 91.38,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on3",
+        "label": "Channel 3 on / off",
+        "xMm": 91.38,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#e8e4e4",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "ch4Gain",
+        "label": "Channel 4 Gain",
+        "xMm": 122.05,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch4Tilt",
+        "label": "Channel 4 Tilt",
+        "xMm": 122.05,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch4Level",
+        "label": "Channel 4 Level",
+        "xMm": 122.05,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on4",
+        "label": "Channel 4 on / off",
+        "xMm": 122.05,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#5a5356",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "ch5Hi",
+        "label": "Channel 5 Hi",
+        "xMm": 152.72,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch5Lo",
+        "label": "Channel 5 Lo",
+        "xMm": 152.72,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch5Level",
+        "label": "Channel 5 Level",
+        "xMm": 152.72,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on5",
+        "label": "Channel 5 on / off",
+        "xMm": 152.72,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#e8e4e4",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "ch6Hi",
+        "label": "Channel 6 Hi",
+        "xMm": 183.6,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch6Lo",
+        "label": "Channel 6 Lo",
+        "xMm": 183.6,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "ch6Level",
+        "label": "Channel 6 Level",
+        "xMm": 183.6,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "on6",
+        "label": "Channel 6 on / off",
+        "xMm": 183.6,
+        "yMm": 114.66,
+        "kind": "button",
+        "diameterMm": 11,
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11
+        },
+        "color": "#3a3436",
+        "bezel": "#5a5356",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "comp",
+        "label": "Compressor",
+        "xMm": 229.29,
+        "yMm": 29.71,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "bliss",
+        "label": "Bliss",
+        "xMm": 229.29,
+        "yMm": 58.17,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "phones",
+        "label": "Phones level",
+        "xMm": 229.29,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      },
+      {
+        "id": "master",
+        "label": "Master level",
+        "xMm": 259.96,
+        "yMm": 86.62,
+        "kind": "knob",
+        "diameterMm": 20,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#231e1f",
+        "bodyColor": "#171314",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#171314",
+        "skirt": {
+          "color": "#1d1819",
+          "knob": 0.68
+        },
+        "riseMm": 16
+      }
+    ]
+  },
+  "back": {
+    "finish": "pink",
+    "ports": [
+      {
+        "id": "in1",
+        "label": "Input 1",
+        "xMm": 259.54,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "in2",
+        "label": "Input 2",
+        "xMm": 229.3,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "in3",
+        "label": "Input 3",
+        "xMm": 198.62,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "in4",
+        "label": "Input 4",
+        "xMm": 168.17,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "in5",
+        "label": "Input 5",
+        "xMm": 137.49,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "in6",
+        "label": "Input 6",
+        "xMm": 106.82,
+        "yMm": 8.82,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "altOut",
+        "label": "Alt. out",
+        "xMm": 71.21,
+        "yMm": 8.82,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      },
+      {
+        "id": "masterOut",
+        "label": "Master out",
+        "xMm": 51.05,
+        "yMm": 8.82,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7
+      }
+    ],
+    "controls": [
+      {
+        "id": "in1Switch",
+        "label": "Input 1 stereo / mono",
+        "xMm": 270.48,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "Stereo",
+          "Mono"
+        ],
+        "default": "Stereo",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "in2Switch",
+        "label": "Input 2 stereo / mono",
+        "xMm": 240.24,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "Stereo",
+          "Mono"
+        ],
+        "default": "Stereo",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "in3Switch",
+        "label": "Input 3 stereo / mono",
+        "xMm": 209.78,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "Stereo",
+          "Mono"
+        ],
+        "default": "Stereo",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "in4Switch",
+        "label": "Input 4 stereo / mono",
+        "xMm": 179.11,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "Stereo",
+          "Mono"
+        ],
+        "default": "Stereo",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "in5Switch",
+        "label": "Input 5 gain",
+        "xMm": 148.22,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "0 dB",
+          "+10 dB"
+        ],
+        "default": "0 dB",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "in6Switch",
+        "label": "Input 6 gain",
+        "xMm": 117.76,
+        "yMm": 7.1,
+        "kind": "switch",
+        "diameterMm": 2.6,
+        "options": [
+          "0 dB",
+          "+10 dB"
+        ],
+        "default": "0 dB",
+        "physicalType": "slide",
+        "travelMm": 3,
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.6,
+        "color": "#171314"
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 12.44,
+        "yMm": 19.57,
+        "kind": "button",
+        "diameterMm": 8,
+        "color": "#171314",
+        "bezel": "#3a2b30",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 8.37,
+        "y": 34.84,
+        "diameterMm": 5,
+        "color": "#2a2023",
+        "drive": "hex"
+      },
+      {
+        "x": 145.43,
+        "y": 34.84,
+        "diameterMm": 5,
+        "color": "#2a2023",
+        "drive": "hex"
+      },
+      {
+        "x": 282.49,
+        "y": 34.84,
+        "diameterMm": 5,
+        "color": "#2a2023",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.otomachines.com/product/bebe-cherie/",
+      "label": "Maker's product page: size, photographs of top and back"
+    },
+    {
+      "url": "https://www.otomachines.com/wp-content/uploads/2026/04/UM_BBC.pdf",
+      "label": "User manual: controls, switches, outputs, power"
+    }
+  ]
+}

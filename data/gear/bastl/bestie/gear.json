@@ -1,0 +1,391 @@
+{
+  "id": "bastl/bestie",
+  "manufacturer": "Bastl Instruments",
+  "model": "Bestie",
+  "description": "Five-channel stereo mixer with boost, mutes and a feedback channel",
+  "kind": [
+    "mixer",
+    "effect"
+  ],
+  "size": {
+    "widthMm": 101,
+    "heightMm": 51,
+    "depthMm": 69
+  },
+  "body": {
+    "widthMm": 101,
+    "depthMm": 69,
+    "heightMm": 33,
+    "edgeMm": 1,
+    "feetMm": 3,
+    "color": "#19191b"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "level1",
+        "label": "Channel 1 level",
+        "xMm": 9.03,
+        "yMm": 20.37,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "level2",
+        "label": "Channel 2 level",
+        "xMm": 29.61,
+        "yMm": 20.37,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "level3",
+        "label": "Channel 3 level",
+        "xMm": 50.5,
+        "yMm": 31.28,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "level4",
+        "label": "Channel 4 level",
+        "xMm": 70.98,
+        "yMm": 20.37,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "level5",
+        "label": "Channel 5 level",
+        "xMm": 91.27,
+        "yMm": 20.37,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "mute1",
+        "label": "Channel 1 mute",
+        "xMm": 10.55,
+        "yMm": 44.37,
+        "kind": "button",
+        "diameterMm": 6.8,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mute2",
+        "label": "Channel 2 mute",
+        "xMm": 30.52,
+        "yMm": 44.37,
+        "kind": "button",
+        "diameterMm": 6.8,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mute3",
+        "label": "Channel 3 mute",
+        "xMm": 50.5,
+        "yMm": 44.37,
+        "kind": "button",
+        "diameterMm": 6.8,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mute4",
+        "label": "Channel 4 mute",
+        "xMm": 70.88,
+        "yMm": 44.37,
+        "kind": "button",
+        "diameterMm": 6.8,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mute5",
+        "label": "Channel 5 mute",
+        "xMm": 90.96,
+        "yMm": 44.37,
+        "kind": "button",
+        "diameterMm": 6.8,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "phones",
+        "label": "Headphones level",
+        "xMm": 50.4,
+        "yMm": 9.46,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#17181a",
+        "bodyColor": "#0e0f10",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "capFinish": "metal",
+        "faceShare": 0.9,
+        "riseMm": 14
+      },
+      {
+        "id": "prePost",
+        "label": "Headphones pre / post mute",
+        "xMm": 70.48,
+        "yMm": 8.52,
+        "kind": "button",
+        "diameterMm": 6.6,
+        "color": "#101113",
+        "bezel": "#1c1d20",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 6.08,
+        "y": 5.82,
+        "diameterMm": 5.2,
+        "color": "#232426",
+        "drive": "hex"
+      },
+      {
+        "x": 94.71,
+        "y": 5.82,
+        "diameterMm": 5.2,
+        "color": "#232426",
+        "drive": "hex"
+      },
+      {
+        "x": 6.08,
+        "y": 64.12,
+        "diameterMm": 5.2,
+        "color": "#232426",
+        "drive": "hex"
+      },
+      {
+        "x": 94.71,
+        "y": 64.12,
+        "diameterMm": 5.2,
+        "color": "#232426",
+        "drive": "hex"
+      }
+    ]
+  },
+  "front": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "in1L",
+        "label": "Input 1 left (stereo)",
+        "xMm": 14.81,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in1R",
+        "label": "Input 1 right (mono)",
+        "xMm": 26.67,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in2",
+        "label": "Input 2 (stereo)",
+        "xMm": 38.74,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in3",
+        "label": "Input 3 (stereo / feedback)",
+        "xMm": 50.6,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in4",
+        "label": "Input 4 (stereo)",
+        "xMm": 62.57,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in5L",
+        "label": "Input 5 left (stereo)",
+        "xMm": 74.53,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "in5R",
+        "label": "Input 5 right (mono)",
+        "xMm": 86.6,
+        "yMm": 8.73,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      }
+    ],
+    "controls": []
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "mixOut",
+        "label": "Mix out",
+        "xMm": 19.98,
+        "yMm": 9.1,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "phonesOut",
+        "label": "Headphones",
+        "xMm": 40.06,
+        "yMm": 9.1,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.0,
+        "nutColor": "#141416"
+      },
+      {
+        "id": "usb",
+        "label": "USB-C power",
+        "xMm": 82.24,
+        "yMm": 9.9,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9.4,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 66.62,
+        "yMm": 8.9,
+        "kind": "switch",
+        "diameterMm": 4,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "On",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "travelMm": 3,
+        "capWidthMm": 2.4,
+        "capLengthMm": 3.6,
+        "color": "#2a2b2e"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/instruments/bestie",
+      "label": "Maker's product page: size, photographs of all sides"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-bestie-web.pdf",
+      "label": "Manual: inputs, outputs, controls, power"
+    }
+  ]
+}

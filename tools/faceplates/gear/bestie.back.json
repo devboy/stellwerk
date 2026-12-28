@@ -1,0 +1,127 @@
+{
+  "variants": {
+    "bastl/bestie.back": {
+      "panel": "#19191b",
+      "ink": "#f4f4f2",
+      "white": "#f4f4f2",
+      "black": "#0c0c0d",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "OFF",
+      "at": [
+        60.64,
+        8.8
+      ],
+      "cap": 1.8,
+      "length": 4.4
+    },
+    {
+      "text": "ON",
+      "at": [
+        71.59,
+        8.8
+      ],
+      "cap": 1.8,
+      "length": 3.2
+    },
+    {
+      "text": "MIX OUT",
+      "at": [
+        19.98,
+        14.4
+      ],
+      "cap": 1.8,
+      "length": 10.5
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [
+        40.06,
+        14.4
+      ],
+      "cap": 1.8,
+      "length": 15.5
+    },
+    {
+      "text": "POWER",
+      "at": [
+        66.72,
+        14.4
+      ],
+      "cap": 1.8,
+      "length": 8
+    },
+    {
+      "text": "USB-C",
+      "at": [
+        82.34,
+        14.4
+      ],
+      "cap": 1.8,
+      "length": 7.6
+    },
+    {
+      "text": "BASTL",
+      "at": [
+        19.77,
+        22.2
+      ],
+      "cap": 3.4,
+      "length": 19,
+      "weight": 900
+    },
+    {
+      "text": "Bestie",
+      "at": [
+        46.44,
+        22.2
+      ],
+      "cap": 6.0,
+      "length": 28,
+      "weight": 900
+    },
+    {
+      "text": "POST",
+      "at": [
+        73.62,
+        20.2
+      ],
+      "cap": 1.4,
+      "length": 13
+    },
+    {
+      "text": "SOUND",
+      "at": [
+        76.05,
+        22.2
+      ],
+      "cap": 1.4,
+      "length": 17
+    },
+    {
+      "text": "BESTEREOFRIEND",
+      "at": [
+        74.03,
+        24.2
+      ],
+      "cap": 1.6,
+      "length": 22
+    }
+  ]
+}

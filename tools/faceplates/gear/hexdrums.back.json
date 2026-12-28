@@ -1,0 +1,279 @@
+{
+  "variants": {
+    "erica-synths/hexdrums.back": {
+      "panel": "#1f1f21",
+      "ink": "#ececea",
+      "yellow": "#e3c21c",
+      "black": "#0d0d0e",
+      "gold": "#a59a6a",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        47.77,
+        28.98,
+        8.32,
+        9.82
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.4
+    },
+    {
+      "ring": [
+        51.78,
+        33.89
+      ],
+      "r": 2.6
+    },
+    {
+      "text": "CRASH OUT",
+      "at": [
+        221.33,
+        6.14
+      ],
+      "cap": 1.7,
+      "length": 11.7
+    },
+    {
+      "text": "OH OUT",
+      "at": [
+        242.85,
+        6.14
+      ],
+      "cap": 1.7,
+      "length": 7.8
+    },
+    {
+      "text": "RIDE OUT",
+      "at": [
+        221.33,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "CH OUT",
+      "at": [
+        242.85,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 7.8
+    },
+    {
+      "text": "RIMSHOT OUT",
+      "at": [
+        265.23,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 14.3
+    },
+    {
+      "text": "CLAP OUT",
+      "at": [
+        287.6,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "SNARE OUT",
+      "at": [
+        309.69,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 11.7
+    },
+    {
+      "text": "MACHINE OUT",
+      "at": [
+        330.92,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 14.3
+    },
+    {
+      "text": "BD 2 OUT",
+      "at": [
+        353.59,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "BD 1 OUT",
+      "at": [
+        375.39,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "ON/OFF",
+      "at": [
+        31.7,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 7.8
+    },
+    {
+      "text": "12 VDC",
+      "at": [
+        51.78,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 7.8
+    },
+    {
+      "text": "RIGHT OUT",
+      "at": [
+        71.58,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 11.7
+    },
+    {
+      "text": "LEFT OUT",
+      "at": [
+        93.38,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [
+        115.47,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 13.0
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [
+        145.02,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        166.25,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 9.1
+    },
+    {
+      "text": "USB",
+      "at": [
+        191.5,
+        16.21
+      ],
+      "cap": 1.7,
+      "length": 3.9
+    },
+    {
+      "text": "CLOCK IN",
+      "at": [
+        419.0,
+        6.14
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "RESET IN",
+      "at": [
+        397.19,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 10.4
+    },
+    {
+      "text": "CLOCK OUT",
+      "at": [
+        419.0,
+        40.53
+      ],
+      "cap": 1.7,
+      "length": 11.7
+    },
+    {
+      "text": "MASTER",
+      "at": [
+        83.05,
+        11.79
+      ],
+      "cap": 1.7,
+      "length": 8,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 19,
+        "height": 3.6
+      }
+    },
+    {
+      "text": "HEX",
+      "at": [
+        293.63,
+        14.74
+      ],
+      "cap": 10,
+      "length": 42,
+      "weight": 300
+    },
+    {
+      "text": "DRUMS",
+      "at": [
+        356.17,
+        14.74
+      ],
+      "cap": 10,
+      "length": 86,
+      "weight": 900
+    },
+    {
+      "text": "ERICA SYNTHS x HEXINVERTER",
+      "at": [
+        331.78,
+        47.16
+      ],
+      "cap": 3.2,
+      "length": 104
+    }
+  ]
+}

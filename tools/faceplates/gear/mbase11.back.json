@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "jomox/mbase11.back": {
+      "panel": "#4c6466",
+      "ink": "#c3d0d0",
+      "red": "#ff6b30",
+      "black": "#141517",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        114.83,
+        16.5
+      ],
+      "r": 3.2,
+      "fill": "$black"
+    },
+    {
+      "ring": [
+        114.83,
+        16.5
+      ],
+      "r": 0.9,
+      "fill": "$ink"
+    },
+    {
+      "text": "ON/OFF",
+      "at": [
+        131.3,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 11
+    },
+    {
+      "text": "9V DC",
+      "at": [
+        114.83,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 9
+    },
+    {
+      "text": "Midi In",
+      "at": [
+        90.31,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 10
+    },
+    {
+      "text": "Midi Out",
+      "at": [
+        57.56,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 12
+    },
+    {
+      "text": "X Trig In",
+      "at": [
+        35.83,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 13
+    },
+    {
+      "text": "Audio Out",
+      "at": [
+        15.48,
+        2.77
+      ],
+      "cap": 2.0,
+      "length": 14
+    }
+  ]
+}
