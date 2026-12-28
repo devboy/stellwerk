@@ -57,53 +57,16 @@ jobs:
           include-hidden-files: true
           retention-days: 1
 
+  # All on one Mac, one thing after the other: they are few at GitHub, and a second or third often never comes.
   walk:
     needs: pages
     if: needs.pages.outputs.news == 'true' || github.event_name == 'workflow_dispatch'
-    name: walk in ${{ matrix.browser }}
     runs-on: macos-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - browser: chrome
-          # What is most likely to differ there: that 3D opens at all, its shaders, the pointer.
-          - browser: firefox
-            walks: firstVisit lookAround patching twoRacks rings
-          - browser: webkit
-            walks: firstVisit lookAround patching twoRacks rings
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/toolchain
-      - if: matrix.browser != 'chrome'
-        run: web/node_modules/.bin/playwright-core install '${{ matrix.browser }}'
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: pages
-          path: build/night
-      - env:
-          WALKS: ${{ inputs.walks || matrix.walks }}
-        # Names of walks are single words, to be taken apart here.
-        run: node --experimental-strip-types web/walk/night/run.ts build/night/now build/night/before build/walk '--${{ matrix.browser }}' $WALKS
-      - if: always()
-        run: cat build/walk/night.md >> "$GITHUB_STEP_SUMMARY"
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: walk-${{ matrix.browser }}
-          path: build/walk
-          retention-days: 7
-
-  # Every picture against the day before, one in 4K among them. A difference is to be looked at and may be meant, so it
-  # never becomes an issue.
-  pictures:
-    needs: pages
-    if: needs.pages.outputs.news == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
+    env:
+      WALKS: ${{ inputs.walks }}
+      # What is most likely to differ in another browser: that 3D opens at all, its shaders, the pointer.
+      ELSEWHERE: firstVisit lookAround patching twoRacks rings
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -113,23 +76,37 @@ jobs:
         with:
           name: pages
           path: build/night
-      # The report names a picture that could not be taken.
+      # Names of walks are single words, to be taken apart here.
       - run: |
+          node --experimental-strip-types web/walk/night/run.ts build/night/now build/night/before build/walks/chrome $WALKS
+          cat build/walks/chrome/night.md >> "$GITHUB_STEP_SUMMARY"
+      - if: ${{ !cancelled() && !inputs.walks }}
+        run: |
+          web/node_modules/.bin/playwright-core install firefox webkit
+          for browser in firefox webkit; do
+            node --experimental-strip-types web/walk/night/run.ts build/night/now build/night/before "build/walks/$browser" "--$browser" $ELSEWHERE
+            cat "build/walks/$browser/night.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+      # Every picture against the day before, one in 4K among them. A difference is to be looked at and may be meant, so it
+      # never becomes an issue. The report names a picture that could not be taken.
+      - if: ${{ !cancelled() && !inputs.walks }}
+        run: |
           for day in before now; do
             node --experimental-strip-types web/tools/pictures/take.ts "build/night/$day" "build/pictures/$day" || true
           done
-      - run: |
           node --experimental-strip-types web/tools/pictures/report.ts build/pictures/before build/pictures/now build/pictures/out > build/pictures/report.txt || true
           { echo '## Pictures against the day before'; echo; sed 's/^/    /' build/pictures/report.txt; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pictures
-          path: build/pictures/out
+          name: walks
+          path: |
+            build/walks
+            build/pictures/out
           if-no-files-found: ignore
           retention-days: 7
 
-  # Macs are few at GitHub. What has none after a quarter of an hour is named; where none has come at all the night is left
-  # out. GitHub gives up what still waits a little later, and the next night takes the place of this one.
+  # Where no Mac has come after a quarter of an hour the night is left out, and never waits for the next.
   patience:
     needs: pages
     if: needs.pages.outputs.news == 'true' || github.event_name == 'workflow_dispatch'
@@ -140,21 +117,18 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - id: macs
+      - id: mac
         run: |
-          mac_jobs() {
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" \
-              -q '.jobs[] | select(.name == "pictures" or (.name | startswith("walk"))) | [.name, .conclusion // .status] | @tsv'
-          }
           for _ in $(seq 30); do
             sleep 30
-            waiting=$(mac_jobs | awk -F'\t' '$2 ~ /^(queued|waiting|pending|cancelled)$/ { print $1 }')
-            [ -n "$waiting" ] || exit 0
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" -q '.jobs[] | select(.name == "walk") | .conclusion // .status')
+            # GitHub gives up by itself too, at about the same time.
+            case "$state" in cancelled) break ;; queued | waiting | pending | '') ;; *) exit 0 ;; esac
           done
-          echo "No Mac came within a quarter of an hour for: $(echo "$waiting" | paste -sd, - | sed 's/,/, /g')." | tee -a "$GITHUB_STEP_SUMMARY"
-          [ "$(echo "$waiting" | wc -l)" -lt "$(mac_jobs | wc -l)" ] || echo "none=true" >> "$GITHUB_OUTPUT"
+          echo "No Mac came within a quarter of an hour: nothing was walked this night." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "came=false" >> "$GITHUB_OUTPUT"
       # A step of its own: the summary is kept when the one before has ended.
-      - if: steps.macs.outputs.none == 'true'
+      - if: steps.mac.outputs.came == 'false'
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
 
   issues:
@@ -169,11 +143,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Of those that found a Mac.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: walk-*
-          path: build/walks
+          name: walks
+          path: build
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
