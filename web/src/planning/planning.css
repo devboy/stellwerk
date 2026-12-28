@@ -1,6 +1,7 @@
 .planning-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin-inline: -12px; }
 .planning-rows > section { padding-bottom: var(--gap-3); }
 .planning-rows > section > .k-heading { padding: var(--gap-2) 12px; }
+.planning-rows > .planning-others { padding: var(--gap-4) 12px var(--gap-2); }
 /* The list reaches to the edge of its column, so the ring of the row with the keyboard lies inside the row. */
 :is(.planning-rows, .planning-deleted) .k-row:focus-visible { outline-offset: -2px; box-shadow: none; }
 .planning-row { min-width: 0; border-radius: var(--round); }

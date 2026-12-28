@@ -166,6 +166,13 @@ export const EDITS = [
     params: { thing: string('Id of the device on the desk.') },
   },
   {
+    name: 'rename_desk',
+    title: 'Name the desk',
+    description: 'Gives the desk a name of its own. An empty name takes it back.',
+    reads: false,
+    params: { name: string('What the desk is to be called.', NAME_LENGTH) },
+  },
+  {
     name: 'plug_cable',
     title: 'Plug in a cable',
     description: 'Plugs a new cable between two jacks.',

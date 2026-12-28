@@ -2,7 +2,7 @@ import type { Desk, RackVersion } from '../../generated/contracts.ts';
 
 /** What is said when a new rack lands on a desk of its own, or nothing where it joins the one in view. */
 export const leftDeskWords = (rack: string, joins: boolean): string | null =>
-  joins ? null : `${rack} is under All racks`;
+  joins ? null : `${rack} is under Desks and racks`;
 
 /** Whether the desk in view, as it is seen, stays there when these racks go: it has devices and no other rack. */
 export const staysWithout = ({ things }: Desk, going: ReadonlySet<string>): boolean =>

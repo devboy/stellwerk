@@ -113,3 +113,12 @@ test('the tags of the cables come along, are told, and are put on once every cab
   assert.deepEqual(deskOps(next, moved).at(-1), { tag: { tag: { ...said('new', 'New'), connectionIds: ['d'] } } });
   assert.deepEqual(deskOps(mine, mine), []);
 });
+
+test('the name of a desk comes with it, and one without leaves one’s own', () => {
+  const mine = { ...desk('on-rack', [rack('a', 'low-end')]), name: 'Studio' },
+    named = { ...theirs, name: 'Live set' };
+  assert.equal(asHere(theirs, mine, 'new', here).name, 'Studio');
+  assert.equal(asHere(named, mine, 'new', here).name, 'Live set');
+  // Brought in as a desk of its own, it is called as it was.
+  assert.deepEqual(deskOps(desk('new', []), asHere(named, null, 'new', here)).at(-1), { rename: { name: 'Live set' } });
+});

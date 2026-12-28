@@ -16,7 +16,7 @@ scenario('pointer: another rack of the desk is taken to hand', startServer, asyn
   const devices = await app.gearOnDesk().count();
   await page.keyboard.press('b');
   const racks = page.getByTestId('planning-racks');
-  await racks.getByRole('button', { name: /^Night Shift\b/ }).hover();
+  await racks.getByRole('button', { name: /^Night Shift\b.*module/ }).hover();
   await racks.getByRole('button', { name: 'Duplicate as variation' }).first().click();
   await page.getByRole('textbox', { name: 'Name of the rack' }).fill('Spare');
   await page.keyboard.press('Enter');

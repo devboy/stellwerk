@@ -6,6 +6,7 @@ import { isLocked, versions } from '../model/workspace';
 import { AS_LOCKED } from '../store/planningClient';
 import type { RackSizes } from '../store/useRackSizes';
 import type { Planner } from '../usePlanner';
+import type { ListedRack } from '../model/deskList';
 import type { DeskRow } from './useDeskRows';
 import { NameForm, Rows, RowWithTools, when } from './parts';
 
@@ -19,9 +20,11 @@ type Props = {
   showDeleted: boolean;
   onShowDeleted(show: boolean): void;
   onHere(id: string): void;
-  /** The desks without a rack, listed like the racks. */
+  /** The desks that are listed, each with its racks, and the racks that stand on none of them. */
   desks: readonly DeskRow[];
+  others: readonly ListedRack[];
   onOpenDesk(id: string): void;
+  onRenameDesk(id: string, name: string): Promise<unknown>;
   onDeleteDesk(id: string): void;
   onOpen(id: string): void;
   onRename(id: string): void;
@@ -33,7 +36,7 @@ type Props = {
   onClose(): void;
 };
 
-/** All racks with their variations, each with what can be done to it. */
+/** The desks with their racks and the racks on no desk, each with what can be done to it. */
 export function RacksSheet({
   planner,
   sizes,
@@ -48,13 +51,15 @@ export function RacksSheet({
   onDuplicate,
   onDelete,
   desks,
+  others,
+  onRenameDesk,
   onOpenDesk,
   onDeleteDesk,
   onNew,
   onCompareOutside,
   onClose,
 }: Props) {
-  const { open, families, workspace } = planner,
+  const { open, workspace } = planner,
     deleted = deletedGroups(workspace);
   const looking = (name: string) => `Looking at ${name}.`,
     { deskName } = planner.workbench,
@@ -65,13 +70,17 @@ export function RacksSheet({
       : open.deletedAt
         ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
         : `${open.name} is open.`;
-  const row = (version: RackVersion, isVariation: boolean) => {
-    const size = sizes.of(version.id),
+  const isVariationOf = new Map(
+    planner.families.flatMap(({ variations }) => variations.map(({ id }) => [id, true] as const)),
+  );
+  const row = (version: RackVersion, inset: boolean, under = '') => {
+    const isVariation = isVariationOf.has(version.id),
+      size = sizes.of(version.id),
       locked = isLocked(workspace, version.id);
     return (
       <RowWithTools
-        key={version.id}
-        inset={isVariation}
+        key={under + version.id}
+        inset={inset}
         onHere={() => onHere(version.id)}
         below={
           renaming === version.id && (
@@ -131,7 +140,7 @@ export function RacksSheet({
   return (
     <Sheet
       size="beside"
-      title="Racks"
+      title="Desks and racks"
       detail={shown ? looking(shown) : atRest}
       mayRead={[atRest, ...versions(workspace).map(({ name }) => looking(name))]}
       onClose={onClose}
@@ -144,35 +153,45 @@ export function RacksSheet({
             <Button onClick={() => void planner.acceptChange()}>That is fine</Button>
           </p>
         )}
-        <Rows label="Racks">
-          {[
-            ...families.flatMap(({ rack, variations }) => [
-              row(rack, false),
-              ...variations.map(variation => row(variation, true)),
-            ]),
-            ...desks.map(({ id, name, detail, openNow }) => (
-              <RowWithTools
-                key={id}
-                inset={false}
-                onHere={() => onHere(id)}
-                below={false}
-                tools={
+        <Rows label="Desks and racks">
+          {desks.flatMap(({ id, name, own, unnamed, detail, openNow, racks }) => [
+            <RowWithTools
+              key={id}
+              onHere={() => onHere(id)}
+              below={
+                renaming === id && (
+                  <NameForm
+                    label="Name"
+                    action="Rename"
+                    proposal={own}
+                    fallback={unnamed}
+                    onClose={onRenamed}
+                    onName={wanted => onRenameDesk(id, wanted).then(onRenamed)}
+                  />
+                )
+              }
+              tools={
+                <>
+                  <IconButton icon="edit" label="Rename" keys={['R']} side="left" onClick={() => onRename(id)} />
                   <IconButton icon="remove" label="Delete" keys={['⌫']} side="left" onClick={() => onDeleteDesk(id)} />
-                }
-              >
-                <ListRow
-                  onPoint={pointed => {
-                    if (pointed) onHere(id);
-                  }}
-                  title={name}
-                  detail={detail}
-                  icon="desk"
-                  on={openNow}
-                  onClick={() => onOpenDesk(id)}
-                />
-              </RowWithTools>
-            )),
-          ]}
+                </>
+              }
+            >
+              <ListRow
+                onPoint={pointed => {
+                  if (pointed) onHere(id);
+                }}
+                title={name}
+                detail={detail}
+                icon="desk"
+                on={openNow}
+                onClick={() => onOpenDesk(id)}
+              />
+            </RowWithTools>,
+            ...racks.map(version => row(version, true, `${id}/`)),
+          ])}
+          {desks.length > 0 && others.length > 0 && <h3 className="k-heading planning-others">Other racks</h3>}
+          {others.map(({ version, inset }) => row(version, inset))}
         </Rows>
         <div className="planning-actions">
           <Button look="main" icon="plus" onClick={onNew}>

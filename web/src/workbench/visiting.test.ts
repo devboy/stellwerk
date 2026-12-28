@@ -29,6 +29,14 @@ test('the bar names and measures the rack in the picture, also after going to an
   assert.equal(rackInBar({ ...named, title: coming, shown: null }).project, drums);
 });
 
+test('on a shared desk with a name, the word on the link marks the desk and not the rack', () => {
+  const shown = look('rack', synths);
+  shown.visit.table.desk = { name: 'Live set' } as Desk;
+  const bar = rackInBar({ shown, title: { mark: 'Link', text: 'Live set' }, rackName: 'My own', project: own });
+  assert.equal(bar.title.mark, undefined);
+  assert.equal(bar.title.text, 'Synths');
+});
+
 test('whatever is about one’s own racks asks to make this one’s own first, and looking around goes on', () => {
   const did: string[] = [];
   const action = (id: string, more: Partial<Action> = {}): Action => ({

@@ -2,6 +2,7 @@ package app
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"slices"
 	"strings"
@@ -53,7 +54,7 @@ func (a App) SaveDeskFile(_ context.Context, q contract.DeskQuery) (contract.Fil
 		table.Racks[thing.Rack] = rack
 		racks, names = append(racks, rack.Project), append(names, rack.Name)
 	}
-	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName("Desk "+strings.Join(names, " ")), time.Now())
+	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName(cmp.Or(d.Name, "Desk "+strings.Join(names, " "))), time.Now())
 }
 
 // keptDesk is a desk worth handing on, by its id, as it is seen: a deleted rack keeps its place there and does not go along.

@@ -2,7 +2,7 @@
  * The racks that are open, as one thing: the state of the one in view and of its desk, or of a desk by itself, and what
  * can be done with them. Which those are is said by `inView`.
  */
-import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
+import type { Desk, DeskOp, ModuleChoice, Project } from '../../generated/contracts';
 import { tagStep, type TagEdit } from '../../model/desk/cableTags.ts';
 import { deskInSight, sparingUnseen } from '../../model/desk/inSight.ts';
 import { messageOf } from '../session/store.ts';
@@ -239,6 +239,32 @@ export function createRacks(
     const all = [...desk.first, ...(await forKept(desk.key.slice(DESK.length), ops))];
     return gathered(hub.together([{ id: desk.key, make: onDesk(held => held.apply(all, title)) }], { title }));
   }
+  /**
+   * One change of any kept desk, and with it the deletion of these racks, which the next Undo takes back also while
+   * another desk is in view.
+   */
+  async function changeKept(
+    id: string,
+    title: string,
+    opsFor: (desk: Desk) => DeskOp[],
+    racks: readonly string[] = [],
+  ): Promise<boolean> {
+    const key = DESK + id,
+      held = await hub.open(key);
+    if (!held) return false;
+    await held.follow();
+    const desk = deskDocuments.get(id)?.state().desk,
+      ops = desk ? opsFor(desk) : [];
+    if (!ops.length) return false;
+    const made = onDesk(desk => desk.apply(ops, title)),
+      lastly = racks.length ? () => desks.setDeleted(racks, true) : undefined;
+    try {
+      return await gathered(hub.together([{ id: key, make: made }], { title, deleted: racks, lastly }));
+    } catch (cause) {
+      page.set({ error: messageOf(cause) });
+      return false;
+    }
+  }
   /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
   async function changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
     const { rack } = view.now();
@@ -312,28 +338,22 @@ export function createRacks(
     changeDesk,
     changeBoth,
     /**
-     * Takes all that stands on a desk off it, also what is not seen, and deletes these racks with it. The next Undo takes
-     * all of it back, also while another desk is in view.
+     * Takes all that stands on a desk off it, also what is not seen, and its name, and deletes these racks with it. The
+     * next Undo takes all of it back, also while another desk is in view.
      */
-    async deleteDesk(id: string, racks: readonly string[] = []): Promise<boolean> {
-      const key = DESK + id;
-      const held = await hub.open(key);
-      if (!held) return false;
-      await held.follow();
-      const ops = (deskDocuments.get(id)?.state().desk.things ?? []).map((thing): DeskOp => ({
-        takeAway: { thing: thing.id },
-      }));
-      if (!ops.length) return false;
-      const title = 'Deleted a desk',
-        made = onDesk(desk => desk.apply(ops, title)),
-        lastly = racks.length ? () => desks.setDeleted(racks, true) : undefined;
-      try {
-        return await gathered(hub.together([{ id: key, make: made }], { title, deleted: racks, lastly }));
-      } catch (cause) {
-        page.set({ error: messageOf(cause) });
-        return false;
-      }
-    },
+    deleteDesk: (id: string, racks?: readonly string[]) =>
+      changeKept(
+        id,
+        'Deleted a desk',
+        ({ things, name }) => [
+          ...things.map(({ id }): DeskOp => ({ takeAway: { thing: id } })),
+          ...(name ? [{ rename: { name: '' } }] : []),
+        ],
+        racks,
+      ),
+    /** Names a desk that is not in view; the one in view is named by the edit, like any change of it. */
+    renameDesk: (id: string, name: string) =>
+      changeKept(id, 'Renamed a desk', desk => ((desk.name ?? '') === name ? [] : [{ rename: { name } }])),
     /**
      * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
      * or the desk's alone where no rack is in view, as they are when its turn comes.

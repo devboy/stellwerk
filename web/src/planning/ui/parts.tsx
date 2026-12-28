@@ -4,13 +4,17 @@ import { isTyping } from '../../workbench/keys';
 
 const STOPS = 'input[type=text], textarea, .k-row';
 
-/** Rows the arrow keys walk through. The one that is on, or else the first, has the keyboard from the start, unless something asks to be typed into. */
+/**
+ * Rows the arrow keys walk through. The one that is on, or else the first, has the keyboard from the start, unless
+ * something asks to be typed into. Of several that are on it is the last, which lies within the others: the keys, the
+ * one to delete among them, are then about the open rack and not about the desk it stands on.
+ */
 export function Rows({ label, children }: { label: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!isTyping(document.activeElement))
       (
-        root.current?.querySelector<HTMLElement>('.k-row[aria-pressed=true]') ??
+        [...(root.current?.querySelectorAll<HTMLElement>('.k-row[aria-pressed=true]') ?? [])].at(-1) ??
         root.current?.querySelector<HTMLElement>('.k-row')
       )?.focus({ preventScroll: true });
   }, []);
@@ -79,12 +83,15 @@ export function RowWithTools({
 export function NameForm({
   label,
   proposal,
+  fallback,
   action,
   onName,
   onClose,
 }: {
   label: string;
   proposal: string;
+  /** What it is called without a name; then the field may be left empty. */
+  fallback?: string;
   action: string;
   /** Resolves once the name is used, or could not be. */ onName(name: string): Promise<unknown>;
   onClose(): void;
@@ -99,9 +106,10 @@ export function NameForm({
     input?.select();
     return () => cameFrom?.focus({ preventScroll: true });
   }, []);
+  const named = fallback !== undefined || !!name.trim();
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (busy || !name.trim()) return;
+    if (busy || !named) return;
     setBusy(true);
     void onName(name.trim()).finally(() => setBusy(false));
   };
@@ -118,8 +126,16 @@ export function NameForm({
         }
       }}
     >
-      <TextField label={label} type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
-      <Button look="main" onClick={() => form.current?.requestSubmit()} disabled={busy || !name.trim()}>
+      <TextField
+        label={label}
+        type="text"
+        value={name}
+        placeholder={fallback}
+        maxLength={200}
+        autoComplete="off"
+        onChange={setName}
+      />
+      <Button look="main" onClick={() => form.current?.requestSubmit()} disabled={busy || !named}>
         {action}
       </Button>
     </form>

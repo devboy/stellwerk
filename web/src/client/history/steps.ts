@@ -21,7 +21,7 @@ export type Step = {
   at: number;
   title?: string;
   parts: readonly Part[];
-  /** The racks it deleted from the list of racks. Set, even if to none, it is a deletion, which counts on every desk. */
+  /** The racks it deleted. Set, even if to none, it was done in the list of desks and racks, which counts on every desk. */
   deleted?: readonly string[];
   /** The desk it was made on, or the rack where that stood on none. A deletion is of no single one. */
   on?: DocumentId;

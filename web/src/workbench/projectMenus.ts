@@ -46,3 +46,16 @@ export function menuEntries(plan: MenuPlan, actions: readonly Action[]): MenuEnt
     }),
   );
 }
+
+/** The menu of a desk's name: to rename it, the desks to go to, of which one is chosen, and a new one. */
+export function deskMenu(actions: readonly Action[]): MenuEntry[] {
+  const desks = actions.flatMap(({ id }) => (id.startsWith('planning.desk.open.') ? [id] : []));
+  return menuEntries(
+    [
+      ['', ['planning.desk.rename']],
+      ['Desks', desks],
+      ['', ['planning.new-desk']],
+    ],
+    actions,
+  ).map(entry => (entry.group === 'Desks' ? { ...entry, find: true } : entry));
+}

@@ -10,6 +10,7 @@ import (
 	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -254,6 +255,17 @@ func TestEverythingKeepsTheOldFormatUntilThereIsAPassport(t *testing.T) {
 
 	if found := read(t, core, k, plain.Content); found.Kind != archive.KindEverything {
 		t.Fatalf("%+v", found)
+	}
+}
+
+func TestTheFileOfANamedDeskGoesByItsName(t *testing.T) {
+	core, k := withGear(t), newKept()
+	made, _ := laidOut(t, core, k)
+	must[contract.ChangedDesk](t, core, k, "changeDesk", desk.DeskChange{ID: "two", Desk: "d", Base: made.Revision, Ops: []desk.DeskOp{{Rename: &desk.RenameDesk{Name: "Live set"}}}}, nil)
+	file := must[contract.File](t, core, k, "saveDeskFile", contract.DeskQuery{Desk: "d"}, nil)
+	found := must[contract.FileIdentity](t, core, k, "identifyFile", contract.FileUpload{}, map[string][]byte{"file": file.Content})
+	if found.Name != "Live set" || file.Name != "live-set.stellwerk" {
+		t.Fatalf("%q in %q", found.Name, file.Name)
 	}
 }
 
