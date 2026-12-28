@@ -1,7 +1,7 @@
 import type { Project } from '../generated/contracts';
 import { gather } from './actions';
 import { AboutSheet } from './AboutSheet';
-import type { Action, Feature, Workbench } from './api';
+import type { Action, Feature } from './api';
 import { CommandSearch } from './CommandSearch';
 import { coreActions, type WorkbenchInside } from './coreActions';
 import { DisplaySheet } from './DisplaySheet';
@@ -16,7 +16,7 @@ import { DESK_CHOICE } from '../desk/useDesk';
 type Props = {
   workbench: WorkbenchInside;
   view: ReturnType<typeof useWorkbench>;
-  /** The rack in view as it is drawn, or none. */
+  /** The rack as it is drawn, with the hand in it. */
   shown: Project | undefined;
   features: readonly Feature[];
   files: Action[];
@@ -37,6 +37,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
     case 'modules':
       return workbench.rack && <ModuleSearch workbench={workbench} rack={workbench.rack} />;
     case 'place':
+      // Only modules are placed, which there are with a rack alone.
       return shown && <PlaceSearch workbench={workbench} shown={shown} />;
     case 'keys':
       return (

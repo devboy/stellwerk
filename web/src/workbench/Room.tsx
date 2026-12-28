@@ -87,10 +87,10 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       ?.run();
   useTestHook(workbench, scene?.menuCableId ?? null, actions, busy);
 
-  const focused = focusOf(workbench),
-    menuCableId = scene?.menuCableId ?? null,
-    /** The rack that is written and spoken about, as it is drawn. */
-    shown = scene?.rack?.project ?? workbench.rack?.project;
+  /** The rack that is written and spoken about, as it is drawn; none without one in view. */
+  const shown = scene?.rack?.project,
+    focused = focusOf(workbench),
+    menuCableId = scene?.menuCableId ?? null;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
     cableMenu: scene && menuCableId && workbench.rack && (

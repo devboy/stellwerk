@@ -10,7 +10,7 @@ export type PhotoStudio = {
   /** Runs one job after another, as there is only one rack. Each ends early once its signal says so. */
   work<Result>(job: (signal: AbortSignal) => Promise<Result>, stop?: AbortSignal): Promise<Result>;
   /** Stops what is running, lets it put everything back, and then returns the rack. The ordinary view shows no trace of it. */
-  close(): void;
+  close(): Promise<void>;
 };
 
 const LOOK_AGAIN_MS = 80;
@@ -22,7 +22,7 @@ export async function openPhotoStudio(
   signal: AbortSignal,
 ): Promise<PhotoStudio | null> {
   while (!signal.aborted) {
-    const lent = await sceneNow()?.lend();
+    const lent = await sceneNow()?.lend(signal);
     if (!lent) {
       await new Promise(resolve => setTimeout(resolve, LOOK_AGAIN_MS));
       continue;
@@ -49,7 +49,7 @@ export async function openPhotoStudio(
       },
       close() {
         closing.abort();
-        void last.then(() => {
+        return last.then(() => {
           darkroom.dispose();
           set.giveBack();
         });

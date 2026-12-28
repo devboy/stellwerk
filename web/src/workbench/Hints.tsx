@@ -117,7 +117,7 @@ export function Hints({
 }: {
   workbench: WorkbenchInside;
   actions: readonly Action[];
-  /** The rack in view with the hand in it, or none. */
+  /** The rack with the hand in it, if one is in view. */
   shown: Project | undefined;
   /** Shows a newcomer around while the hand is empty. */
   guide: ReactNode;
@@ -125,11 +125,11 @@ export function Hints({
 }) {
   const { hand } = workbench,
     carried = hand.kind === 'modules' ? hand.modules : null;
+  // Modules are only carried over a rack, so there is one wherever some are.
   const room = useMemo((): Room | null => carried && roomFor(shown!, carried), [shown, carried]);
   const stuck = room?.room === false ? room : null;
   const pointed = usePointedModule(workbench),
     refusal = hand.kind === 'cable' && shown ? refusalAt(shown, pointed) : null;
-  // Modules are only ever in the hand with a rack in view.
   const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown!, hand.modules, hand.drop) : null;
   const offeredPlace = useMemo(
     () =>

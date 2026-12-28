@@ -1,15 +1,18 @@
 /**
  * Keeps the 3D studio shut on a machine that could not draw it well, or because the user would rather not wait for it.
- * Somebody who asks for 3D all the same gets it, lighter.
+ * Somebody who asks for 3D all the same gets it, lighter. A picture borrows it: nothing of what was chosen changes, and
+ * the view is the user's own again once it is given back.
  */
 import { useSyncExternalStore } from 'react';
-import { changePreference } from '../client/preferences';
-import { judge, type GraphicsSignals } from './machine';
+import { changePreference } from '../client/preferences.ts';
+import { judge, type GraphicsSignals } from './machine.ts';
 
 /** Why it is shut: the machine is too slow for it, or the user did not want to wait. */
 export type Held = 'slow' | 'chosen' | null;
 
 let held: Held = null,
+  borrowers = 0,
+  lookers = 0,
   signals: GraphicsSignals | null = null;
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
@@ -18,10 +21,11 @@ const subscribe = (listener: () => void) => {
     listeners.delete(listener);
   };
 };
+const tell = () => listeners.forEach(listener => listener());
 const hold = (next: Held) => {
   if (next === held) return;
   held = next;
-  listeners.forEach(listener => listener());
+  tell();
 };
 
 /** Whether the user has asked for 3D on this slow machine before. */
@@ -49,6 +53,30 @@ export const studioGate = {
     }
     hold(null);
   },
+  /** Why the view is kept flat, also while the studio is borrowed. */
+  held: () => held,
+  borrowed: () => borrowers > 0,
+  /** Whether 3D is to be seen for as long as it is borrowed. */
+  seen: () => lookers > 0,
+  /**
+   * Has the studio built until it is given back by calling what this returns: unseen behind what covers it, or `seen`
+   * where the picture is framed in the 3D view itself.
+   */
+  borrow(seen = false): () => void {
+    borrowers += 1;
+    lookers += Number(seen);
+    tell();
+    let out = true;
+    return () => {
+      if (!out) return;
+      out = false;
+      borrowers -= 1;
+      lookers -= Number(seen);
+      tell();
+    };
+  },
 };
 
-export const useStudioHeld = () => useSyncExternalStore(subscribe, () => held);
+export const useStudioHeld = () => useSyncExternalStore(subscribe, studioGate.held);
+export const useStudioSeen = () => useSyncExternalStore(subscribe, studioGate.seen);
+export const useStudioBorrowed = () => useSyncExternalStore(subscribe, studioGate.borrowed);
