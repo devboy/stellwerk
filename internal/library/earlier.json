@@ -1501,6 +1501,10 @@
 	"endorphin-es/airstreamer": [
 		"d0b5de26057e4502"
 	],
+	"endorphin-es/autopilot": [
+		"db5f4cb058a083c7",
+		"f8ad7cb61c5c0afa"
+	],
 	"endorphin-es/autopilot-1u": [
 		"584983236c6fed95"
 	],
@@ -1513,6 +1517,10 @@
 	"endorphin-es/cockpit-1u": [
 		"04a1bcfc2150ad81",
 		"9b3d0f9195822aa6"
+	],
+	"endorphin-es/cockpit-2": [
+		"590e4a86bfd11d49",
+		"a5011f8f473aafe1"
 	],
 	"endorphin-es/cockpit-x-1u": [
 		"e8ad2321c26414b4"

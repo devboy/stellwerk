@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "tc-electronic/finalizer-express.top": {
+   "panel": "#1d1c20",
+   "ink": "#eeeeea",
+   "glass": "#08090a",
+   "slot": "#050506",
+   "slot0": "#020203",
+   "edge": "#4a4a50",
+   "finish": "anodised"
+  }
+ },
+ "maker": "TC Electronic",
+ "name": "Finalizer Express",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": []
+}

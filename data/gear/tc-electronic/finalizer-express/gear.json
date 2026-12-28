@@ -1,0 +1,703 @@
+{
+  "id": "tc-electronic/finalizer-express",
+  "manufacturer": "TC Electronic",
+  "model": "Finalizer Express",
+  "description": "Three-band studio mastering processor in one rack unit, with analog, AES/EBU, S/PDIF and optical inputs and outputs",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 483,
+    "heightMm": 44,
+    "depthMm": 208
+  },
+  "body": {
+    "widthMm": 483,
+    "depthMm": 208,
+    "heightMm": 44,
+    "edgeMm": 1,
+    "feetMm": 0,
+    "color": "#1b1b1e"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": []
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "inL",
+        "label": "Analog in L",
+        "xMm": 93.33,
+        "yMm": 20.64,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "inR",
+        "label": "Analog in R",
+        "xMm": 122.29,
+        "yMm": 20.64,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "outL",
+        "label": "Analog out L",
+        "xMm": 147.86,
+        "yMm": 20.64,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "outR",
+        "label": "Analog out R",
+        "xMm": 176.5,
+        "yMm": 20.64,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "aesIn",
+        "label": "AES/EBU in",
+        "xMm": 316.35,
+        "yMm": 20.64,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "aesOut",
+        "label": "AES/EBU out",
+        "xMm": 342.54,
+        "yMm": 20.64,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23,
+        "socket": "xlr"
+      },
+      {
+        "id": "spdifIn",
+        "label": "S/PDIF in",
+        "xMm": 368.1,
+        "yMm": 11.09,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.4,
+        "socket": "rca",
+        "color": "#e8e8e6"
+      },
+      {
+        "id": "spdifOut",
+        "label": "S/PDIF out",
+        "xMm": 368.1,
+        "yMm": 27.11,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.4,
+        "socket": "rca",
+        "color": "#c22a2a"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 394.59,
+        "yMm": 22.18,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.6,
+        "socket": "din",
+        "color": "#1b1d1f"
+      },
+      {
+        "id": "midiThru",
+        "label": "MIDI thru",
+        "xMm": 416.77,
+        "yMm": 22.18,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.6,
+        "socket": "din",
+        "color": "#1b1d1f"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 438.95,
+        "yMm": 22.18,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.6,
+        "socket": "din",
+        "color": "#1b1d1f"
+      },
+      {
+        "id": "externalFader",
+        "label": "External fader in",
+        "xMm": 462.05,
+        "yMm": 23.41,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1a1b1d"
+      }
+    ],
+    "controls": [
+      {
+        "id": "mainPower",
+        "label": "Main power switch",
+        "xMm": 18.48,
+        "yMm": 19.41,
+        "kind": "switch",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "On",
+        "diameterMm": 8,
+        "color": "#111214",
+        "keycap": {
+          "widthMm": 8,
+          "heightMm": 13
+        }
+      }
+    ],
+    "sockets": [
+      {
+        "socket": "toslink",
+        "x": 255.98,
+        "y": 29.26,
+        "widthMm": 10
+      },
+      {
+        "socket": "toslink",
+        "x": 272.61,
+        "y": 29.26,
+        "widthMm": 10
+      }
+    ]
+  },
+  "front": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 46.86,
+        "yMm": 10.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "On",
+        "diameterMm": 17.8,
+        "color": "#77737c",
+        "keycap": {
+          "widthMm": 17.8,
+          "heightMm": 4
+        },
+        "bezel": "#0e0e10",
+        "riseMm": 2.5
+      },
+      {
+        "id": "selectInput",
+        "label": "Select input",
+        "xMm": 117.31,
+        "yMm": 12.48,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Analog",
+          "AES/EBU",
+          "S/PDIF",
+          "Optical"
+        ],
+        "default": "Analog",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "analogIn",
+        "label": "Analog in",
+        "xMm": 110.07,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "normalizerSoftclip",
+        "label": "Normalizer softclip",
+        "xMm": 236.86,
+        "yMm": 12.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "normalizerGain",
+        "label": "Normalizer gain",
+        "xMm": 230.67,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "lookAhead",
+        "label": "Look ahead delay",
+        "xMm": 262.23,
+        "yMm": 12.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "finalizeSoftclip",
+        "label": "Finalize softclip / MIDI channel",
+        "xMm": 287.7,
+        "yMm": 12.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "adjustUp",
+        "label": "Adjust up (rate)",
+        "xMm": 281.31,
+        "yMm": 20.65,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 7.6,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "adjustLeft",
+        "label": "Adjust left (style)",
+        "xMm": 275.02,
+        "yMm": 26.94,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 7.6,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "adjustRight",
+        "label": "Adjust right (style)",
+        "xMm": 287.91,
+        "yMm": 26.94,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 7.6,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "adjustDown",
+        "label": "Adjust down (rate)",
+        "xMm": 281.31,
+        "yMm": 33.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 7.6,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "lowEmphasis",
+        "label": "LOW emphasis",
+        "xMm": 313.07,
+        "yMm": 12.37,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "lowBalance",
+        "label": "Spectral balance low",
+        "xMm": 307.62,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "midEmphasis",
+        "label": "MID emphasis",
+        "xMm": 338.48,
+        "yMm": 12.37,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "midBalance",
+        "label": "Spectral balance mid",
+        "xMm": 332.71,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "highEmphasis",
+        "label": "HIGH emphasis",
+        "xMm": 363.74,
+        "yMm": 12.37,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "highBalance",
+        "label": "Spectral balance high",
+        "xMm": 358.08,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "externalControl",
+        "label": "Fader external control",
+        "xMm": 389.11,
+        "yMm": 12.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Fader knob",
+          "External fader",
+          "MIDI"
+        ],
+        "default": "Fader knob",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "fader",
+        "label": "Fade in / out",
+        "xMm": 382.51,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 10,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "bypass",
+        "label": "Bypass all",
+        "xMm": 414.38,
+        "yMm": 12.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "analogOut",
+        "label": "Analog out",
+        "xMm": 408.19,
+        "yMm": 27.05,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 8,
+        "diameterMm": 13.4,
+        "color": "#6a6b72",
+        "bodyColor": "#4e4f55",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0",
+        "faceShare": 0.85,
+        "riseMm": 14,
+        "startDeg": -135,
+        "endDeg": 135
+      },
+      {
+        "id": "syncFrom",
+        "label": "Sync from",
+        "xMm": 439.54,
+        "yMm": 12.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "44.1 kHz",
+          "48 kHz",
+          "Digital input"
+        ],
+        "default": "44.1 kHz",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "digitalOut",
+        "label": "Digital out status bits",
+        "xMm": 439.96,
+        "yMm": 25.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "S/PDIF",
+          "AES"
+        ],
+        "default": "S/PDIF",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      },
+      {
+        "id": "dither",
+        "label": "Dither",
+        "xMm": 439.96,
+        "yMm": 35.85,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "16 bit",
+          "20 bit",
+          "Off"
+        ],
+        "default": "16 bit",
+        "diameterMm": 8.2,
+        "color": "#85858f",
+        "keycap": {
+          "widthMm": 8.2,
+          "heightMm": 3.8
+        },
+        "bezel": "#101012",
+        "riseMm": 2.5
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.handelima.net/studiogear/manuals/TC/TC%20ELECTRONIC%20FINALIZER%20EXPRESS/Fin_Exp_US.pdf",
+      "label": "Maker's manual (mirror): front and back drawings, controls, jacks, 483 x 44 x 208 mm"
+    },
+    {
+      "url": "https://www.zzounds.com/item--TCE9504000",
+      "label": "Dealer's straight pictures of front and back: places, colours"
+    }
+  ]
+}
