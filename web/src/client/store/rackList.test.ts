@@ -114,3 +114,21 @@ test('a list that cannot be read keeps the last one, or none, and says why', asy
   assert.deepEqual(ids(list.held().value), ['a']);
   assert.equal(list.held().trouble, 'the list is damaged');
 });
+
+test('a deletion is taken back although another window has saved the list meanwhile', async () => {
+  const { list, write } = stored({ ...rack('a'), deletedAt: 'earlier' }, rack('b'));
+  await list.refresh();
+  write(listOf({ ...rack('a'), deletedAt: 'earlier' }, rack('b'), rack('elsewhere')));
+  await list.setDeleted(['a'], false);
+  assert.deepEqual(ids(list.held().value), ['a', 'b', 'elsewhere']);
+  assert.deepEqual([...(await list.deletedRacks())], []);
+});
+
+test('which racks are deleted is read now, not taken from the list held, and fails if it cannot be read', async () => {
+  const { list, disk, write } = stored(rack('a'));
+  await list.refresh();
+  write(listOf({ ...rack('a'), deletedAt: 'elsewhere' }));
+  assert.deepEqual([...(await list.deletedRacks())], ['a']);
+  disk.broken = true;
+  await assert.rejects(list.deletedRacks(), /damaged/);
+});

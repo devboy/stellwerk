@@ -1,5 +1,6 @@
 /** Reads all that a file with a desk holds, and what of one's own it touches. */
 import { backend } from '../../backend';
+import { askGear } from '../../client/gear';
 import type { Desk, DeskEnd, FileContent, Gear, Project } from '../../generated/contracts';
 import { lostCables } from '../../model/desk/arrival';
 import { endName } from '../../model/desk/cables';
@@ -8,7 +9,7 @@ import { asks, racksOfTwin, type DeskArrival } from '../model/deskArrival';
 import { loadVersion, readFile } from './planningClient';
 
 const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
-  new Map((await backend().loadGear()).gear.map(device => [device.id, device]));
+  new Map((await askGear()).map(device => [device.id, device]));
 
 export async function readDeskFile(file: File, found: FileContent): Promise<DeskArrival> {
   const members = await Promise.all(

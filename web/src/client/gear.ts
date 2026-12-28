@@ -1,30 +1,16 @@
-/** The shipped gear as this page has it: asked for once, and only when a desk or the choice for it wants it. */
-import { useEffect, useSyncExternalStore } from 'react';
-import { backend } from '../backend/index.ts';
-import { untilAnswered } from '../backend/retrying.ts';
+/** The shipped gear as this page has it: loaded once, and only when a desk or the choice for it wants it. */
 import type { Gear } from '../generated/contracts.ts';
+import type { Held } from './store/held.ts';
+import { pageGearShelf } from './store/pageGearShelf.ts';
+import { useKept } from './store/useKept.ts';
 
 const NONE: readonly Gear[] = [];
-let gear: readonly Gear[] = NONE,
-  loading: Promise<readonly Gear[]> | null = null;
-const watching = new Set<() => void>();
-const subscribe = (run: () => void) => {
-  watching.add(run);
-  return () => void watching.delete(run);
-};
+const all = ({ value }: Held<readonly Gear[]>) => value ?? NONE;
 
-/** The shipped gear, asked for once. */
-export function loadGear(): Promise<readonly Gear[]> {
-  return (loading ??= untilAnswered(() => backend().loadGear(), { onTrouble: console.warn }).then(answer => {
-    gear = answer.gear;
-    watching.forEach(run => run());
-    return gear;
-  }));
-}
+/** The shipped gear, waited for as long as it takes. */
+export const loadGear = pageGearShelf.wait;
 
-export function useGear(wanted: boolean): readonly Gear[] {
-  useEffect(() => {
-    if (wanted) void loadGear();
-  }, [wanted]);
-  return useSyncExternalStore(subscribe, () => gear);
-}
+/** The shipped gear, or why it could not be had. */
+export const askGear = pageGearShelf.ask;
+
+export const useGear = (wanted: boolean): readonly Gear[] => useKept(pageGearShelf, all, wanted);

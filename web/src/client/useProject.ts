@@ -4,11 +4,12 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
-import { deletedOnes, deleteVersions, RACK_ID, restoreVersions } from '../planning/model/workspace';
+import { RACK_ID } from '../planning/model/workspace';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
 import { learnRackNames } from './rackNames';
 import { lastRack, rememberRack } from './lastRack';
+import { pageRackList } from './store/pageRackList';
 
 export type { LastChange } from './session';
 
@@ -46,17 +47,8 @@ export function useProject() {
           read: desk => readDeskRecord(`desk/${desk}`),
           keep: (desk, history) => keepDeskRecord(`desk/${desk}`, history),
         },
-        deletedRacks: async () => {
-          const { workspace } = await backend().loadPlanning();
-          return new Set(deletedOnes(workspace).versions.map(({ id }) => id));
-        },
-        setDeleted: async (racks, deleted) => {
-          const { workspace, revision } = await backend().loadPlanning();
-          await backend().savePlanning({
-            workspace: (deleted ? deleteVersions : restoreVersions)(workspace, racks),
-            revision,
-          });
-        },
+        deletedRacks: pageRackList.deletedRacks,
+        setDeleted: pageRackList.setDeleted,
         deletions: {
           read: () => readDeskRecord('deletions'),
           keep: deletions => keepDeskRecord('deletions', deletions),
