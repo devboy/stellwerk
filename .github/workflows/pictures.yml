@@ -28,6 +28,9 @@ jobs:
   # None are taken where nothing that can show in a picture has changed since those kept, nor while a newer commit of
   # main waits for its checks and publishing: its own end asks again.
   drawn:
+    # Only after a push: CI of a pull request from a fork's `main` ends here too, and its code must never run with what
+    # this run may keep for `main`.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
