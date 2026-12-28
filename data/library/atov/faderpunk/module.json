@@ -1,0 +1,726 @@
+{
+  "id": "atov/faderpunk",
+  "manufacturer": "AtoV",
+  "model": "Faderpunk",
+  "variant": "",
+  "hp": 56,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Sixteen faders, each with its own jack and lit button, that run apps as modulators, sequencers, quantisers and MIDI controller, with three auxiliary jacks. USB, MIDI and I2C sit on the back.",
+  "does": [
+    "connection",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.exploding-shed.com/atovproject-faderpunk-assembled/100993",
+    "label": "Dealer (Exploding Shed): +12V 200mA, the only rail it lists"
+  },
+  "sources": [
+    {
+      "url": "https://atov.de/products/faderpunk",
+      "label": "Maker's page: 56 HP, jacks, faders, buttons, front picture from which places are measured"
+    },
+    {
+      "url": "https://github.com/ATOVproject/faderpunk/blob/main/configurator/src/components/manual/Interface.tsx",
+      "label": "Maker's manual: what each jack, fader, button and lamp is"
+    },
+    {
+      "url": "https://github.com/ATOVproject/faderpunk/blob/main/configurator/public/img/panel.svg",
+      "label": "Maker's panel drawing: lamps, lines and colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture. The USB, MIDI and I2C connectors are on the back of the board, not on the panel, and are left out.",
+  "screws": [
+    {
+      "x": 7.47,
+      "y": 2.92
+    },
+    {
+      "x": 276.9,
+      "y": 2.92
+    },
+    {
+      "x": 7.47,
+      "y": 125.54
+    },
+    {
+      "x": 276.9,
+      "y": 125.54
+    }
+  ],
+  "ports": [
+    {
+      "id": "jack1",
+      "label": "Channel 1 CV in or out",
+      "xMm": 11.92,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack2",
+      "label": "Channel 2 CV in or out",
+      "xMm": 27.95,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack3",
+      "label": "Channel 3 CV in or out",
+      "xMm": 43.98,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack4",
+      "label": "Channel 4 CV in or out",
+      "xMm": 60.01,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack5",
+      "label": "Channel 5 CV in or out",
+      "xMm": 76.04,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack6",
+      "label": "Channel 6 CV in or out",
+      "xMm": 92.07,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack7",
+      "label": "Channel 7 CV in or out",
+      "xMm": 108.1,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack8",
+      "label": "Channel 8 CV in or out",
+      "xMm": 124.12,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack9",
+      "label": "Channel 9 CV in or out",
+      "xMm": 140.15,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack10",
+      "label": "Channel 10 CV in or out",
+      "xMm": 156.18,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack11",
+      "label": "Channel 11 CV in or out",
+      "xMm": 172.21,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack12",
+      "label": "Channel 12 CV in or out",
+      "xMm": 188.24,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack13",
+      "label": "Channel 13 CV in or out",
+      "xMm": 204.27,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack14",
+      "label": "Channel 14 CV in or out",
+      "xMm": 220.3,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack15",
+      "label": "Channel 15 CV in or out",
+      "xMm": 236.33,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "jack16",
+      "label": "Channel 16 CV in or out",
+      "xMm": 252.36,
+      "yMm": 14.04,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "aux1",
+      "label": "Auxiliary CV in or out, atom sign",
+      "xMm": 274.03,
+      "yMm": 13.68,
+      "direction": "both",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "aux2",
+      "label": "Auxiliary CV in or out, burst sign",
+      "xMm": 274.03,
+      "yMm": 29.81,
+      "direction": "both",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "aux3",
+      "label": "Auxiliary CV in or out, cube sign",
+      "xMm": 274.03,
+      "yMm": 46.13,
+      "direction": "both",
+      "signal": "gate / CV / clock",
+      "diameterMm": 7.5
+    }
+  ],
+  "controls": [
+    {
+      "id": "fader1",
+      "label": "Channel 1 fader",
+      "xMm": 11.92,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button1",
+      "label": "Channel 1 button",
+      "xMm": 11.92,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader2",
+      "label": "Channel 2 fader",
+      "xMm": 27.95,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button2",
+      "label": "Channel 2 button",
+      "xMm": 27.95,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader3",
+      "label": "Channel 3 fader",
+      "xMm": 43.98,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button3",
+      "label": "Channel 3 button",
+      "xMm": 43.98,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader4",
+      "label": "Channel 4 fader",
+      "xMm": 60.01,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button4",
+      "label": "Channel 4 button",
+      "xMm": 60.01,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader5",
+      "label": "Channel 5 fader",
+      "xMm": 76.04,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button5",
+      "label": "Channel 5 button",
+      "xMm": 76.04,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader6",
+      "label": "Channel 6 fader",
+      "xMm": 92.07,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button6",
+      "label": "Channel 6 button",
+      "xMm": 92.07,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader7",
+      "label": "Channel 7 fader",
+      "xMm": 108.1,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button7",
+      "label": "Channel 7 button",
+      "xMm": 108.1,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader8",
+      "label": "Channel 8 fader",
+      "xMm": 124.12,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button8",
+      "label": "Channel 8 button",
+      "xMm": 124.12,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader9",
+      "label": "Channel 9 fader",
+      "xMm": 140.15,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button9",
+      "label": "Channel 9 button",
+      "xMm": 140.15,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader10",
+      "label": "Channel 10 fader",
+      "xMm": 156.18,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button10",
+      "label": "Channel 10 button",
+      "xMm": 156.18,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader11",
+      "label": "Channel 11 fader",
+      "xMm": 172.21,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button11",
+      "label": "Channel 11 button",
+      "xMm": 172.21,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader12",
+      "label": "Channel 12 fader",
+      "xMm": 188.24,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button12",
+      "label": "Channel 12 button",
+      "xMm": 188.24,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader13",
+      "label": "Channel 13 fader",
+      "xMm": 204.27,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button13",
+      "label": "Channel 13 button",
+      "xMm": 204.27,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader14",
+      "label": "Channel 14 fader",
+      "xMm": 220.3,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button14",
+      "label": "Channel 14 button",
+      "xMm": 220.3,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader15",
+      "label": "Channel 15 fader",
+      "xMm": 236.33,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button15",
+      "label": "Channel 15 button",
+      "xMm": 236.33,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "fader16",
+      "label": "Channel 16 fader",
+      "xMm": 252.36,
+      "yMm": 58.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 60,
+      "capWidthMm": 8.6,
+      "capLengthMm": 8.4,
+      "color": "#232426",
+      "markColor": "#eeeeee"
+    },
+    {
+      "id": "button16",
+      "label": "Channel 16 button",
+      "xMm": 252.36,
+      "yMm": 109.41,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#e9ebee",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "scene",
+      "label": "Scene button",
+      "xMm": 273.67,
+      "yMm": 88.97,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#d9c2d4",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    },
+    {
+      "id": "shift",
+      "label": "Shift button",
+      "xMm": 273.67,
+      "yMm": 108.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12.6,
+      "color": "#eee0b5",
+      "keycap": {
+        "widthMm": 12.6,
+        "heightMm": 12.6
+      },
+      "bezel": "#57585c"
+    }
+  ]
+}

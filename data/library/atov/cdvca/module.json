@@ -1,0 +1,180 @@
+{
+  "id": "atov/cdvca",
+  "manufacturer": "AtoV",
+  "model": "cDVCA",
+  "variant": "black",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Class-D VCA that turns the signal into pulses, sets their level and filters them back: drive, a low-pass filter and a carrier oscillator that follows 1V/oct and can be played on its own.",
+  "does": [
+    "mixer",
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://atov.de/products/cdvca",
+    "label": "Maker's page: +12V 40mA, -12V 40mA"
+  },
+  "sources": [
+    {
+      "url": "https://atov.de/products/cdvca",
+      "label": "Maker's page: 6 HP, 20 mm deep, black front picture from which places are measured"
+    },
+    {
+      "url": "https://atov.de/pages/cdvca-manual",
+      "label": "Maker's manual: knobs, jacks, power, and the black and silver fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture. The two round openings beside FREQ are drawn as unlit lamps; the manual does not name them.",
+  "screws": [
+    {
+      "x": 7.74,
+      "y": 2.91
+    },
+    {
+      "x": 7.74,
+      "y": 125.69
+    }
+  ],
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "FREQ CV",
+      "xMm": 5.41,
+      "yMm": 100.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE CV",
+      "xMm": 15.66,
+      "yMm": 100.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "vcfCv",
+      "label": "VCF CV",
+      "xMm": 26.01,
+      "yMm": 100.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.31,
+      "yMm": 114.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 15.66,
+      "yMm": 114.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 26.01,
+      "yMm": 114.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nutColor": "#1d1e21"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 15.94,
+      "yMm": 17.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 9.6,
+      "yMm": 39.68,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.8,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 15.85,
+      "yMm": 60.78,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 10.8,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86
+    },
+    {
+      "id": "vcf",
+      "label": "VCF",
+      "xMm": 21.9,
+      "yMm": 82.45,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 10.8,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.86
+    }
+  ],
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ]
+}

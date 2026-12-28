@@ -1,0 +1,274 @@
+{
+  "id": "bela/trails",
+  "manufacturer": "Bela",
+  "model": "Trails",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Four-channel touch recorder: movements on a 2D pad and a bar are recorded, looped, quantised and reshaped into CV and gates. Its outputs sit on a second panel, 3U or 1U, on a ribbon cable.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 340,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://learn.bela.io/trails-manual/",
+    "label": "Maker's manual: +12V 340mA, -12V 50mA (or 140mA, 50mA and +5V 450mA with a jumper at the back)"
+  },
+  "sources": [
+    {
+      "url": "https://bela.io/products/trails/",
+      "label": "Maker's page: front picture from which places are measured"
+    },
+    {
+      "url": "https://learn.bela.io/trails-manual/",
+      "label": "Maker's manual v1.0.9: controls, jacks, rear USB-C, power"
+    },
+    {
+      "url": "https://learn.bela.io/docs/products/modular/trails-quick-reference.pdf",
+      "label": "Maker's quick reference: 22 HP, 32 mm deep"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture. The USB-C socket is on the back and is left out.",
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 3.09
+    },
+    {
+      "x": 104.23,
+      "y": 2.74
+    },
+    {
+      "x": 7.88,
+      "y": 125.23
+    },
+    {
+      "x": 103.97,
+      "y": 125.76
+    }
+  ],
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLK",
+      "xMm": 5.58,
+      "yMm": 13.96,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "in1",
+      "label": "Channel 1 input",
+      "xMm": 5.58,
+      "yMm": 26.87,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "in2",
+      "label": "Channel 2 input",
+      "xMm": 5.58,
+      "yMm": 40.12,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "in3",
+      "label": "Channel 3 input",
+      "xMm": 5.58,
+      "yMm": 52.94,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nutColor": "#1d1e21"
+    },
+    {
+      "id": "in4",
+      "label": "Channel 4 input or TRS MIDI in",
+      "xMm": 5.58,
+      "yMm": 65.93,
+      "direction": "in",
+      "signal": "reset / MIDI",
+      "diameterMm": 8.4,
+      "nutColor": "#1d1e21"
+    }
+  ],
+  "controls": [
+    {
+      "id": "channel1",
+      "label": "Channel 1 button",
+      "xMm": 15.76,
+      "yMm": 29.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#1b1c1f",
+      "bezel": "#34363a"
+    },
+    {
+      "id": "channel2",
+      "label": "Channel 2 button",
+      "xMm": 15.76,
+      "yMm": 42.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#1b1c1f",
+      "bezel": "#34363a"
+    },
+    {
+      "id": "channel3",
+      "label": "Channel 3 button",
+      "xMm": 15.76,
+      "yMm": 55.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#1b1c1f",
+      "bezel": "#34363a"
+    },
+    {
+      "id": "channel4",
+      "label": "Channel 4 button",
+      "xMm": 15.76,
+      "yMm": 68.14,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#1b1c1f",
+      "bezel": "#34363a"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 6.11,
+      "yMm": 82.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 16.12,
+      "yMm": 82.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "undo",
+      "label": "UNDO",
+      "xMm": 6.2,
+      "yMm": 97.57,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "step",
+      "label": "STEP",
+      "xMm": 16.12,
+      "yMm": 97.57,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 6.2,
+      "yMm": 112.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 16.12,
+      "yMm": 112.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d5d8dc",
+      "bezel": "#3a3c40"
+    },
+    {
+      "id": "touchPad",
+      "label": "Touch Pad (X and Y)",
+      "xMm": 65.98,
+      "yMm": 52.67,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 86.61,
+      "color": "#18191c",
+      "keycap": {
+        "widthMm": 86.61,
+        "heightMm": 86.26,
+        "flat": true
+      }
+    },
+    {
+      "id": "touchBar",
+      "label": "Touch Bar",
+      "xMm": 67.35,
+      "yMm": 111.66,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 88.12,
+      "color": "#18191c",
+      "keycap": {
+        "widthMm": 88.12,
+        "heightMm": 9.81,
+        "flat": true
+      }
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 109.28,
+      "y": 10.96,
+      "diameterMm": 3.4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    },
+    {
+      "x": 10.98,
+      "y": 103.31,
+      "diameterMm": 3.4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    },
+    {
+      "x": 109.1,
+      "y": 103.75,
+      "diameterMm": 3.4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    }
+  ]
+}

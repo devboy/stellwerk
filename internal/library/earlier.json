@@ -533,6 +533,12 @@
 	"arcus-audio/quad-attenumixer-1u": [
 		"39baf6a9d1feeeb4"
 	],
+	"atov/cdvca": [
+		"ab7a0dca22301cab"
+	],
+	"atov/faderpunk": [
+		"473d6073468555ce"
+	],
 	"audio-gear-obsession/summing-facility": [
 		"df34ebb9e996287d"
 	],
@@ -961,6 +967,15 @@
 	],
 	"bela/gliss-1u": [
 		"0085680ef0a87f13"
+	],
+	"bela/trails": [
+		"5e1b67a1b56c9cca"
+	],
+	"bela/trails-outputs": [
+		"f3dd77d1a6011b19"
+	],
+	"bela/trails-outputs-1u": [
+		"9ab845b8bc93e489"
 	],
 	"black-corporation/deckards-voice": [
 		"53c3be4d5452acfc"
@@ -1578,6 +1593,9 @@
 	"endorphin-es/squawk-dirty-to-me-1u": [
 		"7f54bc7376446a57",
 		"f572c8d7602a80c6"
+	],
+	"enjoy-electronics/elfo": [
+		"8f8457036617a535"
 	],
 	"enjoy-electronics/the-godfather": [
 		"7a9929c49a1566b9",
@@ -2597,6 +2615,12 @@
 	"lpzw-modules/tram8": [
 		"16e9c4428b28f99e",
 		"77bd416b5c28436b"
+	],
+	"lpzw-modules/wk3": [
+		"e82732228807ea7a"
+	],
+	"lpzw-modules/wk7": [
+		"82c4a72004b06f63"
 	],
 	"macbeth-studio-systems/x-series-dual-sv-filter": [
 		"e638c064dce969ad"
@@ -3811,6 +3835,9 @@
 		"699e1c275ed2de3c",
 		"a8f391c92ed6cc98"
 	],
+	"smoothie-audio/smear": [
+		"e35b41e404501742"
+	],
 	"soma-laboratory/lyra8-fx": [
 		"7fc802690834f1c0"
 	],
@@ -3997,6 +4024,9 @@
 	],
 	"tesseract-modular/tex-mix-master-section": [
 		"a6d92782ac717b92"
+	],
+	"thorn-audio/splines": [
+		"eeb4fb7818767372"
 	],
 	"threetom-modular/steves-ms-22": [
 		"148d5f6076dde8c5",

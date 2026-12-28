@@ -75,5 +75,7 @@
   "Złob": ["Zlob Modular", "Zlob"],
   "Flame": ["Flame Instruments"],
   "AI Synthesis": ["AISynthesis"],
-  "Malstrom Audio": ["Malstrom"]
+  "Malstrom Audio": ["Malstrom"],
+  "AtoV": ["AtoVproject", "ATOV"],
+  "thorn.audio": ["Thorn Audio"]
 }

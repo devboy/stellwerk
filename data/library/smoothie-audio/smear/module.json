@@ -1,0 +1,344 @@
+{
+  "id": "smoothie-audio/smear",
+  "manufacturer": "Smoothie Audio",
+  "model": "Smear",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Dual stereo all-pass filter of up to 98 poles a side that smears transients, makes spectral delays, resonators and phasers, with feedback and CV on frequency, resonance and stages.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 108,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://smoothieaudio.com/manuals/smear/SMEAR-manual.pdf",
+    "label": "Maker's manual: +12V 108mA, -12V 70mA, +5V 0mA"
+  },
+  "sources": [
+    {
+      "url": "https://smoothieaudio.com/products/smear",
+      "label": "Maker's page: 12 HP, controls, front picture from which places are measured"
+    },
+    {
+      "url": "https://smoothieaudio.com/manuals/smear/SMEAR-manual.pdf",
+      "label": "Maker's manual V1.2.1: panel legend, depth, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture. The round marks under the depth knobs are drawn as unlit lamps.",
+  "screws": [
+    {
+      "x": 7.88,
+      "y": 3.16
+    },
+    {
+      "x": 53.43,
+      "y": 2.99
+    },
+    {
+      "x": 7.88,
+      "y": 125.51
+    },
+    {
+      "x": 53.43,
+      "y": 125.68
+    }
+  ],
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 10.87,
+      "yMm": 15.13,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 20.81,
+      "yMm": 15.13,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "feedbackCv",
+      "label": "Feedback CV",
+      "xMm": 30.65,
+      "yMm": 15.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 40.84,
+      "yMm": 15.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 50.69,
+      "yMm": 15.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "resonanceCv1",
+      "label": "Resonance CV 1",
+      "xMm": 5.82,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frequencyCv1",
+      "label": "Frequency CV 1",
+      "xMm": 15.75,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tapCv1",
+      "label": "Tap CV 1",
+      "xMm": 25.77,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tapCv2",
+      "label": "Tap CV 2",
+      "xMm": 35.7,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "frequencyCv2",
+      "label": "Frequency CV 2",
+      "xMm": 45.81,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "resonanceCv2",
+      "label": "Resonance CV 2",
+      "xMm": 55.57,
+      "yMm": 27.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "resonanceDepth1",
+      "label": "Resonance CV depth 1",
+      "xMm": 4.79,
+      "yMm": 38.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 30.57,
+      "yMm": 38.47,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "resonanceDepth2",
+      "label": "Resonance CV depth 2",
+      "xMm": 55.31,
+      "yMm": 38.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "frequencyDepth1",
+      "label": "Frequency CV depth 1",
+      "xMm": 14.98,
+      "yMm": 85.07,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "frequencyDepth2",
+      "label": "Frequency CV depth 2",
+      "xMm": 45.55,
+      "yMm": 85.07,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "resonance1",
+      "label": "Resonance 1",
+      "xMm": 5.57,
+      "yMm": 64.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 21,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "grip": "lit",
+      "markColor": "#ff9a2e"
+    },
+    {
+      "id": "tap1",
+      "label": "Tap 1",
+      "xMm": 25.6,
+      "yMm": 64.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 21,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "grip": "lit",
+      "markColor": "#ff9a2e"
+    },
+    {
+      "id": "tap2",
+      "label": "Tap 2",
+      "xMm": 35.62,
+      "yMm": 64.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 21,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "grip": "lit",
+      "markColor": "#ff9a2e"
+    },
+    {
+      "id": "resonance2",
+      "label": "Resonance 2",
+      "xMm": 55.74,
+      "yMm": 64.55,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 21,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6,
+      "color": "#1a1a1c",
+      "grip": "lit",
+      "markColor": "#ff9a2e"
+    },
+    {
+      "id": "split",
+      "label": "Split",
+      "xMm": 30.31,
+      "yMm": 85.07,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "options": [
+        "Series",
+        "Split"
+      ],
+      "default": "Series",
+      "diameterMm": 5.6,
+      "color": "#ecebe8",
+      "bezel": "#2a2a2c"
+    },
+    {
+      "id": "frequency1",
+      "label": "Frequency 1",
+      "xMm": 14.04,
+      "yMm": 106.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 26.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.5
+      }
+    },
+    {
+      "id": "frequency2",
+      "label": "Frequency 2",
+      "xMm": 44.44,
+      "yMm": 106.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 26.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.5
+      }
+    }
+  ]
+}

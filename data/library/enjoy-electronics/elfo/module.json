@@ -1,0 +1,293 @@
+{
+  "id": "enjoy-electronics/elfo",
+  "manufacturer": "Enjoy Electronics",
+  "model": "ELFO",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four LFOs drawn by finger on a touch screen, with trigger modes, a matrix for four CV inputs, clock sync and two programmable gate outputs.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 250
+  },
+  "powerSource": {
+    "url": "https://www.enjoy-lab.com/_files/ugd/7513ab_83ac2108bb5440b5ae2c713fae823272.pdf",
+    "label": "Maker's manual: +12V 25mA, -12V 25mA, +5V 250mA"
+  },
+  "sources": [
+    {
+      "url": "https://www.enjoy-lab.com/usermanuals",
+      "label": "Maker's manuals page"
+    },
+    {
+      "url": "https://www.enjoy-lab.com/_files/ugd/7513ab_83ac2108bb5440b5ae2c713fae823272.pdf",
+      "label": "Maker's manual 1.37: 20 HP, 25 mm, jacks, knobs, buttons, lamps, power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/enjoy-electronics-elfo",
+      "label": "Dealer: front picture from which places are measured"
+    }
+  ],
+  "screens": [
+    {
+      "x": 13.97,
+      "y": 17.0,
+      "width": 73.48,
+      "height": 49.27,
+      "color": "#141c28"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the dealer picture. The manual counts four buttons but shows and describes three; the three on the panel are drawn.",
+  "screws": [
+    {
+      "x": 7.47,
+      "y": 2.8
+    },
+    {
+      "x": 93.87,
+      "y": 2.8
+    },
+    {
+      "x": 7.47,
+      "y": 125.61
+    },
+    {
+      "x": 93.87,
+      "y": 125.61
+    }
+  ],
+  "ports": [
+    {
+      "id": "cvIn1",
+      "label": "CV IN 1",
+      "xMm": 7.65,
+      "yMm": 100.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV IN 2",
+      "xMm": 19.6,
+      "yMm": 100.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvIn3",
+      "label": "CV IN 3",
+      "xMm": 32.34,
+      "yMm": 100.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvIn4",
+      "label": "CV IN 4",
+      "xMm": 44.65,
+      "yMm": 100.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV OUT 1",
+      "xMm": 56.95,
+      "yMm": 100.71,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV OUT 2",
+      "xMm": 69.43,
+      "yMm": 100.71,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvOut3",
+      "label": "CV OUT 3",
+      "xMm": 81.91,
+      "yMm": 100.71,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "cvOut4",
+      "label": "CV OUT 4",
+      "xMm": 94.31,
+      "yMm": 100.71,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "trigger1",
+      "label": "TRIGGER 1",
+      "xMm": 13.71,
+      "yMm": 112.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "trigger2",
+      "label": "TRIGGER 2",
+      "xMm": 26.19,
+      "yMm": 112.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "trigger3",
+      "label": "TRIGGER 3",
+      "xMm": 38.23,
+      "yMm": 112.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "trigger4",
+      "label": "TRIGGER 4",
+      "xMm": 50.98,
+      "yMm": 112.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK IN",
+      "xMm": 63.28,
+      "yMm": 112.72,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE OUT 1",
+      "xMm": 75.76,
+      "yMm": 112.72,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE OUT 2",
+      "xMm": 88.07,
+      "yMm": 112.72,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "nutColor": "#232427"
+    }
+  ],
+  "controls": [
+    {
+      "id": "x",
+      "label": "X encoder",
+      "xMm": 21.53,
+      "yMm": 83.1,
+      "kind": "encoder",
+      "diameterMm": 16.6,
+      "color": "#4a4b4f",
+      "bodyColor": "#1b1c1f",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.88
+    },
+    {
+      "id": "y",
+      "label": "Y encoder",
+      "xMm": 86.13,
+      "yMm": 83.1,
+      "kind": "encoder",
+      "diameterMm": 16.6,
+      "color": "#4a4b4f",
+      "bodyColor": "#1b1c1f",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.88
+    },
+    {
+      "id": "n",
+      "label": "N button (wave sign)",
+      "xMm": 50.8,
+      "yMm": 80.47,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#55565a",
+      "bezel": "#232427"
+    },
+    {
+      "id": "f",
+      "label": "F button (function)",
+      "xMm": 37.79,
+      "yMm": 87.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#55565a",
+      "bezel": "#232427"
+    },
+    {
+      "id": "b",
+      "label": "Back button",
+      "xMm": 64.33,
+      "yMm": 87.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#55565a",
+      "bezel": "#232427"
+    }
+  ]
+}
