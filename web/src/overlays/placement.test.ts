@@ -12,6 +12,12 @@ const apart = (a: ScreenBox, b: ScreenBox) =>
 const inView = ({ left, top, right, bottom }: ScreenBox) =>
   left >= 0 && top >= 0 && right <= view.right && bottom <= view.bottom;
 
+/** What a menu about a cable is told: where that was taken, its ends, and what is between them. */
+const cabled = (at: ScreenBox, ends: readonly ScreenBox[] = [], run: readonly ScreenPoint[] = [], room = view) => ({
+  box: at,
+  cable: { spot: { cable: 'c1', at, ends, run, jacks: [] }, room },
+});
+
 /** Everything placed, pairwise apart and inside the picture. */
 function clear(floating: readonly Floating[], places: ReadonlyMap<string, ScreenPoint | null>) {
   const boxes = floating.flatMap(({ key, size }) => {
@@ -61,8 +67,7 @@ test('after plugging in, the name of the far plug stands clear of both grips and
       key: 'menu',
       as: 'menu',
       of: 'c1',
-      beside: 'cable',
-      box: box(515, 325, 535, 345),
+      ...cabled(box(515, 325, 535, 345), [box(330, 370, 356, 396), box(700, 300, 726, 326)]),
       size: { width: 340, height: 190 },
     },
     { key: 'pointed', as: 'label', box: box(699, 299, 727, 327), size: { width: 380, height: 26 } },
@@ -103,8 +108,7 @@ const menu = (of: string, at: ScreenBox | null, height = 190): Floating => ({
   key: 'menu',
   as: 'menu',
   of,
-  beside: 'cable',
-  box: at,
+  ...(at ? cabled(at) : { box: at }),
   size: { width: 340, height },
 });
 
@@ -137,7 +141,7 @@ test('a menu that outgrows the picture goes up once and does not come down again
     at = box(500, 560, 520, 580),
     top = (height: number) => arrange([menu('c1', at, height)], view).get('menu')!.top;
   const opened = top(190),
-    grown = top(460);
+    grown = top(640);
   assert.ok(grown < opened);
   assert.equal(top(190), grown);
 });
@@ -146,4 +150,54 @@ test('a menu whose cable is out of sight waits to open', () => {
   const arrange = createArrangement();
   assert.equal(arrange([menu('c1', null)], view).get('menu'), null);
   assert.ok(arrange([menu('c1', box(500, 300, 520, 320))], view).get('menu'));
+});
+
+const plug = (left: number, top: number) => box(left - 20, top - 20, left + 20, top + 20),
+  between = (from: ScreenBox, to: ScreenBox) =>
+    Array.from({ length: 24 }, (_, index) => ({
+      left: from.left + 20 + ((to.left - from.left) * index) / 23,
+      top: from.top + 20 + ((to.top - from.top) * index) / 23,
+    })),
+  size = { width: 340, height: 190 },
+  /** With the field for tags open, and those on a second line. */
+  grown = { width: 340, height: 390 };
+const opened = (ends: readonly [ScreenBox, ScreenBox], taken: ScreenBox, room = view) =>
+  boxOf(
+    createArrangement()(
+      [{ key: 'menu', as: 'menu', of: 'c1', size, ...cabled(taken, ends, between(...ends), room) }],
+      room,
+    ).get('menu')!,
+    grown,
+  );
+
+test('the menu of a cable covers neither end of it, nor when it has grown, wherever they are', () => {
+  for (const ends of [
+    [plug(200, 300), plug(800, 300)],
+    [plug(490, 380), plug(530, 420)],
+    [plug(30, 30), plug(970, 640)],
+    [plug(500, 40), plug(500, 760)],
+    [plug(30, 400), plug(60, 700)],
+    [plug(960, 90), plug(900, 700)],
+  ] as const)
+    for (const taken of [ends[0], ends[1], box(490, 390, 510, 410)]) {
+      const menu = opened(ends, taken);
+      assert.ok(inView(menu), `leaves the picture: ${JSON.stringify(menu)}`);
+      for (const end of ends) assert.ok(apart(menu, end), `covers an end: ${JSON.stringify([menu, end])}`);
+    }
+});
+
+test('it leaves the cable itself free where there is room beside it', () => {
+  const ends = [plug(200, 150), plug(800, 150)] as const,
+    menu = opened(ends, box(490, 140, 510, 160));
+  assert.ok(between(...ends).every(({ left, top }) => apart(menu, box(left, top, left, top))));
+});
+
+test('in a picture too small for both ends to stay free, the one the cable was taken near does', () => {
+  const small = box(0, 0, 420, 560),
+    ends = [plug(210, 60), plug(210, 500)] as const;
+  for (const [near, far] of [ends, [ends[1], ends[0]] as const]) {
+    const menu = opened(ends, near, small);
+    assert.ok(apart(menu, near), 'the near end is covered');
+    assert.ok(!apart(menu, far), 'this picture has room for both');
+  }
 });

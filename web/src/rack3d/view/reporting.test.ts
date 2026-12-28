@@ -28,10 +28,12 @@ function told(flow: boolean): ScreenPlaces {
       besideFocus: () => null,
       elsewhere: () => flow,
       desk: () => ({
+        thingId: 'thing',
         thing: new THREE.Box3(new THREE.Vector3(-50, -50, 0), new THREE.Vector3(50, 50, 0)),
         plus: new THREE.Vector3(100, 0, 0),
         cable: null,
       }),
+      risenJack: () => null,
       answers: () => undefined,
       flow: () => flow,
     },

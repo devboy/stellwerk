@@ -93,7 +93,7 @@ A pull request runs only what its change can affect. The content check runs for 
 
 What lands on `main` is chosen the same way, against the commit that was published last. Once a night everything runs, and so it does when the workflow is started by hand without a commit to start from.
 
-What CI keeps between runs (npm packages, what Go has compiled, drawn faces) is set up by the actions in `.github/actions/`. Only a run on `main` keeps packages and compiled Go; drawn faces are kept by a hash of everything they are drawn from (`tools/faceplates/inputs.mjs`).
+What CI keeps between runs (npm packages, what Go has compiled, drawn faces) is set up by the actions in `.github/actions/`. Only the `warm` job on `main` keeps packages and compiled Go; drawn faces are kept by a hash of everything they are drawn from (`tools/faceplates/inputs.mjs`).
 
 The pictures of a pull request are taken by the same list: only where something that can be drawn has changed. They have four machines at a time, over all pull requests together; the others wait in line.
 
