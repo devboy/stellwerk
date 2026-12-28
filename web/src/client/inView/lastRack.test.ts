@@ -57,3 +57,55 @@ test('what cannot be read counts as none, so that the app still opens', async t 
   browser.setItem('stellwerk.openRack', '{"rack":');
   assert.equal(await openWindow(browser).startsWith(), null);
 });
+
+/** The storage of a window or browser that also forgets, with what it holds. */
+function forgetting(held: Record<string, string> = {}) {
+  const kept = new Map(Object.entries(held));
+  return {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+    removeItem: (key: string) => void kept.delete(key),
+    held: () => Object.fromEntries(kept),
+  };
+}
+const RACK = 'stellwerk.openRack',
+  DESK = 'stellwerk.openDesk';
+
+async function startsWith(session: Record<string, string>, local: Record<string, string>, readable = true) {
+  Object.assign(globalThis, { window: { sessionStorage: forgetting(session), localStorage: forgetting(local) } });
+  const asked: unknown[] = [];
+  await openLastRack(
+    async rack => (asked.push(rack), true),
+    async desk => (asked.push(`desk ${desk}`), readable),
+  );
+  return asked;
+}
+
+test('a window starts with the desk or rack it had, a new one with what the browser had last', async t => {
+  t.after(() => void delete (globalThis as { window?: unknown }).window);
+  const rack = (id: string) => JSON.stringify({ rack: id }),
+    desk = (id: string) => JSON.stringify(id);
+  assert.deepEqual(await startsWith({ [DESK]: desk('own'), [RACK]: rack('a') }, {}), ['desk own']);
+  assert.deepEqual(await startsWith({ [RACK]: rack('a') }, { [DESK]: desk('other') }), [{ rack: 'a' }]);
+  assert.deepEqual(await startsWith({}, { [DESK]: desk('other'), [RACK]: rack('b') }), ['desk other']);
+  assert.deepEqual(await startsWith({}, { [RACK]: rack('b') }), [{ rack: 'b' }], 'kept by an older version');
+  assert.deepEqual(await startsWith({ [RACK]: 'null' }, { [DESK]: desk('other') }), [null], 'the first rack');
+  assert.deepEqual(await startsWith({ [DESK]: '"own' }, { [RACK]: rack('b') }), [{ rack: 'b' }]);
+  assert.deepEqual(await startsWith({ [DESK]: desk('own') }, {}, false), ['desk own', null], 'else the first rack');
+});
+
+test('a desk by itself is kept beside the last rack, and a rack taken after it takes its place', t => {
+  const session = forgetting(),
+    local = forgetting();
+  Object.assign(globalThis, {
+    window: Object.assign(new EventTarget(), { sessionStorage: session, localStorage: local }),
+  });
+  t.after(() => void delete (globalThis as { window?: unknown }).window);
+  rememberWhileShown({ rack: 'b' })();
+  const stop = rememberWhileShown({ desk: 'own' });
+  const both = { [RACK]: '{"rack":"b"}', [DESK]: '"own"' };
+  assert.deepEqual([session.held(), local.held()], [both, both], 'older tabs still find their rack');
+  stop();
+  rememberWhileShown(null)();
+  assert.deepEqual([session.held(), local.held()], [{ [RACK]: 'null' }, { [RACK]: 'null' }]);
+});

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
 import { rackNameOf } from '../client/rackNames';
 import type { CarryOptions } from '../client/edits/createEdits';
+import type { TagEdit } from '../model/desk/cableTags';
 import { whyNotNow } from '../model/edits/allowed';
 import type { Edit, Outcome } from '../model/edits/list';
 import { RACK_ID } from '../planning/model/workspace';
@@ -190,8 +191,7 @@ export function useEditing(
     changeRack,
     changeDesk,
     /** A change of tags reaches the cables of the rack and those of its desk alike. */
-    changeTags: (edit: (tagged: Project) => Project, title?: string) =>
-      changeDesk(operations => operations.changeTags(edit, title)),
+    changeTags: (edit: TagEdit, title?: string) => changeDesk(operations => operations.changeTags(edit, title)),
     refuse,
     /** Set while the modules of the rack at hand have to stay where they are; it says why. */
     refuseLocked: locked?.rack === here ? refuseLocked : null,

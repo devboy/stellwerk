@@ -61,10 +61,15 @@ export function useProject() {
   const state = useSyncExternalStore(racks.subscribe, racks.state);
   const desk = useSyncExternalStore(racks.subscribe, racks.desk),
     otherRacks = useSyncExternalStore(racks.subscribe, racks.others),
+    inView = useSyncExternalStore(racks.subscribe, racks.inView),
     deskSought = useSyncExternalStore(racks.subscribe, racks.deskSought);
-  useEffect(() => void openLastRack(racks.take), [racks]);
-  const isThere = !!state.snapshot;
-  useEffect(() => (isThere ? rememberWhileShown(state.document) : undefined), [isThere, state.document]);
+  useEffect(() => void openLastRack(racks.take, racks.takeDesk), [racks]);
+  const isThere = !!state.snapshot,
+    alone = inView.rack === null ? inView.desk : null;
+  useEffect(() => {
+    if (alone !== null) return rememberWhileShown({ desk: alone });
+    return isThere ? rememberWhileShown(state.document) : undefined;
+  }, [alone, isThere, state.document]);
   useEffect(() => onSavedElsewhere(() => void racks.follow()), [racks]);
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 
@@ -88,6 +93,8 @@ export function useProject() {
     lastChange: state.lastChange,
     load: racks.reload,
     open: racks.take,
+    takeDesk: racks.takeDesk,
+    inView,
     commit: racks.commit,
     desk,
     deskSought,
