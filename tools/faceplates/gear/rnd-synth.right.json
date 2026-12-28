@@ -1,0 +1,134 @@
+{
+ "variants": {
+  "cyma-forma/rnd-synth.right": {
+   "panel": "#17171a",
+   "ink": "#ffffff",
+   "finish": "satin",
+   "orange": "#e8531f",
+   "clear": "#d9d3c9",
+   "steel": "#a9abaf",
+   "board": "#b79a58"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    0.0,
+    0.0,
+    83.0,
+    3.8
+   ],
+   "fill": "$orange",
+   "color": "$orange",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    0.0,
+    8.6,
+    83.0,
+    3.6
+   ],
+   "fill": "$clear",
+   "color": "$clear",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    0.0,
+    17.6,
+    83.0,
+    1.8
+   ],
+   "fill": "$board",
+   "color": "$board",
+   "radius": 0
+  },
+  {
+   "box": [
+    27.0,
+    3.8,
+    29.0,
+    4.8
+   ],
+   "fill": "$panel",
+   "color": "$panel",
+   "radius": 0
+  },
+  {
+   "box": [
+    2.6,
+    3.8,
+    4.8,
+    4.8
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    2.6,
+    12.2,
+    4.8,
+    5.4
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    2.6,
+    19.4,
+    4.8,
+    10.0
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    75.6,
+    3.8,
+    4.8,
+    4.8
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    75.6,
+    12.2,
+    4.8,
+    5.4
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    75.6,
+    19.4,
+    4.8,
+    10.0
+   ],
+   "fill": "$steel",
+   "color": "$steel",
+   "radius": 0.3
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "cyma-forma/rnd-synth",
+  "manufacturer": "cyma forma",
+  "model": "RND synth",
+  "description": "One-button random synthesizer in an open stack of boards",
+  "kind": [
+    "synth",
+    "sequencer"
+  ],
+  "size": {
+    "widthMm": 83,
+    "heightMm": 38,
+    "depthMm": 83
+  },
+  "body": {
+    "widthMm": 83,
+    "depthMm": 83,
+    "heightMm": 33,
+    "edgeMm": 1,
+    "feetMm": 2,
+    "color": "#17171a"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "random",
+        "label": "Random",
+        "xMm": 41.5,
+        "yMm": 41.5,
+        "kind": "button",
+        "diameterMm": 31,
+        "physicalType": "pushbutton",
+        "color": "#c3cbcd",
+        "capFinish": "metal",
+        "bezel": "#17120f",
+        "riseMm": 6
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 5.0,
+        "y": 5.0,
+        "diameterMm": 5,
+        "color": "#232326",
+        "drive": "hex"
+      },
+      {
+        "x": 78.0,
+        "y": 5.0,
+        "diameterMm": 5,
+        "color": "#232326",
+        "drive": "hex"
+      },
+      {
+        "x": 5.0,
+        "y": 78.0,
+        "diameterMm": 5,
+        "color": "#232326",
+        "drive": "hex"
+      },
+      {
+        "x": 78.0,
+        "y": 78.0,
+        "diameterMm": 5,
+        "color": "#232326",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "audioOut",
+        "label": "Stereo audio out",
+        "xMm": 15.0,
+        "yMm": 23.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#101012"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 27.4,
+        "yMm": 23.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#101012",
+        "midiType": "A"
+      },
+      {
+        "id": "syncOut",
+        "label": "Analogue sync out",
+        "xMm": 39.8,
+        "yMm": 23.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#101012"
+      },
+      {
+        "id": "syncIn",
+        "label": "Analogue sync in",
+        "xMm": 52.2,
+        "yMm": 23.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#101012"
+      },
+      {
+        "id": "usb",
+        "label": "USB-C: power, MIDI and audio",
+        "xMm": 65.5,
+        "yMm": 22.4,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "right": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.cymaforma.com/pages/rnd-synth-manual",
+      "label": "Maker's manual: connections and their order"
+    },
+    {
+      "url": "https://www.cymaforma.com/pages/rnd-synth",
+      "label": "Maker's page: photos of the top and the back; the size is measured from them"
+    }
+  ]
+}

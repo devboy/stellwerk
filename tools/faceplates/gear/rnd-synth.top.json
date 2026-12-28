@@ -1,0 +1,61 @@
+{
+ "variants": {
+  "cyma-forma/rnd-synth.top": {
+   "panel": "#e8531f",
+   "ink": "#ffe9d8",
+   "finish": "satin"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "RND",
+   "at": [
+    20.0,
+    8.0
+   ],
+   "cap": 3.4,
+   "weight": 800
+  },
+  {
+   "text": "synth",
+   "at": [
+    20.0,
+    12.6
+   ],
+   "cap": 3,
+   "weight": 500
+  },
+  {
+   "text": "cyma forma",
+   "at": [
+    57.0,
+    73.5
+   ],
+   "cap": 3,
+   "weight": 750
+  },
+  {
+   "text": "& bambounou",
+   "at": [
+    57.0,
+    78.0
+   ],
+   "cap": 2,
+   "weight": 500
+  }
+ ]
+}
