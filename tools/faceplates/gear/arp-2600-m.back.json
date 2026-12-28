@@ -1,0 +1,21 @@
+{
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "print": [],
+  "variants": {
+    "korg/arp-2600-m.back": {
+      "ink": "#eceef0",
+      "hole": "#08080a",
+      "case": "#0e0e10",
+      "metal": "#c9cbce",
+      "finish": "satin",
+      "panel": "#0e0e10"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  }
+}
