@@ -146,7 +146,8 @@ scenario(
     for (const other of ['BD TRIG', 'SD TRIG']) {
       await clip.click();
       await page.getByText('Click a pin').waitFor();
-      await pin('CLOCK 16').click({ force: true });
+      // With the flow's scene being drawn behind it the flat view takes its time: each click waits until its pin rests.
+      await app.press(pin('CLOCK 16'));
       await page.getByText('Click the other pin').waitFor();
       await app.press(pin(other));
       await menu.waitFor();
