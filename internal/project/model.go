@@ -260,6 +260,8 @@ type Definition struct {
 	Imported bool `json:"imported,omitempty" yaml:"imported,omitempty"`
 	// Aliases are other names the module is known by.
 	Aliases []string `json:"aliases,omitempty" yaml:"aliases,omitempty"`
+	// CoMakers are those a file may list the module under besides its manufacturer: who designed it or made it with them.
+	CoMakers []string `json:"coMakers,omitempty" yaml:"coMakers,omitempty"`
 	// Variants are the faceplates the module comes with, if there is more than one look to tell apart.
 	Variants       []Variant `json:"variants,omitempty" yaml:"variants,omitempty"`
 	DefaultVariant string    `json:"defaultVariant,omitempty" yaml:"defaultVariant,omitempty"`

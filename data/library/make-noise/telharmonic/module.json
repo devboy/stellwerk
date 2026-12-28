@@ -2,6 +2,7 @@
   "id": "make-noise/telharmonic",
   "manufacturer": "Make Noise",
   "model": "Telharmonic",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

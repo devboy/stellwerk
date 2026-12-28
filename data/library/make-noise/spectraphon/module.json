@@ -2,6 +2,7 @@
   "id": "make-noise/spectraphon",
   "manufacturer": "Make Noise",
   "model": "Spectraphon",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 34,
   "panelHeightMm": 128.5,

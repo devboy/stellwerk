@@ -240,6 +240,7 @@ export type Definition = {
   standIn?: boolean;
   imported?: boolean;
   aliases?: string[];
+  coMakers?: string[];
   variants?: Variant[];
   defaultVariant?: string;
 };
@@ -361,6 +362,7 @@ export type Face = {
   id: string;
   name: string;
   finish?: string;
+  panelMaker?: string;
 };
 export type Entry = {
   id: string;
@@ -375,6 +377,7 @@ export type Entry = {
   jacks?: string;
   does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
   aliases?: string[];
+  coMakers?: string[];
   faces?: Face[];
   defaultVariant?: string;
 };

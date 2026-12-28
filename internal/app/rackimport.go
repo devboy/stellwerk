@@ -28,15 +28,18 @@ func (a App) outlines() ([]project.Definition, error) {
 
 // matching looks among the modules of the rack first, which has the user's own, and then among those of the library.
 func matching(rack, outlines []project.Definition) modulargridcsv.Matcher {
-	// A module the rack has held since before the library named others still goes by those names.
-	also := map[string][]string{}
+	// A module the rack has held since before the library knew other names and makers of it still goes by those.
+	also := map[string]project.Definition{}
 	for _, d := range outlines {
-		also[d.ID] = d.Aliases
+		also[d.ID] = d
 	}
 	rack = slices.Clone(rack)
 	for i := range rack {
 		if rack[i].Aliases == nil {
-			rack[i].Aliases = also[rack[i].ID]
+			rack[i].Aliases = also[rack[i].ID].Aliases
+		}
+		if rack[i].CoMakers == nil {
+			rack[i].CoMakers = also[rack[i].ID].CoMakers
 		}
 	}
 	return modulargridcsv.NewMatcher(modulargridcsv.KnownModules(rack, outlines), makers.Aliases)

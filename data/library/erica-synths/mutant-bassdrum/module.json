@@ -3,6 +3,7 @@
   "manufacturer": "Erica Synths",
   "model": "Mutant Bassdrum",
   "aliases": ["Hexinverter Mutant Bassdrum"],
+  "coMakers": ["Hexinverter"],
   "variant": "",
   "hp": 13,
   "panelHeightMm": 128.5,

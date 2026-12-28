@@ -1116,7 +1116,8 @@
 	],
 	"divkid/rnd-step": [
 		"384fa89dd37e8ac0",
-		"6951f4f6ac187d10"
+		"6951f4f6ac187d10",
+		"a5c9878cf634fd13"
 	],
 	"divkid/stereo-strip": [
 		"566d7a8263c4ea6c",
@@ -1747,14 +1748,17 @@
 		"571782a1a1ded55a"
 	],
 	"erica-synths/mindphaser": [
+		"5bcb3fcfe9509763",
 		"5eb635e6a2fc12b4",
 		"94b0e22a19a9c19e"
 	],
 	"erica-synths/mutant-bassdrum": [
+		"5922a625296cb2c5",
 		"62b1b40cac748d70",
 		"efa02a37c6c5c42c"
 	],
 	"erica-synths/mutant-brain": [
+		"2bf8e4be3bc052a1",
 		"7844d9c4fdee1e21",
 		"a322b838deb5c8d2",
 		"c9a3eaf842e6b041",
@@ -1763,7 +1767,8 @@
 	"erica-synths/mutant-hihats": [
 		"01e7bb2c24f2cd4d",
 		"60efcab97c713806",
-		"c1333d22e0518959"
+		"c1333d22e0518959",
+		"e575bdc1ac7d10be"
 	],
 	"erica-synths/perkons-voice": [
 		"7079d41e0b52e041",
@@ -2645,9 +2650,11 @@
 		"5fbf0b89dcf63271"
 	],
 	"make-noise/echophon": [
-		"52cb22c376b42ba8"
+		"52cb22c376b42ba8",
+		"698b2363190260df"
 	],
 	"make-noise/erbe-verb": [
+		"a227ca59f3089b39",
 		"db80899f4eae24cc"
 	],
 	"make-noise/function": [
@@ -2674,6 +2681,7 @@
 		"b5e102ca63729e9c"
 	],
 	"make-noise/mimeophon": [
+		"11f8340664834c8c",
 		"61a7eb67f39bd182",
 		"9dedb9bfb1a30f6b",
 		"f740f24f9249410a"
@@ -2688,6 +2696,7 @@
 	"make-noise/morphagene": [
 		"7082b200a0d5e74a",
 		"74e1097bd4bc6721",
+		"8e2a8d07fa45975b",
 		"e3a2539ffae7857d"
 	],
 	"make-noise/mult": [
@@ -2711,7 +2720,8 @@
 		"d27d7e81430c657c"
 	],
 	"make-noise/phonogene": [
-		"58e90bffbcdf2cd3"
+		"58e90bffbcdf2cd3",
+		"ca8d5c2abdddae87"
 	],
 	"make-noise/plexiphon": [
 		"68978ab39bd54628"
@@ -2757,6 +2767,7 @@
 		"f74a34021fcd1ad0"
 	],
 	"make-noise/spectraphon": [
+		"7d80d2012b6ecc24",
 		"9e895f78976b530c"
 	],
 	"make-noise/sto": [
@@ -2765,6 +2776,7 @@
 		"8340daa8a4412eeb"
 	],
 	"make-noise/telharmonic": [
+		"21beb5a0f0e2fd01",
 		"8ddb00621e738f42"
 	],
 	"make-noise/tempi": [

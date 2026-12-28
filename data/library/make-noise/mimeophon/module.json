@@ -2,6 +2,7 @@
   "id": "make-noise/mimeophon",
   "manufacturer": "Make Noise",
   "model": "Mimeophon",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

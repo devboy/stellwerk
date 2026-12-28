@@ -2,6 +2,7 @@
   "id": "make-noise/phonogene",
   "manufacturer": "Make Noise",
   "model": "Phonogene",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

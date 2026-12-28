@@ -16,6 +16,8 @@ type Known struct {
 	Format           project.RowFormat
 	Variants         []project.Variant
 	Aliases          []string
+	// CoMakers are those a file may list the module under besides its Maker.
+	CoMakers []string
 }
 
 // KnownModules are the modules that can be recognised, stand-ins left out. The first one of an id counts.
@@ -25,7 +27,7 @@ func KnownModules(lists ...[]project.Definition) []Known {
 		for _, d := range list {
 			if !d.StandIn && !seen[d.ID] {
 				seen[d.ID] = true
-				known = append(known, Known{ID: d.ID, Maker: d.Manufacturer, Model: d.Model, HP: d.HP, Format: d.Format(), Variants: d.Variants, Aliases: d.Aliases})
+				known = append(known, Known{ID: d.ID, Maker: d.Manufacturer, Model: d.Model, HP: d.HP, Format: d.Format(), Variants: d.Variants, Aliases: d.Aliases, CoMakers: d.CoMakers})
 			}
 		}
 	}
@@ -56,7 +58,7 @@ type Matcher struct {
 
 type entry struct {
 	Known
-	// makers are whom a file may list the module under: its maker and those of its faceplates.
+	// makers are whom a file may list the module under: its maker, its co-makers and those of its faceplates.
 	makers []string
 	names  []string
 	words  []string
@@ -72,6 +74,9 @@ func NewMatcher(known []Known, makerAliases map[string][]string) Matcher {
 	}
 	for _, k := range known {
 		e := entry{Known: k, makers: []string{m.maker(k.Maker)}, words: words(k.Model)}
+		for _, maker := range k.CoMakers {
+			e.makers = append(e.makers, m.maker(maker))
+		}
 		for _, v := range k.Variants {
 			if v.PanelMaker != "" {
 				e.makers = append(e.makers, m.maker(v.PanelMaker))

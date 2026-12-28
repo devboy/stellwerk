@@ -2,6 +2,7 @@
   "id": "make-noise/morphagene",
   "manufacturer": "Make Noise",
   "model": "Morphagene",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,
