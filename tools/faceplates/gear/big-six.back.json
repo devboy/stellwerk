@@ -1,0 +1,2255 @@
+{
+ "variants": {
+  "solid-state-logic/big-six.back": {
+   "panel": "#17181a",
+   "ink": "#e8e8e6",
+   "plate": "#c9cbce",
+   "print": "#17181a",
+   "grille": "#3a3d42",
+   "black": "#050506",
+   "steel": "#c4c5c8",
+   "finish": "powder"
+  }
+ },
+ "maker": "Solid State Logic",
+ "name": "BiG SiX",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    88.22,
+    113.35
+   ],
+   "r": 7.6,
+   "fill": "$steel",
+   "color": "$steel"
+  },
+  {
+   "ring": [
+    88.22,
+    113.35
+   ],
+   "r": 5.8,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    86.02,
+    111.15
+   ],
+   "r": 1.2,
+   "fill": "$steel",
+   "color": "$steel"
+  },
+  {
+   "ring": [
+    90.42,
+    111.15
+   ],
+   "r": 1.2,
+   "fill": "$steel",
+   "color": "$steel"
+  },
+  {
+   "ring": [
+    86.02,
+    115.55
+   ],
+   "r": 1.2,
+   "fill": "$steel",
+   "color": "$steel"
+  },
+  {
+   "ring": [
+    90.42,
+    115.55
+   ],
+   "r": 1.2,
+   "fill": "$steel",
+   "color": "$steel"
+  },
+  {
+   "ring": [
+    35.53,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    41.08,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    46.63,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    52.18,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    57.73,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    63.28,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    68.84,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    74.39,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    79.94,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    85.49,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    91.04,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    96.59,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    102.14,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    107.69,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    113.24,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    118.79,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    124.35,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    129.9,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    135.45,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    141.0,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    146.55,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    152.1,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    157.65,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    163.2,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    168.75,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    174.31,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    179.86,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    185.41,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    190.96,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    196.51,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    202.06,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    207.61,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    213.16,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    218.71,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    224.27,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    229.82,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    235.37,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    240.92,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    246.47,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    252.02,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    257.57,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    263.12,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    268.67,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    274.23,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    279.78,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    285.33,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    290.88,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    296.43,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    301.98,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    307.53,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    313.08,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    318.63,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    324.19,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    329.74,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    335.29,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    340.84,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    346.39,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    351.94,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    357.49,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    363.04,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    368.59,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    374.14,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    379.7,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    385.25,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    390.8,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    396.35,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    401.9,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    407.45,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    413.0,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    418.55,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    424.1,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    429.66,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    435.21,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    440.76,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    446.31,
+    6.34
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.53,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    41.08,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    46.63,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    52.18,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    57.73,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    63.28,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    68.84,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    74.39,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    79.94,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    85.49,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    91.04,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    96.59,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    102.14,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    107.69,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    113.24,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    118.79,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    124.35,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    129.9,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    135.45,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    141.0,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    146.55,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.53,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    41.08,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    46.63,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    52.18,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    57.73,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    63.28,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    68.84,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    74.39,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    79.94,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    85.49,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    91.04,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    96.59,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    102.14,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    107.69,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    113.24,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    118.79,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    124.35,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    129.9,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    135.45,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    141.0,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    146.55,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    270.44,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    276.0,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    281.55,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    287.1,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    292.65,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    298.2,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    303.75,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    309.3,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    314.85,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    320.4,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    325.96,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    331.51,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    337.06,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    342.61,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    348.16,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    353.71,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    359.26,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    364.81,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    370.36,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    375.91,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    381.47,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    387.02,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    392.57,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    398.12,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    403.67,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    409.22,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    414.77,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    420.32,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    425.87,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    431.43,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    436.98,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    442.53,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    448.08,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    453.63,
+    12.13
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    270.44,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    276.0,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    281.55,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    287.1,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    292.65,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    298.2,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    303.75,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    309.3,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    314.85,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    320.4,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    325.96,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    331.51,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    337.06,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    342.61,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    348.16,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    353.71,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    359.26,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    364.81,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    370.36,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    375.91,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    381.47,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    387.02,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    392.57,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    398.12,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    403.67,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    409.22,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    414.77,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    420.32,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    425.87,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    431.43,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    436.98,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    442.53,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    448.08,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    453.63,
+    17.91
+   ],
+   "r": 2.3,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "line": [
+    [
+     26,
+     37.26
+    ],
+    [
+     463.4,
+     37.26
+    ]
+   ],
+   "color": "$grille",
+   "weight": "heavy"
+  },
+  {
+   "box": [
+    52.42,
+    61.83,
+    370.88,
+    26.16
+   ],
+   "free": true,
+   "color": "$plate",
+   "radius": 1,
+   "weight": "hair",
+   "fill": "$plate"
+  },
+  {
+   "text": "DC POWER",
+   "at": [
+    64.49,
+    76.1
+   ],
+   "cap": 1.8,
+   "length": 11.81,
+   "color": "$print"
+  },
+  {
+   "text": "OFF",
+   "at": [
+    55.64,
+    81.65
+   ],
+   "cap": 1.1,
+   "length": 2.71,
+   "color": "$print"
+  },
+  {
+   "text": "ON",
+   "at": [
+    73.34,
+    81.65
+   ],
+   "cap": 1.1,
+   "length": 1.8,
+   "color": "$print"
+  },
+  {
+   "text": "ENGINEERED IN THE U.K.",
+   "at": [
+    104.72,
+    65.0
+   ],
+   "cap": 1.6,
+   "length": 30,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "MAIN",
+    "OUTPUT"
+   ],
+   "at": [
+    130.26,
+    66.59
+   ],
+   "cap": 1.3,
+   "length": 6.3,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "BUS",
+    "B"
+   ],
+   "at": [
+    183.96,
+    66.59
+   ],
+   "cap": 1.3,
+   "length": 3.15,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "MAIN",
+    "MONITOR"
+   ],
+   "at": [
+    203.27,
+    66.59
+   ],
+   "cap": 1.3,
+   "length": 7.35,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "ALT",
+    "MONITOR"
+   ],
+   "at": [
+    220.56,
+    66.59
+   ],
+   "cap": 1.3,
+   "length": 7.35,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "SUM I/P",
+    "TO MAIN"
+   ],
+   "at": [
+    275.07,
+    66.59
+   ],
+   "cap": 1.3,
+   "length": 7.35,
+   "color": "$print"
+  },
+  {
+   "text": "MAIN BUS INSERT",
+   "at": [
+    156.71,
+    66.59
+   ],
+   "cap": 1.4,
+   "length": 17.22,
+   "color": "$print"
+  },
+  {
+   "text": [
+    "SENDS",
+    "RETURNS"
+   ],
+   "at": [
+    156.71,
+    77.68
+   ],
+   "cap": 1.1,
+   "length": 8,
+   "color": "$print"
+  },
+  {
+   "text": "ST CUES",
+   "at": [
+    247.42,
+    65.79
+   ],
+   "cap": 1.3,
+   "length": 7.46,
+   "color": "$print"
+  },
+  {
+   "text": "STEREO INPUTS",
+   "at": [
+    318.61,
+    65.0
+   ],
+   "cap": 1.4,
+   "length": 14.92,
+   "color": "$print"
+  },
+  {
+   "text": "SUPERANALOGUE INSERTS",
+   "at": [
+    389.11,
+    65.0
+   ],
+   "cap": 1.4,
+   "length": 24.11,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    130.26,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    130.26,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    148.76,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    164.65,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    183.96,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    183.96,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    203.27,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    203.27,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    220.56,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    220.56,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "1",
+   "at": [
+    238.87,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "2",
+   "at": [
+    255.96,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "L",
+   "at": [
+    275.07,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "R",
+   "at": [
+    275.07,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "1",
+   "at": [
+    238.87,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "2",
+   "at": [
+    255.96,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "11L",
+   "at": [
+    292.77,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$print"
+  },
+  {
+   "text": "12R",
+   "at": [
+    292.77,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$print"
+  },
+  {
+   "text": "9L",
+   "at": [
+    310.67,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 2.3,
+   "color": "$print"
+  },
+  {
+   "text": "10R",
+   "at": [
+    310.67,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$print"
+  },
+  {
+   "text": "7L",
+   "at": [
+    326.76,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 2.3,
+   "color": "$print"
+  },
+  {
+   "text": "8R",
+   "at": [
+    326.76,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 2.3,
+   "color": "$print"
+  },
+  {
+   "text": "5L",
+   "at": [
+    344.46,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 2.3,
+   "color": "$print"
+  },
+  {
+   "text": "6R",
+   "at": [
+    344.46,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 2.3,
+   "color": "$print"
+  },
+  {
+   "text": "4",
+   "at": [
+    362.96,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "4",
+   "at": [
+    362.96,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "3",
+   "at": [
+    380.66,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "3",
+   "at": [
+    380.66,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "2",
+   "at": [
+    397.76,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "2",
+   "at": [
+    397.76,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "1",
+   "at": [
+    415.26,
+    71.34
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  },
+  {
+   "text": "1",
+   "at": [
+    415.26,
+    83.23
+   ],
+   "cap": 1.4,
+   "length": 1.15,
+   "color": "$print"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
