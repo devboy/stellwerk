@@ -22,7 +22,7 @@ There are no modes. What a click does follows from what is in the hand.
 
 ## Zoom in 2D
 
-A pinch, or the wheel with ⌘ or Ctrl, zooms towards the pointer; the plain wheel and a drag move. On a touch screen two fingers pinch. In the lower right corner stand zoom out, fit and zoom in, which do what -, 0 and + do, on a phone and on what is only looked at too. One can zoom out as far as the whole rack or desk in view, which is how it opens, and in to more than twice the size of the real thing on a laptop. Each rack keeps how it was looked at until the page is left; 0 shows it whole again.
+A pinch, or the wheel with ⌘ or Ctrl, zooms towards the pointer; the plain wheel and a drag move. On a touch screen two fingers pinch. In the lower right corner stand zoom out, fit and zoom in, which do what -, 0 and + do, on a phone and on what is only looked at too. One can zoom out as far as the whole rack or desk in view, which is how it opens, and in to more than twice the size of the real thing on a laptop. Each rack keeps how it was looked at until the page is left; 0 and the fit button show all on the desk, and pressed again the rack at hand. The control goes up above the time line while that is there.
 
 ## Room for panels
 
@@ -287,7 +287,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | B, I, M, O, T, W | all racks, duplicate as variation, compare, saved patches, guide, space and power |
 | X, Z | signal world, go through what changed |
 | H, U | photo mode, share a link or a page |
-| 0, + and - | whole rack (again: the whole desk), closer, further |
+| 0, + and - | everything on the desk (again: the rack at hand), closer, further |
 | Shift+A, Y | put something on the desk; next thing on it |
 | 9 | 100% (2D) |
 | Shift+1 to 4 | front, angled, side, studio |
