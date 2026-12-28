@@ -127,7 +127,6 @@ jobs:
       fail-fast: false
       matrix:
         from: [device, rack]
-    name: desk (from the ${{ matrix.from }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -154,7 +153,6 @@ jobs:
       fail-fast: false
       matrix:
         part: [1, 2, 3, 4]
-    name: pointer (${{ matrix.part }} of ${{ strategy.job-total }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -203,7 +201,6 @@ jobs:
       fail-fast: false
       matrix:
         part: [1, 2]
-    name: page (${{ matrix.part }} of ${{ strategy.job-total }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
