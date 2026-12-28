@@ -65,7 +65,7 @@ export default function PageDesk({ workbench, live }: Props) {
 function OwnPage({ workbench, rack, live }: Props & { rack: RackInView }) {
   const desk = usePageDesk(workbench, rack);
   useLive(live, desk);
-  const { settings, change, address, patch, text, preview, fresh, work, canWrite, write, stop } = desk;
+  const { settings, change, address, patch, text, preview, work, canWrite, write, stop } = desk;
   const folders = !!backend().computer;
   return (
     <>
@@ -129,7 +129,7 @@ function OwnPage({ workbench, rack, live }: Props & { rack: RackInView }) {
           <h3 className="k-heading">The link, as others see it</h3>
           <LinkCard
             picture={preview?.url ?? null}
-            fresh={fresh}
+            status={desk.pictureStatus}
             title={settings.title}
             text={text}
             address={address.url}

@@ -1,4 +1,4 @@
-.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds smoke-agent
+.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -98,7 +98,7 @@ gear-page: web/node_modules
 smoke:
 	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build VITE_TEST_HOOKS=1
-	$(MAKE) smoke-browser smoke-server smoke-desk smoke-pointer smoke-sounds
+	$(MAKE) smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds
 	$(MAKE) site BASE=/stellwerk/ VITE_AGENT=1
 	$(MAKE) smoke-agent
 
@@ -124,6 +124,10 @@ smoke-sounds:
 # and `STELLWERK_AGENT_PORTS=61891,61892,61893,61894` for `make smoke-agent`.
 smoke-agent: bridge
 	node --experimental-strip-types --test web/smoke/agent.smoke.ts
+
+# The share page's picture from every way into 2D; needs `site` and a graphics chip.
+smoke-picture:
+	node --experimental-strip-types --test web/smoke/sharePicture.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

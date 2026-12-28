@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Gear, Port, Thing } from '../../generated/contracts.ts';
 import { cableWords, unpluggable } from '../cableWords.ts';
-import { cableHome, endName, portAt, type DeskParts } from './cables.ts';
+import { cableHome, endName, portAt, savedAsIs, type DeskParts } from './cables.ts';
 
 const port = (id: string, socket?: Port['socket']): Port => ({
   id,
@@ -46,4 +46,17 @@ test('different plugs are named and USB only goes into USB', () => {
   assert.equal(cableWords(port('a', 'din'), port('b', 'din-ring')), null);
   assert.equal(unpluggable(port('a'), port('b', 'usb-b')), 'USB only goes into USB');
   assert.equal(unpluggable(port('a', 'usb-c'), port('b', 'usb-b')), null);
+});
+
+test('a pulled cable is known again by its id and jacks, whichever copy of it the hand holds', () => {
+  const saved = {
+    id: 'one',
+    from: { thing: 'rack', instance: 'pam', port: 'out1' },
+    to: { thing: 'octa', port: 'inputA' },
+  };
+  // Views hand out copies, with words beside the saved fields.
+  const held = { ...saved, from: { ...saved.from, was: 'Pamela out 1' }, words: null };
+  assert.equal(savedAsIs([saved], held), true);
+  assert.equal(savedAsIs([{ ...saved, to: { thing: 'octa', port: 'inputB' } }], held), false);
+  assert.equal(savedAsIs([], held), false);
 });

@@ -1,4 +1,5 @@
 /** Where the two ends of a desk cable that lost a jack are on the board. */
+import type { Connection } from '../generated/contracts';
 import type { DeskCableView } from '../views/desk';
 import type { JoinedDesk } from './board';
 import type { Bounds, Point } from './camera';
@@ -35,3 +36,15 @@ export function cableEnds(
 }
 
 export const isLoose = ({ loose: { from, to } }: DeskCableView) => from || to;
+
+/** The cables between things that are in a jack at both ends, as cables of the joined desk. */
+export const wiredCables = (cables: readonly DeskCableView[], { endpoint }: JoinedDesk): Connection[] =>
+  cables
+    .filter(cable => !isLoose(cable))
+    .map(({ id, from, to, color, annotation }) => ({
+      id,
+      from: endpoint(from),
+      to: endpoint(to),
+      color,
+      annotation,
+    }));

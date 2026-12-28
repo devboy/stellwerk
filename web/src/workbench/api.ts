@@ -300,6 +300,11 @@ export interface Workbench {
   animations: boolean;
   /** The 3D scene once it is there. */
   scene3D(): RackScene | null;
+  /**
+   * Has the 3D studio built for a picture, unseen unless `seen`. Returns how to give it back, which leaves the view as it
+   * was before.
+   */
+  borrowStudio(seen?: boolean): () => void;
 }
 
 /** A camera request without its serial number. */

@@ -7,7 +7,7 @@ import type { PlugTarget } from '../../model/patchTarget.ts';
 import { cableFloors } from '../deskGear.ts';
 import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
-import { cableIdentity, deskConnections, LOOSE } from '../../model/desk/wiring.ts';
+import { cableIdentity, deskConnections, endpointOf, LOOSE } from '../../model/desk/wiring.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
@@ -182,8 +182,11 @@ export function createPatching({
       const knobs = knobSolids(jackPanels());
       const standsAt = (instanceId: string) => thingOf(instanceId)?.unit.object.matrixWorld ?? null;
       seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null, knobs, standsAt);
+      const plugged = desk?.cableInHand?.plugged;
       const handed = held.sync({
         project,
+        connections,
+        plugged: plugged ? endpointOf(plugged, desk!.atHand) : null,
         hand: cableInHand,
         seats,
         obstacles: cableInHand ? handObstacles() : [],
