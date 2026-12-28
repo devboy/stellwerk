@@ -5,12 +5,9 @@ import { indexProject } from '../../model/projectIndex.ts';
 type Knob = { instanceId: string; controlId: string };
 
 /** The keys on the module in focus: to the next knob, and turning the one that is chosen. */
-export function knobActions(
-  { project, focusedId, turning, select, selection }: Workbench,
-  chosen: Knob | null,
-): Action[] {
-  if (!focusedId) return [];
-  const { instances, definitionOf } = indexProject(project),
+export function knobActions({ rack, focusedId, turning, select, selection }: Workbench, chosen: Knob | null): Action[] {
+  if (!rack || !focusedId) return [];
+  const { instances, definitionOf } = indexProject(rack.project),
     controls = definitionOf(focusedId)?.controls ?? [],
     turnable = controls.filter(positioningOf);
   const next: Action = {

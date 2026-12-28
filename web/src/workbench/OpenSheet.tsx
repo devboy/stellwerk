@@ -34,7 +34,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         />
       );
     case 'modules':
-      return <ModuleSearch workbench={workbench} />;
+      return workbench.rack && <ModuleSearch workbench={workbench} rack={workbench.rack} />;
     case 'place':
       return <PlaceSearch workbench={workbench} shown={shown} />;
     case 'keys':

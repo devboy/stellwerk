@@ -15,6 +15,7 @@ import { useShowing } from './useShowing';
 import { useViewReports } from './useViewReports';
 import { sceneState } from './sceneState';
 import { useEditing } from './useEditing';
+import { useRackInView } from './rackInView';
 import { useHand } from './useHand';
 import { useNotices } from './useNotices';
 import { useTagFilter } from './useTagFilter';
@@ -33,7 +34,8 @@ import { deskPatch, otherRackOf } from '../model/desk/wiring';
 export function useWorkbench(store: ReturnType<typeof useProject>) {
   const { load, document } = store;
   const saved = store.project;
-  const rackName = useRackName(document?.rack ?? RACK_ID);
+  const rackId = document?.rack ?? RACK_ID;
+  const rackName = useRackName(rackId);
   const { notice, notify, dismiss } = useNotices();
   // What was said before an undo or redo no longer holds after it.
   const { lastChange } = store;
@@ -125,6 +127,16 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       }
     : ownDesk;
   const table = desk.scene;
+  const rack = useRackInView({
+    id: rackId,
+    document,
+    project: saved,
+    around: desk.around,
+    change: editing.changeRack,
+    past: store.past,
+    future: store.future,
+    modulesLocked: !!refuseLocked,
+  });
   const wiring = useMemo(
     (): Wiring | null =>
       saved
@@ -179,6 +191,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
 
   const workbench: WorkbenchInside | null = saved
     ? {
+        rack,
         project: saved,
         wiring: wiring!,
         change,
@@ -322,7 +335,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const scene =
     workbench && project
       ? sceneState({
-          rack: document?.rack ?? RACK_ID,
+          rack: rackId,
           project,
           shown,
           casing,
