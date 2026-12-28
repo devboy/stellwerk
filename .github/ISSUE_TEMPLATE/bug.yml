@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thank you for looking closely. Pull requests are closed for now, as it is early days, so an issue is the way to get something fixed.
+      value: "This form is for the people working on Stellwerk. From outside, issues cannot be opened: please [leave feedback here](https://github.com/devboy/stellwerk/issues/114)."
   - type: textarea
     attributes:
       label: What happened

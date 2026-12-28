@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRackName } from '../client/rackNames';
 import { Choice, Icon, IconButton, ListRow, Logo } from '../design';
 import type { BarThings } from '../desk/DeskBar';
+import { FEEDBACK } from './addresses';
 import type { Feature, View, Workbench } from './api';
+import { Outside } from './Outside';
 import { phoneOffer, type PhoneOffer } from './phoneOffer';
 import { rackInBar } from './visiting';
 import './phone.css';
@@ -190,7 +192,10 @@ function PhoneList({
               </section>
             )}
           </div>
-          <p className="phone-list__own k-small">To build your own, open Stellwerk on a laptop.</p>
+          <p className="phone-list__own k-small">
+            <span>To build your own, open Stellwerk on a laptop.</span>
+            <Outside href={FEEDBACK}>Leave feedback</Outside>
+          </p>
         </div>
       </section>
     </>

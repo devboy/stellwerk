@@ -1,6 +1,8 @@
 // The published page on a phone, used with fingers alone: `make site` below /stellwerk/.
+import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import type { Page } from 'playwright-core';
+import { FEEDBACK } from '../src/workbench/addresses.ts';
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
@@ -64,6 +66,11 @@ scenario(
     await named('Vile Tensor Synths');
     await choose('On this desk', 'Vile Tensor Drums');
     await named('Vile Tensor Drums');
+
+    await name.tap();
+    const feedback = list.getByRole('link', { name: 'Leave feedback' });
+    assert.equal(await feedback.getAttribute('href'), FEEDBACK);
+    await feedback.tap({ trial: true });
 
     await quiet();
   },

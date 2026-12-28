@@ -4,7 +4,7 @@ labels: [module]
 body:
   - type: markdown
     attributes:
-      value: Pull requests are closed for now, as it is early days; tell us which module and where its facts are, and we add it.
+      value: "This form is for the people working on Stellwerk. From outside, issues cannot be opened: please [leave feedback here](https://github.com/devboy/stellwerk/issues/114)."
   - type: input
     attributes:
       label: Maker and model
