@@ -92,6 +92,17 @@ Wait for what happens, never for a time. `make build VITE_TEST_HOOKS=1`, then `m
 
 A walk is one file in `web/walk/walks/`, built from the same verbs as the tests with the pointer. `check(holds, what, seen)` notes what does not hold and goes on; its words have to be the same every night. On a computer with a graphics chip: `make site BASE=/ VITE_TEST_HOOKS=1`, then `node --experimental-strip-types web/walk/night/run.ts build/site build/site build/walk <walk>`.
 
+## The trailer
+
+`web/tools/trailer/` makes the trailer: the built app filmed frame by frame in headless Chrome by real input, with words painted into its room, sounds made by code and music under them. Films are not kept in the repository.
+
+- `make trailer-shoot` builds the app for filming, films every shot and cuts the film.
+- `make trailer` cuts it again from the takes that are there, and says which to film first where one is missing or stale.
+
+Both need macOS (Chrome draws with Metal), `ffmpeg`, Google Chrome (`CHROME` names another one) and the music: `TRAILER_MUSIC` names a folder, a relative one from the repository, that holds `tracks.json` and its tracks. The film and its copy at full size are `trailer.mp4` and `trailer-full.mp4` in `build/trailer`, or in `TRAILER_OUT`.
+
+`tracks.json` lists each track as `{ "slug", "file", "bpm", "start", "ratio" }`: `start` is where its opening is, in seconds into the file, and `ratio` the speed at which its `bpm` gives the film's 128.57 beats a minute. The film takes the track with the slug `subfields`.
+
 ## A release
 
 A change goes into `main` as a pull request, and everything on `main` is published. [tools/release/README.md](tools/release/README.md) says how. `make quick` is the check before a push of one's own.
