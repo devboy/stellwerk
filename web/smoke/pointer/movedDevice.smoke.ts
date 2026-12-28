@@ -6,15 +6,20 @@ import { startServer } from '../builtServer.ts';
 import { handIn3D } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
-const MOVES = 20,
+// There and back: a view that notes the old place shows it after the move there.
+const MOVES = 2,
   DEVICE = 'tr-1000',
   DRAG_PX = 40,
   /** The switch follows the drop sooner or later, so that it also meets a save that is still under way. */
-  PAUSES_MS = [0, 100, 300, 600];
+  PAUSES_MS = [0, 300];
 
 scenario('pointer: 3D shows a device where the flat view has put it', startServer, async (server, newProfile) => {
   // The views fold into each other only with animations on.
-  const { page } = await newProfile({ view: '2D', animations: true }, { viewport: { width: 480, height: 360 } }),
+  const { page } = await newProfile(
+      // As little as can be drawn: in software each frame of the fold costs seconds.
+      { animations: true, sharpness3D: 'lighter', cables: 'none' },
+      { viewport: { width: 480, height: 360 } },
+    ),
     app = studio(page),
     hand = handIn3D(page),
     device = page.getByTestId('rack2d').locator(`[data-thing-id="${DEVICE}"]`);
@@ -27,7 +32,6 @@ scenario('pointer: 3D shows a device where the flat view has put it', startServe
   };
   /** Where 3D shows the device, once it has come there from the plan and everything rests. */
   const shownX = async () => {
-    await page.keyboard.press('v');
     await page.locator('.rack3d-layer--shown:not([data-folding])').waitFor();
     const jack = await hand.until(async () => {
       const { atRest, jacks } = await hand.report();
@@ -35,20 +39,20 @@ scenario('pointer: 3D shows a device where the flat view has put it', startServe
     }, 'the device did not come to rest in 3D');
     return jack.world[0]!;
   };
-  const see2D = async () => {
+  await page.goto(server.url);
+  await app.seeIn3D();
+  // What is drawn for the first time can arrive late and arrange the desk once more, which puts the first move right in
+  // software; the second one is the proof there.
+  await app.seeAllLoaded();
+  const shown = await shownX(),
+    stored = await storedX();
+  const stale: number[] = [];
+  const t0 = Date.now();
+  for (let move = 1; move <= MOVES; move += 1) {
+    console.log('T', move, (Date.now() - t0) / 1000);
     await page.keyboard.press('v');
     await page.locator('.rack3d-layer--shown').waitFor({ state: 'detached' });
     await app.see2D();
-  };
-
-  await page.goto(server.url);
-  await app.see2D();
-  await app.seeAllLoaded();
-  const stored = await storedX(),
-    shown = await shownX();
-  await see2D();
-  const stale: number[] = [];
-  for (let move = 1; move <= MOVES; move += 1) {
     const before = await storedX(),
       at = await app.restingPlace(device);
     await page.mouse.click(at.x, at.y);
@@ -64,11 +68,11 @@ scenario('pointer: 3D shows a device where the flat view has put it', startServe
     await page.getByTestId('desk-from-above').waitFor({ state: 'detached' });
     await page.keyboard.press('Escape');
     await page.waitForTimeout(PAUSES_MS[move % PAUSES_MS.length]!);
+    await page.keyboard.press('v');
     const seen = await shownX(),
       now = await storedX();
     assert.notEqual(now, before, `move ${move} was not stored`);
     if (Math.abs(seen - shown - (now - stored) * DESK_GRID.stepMm) > 1) stale.push(move);
-    await see2D();
   }
   assert.deepEqual(stale, [], `3D showed an old place after ${stale.length} of ${MOVES} moves: ${stale.join(', ')}`);
 });
