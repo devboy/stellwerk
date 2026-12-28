@@ -26,6 +26,7 @@ export const speakers: Walk = {
     await page.keyboard.press('c');
     await putBack.waitFor();
     await app.press(jack('maths-out3'));
+    await page.getByText('Click the other jack').waitFor();
     // The view stays still with a cable in hand, so the speakers may lie outside until one asks for all of it.
     await jack('speakers-left').waitFor({ state: 'attached' });
     const zoom = page.getByRole('navigation', { name: 'Zoom' });
