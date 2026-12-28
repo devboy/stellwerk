@@ -12,7 +12,7 @@ runs:
       id: faces
       with:
         path: build/faces
-        key: faces-${{ hashFiles('tools/faceplates/**', 'data/library/**', 'data/gear/**', 'web/src/design/fonts/**', 'web/src/hardware/**', 'web/src/model/moduleLook.ts', 'web/src/rack3d/panelTexture.ts', 'web/package-lock.json') }}
+        key: faces-${{ hashFiles('tools/faceplates/**', 'data/library/**', 'data/gear/**', 'web/src/design/fonts/**', 'web/src/hardware/**', 'web/src/generated/contracts.ts', 'web/src/model/moduleLook.ts', 'web/src/rack3d/panelTexture.ts', 'web/package-lock.json') }}
         restore-keys: faces-
     - run: make ${{ inputs.target }}
       shell: bash
