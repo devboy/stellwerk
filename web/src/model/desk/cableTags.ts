@@ -5,6 +5,7 @@
  */
 import type { DeskOp, DeskTag, Project } from '../../generated/contracts.ts';
 import { describeChange } from '../changeSummary.ts';
+import type { Patched } from '../patched.ts';
 import { amongTags, bringTags, findTag, newTagId, type Tag } from '../tags.ts';
 
 /** What of a desk says how its cables are tagged. */
@@ -21,7 +22,7 @@ export const tagsOfDesk = ({ cables, tags = [] }: TaggedDesk): Tag[] =>
   }));
 
 /** The rack with the tags of the desk's cables among its own: what every list and filter of tags reads. */
-export function taggedTogether(rack: Project, desk: TaggedDesk): Project {
+export function taggedTogether<H extends Patched>(rack: H, desk: TaggedDesk): H {
   return desk.tags?.length
     ? { ...rack, patch: { ...rack.patch, paths: amongTags(rack.patch.paths, tagsOfDesk(desk)) } }
     : rack;

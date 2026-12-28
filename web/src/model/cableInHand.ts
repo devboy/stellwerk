@@ -3,6 +3,7 @@ import { addCable, endpointInfo, recolorCables, repatchCable } from './commands.
 import { unpluggable } from './cableWords.ts';
 import { equalEndpoints } from './projectIndex.ts';
 import { bringTags, onCable, type Tag } from './tags.ts';
+import type { Patched } from './patched.ts';
 
 export type CableSide = 'from' | 'to';
 
@@ -45,7 +46,7 @@ export function continues(before: CableInHand, now: CableInHand): boolean {
 
 /** The jack the other end is plugged into, if any, and the cable's colour. Null if the cable or that jack is gone. */
 export function heldCable(
-  project: Project,
+  project: Patched,
   hand: CableInHand,
 ): { plugged: Endpoint | null; color: string | undefined; cable?: Connection } | null {
   if (hand.kind === 'loose') return { plugged: null, color: hand.color };
