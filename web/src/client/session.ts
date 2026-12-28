@@ -12,7 +12,7 @@ import type {
   RackState,
 } from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import type { Way } from './desk/journal.ts';
+import type { Taken, Way } from './desk/journal.ts';
 import type { KeptHistory } from './historyStore';
 import { rackNameOf } from './rackNames.ts';
 import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';
@@ -154,11 +154,12 @@ export function createSession(
   }
 
   /** One step of its own history back or forth. An unsaved copy holds it up, unless it takes back half of a step. */
-  const step = (way: Way, despiteRecovery = false) =>
-    store.run(async () => {
+  const step = async (way: Way, despiteRecovery = false): Promise<Taken> => {
+    let unsaved = 'failed' as Exclude<Taken, 'done'>;
+    const done = await store.run(async () => {
       const project = writable(),
         { past, future } = store.state(),
-        target = (way === 'undo' ? past : future).at(-1);
+        target = project && history.leadsTo(way, project);
       if (!project || !target) return false;
       const arrived = history.arrivedWith(target);
       const restate = async (present: boolean) => {
@@ -166,12 +167,17 @@ export function createSession(
       };
       // Taken out before and put in after: whatever fails, nothing counts as built on that is not.
       if (way === 'undo') await restate(false);
-      if (!(await write({ what: way, target, operation: save(target), unsaved: { recoveryDraft: target } })))
+      const written = await write({ what: way, target, operation: save(target), unsaved: { recoveryDraft: target } });
+      if (written !== 'done') {
+        unsaved = written;
         return false;
+      }
       if (way === 'redo') await restate(true);
       history.stepped(way === 'undo' ? 'undone' : 'redone', past, future, project, target);
       return true;
     }, despiteRecovery);
+    return done ? 'done' : unsaved;
+  };
 
   /** A file that went in is no longer an unsaved one. */
   const done = (file: File) => {
@@ -201,14 +207,20 @@ export function createSession(
       return store.state().needsReload ? `${name()} has to be loaded again first` : null;
     },
     step,
+    drop: history.drop,
     commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
       store.run(async () => {
         const project = writable();
         if (!project) return false;
         const next = change(project);
         if (next === project) return false;
-        if (!(await write({ what: 'change', target: next, operation: save(next), unsaved: { recoveryDraft: next } })))
-          return false;
+        const written = await write({
+          what: 'change',
+          target: next,
+          operation: save(next),
+          unsaved: { recoveryDraft: next },
+        });
+        if (written !== 'done') return false;
         history.changed(project, next, { ...named, lead });
         return true;
       }),
@@ -226,7 +238,7 @@ export function createSession(
             warnings: [],
           }),
         });
-        if (!applied) return false;
+        if (applied !== 'done') return false;
         history.changed(project, target);
         done(bundle);
         return true;
