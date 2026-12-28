@@ -39,6 +39,7 @@ export function useRacks(
 ) {
   const [naming, setNaming] = useState<string | null>(null),
     [renaming, setRenaming] = useState<string | null>(null),
+    [namingDesk, setNamingDesk] = useState(false),
     /** The rack that is asked about before it is deleted. */
     [doomed, setDoomed] = useState<string | null>(null),
     [here, setHere] = useState<string | null>(null),
@@ -97,7 +98,7 @@ export function useRacks(
   }, [choosingCase, coming === 'bare' || (coming && shapeOf(coming))]);
   // The question names the desk cables that go with the rack, so it waits for the desks.
   const desks = useKept(pageDesks, held => held, doomed !== null),
-    deskRows = useDeskRows(workbench, planner?.families ?? [], isOpen);
+    deskRows = useDeskRows(workbench, planner?.families ?? [], isOpen || workbench.namedDesk !== null);
   useEffect(() => {
     const { value, trouble } = pageDesks.held();
     if (doomed === null || value || !trouble) return;
@@ -106,7 +107,7 @@ export function useRacks(
   }, [doomed, desks]);
   const latest = useRef(planner);
   latest.current = planner;
-  if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
+  if (!planner) return { actions: [], sheet: null, question: null, title: undefined, namingDesk: undefined };
 
   const { open, families, workspace } = planner,
     { openSheet } = workbench;
@@ -187,6 +188,24 @@ export function useRacks(
         openSheet(NEW_RACK);
       },
     },
+    {
+      id: 'planning.desk.rename',
+      title: workbench.namedDesk === null ? 'Name this desk…' : 'Rename this desk',
+      inMenu: 'Rename',
+      words: 'desk title rename name',
+      group: 'Plan',
+      run: () => setNamingDesk(true),
+    },
+    ...deskRows.rows.map(({ id, name, openNow }): Action => ({
+      id: `planning.desk.open.${id}`,
+      title: `Open ${name}`,
+      // Named in the menu of a desk's name.
+      inMenu: name,
+      checked: openNow,
+      words: 'desk switch',
+      group: 'Plan',
+      run: () => void (openNow || deskRows.open(id)),
+    })),
     // The rest is about the rack in view.
     ...(open
       ? ([
@@ -274,6 +293,12 @@ export function useRacks(
 
   return {
     actions,
+    namingDesk: namingDesk
+      ? {
+          onName: (name: string) => void workbench.carryOut({ name: 'rename_desk', params: { name } }),
+          onClose: () => setNamingDesk(false),
+        }
+      : undefined,
     title: open
       ? ({
           mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id))

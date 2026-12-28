@@ -15,6 +15,13 @@ export const rackMenu = (heading: string, onDesk: boolean, others: readonly stri
   ...(others.length ? ([['Other racks', [...others, 'planning.racks']]] as const) : []),
 ];
 
+/** The menu of a desk with a name: its name, the desks to go to, and a new one. */
+export const deskMenu = (desks: readonly string[]): MenuPlan => [
+  ['', ['planning.desk.rename']],
+  ['Desks', desks],
+  [' ', ['planning.new-desk']],
+];
+
 /** The menu of a rack that is somebody else's: what one's own rack offers comes once it is one's own. */
 export const visitMenu = (heading: string): MenuPlan => [[heading, ['visit.keep', 'visit.close']]];
 

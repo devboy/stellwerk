@@ -110,6 +110,8 @@ export type Feature = {
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
   };
+  /** Set while the desk in view is named in the top bar. An empty name takes its name off. */
+  namingDesk?: { onName(name: string): void; onClose(): void };
   /** Offered in the sheet of the patch, beside its cables. */
   forPatch?: { label: string; icon?: IconName; run(): void };
   /** What the saved patch is called that is plugged in, if it is one. */

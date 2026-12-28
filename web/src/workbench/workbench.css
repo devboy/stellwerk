@@ -17,7 +17,14 @@
 .desk-bar__at-hand .k-menu-trigger:not([aria-expanded='true']) { background: var(--lit); }
 .top-left h1 .k-menu-trigger, .desk-bar__list .k-menu-trigger { color: var(--light); }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 1279px) { .rack-name { max-width: 112px; } }
+/* A desk with a name: the largest thing in the bar, a line as high as the bar, and what stands on it held together. */
+.top-left h1.desk-title { font-size: var(--text-l); font-weight: 660; }
+.desk-title .rack-name { max-width: 260px; }
+.top-left > i.desk-title__rule { align-self: stretch; height: auto; margin: -4px 8px -4px 6px; background: var(--hairline); }
+.desk-bar__group { display: flex; align-items: center; gap: 2px; border-radius: var(--round-2); outline: 1px solid var(--hairline-faint); outline-offset: -1px; }
+.desk-bar__group .k-menu-trigger { padding-inline: 13px; }
+.desk-bar__group :is(.desk-bar__name, .desk-bar__list .k-menu-trigger) { color: var(--light-3); }
+@media (max-width: 1279px) { .rack-name { max-width: 112px; } .desk-title .rack-name { max-width: 140px; } }
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }

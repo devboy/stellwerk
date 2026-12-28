@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRackName } from '../client/rackNames';
 import { Choice, Icon, IconButton, ListRow, Logo } from '../design';
 import type { BarThings } from '../desk/DeskBar';
@@ -9,7 +9,7 @@ import './phone.css';
 
 /** The one bar of a phone: who this is, what is shown and what else there is to look at, and how it is shown. */
 export function PhoneBar({
-  workbench: { rack, shown, deskName, view, setView, camera },
+  workbench: { rack, shown, deskName, namedDesk, view, setView, camera },
   desk,
   features,
 }: {
@@ -33,7 +33,10 @@ export function PhoneBar({
     desk,
     whole: () => camera({ to: 'desk' }),
   });
-  const [listed, setListed] = useState(false);
+  const [listed, setListed] = useState(false),
+    // A desk's name takes the place of the rack's only where it is seen whole.
+    { probe, fits } = useFits(namedDesk),
+    said = fits ? namedDesk! : offer.name;
   // Which example is in view is said in the list, so they are asked for as the bar comes.
   useEffect(() => examples?.load(), []);
   useWholeDesk(desk, () => camera({ to: 'desk' }));
@@ -42,6 +45,11 @@ export function PhoneBar({
       <header className="phone-bar k-bar k-ui" data-covers="top" data-home>
         <Logo />
         <h1>
+          {namedDesk !== null && (
+            <span ref={probe} className="phone-bar__probe rack-name" aria-hidden="true">
+              {namedDesk}
+            </span>
+          )}
           <button
             type="button"
             className="k-menu-trigger"
@@ -50,7 +58,7 @@ export function PhoneBar({
             onClick={() => setListed(!listed)}
           >
             {offer.mark && <span className="rack-mark">{offer.mark}</span>}
-            <span className="rack-name">{offer.name || 'Look at'}</span>
+            <span className="rack-name">{said || 'Look at'}</span>
             <Icon name="down" size={16} />
           </button>
         </h1>
@@ -67,6 +75,27 @@ export function PhoneBar({
       {listed && <PhoneList offer={offer} onExample={name => examples?.open(name)} onClose={() => setListed(false)} />}
     </>
   );
+}
+
+/** The room the word on a link, the arrow and the space around them take beside a name in the bar. */
+const BESIDE_NAME = 80;
+
+/** Whether this name fits the bar in full, measured on a copy of it that is not seen. */
+function useFits(name: string | null) {
+  const probe = useRef<HTMLSpanElement>(null),
+    [fits, setFits] = useState(false);
+  useLayoutEffect(() => {
+    const words = probe.current;
+    if (!words) return setFits(false);
+    const heading = words.parentElement!,
+      measure = () => setFits(words.scrollWidth <= heading.clientWidth - BESIDE_NAME);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(heading);
+    void document.fonts.ready.then(measure);
+    return () => observer.disconnect();
+  }, [name]);
+  return { probe, fits: fits && name !== null };
 }
 
 /**
