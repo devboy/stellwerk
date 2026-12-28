@@ -1,0 +1,1356 @@
+{
+ "variants": {
+  "apb-dynasonics/prospec-1u4m4s.front": {
+   "panel": "#94969a",
+   "ink": "#f4f4f2",
+   "light": "#c9cbcc",
+   "dark": "#3b3d40",
+   "ear": "#8c8e92",
+   "hole": "#1b1c1e",
+   "steel": "#c4c5c8",
+   "red": "#c4202a",
+   "yellow": "#d8b42a",
+   "green": "#2f9a55",
+   "black": "#141416",
+   "finish": "powder"
+  }
+ },
+ "maker": "APB DynaSonics",
+ "name": "ProSpec 1U4M4S",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "box": [
+    3,
+    3.0,
+    10,
+    6.8
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3.4,
+   "weight": "hair",
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    3,
+    34.2,
+    10,
+    6.8
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3.4,
+   "weight": "hair",
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    469.6,
+    3.0,
+    10,
+    6.8
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3.4,
+   "weight": "hair",
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    469.6,
+    34.2,
+    10,
+    6.8
+   ],
+   "free": true,
+   "color": "$hole",
+   "radius": 3.4,
+   "weight": "hair",
+   "fill": "$hole"
+  },
+  {
+   "line": [
+    [
+     19.8,
+     0.6
+    ],
+    [
+     19.8,
+     43.4
+    ]
+   ],
+   "color": "$dark",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     462.8,
+     0.6
+    ],
+    [
+     462.8,
+     43.4
+    ]
+   ],
+   "color": "$dark",
+   "weight": "hair"
+  },
+  {
+   "box": [
+    22.87,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Mono",
+    "Input"
+   ],
+   "at": [
+    24.17,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 6.8,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    42.06,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "1",
+   "at": [
+    52.54,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    49.54,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    60.54,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    31.47,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "+48V",
+   "at": [
+    30.21,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "Polarity",
+   "at": [
+    40.16,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 9.18,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    50.27,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    60.38,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    66.87,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Mono",
+    "Input"
+   ],
+   "at": [
+    68.17,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 6.8,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    86.06,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "2",
+   "at": [
+    96.54,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    93.54,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    104.54,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    75.47,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "+48V",
+   "at": [
+    74.21,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "Polarity",
+   "at": [
+    84.16,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 9.18,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    94.27,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    104.38,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    110.87,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Mono",
+    "Input"
+   ],
+   "at": [
+    112.17,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 6.8,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    130.06,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "3",
+   "at": [
+    140.54,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    137.54,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    148.54,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    119.47,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "+48V",
+   "at": [
+    118.21,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "Polarity",
+   "at": [
+    128.16,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 9.18,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    138.27,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    148.38,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    154.87,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Mono",
+    "Input"
+   ],
+   "at": [
+    156.17,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 6.8,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    174.06,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "4",
+   "at": [
+    184.54,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    181.54,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    192.54,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    163.47,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "+48V",
+   "at": [
+    162.21,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "Polarity",
+   "at": [
+    172.16,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 9.18,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    182.27,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    192.38,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    198.39,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Stereo",
+    "Input"
+   ],
+   "at": [
+    199.69,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    216.0,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "5",
+   "at": [
+    225.85,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    222.85,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    233.85,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    206.99,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "Mute",
+   "at": [
+    206.83,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    223.74,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    233.85,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    242.07,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Stereo",
+    "Input"
+   ],
+   "at": [
+    243.37,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    259.41,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "6",
+   "at": [
+    269.53,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    266.53,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    277.53,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    250.67,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "Mute",
+   "at": [
+    250.19,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    267.18,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    277.21,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    285.76,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Stereo",
+    "Input"
+   ],
+   "at": [
+    287.06,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    302.61,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "7",
+   "at": [
+    312.73,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    309.73,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    320.73,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    294.36,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "Mute",
+   "at": [
+    293.39,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    310.05,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    320.24,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    329.44,
+    2.2,
+    42.6,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": [
+    "Stereo",
+    "Input"
+   ],
+   "at": [
+    330.74,
+    6.4
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$ink",
+   "align": "start"
+  },
+  {
+   "text": "Sig",
+   "at": [
+    345.64,
+    5.6
+   ],
+   "cap": 1.6,
+   "length": 3.94,
+   "color": "$ink"
+  },
+  {
+   "text": "8",
+   "at": [
+    355.92,
+    8.2
+   ],
+   "cap": 3.4,
+   "length": 2.79,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    352.92,
+    3.6,
+    6,
+    7.4
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Solo",
+   "at": [
+    363.92,
+    14.4
+   ],
+   "cap": 1.6,
+   "length": 5.25,
+   "color": "$ink"
+  },
+  {
+   "text": "Level",
+   "at": [
+    338.04,
+    31.3
+   ],
+   "cap": 1.7,
+   "length": 6.97,
+   "color": "$ink"
+  },
+  {
+   "text": "Mute",
+   "at": [
+    336.42,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "text": "HPF",
+   "at": [
+    353.24,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 3.44,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    363.28,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 4.59,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    372.82,
+    2.2,
+    63.9,
+    39.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.8,
+   "weight": "hair"
+  },
+  {
+   "text": "Output Level",
+   "at": [
+    396.28,
+    5.4
+   ],
+   "cap": 1.7,
+   "length": 16.73,
+   "color": "$ink"
+  },
+  {
+   "text": "Left",
+   "at": [
+    382.85,
+    31
+   ],
+   "cap": 1.5,
+   "length": 4.92,
+   "color": "$ink"
+  },
+  {
+   "text": "Right",
+   "at": [
+    393.04,
+    31
+   ],
+   "cap": 1.5,
+   "length": 6.15,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    406.47,
+    31
+   ],
+   "cap": 1.5,
+   "length": 4.92,
+   "color": "$ink"
+  },
+  {
+   "text": "Sum L-R",
+   "at": [
+    379.29,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 8.04,
+   "color": "$ink"
+  },
+  {
+   "text": "Listen Select",
+   "at": [
+    400.81,
+    41.4
+   ],
+   "cap": 1.4,
+   "length": 14.92,
+   "color": "$ink"
+  },
+  {
+   "text": "Solo/Listen",
+   "at": [
+    426.21,
+    22.6
+   ],
+   "cap": 1.4,
+   "length": 12.63,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    437.53,
+    2.2,
+    23.46,
+    39.6
+   ],
+   "free": true,
+   "color": "$light",
+   "radius": 0.8,
+   "weight": "hair",
+   "fill": "$light"
+  },
+  {
+   "text": "ProSpec",
+   "at": [
+    449.67,
+    5.4
+   ],
+   "cap": 2.6,
+   "length": 14.92,
+   "color": "$dark",
+   "slant": 12
+  },
+  {
+   "text": [
+    "APB",
+    "DynaSonics"
+   ],
+   "at": [
+    452.58,
+    19.6
+   ],
+   "cap": 1.6,
+   "length": 11,
+   "color": "$dark"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 42.06,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 86.06,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 130.06,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 174.06,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 216.0,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 259.41,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 302.61,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 345.64,
+   "y": 9.8,
+   "color": "#d8a01e",
+   "d": 2.4
+  },
+  {
+   "x": 382.85,
+   "y": 10.0,
+   "color": "#c4202a",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 12.45,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 14.9,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 17.35,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 19.8,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 22.25,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 24.7,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 382.85,
+   "y": 27.15,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 10.0,
+   "color": "#c4202a",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 12.45,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 14.9,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 17.35,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 19.8,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 22.25,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 24.7,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 393.04,
+   "y": 27.15,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 10.0,
+   "color": "#c4202a",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 12.45,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 14.9,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 17.35,
+   "color": "#d8a01e",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 19.8,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 22.25,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 24.7,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  },
+  {
+   "x": 406.47,
+   "y": 27.15,
+   "color": "#2f9a55",
+   "w": 4.6,
+   "h": 1.764
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "variants": {
+  "koma-elektronik/chromaplane.top": {
+   "panel": "#d3d1ca",
+   "ink": "#4a4a4c",
+   "band": "#252528",
+   "print": "#f2f2ee",
+   "hole": "#3a3a3d",
+   "steel": "#b9bbbd",
+   "black": "#111113",
+   "finish": "brushed"
+  }
+ },
+ "maker": "KOMA Elektronik",
+ "name": "Chromaplane",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    45.42,
+    44.74
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    115.62,
+    44.74
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    185.82,
+    44.74
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    256.02,
+    44.74
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    81.21,
+    104.61
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    150.72,
+    104.61
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    220.92,
+    104.61
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    45.42,
+    165.18
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    115.62,
+    165.18
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  },
+  {
+   "ring": [
+    185.82,
+    165.18
+   ],
+   "r": 0.9,
+   "fill": "$hole",
+   "color": "$hole"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

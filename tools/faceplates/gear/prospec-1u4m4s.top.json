@@ -1,0 +1,43 @@
+{
+ "variants": {
+  "apb-dynasonics/prospec-1u4m4s.top": {
+   "panel": "#94969a",
+   "ink": "#f4f4f2",
+   "light": "#c9cbcc",
+   "dark": "#3b3d40",
+   "ear": "#8c8e92",
+   "hole": "#1b1c1e",
+   "steel": "#c4c5c8",
+   "red": "#c4202a",
+   "yellow": "#d8b42a",
+   "green": "#2f9a55",
+   "black": "#141416",
+   "finish": "powder"
+  }
+ },
+ "maker": "APB DynaSonics",
+ "name": "ProSpec 1U4M4S",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "line": [
+    [
+     21.8,
+     130
+    ],
+    [
+     460.8,
+     130
+    ]
+   ],
+   "color": "$dark",
+   "weight": "rule"
+  }
+ ]
+}

@@ -1,0 +1,457 @@
+{
+  "id": "koma-elektronik/chromaplane",
+  "manufacturer": "KOMA Elektronik",
+  "model": "Chromaplane",
+  "description": "Electromagnetic synthesizer: ten oscillator fields under a metal plate, played with two pickup coils",
+  "kind": [
+    "synth"
+  ],
+  "size": {
+    "widthMm": 300,
+    "heightMm": 20,
+    "depthMm": 210
+  },
+  "body": {
+    "widthMm": 300,
+    "depthMm": 210,
+    "heightMm": 18,
+    "edgeMm": 1.5,
+    "feetMm": 2,
+    "color": "#d3d1ca",
+    "finish": "metal"
+  },
+  "top": {
+    "finish": "metal",
+    "ports": [],
+    "controls": [
+      {
+        "id": "highTune1",
+        "label": "High oscillator 1 tuning",
+        "xMm": 242.95,
+        "yMm": 144.53,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "highTune2",
+        "label": "High oscillator 2 tuning",
+        "xMm": 248.45,
+        "yMm": 144.53,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "highTune3",
+        "label": "High oscillator 3 tuning",
+        "xMm": 253.96,
+        "yMm": 144.53,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "highTune4",
+        "label": "High oscillator 4 tuning",
+        "xMm": 260.15,
+        "yMm": 144.53,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "midTune1",
+        "label": "Mid oscillator 1 tuning",
+        "xMm": 245.7,
+        "yMm": 154.51,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "midTune2",
+        "label": "Mid oscillator 2 tuning",
+        "xMm": 251.2,
+        "yMm": 154.51,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "midTune3",
+        "label": "Mid oscillator 3 tuning",
+        "xMm": 257.4,
+        "yMm": 154.51,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "bassTune1",
+        "label": "Bass oscillator 1 tuning",
+        "xMm": 242.95,
+        "yMm": 164.49,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "bassTune2",
+        "label": "Bass oscillator 2 tuning",
+        "xMm": 248.45,
+        "yMm": 164.49,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      },
+      {
+        "id": "bassTune3",
+        "label": "Bass oscillator 3 tuning",
+        "xMm": 254.65,
+        "yMm": 164.49,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.6,
+        "color": "#b9bbbd",
+        "drive": "slot"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 9.64,
+        "y": 10.32,
+        "diameterMm": 6,
+        "color": "#c4c5c8",
+        "drive": "hex"
+      },
+      {
+        "x": 9.64,
+        "y": 199.59,
+        "diameterMm": 6,
+        "color": "#c4c5c8",
+        "drive": "hex"
+      },
+      {
+        "x": 289.75,
+        "y": 10.32,
+        "diameterMm": 6,
+        "color": "#c4c5c8",
+        "drive": "hex"
+      },
+      {
+        "x": 289.75,
+        "y": 199.59,
+        "diameterMm": 6,
+        "color": "#c4c5c8",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "metal",
+    "ports": [],
+    "controls": []
+  },
+  "front": {
+    "finish": "metal",
+    "ports": [
+      {
+        "id": "ext",
+        "label": "External input",
+        "xMm": 39.68,
+        "yMm": 8.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "inA",
+        "label": "Pickup input A",
+        "xMm": 89.36,
+        "yMm": 8.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "inB",
+        "label": "Pickup input B",
+        "xMm": 103.19,
+        "yMm": 8.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "envOut",
+        "label": "Envelope follower CV output",
+        "xMm": 117.74,
+        "yMm": 8.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "filterCvIn",
+        "label": "Filter CV input",
+        "xMm": 131.67,
+        "yMm": 8.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "filterOut",
+        "label": "Filter output",
+        "xMm": 197.67,
+        "yMm": 8.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "delayCvIn",
+        "label": "Delay CV input",
+        "xMm": 211.4,
+        "yMm": 8.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "delayOut",
+        "label": "Delay output",
+        "xMm": 277.68,
+        "yMm": 8.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8.6,
+        "nut": "round",
+        "nutColor": "#c4c5c8"
+      }
+    ],
+    "controls": [
+      {
+        "id": "octave1",
+        "label": "Row 1 octave",
+        "xMm": 52.89,
+        "yMm": 9.82,
+        "kind": "switch",
+        "physicalType": "slide",
+        "diameterMm": 3.6,
+        "options": [
+          "-1",
+          "0"
+        ],
+        "default": "0",
+        "axis": "horizontal",
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.2,
+        "color": "#55555a"
+      },
+      {
+        "id": "octave2",
+        "label": "Row 2 octave",
+        "xMm": 64.67,
+        "yMm": 9.82,
+        "kind": "switch",
+        "physicalType": "slide",
+        "diameterMm": 3.6,
+        "options": [
+          "-1",
+          "0"
+        ],
+        "default": "0",
+        "axis": "horizontal",
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.2,
+        "color": "#55555a"
+      },
+      {
+        "id": "octave3",
+        "label": "Row 3 octave",
+        "xMm": 76.46,
+        "yMm": 9.82,
+        "kind": "switch",
+        "physicalType": "slide",
+        "diameterMm": 3.6,
+        "options": [
+          "-1",
+          "0"
+        ],
+        "default": "0",
+        "axis": "horizontal",
+        "capWidthMm": 2.2,
+        "capLengthMm": 2.2,
+        "color": "#55555a"
+      },
+      {
+        "id": "filterCv",
+        "label": "Filter CV amount",
+        "xMm": 146.73,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#5a5a5e"
+      },
+      {
+        "id": "filterCutoff",
+        "label": "Filter cutoff",
+        "xMm": 164.58,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#5a5a5e"
+      },
+      {
+        "id": "filterResonance",
+        "label": "Filter resonance",
+        "xMm": 182.61,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#5a5a5e"
+      },
+      {
+        "id": "delayTime",
+        "label": "Delay time",
+        "xMm": 226.67,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#5a5a5e"
+      },
+      {
+        "id": "delayFeedback",
+        "label": "Delay feedback",
+        "xMm": 244.59,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#5a5a5e"
+      },
+      {
+        "id": "delayDryWet",
+        "label": "Delay dry/wet",
+        "xMm": 262.62,
+        "yMm": 10.75,
+        "kind": "fader",
+        "diameterMm": 2.6,
+        "travelMm": 12,
+        "capWidthMm": 3.2,
+        "capLengthMm": 4.5,
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#5a5a5e"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://koma-elektronik.com/new/product/chromaplane/",
+      "label": "Maker's product page: photographs"
+    },
+    {
+      "url": "https://koma-elektronik.com/new/wp-content/uploads/2024/08/Chromaplane-User-Manual-Aug-28.pdf",
+      "label": "User manual: size, drawings of top and front, controls and jacks"
+    }
+  ]
+}

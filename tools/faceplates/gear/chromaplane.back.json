@@ -1,0 +1,24 @@
+{
+ "variants": {
+  "koma-elektronik/chromaplane.back": {
+   "panel": "#d3d1ca",
+   "ink": "#4a4a4c",
+   "band": "#252528",
+   "print": "#f2f2ee",
+   "hole": "#3a3a3d",
+   "steel": "#b9bbbd",
+   "black": "#111113",
+   "finish": "brushed"
+  }
+ },
+ "maker": "KOMA Elektronik",
+ "name": "Chromaplane",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": []
+}
