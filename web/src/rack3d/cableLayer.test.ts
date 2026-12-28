@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
+import { RINGS } from './cableBody.ts';
 import { createCableLayer } from './cableLayer.ts';
 import { endpointKey, seatCables } from './cableSeats.ts';
 
@@ -172,4 +173,52 @@ test('another desk that calls everything the same takes nothing over from the on
   );
   assert.equal(layer.animate(performance.now() + 1, { sways: false, arrives: true }), false);
   layer.dispose();
+});
+
+/** A bundle of cables that press on one another, low enough over the desk to shade it, hung one at a time. */
+function hangBundle(unseen: boolean) {
+  const layer = createCableLayer(),
+    normal = new THREE.Vector3(0, 0, 1);
+  const bundle = Array.from({ length: 12 }, (_, index) => cable(`${index}`, `from${index}`, `to${index}`));
+  const jacks = new Map(
+    bundle.flatMap(({ from, to }, index) => [
+      [endpointKey(from), { position: new THREE.Vector3(index * 6, 40, 0), normal }],
+      [endpointKey(to), { position: new THREE.Vector3(200 + index * 6, 40, 0), normal }],
+    ]),
+  );
+  layer.sync({
+    connections: bundle,
+    frame: () => null,
+    desk: 'desk',
+    identity: id => id,
+    stretched: new Set(),
+    seats: seatCables(bundle, jacks),
+    obstacles,
+    floors: [{ minX: -100, maxX: 400, minZ: -100, maxZ: 200, y: 0 }],
+    inHand: null,
+    handed: null,
+    loose: { ids: new Set(), obstacles, swings: true },
+  });
+  while (layer.waiting()) layer.hang(0, { unseen });
+  const meshes = (name: string) => layer.object.getObjectsByProperty('name', name) as THREE.Mesh[];
+  const floor = meshes('contact-shadow').find(({ geometry }) => geometry.drawRange.count !== Infinity)!.geometry;
+  const shading = {
+    jackets: meshes('cable-span').map(({ geometry }) => Array.from(geometry.getAttribute('cableShade').array)),
+    // Four vertices across, under every ring of every cable; there may be room for more cables behind them.
+    floor: Array.from(floor.getAttribute('shade').array).slice(0, bundle.length * (RINGS + 1) * 4),
+    timesShaded: (floor.getAttribute('position') as THREE.BufferAttribute).version,
+  };
+  layer.dispose();
+  return shading;
+}
+
+test('cables nobody sees yet are shaded once, when the last one hangs, and as darkly as one by one', () => {
+  const seen = hangBundle(false),
+    unseen = hangBundle(true);
+  assert.ok(seen.jackets.some(jacket => jacket.some(shade => shade > 200)));
+  assert.ok(seen.floor.some(shade => shade > 0));
+  assert.deepEqual(unseen.jackets, seen.jackets);
+  assert.deepEqual(unseen.floor, seen.floor);
+  assert.equal(unseen.timesShaded, 1);
+  assert.ok(seen.timesShaded > 1);
 });
