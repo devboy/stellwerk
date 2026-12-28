@@ -243,7 +243,8 @@ export function useRackCamera(
     settledScale,
     /** Told before the picture is moved for a rack that comes where there was none, or goes. */
     beforeMoving(rackGone: boolean) {
-      showedWhole.current = rackGone || (!focusedNow.current && inSight(store.destination, whole.current, store.limits));
+      showedWhole.current =
+        rackGone || (!focusedNow.current && inSight(store.destination, whole.current, store.limits));
     },
     takeIn(bounds) {
       const {

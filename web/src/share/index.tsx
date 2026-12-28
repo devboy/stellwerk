@@ -56,15 +56,14 @@ export function useShare(workbench: Workbench): Feature {
     ],
     exclusive: photographs || sheet === PAGE,
     needs3D: photographs ? 'photo mode' : undefined,
-    layer:
-      photographs ? (
-        <Suspense>
-          <PhotoMode workbench={workbench} rack={rack} live={photo} />
-        </Suspense>
-      ) : sheet === PAGE ? (
-        <Suspense>
-          <PageDesk workbench={workbench} live={page} />
-        </Suspense>
-      ) : null,
+    layer: photographs ? (
+      <Suspense>
+        <PhotoMode workbench={workbench} rack={rack} live={photo} />
+      </Suspense>
+    ) : sheet === PAGE ? (
+      <Suspense>
+        <PageDesk workbench={workbench} live={page} />
+      </Suspense>
+    ) : null,
   };
 }
