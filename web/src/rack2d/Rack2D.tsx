@@ -94,6 +94,7 @@ export function Rack2D(props: Rack2DProps) {
       onStage,
       focusedId,
       desk?.closeUp ?? null,
+      !!cableInHand || !!desk?.cableInHand,
       props.cameraRequest,
     ),
     { store, settledScale } = camera;
@@ -114,8 +115,7 @@ export function Rack2D(props: Rack2DProps) {
     const hand = handOf(latest.current);
     performClick(handlersOf(latest.current), meaningOfPress({ target, shift, hand }).click, target, shift);
   }, []);
-  useNavigationInput(root, canvas, camera, spaceHeld);
-  const { events, move, moving, followPress } = useRackPress({
+  const { events, move, moving, followPress, pinching } = useRackPress({
     canvas,
     store,
     spaceHeld,
@@ -136,6 +136,7 @@ export function Rack2D(props: Rack2DProps) {
     pullsPlugs: props.pullsPlugs,
     modulesIn: box => modulesWithin(layout.modules, box),
   });
+  useNavigationInput(root, canvas, camera, spaceHeld, pinching);
   const { pointed, pointer, show } = usePointed({
       canvas,
       store,

@@ -51,11 +51,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     { selection, part, select, box, menuField, editMenu } = selected;
   const [followed, setFollowed] = useState<string | null>(null);
   const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify, dismiss }),
-    { canChange, change, refuse, refuseLocked } = editing;
+    { canChange, change, carryOut, refuse, refuseLocked } = editing;
   const hand = useHand({
     project: saved,
     canChange,
     change,
+    carryOut,
     notify,
     refuse,
     keepsModules: refuseLocked,
@@ -73,7 +74,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (offered.current !== offering) camera({ to: 'rack' });
     offered.current = offering;
   }, [offering]);
-  const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, change);
+  const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, carryOut);
   const project = turning.shown;
   const { sheet, frontSheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
@@ -98,7 +99,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     lookOnly: display.lookOnly || !!shown || !!casing,
     camera,
     notify,
-    change: editing.change,
+    carryOut,
     changeDesk: editing.changeDesk,
     canChange,
     in3D: view === '3D',
@@ -141,7 +142,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     () => project && (table ? taggedTogether(project, table) : project),
     [project, table?.cables, table?.tags],
   );
-  const tagging = useTagging(tagged, editing.changeTags),
+  const tagging = useTagging(tagged, carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
   const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);
@@ -181,6 +182,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         project: saved,
         wiring: wiring!,
         change,
+        carryOut,
         canChange,
         modulesLocked: !!refuseLocked,
         history: { past: store.past, future: store.future },

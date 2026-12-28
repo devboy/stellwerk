@@ -200,9 +200,10 @@ function changeInstances(project: Project, ids: readonly string[], change: (inst
 const namedInstances = (project: Project, ids: readonly string[]) =>
   project.instances.filter(({ id }) => ids.includes(id));
 
+export const ONLY_ROTATABLE = 'Only unlocked modules in the rack or on the desk can be rotated.';
+
 export function rotateModules(project: Project, ids: readonly string[]): Project {
-  if (!namedInstances(project, ids).every(canRotateInstance))
-    throw new Error('Only unlocked modules in the rack or on the desk can be rotated.');
+  if (!namedInstances(project, ids).every(canRotateInstance)) throw new Error(ONLY_ROTATABLE);
   return ids.reduce(rotateModule, project);
 }
 

@@ -3,7 +3,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    # `join/` is what tools/release/join.mjs checks before exactly that commit becomes main.
+    branches: [main, 'join/**']
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,27 @@ permissions:
 # because publishing needs all of them. The job that publishes is in no such group, so it is never cut off, and it can't
 # come after that of a newer run: that one's tests only finish once the older tests are over or cancelled.
 jobs:
+  # A commit that was checked as a join is not checked again on main: the page that was tried there is published.
+  tried:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" \
+            -q '[.workflow_runs[] | select(.head_branch | startswith("join/")) | .id][0] // ""')
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   go:
+    needs: tried
+    if: ${{ !cancelled() && !needs.tried.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -31,6 +52,8 @@ jobs:
       - run: make check-go
 
   web:
+    needs: tried
+    if: ${{ !cancelled() && !needs.tried.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -42,8 +65,11 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/toolchain
       - run: make -j check-content check-types check-node check-format
+      - run: make smoke-sounds
 
   build:
+    needs: tried
+    if: ${{ !cancelled() && !needs.tried.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -65,12 +91,22 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
 
-  # Patching between rack and device in 3D, which takes minutes where there is no graphics chip: beside the others.
+  # What is done with the pointer, most of it in 3D, which takes minutes where there is no graphics chip: side by side.
   desk:
+    needs: tried
+    if: ${{ !cancelled() && !needs.tried.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: from the device, make: smoke-desk ONLY="from the device" }
+          - { name: from the rack, make: smoke-desk ONLY="from the rack" }
+          - { name: pointer, make: smoke-pointer }
+    name: desk (${{ matrix.name }})
     concurrency:
-      group: ci-${{ github.ref }}-desk
+      group: ci-${{ github.ref }}-desk-${{ matrix.name }}
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,19 +115,24 @@ jobs:
       - uses: ./.github/actions/toolchain
       - uses: ./.github/actions/make-with-faces
         with:
-          # The scenario asks the app about jacks and cables, which only such a build answers. It is not published.
+          # The scenarios ask the app about jacks and cables, which only such a build answers. It is not published.
           target: build VITE_TEST_HOOKS=1
-      - run: xvfb-run -a make smoke-desk
+      - run: xvfb-run -a make ${{ matrix.make }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: smoke-desk
+          name: smoke-desk-${{ matrix.name }}
           path: build/smoke
           if-no-files-found: ignore
 
   page:
+    needs: tried
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: ci-${{ github.ref }}-page
       cancel-in-progress: true
@@ -99,18 +140,35 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/toolchain
-      - uses: ./.github/actions/make-with-faces
+      - if: ${{ !needs.tried.outputs.run }}
+        uses: ./.github/actions/toolchain
+      - if: ${{ !needs.tried.outputs.run }}
+        uses: ./.github/actions/make-with-faces
         with:
           target: site
       # Before the page is kept for publishing, so that what is published has been used once in a browser.
-      - run: xvfb-run -a make smoke-browser
+      - if: ${{ !needs.tried.outputs.run }}
+        run: xvfb-run -a make smoke-browser
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: smoke-browser
           path: build/smoke
           if-no-files-found: ignore
+      - if: startsWith(github.ref, 'refs/heads/join/')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tried-page
+          path: build/site
+          include-hidden-files: true
+          retention-days: 2
+      - if: needs.tried.outputs.run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tried-page
+          path: build/site
+          run-id: ${{ needs.tried.outputs.run }}
+          github-token: ${{ github.token }}
       # A page left open over this release still finds the parts it has not loaded yet.
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: node tools/release/keepPreviousAssets.mjs build/site
@@ -131,7 +189,7 @@ jobs:
         run: exit 1
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    if: ${{ !cancelled() && !failure() && needs.page.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
     needs: [go, web, build, desk, page]
     runs-on: ubuntu-latest
     timeout-minutes: 10

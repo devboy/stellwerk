@@ -5,7 +5,7 @@ import { cableWords } from '../model/cableWords.ts';
 import { hostOf, portAt, type DeskParts } from '../model/desk/cables.ts';
 import type { Position } from '../model/knobPosition.ts';
 import type { DeskCableView, ThingView } from '../views/desk.ts';
-import type { Standing } from './layout.ts';
+import type { Standing } from '../model/desk/layout.ts';
 
 type Things = {
   /** The thing everything else is measured and drawn against: the rack at hand. */

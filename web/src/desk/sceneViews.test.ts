@@ -4,7 +4,7 @@ import test from 'node:test';
 import type { Gear, Project, Thing } from '../generated/contracts.ts';
 import { layBoard } from '../rack2d/board.ts';
 import { layoutRack } from '../rack2d/rackLayout.ts';
-import { standingOf } from './layout.ts';
+import { standingOf } from '../model/desk/layout.ts';
 import { thingViews } from './sceneViews.ts';
 
 const device: Gear = JSON.parse(

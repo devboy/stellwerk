@@ -51,7 +51,7 @@ function useHeldIn(project: Project | undefined, held: Held) {
  * changes when a plug goes in or modules are put down, with one save each.
  */
 export function useHand(options: HandOptions) {
-  const { project, canChange, change, refuse } = options;
+  const { project, canChange, change, carryOut, refuse } = options;
   const [held, setHeld] = useState(EMPTY);
   /** The hand as it is now. Two clicks can arrive before the first one is drawn. */
   const now = useRef(EMPTY),
@@ -66,6 +66,16 @@ export function useHand(options: HandOptions) {
   };
   const miss = () => setMissed(count => count + 1);
 
+  /** Nothing else is taken or put down while a save is under way. */
+  async function holding<Result>(work: () => Promise<Result>): Promise<Result> {
+    saving.current = true;
+    try {
+      return await work();
+    } finally {
+      saving.current = false;
+    }
+  }
+
   const core: HandCore = {
     ...options,
     hold,
@@ -76,14 +86,8 @@ export function useHand(options: HandOptions) {
       if (!canChange) refuse();
       return canChange;
     },
-    async save(work, lead) {
-      saving.current = true;
-      try {
-        return await change(work, lead);
-      } finally {
-        saving.current = false;
-      }
-    },
+    save: (work, lead) => holding(() => change(work, lead)),
+    send: (edit, carry) => holding(() => carryOut(edit, carry)),
   };
 
   return {
