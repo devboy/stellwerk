@@ -1,0 +1,781 @@
+{
+  "id": "faderfox/fx3",
+  "manufacturer": "Faderfox",
+  "model": "FX3",
+  "description": "Small USB effects controller for DJ software: 16 knobs, 25 buttons; discontinued",
+  "kind": [
+    "controller"
+  ],
+  "size": {
+    "widthMm": 105,
+    "heightMm": 70,
+    "depthMm": 180
+  },
+  "body": {
+    "widthMm": 105,
+    "depthMm": 180,
+    "heightMm": 48,
+    "edgeMm": 4,
+    "feetMm": 2,
+    "color": "#17181a"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "slot1Pot1",
+        "label": "Slot 1 Dry/Wet",
+        "xMm": 14.61,
+        "yMm": 18.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot1Pot2",
+        "label": "Slot 1 parameter 1",
+        "xMm": 39.84,
+        "yMm": 18.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot1Pot3",
+        "label": "Slot 1 parameter 2",
+        "xMm": 65.06,
+        "yMm": 18.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot1Pot4",
+        "label": "Slot 1 parameter 3",
+        "xMm": 90.28,
+        "yMm": 18.25,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot1Button1",
+        "label": "Slot 1 button 1 / deck A",
+        "xMm": 31.29,
+        "yMm": 35.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot1Button2",
+        "label": "Slot 1 button 2 / deck B",
+        "xMm": 45.46,
+        "yMm": 35.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot1Button3",
+        "label": "Slot 1 button 3 / deck C",
+        "xMm": 59.54,
+        "yMm": 35.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot1Button4",
+        "label": "Slot 1 button 4 / deck D",
+        "xMm": 73.71,
+        "yMm": 35.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot1Preset",
+        "label": "Slot 1 Preset button",
+        "xMm": 87.78,
+        "yMm": 35.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#141416",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot2Pot1",
+        "label": "Slot 2 Dry/Wet",
+        "xMm": 14.61,
+        "yMm": 55.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot2Pot2",
+        "label": "Slot 2 parameter 1",
+        "xMm": 39.84,
+        "yMm": 55.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot2Pot3",
+        "label": "Slot 2 parameter 2",
+        "xMm": 65.06,
+        "yMm": 55.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot2Pot4",
+        "label": "Slot 2 parameter 3",
+        "xMm": 90.28,
+        "yMm": 55.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot2Button1",
+        "label": "Slot 2 button 1 / deck A",
+        "xMm": 31.29,
+        "yMm": 72.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot2Button2",
+        "label": "Slot 2 button 2 / deck B",
+        "xMm": 45.46,
+        "yMm": 72.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot2Button3",
+        "label": "Slot 2 button 3 / deck C",
+        "xMm": 59.54,
+        "yMm": 72.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot2Button4",
+        "label": "Slot 2 button 4 / deck D",
+        "xMm": 73.71,
+        "yMm": 72.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot2Preset",
+        "label": "Slot 2 Preset button",
+        "xMm": 87.78,
+        "yMm": 72.47,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#141416",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot3Pot1",
+        "label": "Slot 3 Dry/Wet",
+        "xMm": 14.61,
+        "yMm": 92.63,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot3Pot2",
+        "label": "Slot 3 parameter 1",
+        "xMm": 39.84,
+        "yMm": 92.63,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot3Pot3",
+        "label": "Slot 3 parameter 2",
+        "xMm": 65.06,
+        "yMm": 92.63,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot3Pot4",
+        "label": "Slot 3 parameter 3",
+        "xMm": 90.28,
+        "yMm": 92.63,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot3Button1",
+        "label": "Slot 3 button 1 / deck A",
+        "xMm": 31.29,
+        "yMm": 109.61,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot3Button2",
+        "label": "Slot 3 button 2 / deck B",
+        "xMm": 45.46,
+        "yMm": 109.61,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot3Button3",
+        "label": "Slot 3 button 3 / deck C",
+        "xMm": 59.54,
+        "yMm": 109.61,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot3Button4",
+        "label": "Slot 3 button 4 / deck D",
+        "xMm": 73.71,
+        "yMm": 109.61,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot3Preset",
+        "label": "Slot 3 Preset button",
+        "xMm": 87.78,
+        "yMm": 109.61,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#141416",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot4Pot1",
+        "label": "Slot 4 Dry/Wet",
+        "xMm": 14.61,
+        "yMm": 129.76,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot4Pot2",
+        "label": "Slot 4 parameter 1",
+        "xMm": 39.84,
+        "yMm": 129.76,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot4Pot3",
+        "label": "Slot 4 parameter 2",
+        "xMm": 65.06,
+        "yMm": 129.76,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot4Pot4",
+        "label": "Slot 4 parameter 3",
+        "xMm": 90.28,
+        "yMm": 129.76,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.72,
+        "riseMm": 18
+      },
+      {
+        "id": "slot4Button1",
+        "label": "Slot 4 button 1 / deck A",
+        "xMm": 31.29,
+        "yMm": 146.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot4Button2",
+        "label": "Slot 4 button 2 / deck B",
+        "xMm": 45.46,
+        "yMm": 146.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot4Button3",
+        "label": "Slot 4 button 3 / deck C",
+        "xMm": 59.54,
+        "yMm": 146.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot4Button4",
+        "label": "Slot 4 button 4 / deck D",
+        "xMm": 73.71,
+        "yMm": 146.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#4fc596",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "slot4Preset",
+        "label": "Slot 4 Preset button",
+        "xMm": 87.78,
+        "yMm": 146.74,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#141416",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "listSelect",
+        "label": "List select encoder",
+        "xMm": 11.9,
+        "yMm": 161.64,
+        "kind": "encoder",
+        "diameterMm": 12.5,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "loadA",
+        "label": "Load A button",
+        "xMm": 26.49,
+        "yMm": 164.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#8e9094",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "loadB",
+        "label": "Load B button",
+        "xMm": 38.59,
+        "yMm": 164.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#8e9094",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "loadC",
+        "label": "Load C button",
+        "xMm": 50.68,
+        "yMm": 164.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#8e9094",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "loadD",
+        "label": "Load D button",
+        "xMm": 62.77,
+        "yMm": 164.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.4,
+        "color": "#8e9094",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 9.4,
+          "heightMm": 9.4,
+          "oval": true
+        },
+        "riseMm": 4
+      },
+      {
+        "id": "shift",
+        "label": "Shift button",
+        "xMm": 94.87,
+        "yMm": 164.27,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11,
+        "color": "#c8322c",
+        "bezel": "#17171a",
+        "keycap": {
+          "widthMm": 11,
+          "heightMm": 11,
+          "oval": true
+        },
+        "riseMm": 4
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 52.5,
+        "yMm": 24,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 8,
+        "socket": "usb-mini"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://faderfox.de/fx3.html",
+      "label": "Maker's product page: size 180 x 105 x 70 mm, silver front plate, black case, photographs; marked discontinued"
+    },
+    {
+      "url": "http://www.faderfox.de/PDF/Manual%20FX3%20V01.PDF",
+      "label": "Manual: drawing of the top, controls, USB"
+    }
+  ]
+}

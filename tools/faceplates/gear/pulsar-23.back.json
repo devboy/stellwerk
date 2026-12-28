@@ -1,0 +1,219 @@
+{
+ "variants": {
+  "soma-laboratory/pulsar-23.back": {
+   "panel": "#141416",
+   "ink": "#d9dadc",
+   "steel": "#b9bbbe",
+   "hole": "#050506",
+   "finish": "satin"
+  }
+ },
+ "maker": "SOMA",
+ "name": "PULSAR-23",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "1",
+   "at": [
+    188.15,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "2",
+   "at": [
+    213.16,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "3",
+   "at": [
+    238.46,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "4",
+   "at": [
+    263.75,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "5",
+   "at": [
+    289.05,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "6",
+   "at": [
+    314.06,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    339.36,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "MIDI IN",
+   "at": [
+    159.73,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "ON",
+   "at": [
+    112.27,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DC 12V",
+   "at": [
+    134.44,
+    13.93
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    134.44,
+    28.99
+   ],
+   "r": 4.2,
+   "color": "$steel",
+   "fill": "$steel"
+  },
+  {
+   "ring": [
+    134.44,
+    28.99
+   ],
+   "r": 2.6,
+   "color": "$hole",
+   "fill": "$hole"
+  },
+  {
+   "ring": [
+    134.44,
+    28.99
+   ],
+   "r": 0.8,
+   "color": "$steel",
+   "fill": "$steel"
+  },
+  {
+   "arc": [
+    362.09,
+    13.57
+   ],
+   "r": 3,
+   "from": -90,
+   "to": 90,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    358.59,
+    13.07,
+    1.4,
+    3
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.5,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    364.19,
+    13.07,
+    1.4,
+    3
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.5,
+   "fill": "$ink"
+  },
+  {
+   "text": "SOMA",
+   "at": [
+    20.18,
+    21.6
+   ],
+   "cap": 5.5,
+   "color": "$ink",
+   "length": 17
+  },
+  {
+   "text": "PULSAR·23",
+   "at": [
+    67.36,
+    16.48
+   ],
+   "cap": 6.4,
+   "color": "$ink",
+   "length": 62
+  },
+  {
+   "text": "ORGANISMIC DRUM MACHINE",
+   "at": [
+    67.64,
+    25.01
+   ],
+   "cap": 2.4,
+   "color": "$ink",
+   "length": 65
+  },
+  {
+   "text": "DESIGNED BY VLAD KREIMER",
+   "at": [
+    67.64,
+    29.84
+   ],
+   "cap": 2.4,
+   "color": "$ink",
+   "length": 65
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

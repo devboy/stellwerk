@@ -1,0 +1,294 @@
+{
+  "id": "moukey/mamx1",
+  "manufacturer": "Moukey",
+  "model": "MAMX1",
+  "description": "Small four-channel stereo line mixer with a level knob per input, powered over USB",
+  "kind": [
+    "mixer"
+  ],
+  "size": {
+    "widthMm": 157,
+    "heightMm": 50,
+    "depthMm": 111
+  },
+  "body": {
+    "widthMm": 157,
+    "depthMm": 111,
+    "heightMm": 36,
+    "edgeMm": 1.5,
+    "feetMm": 0,
+    "color": "#35363a"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "level1",
+        "label": "LEVEL 1",
+        "xMm": 18.61,
+        "yMm": 82.54,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 15,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.75,
+        "riseMm": 14
+      },
+      {
+        "id": "level2",
+        "label": "LEVEL 2",
+        "xMm": 46.21,
+        "yMm": 82.54,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 15,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.75,
+        "riseMm": 14
+      },
+      {
+        "id": "level3",
+        "label": "LEVEL 3",
+        "xMm": 74.07,
+        "yMm": 82.54,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 15,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.75,
+        "riseMm": 14
+      },
+      {
+        "id": "level4",
+        "label": "LEVEL 4",
+        "xMm": 101.54,
+        "yMm": 82.54,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 15,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.75,
+        "riseMm": 14
+      },
+      {
+        "id": "output",
+        "label": "OUTPUT",
+        "xMm": 129.4,
+        "yMm": 82.54,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 15,
+        "color": "#17171a",
+        "bodyColor": "#17171a",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f0f0ee",
+        "faceShare": 0.75,
+        "riseMm": 14
+      },
+      {
+        "id": "mode1",
+        "label": "Input 1 Mono / Stereo button",
+        "xMm": 19.0,
+        "yMm": 58.54,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Mono",
+          "Stereo"
+        ],
+        "default": "Stereo",
+        "diameterMm": 14,
+        "color": "#202124",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 7.4
+        },
+        "bezel": "#101012",
+        "riseMm": 4
+      },
+      {
+        "id": "mode2",
+        "label": "Input 2 Mono / Stereo button",
+        "xMm": 42.11,
+        "yMm": 58.54,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Mono",
+          "Stereo"
+        ],
+        "default": "Stereo",
+        "diameterMm": 14,
+        "color": "#202124",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 7.4
+        },
+        "bezel": "#101012",
+        "riseMm": 4
+      },
+      {
+        "id": "mode3",
+        "label": "Input 3 Mono / Stereo button",
+        "xMm": 65.21,
+        "yMm": 58.54,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Mono",
+          "Stereo"
+        ],
+        "default": "Stereo",
+        "diameterMm": 14,
+        "color": "#202124",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 7.4
+        },
+        "bezel": "#101012",
+        "riseMm": 4
+      },
+      {
+        "id": "mode4",
+        "label": "Input 4 Mono / Stereo button",
+        "xMm": 88.32,
+        "yMm": 58.54,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "options": [
+          "Mono",
+          "Stereo"
+        ],
+        "default": "Stereo",
+        "diameterMm": 14,
+        "color": "#202124",
+        "keycap": {
+          "widthMm": 14,
+          "heightMm": 7.4
+        },
+        "bezel": "#101012",
+        "riseMm": 4
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "output",
+        "label": "OUTPUT",
+        "xMm": 40.83,
+        "yMm": 15,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9bbbe"
+      },
+      {
+        "id": "input4",
+        "label": "INPUT 4",
+        "xMm": 64.42,
+        "yMm": 15,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9bbbe"
+      },
+      {
+        "id": "input3",
+        "label": "INPUT 3",
+        "xMm": 89.06,
+        "yMm": 15,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9bbbe"
+      },
+      {
+        "id": "input2",
+        "label": "INPUT 2",
+        "xMm": 113.35,
+        "yMm": 15,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9bbbe"
+      },
+      {
+        "id": "input1",
+        "label": "INPUT 1",
+        "xMm": 137.29,
+        "yMm": 15,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b9bbbe"
+      },
+      {
+        "id": "usb",
+        "label": "DC 5V (micro USB)",
+        "xMm": 20.77,
+        "yMm": 22,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 8,
+        "socket": "usb-micro"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.musicpower.gr/en/p/moukey-mamx-1-4-channel-mobile-mixer",
+      "label": "Dealer's product page and pictures: top, back with the jacks in order, micro USB power"
+    },
+    {
+      "url": "https://www.amazon.com/dp/B08393DLGV",
+      "label": "Size 157 x 111 x 50 mm, as a web search summary quoted the listing and manual (not fetched)"
+    }
+  ]
+}

@@ -1,0 +1,692 @@
+{
+ "variants": {
+  "moukey/mamx1.top": {
+   "panel": "#35363a",
+   "ink": "#e9e9e6",
+   "black": "#08080a",
+   "finish": "powder"
+  }
+ },
+ "maker": "Moukey",
+ "name": "MAMX1",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "arc": [
+    18.61,
+    82.54
+   ],
+   "r": 11.3,
+   "from": -148,
+   "to": 148,
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "text": "0",
+   "at": [
+    13.22,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "10",
+   "at": [
+    23.75,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "LEVEL 1",
+   "at": [
+    19.64,
+    99.49
+   ],
+   "cap": 2.3,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    46.21,
+    82.54
+   ],
+   "r": 11.3,
+   "from": -148,
+   "to": 148,
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "text": "0",
+   "at": [
+    40.82,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "10",
+   "at": [
+    51.35,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "LEVEL 2",
+   "at": [
+    47.24,
+    99.49
+   ],
+   "cap": 2.3,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    74.07,
+    82.54
+   ],
+   "r": 11.3,
+   "from": -148,
+   "to": 148,
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "text": "0",
+   "at": [
+    68.68,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "10",
+   "at": [
+    79.21,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "LEVEL 3",
+   "at": [
+    75.1,
+    99.49
+   ],
+   "cap": 2.3,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    101.54,
+    82.54
+   ],
+   "r": 11.3,
+   "from": -148,
+   "to": 148,
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "text": "0",
+   "at": [
+    96.15,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "10",
+   "at": [
+    106.68,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "LEVEL 4",
+   "at": [
+    102.57,
+    99.49
+   ],
+   "cap": 2.3,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    129.4,
+    82.54
+   ],
+   "r": 11.3,
+   "from": -148,
+   "to": 148,
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "text": "0",
+   "at": [
+    124.01,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "10",
+   "at": [
+    134.53,
+    95.12
+   ],
+   "cap": 1.7,
+   "color": "$ink"
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    130.43,
+    99.49
+   ],
+   "cap": 2.3,
+   "color": "$ink"
+  },
+  {
+   "text": "Mono",
+   "at": [
+    19.0,
+    47.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     13.09,
+     49.3
+    ],
+    [
+     24.9,
+     49.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.25
+  },
+  {
+   "text": "Stereo",
+   "at": [
+    19.0,
+    51.35
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 1",
+   "at": [
+    19.0,
+    65.47
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "shape": [
+    [
+     17.7,
+     57.74
+    ],
+    [
+     20.3,
+     57.74
+    ],
+    [
+     19.0,
+     59.74
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "Mono",
+   "at": [
+    42.11,
+    47.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     36.2,
+     49.3
+    ],
+    [
+     48.01,
+     49.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.25
+  },
+  {
+   "text": "Stereo",
+   "at": [
+    42.11,
+    51.35
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 2",
+   "at": [
+    42.11,
+    65.47
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "shape": [
+    [
+     40.81,
+     57.74
+    ],
+    [
+     43.41,
+     57.74
+    ],
+    [
+     42.11,
+     59.74
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "Mono",
+   "at": [
+    65.21,
+    47.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     59.31,
+     49.3
+    ],
+    [
+     71.12,
+     49.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.25
+  },
+  {
+   "text": "Stereo",
+   "at": [
+    65.21,
+    51.35
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 3",
+   "at": [
+    65.21,
+    65.47
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "shape": [
+    [
+     63.91,
+     57.74
+    ],
+    [
+     66.51,
+     57.74
+    ],
+    [
+     65.21,
+     59.74
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "Mono",
+   "at": [
+    88.32,
+    47.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     82.42,
+     49.3
+    ],
+    [
+     94.23,
+     49.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.25
+  },
+  {
+   "text": "Stereo",
+   "at": [
+    88.32,
+    51.35
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 4",
+   "at": [
+    88.32,
+    65.47
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "shape": [
+    [
+     87.02,
+     57.74
+    ],
+    [
+     89.62,
+     57.74
+    ],
+    [
+     88.32,
+     59.74
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "over": true
+  },
+  {
+   "text": "INPUT 1",
+   "at": [
+    17.72,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 2",
+   "at": [
+    41.59,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 3",
+   "at": [
+    65.6,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 4",
+   "at": [
+    89.48,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    116.31,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "DC 5V",
+   "at": [
+    136.46,
+    5.78
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     143.52,
+     5.01
+    ],
+    [
+     148.01,
+     5.01
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     143.52,
+     6.42
+    ],
+    [
+     148.01,
+     6.42
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "text": "Pow",
+   "at": [
+    136.59,
+    11.04
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "MouKey",
+   "at": [
+    32.48,
+    23.11
+   ],
+   "cap": 7.5,
+   "color": "$ink",
+   "weight": 800,
+   "length": 43.65
+  },
+  {
+   "text": "Products Move The World",
+   "at": [
+    32.09,
+    33.38
+   ],
+   "cap": 2,
+   "color": "$ink",
+   "length": 42.36
+  },
+  {
+   "text": "MAMX 1",
+   "at": [
+    124.01,
+    31.19
+   ],
+   "cap": 6.4,
+   "color": "$ink",
+   "weight": 700,
+   "length": 35.94
+  },
+  {
+   "line": [
+    [
+     6.42,
+     37.87
+    ],
+    [
+     149.04,
+     37.87
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.5
+  },
+  {
+   "line": [
+    [
+     6.42,
+     68.55
+    ],
+    [
+     149.04,
+     68.55
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.5
+  },
+  {
+   "text": "Ultralow-noise-4 channel line stereo mixer",
+   "at": [
+    55.07,
+    41.21
+   ],
+   "cap": 2.6,
+   "color": "$ink",
+   "length": 91.4
+  },
+  {
+   "text": "Mono",
+   "at": [
+    116.82,
+    55.33
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "text": "Stereo",
+   "at": [
+    118.23,
+    61.49
+   ],
+   "cap": 2.6,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    128.37,
+    56.48,
+    6.8,
+    0.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    129.4,
+    53.4,
+    4.75,
+    2.57
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    128.37,
+    62.65,
+    6.8,
+    0.6
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    129.4,
+    61.36,
+    4.75,
+    1.16
+   ],
+   "free": true,
+   "color": "$ink",
+   "radius": 0.1,
+   "fill": "$ink"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 136.72,
+   "y": 15.53,
+   "d": 3.6,
+   "color": "#8a8d80"
+  }
+ ]
+}

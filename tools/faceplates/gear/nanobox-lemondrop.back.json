@@ -1,0 +1,196 @@
+{
+ "variants": {
+  "1010music/nanobox-lemondrop.back": {
+   "panel": "#efd400",
+   "ink": "#1a1a1a",
+   "black": "#111113",
+   "white": "#ffffff",
+   "finish": "satin"
+  }
+ },
+ "maker": "1010music",
+ "name": "nanobox lemondrop",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "USB",
+   "at": [
+    11.38,
+    4.38
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    29.0,
+    4.38
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "CLOCK",
+   "at": [
+    44.17,
+    4.38
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "LINE",
+   "at": [
+    60.02,
+    4.38
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "MICRO SD",
+   "at": [
+    80.0,
+    4.05
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "IN",
+   "at": [
+    24.02,
+    13.49
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    34.14,
+    13.49
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "IN",
+   "at": [
+    44.34,
+    13.49
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "IN",
+   "at": [
+    54.54,
+    13.49
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    65.83,
+    13.49
+   ],
+   "cap": 1.6,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     21.24,
+     4.38
+    ],
+    [
+     25.96,
+     4.38
+    ]
+   ],
+   "color": "$white",
+   "weight": 0.2
+  },
+  {
+   "line": [
+    [
+     32.03,
+     4.38
+    ],
+    [
+     37.01,
+     4.38
+    ]
+   ],
+   "color": "$white",
+   "weight": 0.2
+  },
+  {
+   "line": [
+    [
+     51.5,
+     4.38
+    ],
+    [
+     56.73,
+     4.38
+    ]
+   ],
+   "color": "$white",
+   "weight": 0.2
+  },
+  {
+   "line": [
+    [
+     63.64,
+     4.38
+    ],
+    [
+     68.7,
+     4.38
+    ]
+   ],
+   "color": "$white",
+   "weight": 0.2
+  },
+  {
+   "box": [
+    74.77,
+    9.53,
+    12.05,
+    2.7
+   ],
+   "free": true,
+   "color": "$black",
+   "radius": 0.4,
+   "fill": "$black"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
