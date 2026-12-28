@@ -1,0 +1,395 @@
+{
+  "id": "noise-engineering/gamut-repetitor",
+  "manufacturer": "Noise Engineering",
+  "model": "Gamut Repetitor",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Four-channel random quantized voltage generator and generative sequencer with looping length, root, range and scale settings. Each trigger input advances its channel and passes on, or a generated rhythm, to its trigger output.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/gamut-repetitor/",
+    "label": "Noise Engineering manual, Power: +12 V 55 mA, -12 V 15 mA"
+  },
+  "depthMm": 20,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 4.65,
+      "yMm": 69.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 4.65,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 4.65,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 4.65,
+      "yMm": 111.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 14.97,
+      "yMm": 69.64,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "xMm": 24.95,
+      "yMm": 69.64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "length",
+      "label": "Length",
+      "xMm": 24.95,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "mms",
+      "label": "M/M/S",
+      "xMm": 14.97,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "dnup",
+      "label": "Dn/Up",
+      "xMm": 24.95,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "xMm": 14.97,
+      "yMm": 111.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 24.95,
+      "yMm": 111.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "trig1",
+      "label": "Trig Out 1",
+      "xMm": 34.94,
+      "yMm": 69.64,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 7
+    },
+    {
+      "id": "cv1",
+      "label": "CV Out 1",
+      "xMm": 44.59,
+      "yMm": 69.64,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "trig2",
+      "label": "Trig Out 2",
+      "xMm": 34.94,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "cv2",
+      "label": "CV Out 2",
+      "xMm": 44.59,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 58
+    },
+    {
+      "id": "trig3",
+      "label": "Trig Out 3",
+      "xMm": 34.94,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "cv3",
+      "label": "CV Out 3",
+      "xMm": 44.59,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "trig4",
+      "label": "Trig Out 4",
+      "xMm": 34.94,
+      "yMm": 111.34,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 49
+    },
+    {
+      "id": "cv4",
+      "label": "CV Out 4",
+      "xMm": 44.59,
+      "yMm": 111.34,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 6
+    }
+  ],
+  "controls": [
+    {
+      "id": "rootKnob",
+      "label": "Root",
+      "kind": "knob",
+      "xMm": 7.42,
+      "yMm": 17.03,
+      "default": 1.5,
+      "diameterMm": 10.8,
+      "color": "#2b2c2f",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "spreadKnob",
+      "label": "Spread",
+      "kind": "knob",
+      "xMm": 43.42,
+      "yMm": 19.37,
+      "default": 1.5,
+      "diameterMm": 10.8,
+      "color": "#2b2c2f",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "lengthKnob",
+      "label": "Length",
+      "kind": "knob",
+      "xMm": 26.47,
+      "yMm": 34.31,
+      "default": 1.5,
+      "diameterMm": 10.8,
+      "color": "#2b2c2f",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "downUp",
+      "label": "Down/Up",
+      "kind": "knob",
+      "xMm": 43.08,
+      "yMm": 47.48,
+      "default": 1.2,
+      "diameterMm": 10.8,
+      "color": "#2b2c2f",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "majMinSym",
+      "label": "Maj/Min/Sym",
+      "kind": "switch",
+      "xMm": 6.91,
+      "yMm": 34.81,
+      "physicalType": "toggle",
+      "options": [
+        "Maj",
+        "Min",
+        "Sym"
+      ],
+      "default": "Min",
+      "diameterMm": 7.4,
+      "color": "#c9cbd0"
+    },
+    {
+      "id": "flavor",
+      "label": "Flavor",
+      "kind": "switch",
+      "xMm": 8.34,
+      "yMm": 44.55,
+      "physicalType": "toggle",
+      "options": [
+        "Left",
+        "Center",
+        "Right"
+      ],
+      "default": "Center",
+      "diameterMm": 7.4,
+      "color": "#c9cbd0"
+    },
+    {
+      "id": "count",
+      "label": "Count",
+      "kind": "switch",
+      "xMm": 8.26,
+      "yMm": 54.37,
+      "physicalType": "toggle",
+      "options": [
+        "Left",
+        "Center",
+        "Right"
+      ],
+      "default": "Center",
+      "diameterMm": 7.4,
+      "color": "#c9cbd0"
+    },
+    {
+      "id": "resetButton",
+      "label": "Reset",
+      "kind": "button",
+      "xMm": 28.81,
+      "yMm": 53.86,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.75,
+      "y": 3.01
+    },
+    {
+      "x": 43.25,
+      "y": 3.01
+    },
+    {
+      "x": 7.75,
+      "y": 125.69
+    },
+    {
+      "x": 43.25,
+      "y": 125.69
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/manuals/gamut-repetitor/",
+      "label": "Noise Engineering manual: names, functions, voltages, width, depth"
+    },
+    {
+      "url": "https://noiseengineering.us/products/gamut-repetitor/",
+      "label": "Noise Engineering product page: black panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

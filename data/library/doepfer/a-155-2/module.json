@@ -1,0 +1,471 @@
+{
+  "id": "doepfer/a-155-2",
+  "manufacturer": "Doepfer",
+  "model": "A-155-2",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "Small eight-step analog sequencer for an outside clock, with a voltage knob and gate button per step, ratcheting, eight running directions and eight presets. It puts out unquantized CV and a gate.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a100_man/A-155-2_Manual.pdf",
+    "label": "Maker's manual: +50mA (+12V) / -20mA (-12V)"
+  },
+  "depthMm": 45,
+  "aliases": [
+    "A-155-2v",
+    "A-155-2 Miniature Analog Sequencer",
+    "A-155-2 Mini Analog Sequencer"
+  ],
+  "ports": [
+    {
+      "id": "cvOut",
+      "label": "CV",
+      "xMm": 7.89,
+      "yMm": 114.19,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate",
+      "xMm": 17.67,
+      "yMm": 114.19,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "turnDeg": 17,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "clockIn",
+      "label": "Clock",
+      "xMm": 27.74,
+      "yMm": 114.19,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "turnDeg": 34,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset",
+      "xMm": 37.97,
+      "yMm": 114.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nut": "hex",
+      "turnDeg": 51,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv1",
+      "label": "Step 1 CV",
+      "kind": "knob",
+      "xMm": 12.56,
+      "yMm": 15.19,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv2",
+      "label": "Step 2 CV",
+      "kind": "knob",
+      "xMm": 32.85,
+      "yMm": 25.26,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv3",
+      "label": "Step 3 CV",
+      "kind": "knob",
+      "xMm": 12.56,
+      "yMm": 35.34,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv4",
+      "label": "Step 4 CV",
+      "kind": "knob",
+      "xMm": 32.85,
+      "yMm": 45.41,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv5",
+      "label": "Step 5 CV",
+      "kind": "knob",
+      "xMm": 12.56,
+      "yMm": 55.63,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv6",
+      "label": "Step 6 CV",
+      "kind": "knob",
+      "xMm": 32.85,
+      "yMm": 65.71,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv7",
+      "label": "Step 7 CV",
+      "kind": "knob",
+      "xMm": 12.56,
+      "yMm": 75.93,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "cv8",
+      "label": "Step 8 CV",
+      "kind": "knob",
+      "xMm": 32.85,
+      "yMm": 86.01,
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#e4e5e8",
+      "bodyColor": "#b9bbc0",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d1f"
+    },
+    {
+      "id": "step1",
+      "label": "Step 1 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 15.19,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 25.26,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 35.34,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 45.41,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 55.63,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 65.71,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 75.93,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8 on/off",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 86.01,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "kind": "switch",
+      "xMm": 7.59,
+      "yMm": 97.54,
+      "physicalType": "toggle",
+      "options": [
+        "1V",
+        "2V",
+        "4V"
+      ],
+      "default": "2V",
+      "diameterMm": 5.6,
+      "color": "#c9cbd0"
+    },
+    {
+      "id": "program",
+      "label": "Program",
+      "kind": "switch",
+      "xMm": 17.67,
+      "yMm": 97.54,
+      "physicalType": "toggle",
+      "options": [
+        "Rx4 / Preset",
+        "Rx3 / Direct.",
+        "Rx2 / Limit"
+      ],
+      "default": "Rx3 / Direct.",
+      "diameterMm": 5.6,
+      "color": "#c9cbd0"
+    },
+    {
+      "id": "ratcheting",
+      "label": "Ratcheting",
+      "kind": "button",
+      "xMm": 27.74,
+      "yMm": 101.34,
+      "physicalType": "pushbutton",
+      "diameterMm": 3.0,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "kind": "button",
+      "xMm": 37.97,
+      "yMm": 101.34,
+      "physicalType": "pushbutton",
+      "diameterMm": 3.0,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "startStop",
+      "label": "Sta/Stp",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 101.34,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    },
+    {
+      "id": "resetButton",
+      "label": "Reset",
+      "kind": "button",
+      "xMm": 53.01,
+      "yMm": 111.41,
+      "physicalType": "pushbutton",
+      "diameterMm": 4.2,
+      "color": "#e0241f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.86,
+      "y": 3.36
+    },
+    {
+      "x": 53.59,
+      "y": 3.36
+    },
+    {
+      "x": 6.86,
+      "y": 125.14
+    },
+    {
+      "x": 53.59,
+      "y": 125.14
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1552.htm",
+      "label": "Maker product page: front pictures of both colours"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A-155-2_Manual.pdf",
+      "label": "Maker's manual: names, functions, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "cv1": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv2": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv3": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv4": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv5": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv6": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv7": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "cv8": {
+          "color": "#4a4b4f",
+          "capFinish": "plastic",
+          "bodyColor": "#2b2c30",
+          "markColor": "#f4f4f2"
+        },
+        "ratcheting": {
+          "color": "#9a9ca0"
+        },
+        "function": {
+          "color": "#9a9ca0"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,389 @@
+{
+  "id": "noise-engineering/mimetic-digitwolis",
+  "manufacturer": "Noise Engineering",
+  "model": "Mimetic Digitwolis",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Four-lane sequencer with a screen: each lane puts out modulation CV, pitch, triggers or gates, or quantizes outside CV. Inputs are assignable, it has MIDI in and out on TRS jacks and 24 save slots.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/mimetic-digitwolis/",
+    "label": "Noise Engineering manual: +12 V 80 mA, -12 V 20 mA"
+  },
+  "depthMm": 25,
+  "ports": [
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 5.0,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "midiType": "A"
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 5.16,
+      "yMm": 33.44,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 17,
+      "midiType": "A"
+    },
+    {
+      "id": "out1",
+      "label": "CV Out 1",
+      "xMm": 16.14,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "out2",
+      "label": "CV Out 2",
+      "xMm": 25.9,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "out3",
+      "label": "CV Out 3",
+      "xMm": 35.81,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "out4",
+      "label": "CV Out 4",
+      "xMm": 45.65,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "CV / gate",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "cvA",
+      "label": "CV In A",
+      "xMm": 16.14,
+      "yMm": 33.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "cvB",
+      "label": "CV In B",
+      "xMm": 25.9,
+      "yMm": 33.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "cvC",
+      "label": "CV In C",
+      "xMm": 35.81,
+      "yMm": 33.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "cvD",
+      "label": "CV In D",
+      "xMm": 45.65,
+      "yMm": 33.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "trigR",
+      "label": "Trig In R",
+      "xMm": 5.74,
+      "yMm": 48.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "trig1",
+      "label": "Trig In 1",
+      "xMm": 16.14,
+      "yMm": 48.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 7
+    },
+    {
+      "id": "trig2",
+      "label": "Trig In 2",
+      "xMm": 25.9,
+      "yMm": 48.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "trig3",
+      "label": "Trig In 3",
+      "xMm": 35.81,
+      "yMm": 48.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "trig4",
+      "label": "Trig In 4",
+      "xMm": 45.65,
+      "yMm": 48.43,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nut": "hex",
+      "turnDeg": 58
+    }
+  ],
+  "controls": [
+    {
+      "id": "edit",
+      "label": "Edit",
+      "kind": "encoder",
+      "xMm": 39.17,
+      "yMm": 63.35,
+      "diameterMm": 9.2,
+      "capFinish": "metal",
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e"
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "kind": "button",
+      "xMm": 43.76,
+      "yMm": 85.88,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    },
+    {
+      "id": "select1",
+      "label": "Lane 1",
+      "kind": "button",
+      "xMm": 5.08,
+      "yMm": 92.03,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    },
+    {
+      "id": "select2",
+      "label": "Lane 2",
+      "kind": "button",
+      "xMm": 13.93,
+      "yMm": 92.03,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    },
+    {
+      "id": "select3",
+      "label": "Lane 3",
+      "kind": "button",
+      "xMm": 22.86,
+      "yMm": 92.03,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    },
+    {
+      "id": "select4",
+      "label": "Lane 4",
+      "kind": "button",
+      "xMm": 31.71,
+      "yMm": 92.03,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#141416"
+    },
+    {
+      "id": "config",
+      "label": "Config",
+      "kind": "button",
+      "xMm": 5.08,
+      "yMm": 103.18,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "copy",
+      "label": "Copy",
+      "kind": "button",
+      "xMm": 13.93,
+      "yMm": 103.18,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "kind": "button",
+      "xMm": 22.78,
+      "yMm": 103.18,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "load",
+      "label": "Load",
+      "kind": "button",
+      "xMm": 31.71,
+      "yMm": 103.18,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "prev",
+      "label": "Prev",
+      "kind": "button",
+      "xMm": 5.08,
+      "yMm": 114.24,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "kind": "button",
+      "xMm": 13.93,
+      "yMm": 114.24,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "zero",
+      "label": "Zero",
+      "kind": "button",
+      "xMm": 22.78,
+      "yMm": 114.24,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "shred",
+      "label": "Shred",
+      "kind": "button",
+      "xMm": 31.71,
+      "yMm": 114.24,
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#141416"
+    },
+    {
+      "id": "transport",
+      "label": "Stop/Edit/Run",
+      "kind": "switch",
+      "xMm": 43.84,
+      "yMm": 98.59,
+      "physicalType": "toggle",
+      "options": [
+        "Stop",
+        "Edit",
+        "Run"
+      ],
+      "default": "Run",
+      "diameterMm": 7.0,
+      "color": "#c9cbd0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.3,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 43.3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/manuals/mimetic-digitwolis/",
+      "label": "Noise Engineering manual and its panel drawing: names, functions, MIDI type A, width, depth"
+    },
+    {
+      "url": "https://noiseengineering.us/products/mimetic-digitwolis/",
+      "label": "Noise Engineering product page: identity"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 4.59,
+      "y": 66.05,
+      "width": 20.08,
+      "height": 13.36,
+      "color": "#101216"
+    }
+  ]
+}
