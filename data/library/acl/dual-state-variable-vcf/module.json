@@ -1,0 +1,439 @@
+{
+  "id": "acl/dual-state-variable-vcf",
+  "manufacturer": "ACL",
+  "model": "Dual State Variable VCF",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Two 12 dB state variable filters with low pass, band pass, high pass and notch outputs, run in parallel or in series. One control moves both cutoffs together, and the inputs of the first filter feed the second until something is patched there.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 53,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://acl-synth.com/manuals-eng/dual-state-variable-vcf_eng.pdf",
+    "label": "Maker manual, specifications: ca. 53 mA on +12 V, ca. 50 mA on -12 V"
+  },
+  "ports": [
+    {
+      "id": "cutoffCvA",
+      "label": "CUTOFF A",
+      "xMm": 15.18,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "voctA",
+      "label": "1V/OCT A",
+      "xMm": 27.89,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "resCvA",
+      "label": "RES A",
+      "xMm": 40.59,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "cutoffCvB",
+      "label": "CUTOFF B",
+      "xMm": 92.24,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "voctB",
+      "label": "1V/OCT B",
+      "xMm": 105.12,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "resCvB",
+      "label": "RES B",
+      "xMm": 117.82,
+      "yMm": 93.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "lpA",
+      "label": "LP A",
+      "xMm": 8.75,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "notchA",
+      "label": "NOTCH A",
+      "xMm": 21.62,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "hpA",
+      "label": "HP A",
+      "xMm": 34.16,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "bpA",
+      "label": "BP A",
+      "xMm": 46.86,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 59.74,
+      "yMm": 111.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 72.44,
+      "yMm": 111.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "bpB",
+      "label": "BP B",
+      "xMm": 85.15,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "hpB",
+      "label": "HP B",
+      "xMm": 97.85,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "notchB",
+      "label": "NOTCH B",
+      "xMm": 110.56,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "lpB",
+      "label": "LP B",
+      "xMm": 123.43,
+      "yMm": 111.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "resA",
+      "label": "RES A",
+      "kind": "knob",
+      "xMm": 14.85,
+      "yMm": 20.13,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cutoffA",
+      "label": "CUTOFF A",
+      "kind": "knob",
+      "xMm": 40.43,
+      "yMm": 20.13,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cutoffB",
+      "label": "CUTOFF B",
+      "kind": "knob",
+      "xMm": 91.58,
+      "yMm": 20.13,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "resB",
+      "label": "RES B",
+      "kind": "knob",
+      "xMm": 117.66,
+      "yMm": 20.13,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cvResA",
+      "label": "CV RES A",
+      "kind": "knob",
+      "xMm": 14.85,
+      "yMm": 45.71,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cvCutoffA",
+      "label": "CV CUTOFF A",
+      "kind": "knob",
+      "xMm": 40.43,
+      "yMm": 45.71,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cvCutoffB",
+      "label": "CV CUTOFF B",
+      "kind": "knob",
+      "xMm": 91.58,
+      "yMm": 45.71,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cvResB",
+      "label": "CV RES B",
+      "kind": "knob",
+      "xMm": 117.66,
+      "yMm": 45.71,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "inLevelA",
+      "label": "IN A",
+      "kind": "knob",
+      "xMm": 14.85,
+      "yMm": 71.45,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "typeA",
+      "label": "LP HP A",
+      "kind": "knob",
+      "xMm": 40.43,
+      "yMm": 71.45,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "typeB",
+      "label": "LP HP B",
+      "kind": "knob",
+      "xMm": 91.58,
+      "yMm": 71.45,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "inLevelB",
+      "label": "IN B",
+      "kind": "knob",
+      "xMm": 117.66,
+      "yMm": 71.45,
+      "diameterMm": 16,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#141415",
+      "markColor": "#f4f4f2",
+      "grip": "smooth",
+      "mark": "stripe",
+      "faceShare": 0.64
+    },
+    {
+      "id": "cutoffAB",
+      "label": "CUTOFF A/B",
+      "kind": "knob",
+      "xMm": 66.17,
+      "yMm": 32.84,
+      "diameterMm": 16,
+      "color": "#6c7174",
+      "bodyColor": "#141415",
+      "markColor": "#d0262a",
+      "grip": "smooth",
+      "mark": "pip",
+      "faceShare": 0.66
+    },
+    {
+      "id": "routing",
+      "label": "PAR - SER",
+      "kind": "switch",
+      "xMm": 66.17,
+      "yMm": 54.62,
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "PAR",
+        "SER"
+      ],
+      "default": "PAR",
+      "axis": "horizontal"
+    },
+    {
+      "id": "serialType",
+      "label": "BP - LP/HP/NOTCH",
+      "kind": "switch",
+      "xMm": 66.17,
+      "yMm": 74.59,
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "BP",
+        "LP/HP/NOTCH"
+      ],
+      "default": "BP",
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.43,
+      "y": 2.64
+    },
+    {
+      "x": 124.59,
+      "y": 2.64
+    },
+    {
+      "x": 7.43,
+      "y": 126.07
+    },
+    {
+      "x": 124.59,
+      "y": 126.07
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acl-synth.com/products/dual-state-variable-vcf",
+      "label": "Maker product page: front picture, outputs, current"
+    },
+    {
+      "url": "https://acl-synth.com/manuals-eng/dual-state-variable-vcf_eng.pdf",
+      "label": "Maker manual: width 26 HP, depth 22 mm, jacks and controls, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

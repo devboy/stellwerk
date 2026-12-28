@@ -1,0 +1,146 @@
+{
+  "id": "addac-system/addac218",
+  "manufacturer": "ADDAC System",
+  "model": "ADDAC218",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Three attenuverters, each with a white field to write on what it does. The first input also feeds the second and third until they are patched.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.addacsystem.com/en/products/modules/addac200-series/addac218",
+    "label": "ADDAC System product page, specs: ±40mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "CH1 IN",
+      "xMm": 5.31,
+      "yMm": 16.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "CH1 OUT",
+      "xMm": 14.97,
+      "yMm": 16.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "CH2 IN",
+      "xMm": 5.31,
+      "yMm": 29.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "CH2 OUT",
+      "xMm": 14.97,
+      "yMm": 29.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "in3",
+      "label": "CH3 IN",
+      "xMm": 5.31,
+      "yMm": 40.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "CH3 OUT",
+      "xMm": 14.97,
+      "yMm": 40.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "ATTENUVERTER CH1",
+      "kind": "knob",
+      "xMm": 10.07,
+      "yMm": 60.75,
+      "diameterMm": 13,
+      "color": "#ebe8dc",
+      "bodyColor": "#ebe8dc",
+      "markColor": "#17171a",
+      "grip": "notched",
+      "mark": "line"
+    },
+    {
+      "id": "att2",
+      "label": "ATTENUVERTER CH2",
+      "kind": "knob",
+      "xMm": 10.07,
+      "yMm": 84.25,
+      "diameterMm": 13,
+      "color": "#ebe8dc",
+      "bodyColor": "#ebe8dc",
+      "markColor": "#17171a",
+      "grip": "notched",
+      "mark": "line"
+    },
+    {
+      "id": "att3",
+      "label": "ATTENUVERTER CH3",
+      "kind": "knob",
+      "xMm": 10.07,
+      "yMm": 107.2,
+      "diameterMm": 13,
+      "color": "#ebe8dc",
+      "bodyColor": "#ebe8dc",
+      "markColor": "#17171a",
+      "grip": "notched",
+      "mark": "line"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3.02
+    },
+    {
+      "x": 7.41,
+      "y": 125.62
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.addacsystem.com/en/products/modules/addac200-series/addac218",
+      "label": "ADDAC System product page: 4 HP, depth 2.5 cm, current, front picture"
+    },
+    {
+      "url": "https://www.addacsystem.com/contents/productdownload/ADDAC218_Attenuverters_A_0-compressed.pdf",
+      "label": "ADDAC218 user's guide rev. 01: jacks, knobs, normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

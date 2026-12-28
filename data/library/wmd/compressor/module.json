@@ -1,0 +1,380 @@
+{
+  "id": "wmd/compressor",
+  "manufacturer": "WMD",
+  "model": "Compressor",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A DC coupled compressor and expander with side chain, three detector modes, saturation at input and output and an envelope output. Two of them link for stereo through a socket on the back.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 52,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20240710101500/https://cdn.shopify.com/s/files/1/0977/3366/files/Compressor_Manual_Print.pdf",
+    "label": "Maker manual (archived 2024-07-10): current consumption +52 mA and -40 mA"
+  },
+  "ports": [
+    {
+      "id": "thresholdCv",
+      "label": "Threshold CV",
+      "xMm": 9.25,
+      "yMm": 100.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "attackCv",
+      "label": "Attack CV",
+      "xMm": 23.25,
+      "yMm": 100.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "releaseCv",
+      "label": "Release CV",
+      "xMm": 37.17,
+      "yMm": 100.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "makeupCv",
+      "label": "Makeup Gain CV",
+      "xMm": 51.25,
+      "yMm": 100.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "signalIn",
+      "label": "Signal In",
+      "xMm": 9.25,
+      "yMm": 112.92,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "sideChain",
+      "label": "Side Chain",
+      "xMm": 23.25,
+      "yMm": 112.92,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "envOut",
+      "label": "Env Out",
+      "xMm": 37.17,
+      "yMm": 112.92,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    },
+    {
+      "id": "signalOut",
+      "label": "Signal Out",
+      "xMm": 51.25,
+      "yMm": 112.92,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.0,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "inputGain",
+      "label": "Input Gain",
+      "kind": "knob",
+      "xMm": 10.5,
+      "yMm": 24.17,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "inputSat",
+      "label": "Input Sat",
+      "kind": "knob",
+      "xMm": 30.17,
+      "yMm": 24.17,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "threshold",
+      "label": "Threshold",
+      "kind": "knob",
+      "xMm": 51.25,
+      "yMm": 24.17,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "ratio",
+      "label": "Ratio",
+      "kind": "knob",
+      "xMm": 10.5,
+      "yMm": 47.67,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "attack",
+      "label": "Attack",
+      "kind": "knob",
+      "xMm": 30.17,
+      "yMm": 47.67,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "kind": "knob",
+      "xMm": 51.25,
+      "yMm": 47.67,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "makeupGain",
+      "label": "Makeup Gain",
+      "kind": "knob",
+      "xMm": 10.5,
+      "yMm": 69.83,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "outputSat",
+      "label": "Output Sat",
+      "kind": "knob",
+      "xMm": 30.17,
+      "yMm": 69.83,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "kind": "knob",
+      "xMm": 51.25,
+      "yMm": 69.83,
+      "diameterMm": 10.4,
+      "color": "#3f4042",
+      "bodyColor": "#3f4042",
+      "markColor": "#ffffff",
+      "grip": "smooth",
+      "mark": "line"
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "kind": "switch",
+      "xMm": 49.83,
+      "yMm": 13.08,
+      "diameterMm": 3.6,
+      "options": [
+        "Mono",
+        "Stereo"
+      ],
+      "default": "Mono",
+      "axis": "horizontal",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "inSat",
+      "label": "In",
+      "kind": "switch",
+      "xMm": 5.67,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "Clean",
+        "Sat"
+      ],
+      "default": "Clean",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "outSat",
+      "label": "Out",
+      "kind": "switch",
+      "xMm": 15.58,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "Clean",
+        "Sat"
+      ],
+      "default": "Clean",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "knee",
+      "label": "Knee",
+      "kind": "switch",
+      "xMm": 25.42,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "Soft",
+        "Hard"
+      ],
+      "default": "Soft",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "detector",
+      "label": "Det",
+      "kind": "switch",
+      "xMm": 35.25,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "RMS",
+        "Adapt",
+        "Peak"
+      ],
+      "default": "RMS",
+      "physicalType": "slide",
+      "travelMm": 4.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "autoAr",
+      "label": "A/R",
+      "kind": "switch",
+      "xMm": 45.25,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "Auto",
+        "Man"
+      ],
+      "default": "Auto",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    },
+    {
+      "id": "ratioMode",
+      "label": "Ratio Mode",
+      "kind": "switch",
+      "xMm": 55.17,
+      "yMm": 87.67,
+      "diameterMm": 3.6,
+      "options": [
+        "Comp",
+        "Xpand"
+      ],
+      "default": "Comp",
+      "physicalType": "slide",
+      "travelMm": 2.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#4a4b4d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.33,
+      "y": 2.92
+    },
+    {
+      "x": 53.17,
+      "y": 2.92
+    },
+    {
+      "x": 7.33,
+      "y": 125.0
+    },
+    {
+      "x": 53.17,
+      "y": 125.0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250812123019/https://wmdevices.com/pages/compressor",
+      "label": "Maker product page (archived 2025-08-12): discontinued, replaced by the MSCL"
+    },
+    {
+      "url": "https://web.archive.org/web/20240710101500/https://cdn.shopify.com/s/files/1/0977/3366/files/Compressor_Manual_Print.pdf",
+      "label": "Maker manual (archived 2024-07-10): front drawing, controls, current, width 12 HP, depth about 28 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

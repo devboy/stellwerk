@@ -234,12 +234,21 @@
 	"acidlab/m303": [
 		"07bdd9883a53d685"
 	],
+	"acl/dual-state-variable-vcf": [
+		"284572c0fe8bda10"
+	],
 	"acl/sinfonion": [
 		"06c3d6b3b8148673"
+	],
+	"acl/vc-amp-mix": [
+		"5ac28ca0853245ae"
 	],
 	"addac-system/addac207": [
 		"36e6f9f037c0e1cc",
 		"3a8502fd8f68e01c"
+	],
+	"addac-system/addac218": [
+		"c7b5fcbb3c843780"
 	],
 	"addac-system/addac406-clock-bender": [
 		"e89fb4c7e7a0bc1d"
@@ -1055,6 +1064,9 @@
 	"crosspatch/triggerpad": [
 		"f94464ba040480ae"
 	],
+	"cwejman/mx-4s": [
+		"976f291d990416ee"
+	],
 	"cwejman/sm-1": [
 		"03ea6c8674c43fdf",
 		"f02e6fa72a502c7e"
@@ -1372,6 +1384,15 @@
 	"doepfer/a-156": [
 		"53e46bc0c805e93b",
 		"67da01fba1bcd002"
+	],
+	"doepfer/a-157-1": [
+		"f10e8771748893a4"
+	],
+	"doepfer/a-157-2": [
+		"420d072a5692519f"
+	],
+	"doepfer/a-157-3": [
+		"148e2a38e8ed2865"
 	],
 	"doepfer/a-160-1": [
 		"54d6a06f36ef1997",
@@ -4344,6 +4365,9 @@
 	],
 	"wmd/clutch": [
 		"7a1904abdd592831"
+	],
+	"wmd/compressor": [
+		"b4a362e3203a0ec4"
 	],
 	"wmd/cosmic-debris": [
 		"5c80d61fc1e58608"

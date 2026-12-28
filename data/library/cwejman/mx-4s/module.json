@@ -1,0 +1,365 @@
+{
+  "id": "cwejman/mx-4s",
+  "manufacturer": "Cwejman",
+  "model": "MX-4S",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A voltage controlled mixer of four inputs to a stereo pair. Each input has level and pan by knob and control voltage, the output level has its own, and two lamp chains show how strong left and right are.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.milkaudiostore.com/intl/shop/cwejman-mx-4s/",
+    "label": "Milk Audio Store listing (dealer; the maker gives no figure): 30-40mA; the upper figure is entered for both rails"
+  },
+  "ports": [
+    {
+      "id": "left",
+      "label": "LEFT",
+      "xMm": 16.88,
+      "yMm": 84.38,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "right",
+      "label": "RIGHT",
+      "xMm": 85.12,
+      "yMm": 84.38,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "pan1Cv",
+      "label": "PAN1 CV",
+      "xMm": 11.08,
+      "yMm": 99.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "pan2Cv",
+      "label": "PAN2 CV",
+      "xMm": 22.51,
+      "yMm": 99.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "levelCv",
+      "label": "L&R OUTPUT LEVEL CV",
+      "xMm": 50.83,
+      "yMm": 99.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "pan3Cv",
+      "label": "PAN3 CV",
+      "xMm": 79.32,
+      "yMm": 99.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "pan4Cv",
+      "label": "PAN4 CV",
+      "xMm": 90.57,
+      "yMm": 99.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in1",
+      "label": "INPUT1",
+      "xMm": 11.08,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in1Cv",
+      "label": "INPUT1 CV",
+      "xMm": 22.51,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in2",
+      "label": "INPUT2",
+      "xMm": 33.94,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in2Cv",
+      "label": "INPUT2 CV",
+      "xMm": 45.37,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in3",
+      "label": "INPUT3",
+      "xMm": 56.63,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in3Cv",
+      "label": "INPUT3 CV",
+      "xMm": 68.06,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in4",
+      "label": "INPUT4",
+      "xMm": 79.49,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    },
+    {
+      "id": "in4Cv",
+      "label": "INPUT4 CV",
+      "xMm": 90.75,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "round",
+      "color": "#8c8d8f",
+      "nutColor": "#111112"
+    }
+  ],
+  "controls": [
+    {
+      "id": "input1",
+      "label": "INPUT1 dB",
+      "kind": "knob",
+      "xMm": 12.84,
+      "yMm": 21.89,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pan1",
+      "label": "PAN1",
+      "kind": "knob",
+      "xMm": 12.84,
+      "yMm": 45.9,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "input2",
+      "label": "INPUT2 dB",
+      "kind": "knob",
+      "xMm": 38.16,
+      "yMm": 21.89,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pan2",
+      "label": "PAN2",
+      "kind": "knob",
+      "xMm": 38.16,
+      "yMm": 45.9,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "input3",
+      "label": "INPUT3 dB",
+      "kind": "knob",
+      "xMm": 63.49,
+      "yMm": 21.89,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pan3",
+      "label": "PAN3",
+      "kind": "knob",
+      "xMm": 63.49,
+      "yMm": 45.9,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "input4",
+      "label": "INPUT4 dB",
+      "kind": "knob",
+      "xMm": 88.99,
+      "yMm": 21.89,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "pan4",
+      "label": "PAN4",
+      "kind": "knob",
+      "xMm": 88.99,
+      "yMm": 45.9,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    },
+    {
+      "id": "outputLevel",
+      "label": "OUTPUT LEVEL",
+      "kind": "knob",
+      "xMm": 50.83,
+      "yMm": 75.02,
+      "diameterMm": 15.6,
+      "color": "#bfc0c0",
+      "bodyColor": "#0e0e0e",
+      "markColor": "#f2f2f2",
+      "grip": "smooth",
+      "mark": "line",
+      "faceShare": 0.58
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.91,
+      "y": 3.0
+    },
+    {
+      "x": 93.04,
+      "y": 3.0
+    },
+    {
+      "x": 7.91,
+      "y": 125.68
+    },
+    {
+      "x": 93.04,
+      "y": 125.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20150226033859/http://www.cwejman.net/mx-4s.htm",
+      "label": "Maker page (archived 2015-02-26): what the mixer does"
+    },
+    {
+      "url": "https://web.archive.org/web/20150929024332/http://www.cwejman.net/mix-4-front.jpg",
+      "label": "Maker's front drawing (archived 2015-09-29): jacks, controls, lettering"
+    },
+    {
+      "url": "https://www.milkaudiostore.com/intl/shop/cwejman-mx-4s/",
+      "label": "Dealer listing: 20 HP, depth 25 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
