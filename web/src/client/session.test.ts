@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Project } from '../generated/contracts.ts';
+import type { ContractError, Project } from '../generated/contracts.ts';
 import { BackendError } from '../backend/errors.ts';
 import type { KeptHistory } from './historyStore.ts';
 import { createSession, type HeldRack, type Racks } from './session.ts';
@@ -19,7 +19,7 @@ const project = (name: string): Project => ({
 function rackServer() {
   let stored = project('start'),
     revision = 1;
-  const faults: { save?: 'refuse' | 'lose-answer' | 'offline'; load?: 'offline' } = {};
+  const faults: { save?: ContractError['kind'] | 'lose-answer' | 'offline'; load?: 'offline' } = {};
   let held: Promise<void> | null = null,
     release = () => {};
   const passport: string[] = [];
@@ -33,13 +33,17 @@ function rackServer() {
       await held;
       if (faults.save === 'offline') throw new TypeError('offline');
       if (request.revision !== `"${revision}"`) throw new BackendError({ kind: 'conflict', error: 'It has changed.' });
-      if (faults.save === 'refuse') throw new BackendError({ kind: 'invalid', error: 'The modules overlap.' });
+      if (faults.save && faults.save !== 'lose-answer')
+        throw new BackendError({ kind: faults.save, error: 'The modules overlap.' });
       stored = structuredClone(request.project);
       revision++;
       if (faults.save === 'lose-answer') throw new TypeError('connection lost');
       return answer();
     },
-    importModules: async () => answer(),
+    importModules: async () => {
+      if (faults.save === 'invalid') throw new BackendError({ kind: 'invalid', error: 'The modules overlap.' });
+      return answer();
+    },
     restatePassport: async ({ states, present }) => {
       passport.push(`${present ? 'in' : 'out'} ${states.join()}`);
     },
@@ -143,15 +147,49 @@ test('a conflict keeps the unsaved change and asks for a reload', async () => {
   assert.equal(await session.commit(rename('again')), true);
 });
 
-test('a refused change leaves everything as it was and keeps the copy', async () => {
+test('a change against the rules is dropped with the reason, and the next one is made', async () => {
+  for (const kind of ['invalid', 'locked'] as const) {
+    const { server, session } = await opened();
+    server.faults.save = kind;
+    assert.equal(await session.commit(rename('one')), false);
+    const state = session.state();
+    assert.deepEqual(
+      [state.saveState, state.needsReload, state.error, state.recoveryDraft, state.past.length],
+      ['rejected', false, 'The modules overlap.', null, 0],
+    );
+    delete server.faults.save;
+    assert.equal(await session.commit(rename('two')), true);
+    assert.equal(server.stored(), 'two');
+  }
+});
+
+test('a step back against the rules stays in the history and holds nothing up', async () => {
   const { server, session } = await opened();
-  server.faults.save = 'refuse';
-  assert.equal(await session.commit(rename('one')), false);
-  const state = session.state();
+  await session.commit(rename('one'));
+  server.faults.save = 'invalid';
+  assert.equal(await session.step('undo'), false);
   assert.deepEqual(
-    [state.saveState, state.needsReload, state.error, state.recoveryDraft?.name, state.past.length],
-    ['rejected', false, 'The modules overlap.', 'one', 0],
+    [session.state().recoveryDraft, session.state().past.length, session.state().future.length],
+    [null, 1, 0],
   );
+  delete server.faults.save;
+  assert.equal(await session.step('undo'), true);
+  assert.equal(server.stored(), 'start');
+});
+
+test('a module file against the rules is not kept as unsaved', async () => {
+  const { server, session } = await opened();
+  server.faults.save = 'invalid';
+  const applied = await session.applyBundle(new File([], 'modules.zip'), [], project('with them'), () => false);
+  assert.equal(applied, false);
+  assert.deepEqual([session.state().recoveryImportFile, session.state().error], [null, 'The modules overlap.']);
+});
+
+test('a save that fails for another reason keeps the copy', async () => {
+  const { server, session } = await opened();
+  server.faults.save = 'storage';
+  assert.equal(await session.commit(rename('one')), false);
+  assert.equal(session.state().recoveryDraft?.name, 'one');
   assert.equal(await session.commit(rename('two')), false, 'the copy is dealt with first');
 });
 

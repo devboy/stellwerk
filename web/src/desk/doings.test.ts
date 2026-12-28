@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { deskActions } from './deskActions.ts';
 import { deskDoings, type Acts, type Situation } from './doings.ts';
-import type { Standing } from './layout.ts';
+import type { Standing } from '../model/desk/layout.ts';
 
 const standing: Standing[] = [
   {

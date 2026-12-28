@@ -6,29 +6,48 @@ import type { Workbench } from './api';
 import { ColorRow } from './ColorRow';
 import { useSavedText } from '../views/useSavedText';
 
-function TagEditor({ workbench: { change, project, tags, tagFilter }, tag }: { workbench: Workbench; tag: Tag }) {
+/** A cable between things on the desk, as far as a list says what it is. */
+export type DeskLine = { id: string; color: string; title: string };
+
+function TagEditor({
+  workbench: { project, tags, tagFilter },
+  between,
+  tag,
+}: {
+  workbench: Workbench;
+  between: readonly DeskLine[];
+  tag: Tag;
+}) {
   const [into, setInto] = useState<Tag | null>(null);
   // Taking a name another tag has would join the two, so that is asked first.
   const name = useSavedText(
     tag.label,
     label => {
-      const other = findTag(project, label, tag.id);
+      const other = findTag(tags.project, label, tag.id);
       setInto(other ?? null);
-      return other ? Promise.resolve(true) : change(current => changeTag(current, tag.id, { label }));
+      return other ? Promise.resolve(true) : tags.change(current => changeTag(current, tag.id, { label }));
     },
     { required: true },
   );
   const note = useSavedText(tag.annotation, annotation =>
-    change(current => changeTag(current, tag.id, { annotation })),
+    tags.change(current => changeTag(current, tag.id, { annotation })),
   );
-  const names = createNames(project);
+  const names = createNames(project),
+    cables: DeskLine[] = [
+      ...project.patch.connections.map(({ id, color = '', from, to }) => ({
+        id,
+        color,
+        title: `${names.place(from)} → ${names.place(to)}`,
+      })),
+      ...between,
+    ];
   const join = (other: Tag) => {
     const shown = tagFilter.ids.includes(tag.id);
-    void change(current => joinTags(current, tag.id, other.id), undefined, {
-      title: `Joined tag ${tag.label} into ${other.label}`,
-    }).then(done => {
-      if (done && shown) tagFilter.show(other.id);
-    });
+    void tags
+      .change(current => joinTags(current, tag.id, other.id), `Joined tag ${tag.label} into ${other.label}`)
+      .then(done => {
+        if (done && shown) tagFilter.show(other.id);
+      });
   };
   return (
     <div className="tag-editor">
@@ -44,11 +63,14 @@ function TagEditor({ workbench: { change, project, tags, tagFilter }, tag }: { w
           <Button onClick={() => setInto(null)}>Cancel</Button>
         </div>
       )}
-      <ColorRow value={tag.color} onPick={color => void change(current => changeTag(current, tag.id, { color }))} />
+      <ColorRow
+        value={tag.color}
+        onPick={color => void tags.change(current => changeTag(current, tag.id, { color }))}
+      />
       <TextArea label="Note" {...note} rows={2} maxLength={2000} />
       <details>
         <summary>Choose cables</summary>
-        {project.patch.connections.map(cable => (
+        {cables.map(cable => (
           <label key={cable.id} className="tag-choice">
             <input
               type="checkbox"
@@ -58,12 +80,12 @@ function TagEditor({ workbench: { change, project, tags, tagFilter }, tag }: { w
                 else tags.remove(tag.id, [cable.id]);
               }}
             />
-            <Swatch color={cable.color ?? ''} name="" />
-            {names.place(cable.from)} → {names.place(cable.to)}
+            <Swatch color={cable.color} name="" />
+            {cable.title}
           </label>
         ))}
       </details>
-      <Button look="remove" icon="remove" onClick={() => void change(current => removeTag(current, tag.id))}>
+      <Button look="remove" icon="remove" onClick={() => void tags.change(current => removeTag(current, tag.id))}>
         Delete the tag
       </Button>
     </div>
@@ -73,14 +95,18 @@ function TagEditor({ workbench: { change, project, tags, tagFilter }, tag }: { w
 /** All tags with their number of cables. A click shows only theirs; each further one narrows that down. */
 export function TagList({
   workbench,
+  between,
   editing,
   onEdit,
 }: {
   workbench: Workbench;
+  /** The cables between things on the desk. */
+  between: readonly DeskLine[];
   editing: string | null;
   onEdit(id: string | null): void;
 }) {
-  const { project, showCables, tagFilter } = workbench;
+  const { showCables, tagFilter } = workbench,
+    { project } = workbench.tags;
   return (
     <ul className="tag-list" aria-label="Tags">
       {project.patch.paths.map(tag => {
@@ -116,7 +142,7 @@ export function TagList({
               />
             </div>
             {editing === tag.id ? (
-              <TagEditor workbench={workbench} tag={tag} />
+              <TagEditor workbench={workbench} between={between} tag={tag} />
             ) : (
               chosen && tag.annotation && <p className="k-small">{tag.annotation}</p>
             )}

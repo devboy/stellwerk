@@ -1,7 +1,7 @@
 /** How words are found in what the library knows about a module. The same for every search over modules. */
 
 import { MODULE_KIND_NAMES, type Definition } from '../generated/contracts.ts';
-import type { RowFormat } from '../model/rowFormat.ts';
+import type { RowFormat } from './rowFormat.ts';
 
 export type ModuleKind = NonNullable<Definition['does']>[number];
 

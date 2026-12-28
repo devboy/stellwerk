@@ -37,12 +37,13 @@ export function lentTable(desk: DeskScene | null | undefined, standing: readonly
   };
   const cables = desk.cables
     .filter(({ from, to }) => portAt(parts, from) && portAt(parts, to))
-    .map(({ id, from, to, color }) => ({
+    .map(({ id, from, to, color, tags }) => ({
       id,
       from: from.thing,
       to: to.thing,
       color,
       names: [endName(parts, from), endName(parts, to)] as const,
+      tags: desk.tags.flatMap(tag => (tags?.includes(tag.id) ? tag.label : [])),
     }));
   return { things, cables, chosen: desk.selectedThing };
 }

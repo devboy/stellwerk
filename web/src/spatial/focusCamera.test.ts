@@ -143,6 +143,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
         pose() {},
         fade() {},
         dress() {},
+        emphasis() {},
       },
     ]),
   );

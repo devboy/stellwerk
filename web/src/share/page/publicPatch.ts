@@ -85,7 +85,13 @@ export const EXPORTED_FIELDS: readonly {
     words: ({ modules }) => modules.map(({ maker, model }) => `${maker} ${model}`),
   },
   { what: 'Each cable: its colour and the two jacks it connects', when: 'always' },
-  { what: 'Each tag: its name and colour', when: 'always', words: ({ groups }) => groups.map(({ name }) => name) },
+  {
+    what: 'Each tag: its name and colour',
+    when: 'always',
+    words: ({ groups, desk }) => [
+      ...new Set([...groups.map(({ name }) => name), ...(desk?.cables.flatMap(({ tags }) => tags) ?? [])]),
+    ],
+  },
   {
     what: 'Maker and model of the gear on the desk, and its cables',
     when: 'desk',

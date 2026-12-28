@@ -1,7 +1,7 @@
 /**
  * Racks from before every desk had speakers hold a module that stood for the monitors beside the case. This is the one
- * step that gives its cables to the speakers and lets it go. It is never taken unasked: tags and saved patches only hold
- * the cables of a rack.
+ * step that gives its cables, with their tags, to the speakers and lets it go. It is never taken unasked: saved patches of
+ * the rack hold the cables as they were.
  */
 import {
   SPEAKER_PORTS,
@@ -9,12 +9,15 @@ import {
   type DeskCable,
   type DeskEnd,
   type DeskOp,
+  type DeskTag,
   type Endpoint,
   type Project,
 } from '../../generated/contracts.ts';
 import { removeModule } from '../commands.ts';
 import { indexProject } from '../projectIndex.ts';
+import { onCable, tagsOfCable, type Tag } from '../tags.ts';
 import { endName, sameEnd, type DeskParts } from './cables.ts';
+import { bringTagsToDesk } from './cableTags.ts';
 
 export const MONITOR_MODULE = 'generic/stereo-monitor';
 
@@ -28,16 +31,14 @@ export type SpeakerStep = {
   rack(current: Project): Project;
   /** What the desk gets instead, once the rack stands on it. */
   ops: DeskOp[];
-  /** Tags that lose a cable with it. */
-  untagged: string[];
 };
 
 /** Null unless all of these modules are monitors whose every cable the speakers can take. */
 export function speakerStep(
   project: Project,
   ids: readonly string[],
-  /** What the rack is on its desk, and the cables that are there already. */
-  { thing, cables }: { thing: string; cables: readonly DeskCable[] },
+  /** What the rack is on its desk, and the cables and tags that are there already. */
+  { thing, cables, tags }: { thing: string; cables: readonly DeskCable[]; tags?: readonly DeskTag[] },
   newId: () => string,
 ): SpeakerStep | null {
   const { instances } = indexProject(project),
@@ -63,7 +64,8 @@ export function speakerStep(
   const moved = project.patch.connections.filter(
       ({ from, to }) => going.has(from.instanceId) || going.has(to.instanceId),
     ),
-    ops: DeskOp[] = [];
+    ops: DeskOp[] = [],
+    brought: Tag[] = [];
   for (const cable of moved) {
     const from = endOf(cable.from),
       to = endOf(cable.to);
@@ -72,20 +74,18 @@ export function speakerStep(
       other =>
         (sameEnd(other.from, from) && sameEnd(other.to, to)) || (sameEnd(other.from, to) && sameEnd(other.to, from)),
     );
-    if (!there)
-      ops.push({
-        connect: {
-          cable: { id: newId(), from: named(from), to: named(to), color: cable.color, annotation: cable.annotation },
-        },
-      });
+    if (there) continue;
+    const id = newId();
+    ops.push({
+      connect: { cable: { id, from: named(from), to: named(to), color: cable.color, annotation: cable.annotation } },
+    });
+    brought.push(...onCable(tagsOfCable(project, cable.id), id));
   }
-  const lost = new Set(moved.map(({ id }) => id));
+  // A monitor that was put into a row leaves its place first.
+  const rack = (current: Project) => ids.reduce(removeModule, current),
+    plugged = [...cables, ...ops.flatMap(({ connect }) => connect?.cable ?? [])];
   return {
-    rack(current) {
-      // A monitor that was put into a row leaves its place first.
-      return ids.reduce(removeModule, current);
-    },
-    ops,
-    untagged: project.patch.paths.filter(tag => tag.connectionIds.some(id => lost.has(id))).map(({ label }) => label),
+    rack,
+    ops: [...ops, ...bringTagsToDesk(rack(project), { cables: plugged, tags }, brought)],
   };
 }

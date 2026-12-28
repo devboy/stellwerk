@@ -87,7 +87,7 @@ test('plugging into its own jacks puts a cable back', () => {
 test('a copied cable gets the tags of the original with the same change', () => {
   const next = plugIn(
       project,
-      takeNewCable(jack('a.out2'), { color: '#fff', tagIds: ['audio'] }) as Parameters<typeof plugIn>[1],
+      takeNewCable(jack('a.out2'), { color: '#fff', tags: project.patch.paths }) as Parameters<typeof plugIn>[1],
       jack('d.in2'),
     ),
     added = next.patch.connections.at(-1)!;
