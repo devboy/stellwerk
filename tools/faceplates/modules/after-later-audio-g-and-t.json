@@ -1,0 +1,255 @@
+{
+  "variants": {
+    "after-later-audio/g-and-t": {
+      "finish": "satin",
+      "panel": "#111113",
+      "ink": "#f2f1ec",
+      "gold": "#d8bc84",
+      "black": "#111113"
+    }
+  },
+  "screwStyle": "oval",
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 7.82,
+      "y": 12.97,
+      "d": 2.8,
+      "color": "#3f9a45",
+      "lit": false
+    },
+    {
+      "x": 7.82,
+      "y": 20.73,
+      "d": 2.8,
+      "color": "#3f9a45",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        0.39,
+        37.9,
+        9.38,
+        11.05
+      ],
+      "free": true,
+      "fill": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.78,
+        45.85,
+        8.6,
+        2.74
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.7
+    },
+    {
+      "text": "RISE",
+      "at": [
+        5.08,
+        47.22
+      ],
+      "cap": 1.7,
+      "length": 4.4,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        0.39,
+        49.87,
+        9.38,
+        11.05
+      ],
+      "free": true,
+      "fill": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.78,
+        57.81,
+        8.6,
+        2.74
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.7
+    },
+    {
+      "text": "FALL",
+      "at": [
+        5.08,
+        59.19
+      ],
+      "cap": 1.7,
+      "length": 4.4,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        0.39,
+        96.81,
+        9.38,
+        11.05
+      ],
+      "free": true,
+      "fill": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.78,
+        104.75,
+        8.6,
+        2.74
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.7
+    },
+    {
+      "text": "FALL",
+      "at": [
+        5.08,
+        106.13
+      ],
+      "cap": 1.7,
+      "length": 4.4,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        0.39,
+        108.68,
+        9.38,
+        11.05
+      ],
+      "free": true,
+      "fill": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.78,
+        116.63,
+        8.6,
+        2.74
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.7
+    },
+    {
+      "text": "GATE",
+      "at": [
+        5.08,
+        118.0
+      ],
+      "cap": 1.7,
+      "length": 4.8,
+      "color": "$gold"
+    },
+    {
+      "text": "G&T",
+      "at": [
+        5.08,
+        6.91
+      ],
+      "cap": 2.8,
+      "length": 6.6,
+      "color": "$gold",
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        4.01,
+        12.94
+      ],
+      "cap": 1.7,
+      "length": 2.4
+    },
+    {
+      "text": "OUT",
+      "at": [
+        3.03,
+        20.7
+      ],
+      "cap": 1.7,
+      "length": 4.4
+    },
+    {
+      "text": "GATE",
+      "at": [
+        5.28,
+        35.17
+      ],
+      "cap": 1.8,
+      "length": 6
+    },
+    {
+      "text": "GATE",
+      "at": [
+        5.28,
+        78.61
+      ],
+      "cap": 1.7,
+      "length": 5
+    },
+    {
+      "text": "LENGTH",
+      "at": [
+        5.28,
+        81.62
+      ],
+      "cap": 1.7,
+      "length": 7.6
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        5.28,
+        94.9
+      ],
+      "cap": 1.8,
+      "length": 5.4
+    },
+    {
+      "box": [
+        1.48,
+        0.53,
+        6.8,
+        4.6
+      ],
+      "fill": "$gold",
+      "radius": 2.3,
+      "free": true
+    },
+    {
+      "box": [
+        1.88,
+        123.46,
+        6.8,
+        4.6
+      ],
+      "fill": "$gold",
+      "radius": 2.3,
+      "free": true
+    }
+  ]
+}

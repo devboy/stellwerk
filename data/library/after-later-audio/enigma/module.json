@@ -1,0 +1,127 @@
+{
+  "id": "after-later-audio/enigma",
+  "manufacturer": "After Later Audio",
+  "model": "Enigma",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "Expander for Alan and Benjolin V2: five knobs weigh bits of their shift register into a second stepped voltage, related to the main one. It connects to the GATES header behind them.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20210923141847/https://afterlateraudio.com/products/enigma-expander-for-micro-turing-machine-alan",
+    "label": "Maker shop page (archived 2021-09-23): 4 HP, 12V: 5mA, -12V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 6.46,
+      "yMm": 111.16,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "step1",
+      "label": "CV 1",
+      "kind": "knob",
+      "xMm": 13.95,
+      "yMm": 18.15,
+      "diameterMm": 11.9,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "step2",
+      "label": "CV 2",
+      "kind": "knob",
+      "xMm": 6.09,
+      "yMm": 34.41,
+      "diameterMm": 11.9,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "step3",
+      "label": "CV 3",
+      "kind": "knob",
+      "xMm": 13.58,
+      "yMm": 52.1,
+      "diameterMm": 11.9,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "step4",
+      "label": "CV 4",
+      "kind": "knob",
+      "xMm": 5.71,
+      "yMm": 69.44,
+      "diameterMm": 11.9,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "step5",
+      "label": "CV 5",
+      "kind": "knob",
+      "xMm": 13.3,
+      "yMm": 86.6,
+      "diameterMm": 11.9,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.64,
+      "y": 2.8
+    },
+    {
+      "x": 6.55,
+      "y": 125.16
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20210923141847/https://afterlateraudio.com/products/enigma-expander-for-micro-turing-machine-alan",
+      "label": "Maker shop page (archived; the live shop answered 429): width, power, functions, picture. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

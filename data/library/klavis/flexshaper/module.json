@@ -1,0 +1,213 @@
+{
+  "id": "klavis/flexshaper",
+  "manufacturer": "Klavis",
+  "model": "Flexshaper",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "A voltage mapper and waveshaper for anything from DC to audio: five points, each set by a knob and moved by CV, say where the parts of the input range go. It bends modulation, folds, clips and doubles frequencies, with unipolar and bipolar outputs at once.",
+  "does": [
+    "effect",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 6,
+    "minus12Ma": 7,
+    "plus5Ma": 32
+  },
+  "powerSource": {
+    "url": "https://www.klavis.com/images/Klavis_-_Flexshaper_User_Manual_V13.pdf",
+    "label": "Maker manual V1.3, specifications: +12V 6 mA, -12V 7 mA, +5V 32 mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "Input",
+      "xMm": 7.91,
+      "yMm": 22.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "ceilingCv",
+      "label": "Ceiling CV",
+      "xMm": 8.08,
+      "yMm": 43.86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midUpCv",
+      "label": "Mid-up CV",
+      "xMm": 8.08,
+      "yMm": 57.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "halfwayCv",
+      "label": "Halfway CV",
+      "xMm": 8.08,
+      "yMm": 71.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midDownCv",
+      "label": "Mid-down CV",
+      "xMm": 8.08,
+      "yMm": 85.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "floorCv",
+      "label": "Floor CV",
+      "xMm": 8.08,
+      "yMm": 100.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "unipolar",
+      "label": "Unipolar",
+      "xMm": 7.99,
+      "yMm": 113.94,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bipolarOut",
+      "label": "Bipolar out",
+      "xMm": 22.84,
+      "yMm": 113.94,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "kind": "knob",
+      "xMm": 22.31,
+      "yMm": 21.85,
+      "diameterMm": 8.2,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bipolar",
+      "label": "Bipolar",
+      "kind": "button",
+      "xMm": 7.03,
+      "yMm": 29.81,
+      "diameterMm": 3.4,
+      "color": "#202022"
+    },
+    {
+      "id": "ceiling",
+      "label": "Ceiling",
+      "kind": "knob",
+      "xMm": 22.22,
+      "yMm": 43.86,
+      "diameterMm": 8.2,
+      "default": 9.7,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "midUp",
+      "label": "Mid-up",
+      "kind": "knob",
+      "xMm": 22.22,
+      "yMm": 57.91,
+      "diameterMm": 8.2,
+      "default": 7.3,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "halfway",
+      "label": "Halfway",
+      "kind": "knob",
+      "xMm": 22.22,
+      "yMm": 71.96,
+      "diameterMm": 8.2,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "midDown",
+      "label": "Mid-down",
+      "kind": "knob",
+      "xMm": 22.22,
+      "yMm": 85.92,
+      "diameterMm": 8.2,
+      "default": 2.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "floor",
+      "label": "Floor",
+      "kind": "knob",
+      "xMm": 22.22,
+      "yMm": 100.06,
+      "diameterMm": 8.2,
+      "default": 0.3,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 23.01,
+      "y": 3.0
+    },
+    {
+      "x": 7.47,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.klavis.com/images/Klavis_-_Flexshaper_User_Manual_V13.pdf",
+      "label": "Maker manual V1.3: jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://www.klavis.com/all-products/flexshaper",
+      "label": "Maker product page: pictures of the silver panel and the black one"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

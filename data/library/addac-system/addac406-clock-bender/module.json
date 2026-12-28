@@ -1,0 +1,249 @@
+{
+  "id": "addac-system/addac406-clock-bender",
+  "manufacturer": "ADDAC System",
+  "model": "ADDAC406 Clock Bender",
+  "aliases": [
+    "ADDAC406",
+    "Clock Bender"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two trigger outputs that speed up or slow down from the tempo of an incoming clock to a multiple of it over a set number of beats, with curves, balance and pause, looped or once. A screen shows the shape.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.addacsystem.com/contents/productdownload/ADDAC406_ClockBender_1507.pdf",
+    "label": "Maker user's guide, tech specs: 110mA +12V, 20mA -12V"
+  },
+  "ports": [
+    {
+      "id": "leftCurveCv",
+      "label": "LEFT CURVE CV",
+      "xMm": 6.99,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "balanceCv",
+      "label": "BALANCE CV",
+      "xMm": 20.1,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "rightCurveCv",
+      "label": "RIGHT CURVE CV",
+      "xMm": 33.04,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "triggerIn",
+      "label": "TRIGGER IN",
+      "xMm": 6.99,
+      "yMm": 96.01,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "amount",
+      "label": "AMMOUNT",
+      "xMm": 20.01,
+      "yMm": 96.01,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "duration",
+      "label": "DURATION",
+      "xMm": 33.04,
+      "yMm": 96.01,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 6.99,
+      "yMm": 113.82,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outA",
+      "label": "OUTPUT A",
+      "xMm": 20.1,
+      "yMm": 113.82,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outB",
+      "label": "OUTPUT B",
+      "xMm": 33.12,
+      "yMm": 113.82,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "multiplier",
+      "label": "BPM MULTIPLIER",
+      "kind": "knob",
+      "xMm": 6.99,
+      "yMm": 50.04,
+      "diameterMm": 13,
+      "default": 1,
+      "color": "#e9e4d2",
+      "bodyColor": "#e9e4d2",
+      "grip": "scalloped",
+      "flutes": 12,
+      "mark": "line",
+      "markColor": "#141416"
+    },
+    {
+      "id": "beats",
+      "label": "BEATS DURATION",
+      "kind": "knob",
+      "xMm": 32.77,
+      "yMm": 50.04,
+      "diameterMm": 13,
+      "default": 1,
+      "color": "#e9e4d2",
+      "bodyColor": "#e9e4d2",
+      "grip": "scalloped",
+      "flutes": 12,
+      "mark": "line",
+      "markColor": "#141416"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "kind": "button",
+      "xMm": 20.1,
+      "yMm": 43.7,
+      "diameterMm": 9,
+      "color": "#232325"
+    },
+    {
+      "id": "mode",
+      "label": "LOOP / 1SHOT / (FINE)",
+      "kind": "switch",
+      "xMm": 20.1,
+      "yMm": 56.04,
+      "diameterMm": 6,
+      "physicalType": "toggle",
+      "options": [
+        "(FINE)",
+        "1SHOT",
+        "LOOP"
+      ],
+      "default": "1SHOT",
+      "nut": "round",
+      "nutColor": "#1c1c1e"
+    },
+    {
+      "id": "leftCurve",
+      "label": "LEFT CURVE",
+      "kind": "knob",
+      "xMm": 6.99,
+      "yMm": 68.72,
+      "diameterMm": 7.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "balance",
+      "label": "BALANCE",
+      "kind": "knob",
+      "xMm": 20.1,
+      "yMm": 68.72,
+      "diameterMm": 7.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rightCurve",
+      "label": "RIGHT CURVE",
+      "kind": "knob",
+      "xMm": 33.04,
+      "yMm": 68.72,
+      "diameterMm": 7.6,
+      "default": 5,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screens": [
+    {
+      "x": 7.78,
+      "y": 14.68,
+      "width": 24.73,
+      "height": 13.9,
+      "color": "#0b0a14"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.69
+    },
+    {
+      "x": 7.34,
+      "y": 125.89
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.addacsystem.com/contents/productdownload/ADDAC406_ClockBender_1507.pdf",
+      "label": "Maker user's guide rev. 1: jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://www.addacsystem.com/en/products/modules/addac400-series/addac406",
+      "label": "Maker product page: current version and picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
