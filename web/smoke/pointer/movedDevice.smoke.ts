@@ -88,5 +88,5 @@ scenario(
     }
     assert.deepEqual(stale, [], `3D showed an old place after ${stale.length} of ${MOVES} moves: ${stale.join(', ')}`);
   },
-  'chip',
+  'only chip',
 );
