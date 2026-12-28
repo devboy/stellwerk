@@ -50,3 +50,10 @@ test('a reload opens the rack this window had, a new window the one used last in
   one.comeBack();
   assert.deepEqual(await openWindow(browser).startsWith(), { rack: 'c' }, 'no longer what is shown there');
 });
+
+test('what cannot be read counts as none, so that the app still opens', async t => {
+  t.after(() => void delete (globalThis as { window?: unknown }).window);
+  const browser = storage();
+  browser.setItem('stellwerk.openRack', '{"rack":');
+  assert.equal(await openWindow(browser).startsWith(), null);
+});

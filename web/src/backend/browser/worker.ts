@@ -5,6 +5,7 @@ import { loadCore } from './core.ts';
 import { createShelf } from './shelf.ts';
 import { browserServer, type Core, type Kept } from './server.ts';
 import { indexedStorage } from './storage.ts';
+import { SITE_LOCK } from '../local/names.ts';
 
 export type ToWorker =
   { base: string } | { warm: readonly string[] } | { id: number; operation: OperationName; request: object };
@@ -77,7 +78,7 @@ const serve = browserServer({
         })),
     fresh: key => json<Kept>(FRESH[key]),
   },
-  exclusive: <Result>(work: () => Promise<Result>) => navigator.locks.request('stellwerk', work) as Promise<Result>,
+  exclusive: <Result>(work: () => Promise<Result>) => navigator.locks.request(SITE_LOCK, work) as Promise<Result>,
 });
 
 /** Reading what the site ships needs neither the core nor a turn: it changes nothing. */

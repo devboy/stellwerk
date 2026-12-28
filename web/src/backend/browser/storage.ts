@@ -1,49 +1,23 @@
 /** What this browser keeps for the user, in IndexedDB: the core's records, pictures of their own, and last answers. */
 import type { Storage } from './server.ts';
+import { transaction, type Database } from '../local/database.ts';
+import { SITE_DATABASE } from '../local/names.ts';
 
-const DATABASE = 'stellwerk',
-  VERSION = 2,
-  STORES = ['records', 'pictures', 'answers'] as const;
+const DATABASE: Database = {
+  name: SITE_DATABASE,
+  version: 2,
+  stores: ['records', 'pictures', 'answers'],
+  blocked: 'the database is held by an older window',
+};
 /** As the server makes display copies (panelimage.DisplayHeight). */
 const DISPLAY_HEIGHT = 1024;
 
 export type KeptPicture = { full: Blob; display: Blob };
 
-function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, VERSION);
-    request.onupgradeneeded = () => {
-      for (const store of STORES)
-        if (!request.result.objectStoreNames.contains(store)) request.result.createObjectStore(store);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('the database is held by an older window'));
-  });
-}
-
-async function transaction<Result>(
-  stores: readonly string[],
-  access: IDBTransactionMode,
-  use: (store: (name: string) => IDBObjectStore) => IDBRequest<Result> | void,
-): Promise<Result> {
-  const database = await open();
-  try {
-    return await new Promise((resolve, reject) => {
-      const running = database.transaction(stores, access),
-        request = use(name => running.objectStore(name));
-      running.oncomplete = () => resolve(request?.result as Result);
-      running.onerror = running.onabort = () => reject(running.error);
-    });
-  } finally {
-    database.close();
-  }
-}
-
 const read = <Result>(store: string, key: IDBValidKey) =>
-  transaction<Result | undefined>([store], 'readonly', at => at(store).get(key));
+  transaction<Result | undefined>(DATABASE, [store], 'readonly', at => at(store).get(key));
 const keys = async (store: string) =>
-  (await transaction<IDBValidKey[]>([store], 'readonly', at => at(store).getAllKeys())) as string[];
+  (await transaction<IDBValidKey[]>(DATABASE, [store], 'readonly', at => at(store).getAllKeys())) as string[];
 
 /** The paths of the pictures there are, and one of them. */
 export const picturePaths = () => keys('pictures');
@@ -83,7 +57,7 @@ export const indexedStorage: Storage = {
         return [path, { full, display: await displayCopy(full) } satisfies KeptPicture] as const;
       }),
     );
-    await transaction(STORES, 'readwrite', at => {
+    await transaction(DATABASE, DATABASE.stores, 'readwrite', at => {
       for (const [name, value] of Object.entries(records)) at('records').put(value, name);
       for (const [path, picture] of made) at('pictures').put(picture, path);
       if (forget) at('answers').clear();
