@@ -22,7 +22,8 @@ export function plannerContext(base: Omit<PlannerContext, 'say' | 'list' | 'undo
   const { latest, store, attempt, changeable } = base;
   return {
     ...base,
-    say: (text, undo) => latest.current.notify({ text, action: undo && { label: 'Undo', run: undo } }),
+    say: (text, undo) =>
+      latest.current.notify({ text, ofOwnRacks: true, action: undo && { label: 'Undo', run: undo } }),
     list: work => attempt(() => store.change(work)),
     undoTo: (versionId, before) => () =>
       void attempt(async () => {

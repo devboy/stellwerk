@@ -40,7 +40,9 @@ Enter with nothing selected selects the first module, the arrows go on from ther
 
 ## Phones
 
-A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two: no bars, no selecting, and one card that says to open it on a computer. For a rack from a link, the same card names it, offers nothing but to look, and the rack stands clear of it.
+A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two, and one bar at the top: the mark, the name of what is shown and 2D or 3D. Nothing there selects or changes anything, and there is no menu.
+
+The name opens a list at the foot of the window: the examples, on a desk with more than one thing the whole desk and each rack and device to go to, and that one's own is built on a laptop. A desk that comes into view this way is seen whole. A rack from a link has the same bar, marked "Link", and the list says what it is.
 
 ## The bar at the top left
 

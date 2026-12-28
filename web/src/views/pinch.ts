@@ -1,5 +1,8 @@
-/** How two fingers moved since the last time: how much further apart they are, and where their middle went, in pixels. */
-export type PinchStep = { spread: number; dx: number; dy: number };
+/**
+ * How two fingers moved since the last time: how much further apart they are, and where their middle went, in pixels, to
+ * `x`, `y` in the window.
+ */
+export type PinchStep = { spread: number; dx: number; dy: number; x: number; y: number };
 
 type Finger = Pick<PointerEvent, 'type' | 'pointerType' | 'pointerId' | 'isPrimary' | 'clientX' | 'clientY'>;
 
@@ -21,6 +24,8 @@ export function createPinch(world: PinchWorld) {
   };
 
   return {
+    /** Whether two fingers have the picture. */
+    active: () => pinching,
     /** To be told every pointer event first. Returns whether it belongs to a pinch, so that nothing else is to see it. */
     take({ type, pointerType, pointerId, isPrimary, clientX: x, clientY: y }: Finger): boolean {
       if (pointerType !== 'touch') return false;
@@ -50,7 +55,13 @@ export function createPinch(world: PinchWorld) {
       if (before) {
         const now = span();
         if (before.apart && now.apart)
-          world.moved({ spread: now.apart / before.apart, dx: now.x - before.x, dy: now.y - before.y });
+          world.moved({
+            spread: now.apart / before.apart,
+            dx: now.x - before.x,
+            dy: now.y - before.y,
+            x: now.x,
+            y: now.y,
+          });
       }
       return belongs;
     },
