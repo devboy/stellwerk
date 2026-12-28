@@ -14,3 +14,6 @@ export type Reading<Value> = {
   /** Calls `run` after every change, until the returned function is called. */
   subscribe(run: () => void): () => void;
 };
+
+/** Calls `look` whenever what is stored may have changed, until the returned function is called. */
+export type News = (look: () => void) => () => void;

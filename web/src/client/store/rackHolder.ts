@@ -6,8 +6,8 @@
 import type { Backend, Project } from '../../generated/contracts.ts';
 import { messageOf } from '../../loading/parts.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
-import type { Held, Reading } from './held.ts';
-import type { ListNews } from './rackList.ts';
+import type { Held, News, Reading } from './held.ts';
+import { createHolder, UNREAD, type Holder } from './holder.ts';
 
 export type RackOperations = Pick<Backend, 'loadRack'>;
 
@@ -23,18 +23,16 @@ export type RackHolder = {
   refresh(id: string): Promise<Held<Project>>;
 };
 
-type Entry = {
-  held: Held<Project>;
-  readers: Set<() => void>;
+type Entry = Holder<Project> & {
+  /** Whether somebody is subscribed to it. */
+  watched: boolean;
   reading: Promise<Held<Project>> | null;
   /** Set when the read that is under way may be too old already. */
   again: boolean;
   keep(): void;
 };
 
-const UNREAD: Held<Project> = { value: null, revision: '', trouble: null };
-
-export function createRackHolder(operations: RackOperations, news: ListNews, later: Later): RackHolder {
+export function createRackHolder(operations: RackOperations, news: News, later: Later): RackHolder {
   const entries = new Map<string, Entry>();
   /** How many racks somebody reads; news is only listened to for them. */
   let wanted = 0,
@@ -43,16 +41,16 @@ export function createRackHolder(operations: RackOperations, news: ListNews, lat
   const entryOf = (id: string): Entry => {
     let entry = entries.get(id);
     if (!entry) {
-      entry = { held: UNREAD, readers: new Set(), reading: null, again: false, keep: () => {} };
-      entries.set(id, entry);
+      const made: Entry = {
+        ...createHolder<Project>(() => watch(id, made)),
+        watched: false,
+        reading: null,
+        again: false,
+        keep: () => {},
+      };
+      entries.set(id, (entry = made));
     }
     return entry;
-  };
-  const hold = (entry: Entry, next: Held<Project>) => {
-    const { value, revision, trouble } = entry.held;
-    if (next.value === value && next.revision === revision && next.trouble === trouble) return;
-    entry.held = next;
-    entry.readers.forEach(run => run());
   };
   const read = (id: string, entry: Entry) =>
     (entry.reading ??= (async () => {
@@ -60,15 +58,15 @@ export function createRackHolder(operations: RackOperations, news: ListNews, lat
         entry.again = false;
         try {
           const { project, revision } = await operations.loadRack({ rack: id === RACK_ID ? undefined : id });
-          const { held } = entry;
-          const value = held.value && held.revision === revision ? held.value : project;
-          hold(entry, { value, revision, trouble: null });
+          const before = entry.held();
+          const value = before.value && before.revision === revision ? before.value : project;
+          entry.hold({ value, revision, trouble: null });
         } catch (cause) {
-          hold(entry, { ...entry.held, trouble: messageOf(cause) });
+          entry.hold({ ...entry.held(), trouble: messageOf(cause) });
         }
       } while (entry.again);
       entry.reading = null;
-      return entry.held;
+      return entry.held();
     })());
   const readAnew = (id: string, entry: Entry) => {
     entry.again = !!entry.reading;
@@ -79,27 +77,25 @@ export function createRackHolder(operations: RackOperations, news: ListNews, lat
     entry.keep = later(() => entries.delete(id));
   };
   const look = () => {
-    for (const [id, entry] of entries) if (entry.readers.size) void readAnew(id, entry);
+    for (const [id, entry] of entries) if (entry.watched) void readAnew(id, entry);
   };
 
-  function subscribe(id: string, run: () => void) {
-    const entry = entryOf(id);
+  /** The first reader of a rack has come; what is returned is for when the last one is gone. */
+  function watch(id: string, entry: Entry) {
     entry.keep();
-    const first = !entry.readers.size;
-    entry.readers.add(run);
-    if (first) {
-      if (!wanted++) stopNews = news(look);
-      // A rack that could not be read the last time is simply unread again.
-      if (!entry.held.value) hold(entry, UNREAD);
-      void read(id, entry);
-    }
+    entry.watched = true;
+    if (!wanted++) stopNews = news(look);
+    // A rack that could not be read the last time is simply unread again.
+    if (!entry.held().value) entry.hold(UNREAD);
+    void read(id, entry);
     return () => {
-      if (!entry.readers.delete(run) || entry.readers.size) return;
+      entry.watched = false;
       if (!--wanted) stopNews();
       letGoLater(id, entry);
     };
   }
-  const heldOf = (id: string) => entries.get(id)?.held ?? UNREAD;
+  const subscribe = (id: string, run: () => void) => entryOf(id).subscribe(run);
+  const heldOf = (id: string) => entries.get(id)?.held() ?? UNREAD;
 
   return {
     rack: id => ({ held: () => heldOf(id), subscribe: run => subscribe(id, run) }),
@@ -128,7 +124,7 @@ export function createRackHolder(operations: RackOperations, news: ListNews, lat
       const entry = entryOf(id);
       entry.keep();
       const held = await readAnew(id, entry);
-      if (!entry.readers.size) letGoLater(id, entry);
+      if (!entry.watched) letGoLater(id, entry);
       return held;
     },
   };

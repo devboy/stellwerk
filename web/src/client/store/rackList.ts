@@ -14,7 +14,7 @@ import type {
 import { messageOf } from '../../loading/parts.ts';
 import { deletedOnes, deleteVersions, restoreVersions } from '../../planning/model/workspace.ts';
 import { learnRackNames } from '../rackNames.ts';
-import type { Reading } from './held.ts';
+import type { News, Reading } from './held.ts';
 import { createHolder } from './holder.ts';
 
 export type ListChange = (workspace: PlanningWorkspace) => PlanningWorkspace;
@@ -23,9 +23,6 @@ export type ListOperations = Pick<
   Backend,
   'loadPlanning' | 'savePlanning' | 'addVersion' | 'restorePlanning' | 'openRackFile'
 >;
-
-/** Calls `look` whenever the stored list may have changed, until the returned function is called. */
-export type ListNews = (look: () => void) => () => void;
 
 export type RackList = Reading<PlanningWorkspace> & {
   refresh(): Promise<void>;
@@ -43,7 +40,7 @@ export type RackList = Reading<PlanningWorkspace> & {
   setDeleted(racks: readonly string[], deleted: boolean): Promise<void>;
 };
 
-export function createRackList(operations: ListOperations, news: ListNews): RackList {
+export function createRackList(operations: ListOperations, news: News): RackList {
   let turn: Promise<unknown> = Promise.resolve();
   const { held, subscribe, hold } = createHolder<PlanningWorkspace>(() => {
     const unheard = news(() => void refresh());
