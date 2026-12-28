@@ -92,7 +92,7 @@ A pull request runs only what its change can affect. The content check runs for 
 | one scenario under `web/smoke/` | that scenario |
 | `data/`, workflows, `tools/ci`, `tools/release`, the Makefile, packages, build settings, anything not listed | everything |
 
-What lands on `main` is chosen the same way, against the commit that was published last. Once a night everything runs, and so it does when the workflow is started by hand without a commit to start from.
+What lands on `main` is chosen the same way, against the commit that was published last. Where every commit since then is the very tree a pull request's `checks` passed on (a squash merge of a branch that was up to date), `main` only builds the page, has a new visitor look at it and publishes it. Once a night everything runs, and so it does when the workflow is started by hand without a commit to start from.
 
 What CI keeps between runs (npm packages, what Go has compiled, drawn faces) is set up by the actions in `.github/actions/`. Only the `warm` job on `main` keeps packages and compiled Go; drawn faces are kept by a hash of everything they are drawn from (`tools/faceplates/inputs.mjs`).
 
