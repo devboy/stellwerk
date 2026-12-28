@@ -1,11 +1,19 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
 import { rackNameOf } from '../client/rackNames';
+import type { CarryOptions } from '../client/edits/createEdits';
+import { whyNotNow } from '../model/edits/allowed';
+import type { Edit, Outcome } from '../model/edits/list';
 import { RACK_ID } from '../planning/model/workspace';
 import type { useProject } from '../client/useProject';
 import type { Locked, Workbench } from './api';
 import { letsHistoryStep, type Shown } from '../model/marks';
 import { useQueue } from './useQueue';
+import { useEdits } from './studioEdits';
+import { editNotice } from './editNotice';
+
+/** A click whose turn never came; why has been said. */
+const UNMADE: Outcome = { done: false, refused: 'Nothing was changed', why: 'unchanged' };
 
 type Options = {
   /** Another state of the project that is only being looked at. */
@@ -62,21 +70,31 @@ export function useEditing(
     opens = useRef<{ name: string } | null>(null);
   const settled = !needsReload && !hasRecovery && opening === null,
     canChange = settled && !shown;
+  const edits = useEdits();
+  /** What is being opened right now; one that still waits for its turn lets the edits before it go first. */
+  const loading = useRef<string | null>(null);
+  const whyNot = (name: string | null) =>
+    whyNotNow({ opening: name, visit: !!shown?.visit, shown: !!shown, needsReload, recovering: hasRecovery });
 
   const refuse = () => {
-    if (opens.current !== null) notify({ text: `Opening ${opens.current.name}` });
-    else if (shown?.visit)
-      notify({ text: 'Make it yours first', action: { label: 'Make it mine', run: shown.visit.keep } });
-    else if (shown)
-      notify({ text: 'This is only a look at another state', action: { label: 'Back', run: stopShowing } });
+    const text = whyNot(opens.current?.name ?? null)!;
+    if (opens.current !== null) notify({ text });
+    else if (shown?.visit) notify({ text, action: { label: 'Make it mine', run: shown.visit.keep } });
+    else if (shown) notify({ text, action: { label: 'Back', run: stopShowing } });
     else
-      notify({
-        text: needsReload ? 'The project has to be loaded again first' : 'An unsaved change is waiting',
-        tone: 'problem',
-        action: needsReload ? { label: 'Reload', run: () => void load() } : undefined,
-      });
+      notify({ text, tone: 'problem', action: needsReload ? { label: 'Reload', run: () => void load() } : undefined });
   };
   const refuseLocked = () => notify({ text: locked!.text, action: locked!.action });
+  edits.gate.current = {
+    mayChange() {
+      const why = whyNot(loading.current);
+      return why === null ? null : { refused: why, why: 'may-not' };
+    },
+    lock: () => locked,
+  };
+  /** An edit may be refused long after its click, so what is said then is that of the latest render. */
+  const latest = useRef({ refuse, refuseLocked });
+  latest.current = { refuse, refuseLocked };
   const allows = (rack: string, before: Project | undefined, after: Project | undefined) =>
     locked?.rack !== rack || !before || !after || before === after || locked.allows(before, after);
   const here = document?.rack ?? RACK_ID;
@@ -136,8 +154,29 @@ export function useEditing(
     return Promise.resolve(false);
   };
 
+  /** A click as an edit, with the turn and the notices of any change. */
+  const carryOut = (edit: Edit, options?: CarryOptions): Promise<Outcome> => {
+    if (!canChange || opens.current !== null) {
+      refuse();
+      return Promise.resolve(UNMADE);
+    }
+    let outcome = UNMADE;
+    return inThisProject(async () => {
+      outcome = await edits.carryOut(edit, options);
+      if (outcome.done) return true;
+      if (outcome.why === 'may-not') latest.current.refuse();
+      else if (outcome.why === 'rack-locked') latest.current.refuseLocked();
+      else {
+        const notice = editNotice(outcome);
+        if (notice) notify(notice);
+      }
+      return false;
+    }).then(() => outcome);
+  };
+
   return {
     canChange,
+    carryOut,
     change,
     changeDesk,
     /** A change of tags reaches the cables of the rack and those of its desk alike. */
@@ -154,7 +193,8 @@ export function useEditing(
       return queue(async ({ open }) => {
         // Only the last one asked for is opened.
         if (opens.current !== request) return false;
-        const opened = await open(next);
+        loading.current = request.name;
+        const opened = await open(next).finally(() => (loading.current = null));
         if (opens.current === request) setOpening((opens.current = null));
         return opened;
       });

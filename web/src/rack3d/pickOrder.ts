@@ -1,5 +1,6 @@
 /** Who gets the pointer where the rack at hand and the rest of the desk lie behind one another. */
-import { studioId, type DeskTarget } from '../views/desk.ts';
+import { studioId } from '../model/desk/decor.ts';
+import type { DeskTarget } from '../views/desk.ts';
 
 export type Met = { target: DeskTarget; distance: number };
 

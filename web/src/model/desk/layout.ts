@@ -1,7 +1,7 @@
 /** Where the things of a desk are, in millimetres, and whether one fits where it is wanted. */
-import { lay, type Loose } from '../model/desk/lying.ts';
-import { turnedPoint } from '../model/desk/outline.ts';
-import { yawOf } from '../model/desk/place.ts';
+import { lay, type Loose } from './lying.ts';
+import { turnedPoint } from './outline.ts';
+import { yawOf } from './place.ts';
 import {
   DESK_GRID,
   type Gear,
@@ -9,20 +9,12 @@ import {
   type Project,
   type StudioThing,
   type Thing,
-} from '../generated/contracts.ts';
-import type { DeskParts } from '../model/desk/cables.ts';
-import { deskHolds } from '../model/desk/deskSize.ts';
-import { fits } from '../model/desk/fit.ts';
-import {
-  cornersOf,
-  outlinesAt,
-  rectAround,
-  type Footprint,
-  type Outline,
-  type Point,
-  type Rect,
-} from '../model/desk/outline.ts';
-import { snapped } from '../model/desk/place.ts';
+} from '../../generated/contracts.ts';
+import type { DeskParts } from './cables.ts';
+import { deskHolds } from './deskSize.ts';
+import { fits } from './fit.ts';
+import { cornersOf, outlinesAt, rectAround, type Footprint, type Outline, type Point, type Rect } from './outline.ts';
+import { snapped } from './place.ts';
 
 const STEP = DESK_GRID.stepMm;
 

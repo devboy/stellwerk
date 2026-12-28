@@ -7,18 +7,17 @@ import {
   DESK_GRID,
   DESK_LIMITS,
   type DeskOp,
-  type Place,
   type Holder,
+  type Place,
   type StudioThing,
-} from '../generated/contracts.ts';
-import { lampAndPlant, smallThings, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
-import { studioSet } from '../model/desk/decor.ts';
-import { deskUnder } from '../model/desk/deskSize.ts';
-import { sightOf } from '../model/desk/sight.ts';
-import { fits } from '../model/desk/fit.ts';
-import { middleOf, outlineAt, rectAround, turnedPoint, type Outline, type Rect } from '../model/desk/outline.ts';
-import { snapped, yawOf } from '../model/desk/place.ts';
-import { studioId } from '../views/desk.ts';
+} from '../../generated/contracts.ts';
+import { lampAndPlant, smallThings, studioId, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from './decor.ts';
+import { studioSet } from './decor.ts';
+import { deskUnder } from './deskSize.ts';
+import { sightOf } from './sight.ts';
+import { fits } from './fit.ts';
+import { middleOf, outlineAt, outlinesAt, rectAround, turnedPoint, type Outline, type Rect } from './outline.ts';
+import { snapped, yawOf } from './place.ts';
 import { inMillimetres, inSteps, outlinesOf, type Standing } from './layout.ts';
 
 export const STUDIO_KINDS = Object.keys(STUDIO_NAMES) as StudioDecor[];

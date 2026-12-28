@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { SPEAKERS } from '../../generated/contracts.ts';
+import { studioId } from '../../model/desk/decor.ts';
 import { studioBodies } from './deskStudio.ts';
 import { deskUnder as pickOrder } from '../pickOrder.ts';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';

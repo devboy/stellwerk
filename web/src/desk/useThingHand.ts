@@ -3,8 +3,8 @@ import { aThing } from '../model/desk/thingWords.ts';
 import { DESK_GRID, type DeskOp, type Place } from '../generated/contracts.ts';
 import type { Point } from '../model/desk/outline.ts';
 import { turnedBy } from '../model/desk/place.ts';
-import { onDesk, studioOp, type StudioKind } from './studio.ts';
-import { inSteps, placeAt, whyNot, type Standing } from './layout.ts';
+import { onDesk, studioOp, type StudioKind } from '../model/desk/studio.ts';
+import { inSteps, placeAt, whyNot, type Standing } from '../model/desk/layout.ts';
 
 /** `grip` is where it is held, from its middle; null until the pointer first says where it is. */
 type Held = { thing: string; place: Place; grip: Point | null };

@@ -7,7 +7,7 @@ import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
 import { STUDIO_SIZE, type StudioDecor } from '../../model/desk/decor.ts';
 import type { Point } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
-import { studioId } from '../../views/desk.ts';
+import { studioId } from '../../model/desk/decor.ts';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 
 /** Where the layout keeps each. */

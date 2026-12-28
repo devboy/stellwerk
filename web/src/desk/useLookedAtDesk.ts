@@ -4,7 +4,7 @@ import { knownDesk } from '../model/desk/knownDesk.ts';
 import type { Gear } from '../generated/contracts.ts';
 import type { Visit } from '../model/marks.ts';
 import type { DeskScene } from '../views/desk.ts';
-import { partsOf, standingOf } from './layout.ts';
+import { partsOf, standingOf } from '../model/desk/layout.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { useFootprints } from './useFootprints.ts';
 

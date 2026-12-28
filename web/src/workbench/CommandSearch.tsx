@@ -8,7 +8,7 @@ import { NOTHING, oneModule } from '../model/selection';
 import { jackStack } from '../model/stacks';
 import type { Action, Workbench } from './api';
 import { keyNames } from './keys';
-import { LOOSE, matchRank } from './searchTerms';
+import { LOOSE, matchRank } from '../model/searchTerms';
 import { searchPlace } from '../views/searchPlace';
 
 type Found = Result & {
