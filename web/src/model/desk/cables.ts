@@ -10,6 +10,7 @@ import {
   type Thing,
 } from '../../generated/contracts.ts';
 import { gearPorts } from '../../hardware/gearFace.ts';
+import { moduleHost, type Host } from '../cableHint.ts';
 import { createNames } from '../names.ts';
 import { indexProject } from '../projectIndex.ts';
 
@@ -26,11 +27,20 @@ export const SPEAKER_JACKS: readonly Port[] = SPEAKER_PORTS.map((id, index) => (
   xMm: index,
   yMm: 0,
   direction: 'in',
+  signal: 'audio',
   socket: '6.35',
 }));
 
 export const sameEnd = (a: DeskEnd, b: DeskEnd) =>
   a.thing === b.thing && a.instance === b.instance && a.port === b.port;
+
+/** What an end is on: a device (the speakers count as one) or a module of a rack. */
+export function hostOf({ things, project }: DeskParts, { thing, instance }: DeskEnd): Host {
+  const rack = things.find(({ id }) => id === thing)?.rack;
+  if (!rack) return 'device';
+  const patch = project(rack);
+  return moduleHost(patch && indexProject(patch).definitionOf(instance!));
+}
 
 /** The jack at an end, null where it is gone, and undefined while what would have it is not read. */
 export function portAt(

@@ -5,6 +5,7 @@
  */
 import type { DeskOp, DeskTag, Project } from '../../generated/contracts.ts';
 import { describeChange } from '../changeSummary.ts';
+import { NOTHING_PATCHED, type Patched } from '../patched.ts';
 import { amongTags, bringTags, findTag, newTagId, type Tag } from '../tags.ts';
 
 /** What of a desk says how its cables are tagged. */
@@ -21,7 +22,7 @@ export const tagsOfDesk = ({ cables, tags = [] }: TaggedDesk): Tag[] =>
   }));
 
 /** The rack with the tags of the desk's cables among its own: what every list and filter of tags reads. */
-export function taggedTogether(rack: Project, desk: TaggedDesk): Project {
+export function taggedTogether<H extends Patched>(rack: H, desk: TaggedDesk): H {
   return desk.tags?.length
     ? { ...rack, patch: { ...rack.patch, paths: amongTags(rack.patch.paths, tagsOfDesk(desk)) } }
     : rack;
@@ -41,20 +42,31 @@ function halfOf(own: Tag, was: Tag, is: Tag, connectionIds: string[]): Tag {
     : own;
 }
 
+/** A change of the one list that does not ask whether a rack or only the desk keeps it. */
+export type TagEdit = <P extends Patched>(tagged: P) => P;
+
 /**
  * Tells a change of the one list apart. The rack keeps its tags, those on its cables and new ones on no cable; the desk
- * keeps those on its cables, and one it alone has.
+ * keeps those on its cables, and one it alone has. When no rack is in view, the desk keeps them all.
  */
-export function tagStep(
-  rack: Project,
+export function tagStep<H extends Project>(
+  rack: H,
   desk: TaggedDesk,
-  edit: (tagged: Project) => Project,
-  newId = newTagId,
+  edit: (tagged: H) => H,
+  newId?: () => string,
+): TagStep;
+export function tagStep(rack: Project | null, desk: TaggedDesk, edit: TagEdit, newId?: () => string): TagStep;
+export function tagStep(
+  rack: Project | null,
+  desk: TaggedDesk,
+  edit: TagEdit,
+  newId: () => string = newTagId,
 ): TagStep {
-  const before = taggedTogether(rack, desk),
+  const kept = rack ?? NOTHING_PATCHED,
+    before = taggedTogether(kept, desk),
     after = edit(before),
     known = new Map(before.patch.paths.map(tag => [tag.id, tag])),
-    ofRack = new Map(rack.patch.paths.map(tag => [tag.id, tag])),
+    ofRack = new Map(kept.patch.paths.map(tag => [tag.id, tag])),
     ofDesk = tagsOfDesk(desk),
     between = new Set(desk.cables.map(({ id }) => id));
   const halves = new Map<string, Tag[]>();
@@ -75,13 +87,13 @@ export function tagStep(
     }
     const there = tag.connectionIds.filter(id => between.has(id)),
       here = tag.connectionIds.filter(id => !between.has(id)),
-      rackHasIt = !!own || here.length > 0 || !(there.length || theirs.length);
+      rackHasIt = !!rack && (!!own || here.length > 0 || !(there.length || theirs.length));
     if (rackHasIt) inRack.push(own ? halfOf(own, was!, tag, here) : { ...tag, connectionIds: here });
     if (there.length || !rackHasIt)
       onDesk.push(theirs[0] ? halfOf(theirs[0], was!, tag, there) : { ...tag, id: newId(), connectionIds: there });
   }
   const stays = new Set(onDesk.map(({ id }) => id)),
-    { paths } = rack.patch;
+    { paths } = kept.patch;
   return {
     rack:
       inRack.length === paths.length && inRack.every((tag, index) => tag === paths[index])
@@ -96,8 +108,12 @@ export function tagStep(
 }
 
 /** What puts tags that come along with cables of the desk on them, as `bringTags` does. `desk` has the cables already. */
-export const bringTagsToDesk = (rack: Project, desk: TaggedDesk, tags: readonly Tag[], newId = newTagId): DeskOp[] =>
-  tagStep(rack, desk, all => bringTags(all, tags), newId).ops;
+export const bringTagsToDesk = (
+  rack: Project | null,
+  desk: TaggedDesk,
+  tags: readonly Tag[],
+  newId = newTagId,
+): DeskOp[] => tagStep(rack, desk, all => bringTags(all, tags), newId).ops;
 
 /** The desk without these cables and the tags that no other carries, and what makes it so. */
 export function withoutCables(desk: TaggedDesk, ids: ReadonlySet<string>): { desk: TaggedDesk; ops: DeskOp[] } {

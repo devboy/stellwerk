@@ -2,6 +2,9 @@
 . > loading
 . > views
 . > workbench
+agent > .
+agent > model
+agent > workbench
 backend > generated
 backend > loading
 backend > model
@@ -164,6 +167,7 @@ welcome > planning
 welcome > share
 welcome > views
 workbench > .
+workbench > agent
 workbench > casing
 workbench > catalog
 workbench > client

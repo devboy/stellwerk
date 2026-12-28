@@ -2,7 +2,9 @@ import { PALETTE } from './cableColor.ts';
 import type { Connection, Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
-import { cableHint, cableWords } from './cableWords.ts';
+import { cableHint, moduleHost } from './cableHint.ts';
+import { cableWords } from './cableWords.ts';
+import type { Patched } from './patched.ts';
 
 export function canRotateInstance(instance: Instance | undefined): boolean {
   return Boolean(instance && !instance.locked && (instance.status === 'owned' || instance.status === 'off-rack'));
@@ -59,18 +61,23 @@ export function choosePanel(project: Project, instanceIds: readonly string[], va
     : project;
 }
 
-export function endpointInfo(project: Project, endpoint: Endpoint) {
+export function endpointInfo(project: Patched, endpoint: Endpoint) {
   const definition = indexProject(project).definitionOf(endpoint.instanceId);
   const port = definition?.ports.find(item => item.id === endpoint.portId);
   return { definition, port, text: `${definition?.model ?? endpoint.instanceId} / ${port?.label ?? endpoint.portId}` };
 }
 
 /** What deserves a second look before patching a cable physically, or null. */
-export const unusualCable = (project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null =>
-  cableHint(endpointInfo(project, from).port, endpointInfo(project, to).port);
+export function unusualCable(project: Patched, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
+  const end = (at: Endpoint) => {
+    const { port, definition } = endpointInfo(project, at);
+    return { port, host: moduleHost(definition) };
+  };
+  return cableHint(end(from), end(to));
+}
 
 /** What is to be said about the plugs of a cable in a rack, or null. */
-export function connectionWords(project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
+export function connectionWords(project: Patched, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
   const a = endpointInfo(project, from).port,
     b = endpointInfo(project, to).port;
   return a && b ? cableWords(a, b) : null;

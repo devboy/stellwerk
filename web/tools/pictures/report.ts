@@ -37,7 +37,10 @@ async function sideBySide(file: string, one: Buffer, two: Buffer, marked: Uint8A
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-const [earlier, later] = await Promise.all([readdir(before), readdir(after)]);
+/** Beside a still lies a note of what it shows. */
+const picturesIn = async (folder: string) => (await readdir(folder)).filter(file => /\.(png|webp|jpg)$/.test(file));
+const earlier = await picturesIn(before),
+  later = await picturesIn(after);
 const files = [...new Set([...earlier, ...later])].sort();
 let other = 0;
 for (const file of files) {

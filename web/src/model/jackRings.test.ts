@@ -7,6 +7,7 @@ import { gearPorts } from '../hardware/gearFace.ts';
 import { takeNewCable } from './cableInHand.ts';
 import { DEFAULT_PLUG, plugOf } from './cableWords.ts';
 import { cableRings, type RingedDesk } from './jackRing.ts';
+import { NOTHING_PATCHED } from './patched.ts';
 
 const data = <Value>(path: string): Value =>
   JSON.parse(readFileSync(new URL(`../../../data/${path}`, import.meta.url), 'utf8'));
@@ -54,4 +55,19 @@ test('a cable from an ordinary module output rings every jack its plug goes into
     assert.equal(ring.stacked, used(end));
   }
   assert.ok(ringed.filter(({ end }) => !used(end) && ringOf(end)!.strength === 'strong').length > 100);
+});
+
+test('without a rack, a cable from a device rings every jack its plug goes into, also on the other one', () => {
+  const out = gearPorts(tr).find(port => port.direction === 'out' && plugOf(port) === '6.35')!,
+    two: RingedDesk = {
+      atHand: null,
+      things: ['one', 'other'].map(id => ({ id, name: id, kind: 'gear' as const, gear: tr })),
+      cables: [],
+      cableInHand: { plugged: { thing: 'one', port: out.id }, cable: null },
+    },
+    ringOf = cableRings(NOTHING_PATCHED, two, null);
+  assert.deepEqual(
+    gearPorts(tr).filter(port => ringOf({ instanceId: 'other', portId: port.id })),
+    gearPorts(tr).filter(port => !digital(port)),
+  );
 });

@@ -10,6 +10,7 @@ import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';
 import type { Taken, Way } from './journal.ts';
+import { UNDO_STEPS } from '../../model/limits.ts';
 
 export type DeskStore = Pick<DeskHolder, 'desksNow' | 'changeDesk'>;
 /** One step as it can be taken back or made again: the operations that do so, and what the step was. */
@@ -28,7 +29,6 @@ export type DeskDocumentState = {
   lastChange: { serial: number; how: 'done' | 'undone' | 'redone'; title: string } | null;
 };
 
-const HISTORY_LIMIT = 60;
 const ELSEWHERE = 'The desk was changed elsewhere. Your change was not made.';
 
 export function createDeskDocument(id: string, store: DeskStore, histories: DeskHistories, page: Page) {
@@ -119,7 +119,7 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     async apply(ops: DeskOp[], title: string): Promise<boolean> {
       const back = await save(ops);
       if (!Array.isArray(back)) return false;
-      history = { undo: [...history.undo.slice(1 - HISTORY_LIMIT), { ops: back, title }], redo: [] };
+      history = { undo: [...history.undo.slice(1 - UNDO_STEPS), { ops: back, title }], redo: [] };
       keep();
       set({ lastChange: { serial: nextSerial(), how: 'done', title } });
       return true;

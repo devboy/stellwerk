@@ -34,6 +34,15 @@ test('once closed it stays closed, and nothing new keeps the progress as it is',
   assert.equal(after(looked, 'went-on'), looked);
 });
 
+test('the flat view is told once how it zooms, whatever was learnt before, until it has been done', () => {
+  const flat = (...deeds: Deed[]) => lessonNow(did(...deeds), false, false, true);
+  assert.equal(flat('looked', 'took-cable', 'added', 'went-on'), 'zoom');
+  assert.equal(flat('looked', 'took-cable', 'added', 'went-on', 'zoomed'), null);
+  assert.equal(now('looked', 'took-cable', 'added', 'went-on'), null, 'in 3D there is nothing to tell');
+  assert.equal(flat(), 'look', 'the first words of the flat view say it already');
+  assert.equal(flat('zoomed'), 'cable');
+});
+
 test('an empty rack is only asked to get a module', () => {
   assert.equal(lessonNow(START, false, true), 'module');
   assert.equal(lessonNow(after(START, 'added'), false, true), null);

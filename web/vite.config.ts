@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
+import { portsOfBuild } from './src/agent/wire/protocol.ts';
 import { contentSecurityPolicy } from './tools/csp.ts';
 import { interfacePixels } from './tools/interfacePixels.ts';
 import { licences } from './tools/licences/plugin.ts';
@@ -74,6 +75,6 @@ export default defineConfig(({ mode }) => ({
     startScreen(description),
     openingStill(),
     linkPreview(homepage, description),
-    contentSecurityPolicy(),
+    contentSecurityPolicy(portsOfBuild(process.env.VITE_TEST_HOOKS, process.env.VITE_AGENT_PORTS)),
   ],
 }));

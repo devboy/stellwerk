@@ -24,6 +24,7 @@ export function ProjectBar({
   workbench: { document, project: own, shown },
   title: given,
   state,
+  sign,
   actions,
   desk,
 }: {
@@ -31,6 +32,7 @@ export function ProjectBar({
   desk: BarThings;
   title: Feature['title'];
   state: SaveState | null;
+  sign: Feature['sign'];
   actions: readonly Action[];
 }) {
   const rackName = useRackName(document?.rack ?? RACK_ID),
@@ -69,6 +71,7 @@ export function ProjectBar({
           {state.text}
         </span>
       )}
+      {sign}
       <i />
       <span data-testid="project-menu">
         <MenuButton label="Menu" icon="menu" align="start" entries={menuEntries(STUDIO_MENU, actions)} />

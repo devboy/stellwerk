@@ -5,6 +5,8 @@ export const refuse = (refused: string, why: Why = 'rule'): Refusal => ({ refuse
 
 export const NO_ROOM_ON_DESK = 'There is no room left on the desk';
 
+export const noRack = () => refuse('There is no rack on this desk');
+
 export const lockedWords = (names: readonly string[]) =>
   `${names.length === 1 ? `${names[0]} is` : `${names.length} modules are`} locked. Unlock to change.`;
 

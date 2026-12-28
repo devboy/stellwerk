@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   between,
+  CLOSEST,
   frame,
   keepInView,
   movedInto,
@@ -13,6 +14,7 @@ import {
   type Camera,
   type Stage,
   inSight,
+  withinRange,
 } from './camera.ts';
 
 const stage: Stage = { content: { x: -8, y: 0, width: 850, height: 760 }, view: { width: 1500, height: 912 } };
@@ -88,16 +90,23 @@ test('a scroll slows down before its end, however it is divided into steps', () 
   near(once.x, twice.x);
 });
 
-test('zooming at a corner keeps the rack in the picture', () => {
+test('zooming at a corner or in the middle, in and out again, never loses the rack', () => {
   for (const at of corners) {
     let camera = fit;
     for (const factor of [...Array(20).fill(1.2), ...Array(40).fill(1 / 1.2), ...Array(10).fill(1.2)]) {
       camera = zoomAt(camera, at, factor, covered);
-      const kept = keepInView(camera, covered);
-      near(kept.x, camera.x);
-      near(kept.y, camera.y);
+      const { left, right, top, bottom } = edges(camera);
+      assert.ok(right > 0 && left < stage.view.width && bottom > 0 && top < stage.view.height);
     }
   }
+});
+
+test('coming closer beside the rack leaves it inside its bounds', () => {
+  const beside = corners[0]!;
+  const closer = zoomAt(fit, beside, 1.2, covered),
+    kept = keepInView(closer, covered);
+  near(kept.x, closer.x);
+  near(kept.y, closer.y);
 });
 
 test('what a jump has put out of bounds is not pulled back at once, and goes no farther out', () => {
@@ -108,12 +117,46 @@ test('what a jump has put out of bounds is not pulled back at once, and goes no 
   near(edges(zoomAt(out, { x: edges(out).left, y: 400 }, 1.1, stage)).left, edges(out).left);
 });
 
-test('zoom runs from the whole rack to one jack', () => {
-  const { min, max } = scaleRange(stage);
-  assert.ok(stage.content.width * min < stage.view.width && stage.content.height * min < stage.view.height);
-  assert.ok(8 * max > stage.view.height * 0.85);
-  assert.equal(zoomAt(fit, corners[4], 1e6, stage).scale, max);
-  assert.equal(zoomAt(fit, corners[4], 1e-6, stage).scale, min);
+/** The stage of a view that keeps free what `fit` kept free. */
+const whole: Stage = { ...stage, room: insets };
+
+test('zoom runs from the view of the whole rack to more than twice the size of the real thing', () => {
+  assert.deepEqual(scaleRange(whole), { min: fit.scale, max: CLOSEST });
+  assert.equal(zoomAt(fit, corners[4]!, 1e6, whole).scale, CLOSEST);
+  assert.equal(zoomAt(zoomAt(fit, corners[0]!, 5, whole), corners[4]!, 1e-6, whole).scale, fit.scale);
+  // A rack so small that the whole of it is nearer than that stays as it is seen whole.
+  const small: Stage = { ...whole, content: { x: 0, y: 0, width: 40, height: 40 } },
+    { min, max } = scaleRange(small);
+  assert.ok(min > CLOSEST && max === min);
+});
+
+test('coming closer to a point of the rack it stays under the pointer all the way, and the way out ends on the rack', () => {
+  // Near the left edge of a rack that fits the window: it could not stay there if the rack had to stay in the picture.
+  const at = toScreen(fit, { x: stage.content.x + 150, y: 300 }),
+    point = toWorld(fit, at);
+  let camera = fit;
+  for (let step = 0; step < 30; step++) camera = zoomAt(camera, at, 1.2, whole);
+  assert.equal(camera.scale, CLOSEST);
+  const now = toScreen(camera, point);
+  assert.ok(Math.hypot(now.x - at.x, now.y - at.y) < 1e-6);
+  const away = { x: corners[4]!.x + 500, y: at.y };
+  for (let step = 0; step < 30; step++) camera = zoomAt(camera, away, 1 / 1.2, whole);
+  assert.equal(camera.scale, fit.scale);
+  assert.ok(inSight(camera, stage.content, whole));
+});
+
+test('a camera that something else has put beyond the range is not pulled back by a zoom, and goes no farther', () => {
+  const far = { ...fit, scale: fit.scale / 2 };
+  assert.equal(zoomAt(far, corners[4]!, 0.5, whole).scale, far.scale);
+  assert.equal(zoomAt(far, corners[4]!, 1.2, whole).scale, far.scale * 1.2);
+});
+
+test('a view kept from another window is brought into the range and back to the rack', () => {
+  const lost = { x: -9000, y: -9000, scale: fit.scale / 3 },
+    kept = withinRange(lost, whole);
+  assert.equal(kept.scale, fit.scale);
+  assert.ok(inSight(kept, stage.content, whole));
+  assert.equal(withinRange({ ...fit, scale: 99 }, whole).scale, CLOSEST);
 });
 
 test('a frame centres its bounds in the uncovered part of the canvas', () => {

@@ -16,10 +16,10 @@ import { panelChoices, panelKept } from '../moduleLook.ts';
 import { createNames } from '../names.ts';
 import { isReal, NOT_MOUNTABLE } from '../placement.ts';
 import { indexProject } from '../projectIndex.ts';
-import { openRacks, rackOfModule, type OpenRack } from './desk.ts';
+import { missingModule, openRacks, rackOfModule, type OpenRack } from './desk.ts';
 import type { Edit, ParamsOf, Refusal } from './list.ts';
 import type { Planned, Snapshot } from './plan.ts';
-import { lockedWords, noModule, refuse } from './words.ts';
+import { lockedWords, noModule, noRack, refuse } from './words.ts';
 
 /** Puts what the hand holds down at the aim. */
 function dropped(rack: string, project: Project, hand: ModulesInHand, aim: Aim, value?: string): Planned | Refusal {
@@ -67,6 +67,7 @@ export function puttingDown(project: Project, hand: ModulesInHand, aim: Aim): Ed
 }
 
 export function addModule(params: ParamsOf<'add_module'>, snapshot: Snapshot): Planned | Refusal {
+  if (snapshot.rack === null) return noRack();
   const rack = params.rack ?? snapshot.rack,
     project = openRacks(snapshot).find(({ id }) => id === rack)?.project;
   if (!project) return refuse(`There is no rack "${rack}".`);
@@ -104,7 +105,7 @@ export function moveModules(params: ParamsOf<'move_module'>, snapshot: Snapshot)
   const ids = [...new Set(params.instances)],
     leader = ids[0]!,
     found = rackOfModule(snapshot, leader);
-  if (!found) return noModule(leader);
+  if (!found) return missingModule(snapshot, leader);
   const { instances } = indexProject(found.project);
   for (const id of ids)
     if (!instances.has(id)) return rackOfModule(snapshot, id) ? refuse('Modules move within one rack') : noModule(id);
@@ -121,7 +122,7 @@ export function removeModules(params: ParamsOf<'remove_module'>, snapshot: Snaps
     locked: string[] = [];
   for (const id of ids) {
     const rack = rackOfModule(snapshot, id);
-    if (!rack) return noModule(id);
+    if (!rack) return missingModule(snapshot, id);
     let held = perRack.get(rack.id);
     if (!held) perRack.set(rack.id, (held = { rack, ids: [] }));
     held.ids.push(id);

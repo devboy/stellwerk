@@ -22,10 +22,11 @@ import (
 )
 
 // Format is the newest version of what a link says. A link begins with the oldest one that can say all of it, so that
-// only a rack with 1U rows, a desk, one with tags on its cables, or one that says where the cable holder is, needs a
-// reader that knows them.
+// only a rack with 1U rows, a desk, one with tags on its cables, one that says where the cable holder is, or one with a
+// name, needs a reader that knows them.
 const (
-	Format       = 5
+	Format       = 6
+	namedFormat  = 6
 	holderFormat = 5
 	taggedFormat = 4
 	deskFormat   = 3

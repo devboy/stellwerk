@@ -1,4 +1,5 @@
 import type { TogetherStep } from '../client/desk/racks';
+import type { Placed } from '../model/patched';
 /**
  * The public side of the workbench. Everything that is added to the studio - planning, sharing, or a new command - needs
  * only this file. A feature is a hook that gets the workbench and returns its actions and what it shows above the rack:
@@ -117,6 +118,8 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
+  /** Stays in the top bar, beside what there is to say about saving. */
+  sign?: ReactNode;
   /** What it does with a file that turned out to be of one of these kinds. */
   opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
   /** Opens the file of an example under its title, or the copy of it that is here and unchanged. */
@@ -173,7 +176,7 @@ export type Notice = {
 };
 
 export type Wiring = {
-  project: Project;
+  project: Placed;
   /** The rack a module stands in, where that isn't the rack at hand. */
   rackOf(instanceId: string): string | undefined;
 };

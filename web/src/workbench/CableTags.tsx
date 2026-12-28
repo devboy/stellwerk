@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Chip, Keys, TextField } from '../design';
-import { findTag, namesIn, NAME_LENGTH, tagsOnCables, type Tag } from '../model/tags';
+import { NAME_LENGTH } from '../model/limits';
+import { findTag, namesIn, tagsOnCables, type Tag } from '../model/tags';
 import type { Workbench } from './api';
 
 /** How many tags are offered beside the cable, and in the open field. */

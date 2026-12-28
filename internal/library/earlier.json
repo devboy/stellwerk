@@ -991,7 +991,8 @@
 		"9cd2e8235071c97c"
 	],
 	"divkid/output-bus": [
-		"80dc32d82efe78be"
+		"80dc32d82efe78be",
+		"cdaa829e8ae4af6c"
 	],
 	"divkid/path": [
 		"ea851d58b73342f0"
@@ -2005,7 +2006,8 @@
 	],
 	"intellijel/audio-io": [
 		"a929f1aa0c337096",
-		"de52f488bfd09f91"
+		"de52f488bfd09f91",
+		"df8550eac2f74706"
 	],
 	"intellijel/audio-io-1u": [
 		"85191872185b054a",
@@ -2067,9 +2069,11 @@
 		"e6aae338cd678c4d"
 	],
 	"intellijel/line-in-1u": [
+		"2c6ad6d5c6cbdf5d",
 		"c1d5cb7e3f86fbb6"
 	],
 	"intellijel/line-out-1u": [
+		"bfedb0d4e4a5b012",
 		"c7a9df68d1e74370"
 	],
 	"intellijel/linix": [
@@ -2120,6 +2124,7 @@
 		"cbd3ffa1bd09b3fa"
 	],
 	"intellijel/outs": [
+		"cb0bdecee4280115",
 		"ee86a4c9eb5742f0"
 	],
 	"intellijel/passive-lpg-1u": [
@@ -2220,7 +2225,8 @@
 		"50f5c13bd10eb3e5"
 	],
 	"intellijel/stereo-line-out-1u": [
-		"1fd0d72cad157dbd"
+		"1fd0d72cad157dbd",
+		"5fe4979e6a9c0b20"
 	],
 	"intellijel/stereo-line-out-jacks-1u": [
 		"d02eb3d1582b7f9f"
@@ -2544,6 +2550,7 @@
 		"e7e9bad3a775ad16"
 	],
 	"make-noise/rosie": [
+		"4bee8ab295bebb4d",
 		"8fc1055dedd6955e",
 		"f529501bfe21b171"
 	],
@@ -2768,10 +2775,12 @@
 	],
 	"mosaic/line-in": [
 		"25c65112175c441f",
+		"2d33cb8060da1038",
 		"c5f13eaac8e1905b",
 		"c8da93d5a9da50d7"
 	],
 	"mosaic/line-out": [
+		"06b0eca137a389b4",
 		"1c2497ef29dc7a97",
 		"22d4f3c16f5c4e49",
 		"65572073da2eb319"

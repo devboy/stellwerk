@@ -68,6 +68,27 @@ export function planned<N extends EditName>(name: N, params: ParamsOf<N>, on = s
   return plan(edit, on);
 }
 
+/** A desk with two devices, one tagged cable between them and no rack. */
+export function rackless(more: Partial<Snapshot> = {}): Snapshot {
+  const end = (thing: string) => ({ thing, port: 'line' });
+  return {
+    ...snapshot({
+      desk: {
+        things: [
+          { id: 'box-1', gear: box.id, place: { x: 30, z: 0 }, values: { volume: 2 } },
+          { id: 'box-2', gear: box.id, place: { x: 70, z: 0 } },
+        ],
+        cables: [{ id: 'd1', from: end('box-1'), to: end('box-2'), color: '#111111', tags: ['t1'] }],
+        tags: [{ id: 't1', label: 'Audio', annotation: '', color: '#444444' }],
+      },
+    }),
+    rack: null,
+    racks: new Map(),
+    footprints: new Map(),
+    ...more,
+  };
+}
+
 export function done(result: ReturnType<typeof plan>): Planned {
   if (isRefusal(result)) throw new Error(result.refused);
   return result;

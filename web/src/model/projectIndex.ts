@@ -1,4 +1,5 @@
 import type { Definition, Endpoint, Instance, Placement, Project } from '../generated/contracts.ts';
+import type { Placed } from './patched.ts';
 import { panelOptions, withPanel, type PanelOption } from './moduleLook.ts';
 import { perProject } from './perProject.ts';
 
@@ -7,7 +8,7 @@ function byID<T extends { id: string }>(items: T[]) {
 }
 
 /** The one place that looks up modules: whatever draws or measures one gets it with the faceplate it has. */
-export const indexProject = perProject((project: Project) => {
+export const indexProject = perProject((project: Placed) => {
   const definitions = byID(project.definitions),
     instances = byID(project.instances);
   /** What is drawn for a module, whether it is in the project or not yet. */
@@ -28,14 +29,14 @@ export const indexProject = perProject((project: Project) => {
         definition = instance && definitions.get(instance.definitionId);
       return definition ? panelOptions(definition, instance.variant) : [];
     },
-    placements: new Map(project.case.placements.map(placement => [placement.instanceId, placement])),
-    rows: byID(project.case.rows),
-    banks: byID(project.case.banks),
+    placements: new Map(project.case?.placements.map(placement => [placement.instanceId, placement])),
+    rows: byID(project.case?.rows ?? []),
+    banks: byID(project.case?.banks ?? []),
   };
 });
 
 export function getSceneModules(
-  project: Project,
+  project: Placed,
 ): { instance: Instance; definition: Definition; placement?: Placement }[] {
   const { drawn, placements } = indexProject(project);
   return project.instances.flatMap(instance => {

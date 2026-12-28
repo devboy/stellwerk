@@ -1,5 +1,6 @@
 import { positionWords } from './knobPosition.ts';
-import type { Connection, Project } from '../generated/contracts.ts';
+import type { Connection } from '../generated/contracts.ts';
+import type { Patched, Placed } from './patched.ts';
 import { endpointInfo, unusualCable } from './commands.ts';
 import { joinedOutputs } from './stacks.ts';
 import { caseWords, sameCase } from './caseChange.ts';
@@ -10,7 +11,7 @@ import { spotName } from './place.ts';
 import { counted } from './counted.ts';
 
 /** The history calls things by their catalogue names. */
-const cableName = (project: Project, cable: Connection) =>
+const cableName = (project: Patched, cable: Connection) =>
   cableWords(
     {
       module: id => indexProject(project).definitionOf(id)?.model ?? id,
@@ -19,7 +20,7 @@ const cableName = (project: Project, cable: Connection) =>
     cable,
   );
 
-function describeCables(before: Project, after: Project): string | null {
+function describeCables(before: Patched, after: Patched): string | null {
   const known = new Map(before.patch.connections.map(cable => [cable.id, cable]));
   const kept = new Set(after.patch.connections.map(cable => cable.id));
   const added = after.patch.connections.filter(cable => !known.has(cable.id));
@@ -44,7 +45,7 @@ function describeCables(before: Project, after: Project): string | null {
   return null;
 }
 
-function describeModules(before: Project, after: Project, lead: ReadonlySet<string>): string | null {
+function describeModules(before: Placed, after: Placed, lead: ReadonlySet<string>): string | null {
   const old = indexProject(before),
     now = indexProject(after);
   const model = (id: string) => (now.definitionOf(id) ?? old.definitionOf(id))?.model ?? 'module';
@@ -100,7 +101,7 @@ function describeModules(before: Project, after: Project, lead: ReadonlySet<stri
     : `Set ${named(set)} ${control.label} to ${positionWords(control, values[control.id]) ?? values[control.id]}`;
 }
 
-function describeTags(before: Project, after: Project): string | null {
+function describeTags(before: Patched, after: Patched): string | null {
   const old = new Map(before.patch.paths.map(tag => [tag.id, tag])),
     kept = new Set(after.patch.paths.map(({ id }) => id));
   const removed = before.patch.paths.find(({ id }) => !kept.has(id));
@@ -135,7 +136,7 @@ function describeTags(before: Project, after: Project): string | null {
   return added ? `Added tag ${added.label}` : null;
 }
 
-function describeCableDetails(before: Project, after: Project): string | null {
+function describeCableDetails(before: Patched, after: Patched): string | null {
   const old = new Map(before.patch.connections.map(cable => [cable.id, cable]));
   const differs = (read: (cable: Connection) => unknown) =>
     after.patch.connections.find(cable => old.has(cable.id) && read(cable) !== read(old.get(cable.id)!));
@@ -157,9 +158,9 @@ function describeCableDetails(before: Project, after: Project): string | null {
  * Names a change to the case, the rack or the patch, or returns null if it touched none of them. `lead` are the modules the user acted
  * on, as opposed to those that only made room.
  */
-export function describeChange(before: Project, after: Project, lead: ReadonlySet<string> = new Set()): string | null {
+export function describeChange(before: Placed, after: Placed, lead: ReadonlySet<string> = new Set()): string | null {
   // A new case takes modules to the desk with it, so it is what names the change.
-  if (!sameCase(before.case, after.case)) return caseWords(after.case);
+  if (before.case && after.case && !sameCase(before.case, after.case)) return caseWords(after.case);
   const removedModule = after.instances.length < before.instances.length;
   return (
     (removedModule ? null : describeCables(before, after)) ??
