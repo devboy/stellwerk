@@ -1,6 +1,5 @@
 import * as THREE from 'three';
-import type { ScreenBox, ScreenPoint, JacksToKeepClear } from '../../overlays/placement.ts';
-import type { CableAnchor } from '../cableRoute.ts';
+import type { ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
 import { pointBox, type RowSurface } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
 
@@ -67,21 +66,9 @@ export function modulesIn(
   });
 }
 
-/** Where the jacks with these keys are in the picture, and where all others are. */
-export function jacksInView(
-  anchors: ReadonlyMap<string, CableAnchor>,
-  ownKeys: readonly string[],
-  camera: THREE.PerspectiveCamera,
-  view: Viewport,
-): JacksToKeepClear {
-  const own: ScreenPoint[] = [],
-    others: ScreenPoint[] = [];
-  for (const [key, { position }] of anchors) {
-    const at = pointBox(position, camera, view, 0);
-    if (at) (ownKeys.includes(key) ? own : others).push(at);
-  }
-  return { own, others };
-}
+/** How many pixels a millimetre takes at this point of the world. */
+export const pixelsPerMm = (point: THREE.Vector3, camera: THREE.PerspectiveCamera, view: Viewport) =>
+  view.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * point.distanceTo(camera.position));
 
 /** The corners of a row, clockwise from the top left, in the pixels of the canvas. Null if one is out of sight. */
 export function rowInPicture(

@@ -127,6 +127,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     },
     /** The fronts of the folded-up backs. */
     panels: () => [...flaps.values()].map(flap => flap.panel),
+    /** Where a jack will be on a back that is coming up or stands; null for one on no such back. */
+    risenJack: (thing: string, port: string) => flaps.get(thing)?.risen(port) ?? null,
     /** Whether every back has got where it is going. */
     backsStill: () => [...flaps.values()].every(flap => flap.still),
     /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */

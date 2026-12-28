@@ -3,37 +3,59 @@ import { scaled } from '../design/scale.ts';
 export type ScreenBox = { left: number; top: number; right: number; bottom: number };
 export type ScreenPoint = { left: number; top: number };
 type Size = { width: number; height: number };
-/** Jacks that the cable menu should leave free: its own cable's above all, then as many others as it can. */
-export type JacksToKeepClear = { own: readonly ScreenPoint[]; others: readonly ScreenPoint[] };
+const END_MM = 8,
+  LEAST_END_PX = 14;
+/** How far around the middle of a jack its plug and what is written beside it reach, where a millimetre takes so many pixels. */
+export const endReach = (pixelsPerMm: number) => Math.max(LEAST_END_PX, END_MM * pixelsPerMm);
+/** At so many points a cable is looked at for how much of it is covered. */
+export const RUN_POINTS = 24;
+
+/** Where the menu of a cable opens and what it should leave to be seen, all as it will be once nothing moves any more. */
+export type CableSpot = {
+  cable: string;
+  /** Where the cable was taken: the menu opens near this. */
+  at: ScreenBox;
+  /** Those of its two ends that are in the picture: each with its plug and what is written beside the jack. */
+  ends: readonly ScreenBox[];
+  /** Points along it, about evenly apart. */
+  run: readonly ScreenPoint[];
+  /** The jacks around it. */
+  jacks: readonly ScreenPoint[];
+};
 
 /**
  * One thing that floats over the picture. `box` is what it belongs to, or null while that is out of sight.
  *
  * - `module-grip` lies over the top edge of its module, `plug-grip` beside its plug.
- * - `menu` opens near its cable and covers no jack it can leave free, or beside its thing. From then on it stands there, for
- *   as long as it is about the same.
+ * - `menu` opens beside its box or, about a cable, by `placeCableMenu` within its `room`. From then on it stands there,
+ *   for as long as it is about the same.
  * - `spot` stands with its middle where its box is, but stays in view and above the line at the bottom.
  * - `label` names what it stands beside, outside of it so that it hides no jacks.
  */
 export type Floating = { key: string; box: ScreenBox | null; size: Size } & (
   | { as: 'module-grip' | 'plug-grip' | 'label' | 'spot' }
-  | { as: 'menu'; /** What it is about. */ of: string; beside: 'cable' | 'thing'; jacks?: JacksToKeepClear }
+  | { as: 'menu'; /** What it is about. */ of: string; cable?: { spot: CableSpot; room: ScreenBox } }
 );
 
 /**
  * Distances of the design. At the bottom edge lies the line that says what can be done, and above it for a while the one
  * that says what was done.
  */
-const DESIGN = { gap: 8, margin: 8, hints: 64, notice: 128, grows: 165, plugGap: 4, reach: 48 };
+const DESIGN = { gap: 8, margin: 8, hints: 64, notice: 128, grows: 200, menu: 340, plugGap: 4, reach: 48 };
 const distances = () => ({
   gap: scaled(DESIGN.gap),
   margin: scaled(DESIGN.margin),
   hints: scaled(DESIGN.hints),
   notice: scaled(DESIGN.notice),
-  /** What a menu gets higher by when a field opens in it. */
+  /** What a menu gets higher by at most: the field for tags opens in it, and the tags take a second line. */
   grows: scaled(DESIGN.grows),
+  /** How wide a menu gets. */
+  menu: scaled(DESIGN.menu),
   reach: scaled(DESIGN.reach),
 });
+
+/** What stays free at the bottom edge for the line that says what was done. */
+export const noticeRoom = () => distances().notice;
 
 const within = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 const boxAt = ({ left, top }: ScreenPoint, { width, height }: Size): ScreenBox => ({
@@ -153,74 +175,67 @@ export function placeLabel(
   );
 }
 
-/** About the size of a jack, so that one at the edge isn't half covered. */
-const JACK_PX = 10;
-const STEP_PX = 32,
-  STEPS_AWAY = 6;
-/** What a place costs: covering a grip or one of the cable's own jacks, covering another jack, and every pixel away from the cable. */
-const COST = { own: 1000, other: 10, pixel: 0.12 };
+const STEP_PX = 32;
+/**
+ * What it costs to cover something, each far more than all that follows: the end the cable was taken near, its other end,
+ * all of what is between them, a name or a grip, and a jack. A pixel away from the cable costs least.
+ */
+const COST = { nearEnd: 100_000, farEnd: 10_000, run: 2000, taken: 300, jack: 5, pixel: 0.3 };
+
+const holds = ({ left, top, right, bottom }: ScreenBox, point: ScreenPoint) =>
+  point.left > left && point.left < right && point.top > top && point.top < bottom;
+const shareIn = (box: ScreenBox, points: readonly ScreenPoint[]) =>
+  points.length ? points.filter(point => holds(box, point)).length / points.length : 0;
+const middleOf = ({ left, top, right, bottom }: ScreenBox): ScreenPoint => ({
+  left: (left + right) / 2,
+  top: (top + bottom) / 2,
+});
+const away = (box: ScreenBox, { left, top }: ScreenPoint) =>
+  Math.hypot(Math.max(box.left - left, 0, left - box.right), Math.max(box.top - top, 0, top - box.bottom));
 
 /**
- * Where the menu of a cable opens: near its cable, but where it covers no grip, no jack of that cable and as few others as
- * possible, and where what is said about a change made in it will not lie over it.
+ * Where the menu of a cable opens in the open part of the picture: where both ends of the cable stay free, then where
+ * little of it is covered, then near it. Where only one end can stay free, it is the one the cable was taken near.
  */
-function placeMenu(
-  box: ScreenBox,
+function placeCableMenu(
+  { at, ends, run, jacks }: CableSpot,
   size: Size,
-  view: ScreenBox,
-  { own, others }: JacksToKeepClear,
+  room: ScreenBox,
   taken: readonly ScreenBox[],
 ): ScreenPoint {
-  const { notice, grows } = distances(),
-    // It opens where it need not go up later.
-    below = notice + grows,
-    origin = { left: (box.left + box.right) / 2, top: (box.top + box.bottom) / 2 };
-  const covered = (points: readonly ScreenPoint[], { left, top }: ScreenPoint) =>
-    points.reduce(
-      (count, point) =>
-        count +
-        Number(
-          point.left > left - JACK_PX &&
-            point.left < left + size.width + JACK_PX &&
-            point.top > top - JACK_PX &&
-            point.top < top + size.height + JACK_PX,
-        ),
-      0,
-    );
-  const cost = (at: ScreenPoint) => {
-    const there = boxAt(at, size);
+  const { grows, menu } = distances(),
+    // What it grows into later must not cover an end either.
+    grown = { width: Math.max(size.width, menu), height: size.height + grows },
+    origin = middleOf(at),
+    [near, far] = [...ends].sort((a, b) => away(a, origin) - away(b, origin));
+  const cost = (place: ScreenPoint) => {
+    const there = boxAt(place, grown);
     return (
-      COST.own * (covered(own, at) + taken.filter(other => overlap(there, other) > 0).length) +
-      COST.other * covered(others, at) +
-      COST.pixel *
-        Math.hypot(
-          Math.max(at.left - origin.left, 0, origin.left - there.right),
-          Math.max(at.top - origin.top, 0, origin.top - there.bottom),
-        )
+      COST.nearEnd * Number(!!near && overlap(there, near) > 0) +
+      COST.farEnd * Number(!!far && overlap(there, far) > 0) +
+      COST.run * shareIn(there, run) +
+      COST.taken * taken.filter(other => overlap(there, other) > 0).length +
+      COST.jack * jacks.filter(jack => holds(there, jack)).length +
+      COST.pixel * away(there, origin)
     );
   };
-  let best = inside(placeLabel(box, size, view, taken).at, size, view, below),
-    least = cost(best);
-  const consider = (at: ScreenPoint) => {
-    const next = cost(at);
-    if (next < least) {
-      best = at;
-      least = next;
-    }
+  /** From edge to edge in steps, one of them beginning at the cable. */
+  const steps = (from: number, to: number, through: number) => {
+    const start = within(through, from, to),
+      before = Math.floor((start - from) / STEP_PX),
+      after = Math.floor((to - start) / STEP_PX);
+    return [from, ...Array.from({ length: before + after + 1 }, (_, step) => start + (step - before) * STEP_PX), to];
   };
-  for (let down = -STEPS_AWAY; down <= STEPS_AWAY; down++)
-    for (let right = -STEPS_AWAY; right <= STEPS_AWAY; right++) {
-      consider(
-        inside(
-          {
-            left: origin.left - size.width / 2 + right * STEP_PX * 2,
-            top: origin.top - size.height / 2 + down * STEP_PX,
-          },
-          size,
-          view,
-          below,
-        ),
-      );
+  const first = inside({ left: -Infinity, top: -Infinity }, grown, room),
+    last = inside({ left: Infinity, top: Infinity }, grown, room);
+  let best = first,
+    least = Infinity;
+  for (const top of steps(first.top, last.top, origin.top - grown.height / 2))
+    for (const left of steps(first.left, last.left, origin.left - grown.width / 2)) {
+      const next = cost({ left, top });
+      if (next >= least) continue;
+      best = { left, top };
+      least = next;
     }
   return best;
 }
@@ -272,10 +287,9 @@ export function createArrangement() {
         const options = plugGripPlaces(box, size).map(option => inside(option, size, view));
         at = options.find(option => !crowded(boxAt(option, size), taken)) ?? options[0]!;
       } else if (item.as === 'menu') {
-        at =
-          item.beside === 'thing'
-            ? placeLabel(box, size, view, taken).at
-            : placeMenu(box, size, view, item.jacks ?? { own: [], others: [] }, taken);
+        at = item.cable
+          ? placeCableMenu(item.cable.spot, size, item.cable.room, taken)
+          : placeLabel(box, size, view, taken).at;
         standing.set(key, { of: item.of, at });
       } else {
         const placed = placeLabel(box, size, view, taken, sides.get(key));
