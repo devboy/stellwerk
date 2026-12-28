@@ -19,8 +19,6 @@ export type RackHolder = {
   rack(id: string): Reading<Project>;
   /** Those of these racks that have been read. */
   many(ids: readonly string[]): Reading<ReadonlyMap<string, Project>>;
-  /** Reads a rack now, also if nobody else wants it, and gives what is held then. */
-  refresh(id: string): Promise<Held<Project>>;
 };
 
 type Entry = Holder<Project> & {
@@ -119,13 +117,6 @@ export function createRackHolder(operations: RackOperations, news: News, later: 
           return () => stops.forEach(stop => stop());
         },
       };
-    },
-    async refresh(id) {
-      const entry = entryOf(id);
-      entry.keep();
-      const held = await readAnew(id, entry);
-      if (!entry.watched) letGoLater(id, entry);
-      return held;
     },
   };
 }

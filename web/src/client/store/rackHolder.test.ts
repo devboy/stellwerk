@@ -103,13 +103,3 @@ test('a rack that is wanted again before it is let go of is there at once and re
   await settled();
   assert.equal(cablesOf(holder.rack('b').held().value), 2);
 });
-
-test('a rack read now is read, however lately it was, and is not kept for nobody', async () => {
-  const { disk, holder, cablesOf, settled, timePasses } = stored();
-  holder.rack('b').subscribe(() => {})();
-  await settled();
-  disk.cables.set('b', 2);
-  assert.equal(cablesOf((await holder.refresh('b')).value), 2);
-  timePasses();
-  assert.equal(holder.rack('b').held().value, null);
-});
