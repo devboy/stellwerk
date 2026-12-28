@@ -24,9 +24,7 @@ async function rackAndDevice(server: BuiltServer, page: Page) {
   await app.putOnDesk('BeatStep Pro');
   await page.keyboard.press('v');
   await app.seeIn3D();
-  // How 3D opens depends on whether it was built before the device came: ask for the whole desk, as one does by the key
-  // that goes from the desk to the rack and back.
-  await page.keyboard.press('0');
+  // How 3D opens depends on whether it was built before the device came: ask for the whole desk, as one does by the key.
   await page.keyboard.press('0');
 
   // The device's own jacks: not of a module of the rack, and not the speakers'.

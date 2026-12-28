@@ -49,6 +49,7 @@ export type Acts = {
   turnControl(at: { thing: string; control: string }, notches: number): void;
   forgetControl(at: { thing: string; control: string }): void;
   frame(): void;
+  wholeShown: boolean;
 };
 
 export function deskDoings(now: Situation, acts: Acts): DeskDoings {
@@ -135,5 +136,6 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
           }
         : null,
     frame: acts.frame,
+    wholeShown: acts.wholeShown,
   };
 }

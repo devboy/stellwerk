@@ -16,6 +16,8 @@ import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove, type Above } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
 import { DeskWiring } from './DeskWiring';
+import { ViewEdges } from './ViewEdges';
+import { reachableThings } from './edgeChips';
 import { InvitingJacks } from './InvitingJacks';
 import { cableRings } from '../model/jackRing';
 import { unscoped } from '../model/desk/ends.ts';
@@ -210,6 +212,11 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
       return ring(endpointOf({ thing: of, instance: rackThing ? own : undefined, port: portId }, desk.atHand));
     };
   }, [project, cableInHand, desk?.cableInHand?.plugged, desk?.cableInHand?.cable, desk?.cables, desk?.atHand]);
+  /** What the cable in hand could end in beside the rack; nothing while the view is given to one thing. */
+  const reachable = useMemo(
+    () => (board && joined && ringOf && !focusedId ? reachableThings(board.others, joined, ringOf) : []),
+    [board, joined, ringOf, focusedId],
+  );
   const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
   const deskFloats = useMemo(
     () => deskPlaces(board, joined, layout, props),
@@ -346,6 +353,9 @@ export function Rack2D(props: Rack2DProps & { asked: boolean }) {
           rulers={props.showRulers}
           titles={titles}
         />
+      )}
+      {props.asked && !desk?.inHand && (
+        <ViewEdges store={store} things={reachable} request={props.cameraRequest} onTakeIn={camera.takeIn} />
       )}
       {desk?.inHand && <DeskFromAbove ref={above} desk={desk} inHand={desk.inHand} />}
       <RackOverlays

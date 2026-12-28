@@ -120,7 +120,8 @@ export function createTakeoverViews({
   const takeOver = (): RackAtHome | null => {
     makeRoom();
     // From focus, modules set off from where they are; the places they belong to are known already.
-    if (!director.busy()) rack.settle();
+    if (director.busy()) rack.follow();
+    else rack.settle();
     if (!unread) return lastRead;
     lastRead = unread;
     unread = null;
@@ -212,7 +213,7 @@ export function createTakeoverViews({
         rack.settle();
         homecoming.begin(home.project, animated);
         scene.wake();
-      }
+      } else rack.follow();
     },
     rehang() {
       (on() ?? homecoming).rehang();

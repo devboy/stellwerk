@@ -6,7 +6,7 @@ import { wheelMotion } from './wheelMotion';
 /** Safari reports a pinch as its own gesture events, with the scale since the gesture began. */
 type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number };
 
-const isTyping = (target: EventTarget | null) =>
+export const isTyping = (target: EventTarget | null) =>
   target instanceof Element &&
   !!target.closest('input:not([type=checkbox], [type=radio], [type=range]), textarea, select, [contenteditable]');
 

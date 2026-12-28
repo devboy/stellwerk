@@ -151,3 +151,8 @@
 .rack2d-speaker-light { fill: #e9e4d6; }
 .rack2d-speaker-name { fill: #dfe4e2; font-size: 14px; font-weight: 600; text-anchor: end; pointer-events: none; }
 .rack2d-above-studio polygon { stroke-dasharray: 8 6; fill-opacity: .35; }
+/* Chips at the edges of the view: a stack runs along its edge, and ViewEdges places it. */
+.rack2d-edges { position: absolute; inset: 0; pointer-events: none; }
+.rack2d-edges > div { position: absolute; display: flex; gap: 6px; width: max-content; }
+.rack2d-edges > [data-y='0'] { flex-direction: column; }
+.rack2d-edges .k-bar { padding: 3px; pointer-events: auto; }
