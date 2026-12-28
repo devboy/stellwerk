@@ -30,9 +30,10 @@ export async function startRack(
     made = await make();
   if (made && left) {
     // Making a rack is no step, so what is noted is the one that was next when it had been made.
-    const then = await workbench.nextStep();
+    // Nobody waits for it here: the sheet that asked for the rack closes on the answer of this.
+    const then = workbench.nextStep();
     sayLeft(workbench, left.name, async () => {
-      if (planner().open?.id !== made || (await workbench.nextStep()) !== then)
+      if (planner().open?.id !== made || (await workbench.nextStep()) !== (await then))
         return workbench.notify({ text: NOT_LAST, tone: 'problem' });
       await left.back();
       await planner().remove(made);

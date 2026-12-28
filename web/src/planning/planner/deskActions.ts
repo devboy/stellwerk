@@ -84,7 +84,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         latest.current.camera({ to: first === undefined ? 'desk' : 'rack' });
         say(
           `${name} ${members.length > 1 ? 'are' : 'is'} here`,
-          changes ? undoing(await latest.current.nextStep()) : undefined,
+          changes ? undoing(latest.current.nextStep()) : undefined,
         );
         return true;
       }),
@@ -112,10 +112,10 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           return left ? latest.current.openDesk(left.id) : show(versions(workspace)[0]!);
         };
         // Arriving is no step of its own, so what is noted is the one that was next when it had.
-        const then = await latest.current.nextStep();
+        const then = latest.current.nextStep();
         const takeOut = async () => {
           const inView = latest.current.rack?.id;
-          if (!inView || !racks.includes(inView) || (await latest.current.nextStep()) !== then)
+          if (!inView || !racks.includes(inView) || (await latest.current.nextStep()) !== (await then))
             throw new Error(NOT_LAST);
           return (await goBack()) && (await latest.current.deleteDesk(id, racks)) !== null;
         };

@@ -16,9 +16,9 @@ export type PlannerContext = ShownVersion & {
   list(work: (current: PlanningWorkspace) => PlanningWorkspace): Promise<boolean>;
   /**
    * Gives what takes back the step so named, which is what was just done, and nothing else once there are others. The
-   * name is asked for where the step did not say it.
+   * name is asked for where the step did not say it; nobody waits for the answer before it is needed.
    */
-  undoing(step: number | null): () => Promise<boolean>;
+  undoing(step: number | null | Promise<number | null>): () => Promise<boolean>;
 };
 
 export function plannerContext(base: Omit<PlannerContext, 'say' | 'list' | 'undoing'>): PlannerContext {
@@ -33,7 +33,7 @@ export function plannerContext(base: Omit<PlannerContext, 'say' | 'list' | 'undo
         // Something else may be looked at meanwhile, which changing the rack in view puts away.
         const rack = latest.current.rack?.id;
         if (rack !== undefined && !(await changeable(rack))) return false;
-        return latest.current.undoStep(step);
+        return latest.current.undoStep(await step);
       }),
   };
 }

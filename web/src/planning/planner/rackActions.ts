@@ -163,7 +163,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           return false;
         }
         if (spare) await store.change(current => deleteVersions(current, [spare]));
-        const undo = undoing(await latest.current.nextStep());
+        const undo = undoing(latest.current.nextStep());
         say(`${target} is now as in the file`, async () => {
           if ((await undo()) && spare) await list(current => restoreVersions(current, [spare]));
         });
@@ -246,10 +246,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         );
         if (!rebuilt) return false;
         takeOver([before, wanted]);
-        say(
-          `${target} is now like ${source}. How it was is kept as ${kept}.`,
-          undoing(await latest.current.nextStep()),
-        );
+        say(`${target} is now like ${source}. How it was is kept as ${kept}.`, undoing(latest.current.nextStep()));
       }),
     needsRebuilding: async (targetId, sourceId) => {
       if (!isLocked(workspace, targetId)) return false;

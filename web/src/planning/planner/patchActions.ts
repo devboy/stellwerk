@@ -83,7 +83,7 @@ export function patchActions(
           .filter(Boolean)
           .join(', ');
         const changed = !!placed.ops.length || placed.project !== rack.project;
-        say(facts, changed ? undoing(await latest.current.nextStep()) : undefined);
+        say(facts, changed ? undoing(latest.current.nextStep()) : undefined);
         return true;
       }),
     clearCables: () =>
