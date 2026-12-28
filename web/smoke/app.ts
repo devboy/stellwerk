@@ -112,12 +112,13 @@ export function studio(page: Page) {
     }
   }
 
-  /** Clicks a jack by its place: the ring around one that takes the cable in hand never stands still. */
-  async function clickPort(module: string, port: string) {
-    const { x, y } = await restingPlace(flat.getByTestId(`rack-port-${module}-${port}`).first());
+  /** Clicks a thing by its place: a ring that takes the cable never stands still, and a cable may lie over a plug. */
+  async function press(thing: Locator) {
+    const { x, y } = await restingPlace(thing);
     await page.mouse.move(x, y, { steps: 5 });
     await page.mouse.click(x, y);
   }
+  const clickPort = (module: string, port: string) => press(flat.getByTestId(`rack-port-${module}-${port}`).first());
 
   /**
    * Puts the cable in hand into two jacks. The page says what is in the hand, and only then does a click mean the cable.
@@ -196,6 +197,7 @@ export function studio(page: Page) {
     redo,
     addModule,
     restingPlace,
+    press,
     patch,
     plugAt,
     cableMenu,
