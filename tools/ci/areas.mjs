@@ -4,7 +4,7 @@
 //
 // A check is one of: `types`, `format`, `sounds`, `go`; a part of the app as built (`server`, `desk`, `pointer`,
 // `agent`, `page`); or `test:<folder or file>` for the tests found there. `pictures` is no job of ci.yml: it marks what
-// can change how something is drawn, which the Pictures workflow asks drawn.mjs about.
+// can change how something is drawn, which the Pictures workflow asks drawn.mjs about after a merge.
 
 /** What runs the app as built. */
 export const APP = ['server', 'desk', 'pointer', 'agent', 'page'];

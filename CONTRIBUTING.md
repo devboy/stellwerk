@@ -95,7 +95,7 @@ What lands on `main` is chosen the same way, against the commit that was publish
 
 What CI keeps between runs (npm packages, what Go has compiled, drawn faces) is set up by the actions in `.github/actions/`. Only the `warm` job on `main` keeps packages and compiled Go; drawn faces are kept by a hash of everything they are drawn from (`tools/faceplates/inputs.mjs`).
 
-The pictures of a pull request are taken by the same list: only where something that can be drawn has changed. They have four machines at a time, over all pull requests together; the others wait in line.
+Pull requests take no pictures. They are taken after a merge that changed something drawn, by the same list, and report without failing anything. To see them for your branch first, `gh workflow run Pictures --ref <branch>`: the run's summary says what differs from `main`.
 
 The list is `tools/ci/areas.mjs`, and nothing else says which job runs when. To add a part of the repository, add a line there: what it is, its paths, and what a change to them runs. The first line that fits counts, so a narrow one goes before a wide one, and without a line a change runs everything. `node --test tools/ci/*.test.mjs` fails when a suite imports or reads a file whose change would not run it. A new job takes a line in `ci.yml` with the others and a place in the list of `checks`.
 
