@@ -84,8 +84,8 @@ export type SpecialViews = {
   /** Puts a folded rack up again in one step. */
   stand(): void;
 
-  /** The rack is about to change. */
-  remember(): void;
+  /** What stands on the desk is about to be arranged anew, so whatever is elsewhere comes home first. */
+  recall(): void;
   /** A module taken from the search goes into the hand from where it stood there. */
   handOver(): void;
   /** The rack changed. Everything is where it belongs and gets back to where a view had it. */

@@ -57,8 +57,11 @@ export type TakeoverViews = {
   signalOpen(): boolean;
   /** Whether the view that has the rack shows all of the desk. */
   showsDesk(): boolean;
-  /** The rack is about to change. */
-  remember(): void;
+  /**
+   * What stands on the desk is about to be arranged anew. Whatever anybody has elsewhere comes home first, so that where
+   * it belongs can be noted afresh; whoever had it takes it out again.
+   */
+  recall(): void;
   /** The rack changed. Everything has to be where it belongs, and gets back to where it was shown. */
   refresh(home: RackAtHome, animated: boolean): void;
   rehang(): void;
@@ -120,8 +123,7 @@ export function createTakeoverViews({
   const takeOver = (): RackAtHome | null => {
     makeRoom();
     // From focus, modules set off from where they are; the places they belong to are known already.
-    if (director.busy()) rack.follow();
-    else rack.settle();
+    rack.settle();
     if (!unread) return lastRead;
     lastRead = unread;
     unread = null;
@@ -166,7 +168,11 @@ export function createTakeoverViews({
     active: () => !!on() || homecoming.active(),
     travelling: () => on()?.travelling() ?? homecoming.active(),
     folded: flat.active,
-    remember: homecoming.remember,
+    recall() {
+      // Homecoming goes on from where modules are seen now.
+      homecoming.remember();
+      director.recall();
+    },
     enterSignal(open, animated) {
       wished = open;
       if (open) stayUp();
@@ -209,11 +215,13 @@ export function createTakeoverViews({
       // Somebody may have asked before there was anything to show.
       if (view) view.refresh(view === signal ? wired(takeOver())! : flatHome(takeOver())!, animated);
       else if (wished && !signal.aside()) takeovers.enterSignal(true, animated);
-      else if (!director.busy() || homecoming.active()) {
+      else {
         rack.settle();
+        // A module in focus stays with the focus, wherever the rack has it now.
+        if (director.progress('focus') > 0) return;
         homecoming.begin(home.project, animated);
         scene.wake();
-      } else rack.follow();
+      }
     },
     rehang() {
       (on() ?? homecoming).rehang();

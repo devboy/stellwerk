@@ -148,6 +148,14 @@ test('without selected modules the line offers no more than before', () => {
   );
 });
 
+test('on a visited desk without a rack no module is offered', () => {
+  const visiting = (rack: string | null) =>
+    coreActions(selected(NOTHING, { shown: { marks: [], name: 'Theirs', visit: { rack } } as never })).find(
+      ({ id }) => id === 'module.add',
+    )!.when!();
+  assert.deepEqual([visiting('theirs'), visiting(null)], [true, false]);
+});
+
 test('copying takes the selection wherever the pointer is, and without one what is under it', () => {
   const copied: unknown[] = [];
   const overD: Pointed = {

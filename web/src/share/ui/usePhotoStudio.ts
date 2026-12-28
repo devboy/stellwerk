@@ -29,7 +29,10 @@ export function usePhotoStudio(
     if (!now.current.scene3D() && !has3D()) {
       now.current.openSheet(null);
       const of = project ? 'rack' : 'desk';
-      now.current.notify({ text: `Pictures of the ${of} need 3D, which this browser does not offer.`, tone: 'problem' });
+      now.current.notify({
+        text: `Pictures of the ${of} need 3D, which this browser does not offer.`,
+        tone: 'problem',
+      });
       return;
     }
     const leaving = new AbortController(),

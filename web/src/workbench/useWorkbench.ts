@@ -245,7 +245,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     undo: () => fromHand(editing.undo),
     redo: () => fromHand(editing.redo),
     deletedRacks: store.deletedRacks,
-    deleteRacks: store.deleteRacks,
+    broughtBack: store.broughtBack,
+    deletedElsewhere: store.deletedElsewhere,
     deleteDesk: store.deleteDesk,
     renameDesk: (id, name) =>
       // The one in view takes it like any change, also before it is kept.
@@ -255,7 +256,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
     patchName: shown?.name ?? pluggedIn ?? deskName ?? rackName,
-    desk: store.desk?.revision ? store.desk.desk : null,
+    desk: store.desk?.revision ? ownDesk.desk : null,
     putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
     moduleFile,
     openModuleFile(file) {

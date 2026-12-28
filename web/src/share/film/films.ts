@@ -110,9 +110,9 @@ const patching: Film = {
       between = whole.wide ? (scene.table()?.cables.map(({ id }) => id) ?? []) : [];
     const byTag = new Set(project?.patch.paths.flatMap(({ connectionIds }) => connectionIds)),
       puppets = scene.cables();
-    const order = [...new Set([...byTag, ...(project?.patch.connections.map(({ id }) => id) ?? []), ...between])].filter(
-      id => puppets.has(id) && (!among || among.has(id)),
-    );
+    const order = [
+      ...new Set([...byTag, ...(project?.patch.connections.map(({ id }) => id) ?? []), ...between]),
+    ].filter(id => puppets.has(id) && (!among || among.has(id)));
     if (!order.length) return null;
     const time = seconds - PATCHING.before - PATCHING.after,
       each = THREE.MathUtils.clamp((time / order.length) * 2.6, PATCHING.shortest, Math.min(PATCHING.longest, time));

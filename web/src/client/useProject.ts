@@ -62,7 +62,8 @@ export function useProject() {
   const desk = useSyncExternalStore(racks.subscribe, racks.desk),
     otherRacks = useSyncExternalStore(racks.subscribe, racks.others),
     inView = useSyncExternalStore(racks.subscribe, racks.inView),
-    deskSought = useSyncExternalStore(racks.subscribe, racks.deskSought);
+    deskSought = useSyncExternalStore(racks.subscribe, racks.deskSought),
+    deletedElsewhere = useSyncExternalStore(racks.subscribe, racks.deletedElsewhere);
   useEffect(() => void openLastRack(racks.take, racks.takeDesk), [racks]);
   const isThere = !!state.snapshot,
     alone = inView.rack === null ? inView.desk : null;
@@ -107,7 +108,8 @@ export function useProject() {
     deletedRacks: racks.deleted,
     deleteDesk: racks.deleteDesk,
     renameDesk: racks.renameDesk,
-    deleteRacks: racks.deleteRacks,
+    broughtBack: racks.broughtBack,
+    deletedElsewhere,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>

@@ -17,7 +17,7 @@ export type Snapshot = {
   rack: string | null;
   /** It and the other racks of its desk, as far as open. */
   racks: ReadonlyMap<string, Project>;
-  /** As kept, or that of the rack alone while none is kept. */
+  /** As it is seen, or that of the rack alone while none is kept. */
   desk: Desk;
   gear: ReadonlyMap<string, Gear>;
   /** What `needsOf` asked for: full modules by id, and/or the listed library. */

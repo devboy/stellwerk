@@ -57,7 +57,7 @@ func (a App) SaveDeskFile(_ context.Context, q contract.DeskQuery) (contract.Fil
 	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName(cmp.Or(d.Name, "Desk "+strings.Join(names, " "))), time.Now())
 }
 
-// keptDesk is a desk worth handing on, by its id.
+// keptDesk is a desk worth handing on, by its id, as it is seen: a deleted rack keeps its place there and does not go along.
 func (a App) keptDesk(id string) (desk.Desk, error) {
 	if a.ports.Desks == nil {
 		return desk.Desk{}, unsupported(noDesks)
@@ -70,7 +70,18 @@ func (a App) keptDesk(id string) (desk.Desk, error) {
 	if at < 0 {
 		return desk.Desk{}, contract.Refuse(contract.Invalid, "There is no such desk.")
 	}
-	return desks[at], nil
+	if a.ports.Versions == nil {
+		return desks[at], nil
+	}
+	list, _, err := a.ports.Versions.Snapshot()
+	if err != nil {
+		return desk.Desk{}, classifyPlanning(err)
+	}
+	deleted := map[string]bool{}
+	for _, version := range list.Versions {
+		deleted[version.ID] = version.DeletedAt != ""
+	}
+	return desks[at].Without(deleted), nil
 }
 
 // leaving is a rack as it goes into a file, with this state noted on its passport.

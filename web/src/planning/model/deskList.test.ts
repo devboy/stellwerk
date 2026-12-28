@@ -1,13 +1,24 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Desk, RackVersion, Thing } from '../../generated/contracts.ts';
+import type { Desk, PlanningWorkspace, RackVersion, Thing } from '../../generated/contracts.ts';
 import { listDesks } from './deskList.ts';
 
-const version = (id: string): RackVersion => ({ id, name: id, createdAt: '' });
-const families = [
-  { rack: version('a'), variations: [version('a2')] },
-  { rack: version('b'), variations: [] },
-];
+const version = (id: string, more: Partial<RackVersion> = {}): RackVersion => ({
+  id,
+  name: id,
+  createdAt: '',
+  ...more,
+});
+const list = {
+  versions: [
+    version('a'),
+    version('a2', { fromId: 'a' }),
+    version('b'),
+    version('gone', { deletedAt: '2027-01-02T00:00:00.000Z' }),
+    version('long gone', { deletedAt: '2026-01-02T00:00:00.000Z' }),
+  ],
+  patches: [],
+} as unknown as PlanningWorkspace;
 const thing = (of: Pick<Thing, 'rack' | 'gear'>): Thing => ({
   id: of.rack ?? of.gear!,
   ...of,
@@ -21,7 +32,7 @@ const desk = (id: string, things: Pick<Thing, 'rack' | 'gear'>[], name?: string)
   ...(name && { name }),
 });
 const shape = (of: Desk[]) => {
-  const { desks, others } = listDesks(of, families);
+  const { desks, others } = listDesks(of, list);
   return {
     desks: desks.map(({ desk, racks }) => [desk.id, racks.map(({ id }) => id)]),
     others: others.map(({ version, inset }) => (inset ? `>${version.id}` : version.id)),
@@ -51,8 +62,12 @@ test('desks with a name, with more than one thing or only devices stand first wi
   });
 });
 
-test('a deleted rack counts for nothing, so a desk of deleted racks is a desk of its devices', () => {
-  assert.deepEqual(shape([desk('devices', [{ rack: 'gone' }, { gear: 'x/box' }])]).desks, [['devices', []]]);
+test('a deleted rack counts for nothing, and a desk left long ago stays unseen unless it has a name', () => {
+  const left = [{ rack: 'gone' }, { gear: 'x/box' }],
+    longAgo = [{ rack: 'long gone' }, { gear: 'x/box' }];
+  assert.deepEqual(shape([desk('left', left), desk('before', longAgo), desk('named', longAgo, 'Studio')]).desks, [
+    ['left', []],
+    ['named', []],
+  ]);
   assert.deepEqual(shape([desk('one', [{ rack: 'gone' }, { rack: 'a' }])]).desks, []);
-  assert.deepEqual(shape([desk('named', [{ rack: 'gone' }], 'Studio')]).desks, [['named', []]]);
 });
