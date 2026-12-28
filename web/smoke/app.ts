@@ -72,6 +72,12 @@ export function studio(page: Page) {
     return { from, to: await placeOf(id) };
   }
 
+  /**
+   * What was put down has left the hand. The line at the bottom says it is saved a moment earlier, and until then keys
+   * such as A are not taken.
+   */
+  const handEmptied = () => flat.locator('.rack2d-module[data-held]').first().waitFor({ state: 'detached' });
+
   /** The line at the bottom appears once a change is saved, and says what was done. */
   const saved = (text: RegExp) => notice.getByText(text).first().waitFor();
 
@@ -96,7 +102,7 @@ export function studio(page: Page) {
     await page.keyboard.press('Enter');
     await flat.locator('.rack2d-module[data-held]').waitFor();
     await page.keyboard.press('Enter');
-    await saved(/./);
+    await handEmptied();
     await modulesOfModel(model).nth(before).waitFor();
   }
 
