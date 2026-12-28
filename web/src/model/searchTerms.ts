@@ -1,9 +1,10 @@
 import { FIELDS, matchModule } from './moduleMatch.ts';
-import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import type { Definition, Instance } from '../generated/contracts.ts';
 import { MONITOR_MODULE } from './desk/speakers.ts';
 import { jackWords, listedModules } from './listing.ts';
 import { panelChoices, panelOptions, withPanel, type PanelOption } from './moduleLook.ts';
 import { createNames } from './names.ts';
+import type { Placed } from './patched.ts';
 import { formatOf, type RowFormat } from './rowFormat.ts';
 import { isReal } from './placement.ts';
 import { getSceneModules, indexProject } from './projectIndex.ts';
@@ -48,16 +49,15 @@ export function matchRank(words: readonly string[], name: string, maker = ''): n
   return words.every(word => `${own} ${by}`.includes(word)) ? 3 : LOOSE;
 }
 
-/** The free stretches of every row, widest first. */
-export function freeStretches(project: Project): { rowId: string; label: string; hp: number; format?: RowFormat }[] {
-  const { definitionOf } = indexProject(project);
-  return project.case.rows
+/** The free stretches of every row, widest first; none where there is no case. */
+export function freeStretches(project: Placed): { rowId: string; label: string; hp: number; format?: RowFormat }[] {
+  const { definitionOf } = indexProject(project),
+    { rows = [], placements = [] } = project.case ?? {};
+  return rows
     .flatMap(({ id, label, capacityHp, format }) => {
       let end = 0;
       const gaps: number[] = [];
-      for (const { instanceId, xHp } of project.case.placements
-        .filter(({ rowId }) => rowId === id)
-        .sort((a, b) => a.xHp - b.xHp)) {
+      for (const { instanceId, xHp } of placements.filter(({ rowId }) => rowId === id).sort((a, b) => a.xHp - b.xHp)) {
         gaps.push(xHp - end);
         end = Math.max(end, xHp + (definitionOf(instanceId)?.hp ?? 0));
       }
@@ -104,10 +104,10 @@ function panelAsked(words: readonly string[], definition: Definition): string | 
  * Modules that could go into the rack: those on the desk, and every module of the rack and of the library. Those found
  * by their name come first, then by their maker, then by what their
  * description says; within each, those on the desk before the library. Only while nothing is found like that do the
- * labels of jacks count.
+ * labels of jacks count. Without a case nothing is said about what fits.
  */
 export function findModules(
-  project: Project,
+  project: Placed,
   text: string,
   lastTaken: Readonly<Record<string, string>> = {},
   library: readonly Definition[] = [],
@@ -161,7 +161,7 @@ export function findModules(
     });
   const wanted = [...lying, ...others].filter(
     ({ definition, fitsIn }) =>
-      (!hp || (definition.hp >= hp.from && definition.hp <= hp.to)) && (!fits || fitsIn !== null),
+      (!hp || (definition.hp >= hp.from && definition.hp <= hp.to)) && (!fits || !project.case || fitsIn !== null),
   );
   const textOf = ({ definition, names }: Candidate) => ({
     names,

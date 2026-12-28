@@ -3,6 +3,7 @@ import type { Definition, Desk, DeskOp, Gear, Project } from '../../generated/co
 import type { Measured } from '../desk/layout.ts';
 import type { Tag } from '../tags.ts';
 import { colorCables, tagCable, unplugCables, untagCable } from './cableEdits.ts';
+import { rackAtHand } from './desk.ts';
 import { addDevice, removeDevice } from './devices.ts';
 import { forgetKnob, setKnob } from './knobs.ts';
 import type { Edit, EditName, ParamsOf, Refusal } from './list.ts';
@@ -11,8 +12,8 @@ import { plugCable, replugCable } from './patching.ts';
 import { findGear, findModulesFor, readDesk } from './reading.ts';
 
 export type Snapshot = {
-  /** Id of the rack at hand. */
-  rack: string;
+  /** Id of the rack at hand, or null when none is in view. */
+  rack: string | null;
   /** It and the other racks of its desk, as far as open. */
   racks: ReadonlyMap<string, Project>;
   /** As kept, or that of the rack alone while none is kept. */
@@ -77,7 +78,7 @@ export function needsOf(
   { rack, racks, desk }: Pick<Snapshot, 'rack' | 'racks' | 'desk'>,
 ): { modules: readonly string[]; library: boolean; gear: boolean; footprints: boolean; deleted: boolean } {
   const { name, params } = edit,
-    here = racks.get(rack),
+    here = rackAtHand({ rack, racks }),
     placing = name === 'add_device' || name === 'remove_device';
   const onDesk = (cable: string) => desk.cables.find(({ id }) => id === cable);
   /** The things at the ends of a cable that is plugged, and of the desk cable that is moved for it. */
@@ -117,10 +118,14 @@ export function needsOf(
         return true;
     }
   };
-  const target = name === 'add_module' ? racks.get(params.rack ?? rack) : undefined;
+  /** The module that is to be added and that its rack does not hold yet; without a rack none is added. */
+  const unheld = () => {
+    if (name !== 'add_module' || rack === null) return [];
+    const target = racks.get(params.rack ?? rack);
+    return target?.definitions.some(({ id }) => id === params.module) ? [] : [params.module];
+  };
   return {
-    modules:
-      name === 'add_module' && !target?.definitions.some(({ id }) => id === params.module) ? [params.module] : [],
+    modules: unheld(),
     library: name === 'find_modules',
     gear:
       placing ||

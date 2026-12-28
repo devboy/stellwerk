@@ -3,6 +3,7 @@ import { indexProject } from './projectIndex.ts';
 import { isReal } from './placement.ts';
 import { withoutRemark } from './jackName.ts';
 import { perProject } from './perProject.ts';
+import type { Placed } from './patched.ts';
 
 /** What things are called in lists: as short as possible, but never the same for two of them. */
 export interface Names {
@@ -47,9 +48,9 @@ function shortened<Item>(
 }
 
 /** Numbers the modules of the same kind in reading order of the case, with those outside it last. */
-function numberTwins(project: Project, models: ReadonlyMap<string, string>): Map<string, string> {
+function numberTwins(project: Placed, models: ReadonlyMap<string, string>): Map<string, string> {
   const { placements } = indexProject(project),
-    rows = new Map(project.case.rows.map(({ id }, index) => [id, index]));
+    rows = new Map(project.case?.rows.map(({ id }, index) => [id, index]));
   const order = ({ id }: Instance) => {
     const place = placements.get(id);
     return place ? (rows.get(place.rowId) ?? 0) * 10000 + place.xHp : Infinity;
@@ -92,7 +93,7 @@ function spoken(name: string): string {
     .replace(/[\s,/-]+$/, '');
 }
 
-export const createNames = perProject((project: Project): Names => {
+export const createNames = perProject((project: Placed): Names => {
   const { definitionOf } = indexProject(project);
   const bare = shortened(project.definitions, ({ model }) => model, withoutVariant);
   const models = new Map(

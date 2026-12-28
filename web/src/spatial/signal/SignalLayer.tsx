@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HintLine, Keys, ObjectLabel, Swatch } from '../../design';
-import type { Project } from '../../generated/contracts';
+import type { Placed } from '../../model/patched';
 import { cablesWithAll } from '../../model/tags';
 import { createNames } from '../../model/names';
 import type { Narrowing } from '../../workbench/api';
@@ -15,7 +15,7 @@ import type { StreamTag } from './streamTags';
 import './signal.css';
 
 export type SignalLayerProps = {
-  project: Project;
+  project: Placed;
   graph: SignalGraph;
   /** The rack a module stands in, where that isn't the rack at hand. */
   rackOf(instanceId: string): string | undefined;
