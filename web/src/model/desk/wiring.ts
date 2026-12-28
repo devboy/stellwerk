@@ -15,6 +15,7 @@ import {
   type Instance,
   type Project,
 } from '../../generated/contracts.ts';
+import type { Patched } from '../patched.ts';
 import { gearPorts } from '../../hardware/gearFace.ts';
 import { amongTags } from '../tags.ts';
 import { SPEAKER_JACKS } from './cables.ts';
@@ -23,8 +24,8 @@ import { scoped, unscoped } from './ends.ts';
 
 /** What of a desk the wiring is read from. */
 export type WiredDesk = {
-  /** The thing that is the rack at hand. */
-  atHand: string;
+  /** The thing that is the rack at hand, or null on a desk without one, whose hand then has nothing patched. */
+  atHand: string | null;
   things: readonly ({ id: string; name: string } & (
     { kind: 'rack'; project: Project } | { kind: 'gear'; gear: Gear }
   ))[];
@@ -40,7 +41,7 @@ export type WiredDesk = {
 export const LOOSE = 'loose';
 
 /** A jack of the desk as the cables of the scene know it. */
-export function endpointOf({ thing, instance, port }: DeskEnd, atHand: string): Endpoint {
+export function endpointOf({ thing, instance, port }: DeskEnd, atHand: string | null): Endpoint {
   if (instance === undefined) return { instanceId: thing, portId: port };
   return { instanceId: thing === atHand ? instance : scoped(thing, instance), portId: port };
 }
@@ -56,13 +57,13 @@ const within = (thing: string, { id, from, to, color }: Connection): Connection 
  * Which cable this id of the scene means, whatever rack is at hand. Those of the rack at hand go by their own ids and
  * those of the others carry their rack's, so an id alone changes with the rack at hand; this does not.
  */
-export function cableIdentity(hand: Project, desk: WiredDesk) {
+export function cableIdentity(hand: Patched, { atHand }: WiredDesk) {
   const own = new Set(hand.patch.connections.map(({ id }) => id));
-  return (id: string) => (own.has(id) ? scoped(desk.atHand, id) : id);
+  return (id: string) => (atHand !== null && own.has(id) ? scoped(atHand, id) : id);
 }
 
 /** All cables of the desk: those of the rack at hand, of the other racks, and between things. */
-export function deskConnections(hand: Project, desk: WiredDesk): Connection[] {
+export function deskConnections(hand: Patched, desk: WiredDesk): Connection[] {
   const racks = desk.things.flatMap(thing =>
     thing.kind === 'rack' && thing.id !== desk.atHand
       ? thing.project.patch.connections.map(cable => within(thing.id, cable))
@@ -99,7 +100,7 @@ const whole = (id: string, manufacturer: string, model: string, ports: Definitio
 });
 
 /** The desk as one patch. The rack at hand keeps its ids; what belongs to another rack carries that rack's id. */
-export function deskPatch(hand: Project, desk: WiredDesk): Project {
+export function deskPatch<H extends Patched>(hand: H, desk: WiredDesk): H {
   const definitions = [...hand.definitions],
     instances = [...hand.instances];
   // A tag of the same name is the same tag on a desk.

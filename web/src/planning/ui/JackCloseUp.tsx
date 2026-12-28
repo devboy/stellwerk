@@ -1,4 +1,5 @@
-import type { Endpoint, Project } from '../../generated/contracts';
+import type { Endpoint } from '../../generated/contracts';
+import type { Patched, Placed } from '../../model/patched';
 import { scaled } from '../../design';
 import { panelImageURL } from '../../client/assetURL';
 import { useAskingAgain } from '../../views/useAskingAgain';
@@ -15,7 +16,7 @@ const TINY = 0.11;
 /** From the rack to the desk is about this far. */
 const TO_THE_DESK_HP = 150;
 
-export function isTiny(project: Project, instanceIds: readonly string[], id: string): boolean {
+export function isTiny(project: Placed, instanceIds: readonly string[], id: string): boolean {
   const { definitionOf, placements } = indexProject(project),
     hpOf = (item: string) => definitionOf(item)?.hp ?? 0;
   const placed = instanceIds.flatMap(item => placements.get(item) ?? []);
@@ -30,7 +31,7 @@ export function JackCloseUp({
   jack: { instanceId, portId },
   color,
 }: {
-  project: Project;
+  project: Patched;
   jack: Endpoint;
   color?: string;
 }) {

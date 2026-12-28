@@ -1,5 +1,6 @@
 import type { Connection, Endpoint, Project } from '../../generated/contracts.ts';
 import { indexProject } from '../../model/projectIndex.ts';
+import type { Patched, Placed } from '../../model/patched.ts';
 import { namesOnCable } from '../../model/tags.ts';
 import { cableKey, compareRacks, type ModuleChange } from './compareRacks.ts';
 import { createPlaces, inReadingOrder, type Places } from './places.ts';
@@ -39,7 +40,7 @@ function cableStep(
   kind: keyof typeof VERBS,
   cable: Connection,
   places: Places,
-  project: Project,
+  project: Patched,
   rackOf: (instanceId: string) => string | undefined = () => undefined,
 ): Step {
   const end = (jack: Endpoint): StepEnd => ({
@@ -67,7 +68,7 @@ function cableStep(
 }
 
 /** The cables of one tag follow each other, in the order of the tags. Cables without one come last. */
-function byTag({ patch: { connections, paths } }: Project): Connection[] {
+function byTag({ patch: { connections, paths } }: Patched): Connection[] {
   const cables = new Map(connections.map(cable => [cable.id, cable])),
     order = new Set([...paths.flatMap(({ connectionIds }) => connectionIds), ...cables.keys()]);
   return [...order].flatMap(id => cables.get(id) ?? []);
@@ -77,7 +78,7 @@ function byTag({ patch: { connections, paths } }: Project): Connection[] {
  * Every cable of the patch, which on a desk is every cable on it; `rackOf` names the rack of a module that stands in
  * another one. How knobs stand is noted on the modules and is no step of its own.
  */
-export function patchSteps(project: Project, rackOf?: (instanceId: string) => string | undefined): Step[] {
+export function patchSteps(project: Placed, rackOf?: (instanceId: string) => string | undefined): Step[] {
   const places = createPlaces(project);
   return byTag(project).map(cable => cableStep('plug', cable, places, project, rackOf));
 }

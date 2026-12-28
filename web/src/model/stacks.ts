@@ -3,11 +3,12 @@ import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { endpointInfo } from './commands.ts';
 import { equalEndpoints } from './projectIndex.ts';
 import { perProject } from './perProject.ts';
+import type { Patched, Placed } from './patched.ts';
 
 const jackKey = ({ instanceId, portId }: Endpoint) => `${instanceId}\u0000${portId}`;
 
 /** The cables plugged into a jack, bottom plug first. Their order in the project is the stack order. */
-export function jackStack(project: Project, endpoint: Endpoint): readonly Connection[] {
+export function jackStack(project: Patched, endpoint: Endpoint): readonly Connection[] {
   return project.patch.connections.filter(
     ({ from, to }) => equalEndpoints(from, endpoint) || equalEndpoints(to, endpoint),
   );
@@ -35,7 +36,7 @@ export function restack(project: Project, endpoint: Endpoint, connectionIds: rea
 }
 
 /** Finds the jacks where two or more outputs meet, directly or through other cables and stacks. */
-export const joinedOutputs = perProject((project: Project): ((endpoint: Endpoint) => boolean) => {
+export const joinedOutputs = perProject((project: Patched): ((endpoint: Endpoint) => boolean) => {
   const parents = new Map<string, string>(),
     jacks = new Map<string, Endpoint>();
   const root = (key: string): string => {
@@ -58,7 +59,7 @@ export const joinedOutputs = perProject((project: Project): ((endpoint: Endpoint
 });
 
 /** Names a jack together with what is plugged into it, for example "Metropolix X - 2 cables". */
-export function stackName(project: Project, endpoint: Endpoint): string {
+export function stackName(project: Placed, endpoint: Endpoint): string {
   return withCables(createNames(project).place(endpoint), jackStack(project, endpoint).length);
 }
 

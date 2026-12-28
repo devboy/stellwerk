@@ -1,4 +1,5 @@
-import type { Connection, Endpoint, Placement, Project } from '../../generated/contracts.ts';
+import type { Connection, Endpoint, Placement } from '../../generated/contracts.ts';
+import type { Placed } from '../../model/patched.ts';
 import { createNames, type Names } from '../../model/names.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isReal } from '../../model/placement.ts';
@@ -31,7 +32,7 @@ const ELSEWHERE = {
   'source-only': 'not a real module',
 } as const;
 
-export function createPlaces(project: Project): Places {
+export function createPlaces(project: Placed): Places {
   const { instances, definitionOf, placements, rows } = indexProject(project),
     names = createNames(project);
   const at = (placement: Placement) => spotName(rows.get(placement.rowId), placement);
