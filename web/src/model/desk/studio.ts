@@ -194,9 +194,11 @@ function nearestFree(kind: StudioKind, wanted: Place, surface: Rect, taken: read
 
 /**
  * What a change of the desk does to the studio, as part of the same step; `after` is the racks and gear as they will
- * stand. Every one gets its place written down, and one that something is put on steps aside.
+ * stand. Every one gets its place written down, and one that something is put on steps aside. A desk left with nothing
+ * on it has nothing written down, so that it is not kept for these.
  */
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[], holder?: Holder): DeskOp[] {
+  if (!after.length) return [];
   const own = after.flatMap(outlinesOf),
     desk = deskUnder(own),
     things = [...own, ...byItsRack(after, holder).flatMap(outlinesOf)],

@@ -7,6 +7,7 @@ import { fits } from './fit.ts';
 import { outlineAt } from './outline.ts';
 import { sightOf } from './sight.ts';
 import { freePlace } from './freePlace.ts';
+import { nextPlace } from './nextPlace.ts';
 import { inMillimetres, inSteps, obstaclesOf, outlinesOf, type Standing } from './layout.ts';
 import { arrangement, givingWay, studioStanding } from './studio.ts';
 
@@ -211,4 +212,17 @@ test('the leaves of the plant, not its pot, keep off the racks and out of their 
   const { crown } = STUDIO_SIZE.plant,
     leaves = outlineAt({ width: 2 * crown, depth: 2 * crown }, plant.place);
   for (const thing of standing) assert.ok(fits(leaves, sightOf(outlinesOf(thing)[0]!), 0), thing.thing.id);
+});
+
+test('taking the last thing off writes nothing down, also with a place the user has chosen', () => {
+  const rack = rackAt(0, 0);
+  for (const kept of [[], [{ kind: 'cactus', place: { x: 30, z: 4 } }]] satisfies StudioThing[][])
+    assert.deepEqual(givingWay(studioStanding([rack], kept), []), []);
+});
+
+test('the first device put on an emptied desk stands where it would on a new one', () => {
+  const device = { ...rackAt(0, 0, 'gear'), size: { width: 300, depth: 200 } },
+    kept = placesOf(givingWay(studioStanding([rackAt(2, 1)], []), []));
+  assert.deepEqual(nextPlace(device.size, false, obstaclesOf([])), { x: 0, z: 0 });
+  assert.deepEqual(studioStanding([device], kept), studioStanding([device], []));
 });
