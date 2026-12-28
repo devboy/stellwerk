@@ -1,0 +1,216 @@
+{
+  "id": "1010music/nanobox-lemondrop",
+  "manufacturer": "1010music",
+  "model": "Nanobox Lemondrop",
+  "description": "Pocket granular synthesizer with a touchscreen",
+  "kind": [
+    "synth"
+  ],
+  "size": {
+    "widthMm": 95,
+    "heightMm": 38,
+    "depthMm": 76
+  },
+  "body": {
+    "widthMm": 95,
+    "depthMm": 76,
+    "heightMm": 18,
+    "edgeMm": 2,
+    "feetMm": 1,
+    "color": "#efd400"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "knob1",
+        "label": "Upper knob",
+        "xMm": 81.22,
+        "yMm": 20.94,
+        "kind": "encoder",
+        "diameterMm": 16.5,
+        "color": "#efd400",
+        "bodyColor": "#efd400",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 19
+      },
+      {
+        "id": "knob2",
+        "label": "Lower knob",
+        "xMm": 81.48,
+        "yMm": 46.67,
+        "kind": "encoder",
+        "diameterMm": 16.5,
+        "color": "#efd400",
+        "bodyColor": "#efd400",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 19
+      },
+      {
+        "id": "home",
+        "label": "Home button",
+        "xMm": 15.88,
+        "yMm": 68.04,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 19.889807162534435,
+        "color": "#efd400",
+        "bezel": "#b9a400",
+        "keycap": {
+          "widthMm": 19.89,
+          "heightMm": 7.33
+        },
+        "riseMm": 1.5
+      },
+      {
+        "id": "layer",
+        "label": "Layer button",
+        "xMm": 37.08,
+        "yMm": 68.04,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 19.889807162534435,
+        "color": "#efd400",
+        "bezel": "#b9a400",
+        "keycap": {
+          "widthMm": 19.89,
+          "heightMm": 7.33
+        },
+        "riseMm": 1.5
+      },
+      {
+        "id": "left",
+        "label": "Left arrow button",
+        "xMm": 58.27,
+        "yMm": 68.04,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 19.889807162534435,
+        "color": "#efd400",
+        "bezel": "#b9a400",
+        "keycap": {
+          "widthMm": 19.89,
+          "heightMm": 7.33
+        },
+        "riseMm": 1.5
+      },
+      {
+        "id": "right",
+        "label": "Right arrow button",
+        "xMm": 79.56,
+        "yMm": 68.04,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 19.889807162534435,
+        "color": "#efd400",
+        "bezel": "#b9a400",
+        "keycap": {
+          "widthMm": 19.89,
+          "heightMm": 7.33
+        },
+        "riseMm": 1.5
+      }
+    ],
+    "screens": [
+      {
+        "x": 5.15,
+        "y": 12.39,
+        "width": 65.17,
+        "height": 43.62,
+        "color": "#08080c"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 10.96,
+        "yMm": 9.95,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 8.8,
+        "socket": "usb-c"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI IN",
+        "xMm": 23.86,
+        "yMm": 9.36,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 6,
+        "nut": "round",
+        "nutColor": "#101012",
+        "midiType": "both"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI OUT",
+        "xMm": 34.14,
+        "yMm": 9.36,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 6,
+        "nut": "round",
+        "nutColor": "#101012",
+        "midiType": "both"
+      },
+      {
+        "id": "clockIn",
+        "label": "CLOCK IN",
+        "xMm": 44.34,
+        "yMm": 9.36,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 6,
+        "nut": "round",
+        "nutColor": "#101012"
+      },
+      {
+        "id": "lineIn",
+        "label": "LINE IN",
+        "xMm": 54.62,
+        "yMm": 9.36,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6,
+        "nut": "round",
+        "nutColor": "#101012"
+      },
+      {
+        "id": "lineOut",
+        "label": "LINE OUT",
+        "xMm": 66.09,
+        "yMm": 9.36,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6,
+        "nut": "round",
+        "nutColor": "#101012"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://1010music.com/product/lemondrop",
+      "label": "Maker's product page and photographs: size 38 x 95 x 76 mm, top and connectors"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2022/02/nanobox-lemondrop-User-Guide.pdf",
+      "label": "User guide: knobs, buttons, jacks, TRS MIDI type A and B"
+    }
+  ]
+}

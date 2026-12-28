@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "faderfox/fx3.back": {
+   "panel": "#17181a",
+   "ink": "#141416",
+   "plate": "#d3d4d1",
+   "white": "#e8e8e6",
+   "finish": "satin"
+  }
+ },
+ "maker": "faderfox",
+ "name": "FX3",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "print": [],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "variants": {
+  "moukey/mamx1.back": {
+   "panel": "#35363a",
+   "ink": "#e9e9e6",
+   "black": "#08080a",
+   "finish": "powder"
+  }
+ },
+ "maker": "Moukey",
+ "name": "MAMX1",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "OUTPUT",
+   "at": [
+    40.83,
+    28
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 4",
+   "at": [
+    64.42,
+    28
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 3",
+   "at": [
+    89.06,
+    28
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 2",
+   "at": [
+    113.35,
+    28
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "INPUT 1",
+   "at": [
+    137.29,
+    28
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "text": "DC 5V",
+   "at": [
+    19.71,
+    14
+   ],
+   "cap": 2.4,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     27.71,
+     13.2
+    ],
+    [
+     31.71,
+     13.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     27.71,
+     14.8
+    ],
+    [
+     31.71,
+     14.8
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
