@@ -2,31 +2,47 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Item } from '../../generated/contracts';
 import { CASES, DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from '../../model/libraryCases.ts';
-import { caseFor, onDesk, otherLook, proposedSize } from './rackSheet.ts';
+import { lieOnDesk, otherLook, caseFor, proposedSize, unplaced, willLieOnDesk } from './rackSheet.ts';
+import { patched } from '../../model/testProject.ts';
 
-test('the case offered holds the widest row and every row, and what it cannot hold is counted', () => {
-  const at = (row: number, xHp: number, hp: number): Item => ({
+test('the case offered holds the widest row and every row of the file', () => {
+  const formats = Array.from({ length: 9 }, () => ({}));
+  for (const [entry, rows] of [
+    [DOEPFER_CASE, 8],
+    [LAKE_CASE, 6],
+  ] as const) {
+    const size = proposedSize(entry, { formats, widestHp: 90 }),
+      into = caseFor(entry, size, formats);
+    assert.equal(size.hp, 104);
+    assert.equal(into.rows.length, rows);
+  }
+});
+
+test('a picked module that is wider than in the file, and so has no place, is named before and after', () => {
+  const item = (status: Item['status'], xHp: number, hp: number): Item => ({
     kind: '',
-    row,
+    row: status === 'left-out' ? 0 : 1,
     xHp,
     hp,
     name: '',
     maker: '',
-    status: 'missing',
+    status,
     suggestions: [],
   });
-  const formats = Array.from({ length: 9 }, () => ({}));
-  const sheet = { rows: 9, formats, widestHp: 90, items: [at(1, 0, 90), at(9, 0, 4), at(8, 0, 4), at(2, 100, 8)] };
-  for (const [entry, rows, desk] of [
-    [DOEPFER_CASE, 8, 2],
-    [LAKE_CASE, 6, 3],
-  ] as const) {
-    const size = proposedSize(entry, sheet),
-      into = caseFor(entry, size, formats);
-    assert.equal(size.hp, 104);
-    assert.equal(into.rows.length, rows);
-    assert.equal(onDesk(sheet, into), desk);
-  }
+  // The rack as it is built once Erbe-Verb, 18 HP in the file and 20 HP in the library, is picked at the end of a row.
+  const project = patched(),
+    definition = (id: string, model: string, hp: number) => ({ ...project.definitions[0]!, id, model, hp });
+  project.definitions = [definition('erbe', 'Erbe-Verb', 20), definition('maths', 'Maths', 20)];
+  project.instances = [
+    { id: 'module-1', definitionId: 'maths', status: 'owned', values: {} },
+    { id: 'module-2', definitionId: 'erbe', status: 'off-rack', values: {} },
+  ];
+  project.case = { ...project.case, rows: [{ ...project.case.rows[0]!, capacityHp: 84 }] };
+  const list = unplaced([item('found', 0, 20), item('left-out', 0, 4), item('unsure', 66, 18)], project);
+  assert.deepEqual(list, [{ name: 'Erbe-Verb', pastEnd: true }]);
+  assert.equal(willLieOnDesk(list), 'Erbe-Verb does not fit this case and will lie on the desk.');
+  assert.equal(lieOnDesk(list), 'Erbe-Verb did not fit the case and lies on the desk.');
+  assert.equal(willLieOnDesk([]), null);
 });
 
 test('an odd number of rows leaves the last row of a folding case empty, as both halves are alike', () => {

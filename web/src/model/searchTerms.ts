@@ -103,7 +103,8 @@ function panelAsked(words: readonly string[], definition: Definition): string | 
 /**
  * Modules that could go into the rack: those on the desk, and every module of the rack and of the library. Those found
  * by their name come first, then by their maker, then by what their
- * description says; within each, those on the desk before the library. Only while nothing is found like that do the
+ * description says; within each, those on the desk before the library, and of two that match as well an accessory, such as
+ * an expander, after the module that is not one. Only while nothing is found like that do the
  * labels of jacks count. Without a case nothing is said about what fits.
  */
 export function findModules(
@@ -181,6 +182,8 @@ export function findModules(
           FIELDS.indexOf(a.match.field) - FIELDS.indexOf(b.match.field) ||
           Number(!a.item.instance) - Number(!b.item.instance) ||
           a.match.rank - b.match.rank ||
+          // Of two that match as well, the instrument comes before what is made to go with one.
+          Number(!!a.item.definition.accessory) - Number(!!b.item.definition.accessory) ||
           byName(a.item.name, b.item.name),
       )
       .map(({ item, match }) => ({ ...item, excerpt: match.excerpt }));

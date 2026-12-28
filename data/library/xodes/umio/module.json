@@ -13,6 +13,7 @@
   "does": [
     "connection"
   ],
+  "accessory": true,
   "passive": true,
   "powerSource": {
     "url": "https://www.xodes.net/product/umio-eurorack-1u-usb-midi-input-output-thru-intellijel-midi1u",

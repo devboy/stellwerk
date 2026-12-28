@@ -1,7 +1,6 @@
-import { Button, Sheet } from '../design';
+import { Button, Outside, Sheet } from '../design';
 import { showWelcomeAgain } from '../welcome/useWelcome';
-import { FEEDBACK, FOR_MAKERS, REPOSITORY } from './addresses';
-import { Outside } from './Outside';
+import { FEEDBACK, FOR_MAKERS, REPOSITORY } from '../addresses';
 
 declare const __APP_DESCRIPTION__: string, __APP_VERSION__: string, __APP_COMMIT__: string;
 

@@ -10,6 +10,7 @@
   "does": [
     "connection"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 55,
     "minus12Ma": 6,

@@ -9,6 +9,7 @@
   "does": [
     "modulation"
   ],
+  "accessory": true,
   "passive": true,
   "ports": [
     {

@@ -4,7 +4,7 @@ import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
 import { freeAmong, libraryRack, versions } from '../model/workspace';
 import { rackOfVersion } from '../store/planningClient';
-import { IMPORTED_RACK } from '../model/rackSheet';
+import { IMPORTED_RACK, lieOnDesk, unplaced } from '../model/rackSheet';
 import { asUtf8Sheet } from '../../files/sheetText';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
@@ -107,6 +107,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
         sheet={chosen?.sheet ?? null}
         problem={chosen?.problem ?? ''}
         proposal={freeAmong(IMPORTED_RACK, versions(planner.workspace))}
+        preview={preview}
         onFile={file => void choose(file)}
         onLook={(inCase, choices) => setWanted({ inCase, choices })}
         onName={setTyped}
@@ -115,6 +116,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
             workbench,
             () => latest.current!,
             () => planner.importRack(name, inCase, chosen!.text, choices),
+            preview && lieOnDesk(unplaced(chosen!.sheet!.items, preview)),
           );
           if (done) openSheet(null);
         }}

@@ -11,6 +11,7 @@
     "connection",
     "utility"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 220,
     "minus12Ma": 0,

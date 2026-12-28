@@ -15,6 +15,7 @@
     "sequencer",
     "connection"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 20,

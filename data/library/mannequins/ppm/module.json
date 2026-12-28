@@ -10,6 +10,7 @@
   "does": [
     "source"
   ],
+  "accessory": true,
   "ports": [
     {
       "id": "pwm",

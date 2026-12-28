@@ -11,6 +11,7 @@
   "does": [
     "sequencer"
   ],
+  "accessory": true,
   "ports": [
     {
       "id": "p1",

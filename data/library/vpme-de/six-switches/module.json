@@ -10,6 +10,7 @@
   "does": [
     "utility"
   ],
+  "accessory": true,
   "passive": true,
   "ports": [],
   "controls": [

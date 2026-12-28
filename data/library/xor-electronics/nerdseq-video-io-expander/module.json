@@ -8,6 +8,7 @@
   "depthMm": 42,
   "description": "NerdSEQ expander with HDMI and composite video outputs for a large copy of the screen and a video synthesiser. Its USB socket takes a computer keyboard for entering patterns.",
   "does": ["connection"],
+  "accessory": true,
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 0,

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../design';
-import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
+import type { Case, Choice, Item, Project, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
-import { caseFor, kinds, onDesk, otherLook, proposedSize, type Kind } from '../model/rackSheet';
+import { caseFor, kinds, otherLook, proposedSize, unplaced, willLieOnDesk, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
 import { CopyMissing } from '../../missing/CopyMissing';
 
@@ -16,6 +16,7 @@ type Props = {
   /** Null until a file is chosen. */ sheet: Sheet | null;
   fileName: string | null;
   proposal: string;
+  /** The rack as it would be started now; null until it is built. */ preview: Project | null;
   /** Why the file cannot be read. */ problem: string;
   onFile(file: File): void;
   /** The case or a choice changed: the rack to come looks different. */ onLook(inCase: Case, choices: Choices): void;
@@ -86,6 +87,7 @@ const UNFOLDED = 8;
 function Review({
   sheet,
   proposal,
+  preview,
   onLook,
   onName,
   onStart,
@@ -123,7 +125,8 @@ function Review({
     };
   }, [sheet]);
   const total = (list: readonly Kind[]) => list.reduce((sum, { count }) => sum + count, 0);
-  const desk = onDesk(sheet, inCase),
+  const desk = useMemo(() => (preview ? unplaced(sheet.items, preview) : []), [sheet, preview]),
+    wider = size.hp < entry.sizing.range.hp.max && desk.some(({ pastEnd }) => pastEnd),
     brought = sheet.items.filter(({ status }) => status !== 'left-out').length;
   const start = () => {
     if (busy || !name.trim()) return;
@@ -142,11 +145,14 @@ function Review({
         <Button look="main" disabled={busy || !name.trim()} onClick={() => latest.current()}>
           Start
         </Button>
-        <span className="k-small">{counted(brought, 'module')}</span>
+        <span className="k-small">
+          {counted(brought, 'module')}
+          {desk.length > 0 && `, ${desk.length} on the desk`}
+        </span>
       </>,
     );
     return () => onFoot(null);
-  }, [busy, !name.trim(), brought]);
+  }, [busy, !name.trim(), brought, desk.length]);
   const { hp } = entry.sizing.range;
   return (
     <form ref={form} className="planning-new" onSubmit={submit}>
@@ -179,10 +185,10 @@ function Review({
           ))}
         </SelectField>
       </div>
-      {desk > 0 && (
+      {desk.length > 0 && (
         <p className="planning-warning" role="status">
-          {counted(desk, 'module')} {desk === 1 ? 'does' : 'do'} not fit this case as in the file and will lie on the
-          desk.
+          {willLieOnDesk(desk)}
+          {wider && ' A wider case has more room.'}
         </p>
       )}
       {!sheet.items.length && <p>The rack in this file is empty.</p>}

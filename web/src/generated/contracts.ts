@@ -221,6 +221,7 @@ export type Definition = {
   depthMm?: number;
   description?: string;
   does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
+  accessory?: boolean;
   passive?: boolean;
   power?: Rails;
   powerSource?: Source;
@@ -377,6 +378,7 @@ export type Entry = {
   jacks?: string;
   does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
   aliases?: string[];
+  accessory?: boolean;
   coMakers?: string[];
   faces?: Face[];
   defaultVariant?: string;

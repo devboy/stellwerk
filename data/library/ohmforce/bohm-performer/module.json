@@ -11,6 +11,7 @@
     "effect",
     "mixer"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 10,
     "minus12Ma": 5,

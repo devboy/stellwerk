@@ -10,6 +10,7 @@
   "does": [
     "mixer"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 137,
     "minus12Ma": 85,

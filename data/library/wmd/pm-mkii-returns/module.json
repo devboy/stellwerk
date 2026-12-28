@@ -19,6 +19,7 @@
   "does": [
     "mixer"
   ],
+  "accessory": true,
   "ports": [
     {
       "id": "ret1L",

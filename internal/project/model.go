@@ -236,17 +236,20 @@ type Definition struct {
 	DepthMM       float64 `json:"depthMm,omitempty" yaml:"depthMm,omitempty"`
 	Description   string  `json:"description,omitempty" yaml:"description,omitempty"`
 	// Does is what the module does, the main kind first. A user's own module may leave it out.
-	Does             []ModuleKind `json:"does,omitempty" yaml:"does,omitempty"`
-	Passive          bool         `json:"passive,omitempty" yaml:"passive,omitempty"`
-	Power            *Rails       `json:"power,omitempty" yaml:"power,omitempty"`
-	PowerSource      *Source      `json:"powerSource,omitempty" yaml:"powerSource,omitempty"`
-	Finish           string       `json:"finish,omitempty" yaml:"finish,omitempty"`
-	Ports            []Port       `json:"ports" yaml:"ports"`
-	Controls         []Control    `json:"controls" yaml:"controls"`
-	Sources          []Source     `json:"sources" yaml:"sources"`
-	PanelAsset       *Asset       `json:"panelAsset,omitempty" yaml:"panelAsset,omitempty"`
-	ModelAsset       *Asset       `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
-	AnnotationStatus string       `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
+	Does []ModuleKind `json:"does,omitempty" yaml:"does,omitempty"`
+	// Accessory marks a module made to go with another one: an expander, a panel for its back-side connections or an
+	// add-on to it. A search lists it after a module that matches the words as well.
+	Accessory        bool      `json:"accessory,omitempty" yaml:"accessory,omitempty"`
+	Passive          bool      `json:"passive,omitempty" yaml:"passive,omitempty"`
+	Power            *Rails    `json:"power,omitempty" yaml:"power,omitempty"`
+	PowerSource      *Source   `json:"powerSource,omitempty" yaml:"powerSource,omitempty"`
+	Finish           string    `json:"finish,omitempty" yaml:"finish,omitempty"`
+	Ports            []Port    `json:"ports" yaml:"ports"`
+	Controls         []Control `json:"controls" yaml:"controls"`
+	Sources          []Source  `json:"sources" yaml:"sources"`
+	PanelAsset       *Asset    `json:"panelAsset,omitempty" yaml:"panelAsset,omitempty"`
+	ModelAsset       *Asset    `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
+	AnnotationStatus string    `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
 	// Screens are the glass areas in panel millimetres.
 	Screens    *[]Display    `json:"screens,omitempty" yaml:"screens,omitempty"`
 	ScrewHeads []ScrewHead   `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`

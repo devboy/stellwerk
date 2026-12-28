@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import type { Definition } from '../generated/contracts.ts';
 import { patched } from './testProject.ts';
@@ -162,4 +163,18 @@ test('“1u” finds modules of 1U, and “fits” counts only rows of their for
   assert.deepEqual(names('1u fits', { ...project, case: { ...project.case, rows: [...project.case.rows, row] } }), [
     'Tile',
   ]);
+});
+
+test('an instrument comes before what is made to go with it, where the words match both as well', () => {
+  const family = ['pamelas-disco', 'pamelas-new-workout', 'pamelas-pro-workout', 'pamelas-workout'].map(
+    name =>
+      JSON.parse(
+        readFileSync(new URL(`../../../data/library/alm-busy-circuits/${name}/module.json`, import.meta.url), 'utf8'),
+      ) as Definition,
+  );
+  assert.deepEqual(
+    findModules(library, 'pamela', {}, family).map(({ name }) => name),
+    ["Pamela's NEW Workout", "Pamela's PRO Workout", "Pamela's Workout", "Pamela's Disco"],
+  );
+  assert.equal(findModules(library, 'disco', {}, family)[0]!.name, "Pamela's Disco");
 });

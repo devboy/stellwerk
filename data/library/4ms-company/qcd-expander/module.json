@@ -11,6 +11,7 @@
   "does": [
     "sequencer"
   ],
+  "accessory": true,
   "power": {
     "plus12Ma": 44,
     "minus12Ma": 30,
