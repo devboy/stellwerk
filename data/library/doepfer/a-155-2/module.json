@@ -5,7 +5,7 @@
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,
-  "description": "Small eight-step analog sequencer for an outside clock, with a voltage knob and gate button per step, ratcheting, eight running directions and eight presets. It puts out unquantized CV and a gate.",
+  "description": "Trial. Small eight-step analog sequencer for an outside clock, with a voltage knob and gate button per step, ratcheting, eight running directions and eight presets. It puts out unquantized CV and a gate.",
   "does": [
     "sequencer"
   ],
