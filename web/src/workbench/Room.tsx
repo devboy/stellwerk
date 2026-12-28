@@ -28,7 +28,7 @@ import { useWorkbench } from './useWorkbench';
 import { visitActions, whileVisiting } from './visiting';
 import { ViewBar } from './ViewBar';
 import './workbench.css';
-import { LookCard } from './LookCard';
+import { PhoneBar } from './PhoneBar';
 import { Welcome } from '../welcome/Welcome';
 import { useWelcomePending } from '../welcome/useWelcome';
 import { rackSummary, spokenState } from './spoken';
@@ -176,7 +176,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         </p>
       </main>
       {lookOnly ? (
-        <LookCard rack={features.find(({ title }) => title)?.title} onRead={() => workbench.camera({ to: 'rack' })} />
+        <PhoneBar workbench={workbench} desk={view.desk.bar} features={features} />
       ) : (
         !alone && (
           <>
@@ -224,7 +224,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         run={run}
         openSheet={openSheet}
       />
-      {/* A phone has the one card and nothing else over the picture. */}
+      {/* A phone has its bar and nothing else over the picture. */}
       {!lookOnly && (
         <div style={waiting}>
           {features.map(

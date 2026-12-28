@@ -73,11 +73,12 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
     if (page === OPEN_PAGE) setWhere(chosen === 'beside' ? 'beside' : 'alone');
   }, [sheet]);
   const problem = (cause: unknown) => latest.current.workbench.notify({ text: messageOf(cause), tone: 'problem' });
+  const listExamples = () =>
+    void backend()
+      .loadExamples()
+      .then(found => setExamples(exampleItems(found.examples)), problem);
   useEffect(() => {
-    if (page === OPEN_PAGE)
-      void backend()
-        .loadExamples()
-        .then(found => setExamples(exampleItems(found.examples)), problem);
+    if (page === OPEN_PAGE) listExamples();
   }, [page]);
   // Of several files the others wait until the questions about one are answered.
   const waiting = useRef(false);
@@ -154,6 +155,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
         run: () => openSheet(`${SAVE_PAGE}:rack`),
       },
     ],
+    examples: { items: examples, load: listExamples, open: choose },
     layer:
       page === OPEN_PAGE ? (
         <OpenPage

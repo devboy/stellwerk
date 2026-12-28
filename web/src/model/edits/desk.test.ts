@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SPEAKERS } from '../../generated/contracts.ts';
+import { HOLDER } from '../desk/studio.ts';
 import { cable, patched } from '../testProject.ts';
 import { whyNotNow } from './allowed.ts';
 import { readDesk } from './reading.ts';
@@ -149,6 +151,19 @@ test('tags of one name are read as one, whichever rack or desk keeps them, and c
   });
   const { tags } = readDesk({}, on).value as { tags: unknown[] };
   assert.deepEqual(tags, [{ id: 'p1', name: 'Audio', color: '#333333', cables: ['c1', 'd1', 'c2'] }]);
+});
+
+test('the cable holder is no device: it is not read as one and cannot be taken off', () => {
+  const on = snapshot({ desk: { holder: { stand: { x: -40, z: 0 } } } });
+  const { devices } = readDesk({}, on).value as { devices: { thing: string }[] };
+  assert.deepEqual(
+    devices.map(({ thing }) => thing),
+    ['box-1', SPEAKERS],
+  );
+  assert.equal(
+    refused(planned('remove_device', { thing: HOLDER }, on)),
+    refused(planned('remove_device', { thing: 'x' }, on))!.replace('x', HOLDER),
+  );
 });
 
 test('why nothing may be changed, first what is being opened', () => {

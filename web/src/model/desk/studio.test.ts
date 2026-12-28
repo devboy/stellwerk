@@ -20,16 +20,45 @@ const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
 
 const placesOf = (ops: readonly DeskOp[]): StudioThing[] => ops.map(op => op.studio!);
 
+const holderOf = (studio: ReturnType<typeof studioStanding>) => studio.find(item => item.studio === 'holder')!;
+
+test('the holder hangs at the left of the first rack, or at its right, and is not written down', () => {
+  const rack = rackAt(0, 0),
+    left = holderOf(studioStanding([rack], [])),
+    right = holderOf(studioStanding([rack], [], { right: true }));
+  assert.ok(left.hung && left.place.x < 0 && right.hung && right.place.x > 0);
+  assert.ok(!givingWay(studioStanding([rack], []), [rack]).some(op => op.holder));
+});
+
+test('its stand stays where it was put, and steps aside as the others do', () => {
+  const rack = rackAt(0, 0),
+    holder = { stand: { x: 30, z: 4 } },
+    studio = studioStanding([rack], [], holder),
+    stand = holderOf(studio);
+  assert.ok(!stand.hung && stand.placed);
+  assert.deepEqual(stand.thing.place, holder.stand);
+  const ops = givingWay(studio, [rack, rackAt(30, 4, 'other')], holder);
+  assert.notDeepEqual(ops.find(op => op.holder)!.holder!.stand, holder.stand);
+});
+
+test('a case too low to hang it on has the stand beside it, which can be taken', () => {
+  const rack = { ...rackAt(0, 0), hangs: false },
+    stand = holderOf(studioStanding([rack], []));
+  assert.ok(!stand.hung && !stand.placed && stand.place.x < 0);
+});
+
 test('a desk that says nothing has each at its starting place, and the first change writes that down', () => {
   const rack = rackAt(0, 0),
-    studio = studioStanding([rack], []);
+    studio = studioStanding([rack], []).filter(item => !item.hung);
   assert.deepEqual(
     studio.map(item => item.studio),
     ['plant', 'lamp', 'cactus', 'headphones'],
   );
   const written = placesOf(givingWay(studio, [rack]));
   assert.deepEqual(
-    studioStanding([rack], written).map(item => item.place),
+    studioStanding([rack], written)
+      .filter(item => !item.hung)
+      .map(item => item.place),
     studio.map(item => item.place),
   );
 });
@@ -153,7 +182,8 @@ test('no place chosen for one is before a rack or a device; a place the desk say
     [rack, device(20), device(-20)],
     [rack, rackAt(24, 0, 'other')],
   ]) {
-    for (const item of studioStanding(standing, [])) assert.ok(!before(item, standing), item.name);
+    for (const item of studioStanding(standing, []).filter(found => !found.hung))
+      assert.ok(!before(item, standing), item.name);
     const byHand: StudioThing[] = [{ kind: 'cactus', place: { x: 0, z: 11 } }],
       cactus = studioStanding(standing, byHand).find(item => item.studio === 'cactus')!;
     assert.deepEqual(cactus.thing.place, byHand[0]!.place);
