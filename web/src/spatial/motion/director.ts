@@ -37,6 +37,8 @@ export type Director = {
   step(seconds: number): boolean;
   /** The rack itself changed: modules came, went or belong elsewhere. */
   refresh(): void;
+  /** Puts every module back for now, as where it belongs is about to change. The next step takes them out again. */
+  recall(): void;
   /** Whether any module is away from where it belongs. */
   busy(): boolean;
   /** Where a module is now. */
@@ -168,6 +170,12 @@ export function createDirector(rack: DirectedRack): Director {
       if (away.size) {
         stale = true;
       }
+    },
+    recall() {
+      if (!away.size) return;
+      for (const id of away.keys()) rack.restore(id);
+      away.clear();
+      stale = true;
     },
     busy: () => away.size > 0,
     poseOf: (id, into) => locate(id, into) && into,
