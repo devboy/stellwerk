@@ -1,0 +1,1520 @@
+{
+  "id": "vermona/drumding",
+  "manufacturer": "Vermona",
+  "model": "drumDING",
+  "description": "Drum machine with an analog drum voice, six sample tracks and a sequencer",
+  "kind": [
+    "drum-machine",
+    "sampler",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 330,
+    "heightMm": 110,
+    "depthMm": 210
+  },
+  "body": {
+    "widthMm": 330,
+    "depthMm": 210,
+    "heightMm": 74,
+    "frontHeightMm": 38,
+    "edgeMm": 2,
+    "feetMm": 5,
+    "color": "#1c1d20"
+  },
+  "top": {
+    "finish": "silver",
+    "ports": [],
+    "controls": [
+      {
+        "id": "wave",
+        "label": "VCO wave",
+        "xMm": 24.08,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "pitch",
+        "label": "VCO pitch",
+        "xMm": 49.5,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "modInt",
+        "label": "Modulator int",
+        "xMm": 74.92,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "cutoff",
+        "label": "VCF cutoff",
+        "xMm": 100.56,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "resonance",
+        "label": "VCF resonance",
+        "xMm": 126.2,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "type",
+        "label": "VCF type",
+        "xMm": 151.62,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "click",
+        "label": "Click level / routing",
+        "xMm": 177.26,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "noise",
+        "label": "Noise level / routing",
+        "xMm": 202.91,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vco",
+        "label": "VCO level / routing",
+        "xMm": 228.32,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "auxIn",
+        "label": "Aux in level / routing",
+        "xMm": 254.41,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "master",
+        "label": "Master",
+        "xMm": 304.36,
+        "yMm": 27.81,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcoTime",
+        "label": "VCO time",
+        "xMm": 24.08,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcoBend",
+        "label": "VCO bend",
+        "xMm": 49.5,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "modFrequency",
+        "label": "Modulator frequency",
+        "xMm": 74.92,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcfBend",
+        "label": "VCF bend",
+        "xMm": 100.56,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcfTime",
+        "label": "VCF time",
+        "xMm": 126.2,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "clickStyle",
+        "label": "Click style",
+        "xMm": 177.26,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "noiseDecay",
+        "label": "Noise decay",
+        "xMm": 202.91,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcoDecay",
+        "label": "VCO decay",
+        "xMm": 228.32,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcaDecay",
+        "label": "VCA decay",
+        "xMm": 254.41,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#c7c9cb",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 304.36,
+        "yMm": 70.77,
+        "kind": "knob",
+        "diameterMm": 13.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#dd6a34",
+        "bodyColor": "#17181a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f4f2",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "vcoRange",
+        "label": "VCO range",
+        "xMm": 37.24,
+        "yMm": 14.92,
+        "kind": "switch",
+        "diameterMm": 4.5,
+        "options": [
+          "Lo",
+          "Hi"
+        ],
+        "default": "Lo",
+        "physicalType": "toggle",
+        "axis": "horizontal",
+        "color": "#c9cbce",
+        "nut": "round"
+      },
+      {
+        "id": "fifth",
+        "label": "Second filter",
+        "xMm": 113.49,
+        "yMm": 14.92,
+        "kind": "switch",
+        "diameterMm": 4.5,
+        "options": [
+          "0",
+          "5th"
+        ],
+        "default": "0",
+        "physicalType": "toggle",
+        "axis": "horizontal",
+        "color": "#c9cbce",
+        "nut": "round"
+      },
+      {
+        "id": "noiseColor",
+        "label": "Noise colour",
+        "xMm": 215.61,
+        "yMm": 14.92,
+        "kind": "switch",
+        "diameterMm": 4.5,
+        "options": [
+          "Pink",
+          "Blue"
+        ],
+        "default": "Pink",
+        "physicalType": "toggle",
+        "axis": "horizontal",
+        "color": "#c9cbce",
+        "nut": "round"
+      },
+      {
+        "id": "encoderE",
+        "label": "Encoder E",
+        "xMm": 202.91,
+        "yMm": 113.06,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#c7c9cb",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "encoderF",
+        "label": "Encoder F",
+        "xMm": 228.32,
+        "yMm": 113.06,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#c7c9cb",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "encoderG",
+        "label": "Encoder G",
+        "xMm": 253.97,
+        "yMm": 113.06,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#c7c9cb",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "encoderH",
+        "label": "Encoder H",
+        "xMm": 279.16,
+        "yMm": 113.06,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#c7c9cb",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "level",
+        "label": "Level",
+        "xMm": 304.36,
+        "yMm": 113.06,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#dd6a34",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.62,
+        "riseMm": 17
+      },
+      {
+        "id": "voice",
+        "label": "Voice",
+        "xMm": 25.64,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track1",
+        "label": "Track 1",
+        "xMm": 38.35,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track2",
+        "label": "Track 2",
+        "xMm": 50.84,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track3",
+        "label": "Track 3",
+        "xMm": 63.55,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track4",
+        "label": "Track 4",
+        "xMm": 76.26,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track5",
+        "label": "Track 5",
+        "xMm": 88.74,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track6",
+        "label": "Track 6",
+        "xMm": 101.45,
+        "yMm": 118.71,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "audition",
+        "label": "Audition",
+        "xMm": 25.64,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mute",
+        "label": "Mute",
+        "xMm": 38.35,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "sample",
+        "label": "Sample",
+        "xMm": 50.84,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "system",
+        "label": "System",
+        "xMm": 76.26,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "project",
+        "label": "Project",
+        "xMm": 88.97,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "chain",
+        "label": "Chain",
+        "xMm": 101.45,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "pattern",
+        "label": "Pattern",
+        "xMm": 114.16,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "fxSetup",
+        "label": "FX setup",
+        "xMm": 126.87,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "track",
+        "label": "Track",
+        "xMm": 139.36,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "trigger",
+        "label": "Trigger",
+        "xMm": 164.78,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "tone",
+        "label": "Tone",
+        "xMm": 177.71,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "fx",
+        "label": "FX",
+        "xMm": 190.42,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "mod",
+        "label": "Mod",
+        "xMm": 203.13,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "bankA",
+        "label": "Bank A",
+        "xMm": 228.32,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "bankB",
+        "label": "Bank B",
+        "xMm": 241.03,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "bankC",
+        "label": "Bank C",
+        "xMm": 253.74,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "bankD",
+        "label": "Bank D",
+        "xMm": 266.23,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "play",
+        "label": "Play / stop",
+        "xMm": 291.65,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "record",
+        "label": "Record",
+        "xMm": 304.36,
+        "yMm": 154.66,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 25.86,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#e08030",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "utility",
+        "label": "Utility",
+        "xMm": 38.35,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "alt",
+        "label": "Alt",
+        "xMm": 50.84,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step1",
+        "label": "Step 1",
+        "xMm": 76.03,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step2",
+        "label": "Step 2",
+        "xMm": 88.74,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step3",
+        "label": "Step 3",
+        "xMm": 101.45,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step4",
+        "label": "Step 4",
+        "xMm": 114.16,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step5",
+        "label": "Step 5",
+        "xMm": 126.87,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step6",
+        "label": "Step 6",
+        "xMm": 139.58,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step7",
+        "label": "Step 7",
+        "xMm": 152.29,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step8",
+        "label": "Step 8",
+        "xMm": 165.0,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step9",
+        "label": "Step 9",
+        "xMm": 177.49,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step10",
+        "label": "Step 10",
+        "xMm": 190.2,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step11",
+        "label": "Step 11",
+        "xMm": 202.91,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step12",
+        "label": "Step 12",
+        "xMm": 215.61,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step13",
+        "label": "Step 13",
+        "xMm": 228.32,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step14",
+        "label": "Step 14",
+        "xMm": 241.03,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step15",
+        "label": "Step 15",
+        "xMm": 253.74,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "step16",
+        "label": "Step 16",
+        "xMm": 266.23,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "fill",
+        "label": "Fill",
+        "xMm": 291.65,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#1b1c20",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      },
+      {
+        "id": "lock",
+        "label": "Lock",
+        "xMm": 304.36,
+        "yMm": 190.39,
+        "kind": "button",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 11.5,
+          "heightMm": 9
+        },
+        "color": "#a9abb1",
+        "bezel": "#141518",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screens": [
+      {
+        "x": 125.76,
+        "y": 106.27,
+        "width": 52.84,
+        "height": 17.86,
+        "color": "#161a2a"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 6.91,
+        "y": 9.27,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      },
+      {
+        "x": 165.22,
+        "y": 9.04,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      },
+      {
+        "x": 323.31,
+        "y": 9.5,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      },
+      {
+        "x": 6.91,
+        "y": 89.32,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      },
+      {
+        "x": 165.22,
+        "y": 89.32,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      },
+      {
+        "x": 323.31,
+        "y": 89.54,
+        "diameterMm": 5.5,
+        "color": "#77797d",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "controlIn",
+        "label": "Control input",
+        "xMm": 173.62,
+        "yMm": 38.97,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "trigOut",
+        "label": "Trig out",
+        "xMm": 173.62,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "extIn",
+        "label": "Input ext",
+        "xMm": 196.52,
+        "yMm": 57.47,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "mainR",
+        "label": "Main out right",
+        "xMm": 220.16,
+        "yMm": 38.97,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "mainL",
+        "label": "Main out left",
+        "xMm": 220.16,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out1",
+        "label": "Output 1",
+        "xMm": 243.81,
+        "yMm": 38.97,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out2",
+        "label": "Output 2",
+        "xMm": 243.81,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out3",
+        "label": "Output 3",
+        "xMm": 262.52,
+        "yMm": 38.97,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out4",
+        "label": "Output 4",
+        "xMm": 262.52,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out5",
+        "label": "Output 5",
+        "xMm": 281.73,
+        "yMm": 38.97,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "out6",
+        "label": "Output 6",
+        "xMm": 281.73,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 299.96,
+        "yMm": 38.97,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "voice",
+        "label": "Voice out",
+        "xMm": 299.96,
+        "yMm": 57.47,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 130.03,
+        "yMm": 54.76,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 18,
+        "socket": "din-ring",
+        "color": "#222326"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 150.96,
+        "yMm": 54.76,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 18,
+        "socket": "din-ring",
+        "color": "#222326"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 106.63,
+        "yMm": 57.97,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 34.48,
+        "yMm": 59.2,
+        "kind": "button",
+        "diameterMm": 8,
+        "color": "#141517",
+        "bezel": "#3a3b40",
+        "physicalType": "pushbutton"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.vermona.com/en/products/drums-percussion/drumding",
+      "label": "Maker's product page: size, power, photographs of top and rear"
+    },
+    {
+      "url": "https://www.vermona.com/media/pages/support/drumding/84a1296ddd-1794480380/drumding-manuel-1.0.pdf",
+      "label": "Manual 1.0: controls and rear connections"
+    }
+  ]
+}

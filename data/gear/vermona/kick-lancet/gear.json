@@ -1,0 +1,416 @@
+{
+  "id": "vermona/kick-lancet",
+  "manufacturer": "Vermona",
+  "model": "Kick Lancet",
+  "description": "Analog bass drum synthesizer with MIDI and three trigger inputs",
+  "kind": [
+    "drum-machine",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 210,
+    "heightMm": 55,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 210,
+    "depthMm": 145,
+    "heightMm": 45,
+    "frontHeightMm": 25,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#242427"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "decay",
+        "label": "Decay",
+        "xMm": 37.39,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "pitch",
+        "label": "Pitch",
+        "xMm": 65.09,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "bend",
+        "label": "Bend",
+        "xMm": 92.97,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "time",
+        "label": "Time",
+        "xMm": 121.01,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "fmFreq",
+        "label": "FM freq",
+        "xMm": 149.23,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "fmInt",
+        "label": "FM int",
+        "xMm": 177.28,
+        "yMm": 42.42,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "attack",
+        "label": "Attack",
+        "xMm": 57.48,
+        "yMm": 85.38,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "noise",
+        "label": "Noise",
+        "xMm": 85.35,
+        "yMm": 85.38,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "wave",
+        "label": "Wave",
+        "xMm": 113.4,
+        "yMm": 85.38,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "balls",
+        "label": "Balls",
+        "xMm": 141.27,
+        "yMm": 85.38,
+        "kind": "knob",
+        "diameterMm": 18.5,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 176.93,
+        "yMm": 85.38,
+        "kind": "knob",
+        "diameterMm": 23,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#dcd8ce",
+        "bodyColor": "#d2cdc2",
+        "grip": "scalloped",
+        "flutes": 5,
+        "mark": "line",
+        "markColor": "#141414",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "trig",
+        "label": "Trig",
+        "xMm": 31.51,
+        "yMm": 85.75,
+        "kind": "button",
+        "diameterMm": 7.8,
+        "color": "#e2ded4",
+        "bezel": "#3a3a3d",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 7.1,
+        "y": 20.76,
+        "diameterMm": 5,
+        "color": "#151517",
+        "drive": "hex"
+      },
+      {
+        "x": 202.9,
+        "y": 20.76,
+        "diameterMm": 5,
+        "color": "#151517",
+        "drive": "hex"
+      },
+      {
+        "x": 7.44,
+        "y": 130.33,
+        "diameterMm": 5,
+        "color": "#151517",
+        "drive": "hex"
+      },
+      {
+        "x": 202.04,
+        "y": 130.33,
+        "diameterMm": 5,
+        "color": "#151517",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Output",
+        "xMm": 24.64,
+        "yMm": 21.78,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "midiThru",
+        "label": "MIDI thru",
+        "xMm": 49.28,
+        "yMm": 21.21,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#111113"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 70.13,
+        "yMm": 21.21,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#111113"
+      },
+      {
+        "id": "audio",
+        "label": "Audio trigger in",
+        "xMm": 101.59,
+        "yMm": 21.78,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / gate",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "switch",
+        "label": "Switch trigger in",
+        "xMm": 121.87,
+        "yMm": 21.78,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "gate",
+        "label": "Gate in",
+        "xMm": 142.15,
+        "yMm": 21.78,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "audioSense",
+        "label": "Audio trigger sensitivity",
+        "xMm": 86.62,
+        "yMm": 16.05,
+        "kind": "knob",
+        "diameterMm": 3.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "drive": "slot",
+        "color": "#3a3b3e"
+      },
+      {
+        "id": "overkill",
+        "label": "Overkill",
+        "xMm": 160.72,
+        "yMm": 16.62,
+        "kind": "button",
+        "diameterMm": 7.5,
+        "color": "#e2ded4",
+        "bezel": "#18181a",
+        "physicalType": "pushbutton"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 10.42,
+        "y": 39.55,
+        "diameterMm": 4,
+        "color": "#151517",
+        "drive": "hex"
+      },
+      {
+        "x": 103.86,
+        "y": 39.55,
+        "diameterMm": 4,
+        "color": "#151517",
+        "drive": "hex"
+      },
+      {
+        "x": 196.73,
+        "y": 39.55,
+        "diameterMm": 4,
+        "color": "#151517",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.vermona.com/en/products/drums-percussion/kick-lancet",
+      "label": "Maker's product page: photographs of top and rear"
+    },
+    {
+      "url": "https://www.vermona.com/media/pages/support/kick-lancet/8dfcd65e36-1789582257/kl_manual_web_en.pdf",
+      "label": "User guide: controls, connections, size, power"
+    }
+  ]
+}

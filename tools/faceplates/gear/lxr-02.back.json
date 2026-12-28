@@ -1,0 +1,188 @@
+{
+  "variants": {
+    "erica-synths/lxr-02.back": {
+      "panel": "#141416",
+      "ink": "#ededea",
+      "white": "#f2f2ef",
+      "black": "#050506",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        144.81,
+        22.81,
+        13.43,
+        3.59
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.5
+    },
+    {
+      "ring": [
+        219.35,
+        21.72
+      ],
+      "r": 3.8,
+      "fill": "$black"
+    },
+    {
+      "ring": [
+        219.35,
+        21.72
+      ],
+      "r": 1.0,
+      "fill": "$ink"
+    },
+    {
+      "text": "PHONES",
+      "at": [
+        10.48,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 9.5
+    },
+    {
+      "text": "R  MAIN OUT  L",
+      "at": [
+        33.25,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 19
+    },
+    {
+      "text": "R",
+      "at": [
+        59.96,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 1.5
+    },
+    {
+      "text": "OUT 2",
+      "at": [
+        69.29,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 6.5
+    },
+    {
+      "text": "L",
+      "at": [
+        78.3,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 1.4
+    },
+    {
+      "text": "USB",
+      "at": [
+        137.28,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 4.6
+    },
+    {
+      "text": "SD CARD",
+      "at": [
+        151.7,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 10
+    },
+    {
+      "text": "RST IN",
+      "at": [
+        163.49,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 7
+    },
+    {
+      "text": "CLK OUT",
+      "at": [
+        174.96,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 9
+    },
+    {
+      "text": "CLK IN",
+      "at": [
+        185.93,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 7
+    },
+    {
+      "text": "ON / OFF",
+      "at": [
+        201.5,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 9
+    },
+    {
+      "text": "12V DC",
+      "at": [
+        219.35,
+        10.78
+      ],
+      "cap": 1.9,
+      "length": 7.5
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [
+        98.95,
+        6.09
+      ],
+      "cap": 1.9,
+      "length": 10
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        118.93,
+        6.09
+      ],
+      "cap": 1.9,
+      "length": 8
+    },
+    {
+      "text": "SONIC POTIONS X ERICA SYNTHS",
+      "at": [
+        114.51,
+        34.53
+      ],
+      "cap": 2.4,
+      "length": 90
+    }
+  ]
+}
