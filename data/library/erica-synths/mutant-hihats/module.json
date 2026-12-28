@@ -2,6 +2,7 @@
   "id": "erica-synths/mutant-hihats",
   "manufacturer": "Erica Synths",
   "model": "Mutant Hihats",
+  "aliases": ["Hexinverter Mutant Hi-Hats"],
   "variant": "",
   "hp": 13,
   "panelHeightMm": 128.5,

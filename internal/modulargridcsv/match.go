@@ -56,9 +56,10 @@ type Matcher struct {
 
 type entry struct {
 	Known
-	maker string
-	names []string
-	words []string
+	// makers are whom a file may list the module under: its maker and those of its faceplates.
+	makers []string
+	names  []string
+	words  []string
 }
 
 // NewMatcher takes the other names of makers under the name the library uses.
@@ -70,7 +71,12 @@ func NewMatcher(known []Known, makerAliases map[string][]string) Matcher {
 		}
 	}
 	for _, k := range known {
-		e := entry{Known: k, maker: m.maker(k.Maker), words: words(k.Model)}
+		e := entry{Known: k, makers: []string{m.maker(k.Maker)}, words: words(k.Model)}
+		for _, v := range k.Variants {
+			if v.PanelMaker != "" {
+				e.makers = append(e.makers, m.maker(v.PanelMaker))
+			}
+		}
 		for _, name := range append([]string{k.Model}, k.Aliases...) {
 			base, _ := unbracketed(name)
 			e.names = append(e.names, key(name), key(base))
@@ -129,7 +135,7 @@ func (m Matcher) Find(maker, name string, hp float64) (found *Candidate, suggest
 func (m Matcher) called(maker string, by func(entry) bool) []entry {
 	all := []entry{}
 	for _, e := range m.entries {
-		if e.maker == maker && by(e) {
+		if slices.Contains(e.makers, maker) && by(e) {
 			all = append(all, e)
 		}
 	}
@@ -162,7 +168,7 @@ func (m Matcher) suggest(maker string, unnamed bool, n name, hp float64) []Candi
 		if total := len(n.words) + len(e.words) - common; total > 0 {
 			likeness = max(likeness, float64(common)/float64(total))
 		}
-		sameMaker := !unnamed && e.maker == maker
+		sameMaker := !unnamed && slices.Contains(e.makers, maker)
 		if likeness < 0.3 && !(sameMaker && likeness > 0) {
 			continue
 		}
