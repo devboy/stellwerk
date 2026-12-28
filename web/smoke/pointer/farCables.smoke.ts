@@ -70,6 +70,6 @@ scenario(
       }
     }
   },
-  // Drawing the whole studio around this rack takes minutes in software.
-  'chip',
+  // The whole studio around this rack is drawn a quarter of an hour in software; the pick rules have their unit tests.
+  'only chip',
 );

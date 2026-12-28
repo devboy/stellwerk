@@ -6,6 +6,7 @@ import { choosePatchTarget, type PlugTarget } from '../model/patchTarget.ts';
 import { jackOf, type RackTarget } from '../views/rackGesture.ts';
 import type { Pointed } from '../views/scene.ts';
 import { pickCables } from './cablePicker.ts';
+import { holderReach } from './pickOrder.ts';
 import type { HoverTarget, PointerWorld } from './pointerInput.ts';
 
 export const PICK_SLOP_PX = 7;
@@ -56,9 +57,7 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
         );
   // What hangs in the holder is taken where nothing is in front of it, a cable that the pointer would choose included. A
   // jack that is wanted goes before both.
-  const loose = ring
-    ? null
-    : world.holder(ray, Math.min(front, (!cableInHand && (picked.plug ?? picked.cable)?.distance) || Infinity));
+  const loose = ring ? null : world.holder(ray, holderReach(front, picked, !!cableInHand));
   if (loose)
     return {
       target: { on: 'holder', color: loose.color },

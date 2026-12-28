@@ -7,7 +7,7 @@ import { createClickCounter, type Turn } from '../../views/rackGesture.ts';
 import { PICK_SLOP_PX, SNAP_PX } from '../aim.ts';
 import { pickCables } from '../cablePicker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
-import { DEPTH_TOLERANCE_MM, deskUnder, type Met, type Under } from '../pickOrder.ts';
+import { DEPTH_TOLERANCE_MM, deskUnder, whoseCable, type Met } from '../pickOrder.ts';
 import { pointedDeskJack } from '../../views/deskJacks.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
@@ -142,35 +142,16 @@ export function createDeskPointer({
     return own === SPEAKERS ? null : { target: { on: 'thing', thing: own }, distance: found.distance };
   };
 
-  /**
-   * The cable or plug the ray takes of all that hang there: what is the desk's to answer for, or how far off it is when it
-   * is of the rack at hand. One pick over all of them, so that a cable between things that only passes near never goes
-   * before one of the rack that is under the pointer.
-   */
-  const cableUnder = (shown: DeskScene, ray: THREE.Ray, front: number): { desk: Under['cable']; own: number } => {
-    const { plug, cable } = pickCables(
+  const cableUnder = (shown: DeskScene, ray: THREE.Ray, front: number) =>
+    whoseCable(
+      pickCables(
         ray,
         rig.pixelReach(1, canvas.clientHeight),
         cables.pickable(),
         distance => distance > front + DEPTH_TOLERANCE_MM,
       ),
-      found = plug ?? cable;
-    if (!found) return { desk: null, own: Infinity };
-    const { thing } = unscoped(found.cableId),
-      { distance } = found;
-    if (shown.cables.some(({ id }) => id === found.cableId))
-      return {
-        desk: {
-          target: plug ? { on: 'plug', cable: found.cableId, side: plug.side } : { on: 'cable', cable: found.cableId },
-          distance,
-          across: !plug && found.exact,
-        },
-        own: Infinity,
-      };
-    return thing === null
-      ? { desk: null, own: distance }
-      : { desk: { target: { on: 'thing', thing }, distance }, own: Infinity };
-  };
+      found => shown.cables.some(({ id }) => id === found),
+    );
 
   /** What of the desk the ray meets before anything of the rack at hand. */
   const hit = (ray: THREE.Ray): Met | null => {
