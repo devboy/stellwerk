@@ -74,11 +74,16 @@ async function carryTheRack({ check }: Walker, visitor: Visitor) {
     y = handle.y + handle.height / 2;
   await page.mouse.move(x, y, { steps: 5 });
   await page.mouse.down();
-  await page.mouse.move(x - 170, y + 10, { steps: 12 });
+  // At the pace of a hand: some browsers tell the page only of the last of many quick moves.
+  for (let step = 1; step <= 12; step++) {
+    await page.mouse.move(x - (170 * step) / 12, y + (10 * step) / 12);
+    await page.waitForTimeout(40);
+  }
   await page.mouse.up();
   await hand.atRest();
   await visitor.keep('carried');
-  check(apart(await module(), from) > 50, 'a rack is carried by its handle');
+  const carried = apart(await module(), from);
+  check(carried > 50, 'a rack is carried by its handle', { mm: Math.round(carried) });
   check(
     (await cableCount(visitor)) === cables && !(await looseCables(visitor)).length,
     'a carried rack keeps its cables',

@@ -123,11 +123,12 @@ async function bringASheet({ check, out }: Walker, visitor: Visitor) {
   await visitor.stepBack();
   await app.changeTo2D();
   await hand.atRest();
-  await page.keyboard.press('c');
+  await hand.takeCable();
   await page.getByText('Put back', { exact: true }).waitFor();
   await app.press(page.locator('.rack2d-module[aria-label*="Zorblat"]'));
   const why = page.getByText('has no jacks to plug into').first();
   await why.waitFor({ timeout: 10_000 }).catch(() => {});
+  await visitor.keep('plain-panel');
   check(await why.count(), 'a plain panel says why it takes no plug');
   check((await hand.report()).holding, 'a cable a plain panel refuses stays in hand');
 }
