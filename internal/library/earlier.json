@@ -177,6 +177,9 @@
 		"b280428c606a701f",
 		"f988178847338883"
 	],
+	"4ms-company/sism": [
+		"c38e258f42a4d33a"
+	],
 	"4ms-company/spectral-multiband-resonator": [
 		"5d76313a9bd7f333",
 		"e9123beb446b74b6"
@@ -1126,6 +1129,9 @@
 	],
 	"doepfer/a-133-2": [
 		"ea67639d20c348da"
+	],
+	"doepfer/a-134-2": [
+		"f007926c79d88dba"
 	],
 	"doepfer/a-135-1": [
 		"1141d6749616bebe"
@@ -3063,6 +3069,12 @@
 		"8d13c8290bdbefdc",
 		"a03c579005318f90"
 	],
+	"noise-engineering/multi-repetitor": [
+		"413341992a8d03c3"
+	],
+	"noise-engineering/muta-jovis": [
+		"c7408a80913beb2f"
+	],
 	"noise-engineering/polydactyl-versio": [
 		"bce20d2aeb5d77ae"
 	],
@@ -3566,6 +3578,9 @@
 	"shakmat/battering-ram": [
 		"951165f283d0a26d",
 		"f2e2d8e93b71a1f8"
+	],
+	"shakmat/clock-o-pawn-mk2": [
+		"4719c2d5b5f1abf6"
 	],
 	"shakmat/dual-dagger": [
 		"88140e88b2613f91",
@@ -4172,6 +4187,9 @@
 	"xaoc-devices/samara-ii": [
 		"18a1bc10e69f7ffd",
 		"d20567b63e86e35e"
+	],
+	"xaoc-devices/samarkanda": [
+		"774c0819a597c9f5"
 	],
 	"xaoc-devices/sarajewo": [
 		"27f79fa783ff0a6d"

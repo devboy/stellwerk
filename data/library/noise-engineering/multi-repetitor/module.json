@@ -1,0 +1,357 @@
+{
+  "id": "noise-engineering/multi-repetitor",
+  "manufacturer": "Noise Engineering",
+  "model": "Multi Repetitor",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Four-part algorithmic rhythm generator with an accent output for every part, the successor of Numeric and Zularic Repetitor. The inputs can take tap tempo or an external clock.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/multi-repetitor/",
+    "label": "Maker manual, power: +12 V 40 mA, -12 V 18 mA"
+  },
+  "ports": [
+    {
+      "id": "primeCv",
+      "label": "PRIME CV",
+      "xMm": 5.02,
+      "yMm": 74.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "setCv",
+      "label": "SET CV",
+      "xMm": 5.02,
+      "yMm": 87.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.02,
+      "yMm": 100.41,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 5.02,
+      "yMm": 113.31,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "f1",
+      "label": "F1 CV",
+      "xMm": 16.27,
+      "yMm": 81.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "f2",
+      "label": "F2 CV",
+      "xMm": 16.27,
+      "yMm": 92.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "f3",
+      "label": "F3 CV",
+      "xMm": 16.27,
+      "yMm": 104.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "f4",
+      "label": "F4 CV",
+      "xMm": 16.27,
+      "yMm": 115.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "accent1",
+      "label": "Accent 1",
+      "xMm": 31.16,
+      "yMm": 74.62,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "trig1",
+      "label": "Trig 1",
+      "xMm": 42.48,
+      "yMm": 81.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "accent2",
+      "label": "Accent 2",
+      "xMm": 31.16,
+      "yMm": 87.51,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "trig2",
+      "label": "Trig 2",
+      "xMm": 42.48,
+      "yMm": 92.54,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "accent3",
+      "label": "Accent 3",
+      "xMm": 31.16,
+      "yMm": 100.11,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "trig3",
+      "label": "Trig 3",
+      "xMm": 42.48,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "accent4",
+      "label": "Accent 4",
+      "xMm": 31.16,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    },
+    {
+      "id": "trig4",
+      "label": "Trig 4",
+      "xMm": 42.48,
+      "yMm": 115.71,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "voltage": "0 / 6 V"
+    }
+  ],
+  "controls": [
+    {
+      "id": "prime",
+      "label": "PRIME",
+      "xMm": 25.61,
+      "yMm": 16.35,
+      "kind": "fader",
+      "diameterMm": 2.9,
+      "axis": "horizontal",
+      "travelMm": 22.4,
+      "default": 0,
+      "color": "#141416",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "grip": "lit",
+      "markColor": "#ff3b30"
+    },
+    {
+      "id": "factor1",
+      "label": "FACTOR 1",
+      "xMm": 5.92,
+      "yMm": 40.61,
+      "kind": "fader",
+      "diameterMm": 2.9,
+      "travelMm": 22.8,
+      "default": 0,
+      "color": "#141416",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "grip": "lit",
+      "markColor": "#ff3b30"
+    },
+    {
+      "id": "factor2",
+      "label": "FACTOR 2",
+      "xMm": 18.67,
+      "yMm": 40.61,
+      "kind": "fader",
+      "diameterMm": 2.9,
+      "travelMm": 22.8,
+      "default": 0,
+      "color": "#141416",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "grip": "lit",
+      "markColor": "#ff3b30"
+    },
+    {
+      "id": "factor3",
+      "label": "FACTOR 3",
+      "xMm": 31.35,
+      "yMm": 40.61,
+      "kind": "fader",
+      "diameterMm": 2.9,
+      "travelMm": 22.8,
+      "default": 0,
+      "color": "#141416",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "grip": "lit",
+      "markColor": "#ff3b30"
+    },
+    {
+      "id": "factor4",
+      "label": "FACTOR 4",
+      "xMm": 44.09,
+      "yMm": 40.61,
+      "kind": "fader",
+      "diameterMm": 2.9,
+      "travelMm": 22.8,
+      "default": 0,
+      "color": "#141416",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6,
+      "grip": "lit",
+      "markColor": "#ff3b30"
+    },
+    {
+      "id": "set",
+      "label": "SET",
+      "xMm": 5.85,
+      "yMm": 64.9,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Numeric",
+        "Zularic",
+        "Linear"
+      ],
+      "default": "Numeric",
+      "axis": "horizontal"
+    },
+    {
+      "id": "modify",
+      "label": "MODIFY",
+      "xMm": 19.31,
+      "yMm": 64.9,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Offset",
+        "Multiply",
+        "Prime offset"
+      ],
+      "default": "Offset",
+      "axis": "horizontal"
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 33.11,
+      "yMm": 64.9,
+      "kind": "switch",
+      "diameterMm": 6.4,
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "Next",
+        "Previous"
+      ],
+      "default": "Off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "tapReset",
+      "label": "TAP RESET",
+      "xMm": 45.26,
+      "yMm": 62.88,
+      "kind": "button",
+      "diameterMm": 4.9,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.72,
+      "y": 2.85
+    },
+    {
+      "x": 43.12,
+      "y": 2.92
+    },
+    {
+      "x": 7.65,
+      "y": 125.53
+    },
+    {
+      "x": 43.19,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/multi-repetitor/",
+      "label": "Maker product page: identity, width, front picture"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/multi-repetitor/",
+      "label": "Maker manual: names, functions, voltages, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
