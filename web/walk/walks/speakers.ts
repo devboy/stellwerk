@@ -31,6 +31,8 @@ export const speakers: Walk = {
     await jack('speakers-left').waitFor({ state: 'attached' });
     const zoom = page.getByRole('navigation', { name: 'Zoom' });
     await zoom.getByRole('button', { name: 'Fit' }).click();
+    // The view glides there.
+    for (let look = 0; look < 20 && !(await both()); look++) await page.waitForTimeout(250);
     check(await both(), 'Fit shows the speakers while a cable is in hand');
     for (let step = 0; step < 6 && !(await both()); step++)
       await zoom.getByRole('button', { name: 'Zoom out' }).click();
