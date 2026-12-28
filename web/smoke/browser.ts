@@ -9,14 +9,18 @@ import { chromium, firefox, webkit } from 'playwright-core';
 const onX = process.platform === 'linux' && !!process.env.DISPLAY;
 const SOFTWARE = onX ? ['--use-angle=gl'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 /** GitHub's Macs have a graphics chip; its other runners have none. */
-const CHIP = process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : SOFTWARE;
+export const HAS_CHIP = process.platform === 'darwin';
+const CHIP = HAS_CHIP ? ['--use-angle=metal', '--enable-gpu'] : SOFTWARE;
 
-export const openChrome = (graphics: 'software' | 'chip') =>
+/** `chip` draws with the graphics chip where there is one; `only chip` runs nowhere else, as it takes minutes in software. */
+export type Graphics = 'software' | 'chip' | 'only chip';
+
+export const openChrome = (graphics: Graphics) =>
   chromium.launch({
     channel: 'chrome',
     executablePath: process.env.CHROME,
     headless: !onX,
-    args: [...(graphics === 'chip' ? CHIP : SOFTWARE), '--ignore-gpu-blocklist'],
+    args: [...(graphics === 'software' ? SOFTWARE : CHIP), '--ignore-gpu-blocklist'],
   });
 
 /** The engines of Firefox and Safari, as Playwright builds them: `npx playwright-core install firefox webkit`. */
