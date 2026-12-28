@@ -5,6 +5,7 @@ import { ownDeskId } from '../../model/desk/ownDesk.ts';
 import type { Project, RackVersion } from '../../generated/contracts.ts';
 import { sameContent } from '../../model/preserveProjectReferences.ts';
 import { counted } from '../../model/counted.ts';
+import { leftWithoutRack } from '../../model/desk/leftDesk.ts';
 import { download } from '../../workbench/fileActions.ts';
 import { sameBuild } from '../model/build.ts';
 import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks.ts';
@@ -205,16 +206,14 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           throw new Error('This is your only rack. Start another one before you delete it.');
         const ids = goesWith(workspace, id).map(item => item.id),
           inView = openId !== null && ids.includes(openId),
-          desk = latest.current.desk,
-          devices = desk?.things.filter(thing => thing.gear).length ?? 0,
-          // The rack in view is the last one of a desk with devices: that desk stays, without it.
-          stays = inView && devices > 0 && desk!.things.every(({ rack }) => !rack || ids.includes(rack));
-        if (stays) {
-          const off = desk!.things.flatMap(thing => (thing.rack ? [{ takeAway: { thing: thing.id } }] : []));
-          if (!(await latest.current.changeCables(null, off, `Took ${version(id).name} off the desk`))) return false;
-        } else if (inView && !(await openRack(besideDeleted(workspace, id).id))) return false;
-        await store.change(current => deleteVersions(current, ids));
-        latest.current.deletedRacks(ids, stays ? desk!.id : undefined);
+          { desk } = latest.current,
+          deleted = new Set(workspace.versions.filter(item => item.deletedAt).map(item => item.id)),
+          // The desk in view stays without a rack, so there is no other one to go to.
+          stays = inView && !!desk && leftWithoutRack([desk], new Set(ids), deleted).length > 0;
+        if (inView && !stays && !(await openRack(besideDeleted(workspace, id).id))) return false;
+        const devices = desk?.things.filter(thing => thing.gear).length ?? 0;
+        if (!(await latest.current.deleteRacks(ids, () => store.change(current => deleteVersions(current, ids)))))
+          return false;
         const left = stays ? `. Its desk stays, with ${counted(devices, 'device')}` : '';
         say(`Deleted ${version(id).name}${left}`, () => latest.current.undo());
       }),

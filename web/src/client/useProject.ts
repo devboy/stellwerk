@@ -106,6 +106,7 @@ export function useProject() {
     upcoming: racks.upcoming,
     deletedRacks: racks.deleted,
     deleteDesk: racks.deleteDesk,
+    deleteRacks: racks.deleteRacks,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>

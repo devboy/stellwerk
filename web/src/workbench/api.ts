@@ -212,11 +212,13 @@ export interface Workbench {
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   undo(): void;
+  /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
+  deletedRacks(racks: readonly string[]): void;
   /**
-   * These racks have just been deleted, which the next Undo takes back and the Redo after it does again; with `desk`,
-   * together with the last change of that desk.
+   * Deletes racks, by `remove`, as one step of Undo; a desk with devices that is left without a rack stays without them.
+   * False, or what `remove` threw, and nothing is deleted.
    */
-  deletedRacks(racks: readonly string[], desk?: string): void;
+  deleteRacks(racks: readonly string[], remove: () => Promise<unknown>): Promise<boolean>;
   /** Takes all that stands on a desk off it, as one step of Undo. */
   deleteDesk(desk: string): Promise<boolean>;
   redo(): void;

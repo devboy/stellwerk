@@ -51,7 +51,6 @@ export function useEditing(
         redo: store.redo,
         open: store.open,
         openDesk: store.takeDesk,
-        deleteDesk: store.deleteDesk,
       }),
       [
         inView,
@@ -65,7 +64,6 @@ export function useEditing(
         store.redo,
         store.open,
         store.takeDesk,
-        store.deleteDesk,
       ],
     ),
     busy,
@@ -104,7 +102,7 @@ export function useEditing(
   type Operations = Pick<
     typeof store,
     'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo' | 'open'
-  > & { inView: InView; openDesk: typeof store.takeDesk; deleteDesk: typeof store.deleteDesk };
+  > & { inView: InView; openDesk: typeof store.takeDesk };
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>, madeIn = here) => {
     return queue(operations => {

@@ -4,6 +4,8 @@
  */
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
 import { tagStep, type TagEdit } from '../../model/desk/cableTags.ts';
+import { leftWithoutRack } from '../../model/desk/leftDesk.ts';
+import { messageOf } from '../session/store.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
@@ -25,12 +27,12 @@ import { createHub } from './hub.ts';
 import type { KeptStacks, Way } from './journal.ts';
 
 /**
- * A deletion: the racks that went, and with them, where a desk was left without them or emptied, the last step of that
- * desk.
+ * The racks whose deletion the next Undo takes back, and those the next Redo deletes again. Beside them the desks that
+ * a deletion changed, whose last step goes with it. The lists stay lists: an older tab reads them too.
  */
-export type Deletion = readonly string[] | { racks: readonly string[]; desk: string };
-/** The deletion the next Undo takes back, and the one the next Redo makes again. */
-export type Deletions = Partial<Record<Way, Deletion>>;
+export type Deletions = Partial<Record<Way, readonly string[]>> & {
+  desks?: Partial<Record<Way, readonly string[]>>;
+};
 
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = {
@@ -135,21 +137,41 @@ export function createRacks(
   };
   async function step(way: Way): Promise<boolean> {
     await read;
-    const deletion = deletions[way];
-    if (!deletion) return gathered(hub.step(way));
-    keepDeletions({ [way === 'undo' ? 'redo' : 'undo']: deletion });
-    const { racks, desk } = 'desk' in deletion ? deletion : { racks: deletion, desk: undefined };
-    const inView = view.now().rack,
+    const racks = deletions[way];
+    if (!racks) return gathered(hub.step(way));
+    const on = deletions.desks?.[way] ?? [],
+      back = way === 'undo' ? 'redo' : 'undo',
+      inView = view.now().rack,
       // The one that goes may have been taken to hand again meanwhile.
       goes = way === 'redo' && inView !== null && racks.includes(inView);
-    if (goes) {
+    if (goes && !on.length) {
       const kept = deskDocument()?.state(),
         next = kept?.desk.things.find(({ rack }) => rack && !racks.includes(rack))?.rack;
       // A kept desk stays; a rack without one gives way to the first one.
       if ((next || !kept?.revision) && !(await take(next ? documentOf(next) : null))) return false;
     }
-    if (racks.length) await desks.setDeleted(racks, way === 'redo');
-    if (desk !== undefined && !(await hub.stepOn(DESK + desk, way))) return false;
+    // What fails leaves the deletion the next step, with nothing of it done.
+    const list = async (deleted: boolean) => {
+      if (!racks.length) return true;
+      try {
+        await desks.setDeleted(racks, deleted);
+        return true;
+      } catch (cause) {
+        page.set({ error: messageOf(cause) });
+        return false;
+      }
+    };
+    if (!(await list(way === 'redo'))) return false;
+    const done: string[] = [];
+    for (const desk of on) {
+      if (!(await hub.stepOn(DESK + desk, way))) {
+        for (const taken of done.reverse()) await hub.stepOn(DESK + taken, back);
+        await list(way !== 'redo');
+        return false;
+      }
+      done.push(desk);
+    }
+    keepDeletions({ [back]: racks, ...(on.length && { desks: { [back]: on } }) });
     await view.gather();
     if (goes) await view.stay(true);
     return true;
@@ -275,14 +297,48 @@ export function createRacks(
       anew();
       return hub.make(inRack(rack => rack.applyBundle(bundle, choices, target, matches)));
     },
-    /**
-     * These racks have just been deleted, which the next Undo takes back and the Redo after it does again; with `desk`,
-     * together with the last step of that desk.
-     */
-    deleted(racks: readonly string[], desk?: string) {
-      keepDeletions({ undo: desk === undefined ? racks : { racks, desk } });
+    /** These racks have just been deleted, which the next Undo takes back and the Redo after it does again. */
+    deleted(racks: readonly string[]) {
+      keepDeletions({ undo: racks });
       const { rack } = view.now();
       if (rack !== null && racks.includes(rack)) void view.stay(true);
+    },
+    /**
+     * Deletes racks, by `remove`, as one step of Undo. A desk with devices that this leaves without a rack gives them up
+     * first and stays. False if a desk could not be saved; then, and if `remove` fails, nothing is deleted.
+     */
+    async deleteRacks(racks: readonly string[], remove: () => Promise<unknown>): Promise<boolean> {
+      anew();
+      const [{ desks: kept }, gone] = await Promise.all([desks.store.desksNow(), desks.deletedRacks()]);
+      const left = leftWithoutRack(
+        kept.map(({ desk }) => desk),
+        new Set(racks),
+        gone,
+      );
+      const done: string[] = [];
+      const takeBack = async () => {
+        for (const desk of done.reverse()) await hub.stepOn(DESK + desk, 'undo');
+      };
+      for (const { id, things } of left) {
+        const ops = things.flatMap((thing): DeskOp[] => (thing.rack ? [{ takeAway: { thing: thing.id } }] : []));
+        const made = onDesk(desk => desk.apply(ops, 'Deleted a rack'));
+        if (!(await hub.together([{ id: DESK + id, make: made }]))) {
+          await takeBack();
+          return false;
+        }
+        done.push(id);
+      }
+      try {
+        await remove();
+      } catch (cause) {
+        await takeBack();
+        throw cause;
+      }
+      keepDeletions({ undo: racks, ...(done.length && { desks: { undo: done } }) });
+      await view.gather();
+      const { rack } = view.now();
+      if (rack !== null && racks.includes(rack)) await view.stay(true);
+      return true;
     },
     /** Says what went wrong where no document does. */
     fail: (error: string) => page.set({ error }),
@@ -306,7 +362,7 @@ export function createRacks(
       if (!ops.length) return false;
       const made = onDesk(desk => desk.apply(ops, 'Deleted a desk'));
       const done = await gathered(hub.together([{ id: key, make: made }]));
-      if (done) keepDeletions({ undo: { racks: [], desk: id } });
+      if (done) keepDeletions({ undo: [], desks: { undo: [id] } });
       return done;
     },
     /**

@@ -6,6 +6,7 @@ import { isLocked, versions } from '../model/workspace';
 import { AS_LOCKED } from '../store/planningClient';
 import type { RackSizes } from '../store/useRackSizes';
 import type { Planner } from '../usePlanner';
+import type { DeskRow } from './useDeskRows';
 import { NameForm, Rows, RowWithTools, when } from './parts';
 
 type Props = {
@@ -19,7 +20,7 @@ type Props = {
   onShowDeleted(show: boolean): void;
   onHere(id: string): void;
   /** The desks without a rack, listed like the racks. */
-  desks: readonly { id: string; name: string; detail: string; openNow: boolean }[];
+  desks: readonly DeskRow[];
   onOpenDesk(id: string): void;
   onDeleteDesk(id: string): void;
   onOpen(id: string): void;

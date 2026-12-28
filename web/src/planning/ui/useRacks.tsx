@@ -13,8 +13,8 @@ import type { Planner } from '../usePlanner';
 import { DeleteQuestion } from './DeleteQuestion';
 import { NewRackSheet } from './NewRackSheet';
 import { startDesk, startRack } from './startRack';
-import { useGear } from '../../client/gear';
-import { deskTitle, devicesOn } from '../../model/desk/deskTitle';
+import { deskTitle } from '../../model/desk/deskTitle';
+import { useDeskRows } from './useDeskRows';
 import { cablesInto } from '../../model/desk/around';
 import { pageDesks } from '../../client/store/pageDesks';
 import { useKept } from '../../client/store/useKept';
@@ -96,8 +96,8 @@ export function useRacks(
     else if (coming && previews) workbench.camera({ to: coming === 'bare' ? 'desk' : 'rack' });
   }, [choosingCase, coming === 'bare' || (coming && shapeOf(coming))]);
   // The question names the desk cables that go with the rack, so it waits for the desks.
-  const desks = useKept(pageDesks, held => held, doomed !== null || isOpen),
-    gear = useGear(isOpen);
+  const desks = useKept(pageDesks, held => held, doomed !== null),
+    deskRows = useDeskRows(workbench, isOpen);
   useEffect(() => {
     const { value, trouble } = pageDesks.held();
     if (doomed === null || value || !trouble) return;
@@ -106,52 +106,16 @@ export function useRacks(
   }, [doomed, desks]);
   const latest = useRef(planner);
   latest.current = planner;
-  const latestWorkbench = useRef(workbench);
-  latestWorkbench.current = workbench;
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
 
   const { open, families, workspace } = planner,
     { openSheet } = workbench;
-  /** The desks without a rack: what is listed beside the racks, as each is found in no other way. */
-  const known = new Map(gear.map(device => [device.id, device])),
-    racked = new Set(versions(workspace).map(({ id }) => id)),
-    looseDesks = (desks.value?.desks ?? []).flatMap(({ desk }) => {
-      const devices = devicesOn(desk, known);
-      if (!devices.length || desk.things.some(thing => thing.rack && racked.has(thing.rack))) return [];
-      const openNow = workbench.deskName !== null && desk.id === workbench.desk?.id;
-      return [
-        {
-          id: desk.id,
-          name: deskTitle(devices),
-          detail: [
-            openNow && 'Open now',
-            counted(devices.length, 'device'),
-            desk.cables.length > 0 && counted(desk.cables.length, 'cable'),
-          ]
-            .filter(Boolean)
-            .join(openNow ? ' · ' : ', '),
-          openNow,
-        },
-      ];
-    });
-  const openListed = (id: string) => {
-    openSheet(null);
-    void workbench.openDesk(id).then(done => done && latestWorkbench.current.camera({ to: 'desk' }));
-  };
-  const deleteListed = (id: string) => {
-    const name = looseDesks.find(desk => desk.id === id)!.name;
-    setHere(null);
-    void workbench.deleteDesk(id).then(done => {
-      if (done)
-        latestWorkbench.current.notify({
-          text: `Deleted ${name}`,
-          ofOwnRacks: true,
-          action: { label: 'Undo', run: () => latestWorkbench.current.undo() },
-        });
-    });
-  };
   /** The desk the list points at, if it points at one; then the keys are about it. */
-  const pointedDesk = looseDesks.find(({ id }) => id === here);
+  const pointedDesk = deskRows.rows.find(({ id }) => id === here);
+  const deleteDesk = (id: string) => {
+    setHere(null);
+    deskRows.remove(id);
+  };
   const chosen = pointedDesk ? undefined : (planner.versions.find(({ id }) => id === here) ?? open);
 
   const showScreen = (deletedToo = false) => {
@@ -288,7 +252,7 @@ export function useRacks(
       id: 'planning.racks.delete',
       title: pointedDesk ? 'Delete this desk' : 'Delete this rack…',
       keys: ['delete', 'backspace'],
-      run: () => (pointedDesk ? deleteListed(pointedDesk.id) : askToDelete(chosen!.id)),
+      run: () => (pointedDesk ? deleteDesk(pointedDesk.id) : askToDelete(chosen!.id)),
       ...during,
       when: () => !renaming && !doomed && (!!pointedDesk || (!!chosen && canDelete(workspace, chosen.id))),
     },
@@ -337,9 +301,9 @@ export function useRacks(
         onRenamed={() => setRenaming(null)}
         onDuplicate={duplicate}
         onDelete={askToDelete}
-        desks={looseDesks}
-        onOpenDesk={openListed}
-        onDeleteDesk={deleteListed}
+        desks={deskRows.rows}
+        onOpenDesk={deskRows.open}
+        onDeleteDesk={deleteDesk}
         onNew={() => {
           if (!rack) workbench.putNextRackOnDesk(true);
           openSheet(NEW_RACK);
