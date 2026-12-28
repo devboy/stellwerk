@@ -45,7 +45,7 @@ pi mcp add stellwerk -- npx -y https://github.com/devboy/stellwerk/releases/down
 
 In omp, type `/mcp add stellwerk --scope user -- npx -y https://github.com/devboy/stellwerk/releases/download/v<version>/stellwerk-mcp.tgz`. Then start a new agent session and give it the sentence with the code the page shows: `Use the stellwerk MCP tools: connect with code <code>`.
 
-A page served from your own computer, such as a build made with `VITE_AGENT=1`, gets the install line the page shows for a build of your own: it points at the bridge you packed and names the page with `--page`, for example `--page http://127.0.0.1:4829`.
+A page served from your own computer or your own site gets `--page` with its address in the line the panel shows, for example `--page http://127.0.0.1:8123`, so copy that line rather than one above.
 
 The agent can read the desk, find modules and gear, add, move and remove modules, add and remove devices, plug, replug and unplug cables, colour and tag cables, and set knobs. It cannot arrange desks, make or delete racks or desks, share, import, change settings, or undo for you.
 
