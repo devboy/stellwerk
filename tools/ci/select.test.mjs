@@ -125,7 +125,7 @@ test('a change of definitions alone runs the parser and nothing of the app', () 
 
 test('a run that publishes builds and tries the page that the definitions are in', () => {
   const found = jobs(select(BATCH), { publishing: true });
-  assert.deepEqual([found.run, found.faces, found.light], [['definitions', 'page'], true, true]);
+  assert.deepEqual([found.run, found.faces, found.light], [['definitions', 'page'], false, true]);
   assert.equal(jobs(select(['web/src/main.tsx']), { publishing: true }).light, false);
 });
 

@@ -3,11 +3,13 @@
 // $GITHUB_OUTPUT. Where it cannot tell what changed, everything runs.
 //
 // A pull request is held against the branch it goes into. A push to main or to `join/…` is held against the commit
-// that was published last, so that nothing unpublished is ever left unchecked. A nightly run takes everything, and so
-// does one started by hand, unless it names a commit in SINCE.
+// that was published last, so that nothing unpublished is ever left unchecked; where all of it was already checked as it
+// stands (proven.mjs), main only builds the page, tries it and publishes it. A nightly run takes everything, and so does
+// one started by hand, unless it names a commit in SINCE.
 import { appendFileSync } from 'node:fs';
 import { EVERYTHING } from './areas.mjs';
 import { api, lastPublished, run } from './github.mjs';
+import { proven } from './proven.mjs';
 import { jobs, select } from './select.mjs';
 
 const { GITHUB_EVENT_NAME: event, GITHUB_REF: ref, GITHUB_SHA: sha } = process.env;
@@ -47,7 +49,11 @@ function checks() {
     const since = base();
     if (!since) return { why: `${event}: everything`, checks: EVERYTHING };
     const paths = changed(since);
-    return { why: `${paths.length} path(s) changed since ${since}`, checks: select(paths) };
+    const found = select(paths),
+      why = `${paths.length} path(s) changed since ${since}`;
+    if (event !== 'push' || ref !== 'refs/heads/main' || !proven(since)) return { why, checks: found };
+    const published = found.some(check => check === 'page' || check === 'published');
+    return { why: `${why}, all of it checked in its pull requests`, checks: published ? ['published'] : [] };
   } catch (error) {
     return { why: `what changed is unknown, so everything runs: ${error.message}`, checks: EVERYTHING };
   }

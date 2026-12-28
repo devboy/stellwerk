@@ -33,6 +33,7 @@ export function jobs(checks, { publishing = false } = {}) {
   const light = publishing && checks.includes('published') && !run.includes('page');
   if (light) run.push('page');
   if (targets.length || checks.includes('sounds')) run.push('unit');
-  const faces = run.some(job => APP.includes(job));
+  // Drawn ahead for jobs that would otherwise each draw them; one alone draws its own.
+  const faces = !light && run.some(job => APP.includes(job));
   return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' '), faces, light };
 }

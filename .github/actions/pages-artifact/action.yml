@@ -1,0 +1,28 @@
+name: Page to publish
+description: Puts a built page, with the files still wanted of the one online, where publishing takes it from
+inputs:
+  site:
+    description: The folder of the built page
+    required: true
+runs:
+  using: composite
+  steps:
+    # A page left open over this release still finds the parts it has not loaded yet.
+    - run: node tools/release/keepPreviousAssets.mjs "$SITE"
+      shell: bash
+      env:
+        SITE: ${{ inputs.site }}
+    # As actions/upload-pages-artifact packs it, but replacing what an earlier attempt left under the name, and not
+    # pressing pictures that are pressed already.
+    - run: tar --dereference --hard-dereference --directory "$SITE" -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github --exclude='.[^/]*' .
+      shell: bash
+      env:
+        SITE: ${{ inputs.site }}
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: github-pages
+        path: ${{ runner.temp }}/artifact.tar
+        retention-days: 1
+        compression-level: 0
+        overwrite: true
+        if-no-files-found: error

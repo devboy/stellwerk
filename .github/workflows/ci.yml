@@ -244,9 +244,12 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
       # Kept for publishing. Every part builds the same page, and publishing waits for all of them.
-      - if: >-
-          matrix.part == 1 && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-          && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/join/'))
+      - if: matrix.part == 1 && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: ./.github/actions/pages-artifact
+        with:
+          site: build/site
+      # Of a join, for the run on main that publishes it.
+      - if: matrix.part == 1 && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/join/')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tried-page
@@ -289,10 +292,27 @@ jobs:
     needs: [select, content, unit, go, server, desk, pointer, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {}
+    permissions:
+      contents: read
     steps:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
+      # Marks the tree that has passed, for the run on main of a merge that gives the same one: see tools/ci/proven.mjs.
+      - if: github.event_name == 'pull_request'
+        id: tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" -q .tree.sha)
+          echo "sha=$tree" >> "$GITHUB_OUTPUT"
+          echo "$GITHUB_SHA" > proven
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proven-${{ steps.tree.outputs.sha }}
+          path: proven
+          retention-days: 7
+          overwrite: true
 
   # Never back: a run of an older commit, started again by hand, leaves the page as it is.
   newest:
@@ -333,24 +353,21 @@ jobs:
     concurrency:
       group: pages
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A page tried in this run is already where `deploy` takes it from. That of a join is fetched from its run.
+      - if: needs.select.outputs.tried
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The page that was tried: in the run of the join, or else in this one.
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.select.outputs.tried
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: tried-page
           path: build/site
-          run-id: ${{ needs.select.outputs.tried || github.run_id }}
+          run-id: ${{ needs.select.outputs.tried }}
           github-token: ${{ github.token }}
-      # A page left open over this release still finds the parts it has not loaded yet.
-      - run: node tools/release/keepPreviousAssets.mjs build/site
-      # Named by the attempt: what a failed one uploaded stays, and two of one name stop the deployment for good.
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - if: needs.select.outputs.tried
+        uses: ./.github/actions/pages-artifact
         with:
-          name: github-pages-${{ github.run_attempt }}
-          path: build/site
+          site: build/site
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
