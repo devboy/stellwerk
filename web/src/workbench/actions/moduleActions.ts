@@ -29,7 +29,8 @@ export function handActions(w: WorkbenchInside, { empty, oneOrMore, ids }: Chose
       id: 'copy',
       title: oneOrMore ? `Copy ${many} into the hand` : 'Copy what is under the pointer into the hand',
       words: 'duplicate pipette same',
-      group: 'Modules',
+      // Without a rack only cables are copied.
+      group: w.rack ? 'Modules' : 'Cables',
       keys: ['q', 'mod+d'],
       when: () => empty,
       run: copy,
@@ -38,7 +39,7 @@ export function handActions(w: WorkbenchInside, { empty, oneOrMore, ids }: Chose
     {
       id: 'hand.empty',
       title: 'Empty the hand',
-      group: 'Modules',
+      group: w.rack ? 'Modules' : 'Cables',
       keys: ['q', 'mod+d'],
       when: () => !empty,
       run: w.putBack,

@@ -8,7 +8,7 @@ const PANELS = [
 ] as const;
 
 /** How the rack is shown. Nothing here changes the project. */
-export function DisplaySheet({ display, onClose }: { display: Display; onClose(): void }) {
+export function DisplaySheet({ display, rack, onClose }: { display: Display; rack: boolean; onClose(): void }) {
   const near = PANELS.find(([opacity]) => opacity === display.faceplateOpacity)?.[1] ?? '';
   return (
     <Sheet title="Display" onClose={onClose}>
@@ -74,7 +74,11 @@ export function DisplaySheet({ display, onClose }: { display: Display; onClose()
         />
         <Toggle label="Studio around the rack" on={display.studioEnvironment} onChange={display.setStudioEnvironment} />
         <Toggle label="Animations" on={display.animations} onChange={display.setAnimations} />
-        <Toggle label="Sounds of plugs and modules" on={display.sounds} onChange={display.setSounds} />
+        <Toggle
+          label={rack ? 'Sounds of plugs and modules' : 'Sounds of plugs'}
+          on={display.sounds}
+          onChange={display.setSounds}
+        />
         <Toggle label="Rulers in the flat view" on={display.showRulers} onChange={display.setShowRulers} />
         <Toggle label="Show the frame rate" on={display.meter} onChange={display.setMeter} />
       </div>

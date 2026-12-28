@@ -223,3 +223,21 @@ test('without a rack in view no module or rack action is offered, but patch, sea
   for (const id of ['search', 'patch', 'keys', 'undo', 'redo', 'cable.take', 'about', 'display'])
     assert.ok(ids.includes(id), id);
 });
+
+test('without a rack no command speaks of modules', () => {
+  for (const { workbench } of states()) {
+    if (workbench.hand.kind === 'modules' || workbench.selection.kind === 'modules' || workbench.focusedId) continue;
+    const rackless = new Proxy(workbench, {
+      get: (known, key) => (key === 'rack' ? null : key === 'wiring' ? { project } : Reflect.get(known, key)),
+    });
+    const spoken = coreActions(rackless).filter(({ title }) => /\bmodules?\b/i.test(title));
+    assert.deepEqual(
+      spoken.map(({ title }) => title),
+      [],
+    );
+    assert.ok(
+      coreActions(rackless).every(({ group }) => group !== 'Modules'),
+      'no heading for modules either',
+    );
+  }
+});

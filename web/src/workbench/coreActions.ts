@@ -62,7 +62,7 @@ export function coreActions(w: WorkbenchInside): Action[] {
 
     {
       id: 'search',
-      title: 'Search modules, jacks, cables and commands',
+      title: rack ? 'Search modules, jacks, cables and commands' : 'Search jacks, cables and commands',
       words: 'find',
       group: 'Find',
       keys: ['mod+k', '/', 'mod+f'],

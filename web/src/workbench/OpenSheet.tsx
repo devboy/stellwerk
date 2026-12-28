@@ -47,6 +47,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
             ...coreActions(workbench),
             ...features.flatMap(feature => feature.actions).filter(({ during }) => !during),
           ]}
+          rack={!!workbench.rack}
           onClose={close}
         />
       );
@@ -85,7 +86,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
       );
     }
     case 'display':
-      return <DisplaySheet display={view.display} onClose={close} />;
+      return <DisplaySheet display={view.display} rack={!!workbench.rack} onClose={close} />;
     case 'about':
       return <AboutSheet onClose={close} />;
     default:

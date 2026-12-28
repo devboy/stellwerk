@@ -265,6 +265,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       return editing.openDesk(next);
     },
     hand: carried,
+    pulledOfDesk: !!table?.cableInHand?.cable,
     turning,
     takeCable,
     pullPlug: hand.pullPlug,

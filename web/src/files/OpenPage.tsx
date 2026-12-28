@@ -22,6 +22,8 @@ type Props = {
   onExample(name: string): void;
   onCopyExample(name: string): Promise<boolean>;
   onRacks(): void;
+  /** No rack is in view, so none of them is another one. */
+  rackless: boolean;
   onClose(): void;
 };
 
@@ -52,7 +54,8 @@ function Found({ looked: { file, found, problem }, main, onOpen }: { looked: Loo
 
 /** The one way in: drop anything here or choose it, and it says what it found. */
 export function OpenPage(props: Props) {
-  const { files, where, examples, onWhere, onFiles, onOpen, onExample, onCopyExample, onRacks, onClose } = props;
+  const { files, where, examples, onWhere, onFiles, onOpen, onExample, onCopyExample, onRacks, rackless, onClose } =
+    props;
   const input = useRef<HTMLInputElement>(null),
     [over, setOver] = useState(false);
   const bringsRack = files.some(({ found }) => found && KINDS[found.kind].rack);
@@ -108,7 +111,7 @@ export function OpenPage(props: Props) {
           <p className="k-small">
             From ModularGrid: open the rack’s data sheet, export it as CSV, and open that file here.
           </p>
-          <Button onClick={onRacks}>My other racks</Button>
+          <Button onClick={onRacks}>{rackless ? 'My racks' : 'My other racks'}</Button>
         </footer>
       </div>
     </Sheet>

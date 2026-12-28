@@ -50,7 +50,9 @@ export default function PageDesk({ workbench, live }: Props) {
             Share
           </h2>
           <p className="k-small">
-            Send a link, or make a page others can look at. Neither publishes anything by itself.
+            {rack
+              ? 'Send a link, or make a page others can look at. Neither publishes anything by itself.'
+              : 'Send a link. It publishes nothing by itself.'}
           </p>
         </div>
         <IconButton icon="close" label="Close" keys={['Esc']} side="left" onClick={() => workbench.openSheet(null)} />

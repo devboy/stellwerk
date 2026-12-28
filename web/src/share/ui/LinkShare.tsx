@@ -114,7 +114,12 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
           <p className="k-small">{link.standIns.join(', ')}. Width, cables and settings go along; the faces do not.</p>
         </details>
       )}
-      <Toggle label="With my notes" detail="On modules, cables and tags" on={notes} onChange={setNotes} />
+      <Toggle
+        label="With my notes"
+        detail={inView ? 'On modules, cables and tags' : 'On cables and tags'}
+        on={notes}
+        onChange={setNotes}
+      />
     </section>
   );
 }

@@ -172,6 +172,7 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
           // Without a rack there is none to stand beside, so nothing is asked.
           where={workbench.desk && workbench.rack ? where : null}
           onWhere={setWhere}
+          rackless={!workbench.rack}
           onFiles={take}
           onOpen={looked => void open(looked)}
           examples={examples}
