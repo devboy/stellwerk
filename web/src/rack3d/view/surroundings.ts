@@ -60,6 +60,8 @@ export type SurroundingParts = {
   room: Room;
   picker: Picker;
   desk(): DeskScene | null;
+  /** Whether there are pins, for which the holder has clip leads. */
+  pins(): boolean;
   studioVisible(): boolean;
   /** Names what is open, so that the room glides only while that stays the same. */
   opened(): string;
@@ -102,6 +104,7 @@ export function createSurroundings({
   room,
   picker,
   desk,
+  pins,
   studioVisible,
   opened,
 }: SurroundingParts): Surroundings {
@@ -155,7 +158,7 @@ export function createSurroundings({
     holder.updateMatrixWorld(true);
   };
 
-  const setup = () => ({ right: desk()?.holder?.right, apart: !!desk()?.holder?.stand });
+  const setup = () => ({ right: desk()?.holder?.right, apart: !!desk()?.holder?.stand, clips: pins() });
 
   return {
     *arrange() {
@@ -181,6 +184,7 @@ export function createSurroundings({
         next.desk,
         shown?.studio,
         shown?.holder,
+        pins(),
         ...all.map(({ unit, place }) => [unit.key, place]),
       ]);
       // While a thing is moved, cables go on resting on what they did; all of them hang anew once it is down.

@@ -37,7 +37,7 @@ function CableLine({ cable, from, to, faded, selected }: PluggedCable & { faded:
   const path = hangingPath(from, to);
   return (
     <g
-      className={`rack2d-cable-wrap${selected ? ' selected' : ''}`}
+      className={`rack2d-cable-wrap${from.pin && to.pin ? ' rack2d-clip-lead' : ''}${selected ? ' selected' : ''}`}
       style={own(cable.color)}
       data-testid={`rack-cable-${cable.id}`}
       data-connection-id={cable.id}
@@ -55,6 +55,40 @@ function CableLine({ cable, from, to, faded, selected }: PluggedCable & { faded:
   );
 }
 
+/** What a click on this end means. */
+const identityOf = (plug: PlugPlace) => ({
+  'data-plug': '',
+  'data-cable-id': plug.cable.id,
+  'data-side': plug.side,
+  'data-jack-instance': plug.endpoint.instanceId,
+  'data-jack-port': plug.endpoint.portId,
+});
+
+/** How long a clip is drawn that bites nothing. */
+const LOOSE_CLIP_MM = 5.5;
+
+/** A crocodile clip from above: its jaws on the pin, its sleeve in the colour of the lead, which leaves it at `at`. */
+export function Clip({
+  at,
+  pin = { x: at.x, y: at.y - LOOSE_CLIP_MM },
+  colour,
+  plug,
+}: Pick<PlugPlace, 'at' | 'pin'> & { colour: string; plug?: PlugPlace }) {
+  const long = Math.hypot(at.x - pin.x, at.y - pin.y),
+    turn = (Math.atan2(at.y - pin.y, at.x - pin.x) * 180) / Math.PI;
+  return (
+    <g
+      {...(plug && identityOf(plug))}
+      className="rack2d-plug rack2d-clip"
+      style={own(colour)}
+      transform={`translate(${pin.x} ${pin.y}) rotate(${turn})`}
+    >
+      <path className="rack2d-clip-jaws" d={`M-.4 -.5L${long * 0.5} -1.2M-.4 .5L${long * 0.5} 1.2`} />
+      <rect x={long * 0.36} y="-1.35" width={long * 0.66} height="2.7" rx="1.1" className="rack2d-plug-body" />
+    </g>
+  );
+}
+
 /** A plug from above. One with another plug on it shows the socket on its back that the other sits in. */
 export function Plug({
   at,
@@ -67,13 +101,7 @@ export function Plug({
   colour: string;
   /** What a click on it means; a plug in the user's hand has none. */ plug?: PlugPlace;
 }) {
-  const identity = plug && {
-    'data-plug': '',
-    'data-cable-id': plug.cable.id,
-    'data-side': plug.side,
-    'data-jack-instance': plug.endpoint.instanceId,
-    'data-jack-port': plug.endpoint.portId,
-  };
+  const identity = plug && identityOf(plug);
   const top = level === count - 1;
   return (
     <g
@@ -150,9 +178,12 @@ export const RackCables = memo(function RackCables({
       selected={selected.has(cable.cable.id) || marked.includes(cable.cable.id)}
     />
   );
-  const plugOf = (plug: PlugPlace) => (
-    <Plug key={`${plug.cable.id}-${plug.side}`} {...plug} plug={plug} colour={plug.cable.color || DEFAULT_COLOUR} />
-  );
+  const plugOf = (plug: PlugPlace) => {
+    const End = plug.pin ? Clip : Plug;
+    return (
+      <End key={`${plug.cable.id}-${plug.side}`} {...plug} plug={plug} colour={plug.cable.color || DEFAULT_COLOUR} />
+    );
+  };
   return (
     <g className="rack2d-cables" role="group" aria-label="Patch cables">
       <SteppedBack away={highlighted !== null} solid={STEPPED_BACK.sheath}>

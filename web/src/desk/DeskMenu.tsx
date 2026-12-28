@@ -67,7 +67,7 @@ export function DeskCableMenu({ workbench, cable, from, to, onColor, onNote, onU
     >
       <p className="cable-menu__name">
         <span>{from}</span>
-        <i aria-hidden="true">→</i>
+        <i aria-hidden="true">{cable.joint}</i>
         <span>{to}</span>
       </p>
       {(cable.loose.from || cable.loose.to) && <p className="cable-menu__warning">Loose: that jack is gone</p>}

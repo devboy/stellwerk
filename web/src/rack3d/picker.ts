@@ -3,6 +3,7 @@ import { turnedBy } from '../hardware/controlFootprint.ts';
 import { outlineContains, type AnchorOutlines } from '../hardware/controlOutline.ts';
 import {
   JACK_RING_MM,
+  ringRadiusMm,
   PANEL_FRONT_Z,
   PANEL_SURFACE_Z,
   type Bulk,
@@ -263,7 +264,7 @@ export function createPicker(): Picker {
           if (site.kind !== 'port') continue;
           const along = (site.seat - o.z) / d.z,
             away = Math.hypot(o.x + d.x * along - site.x, o.y + d.y * along - site.y) * unit;
-          if (away > JACK_RING_MM * unit || away >= least || hidden(panel, along * unit)) continue;
+          if (away > ringRadiusMm(site.socket) * unit || away >= least || hidden(panel, along * unit)) continue;
           least = away;
           nearest = { panel, site, distance: along * unit, exact: true };
         }

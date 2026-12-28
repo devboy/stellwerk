@@ -164,6 +164,14 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So a click on a cable in the holder takes it, and only a click on its steel chooses it; plant, lamp, cactus and headphones have no action, and a click chooses them.
 - The cable holder hangs at the left of the first rack. Chosen, it offers "Other side" and "Stand on the desk"; as a stand it is moved like the rest of the studio (G) and offers "Hang on the rack". A case too low to hang it on has the stand only. It holds no cables that count: it is there to take a new one from.
 
+## Pins and clip leads
+
+Some instruments are patched with bare pins and crocodile clips. A clip lead goes from pin to pin and a patch cable from jack to jack; nothing joins the two. A clip lead is taken, plugged, coloured, tagged, noted, listed and undone as a cable is.
+
+- The cable holder offers clip leads beside the cables while something in view has pins. **C** over a pin takes a clip lead from it; **C** over nothing takes a lead that is whatever its first end goes into.
+- A pin takes up to four clips. They fan out around it, so each can be pointed at; none is on top.
+- Where neither pin says which way the signal goes, the two are written with a dash instead of an arrow, and the lead is called "clip lead, pin to pin".
+
 ## Modules in the hand
 
 They snap to HP. Free stretches they fit into are framed all the time. A 1U module for which the case has no row of its format makes the case open an empty one at every place; the one it is put into stays, in the same save as the module, and the bar offers "Add a 1U row". The arrows and the next free place go only to rows that take what is in the hand. When no row of the case has room for them, even with everything slid together, the bar says so once and offers the desk and a wider case. A module that has no place yet is offered the first free one; the pointer takes over as soon as it moves. At the pointer there are three cases, shown and written before the click: free; fits if neighbours slide into free space (they show it, and slide back when the pointer leaves); doesn't fit, with the reason, and a click does nothing. Several modules from the desk, or some from the desk and some from the rack, stand side by side in the hand. Locked modules never slide. Neighbours never change their order and are never swapped.

@@ -46,6 +46,8 @@ export type LentDeskCable = {
   color?: string;
   /** What its two ends are plugged into. */
   names: readonly [string, string];
+  /** Between those names: an arrow, or a dash for a plain connection of two pins. */
+  joint: '→' | '–';
   tags: readonly string[];
 };
 /** The desk with all on it, as it is when the scene is lent. */

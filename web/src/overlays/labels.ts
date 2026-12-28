@@ -13,7 +13,8 @@ import { indexProject } from '../model/projectIndex.ts';
 import { patchOf, type SceneProps } from '../views/scene.ts';
 import type { Patched, Placed } from '../model/patched.ts';
 import { namesOnCable } from '../model/tags.ts';
-import { connectionWords } from '../model/commands.ts';
+import { connectionWords, endpointInfo } from '../model/commands.ts';
+import { cableJoint, isPin } from '../model/leads.ts';
 
 export type Label = { title: string; detail?: string; warning?: boolean };
 
@@ -51,7 +52,8 @@ function jackLabel(patch: Patched, jack: Endpoint, named: boolean): Label {
         : named
           ? names.jack(jack)
           : names.place(jack);
-  return { title: withCables(name, jackStack(patch, jack).length), detail: warning ? JOINED : undefined, warning };
+  const pin = isPin(endpointInfo(patch, jack).port);
+  return { title: withCables(name, jackStack(patch, jack).length, pin), detail: warning ? JOINED : undefined, warning };
 }
 
 /** A jack that is not of the rack at hand: of a device, a speaker or another rack. It is read from the desk's patch. */
@@ -80,7 +82,11 @@ function cableLabel(patch: Patched, cableId: string, side: CableSide | null, cab
       detail: detail(`${side === 'from' ? 'to' : 'from'} ${names.place(cable[otherSide(side)])}`, warning && JOINED),
       warning,
     };
-  return { title: `${names.place(cable.from)} → ${names.place(cable.to)}`, detail: detail(warning && JOINED), warning };
+  return {
+    title: `${names.place(cable.from)} ${cableJoint(patch, cable)} ${names.place(cable.to)}`,
+    detail: detail(warning && JOINED),
+    warning,
+  };
 }
 
 /** A cable between things. One with an end out of its jack says so in its menu, which also names the chosen one. */
@@ -112,7 +118,8 @@ function pointedLabel(
     const jack = pointedDeskJack(desk, at);
     return jack ? deskJackLabel(project, desk, jack) : null;
   }
-  if (target.on === 'holder') return { title: 'Take a cable', detail: 'C' };
+  if (target.on === 'holder')
+    return target.lead === 'clip' ? { title: 'Take a clip lead' } : { title: 'Take a cable', detail: 'C' };
   if (target.on === 'cable' || target.on === 'plug')
     return cableLabel(project, target.cableId, target.on === 'plug' ? target.side : null, cableFact);
   const found = moduleAt(project, target.instanceId);

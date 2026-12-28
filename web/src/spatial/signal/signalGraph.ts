@@ -2,6 +2,7 @@ import type { Endpoint, Port } from '../../generated/contracts.ts';
 import type { Patched } from '../../model/patched.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isMidi } from '../../model/cableWords.ts';
+import { isPin } from '../../model/leads.ts';
 import { KINDS, type SignalKind } from './signalKinds.ts';
 
 /** One cable, read in the direction its signal takes. */
@@ -110,7 +111,8 @@ function spreadThroughMultiples(streams: Stream[], portAt: (endpoint: Endpoint) 
   const groups = new Map<string, Stream[]>();
   for (const stream of streams)
     for (const jack of [stream.source, stream.destination]) {
-      if (portAt(jack)?.direction !== 'both') continue;
+      // Pins without a direction are not one multiple: each is a node of its own.
+      if (portAt(jack)?.direction !== 'both' || isPin(portAt(jack))) continue;
       // Multiples with several groups number them in the names of their jacks.
       const key = `${jack.instanceId}:${/\d+/.exec(portAt(jack)!.label)?.[0] ?? ''}`,
         group = groups.get(key);

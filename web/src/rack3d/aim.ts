@@ -58,13 +58,10 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
   // What hangs in the holder is taken where nothing is in front of it, a cable that the pointer would choose included. A
   // jack that is wanted goes before both.
   const loose = ring ? null : world.holder(ray, holderReach(front, picked, !!cableInHand));
-  if (loose)
-    return {
-      target: { on: 'holder', color: loose.color },
-      gripOn: () => null,
-      onPlug: false,
-      hover: { holder: loose.color },
-    };
+  if (loose) {
+    const offer = { color: loose.color, lead: loose.lead };
+    return { target: { on: 'holder', ...offer }, gripOn: () => null, onPlug: false, hover: { holder: offer } };
+  }
   const moduleId = surface?.panel.instanceId,
     turned = project.instances.find(({ id }) => id === moduleId)?.rotationDeg === 180;
   const local = surface && surface.panel.object.worldToLocal(surface.point.clone());

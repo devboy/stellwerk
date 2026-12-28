@@ -19,7 +19,7 @@ const panel = { on: 'panel', instanceId: 'm' } as const,
   knob = { on: 'control', instanceId: 'm', id: 'cutoff' } as const;
 const plug = { on: 'plug', cableId: 'c', side: 'to', endpoint: { instanceId: 'm', portId: 'out' } } as const,
   cable = { on: 'cable', cableId: 'c' } as const,
-  holder = { on: 'holder', color: '#fff' } as const;
+  holder = { on: 'holder', color: '#fff', lead: 'clip' } as const;
 const targets: RackTarget[] = [panel, jack, knob, { on: 'nothing' }, plug, cable, holder];
 const clicks = (input: Omit<PressInput, 'target'>) => targets.map(target => meaningOfPress({ target, ...input }).click);
 
@@ -189,7 +189,7 @@ test('a click reaches exactly one handler', () => {
     'plug {"instanceId":"m","portId":"out"} true',
     'part {"on":"control","instanceId":"m","id":"cutoff"}',
     'cable "c" true',
-    'loose "#fff"',
+    'loose "#fff" "clip"',
     'down',
   ]);
 });

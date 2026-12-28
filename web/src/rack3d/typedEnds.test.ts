@@ -30,6 +30,7 @@ const PLUGS: Readonly<Record<NonNullable<Port['socket']> | 'jack', PlugKind | nu
   hdmi: 'hdmi',
   'hdmi-mini': 'hdmi-mini',
   toslink: 'optical',
+  pin: 'clip',
 };
 const ports: Port[] = Object.keys(PLUGS).map((name, index) => ({
   id: name,

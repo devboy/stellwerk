@@ -155,6 +155,17 @@ export function controlGlyph(
   );
 }
 
+/** A bare pin: a small dot in a thin ring, which no one takes for a jack. */
+export function pinGlyph(body: Outline, color?: string) {
+  if (body.shape !== 'circle') return null;
+  return (
+    <>
+      <circle r={body.radiusMm} className="rack2d-pin-ring" style={{ stroke: color }} />
+      <circle r={body.radiusMm * 0.45} className="rack2d-pin" />
+    </>
+  );
+}
+
 export function jackGlyph(body: Outline, color?: string) {
   if (body.shape !== 'circle') return null;
   const radius = body.radiusMm;

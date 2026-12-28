@@ -1,4 +1,5 @@
 /** What can be done on the desk right now, by what is chosen and what is in the hands. */
+import { isPin } from '../model/leads.ts';
 import { SPEAKERS, type DeskCable, type DeskEnd, type Port } from '../generated/contracts.ts';
 import type { DeskDoings } from './deskActions.ts';
 import type { Standing } from '../model/desk/layout.ts';
@@ -104,6 +105,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
         }
       : null,
     cable: {
+      pin: !!jack && isPin(now.jacksOf(jack.thing).find(({ id }) => id === jack.port)),
       take: empty && jack ? () => acts.takeCable(jack) : null,
       plug: hand === 'cable' && jack ? () => acts.plug(jack) : null,
       remove:

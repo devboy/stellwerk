@@ -1,3 +1,4 @@
+import { jointOf } from '../../model/leads.ts';
 import * as THREE from 'three';
 import { endName, portAt, type DeskParts } from '../../model/desk/cables.ts';
 import type { DeskScene } from '../../views/desk.ts';
@@ -43,6 +44,7 @@ export function lentTable(desk: DeskScene | null | undefined, standing: readonly
       to: to.thing,
       color,
       names: [endName(parts, from), endName(parts, to)] as const,
+      joint: jointOf(portAt(parts, from) ?? undefined, portAt(parts, to) ?? undefined),
       tags: desk.tags.flatMap(tag => (tags?.includes(tag.id) ? tag.label : [])),
     }));
   return { things, cables, chosen: desk.selectedThing };

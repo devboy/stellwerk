@@ -48,7 +48,7 @@ function view(options: { hand?: HandFull; loose?: string; at?: Record<number, Ra
   };
   const press = createPressMachine({
     hand: () => state.hand,
-    looseCable: () => state.loose,
+    looseCable: () => (state.loose === null ? null : { color: state.loose }),
     pullsPlugs: () => state.pulls,
     panning: () => state.panning,
     aim: at => ({ target: state.at[Math.round(at.x / 100) * 100] ?? nothing, grabbable: state.grabbable }),

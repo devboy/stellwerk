@@ -20,8 +20,15 @@ const LIMIT = 20;
 
 const answer = (value: unknown): Planned => ({ racks: new Map(), ops: [], value });
 
+/** `pin` marks a bare pin, which only a clip lead holds on to. */
 const jacksOf = (ports: readonly Port[]) =>
-  ports.map(({ id, label, direction, signal }) => ({ id, label, direction, ...(signal && { signal }) }));
+  ports.map(({ id, label, direction, signal, socket }) => ({
+    id,
+    label,
+    direction,
+    ...(signal && { signal }),
+    ...(socket === 'pin' && { pin: true }),
+  }));
 
 const knobsOf = (controls: readonly Control[], values: Readonly<Record<string, unknown>>) =>
   controls.map(control => {

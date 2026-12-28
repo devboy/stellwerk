@@ -4,6 +4,7 @@ import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
 import { cableHint } from './cableHint.ts';
 import { cableWords } from './cableWords.ts';
+import { LEAD_NAMES, leadFor, portNoun } from './leads.ts';
 import type { Patched } from './patched.ts';
 
 export function canRotateInstance(instance: Instance | undefined): boolean {
@@ -90,7 +91,7 @@ export function addCable(
 ): Project {
   const { port: a } = endpointInfo(project, first);
   const { port: b } = endpointInfo(project, second);
-  if (!a || !b || equalEndpoints(first, second)) throw new Error('Choose two different jacks.');
+  if (!a || !b || equalEndpoints(first, second)) throw new Error(`Choose two different ${portNoun(a)}s.`);
   const cables = project.patch.connections;
   if (
     cables.some(
@@ -99,7 +100,7 @@ export function addCable(
         (equalEndpoints(item.to, first) && equalEndpoints(item.from, second)),
     )
   )
-    throw new Error('These jacks already have a cable.');
+    throw new Error(`These ${portNoun(a)}s already have a ${LEAD_NAMES[leadFor(a)]}.`);
   const reverse = a.direction === 'in' || (b.direction === 'out' && a.direction !== 'out');
   const [from, to] = reverse ? [second, first] : [first, second];
   const cable: Connection = { id: 'cable-' + crypto.randomUUID(), from, to, color };
@@ -123,10 +124,10 @@ function withPlugOnTop(connections: readonly Connection[], cable: Connection, si
 export function repatchCable(project: Project, id: string, side: 'from' | 'to', endpoint: Endpoint): Project {
   const cable = project.patch.connections.find(item => item.id === id);
   const { port } = endpointInfo(project, endpoint);
-  if (!cable || !port) throw new Error('Choose another jack for this end of the cable.');
+  if (!cable || !port) throw new Error('Choose another place for this end of the cable.');
   if (equalEndpoints(cable[side], endpoint)) return project;
   const other = cable[side === 'from' ? 'to' : 'from'];
-  if (equalEndpoints(other, endpoint)) throw new Error('A cable must connect two different jacks.');
+  if (equalEndpoints(other, endpoint)) throw new Error(`A cable must connect two different ${portNoun(port)}s.`);
   if (
     project.patch.connections.some(
       item =>
@@ -135,7 +136,7 @@ export function repatchCable(project: Project, id: string, side: 'from' | 'to', 
           (equalEndpoints(item.to, endpoint) && equalEndpoints(item.from, other))),
     )
   ) {
-    throw new Error('These jacks already have a cable.');
+    throw new Error(`These ${portNoun(port)}s already have a ${LEAD_NAMES[leadFor(port)]}.`);
   }
   return {
     ...project,

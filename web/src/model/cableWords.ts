@@ -1,5 +1,6 @@
 /** What a cable between two jacks is called and what plugs into them. */
 import type { Port } from '../generated/contracts.ts';
+import { isPin } from './leads.ts';
 
 /** MIDI is one of the things a jack's signal names, as in "clock / MIDI" or "USB / MIDI". */
 export const isMidi = ({ signal = '' }: Pick<Port, 'signal'>) => signal.split('/').some(part => part.trim() === 'MIDI');
@@ -21,6 +22,7 @@ const PLUGS: Readonly<Record<Socket, string>> = {
   hdmi: 'HDMI',
   'hdmi-mini': 'HDMI',
   toslink: 'optical',
+  pin: 'clip',
 };
 /** Plugs whose cable carries its own kind of data, so that nothing else goes into them. */
 const ALONE: readonly string[] = ['USB', 'HDMI', 'optical'];
@@ -58,10 +60,11 @@ function midiPlug(port: Port): string {
 }
 
 /**
- * "MIDI, DIN to 3.5 mm TRS type A" for MIDI, "3.5 to 6.35 mm" where the two ends of anything else take different plugs,
- * else null.
+ * "clip lead, pin to pin" between pins, "MIDI, DIN to 3.5 mm TRS type A" for MIDI, "3.5 to 6.35 mm" where the two ends
+ * of anything else take different plugs, else null.
  */
 export function cableWords(from: Port, to: Port): string | null {
+  if (isPin(from) && isPin(to)) return 'clip lead, pin to pin';
   if (isMidi(from) || isMidi(to)) {
     const [a, b] = [midiPlug(from), midiPlug(to)];
     return `MIDI, ${a === b ? a : `${a} to ${b}`}`;
@@ -74,8 +77,12 @@ export function cableWords(from: Port, to: Port): string | null {
   return `${a} to ${b}${[a, b].every(plug => /^[\d.]+$/.test(plug)) ? ' mm' : ''}`;
 }
 
-/** Why no cable goes between these two jacks, or null. Unusual pairs work; only a plug of digital data doesn't. */
+/**
+ * Why no cable goes between these two, or null. Unusual pairs work; only a plug of digital data doesn't, and no lead has
+ * a clip at one end and a plug at the other.
+ */
 export function unpluggable(from: Port, to: Port): string | null {
+  if (isPin(from) !== isPin(to)) return 'A clip lead only goes from pin to pin';
   const a = plugOf(from),
     b = plugOf(to),
     alone = a === b ? undefined : [a, b].find(plug => ALONE.includes(plug));

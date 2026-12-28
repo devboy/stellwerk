@@ -2,6 +2,7 @@ import { createNames } from './names.ts';
 import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { endpointInfo } from './commands.ts';
 import { equalEndpoints } from './projectIndex.ts';
+import { isPin } from './leads.ts';
 import { perProject } from './perProject.ts';
 import type { Patched, Placed } from './patched.ts';
 
@@ -58,10 +59,14 @@ export const joinedOutputs = perProject((project: Patched): ((endpoint: Endpoint
   return endpoint => (outputs.get(root(jackKey(endpoint))) ?? 0) > 1;
 });
 
-/** Names a jack together with what is plugged into it, for example "Metropolix X - 2 cables". */
+/** Names a jack together with what is plugged into it, for example "Metropolix X - 2 cables" or "BD TRIG - 2 clips". */
 export function stackName(project: Placed, endpoint: Endpoint): string {
-  return withCables(createNames(project).place(endpoint), jackStack(project, endpoint).length);
+  return withCables(
+    createNames(project).place(endpoint),
+    jackStack(project, endpoint).length,
+    isPin(endpointInfo(project, endpoint).port),
+  );
 }
 
-export const withCables = (jack: string, count: number) =>
-  count ? `${jack} - ${count} cable${count === 1 ? '' : 's'}` : jack;
+export const withCables = (jack: string, count: number, pin = false) =>
+  count ? `${jack} - ${count} ${pin ? 'clip' : 'cable'}${count === 1 ? '' : 's'}` : jack;

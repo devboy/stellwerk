@@ -14,15 +14,15 @@ export function drawBox(surface: PressSurface, { press: { start } }: Pressed, to
 
 /** Dragged here from the holder at the edge, which lies over the view: a press that is pulling from the start, or null. */
 export function broughtIn(surface: PressSurface, at: PointerSample): Pressed | null {
-  const color = at.buttons === 1 ? surface.looseCable() : null;
-  if (color === null) return null;
+  const cable = at.buttons === 1 ? surface.looseCable() : null;
+  if (cable === null) return null;
   surface.capture(at.pointerId);
   return {
     phase: 'pull',
     pointerId: at.pointerId,
     press: beginBroughtIn(at, at.time),
     meaning: { drag: 'pull', click: null },
-    target: { on: 'holder', color },
+    target: { on: 'holder', ...cable },
     hand: 'empty',
     shift: false,
     last: at,

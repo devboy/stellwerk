@@ -31,6 +31,7 @@ export type DeskDoings = {
     takeAway: (() => void) | null;
   } | null;
   cable: {
+    /** The chosen jack is a bare pin. */ pin: boolean;
     /** Takes a new cable from the chosen jack. */ take: (() => void) | null;
     /** Plugs the cable in hand into the chosen jack. */ plug: (() => void) | null;
     /** The chosen cable of the desk, or the one that is out. */
@@ -175,7 +176,7 @@ export function deskActions(d: DeskDoings): Action[] {
   if (cable.plug)
     actions.push({
       id: 'desk.cable.plug',
-      title: 'Plug in at the chosen jack',
+      title: `Plug in at the chosen ${cable.pin ? 'pin' : 'jack'}`,
       group: 'Cables',
       keys: ['enter'],
       run: cable.plug,
@@ -184,11 +185,11 @@ export function deskActions(d: DeskDoings): Action[] {
   if (cable.take)
     actions.push({
       id: 'desk.cable.take',
-      title: 'Take a cable from this jack',
+      title: cable.pin ? 'Take a clip lead from this pin' : 'Take a cable from this jack',
       group: 'Cables',
       keys: ['c'],
       run: cable.take,
-      hint: { label: 'Cable from here', rank: 0 },
+      hint: { label: cable.pin ? 'Clip lead from here' : 'Cable from here', rank: 0 },
     });
   if (cable.remove)
     actions.push({

@@ -72,6 +72,7 @@ export function PrintedSteps({
                         <td className="printed-steps__colour">
                           <i style={{ borderColor: step.color }} data-tone={toneOf(step.color)} />
                           {colorName(step.color)}
+                          {step.ends[0].pin && step.ends[1].pin && <small>clip lead, pin to pin</small>}
                         </td>
                         <td>
                           {step.tags?.join(', ')}

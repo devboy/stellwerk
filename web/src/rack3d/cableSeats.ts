@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Connection, Endpoint } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import { chooseExits, type CoveredPlug, type Solid } from './cableExits.ts';
+import { fanClips } from './clipFan.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { STACK_HEIGHT, STACKABLE } from './plugShapes.ts';
 
@@ -26,7 +27,8 @@ export const NEW_CABLE = 'new';
 /** Higher stacks are drawn no higher than this. */
 export const MOST_LEVELS = 4;
 /**
- * Stacks the plugs on every jack in the order of the connections, the first at the bottom. A plug with another one on
+ * Seats the plugs: clips fan out around their pin, see `fanClips`, and plugs stack on their jack in the order of the
+ * connections, the first at the bottom. A plug with another one on
  * it lets its cable out sideways. The place of a plug that was pulled out stays free as long as it is in the hand,
  * because it goes back there; the plugged end of a new cable in hand is already on top.
  */
@@ -38,7 +40,8 @@ export function seatCables(
   /** Where the thing with these jacks stands. */
   standsAt: (instanceId: string) => THREE.Matrix4 | null = () => null,
 ): CableSeats {
-  const stacks = new Map<string, string[]>();
+  const stacks = new Map<string, string[]>(),
+    /** The jack or pin at the other end of each plug's cable. */ farEnds = new Map<string, string>();
   for (const cable of connections)
     for (const side of ['from', 'to'] as const) {
       const pulled = hand?.kind === 'replug' && hand.cableId === cable.id && hand.side === side;
@@ -47,6 +50,7 @@ export function seatCables(
         plug = pulled ? FREE_PLACE : seatKey(cable.id, side);
       if (stack) stack.push(plug);
       else stacks.set(key, [plug]);
+      farEnds.set(plug, endpointKey(cable[side === 'from' ? 'to' : 'from']));
     }
   if (hand?.kind === 'new')
     stacks.set(endpointKey(hand.from), [...(stacks.get(endpointKey(hand.from)) ?? []), NEW_CABLE]);
@@ -59,14 +63,30 @@ export function seatCables(
   for (const [key, stack] of stacks) {
     const jack = jacks.get(key);
     if (!jack) continue;
+    const free = stack.indexOf(FREE_PLACE),
+      plugged = stack.filter(plug => plug !== FREE_PLACE);
+    if (plugged.length) {
+      counts.set(key, plugged.length);
+      tops.set(key, plugged.at(-1)!);
+    }
+    if (jack.socket === 'pin') {
+      // One more than are on it, so that there is a seat for the next.
+      const fan = fanClips(
+        jack,
+        [...stack, undefined].map(plug => jacks.get((plug && farEnds.get(plug)) ?? '')?.position ?? null),
+      );
+      stack.forEach((plug, level) => {
+        if (level !== free) plugs.set(plug, fan[level]!);
+      });
+      next.set(key, fan[free < 0 ? stack.length : free]!);
+      continue;
+    }
     const at = (level: number): CableAnchor => ({
       position: jack.position.clone().addScaledVector(jack.normal, Math.min(level, MOST_LEVELS - 1) * STACK_HEIGHT),
       normal: jack.normal,
       ...(jack.socket && { socket: jack.socket }),
       ...(level > 0 && { onPlug: true }),
     });
-    const free = stack.indexOf(FREE_PLACE),
-      plugged = stack.filter(plug => plug !== FREE_PLACE);
     // Every plug on the jack, one above the other, with the top one's relief above them.
     const top = Math.min(stack.length, MOST_LEVELS) * STACK_HEIGHT + STACK_HEIGHT;
     columns.set(key, {
@@ -82,9 +102,6 @@ export function seatCables(
         covered.set(plug, { key: plug, jack: key, seat: seat.position, normal: jack.normal, toward: null });
     });
     next.set(key, at(free < 0 ? stack.length : free));
-    if (!plugged.length) continue;
-    counts.set(key, plugged.length);
-    tops.set(key, plugged.at(-1)!);
   }
   // In the order of the cables, so that a new one, which comes last, turns nothing that need not turn.
   const inOrder = connections.flatMap(cable =>

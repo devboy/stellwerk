@@ -1,6 +1,7 @@
 /** Which jack a reference means, and whether a cable may go between two of them. */
 import { SPEAKERS, type DeskCable, type DeskEnd } from '../../generated/contracts.ts';
 import { unpluggable } from '../cableWords.ts';
+import { portRefusal } from '../leads.ts';
 import { portAt, sameEnd, type DeskParts } from '../desk/cables.ts';
 import { isReal } from '../placement.ts';
 import { indexProject } from '../projectIndex.ts';
@@ -33,6 +34,25 @@ export function endOf(snapshot: Snapshot, ref: JackRef, kept: readonly DeskEnd[]
   return there ? end : refuse(`There is no jack "${ref.jack}" there`);
 }
 
+/** How many ends are in the jack or on the pin already, of the desk's cables and, in a rack, of its own. */
+export function endsAt(
+  { things, project }: DeskParts,
+  end: DeskEnd,
+  cables: readonly DeskCable[],
+  /** The cable that is being moved, which is not counted. */ moving?: string,
+): number {
+  const rack = things.find(({ id }) => id === end.thing)?.rack,
+    own = rack ? (project(rack)?.patch.connections ?? []) : [];
+  return (
+    cables.filter(({ id, from, to }) => id !== moving && (sameEnd(from, end) || sameEnd(to, end))).length +
+    own.filter(
+      ({ id, from, to }) =>
+        id !== moving &&
+        [from, to].some(({ instanceId, portId }) => instanceId === end.instance && portId === end.port),
+    ).length
+  );
+}
+
 /** Why no cable goes between these two jacks, or null. `misses` where the plug does not go into the jack. */
 export function jackRefusal(
   parts: DeskParts,
@@ -48,6 +68,11 @@ export function jackRefusal(
     return { text: 'These two are joined already', misses: false };
   const a = portAt(parts, from),
     b = portAt(parts, to),
-    why = a && b ? unpluggable(a, b) : null;
+    why =
+      a && b
+        ? (unpluggable(a, b) ??
+          portRefusal(a, undefined, endsAt(parts, from, cables, moving)) ??
+          portRefusal(b, undefined, endsAt(parts, to, cables, moving)))
+        : null;
   return why ? { text: why, misses: true } : null;
 }

@@ -58,6 +58,8 @@
 .rack2d-anchor-label { fill: #eef5f4; font-weight: 600; paint-order: stroke; stroke: #17272c; stroke-linejoin: round; pointer-events: none; }
 .rack2d-jack { fill: #bdcbd0; stroke: #f2f5f5; stroke-width: .8; }
 .rack2d-jack-hole { fill: #1c2b30; stroke: #839a9f; stroke-width: .6; }
+.rack2d-pin-ring { fill: #101416; stroke: #c9d2cf; stroke-width: .35; }
+.rack2d-pin { fill: #e8edeb; }
 .rack2d-touchpoint { fill: #b77a34; stroke: #f4d59c; stroke-width: .6; }
 .rack2d-jack-collar { stroke: #7d898c; stroke-width: .35; }
 .rack2d-knob { fill: #405c61; stroke: #a8c3c4; stroke-width: .8; }
@@ -91,6 +93,14 @@
 /* The shadow is a second line instead of a filter: filters cost more than the rest of the scene together. */
 .rack2d-cables path, :is(.rack2d-held-cable, .rack2d-falling-cable) path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .rack2d-cable { stroke-width: 2.1; }
+/* A clip lead is a single thin wire. */
+.rack2d-clip-lead .rack2d-cable { stroke-width: 1; }
+.rack2d-clip-lead .rack2d-cable-edge { stroke-width: 1.7; }
+.rack2d-clip-lead .rack2d-cable-shadow { stroke-width: 2.4; }
+.rack2d-clip-lead.selected .rack2d-cable-edge { stroke-width: 2.8; }
+.rack2d-held-cable.rack2d-clip-lead .rack2d-cable { stroke-width: 1.5; }
+.rack2d-held-cable.rack2d-clip-lead .rack2d-cable-edge { stroke-width: 3; }
+.rack2d-clip-jaws { fill: none; stroke: #c9d2cf; stroke-width: .75; stroke-linecap: round; }
 .rack2d-cable-edge { stroke: var(--rim, #0b1214); stroke-width: 3.1; }
 .rack2d-cable-shadow { stroke: #000; stroke-opacity: .28; stroke-width: 4.2; }
 /* Cables are thin, so they are also taken from close by. */

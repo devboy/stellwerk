@@ -1,6 +1,7 @@
 import { ColorRow } from './ColorRow';
 import { annotateCable, connectionWords, unusualCable } from '../model/commands';
 import { createNames } from '../model/names';
+import { cableJoint } from '../model/leads';
 import { joinedOutputs } from '../model/stacks';
 import type { RackInView, Workbench } from './api';
 import { CableWriting } from './CableWriting';
@@ -28,7 +29,8 @@ export function CableMenu({
   const end = (side: 'from' | 'to') => `${names.place(cable[side])}`;
   const warning =
     one && (joinedOutputs(project)(cable.from) ? 'two outputs are joined here' : unusualCable(project, cable));
-  const plugs = one ? connectionWords(project, cable) : null;
+  const plugs = one ? connectionWords(project, cable) : null,
+    joint = cableJoint(project, cable);
   // Several cables have a colour here only if they all have the same one.
   const color = project.patch.connections
     .filter(({ id }) => cableIds.includes(id))
@@ -49,7 +51,7 @@ export function CableMenu({
         <>
           <p className="cable-menu__name">
             <span>{end('from')}</span>
-            <i aria-hidden="true">→</i>
+            <i aria-hidden="true">{joint}</i>
             <span>{end('to')}</span>
           </p>
           {plugs && <p className="cable-menu__plugs">{plugs}</p>}

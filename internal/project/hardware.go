@@ -32,8 +32,11 @@ func validMidiType(p Port) bool {
 }
 
 func validPortLook(p Port) bool {
-	// A socket with a shell of its own has no nut to colour and no sleeve.
-	own := p.Socket == SocketDIN || p.Socket == SocketDINRing || p.Socket == SocketBNC
+	// A socket with a shell of its own has no nut to colour and no sleeve, and a pin has no nut at all.
+	own := p.Socket == SocketDIN || p.Socket == SocketDINRing || p.Socket == SocketBNC || p.Socket == SocketPin
+	if p.Socket == SocketPin && p.Nut != "" {
+		return false
+	}
 	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !own) &&
 		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(p.Socket.Values(), p.Socket)) && validTurn(p.TurnDeg)
 }

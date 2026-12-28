@@ -59,9 +59,15 @@ export type LookParts = {
 
 const hoverKey = (target: HoverTarget | null) =>
   target &&
-  [target.instanceId, target.site?.kind, target.site?.id, target.cable?.id, target.cable?.side, target.holder].join(
-    '|',
-  );
+  [
+    target.instanceId,
+    target.site?.kind,
+    target.site?.id,
+    target.cable?.id,
+    target.cable?.side,
+    target.holder?.lead,
+    target.holder?.color,
+  ].join('|');
 
 /** How the rack looks without anything moving: what is highlighted, which cables stand out, and where the light is. */
 export function createLook({
@@ -159,7 +165,10 @@ export function createLook({
             ? { lit: closeUp.cables, shown: null }
             : emphasis,
       ),
-      stand.show({ pointed: hovered?.holder ?? null, taken: hand && hand.kind !== 'replug' ? hand.color : null }),
+      stand.show({
+        pointed: hovered?.holder ?? null,
+        taken: hand && hand.kind !== 'replug' ? { color: hand.color, lead: hand.lead ?? 'patch' } : null,
+      }),
     ].some(Boolean);
     const drawn = [
       frames.show([...targets, ...chosenOnDesk()]),

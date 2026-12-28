@@ -7,6 +7,7 @@ import { changeTag, findTag, joinTags, leavesCables, removeTag, type Tag } from 
 import type { Workbench } from './api';
 import { ColorRow } from './ColorRow';
 import { useSavedText } from '../views/useSavedText';
+import { cableJoint } from '../model/leads';
 
 /** A cable between things on the desk, as far as a list says what it is. */
 export type DeskLine = { id: string; color: string; title: string };
@@ -37,10 +38,10 @@ function TagEditor({
   const project = rack?.project ?? NOTHING_PATCHED,
     names = createNames(project),
     cables: DeskLine[] = [
-      ...project.patch.connections.map(({ id, color = '', from, to }) => ({
-        id,
-        color,
-        title: `${names.place(from)} → ${names.place(to)}`,
+      ...project.patch.connections.map(cable => ({
+        id: cable.id,
+        color: cable.color ?? '',
+        title: `${names.place(cable.from)} ${cableJoint(project, cable)} ${names.place(cable.to)}`,
       })),
       ...between,
     ];

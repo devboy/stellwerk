@@ -2,6 +2,7 @@
  * The desk in the studio: it joins what stands there, what is chosen and held, what a click and the keys do, and what
  * both views get of it. The documents themselves are the client's.
  */
+import { isPin } from '../model/leads.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Holder, type Project } from '../generated/contracts.ts';
@@ -557,7 +558,7 @@ export function useDesk(options: Options) {
     spoken: spokenDesk({
       held: thingHand.now ? { name: thingHand.now.name, why: thingHand.why } : null,
       cableFrom,
-      jack: chosenPort ? { name: name(chosenEnd), direction: chosenPort.direction } : null,
+      jack: chosenPort ? { name: name(chosenEnd), direction: chosenPort.direction, pin: isPin(chosenPort) } : null,
       thing: chosen?.on === 'thing' ? (chosenThing?.name ?? (chosenDevice === SPEAKERS ? 'Speakers' : null)) : null,
       cable: chosenCable ? { from: name(chosenCable.from), to: name(chosenCable.to) } : null,
       plugs: hand.hand.kind === 'cable',

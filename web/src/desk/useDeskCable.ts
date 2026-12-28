@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { DeskCable, DeskEnd, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
-import { cableHome, endName, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
-import { jackRefusal } from '../model/edits/jacks.ts';
+import { cableHome, endName, portAt, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
+import { endsAt, jackRefusal } from '../model/edits/jacks.ts';
+import { leadFor, portRefusal, type Lead } from '../model/leads.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
@@ -53,10 +54,30 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
   const color = !carried ? hand.color : (carried.color ?? rackCable?.color ?? away?.moving?.color ?? hand.color);
   const jackRef = ({ thing, instance, port }: DeskEnd) => ({ thing, instance, jack: port });
 
+  /** Whether a first end may go in there; says why not. */
+  function takes(end: DeskEnd, lead: Lead | undefined) {
+    const port = portAt(parts, end),
+      why = port ? portRefusal(port, lead, endsAt(parts, end, cables)) : null;
+    if (why) {
+      hand.missJack();
+      notify(why);
+    }
+    return !why;
+  }
+
+  /** The kind of lead that goes into what is at this end. */
+  const leadAt = (end: DeskEnd) => {
+    const port = portAt(parts, end);
+    return port ? leadFor(port) : undefined;
+  };
+
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
     if (!carried || hand.saving()) return;
     if (!plugged) {
+      if (!takes(to, carried.kind === 'loose' ? carried.lead : undefined)) return;
+      const lead = leadAt(to);
+      if (lead) hand.settleLead(lead);
       setAway({ plugged: to, moving: null });
       return;
     }
@@ -96,13 +117,15 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
     plugRack: (jack: Endpoint) => void connect(rackEnd(jack)),
     /** Takes a new cable whose first plug is in this jack. */
     takeFrom(end: DeskEnd) {
-      hand.takeCable({ color: hand.color });
+      if (!takes(end, undefined)) return;
+      hand.takeCable({ color: hand.color, lead: leadAt(end) });
       setAway({ plugged: end, moving: null });
     },
     /** Pulls out one end of a cable of the desk; the other stays. */
     pull(cable: DeskCable, side: CableSide) {
-      hand.takeCable({ color: cable.color ?? hand.color });
-      setAway({ plugged: cable[otherSide(side)], moving: cable });
+      const stays = cable[otherSide(side)];
+      hand.takeCable({ color: cable.color ?? hand.color, lead: leadAt(stays) });
+      setAway({ plugged: stays, moving: cable });
     },
   };
 }

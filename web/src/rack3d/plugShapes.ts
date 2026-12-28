@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Port } from '../generated/contracts.ts';
+import { CLIP_LENGTH_MM, clipPlug } from './clipShape.ts';
 
 /** A plug other than the 3.5 mm one of the rack. */
 export type PlugKind =
@@ -15,7 +16,8 @@ export type PlugKind =
   | 'usb-micro'
   | 'hdmi'
   | 'hdmi-mini'
-  | 'optical';
+  | 'optical'
+  | 'clip';
 
 type Socket = NonNullable<Port['socket']>;
 const KINDS: Readonly<Record<Socket, PlugKind>> = {
@@ -35,6 +37,7 @@ const KINDS: Readonly<Record<Socket, PlugKind>> = {
   hdmi: 'hdmi',
   'hdmi-mini': 'hdmi-mini',
   toslink: 'optical',
+  pin: 'clip',
 };
 /** The plug that goes into a socket as a port names it; null for the 3.5 mm one. */
 export const plugKind = (socket: Socket | undefined): PlugKind | null => (socket ? KINDS[socket] : null);
@@ -50,7 +53,8 @@ const flat = (width: number, depth: number, corner: number, length = 22): Flat =
   corner,
   pin: 7,
 });
-const OTHERS: Readonly<Record<PlugKind, Round | Flat>> = {
+/** The plugs that go into sockets; a clip is shaped by itself, see `clipShape`. */
+const OTHERS: Readonly<Record<Exclude<PlugKind, 'clip'>, Round | Flat>> = {
   jack: { length: 34, radius: 6.2, sleeve: 3.15, pin: 14 },
   rca: { length: 22, radius: 5, sleeve: 4.2, pin: 6 },
   xlr: { length: 42, radius: 9.6, sleeve: 8.4, pin: 8 },
@@ -64,7 +68,7 @@ const OTHERS: Readonly<Record<PlugKind, Round | Flat>> = {
   'hdmi-mini': flat(10.4, 2.4, 0.6, 24),
   optical: flat(4.4, 4.4, 1, 20),
 };
-export const PLUG_KINDS = Object.keys(OTHERS) as PlugKind[];
+export const PLUG_KINDS = [...(Object.keys(OTHERS) as (keyof typeof OTHERS)[]), 'clip' as const];
 
 /** Plugs stand along +Y with the contact below; a stackable one flares towards +X, where its cable comes out of the top. */
 export type PlugShapes = {
@@ -95,10 +99,9 @@ export const STACK_LEAD_MM = 16;
 export const PLUG_TAIL = {
   straight: { up: BODY_LENGTH + RELIEF_LENGTH - 1.5, out: 0 },
   stackable: { up: STACK_TOP, out: STACKABLE.offset },
-  ...(Object.fromEntries(PLUG_KINDS.map(kind => [kind, { up: OTHERS[kind].length, out: 0 }])) as Record<
-    PlugKind,
-    { up: number; out: number }
-  >),
+  ...(Object.fromEntries(
+    PLUG_KINDS.map(kind => [kind, { up: kind === 'clip' ? CLIP_LENGTH_MM : OTHERS[kind].length, out: 0 }]),
+  ) as Record<PlugKind, { up: number; out: number }>),
 } as const;
 
 type Profile = [radius: number, height: number][];
@@ -306,6 +309,7 @@ function flatPlug({ length, width, depth, corner, pin }: Flat) {
 
 /** A round moulding that narrows to its strain relief, and the metal that goes into the socket. */
 function otherPlug(kind: PlugKind) {
+  if (kind === 'clip') return clipPlug();
   const shape = OTHERS[kind];
   if ('width' in shape) return flatPlug(shape);
   const { length, radius, sleeve, pin } = shape,

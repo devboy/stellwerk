@@ -88,6 +88,9 @@ export const PANEL_SURFACE_Z = 2.8;
 export const PANEL_FRONT_Z = 3;
 /** The ring that stands for a jack while a cable is in the hand: what is drawn and what the pointer hits. */
 export const JACK_RING_MM = 5.2;
+/** Pins stand close together, and a clip takes hold of the pin itself. */
+const PIN_RING_MM = 3.4;
+export const ringRadiusMm = (socket: Port['socket']) => (socket === 'pin' ? PIN_RING_MM : JACK_RING_MM);
 const NUT_HEIGHT = 1.9;
 /** How high the brass of a touch point stands, as a share of its width. */
 const TOUCH_POINT_RISE = 0.45;
@@ -98,6 +101,11 @@ const CLEAR_FLANGE_HEIGHT = 1;
 /** How wide the hole of a quarter-inch jack is. */
 const QUARTER_INCH_MM = 6.35;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
+/** How high a pin stands out of the panel, and where on it a clip takes hold. */
+const PIN_HEIGHT = 6,
+  PIN_GRIP = 4.4;
+/** The least room around a pin that means it: it is thinner than the pointer is steady. */
+const PIN_REACH_MM = 6;
 const BNC_HEIGHT = 7;
 const WHITE_INSULATOR = colorValue('#e9e9e6');
 const CAP_BLACK = colorValue(BLACK_CAP);
@@ -419,6 +427,20 @@ function toslinkParts(x: number, y: number, width: number, { color, turnDeg = 0 
   ];
 }
 
+/** A bare metal post on a washer, rounded at the top. */
+function pinParts(x: number, y: number, diameter: number, { color }: SocketLook): HardwarePart[] {
+  const post = Math.min(diameter * 0.55, 2);
+  return [
+    {
+      shape: 'collar',
+      ...(color ? ({ finish: 'plastic', color: colorValue(color) } as const) : ({ finish: 'nickel' } as const)),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter, diameter, 0.8],
+    },
+    { shape: 'button', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [post, post, PIN_HEIGHT] },
+  ];
+}
+
 /** What a jack is built as, by its socket; without one it is a small jack. */
 const SOCKET_PARTS: Record<string, typeof jackParts> = {
   din: dinParts,
@@ -429,10 +451,11 @@ const SOCKET_PARTS: Record<string, typeof jackParts> = {
   bnc: bncParts,
   ...Object.fromEntries(Object.keys(FLAT_SOCKETS).map(socket => [socket, flatParts])),
   toslink: toslinkParts,
+  pin: pinParts,
 };
 
 /** How far a socket stands out where that is more than a nut. */
-const SOCKET_HEIGHTS: Record<string, number> = { rca: RCA_HEIGHT, bnc: BNC_HEIGHT };
+const SOCKET_HEIGHTS: Record<string, number> = { rca: RCA_HEIGHT, bnc: BNC_HEIGHT, pin: PIN_HEIGHT };
 
 const GRIP_SHAPES: Partial<Record<string, CutShape | 'knob' | 'knobSmooth'>> = {
   knurled: 'knob',
@@ -1298,7 +1321,7 @@ export function describePanelHardware(
       x,
       y,
       base: PANEL_FRONT_Z - depth,
-      seat: JACK_SEAT - depth,
+      seat: (port.socket === 'pin' ? PANEL_FRONT_Z + PIN_GRIP : JACK_SEAT) - depth,
       ...(port.socket && { socket: port.socket }),
     } as const;
     if (diameter <= 0) {
@@ -1311,8 +1334,8 @@ export function describePanelHardware(
       ...site,
       volume: {
         shape: 'round',
-        width: diameter,
-        height: diameter,
+        width: port.socket === 'pin' ? Math.max(diameter, PIN_REACH_MM) : diameter,
+        height: port.socket === 'pin' ? Math.max(diameter, PIN_REACH_MM) : diameter,
         depth: SOCKET_HEIGHTS[port.socket ?? ''] ?? NUT_HEIGHT,
       },
     });

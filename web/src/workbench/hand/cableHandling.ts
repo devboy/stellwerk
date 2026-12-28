@@ -9,6 +9,8 @@ import {
   type CableToBe,
   whyUnpluggable,
 } from '../../model/cableInHand';
+import { endpointInfo } from '../../model/commands';
+import { leadFor, type Lead } from '../../model/leads';
 import type { Edit } from '../../model/edits/list';
 import { equalEndpoints } from '../../model/projectIndex';
 import { EMPTY, type HandCore } from './held';
@@ -27,14 +29,25 @@ function plugging(project: Project, taken: Exclude<CableInHand, { kind: 'loose' 
   };
 }
 
-/** Taking a cable, pulling a plug, and putting either into a jack. */
+/** Taking a cable, pulling a plug, and putting either into a jack or onto a pin. */
 export function cableHandling({ project, now, hold, ready, send, notify, miss, onPlugged }: HandCore) {
   const holdCable = (next: CableInHand | null) => hold({ ...EMPTY, cable: next });
+  const refused = (why: string) => {
+    miss();
+    notify({ text: why, tone: 'problem' });
+  };
+  /** The first end goes in: what it goes into says what kind of lead it is. */
+  const begin = (like: CableToBe, jack: Endpoint) => {
+    const why = project && whyUnpluggable(project, takeLooseCable(like), jack),
+      port = project && endpointInfo(project, jack).port;
+    if (why) refused(why);
+    else holdCable(takeNewCable(jack, port ? { ...like, lead: leadFor(port) } : like));
+  };
   const plugInto = async (jack: Endpoint, again: boolean) => {
     const taken = now().cable;
     if (!project || !taken || !ready()) return;
     if (taken.kind === 'loose') {
-      holdCable(takeNewCable(jack, taken));
+      begin(taken, jack);
       return;
     }
     // The first plug comes out of its jack again; a pulled one is simply back.
@@ -44,8 +57,7 @@ export function cableHandling({ project, now, hold, ready, send, notify, miss, o
     }
     const why = whyUnpluggable(project, taken, jack);
     if (why) {
-      miss();
-      notify({ text: why, tone: 'problem' });
+      refused(why);
       return;
     }
     const made = await send(plugging(project, taken, jack), {
@@ -57,7 +69,14 @@ export function cableHandling({ project, now, hold, ready, send, notify, miss, o
   };
   return {
     takeCable(like: CableToBe, from?: Endpoint) {
-      if (ready()) holdCable(from ? takeNewCable(from, like) : takeLooseCable(like));
+      if (!ready()) return;
+      if (from) begin(like, from);
+      else holdCable(takeLooseCable(like));
+    },
+    /** Settles the kind of the loose cable in hand, whose first end went somewhere the rack's own hand does not see. */
+    settleLead(lead: Lead) {
+      const taken = now().cable;
+      if (taken?.kind === 'loose') holdCable({ ...taken, lead });
     },
     pullPlug(cableId: string, side: CableSide) {
       if (ready()) holdCable({ kind: 'replug', cableId, side });

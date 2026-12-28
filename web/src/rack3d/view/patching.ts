@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { SPEAKERS, type Endpoint } from '../../generated/contracts.ts';
-import { type CableInHand, type CableSide } from '../../model/cableInHand.ts';
+import { leadInHand, type CableInHand, type CableSide } from '../../model/cableInHand.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import { cableRings } from '../../model/jackRing.ts';
 import type { PlugTarget } from '../../model/patchTarget.ts';
@@ -197,6 +197,7 @@ export function createPatching({
         line: cables.line,
         animated: animations,
         holderPlug: stand.plug,
+        lead: cableInHand ? leadInHand(project, cableInHand) : undefined,
       });
       if (handed) seats = seatCables(connections, anchors, null, knobs, standsAt);
       counts.sync(seats);
@@ -278,7 +279,13 @@ export function createPatching({
         anchor = key ? seats.next.get(key) : undefined;
       if (reference)
         held.aim(
-          handPose(ray, picker, reference, anchor ? { anchor, taken: (seats.counts.get(key!) ?? 0) > 0 } : null),
+          handPose(
+            ray,
+            picker,
+            reference,
+            // A held plug waits behind the one in the jack; a clip has its own side of the pin.
+            anchor ? { anchor, taken: anchor.socket !== 'pin' && (seats.counts.get(key!) ?? 0) > 0 } : null,
+          ),
           cameraMoves,
         );
     },

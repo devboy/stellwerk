@@ -1,4 +1,7 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import type { HeldOffer } from '../model/leads';
+import { pinsInView } from '../model/desk/wiring';
+import { NOTHING_PATCHED } from '../model/patched';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Rack2D } from '../rack2d/Rack2D';
 import { Rack3DLayer } from '../view3d/Rack3DLayer';
 import { ErrorBoundary } from '../views/ErrorBoundary';
@@ -128,7 +131,13 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     cableFact: features.find(({ cableFact }) => cableFact)?.cableFact,
   };
   const { box } = view;
-  const taken = hand.kind === 'cable' ? (hand.cable.kind === 'replug' ? '' : hand.cable.color) : null;
+  const taken: HeldOffer | null =
+    hand.kind !== 'cable'
+      ? null
+      : hand.cable.kind === 'replug'
+        ? { color: '', lead: 'patch' }
+        : { color: hand.cable.color, lead: hand.cable.lead ?? 'patch' };
+  const clips = useMemo(() => pinsInView(shown ?? NOTHING_PATCHED, parts?.desk), [shown, parts?.desk]);
   const state: SaveState | null = needsReload
     ? { text: 'Reload needed', problem: true }
     : hasRecovery
@@ -218,6 +227,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
                   covers={workbench.view === '2D' && !!parts.desk}
                   color={view.color}
                   taken={taken}
+                  clips={clips}
                   onTake={parts.onTakeLoose}
                   onPutBack={workbench.putBack}
                 />

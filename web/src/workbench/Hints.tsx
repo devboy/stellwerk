@@ -5,7 +5,7 @@ import { describeDrop } from '../model/dropDescription';
 import { fittingPlaces } from '../model/moduleInHand';
 import { isOffered } from '../model/offeredRows';
 import type { Placement, Project } from '../generated/contracts';
-import { heldCable } from '../model/cableInHand';
+import { heldCable, leadInHand } from '../model/cableInHand';
 import { createNames } from '../model/names';
 import { colorKey, colorName, PALETTE, rimStyle } from '../model/cableColor';
 import type { Action, ActionGroup } from './api';
@@ -32,12 +32,14 @@ function CableInHandLead({
   const project = rack?.project ?? NOTHING_PATCHED,
     held = heldCable(project, hand.cable),
     names = createNames(project),
-    from = elsewhere ?? (held?.plugged && names.place(held.plugged));
+    from = elsewhere ?? (held?.plugged && names.place(held.plugged)),
+    lead = leadInHand(project, hand.cable),
+    place = lead === 'clip' ? 'pin' : 'jack';
   return (
     <span className="in-hand">
       <Swatch color={held?.color ?? ''} name="" />
-      <strong>{from ? `From ${from}` : 'Cable'}</strong>
-      <span>{from ? 'Click the other jack' : 'Click a jack'}</span>
+      <strong>{from ? `From ${from}` : lead === 'clip' ? 'Clip lead' : 'Cable'}</strong>
+      <span>{from ? `Click the other ${place}` : `Click a ${place}`}</span>
       <span className="hand-colours" role="group" aria-label="Colour">
         {PALETTE.map((item, index) => (
           <button

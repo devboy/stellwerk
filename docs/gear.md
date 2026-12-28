@@ -72,6 +72,9 @@ cable or an HDMI link between devices goes into is a port. Power sockets, card s
 | `rca`                                              | phono, `color` its insulator                         | the shell, usually 8.3           |
 | `usb-a`, `usb-b`, `usb-c`, `usb-mini`, `usb-micro` | `color` its tongue, where it is not the usual one    | its width: about 14, 12, 9, 8, 8 |
 | `hdmi`, `hdmi-mini`, `toslink`                     | full size HDMI; mini HDMI; an optical socket         | its width, about 15, 11 and 10   |
+| `pin`                                              | a bare pin that a crocodile clip holds on to         | the washer around it             |
+
+A pin takes only a clip lead. Its `direction` is `both` where the maker gives none. The hardware draws it, so the faceplate drawing has no ring of its own under it.
 
 Controls that gear has and modules rarely do:
 

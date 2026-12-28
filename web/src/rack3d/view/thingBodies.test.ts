@@ -59,7 +59,7 @@ test('the cable holder is chosen by its steel, and what hangs in it is still tak
   );
   assert.deepEqual(under(onSteel)?.target, { on: 'thing', thing: 'studio:holder' });
   // At a cable from the front, through the room of the steel or below it.
-  const plug = stand.plug(colors[1]!)!.position;
+  const plug = stand.plug(colors[1]!, 'patch')!.position;
   for (const down of [2, 45]) {
     const at = plug.clone().add(new THREE.Vector3(0, -down, 0)),
       ray = new THREE.Ray(new THREE.Vector3(at.x, at.y, at.z + 400), new THREE.Vector3(0, 0, -1));

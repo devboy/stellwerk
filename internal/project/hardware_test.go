@@ -62,6 +62,8 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"long touch strip":       control(Control{Kind: "button", PhysicalType: "touchpad", Keycap: &Keycap{WidthMM: 13, HeightMM: 172, Flat: true}}),
 		"signed ribbed skirt":    control(Control{Kind: "knob", Grip: "keyed", Skirt: &Skirt{Color: "#1d4f86", Knob: 0.55, Dot: "#ffffff", Sign: "triangle", Ribs: 12}}),
 		"slotted nut":            port(Port{Nut: "slotted"}),
+		"pin":                    port(Port{Socket: "pin", DiameterMM: 3.2}),
+		"coloured pin":           port(Port{Socket: "pin", Color: "#c8232c"}),
 		"round nut":              port(Port{Nut: "round"}),
 		"din ring":               port(Port{Socket: "din-ring", Color: "#17181a", DiameterMM: 15}),
 		"lobed on clear skirt":   control(Control{Kind: "knob", Grip: "lobed", Skirt: &Skirt{Color: "#9aa0a6", Knob: 0.8, Finish: "clear"}}),
@@ -102,6 +104,9 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		}
 	}
 	invalid := map[string]Definition{
+		"pin with a nut":           port(Port{Socket: "pin", Nut: "hex"}),
+		"pin with a sleeve":        port(Port{Socket: "pin", SleeveColor: "#141416"}),
+		"MIDI type on a pin":       port(Port{Socket: "pin", Signal: "MIDI", MidiType: "A"}),
 		"sideways selector":        control(Control{Kind: "switch", PhysicalType: "rotary-selector", Axis: "horizontal"}),
 		"ridge without a skirt":    control(Control{Kind: "knob", Mark: "ridge"}),
 		"stick on a knob":          control(Control{Kind: "knob", Grip: "stick"}),

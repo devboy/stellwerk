@@ -36,6 +36,7 @@ test('a new cable whose first jack is on the desk, not in the project, is in the
     line: () => null,
     animated: false,
     holderPlug: () => null,
+    lead: undefined,
   });
   held.step(0.1, false);
   const [start] = held.seen().line;
@@ -73,6 +74,7 @@ test('a cable to or between things of the desk is taken over from the hand like 
       line: () => null,
       animated: false,
       holderPlug: () => null,
+      lead: undefined,
     };
     assert.equal(held.sync(input), null);
     held.step(0.1, false);
@@ -111,6 +113,7 @@ test('the saved cable takes over at once, also when the hand is described anew i
     line: () => null,
     animated: false,
     holderPlug: () => null,
+    lead: undefined,
   };
   held.sync(input);
   const again = hand(),
@@ -140,6 +143,7 @@ test('carried away from its jack and back, again and again, the cable changes it
     line: () => null,
     animated: true,
     holderPlug: () => null,
+    lead: undefined,
   });
   let before: readonly THREE.Vector3[] = [],
     most = 0;

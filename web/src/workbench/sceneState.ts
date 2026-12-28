@@ -151,10 +151,10 @@ export function sceneState({
       if (focusedId) focus(null);
       else select(NOTHING);
     },
-    onTakeLoose: next => {
+    onTakeLoose: (next, lead) => {
       hand.chooseColor(next);
       select(NOTHING);
-      hand.takeCable({ color: next });
+      hand.takeCable({ color: next, lead });
     },
     onTakeCable: takeCable,
     onPullPlug: hand.pullPlug,

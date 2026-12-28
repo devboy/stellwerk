@@ -41,7 +41,10 @@ export function useRackPress(options: Options) {
   const [press] = useState(() =>
     createPressMachine({
       hand: () => latest.current.hand,
-      looseCable: () => (latest.current.cable?.kind === 'loose' ? latest.current.cable.color : null),
+      looseCable: () => {
+        const { cable } = latest.current;
+        return cable?.kind === 'loose' ? { color: cable.color, lead: cable.lead } : null;
+      },
       pullsPlugs: () => latest.current.pullsPlugs,
       panning: () => latest.current.spaceHeld.current,
       // What is under the pointer is drawn there, so it can be taken hold of.

@@ -18,6 +18,7 @@ import {
 import type { Patched } from '../patched.ts';
 import { gearPorts } from '../../hardware/gearFace.ts';
 import { amongTags } from '../tags.ts';
+import { hasPins } from '../leads.ts';
 import { SPEAKER_JACKS } from './cables.ts';
 import { tagsOfDesk } from './cableTags.ts';
 import { scoped, unscoped } from './ends.ts';
@@ -142,6 +143,10 @@ export function deskPatch<H extends Patched>(hand: H, desk: WiredDesk): H {
     patch: { connections: deskConnections(hand, desk), paths },
   };
 }
+
+/** Whether anything that is in view has a pin, so that the holder offers clip leads too. */
+export const pinsInView = (hand: Patched, desk: WiredDesk | null | undefined): boolean =>
+  hasPins(desk ? deskPatch(hand, desk) : hand);
 
 /** The name of the rack a module of the wiring stands in, where that isn't the rack at hand. */
 export function otherRackOf(desk: WiredDesk, instanceId: string): string | undefined {

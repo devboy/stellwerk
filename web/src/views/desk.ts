@@ -37,6 +37,8 @@ export type DeskCableView = DeskCable & {
   words: string | null;
   /** What deserves a second look about it, or null. */
   hint: string | null;
+  /** Between the names of its ends: an arrow, or a dash for a plain connection of two pins. */
+  joint: '→' | '–';
 };
 
 /** A cable in the hand on a desk. While `plugged` is on another thing than the rack at hand, it is drawn from there. */

@@ -4,14 +4,16 @@
  */
 import type { Port } from '../generated/contracts.ts';
 import { isMidi, plugOf } from './cableWords.ts';
+import { portNoun } from './leads.ts';
 
 /** A MIDI jack as in "clock / MIDI" also takes or gives something else. */
 const onlyMidi = (port: Port) => isMidi(port) && !port.signal!.includes('/');
 
 export function cableHint(source: Port | undefined, target: Port | undefined): string | null {
-  if (source?.direction === 'out' && target?.direction === 'out') return 'unusual: both jacks are outputs';
-  if (source?.direction === 'in' && target?.direction === 'in') return 'unusual: both jacks are inputs';
-  if (source?.direction === 'in' || target?.direction === 'out') return 'check the jack directions';
+  if (source?.direction === 'out' && target?.direction === 'out')
+    return `unusual: both ${portNoun(source)}s are outputs`;
+  if (source?.direction === 'in' && target?.direction === 'in') return `unusual: both ${portNoun(source)}s are inputs`;
+  if (source?.direction === 'in' || target?.direction === 'out') return `check the ${portNoun(source)} directions`;
   if (!source?.signal || !target?.signal) return null;
   const linked = [source, target].every(port => plugOf(port) === 'HDMI');
   if (linked && source.signal !== target.signal) return 'these two speak different links';
