@@ -6,7 +6,7 @@
 // `agent`, `page`); or `test:<folder or file>` for the tests found there.
 
 /** What runs the app as built. */
-const APP = ['server', 'desk', 'pointer', 'agent', 'page'];
+export const APP = ['server', 'desk', 'pointer', 'agent', 'page'];
 const CODE = ['types', 'format'];
 const UNIT_TESTS = ['test:web/src', 'test:web/bridge', 'test:web/tools', 'test:web/walk', 'test:tools'];
 export const EVERYTHING = [...CODE, 'sounds', 'go', ...APP, ...UNIT_TESTS];

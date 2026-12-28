@@ -93,6 +93,8 @@ A pull request runs only what its change can affect. The content check runs for 
 
 What lands on `main` is chosen the same way, against the commit that was published last. Once a night everything runs, and so it does when the workflow is started by hand without a commit to start from.
 
+What CI keeps between runs (npm packages, what Go has compiled, drawn faces) is set up by the actions in `.github/actions/`. Only a run on `main` keeps packages and compiled Go; drawn faces are kept by a hash of everything they are drawn from (`tools/faceplates/inputs.mjs`).
+
 The list is `tools/ci/areas.mjs`, and nothing else says which job runs when. To add a part of the repository, add a line there: what it is, its paths, and what a change to them runs. The first line that fits counts, so a narrow one goes before a wide one, and without a line a change runs everything. `node --test tools/ci/*.test.mjs` fails when a suite imports or reads a file whose change would not run it. A new job takes a line in `ci.yml` with the others and a place in the list of `checks`.
 
 ### A test with the pointer

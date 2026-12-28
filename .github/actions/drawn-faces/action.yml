@@ -1,0 +1,27 @@
+name: Drawn faces
+description: Brings back the faces drawn for these sources and data, or else the latest ones
+inputs:
+  lookup-only:
+    description: Only say whether they are there
+    default: 'false'
+outputs:
+  hit:
+    description: "`true` where they were drawn for exactly these sources and data"
+    value: ${{ steps.faces.outputs.cache-hit }}
+  key:
+    description: What they are kept under
+    value: ${{ steps.faces.outputs.cache-primary-key }}
+runs:
+  using: composite
+  steps:
+    - id: inputs
+      run: echo "hash=$(node tools/faceplates/inputs.mjs)" >> "$GITHUB_OUTPUT"
+      shell: bash
+    # The drawing tool keeps each face by what it was made of, so older faces only mean more of them to draw.
+    - id: faces
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: build/faces
+        key: faces-${{ steps.inputs.outputs.hash }}
+        restore-keys: faces-
+        lookup-only: ${{ inputs.lookup-only }}
