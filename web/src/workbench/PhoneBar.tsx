@@ -20,7 +20,12 @@ export function PhoneBar({
   const examples = features.find(feature => feature.examples)?.examples,
     given = features.find(({ title }) => title)?.title,
     rackName = useRackName(rack?.id ?? ''),
-    { title } = rackInBar({ shown, title: given, rackName: deskName ?? rackName, project: rack?.project });
+    { title } = rackInBar({
+      shown,
+      title: given,
+      rackName: rack ? rackName : (deskName ?? rackName),
+      project: rack?.project,
+    });
   const offer = phoneOffer({
     title: { ...title, about: given?.about },
     linked: !!shown?.visit,

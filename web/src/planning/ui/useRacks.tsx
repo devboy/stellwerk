@@ -74,7 +74,7 @@ export function useRacks(
   // What is to come stands behind the sheet, empty, as it is chosen: the case of a rack, or the bare table.
   const choosingCase = workbench.sheet === NEW_RACK,
     empty = useMemo(() => {
-      if (coming === 'bare') return { bare: true as const, marks: [], name: deskTitle([]) };
+      if (coming === 'bare') return { bare: true as const, marks: [], name: deskTitle({}) };
       return (
         coming &&
         rack && {

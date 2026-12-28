@@ -56,7 +56,8 @@ export function asHere(theirs: Desk, mine: Desk | null, id: string, rackHere: (t
     id: mine?.id ?? id,
     things: things.map(thing => ({ ...thing, id: own(thing.id) })),
     cables: theirs.cables.map(cable => ({ ...cable, from: end(cable.from), to: end(cable.to) })),
-    // A desk that says nothing about the studio leaves one's own as it is.
+    // A desk without a name, or one that says nothing about the studio, leaves one's own as it is.
+    name: theirs.name ?? mine?.name,
     studio: theirs.studio ?? mine?.studio,
     holder: theirs.holder ?? mine?.holder,
   };
@@ -78,7 +79,8 @@ export type DeskDifference =
   | { kind: 'unplugged'; cable: DeskCable }
   | { kind: 'restyled'; cable: DeskCable }
   /** The tags, or which cables carry them. */
-  | { kind: 'retagged' };
+  | { kind: 'retagged' }
+  | { kind: 'renamed'; name: string };
 
 export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
   const found: DeskDifference[] = [];
@@ -110,6 +112,7 @@ export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
   }
   for (const cable of plugged.values()) found.push({ kind: 'unplugged', cable });
   if (tagOps(before, after).length) found.push({ kind: 'retagged' });
+  if ((before.name ?? '') !== (after.name ?? '')) found.push({ kind: 'renamed', name: after.name ?? '' });
   return found;
 }
 
@@ -144,6 +147,7 @@ export function deskOps(before: Desk, after: Desk): DeskOp[] {
     ...tagOps(before, after),
     ...studioOps(before, after),
     ...(JSON.stringify(before.holder) === JSON.stringify(after.holder) ? [] : [{ holder: after.holder ?? {} }]),
+    ...of('renamed').map(({ name }): DeskOp => ({ rename: { name } })),
   ];
 }
 
@@ -200,6 +204,8 @@ export function deskWords(
         return `Another colour or note: ${way(item.cable)}`;
       case 'retagged':
         return 'The cables on the desk have other tags';
+      case 'renamed':
+        return `The desk is called ${item.name}`;
     }
   });
 }

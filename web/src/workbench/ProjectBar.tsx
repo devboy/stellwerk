@@ -37,7 +37,12 @@ export function ProjectBar({
 }) {
   // Without a rack in view, and none that is only looked at, the bar names the desk and has no menu of a rack.
   const rackName = useRackName(rack?.id ?? ''),
-    { title, project } = rackInBar({ shown, title: given, rackName: deskName ?? rackName, project: rack?.project }),
+    { title, project } = rackInBar({
+      shown,
+      title: given,
+      rackName: rack ? rackName : (deskName ?? rackName),
+      project: rack?.project,
+    }),
     heading = project && headingOf(title.text, project);
   return (
     <header className="top-left k-bar k-ui" data-covers="top" data-home>

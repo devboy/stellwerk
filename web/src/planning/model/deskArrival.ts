@@ -33,11 +33,13 @@ export function proposed({ found }: Member, locked: boolean): RackChoice {
 /** A rack that is not here yet goes by this until it has come in. */
 export const unread = (member: string) => `file:${member}`;
 
-/** What the desk is called: the racks on it, or without one what else stands there. */
+/** What the desk of the file is called, with its racks under the names they have here. */
 export const deskName = ({ desk, gear, members }: DeskArrival, here: (rack: string) => string | undefined) =>
-  members.length
-    ? members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ')
-    : deskTitle(devicesOn(desk, gear));
+  deskTitle({
+    name: desk.name,
+    racks: members.map(({ found }) => (found.target && here(found.target)) || found.name),
+    devices: devicesOn(desk, gear),
+  });
 
 /** Which of one's desks theirs is about, or null if it comes as a desk of its own. */
 export const meets = ({ desks, members }: DeskArrival) =>

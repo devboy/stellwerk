@@ -5,9 +5,10 @@ import type { Planner } from '../usePlanner';
 /** What one leaves for a desk of its own, with the way back. An empty desk is not kept, so nothing is left of it. */
 function leftBehind(workbench: Workbench, planner: () => Planner) {
   const open = planner().open,
-    { deskName, desk } = workbench;
-  if (open) return { name: open.name, back: () => planner().openRack(open.id) };
-  return deskName !== null && !workbench.bare && desk
+    { deskName, namedDesk, desk } = workbench;
+  // A desk with a name is what one left, whatever stands on it; else it is the rack at hand, if there is one.
+  if (open && !namedDesk) return { name: open.name, back: () => planner().openRack(open.id) };
+  return deskName !== null && (namedDesk || !workbench.bare) && desk
     ? { name: deskName, back: () => workbench.openDesk(desk.id) }
     : null;
 }

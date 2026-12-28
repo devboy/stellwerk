@@ -52,7 +52,8 @@ export function useLinkedRack(
           isDesk = !!found.table,
           table = found.table ?? alone(project!),
           rack = table.desk.things.find(thing => thing.rack)?.rack ?? null,
-          name = project?.name ?? deskTitle(devicesOn(table.desk, await gearById()));
+          // A desk with a name goes by it, any other by the rack that is shown first.
+          name = table.desk.name ?? project?.name ?? deskTitle({ devices: devicesOn(table.desk, await gearById()) });
         return { project, standIns, isDesk, table, rack, name };
       })
       .then(

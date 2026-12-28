@@ -90,6 +90,7 @@ const SAMPLES: { [N in EditName]: ParamsOf<N> } = {
   move_module: { instances: ['a'], row: 'r', hp: 40 },
   add_device: { gear: 'maker/box' },
   remove_device: { thing: 'box-1' },
+  rename_desk: { name: 'Live set' },
   plug_cable: { from, to: { instance: 'b', jack: 'in1' } },
   replug_cable: { cable: 'x', from, to: { instance: 'b', jack: 'in1' } },
   unplug_cable: { cables: ['x'] },

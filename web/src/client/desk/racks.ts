@@ -2,7 +2,7 @@
  * The racks that are open, as one thing: the state of the one in view and of its desk, or of a desk by itself, and what
  * can be done with them. Which those are is said by `inView`.
  */
-import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
+import type { Desk, DeskOp, ModuleChoice, Project } from '../../generated/contracts';
 import { tagStep, type TagEdit } from '../../model/desk/cableTags.ts';
 import { leftWithoutRack } from '../../model/desk/leftDesk.ts';
 import { messageOf } from '../session/store.ts';
@@ -257,6 +257,21 @@ export function createRacks(
       gathered(hub.together([{ id: desk.key, make: onDesk(held => held.apply([...desk.first, ...ops], title)) }]))
     );
   }
+  /** One change of any kept desk, which the next Undo takes back also while another one is in view. */
+  async function changeKept(id: string, title: string, opsFor: (desk: Desk) => DeskOp[]): Promise<boolean> {
+    anew();
+    const key = DESK + id;
+    const held = await hub.open(key);
+    if (!held) return false;
+    await held.follow();
+    const desk = deskDocuments.get(id)?.state().desk,
+      ops = desk ? opsFor(desk) : [];
+    if (!ops.length) return false;
+    const made = onDesk(desk => desk.apply(ops, title));
+    const done = await gathered(hub.together([{ id: key, make: made }]));
+    if (done) keepDeletions({ undo: [], desks: { undo: [id] } });
+    return done;
+  }
   /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
   async function changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
     const { rack } = view.now();
@@ -349,22 +364,18 @@ export function createRacks(
     others: beside,
     changeDesk,
     changeBoth,
-    /** Takes all that stands on a desk off it, which the next Undo takes back also while another desk is in view. */
-    async deleteDesk(id: string): Promise<boolean> {
-      anew();
-      const key = DESK + id;
-      const held = await hub.open(key);
-      if (!held) return false;
-      await held.follow();
-      const ops = (deskDocuments.get(id)?.state().desk.things ?? []).map((thing): DeskOp => ({
-        takeAway: { thing: thing.id },
-      }));
-      if (!ops.length) return false;
-      const made = onDesk(desk => desk.apply(ops, 'Deleted a desk'));
-      const done = await gathered(hub.together([{ id: key, make: made }]));
-      if (done) keepDeletions({ undo: [], desks: { undo: [id] } });
-      return done;
-    },
+    /**
+     * Takes all that stands on a desk off it, and its name, which the next Undo takes back also while another desk is in
+     * view.
+     */
+    deleteDesk: (id: string) =>
+      changeKept(id, 'Deleted a desk', ({ things, name }) => [
+        ...things.map(({ id }): DeskOp => ({ takeAway: { thing: id } })),
+        ...(name ? [{ rename: { name: '' } }] : []),
+      ]),
+    /** Names a desk that is not in view; the one in view is named by the edit, like any change of it. */
+    renameDesk: (id: string, name: string) =>
+      changeKept(id, 'Renamed a desk', desk => ((desk.name ?? '') === name ? [] : [{ rename: { name } }])),
     /**
      * One change of tags, of cables in the rack at hand and of its desk alike. `edit` gets the rack with the tags of both,
      * or the desk's alone where no rack is in view, as they are when its turn comes.

@@ -201,8 +201,13 @@ export type RackInView = {
 export interface Workbench {
   /** Null without a rack in view. */
   rack: RackInView | null;
-  /** What stands where the name of a rack stands while none is in view: the desk's own. Null with a rack. */
+  /**
+   * What the desk in view goes by where it stands for all of it: its own name, or, with no rack in view, what stands on
+   * it. Null for a desk without a name that has a rack in view.
+   */
   deskName: string | null;
+  /** The name the user gave the desk in view, or the one that is looked at. */
+  namedDesk: string | null;
   /** Nothing stands on the desk in view, so there is nothing to cable. */
   bare: boolean;
   /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
@@ -221,6 +226,8 @@ export interface Workbench {
   deleteRacks(racks: readonly string[], remove: () => Promise<unknown>): Promise<boolean>;
   /** Takes all that stands on a desk off it, as one step of Undo. */
   deleteDesk(desk: string): Promise<boolean>;
+  /** Names a desk, or with an empty name takes its name; one step of Undo. */
+  renameDesk(desk: string, name: string): Promise<unknown>;
   redo(): void;
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;

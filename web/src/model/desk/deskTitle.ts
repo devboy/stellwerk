@@ -1,10 +1,20 @@
 import type { Desk, Gear } from '../../generated/contracts.ts';
 
 /**
- * What a desk without a rack is called, wherever the name of a rack would stand: by what stands on it, its devices in
- * the order they were put there.
+ * What a desk is called: by the name the user gave it, or else by what stands on it, its racks, or without one its
+ * devices, each in the order they were put there.
  */
-export function deskTitle(devices: readonly string[]): string {
+export function deskTitle({
+  name,
+  racks = [],
+  devices = [],
+}: {
+  name?: string;
+  racks?: readonly string[];
+  devices?: readonly string[];
+}): string {
+  if (name) return name;
+  if (racks.length) return racks.join(' and ');
   const [first, ...rest] = devices;
   if (first === undefined) return 'New desk';
   return rest.length ? `${first} and ${rest.length} more` : first;

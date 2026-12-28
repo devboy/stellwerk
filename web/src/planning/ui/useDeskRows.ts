@@ -29,7 +29,7 @@ export function useDeskRows(workbench: Workbench, shown: boolean) {
     return [
       {
         id: desk.id,
-        name: deskTitle(devices),
+        name: deskTitle({ name: desk.name, devices }),
         detail: [openNow && 'Open now', holds.filter(Boolean).join(', ')].filter(Boolean).join(' · '),
         openNow,
       },

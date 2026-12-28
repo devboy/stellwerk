@@ -142,7 +142,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   /** No rack stands on the desk in view, which then goes by what does. */
   const alone = store.inView.rack === null,
     devices = desk.bar.gear.map(({ name }) => name),
-    deskName = visit ? (visit.rack === null ? shown!.name : null) : alone ? deskTitle(devices) : null;
+    // Nothing of one's own is named while a new desk is chosen, or somebody else's is looked at.
+    namedDesk = (visit ? visit.table.desk.name : shown?.bare ? undefined : store.desk?.desk.name) ?? null,
+    deskName = visit
+      ? visit.rack === null
+        ? shown!.name
+        : namedDesk
+      : (namedDesk ?? (alone ? deskTitle({ devices }) : null));
   const rack = useRackInView({
     id: rackId,
     document,
@@ -212,6 +218,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const workbench: WorkbenchInside = {
     rack,
     deskName,
+    namedDesk,
     bare: alone && !visit && !devices.length,
     wiring,
     carryOut,
@@ -240,6 +247,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     deletedRacks: store.deletedRacks,
     deleteRacks: store.deleteRacks,
     deleteDesk: store.deleteDesk,
+    renameDesk: (id, name) =>
+      // The one in view takes it like any change, also before it is kept.
+      id === store.inView.desk
+        ? editing.carryOut({ name: 'rename_desk', params: { name } })
+        : store.renameDesk(id, name),
     deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
     patchName: shown?.name ?? pluggedIn ?? deskName ?? rackName,

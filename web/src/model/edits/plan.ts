@@ -8,6 +8,7 @@ import { addDevice, removeDevice } from './devices.ts';
 import { forgetKnob, setKnob } from './knobs.ts';
 import type { Edit, EditName, ParamsOf, Refusal } from './list.ts';
 import { addModule, moveModules, removeModules } from './modules.ts';
+import { renameDesk } from './naming.ts';
 import { plugCable, replugCable } from './patching.ts';
 import { findGear, findModulesFor, readDesk } from './reading.ts';
 
@@ -55,6 +56,7 @@ const PLANNERS: { [N in EditName]: (params: ParamsOf<N>, snapshot: Snapshot) => 
   move_module: moveModules,
   add_device: addDevice,
   remove_device: removeDevice,
+  rename_desk: renameDesk,
   plug_cable: plugCable,
   replug_cable: replugCable,
   unplug_cable: unplugCables,
@@ -113,6 +115,7 @@ export function needsOf(
       case 'forget_knob':
         return params.instance !== undefined && away([params.instance]);
       case 'find_gear':
+      case 'rename_desk':
         return false;
       default:
         return true;
