@@ -1,5 +1,5 @@
 // A desk without a rack, from start to finish: started, filled, cabled, reloaded, given a rack that goes again, found
-// under All racks, and handed to somebody by a link.
+// under Desks and racks, and handed to somebody by a link.
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
@@ -99,7 +99,7 @@ scenario('pointer: a desk without a rack', startServer, async (server, newProfil
   await racks.getByRole('button', { name: /^Night Shift/ }).click();
   await desk.rackName.filter({ hasText: 'Night Shift' }).waitFor();
   await page.keyboard.press('b');
-  await row.getByText('2 devices, 1 cable').waitFor();
+  await row.getByText('2 devices').waitFor();
   await row.click();
   await desk.name('Blackbox and 1 more');
   await desk.cables.first().waitFor();

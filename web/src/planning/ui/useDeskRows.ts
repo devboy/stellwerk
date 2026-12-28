@@ -5,42 +5,65 @@ import { useKept } from '../../client/store/useKept';
 import { counted } from '../../model/counted';
 import { deskTitle, devicesOn } from '../../model/desk/deskTitle';
 import type { Workbench } from '../../workbench/api';
+import { listDesks, type ListedRack } from '../model/deskList';
+import type { RackFamily } from '../model/racks';
 
-/** A desk without a rack as the list of racks names it. */
-export type DeskRow = { id: string; name: string; detail: string; openNow: boolean };
+/** A desk as the list of desks and racks names it, with the racks on it. */
+export type DeskRow = {
+  id: string;
+  name: string;
+  /** The name of its own, or nothing. */
+  own: string;
+  /** What it is called without one. */
+  unnamed: string;
+  detail: string;
+  openNow: boolean;
+  racks: readonly ListedRack['version'][];
+};
 
 /**
- * The desks without a rack, which are listed beside the racks as each is found in no other way, with opening and
- * deleting them. They are read only while the list is shown.
+ * The desks that are listed with their racks, and the racks on none of them, with opening, naming and deleting a desk.
+ * The desks are read only while they are shown.
  */
-export function useDeskRows(workbench: Workbench, shown: boolean) {
+export function useDeskRows(workbench: Workbench, families: readonly RackFamily[], shown: boolean) {
   const desks = useKept(pageDesks, held => held, shown),
     gear = useGear(shown);
   const latest = useRef(workbench);
   latest.current = workbench;
   const known = new Map(gear.map(device => [device.id, device]));
-  // Until the gear is read, a device has no name to be called by.
-  const rows: readonly DeskRow[] = ((gear.length && desks.value?.desks) || []).flatMap(({ desk }) => {
-    const devices = devicesOn(desk, known);
-    // One that names a rack stands with that rack, also while the rack is deleted.
-    if (!devices.length || desk.things.some(({ rack }) => rack)) return [];
-    const openNow = workbench.deskName !== null && desk.id === workbench.desk?.id;
-    const holds = [counted(devices.length, 'device'), desk.cables.length && counted(desk.cables.length, 'cable')];
-    return [
-      {
+  // Until the gear is read, a device has no name to be called by, so no desk is grouped.
+  const listed = listDesks((gear.length && desks.value?.desks.map(({ desk }) => desk)) || [], families);
+  const rows: DeskRow[] = listed.desks
+    .map(({ desk, racks }) => {
+      const devices = devicesOn(desk, known),
+        openNow = desk.id === workbench.desk?.id,
+        unnamed = deskTitle({ racks: racks.map(({ name }) => name), devices });
+      const holds = [
+        racks.length && counted(racks.length, 'rack'),
+        devices.length && counted(devices.length, 'device'),
+      ];
+      return {
         id: desk.id,
-        name: deskTitle({ name: desk.name, devices }),
-        detail: [openNow && 'Open now', holds.filter(Boolean).join(', ')].filter(Boolean).join(' · '),
+        name: desk.name ?? unnamed,
+        own: desk.name ?? '',
+        unnamed,
+        detail: [openNow && 'Open now', holds.filter(Boolean).join(', ') || 'Nothing on it yet']
+          .filter(Boolean)
+          .join(' · '),
         openNow,
-      },
-    ];
-  });
+        racks,
+      };
+    })
+    // By name, so that a change of one of them moves no other.
+    .sort((a, b) => a.name.localeCompare(b.name));
   return {
     rows,
+    others: listed.others,
     open(id: string) {
       latest.current.openSheet(null);
       void latest.current.openDesk(id).then(done => done && latest.current.camera({ to: 'desk' }));
     },
+    rename: (id: string, name: string) => latest.current.renameDesk(id, name),
     remove(id: string) {
       const { name } = rows.find(row => row.id === id)!;
       void latest.current.deleteDesk(id).then(done => {

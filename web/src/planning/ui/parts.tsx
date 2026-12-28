@@ -79,12 +79,15 @@ export function RowWithTools({
 export function NameForm({
   label,
   proposal,
+  fallback,
   action,
   onName,
   onClose,
 }: {
   label: string;
   proposal: string;
+  /** What it is called without a name; then the field may be left empty. */
+  fallback?: string;
   action: string;
   /** Resolves once the name is used, or could not be. */ onName(name: string): Promise<unknown>;
   onClose(): void;
@@ -99,9 +102,10 @@ export function NameForm({
     input?.select();
     return () => cameFrom?.focus({ preventScroll: true });
   }, []);
+  const named = fallback !== undefined || !!name.trim();
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (busy || !name.trim()) return;
+    if (busy || !named) return;
     setBusy(true);
     void onName(name.trim()).finally(() => setBusy(false));
   };
@@ -118,8 +122,16 @@ export function NameForm({
         }
       }}
     >
-      <TextField label={label} type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
-      <Button look="main" onClick={() => form.current?.requestSubmit()} disabled={busy || !name.trim()}>
+      <TextField
+        label={label}
+        type="text"
+        value={name}
+        placeholder={fallback}
+        maxLength={200}
+        autoComplete="off"
+        onChange={setName}
+      />
+      <Button look="main" onClick={() => form.current?.requestSubmit()} disabled={busy || !named}>
         {action}
       </Button>
     </form>

@@ -86,7 +86,7 @@ export function NewRackSheet({
       size="beside"
       // A rack that joins no desk starts one of its own.
       title={forDesk ? 'New rack' : 'New desk'}
-      detail={forDesk ? undefined : 'The desk you see stays under All racks.'}
+      detail={forDesk ? undefined : 'The desk you see stays under Desks and racks.'}
       // The name is filled in, so it stays with the button: one may just press it.
       foot={
         <div className="planning-new-foot" data-bare={!inCase || undefined}>

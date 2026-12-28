@@ -24,7 +24,7 @@ import { allCables, useRested, useScenery } from './useScenery';
 export const RACKS = 'planning.racks';
 const NEW_RACK = 'planning.new-rack';
 
-/** So many other racks are named in the menu of the one at hand; the rest are under All racks. */
+/** So many other racks are named in the menu of the one at hand; the rest are under Desks and racks. */
 const OTHERS_NAMED = 4;
 
 /**
@@ -97,7 +97,7 @@ export function useRacks(
   }, [choosingCase, coming === 'bare' || (coming && shapeOf(coming))]);
   // The question names the desk cables that go with the rack, so it waits for the desks.
   const desks = useKept(pageDesks, held => held, doomed !== null),
-    deskRows = useDeskRows(workbench, isOpen);
+    deskRows = useDeskRows(workbench, planner?.families ?? [], isOpen);
   useEffect(() => {
     const { value, trouble } = pageDesks.held();
     if (doomed === null || value || !trouble) return;
@@ -144,6 +144,8 @@ export function useRacks(
   };
 
   const during = { during: RACKS, group: 'Plan', when: () => !!chosen && !renaming && !doomed } as const;
+  /** Renaming and deleting are also for a desk that is pointed at. */
+  const pointedRename = () => (!!pointedDesk || !!chosen) && !renaming && !doomed;
   /** The racks of one's own that don't stand here, those open lately first; the top bar names only those that do. */
   const standing = new Set([open?.id, ...(workbench.desk?.things.flatMap(({ rack }) => rack ?? []) ?? [])]),
     elsewhere = versions(workspace)
@@ -160,8 +162,8 @@ export function useRacks(
   const actions: Action[] = [
     {
       id: 'planning.racks',
-      title: 'All racks',
-      inMenu: 'All racks',
+      title: 'Desks and racks',
+      inMenu: 'Desks and racks',
       words: 'variations switch open manage rename delete versions',
       group: 'Plan',
       keys: ['b'],
@@ -236,10 +238,11 @@ export function useRacks(
     },
     {
       id: 'planning.racks.rename',
-      title: 'Rename this rack',
+      title: pointedDesk ? 'Rename this desk' : 'Rename this rack',
       keys: ['r'],
-      run: () => setRenaming(chosen!.id),
+      run: () => setRenaming((pointedDesk ?? chosen)!.id),
       ...during,
+      when: pointedRename,
     },
     {
       id: 'planning.racks.duplicate',
@@ -302,6 +305,8 @@ export function useRacks(
         onDuplicate={duplicate}
         onDelete={askToDelete}
         desks={deskRows.rows}
+        others={deskRows.others}
+        onRenameDesk={deskRows.rename}
         onOpenDesk={deskRows.open}
         onDeleteDesk={deleteDesk}
         onNew={() => {
