@@ -337,6 +337,8 @@ export function createRacks(
      * and stays in view without them.
      */
     async deleted(racks: readonly string[]): Promise<number> {
+      // A deletion is said once, by who asked for it: what was said before it would come up again with its Undo.
+      hub.beside().forEach(document => document.dismissLastChange());
       const noted = hub.together([], { title: 'Deleted a rack', deleted: racks }),
         { rack } = view.now();
       if (rack !== null && racks.includes(rack)) await view.stay(true);
@@ -363,8 +365,8 @@ export function createRacks(
      * Takes all that stands on a desk off it, also what is not seen, and its name, and deletes these racks with it. The
      * next Undo takes all of it back, also while another desk is in view.
      */
-    deleteDesk: (id: string, racks?: readonly string[]) =>
-      changeKept(
+    async deleteDesk(id: string, racks?: readonly string[]) {
+      const step = await changeKept(
         id,
         'Deleted a desk',
         ({ things, name }) => [
@@ -372,7 +374,11 @@ export function createRacks(
           ...(name ? [{ rename: { name: '' } }] : []),
         ],
         racks,
-      ),
+      );
+      // Said once, like that of a rack.
+      if (step !== null) hub.beside().forEach(document => document.dismissLastChange());
+      return step;
+    },
     /** Names a desk that is not in view; the one in view is named by the edit, like any change of it. */
     renameDesk: (id: string, name: string) =>
       changeKept(id, 'Renamed a desk', desk => ((desk.name ?? '') === name ? [] : [{ rename: { name } }])),

@@ -1062,3 +1062,16 @@ test('Undo of a notice takes back its own step, and none once another one is nex
   assert.equal(await racks.undo(second), true);
   assert.equal(here.name('rack'), 'a1');
 });
+
+test('a deletion is said once: nothing that was said before it comes up again', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await remove(desks, here, 'rack');
+  assert.equal(racks.state().lastChange, null);
+  await racks.changeDesk(box('two'), 'Added another box');
+  assert.equal((await racks.deleteDesk(racks.inView().desk!)) === null, false);
+  assert.equal(racks.state().lastChange, null);
+});
