@@ -58,8 +58,11 @@ export function IconButton({
   );
 }
 
-/** `below-start` hangs from the left end of what it names, for words that are long or stand at the left edge. */
-type TipSide = 'below' | 'below-start' | 'above' | 'left' | 'right';
+/**
+ * `below-start` hangs from the left end of what it names, for words that are long or stand at the left edge; `above-end`
+ * stands over it up to its right end, for what is at the right edge.
+ */
+type TipSide = 'below' | 'below-start' | 'above' | 'above-end' | 'left' | 'right';
 
 /** Names what it holds, after a short wait and on keyboard focus. Without text it stays silent. */
 export function Tip({

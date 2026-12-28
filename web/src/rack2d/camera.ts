@@ -10,19 +10,22 @@ export type Camera = Point & { scale: number };
 export type CloseShot = { camera: Camera; face: Bounds };
 
 /**
- * What the camera looks at, the canvas it looks through, and how far something lies over that canvas from its edges. In
- * focus the camera keeps to the module instead of the rack.
+ * What the camera looks at, the canvas it looks through, and how far something lies over that canvas from its edges.
+ * `room` is what a view of the whole keeps free of the content at each edge. In focus the camera keeps to the module
+ * instead of the rack.
  */
-export type Stage = { content: Bounds; view: Size; covered?: Insets; focus?: CloseShot | null };
+export type Stage = { content: Bounds; view: Size; covered?: Insets; room?: Insets; focus?: CloseShot | null };
 
 /** The edge of a rack that is larger than the window comes into the window by this much of its size at most. */
 const EDGE = 0.12;
 /** Over this much of the window a movement slows down before it ends. */
 const SOFT = 0.06;
 const UNCOVERED: Insets = { left: 0, right: 0, top: 0, bottom: 0 };
-/** The closest view shows about this much of the panel: one jack with its nut. */
-const CLOSEST_MM = 9;
-const FURTHEST_OF_FIT = 0.5;
+/**
+ * The closest view, in pixels per millimetre: more than twice the size of the real thing on a laptop. A jack is then as
+ * large as a button and the print beside it reads, and the panel pictures are still about as fine as the screen.
+ */
+export const CLOSEST = 12;
 /**
  * Close up: at least this many times nearer than the module as a whole, or until only this much of it is in the picture,
  * and a little further back. Zoomed out, it can still be nudged by this part of the window.
@@ -57,13 +60,14 @@ function fitScale(view: Size, size: Size) {
   return Math.min(view.width / size.width, view.height / size.height);
 }
 
-export function scaleRange({ content, view, focus }: Stage) {
+/** How far out and how close one can zoom: never farther out than where the whole is seen. */
+export function scaleRange({ content, view, room = UNCOVERED, focus }: Stage) {
   if (focus) {
     const { scale } = focus.camera;
     return { min: scale / CLOSE.further, max: Math.max(scale * CLOSE.nearer, view.height / CLOSE.seenMm) };
   }
-  const min = fitScale(view, content) * FURTHEST_OF_FIT;
-  return { min, max: Math.max(min, Math.min(view.width, view.height) / CLOSEST_MM) };
+  const min = frame(content, view, room).scale;
+  return { min, max: Math.max(min, CLOSEST) };
 }
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -142,14 +146,14 @@ export function keepInView(camera: Camera, stage: Stage): Camera {
 }
 
 /**
- * `next`, no farther out of bounds than `before` was. So a movement never leads out, and it does not pull back at once
- * what a jump to one module has put out there.
+ * `next`, no farther out of bounds than `before` was, or than this share of it. So a movement never leads out, and it does
+ * not pull back at once what a jump to one module has put out there.
  */
-export function heldBack(next: Camera, stage: Stage, before: Camera, stageBefore = stage): Camera {
+export function heldBack(next: Camera, stage: Stage, before: Camera, stageBefore = stage, share = 1): Camera {
   const from = reach(before.scale, stageBefore),
     to = reach(next.scale, stage);
   const along = (axis: 'x' | 'y') => {
-    const excess = before[axis] - clamp(before[axis], ...from[axis]);
+    const excess = (before[axis] - clamp(before[axis], ...from[axis])) * share;
     return clamp(next[axis], to[axis][0] + Math.min(0, excess), to[axis][1] + Math.max(0, excess));
   };
   return { scale: next.scale, x: along('x'), y: along('y') };
@@ -180,13 +184,30 @@ function scaledAbout(camera: Camera, at: Point, scale: number): Camera {
   return { scale, x: at.x - (at.x - camera.x) * ratio, y: at.y - (at.y - camera.y) * ratio };
 }
 
-/** Zooms while the point at `at` stays where it is, as far as the rack stays in the picture; beyond that the picture slides along. */
+/**
+ * Zooms while the point at `at` stays where it is. Coming closer to a point of the rack it stays there, wherever that
+ * leaves the edges: the rack is under the pointer. Otherwise the picture slides along as far as the rack has to stay in
+ * it, and what had gone beyond comes back on the way out to the view of the whole. A camera that something else has put
+ * beyond the range of scales is not pulled back, and goes no farther out of it.
+ */
 export function zoomAt(camera: Camera, at: Point, factor: number, stage: Stage): Camera {
   const { min, max } = scaleRange(stage);
   const scale = stage.focus
     ? Math.exp(softly(Math.log(camera.scale), Math.log(factor), [Math.log(min), Math.log(max)], CLOSE.soft))
-    : clamp(camera.scale * factor, min, max);
-  return heldBack(scaledAbout(camera, at, scale), stage, camera);
+    : clamp(camera.scale * factor, Math.min(min, camera.scale), Math.max(max, camera.scale));
+  const next = scaledAbout(camera, at, scale),
+    { x, y, width, height } = boundsOnScreen(camera, stage.content),
+    onContent = at.x >= x && at.x <= x + width && at.y >= y && at.y <= y + height;
+  if (!stage.focus && onContent && scale >= camera.scale) return next;
+  const share = scale < camera.scale && camera.scale > min ? Math.max(0, scale - min) / (camera.scale - min) : 1;
+  return heldBack(next, stage, camera, stage, share);
+}
+
+/** The nearest camera of a scale in the range that keeps the rack in the picture: for one kept from another window. */
+export function withinRange(camera: Camera, stage: Stage): Camera {
+  const { min, max } = scaleRange(stage),
+    middle = { x: stage.view.width / 2, y: stage.view.height / 2 };
+  return keepInView(scaledAbout(camera, middle, clamp(camera.scale, min, max)), stage);
 }
 
 /** Centres the bounds in the part of the canvas that nothing covers, as large as fits. */
