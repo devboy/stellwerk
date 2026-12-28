@@ -197,7 +197,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
   const fromHand = (work: () => void) => {
     if (desk.held) desk.putBack();
-    else if (hand.hand.kind === 'empty') work();
+    // A cable that is being saved is made, though the hand still shows it: Undo waits its turn and takes that back.
+    else if (hand.hand.kind === 'empty' || hand.saving()) work();
     else hand.putBack();
   };
   /** Says where the last change was made, with the way there; going there takes nothing back. */

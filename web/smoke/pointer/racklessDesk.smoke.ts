@@ -55,11 +55,21 @@ scenario('pointer: a desk without a rack', startServer, async (server, newProfil
   await page.getByText('Click a jack').waitFor();
   await jack(second!, 'mixOutL').click();
   await page.getByText('Click the other jack').waitFor();
+  // Undo that is asked for while the cable is still being saved takes it back as soon as it is.
+  let answer = () => {};
+  const answered = new Promise<void>(resolve => (answer = resolve)),
+    saves = '**/api/desks/**';
+  await page.route(saves, async route => {
+    await answered;
+    await route.continue();
+  });
+  const asked = page.waitForRequest(saves);
   await jack(first!, 'audioIn').click();
-  await desk.cables.first().waitFor();
-
-  await app.saved(/^Patched/);
-  await app.undo();
+  await asked;
+  await page.keyboard.press('ControlOrMeta+z');
+  answer();
+  await app.saved(/^Undone:/);
+  await page.unroute(saves);
   await desk.cables.first().waitFor({ state: 'detached' });
   await app.redo();
   await desk.cables.first().waitFor();
