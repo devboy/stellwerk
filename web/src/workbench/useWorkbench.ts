@@ -242,7 +242,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     deleteDesk: store.deleteDesk,
     deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
     reload: load,
-    patchName: shown?.name ?? pluggedIn ?? rackName,
+    patchName: shown?.name ?? pluggedIn ?? deskName ?? rackName,
     desk: store.desk?.revision ? store.desk.desk : null,
     putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
     moduleFile,
