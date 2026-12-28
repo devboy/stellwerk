@@ -1,0 +1,33 @@
+@import '../../../src/design/tokens.css';
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+#titles {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font);
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+.room-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  transform-origin: 0 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  word-spacing: 0.04em;
+  padding-bottom: 0.24em;
+  white-space: pre;
+  color: #fff;
+}
+.room-line[hidden] {
+  display: none;
+}
