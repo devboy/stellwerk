@@ -34,7 +34,7 @@ type Answers = {
   /** Where on the page the thing is seen, or null. */
   place(kind: Placed, id: string, part?: string): Seen | null;
 };
-export type Placed = 'jack' | 'control' | 'plug' | 'module' | 'cable' | 'holder' | 'grip';
+export type Placed = 'jack' | 'control' | 'plug' | 'module' | 'cable' | 'holder' | 'steel' | 'grip';
 
 export const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 /** Whether one end of the cable is in the jack that stands there. */
