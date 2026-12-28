@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "finegear/modmix.right": {
+      "panel": "#6b4a2b",
+      "ink": "#1b2a2c",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "leds": [],
+  "print": []
+}

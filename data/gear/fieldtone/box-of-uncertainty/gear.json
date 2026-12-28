@@ -1,0 +1,298 @@
+{
+  "id": "fieldtone/box-of-uncertainty",
+  "manufacturer": "Fieldtone",
+  "model": "Box of Uncertainty",
+  "description": "Sampling noise box: two players of small fragments of what its microphone or input caught, with effects",
+  "kind": [
+    "sampler",
+    "effect"
+  ],
+  "size": {
+    "widthMm": 240,
+    "heightMm": 80,
+    "depthMm": 180
+  },
+  "body": {
+    "widthMm": 240,
+    "depthMm": 180,
+    "heightMm": 50,
+    "edgeMm": 1,
+    "feetMm": 0,
+    "color": "#7b4b25"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "particleSpeed",
+        "label": "Particle speed",
+        "xMm": 45.92,
+        "yMm": 33.05,
+        "kind": "knob",
+        "diameterMm": 45.91,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e1e3e5",
+        "bodyColor": "#141416",
+        "grip": "notched",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "faceShare": 0.66,
+        "capFinish": "metal",
+        "riseMm": 26
+      },
+      {
+        "id": "particlePitch",
+        "label": "Particle pitch",
+        "xMm": 36.9,
+        "yMm": 95.6,
+        "kind": "knob",
+        "diameterMm": 19.13,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5ae66",
+        "bodyColor": "#17171a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#2a2418",
+        "capFinish": "metal",
+        "faceShare": 0.85,
+        "riseMm": 20
+      },
+      {
+        "id": "particleLength",
+        "label": "Particle length",
+        "xMm": 82.55,
+        "yMm": 73.2,
+        "kind": "knob",
+        "diameterMm": 27.87,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e1e3e5",
+        "bodyColor": "#141416",
+        "grip": "notched",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "faceShare": 0.66,
+        "capFinish": "metal",
+        "riseMm": 20
+      },
+      {
+        "id": "particleLevel",
+        "label": "Particle level",
+        "xMm": 63.42,
+        "yMm": 145.04,
+        "kind": "knob",
+        "diameterMm": 36.07,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "riseMm": 22
+      },
+      {
+        "id": "fragmentLevel",
+        "label": "Fragment level",
+        "xMm": 128.2,
+        "yMm": 86.04,
+        "kind": "knob",
+        "diameterMm": 36.07,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "lobed",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "riseMm": 22
+      },
+      {
+        "id": "fragmentLength",
+        "label": "Fragment length",
+        "xMm": 190.8,
+        "yMm": 121.27,
+        "kind": "knob",
+        "diameterMm": 45.91,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e1e3e5",
+        "bodyColor": "#141416",
+        "grip": "notched",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "faceShare": 0.66,
+        "capFinish": "metal",
+        "riseMm": 26
+      },
+      {
+        "id": "fragmentSpeed",
+        "label": "Fragment speed",
+        "xMm": 206.38,
+        "yMm": 45.89,
+        "kind": "knob",
+        "diameterMm": 28.42,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "beak",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "riseMm": 22
+      },
+      {
+        "id": "fragmentSpace",
+        "label": "Fragment space",
+        "xMm": 130.66,
+        "yMm": 142.03,
+        "kind": "knob",
+        "diameterMm": 28.42,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "grip": "beak",
+        "mark": "line",
+        "markColor": "#f2f2ee",
+        "riseMm": 22
+      },
+      {
+        "id": "occultEmanation",
+        "label": "Occult emanation",
+        "xMm": 148.43,
+        "yMm": 32.78,
+        "kind": "knob",
+        "diameterMm": 19.13,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5ae66",
+        "bodyColor": "#17171a",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#2a2418",
+        "capFinish": "metal",
+        "faceShare": 0.85,
+        "riseMm": 20
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 88.56,
+        "yMm": 36.05,
+        "kind": "switch",
+        "diameterMm": 15.85,
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce"
+      },
+      {
+        "id": "capture",
+        "label": "Capture (records while held)",
+        "xMm": 218.41,
+        "yMm": 149.95,
+        "kind": "button",
+        "diameterMm": 13.12,
+        "physicalType": "pushbutton",
+        "color": "#e8b818",
+        "bezel": "#c9a256"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 8.75,
+        "y": 8.74,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      },
+      {
+        "x": 118.09,
+        "y": 7.65,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      },
+      {
+        "x": 230.98,
+        "y": 8.74,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      },
+      {
+        "x": 8.75,
+        "y": 170.99,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      },
+      {
+        "x": 116.17,
+        "y": 171.53,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      },
+      {
+        "x": 230.98,
+        "y": 169.62,
+        "diameterMm": 5.46,
+        "color": "#c9a256",
+        "drive": "slot"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "input",
+        "label": "Input (mono)",
+        "xMm": 81.53,
+        "yMm": 33.69,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.79,
+        "socket": "6.35",
+        "nutColor": "#18181a"
+      },
+      {
+        "id": "output",
+        "label": "Output (stereo)",
+        "xMm": 103.78,
+        "yMm": 33.69,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.79,
+        "socket": "6.35",
+        "nutColor": "#18181a"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.fieldtone.uk/products/box-of-uncertainty",
+      "label": "Maker's page and pictures: 240 x 180 x 80 mm with knobs, places and colours measured; body height measured off the picture from behind"
+    }
+  ]
+}

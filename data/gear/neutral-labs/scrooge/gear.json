@@ -1,0 +1,1021 @@
+{
+  "id": "neutral-labs/scrooge",
+  "manufacturer": "Neutral Labs",
+  "model": "Scrooge",
+  "description": "Semi-modular drum synth with five power-starved analogue voices and a sixteen step sequencer",
+  "kind": [
+    "drum-machine",
+    "sequencer"
+  ],
+  "size": {
+    "widthMm": 230,
+    "heightMm": 70,
+    "depthMm": 133
+  },
+  "body": {
+    "widthMm": 230,
+    "depthMm": 131.5,
+    "heightMm": 55,
+    "frontHeightMm": 35,
+    "edgeMm": 1.5,
+    "feetMm": 0,
+    "color": "#d6a262"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "outA",
+        "label": "Main output A (headphones)",
+        "xMm": 29.57,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "outB",
+        "label": "Main output B (headphones)",
+        "xMm": 39.55,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "voice1Out",
+        "label": "Voice 1 output",
+        "xMm": 49.17,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "voice2Out",
+        "label": "Voice 2 output",
+        "xMm": 57.9,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "voice3Out",
+        "label": "Voice 3 output",
+        "xMm": 67.16,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "voice4Out",
+        "label": "Voice 4 output",
+        "xMm": 76.25,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "voice5Out",
+        "label": "Voice 5 output",
+        "xMm": 85.34,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "extOut",
+        "label": "EXT sequence or sync output",
+        "xMm": 94.6,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate / clock",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "clockIn",
+        "label": "Clock input",
+        "xMm": 103.87,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "resetIn",
+        "label": "Reset input",
+        "xMm": 112.42,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "poke1",
+        "label": "Voice 1 CV / poke input",
+        "xMm": 121.68,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "poke2",
+        "label": "Voice 2 CV / poke input",
+        "xMm": 130.77,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "poke3",
+        "label": "Voice 3 CV / poke input",
+        "xMm": 139.85,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "poke4",
+        "label": "Voice 4 CV / poke input",
+        "xMm": 149.12,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "poke5",
+        "label": "Voice 5 CV / poke input",
+        "xMm": 158.2,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "modX",
+        "label": "Mod X input",
+        "xMm": 167.29,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "modY",
+        "label": "Mod Y input",
+        "xMm": 176.37,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.1
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in (TRS type A)",
+        "xMm": 186.17,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 7.1,
+        "midiType": "A"
+      }
+    ],
+    "controls": [
+      {
+        "id": "volume",
+        "label": "Main volume",
+        "xMm": 16.57,
+        "yMm": 19.96,
+        "kind": "knob",
+        "diameterMm": 8.16,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "step1",
+        "label": "Step knob 1",
+        "xMm": 207.2,
+        "yMm": 20.31,
+        "kind": "knob",
+        "diameterMm": 15.61,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "grip": "knurled",
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "step2",
+        "label": "Step knob 2",
+        "xMm": 182.08,
+        "yMm": 46.45,
+        "kind": "knob",
+        "diameterMm": 15.61,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "grip": "knurled",
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "step3",
+        "label": "Step knob 3",
+        "xMm": 207.02,
+        "yMm": 45.75,
+        "kind": "knob",
+        "diameterMm": 15.61,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "grip": "knurled",
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice1Level",
+        "label": "Voice 1 level",
+        "xMm": 17.1,
+        "yMm": 63.94,
+        "kind": "fader",
+        "diameterMm": 1.42,
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "travelMm": 41.86,
+        "color": "#141417",
+        "markColor": "#f2a0a0",
+        "capWidthMm": 8.16,
+        "capLengthMm": 11.0
+      },
+      {
+        "id": "voice1Knob1",
+        "label": "Voice 1 knob 1",
+        "xMm": 31.71,
+        "yMm": 40.09,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice1Knob2",
+        "label": "Voice 1 knob 2",
+        "xMm": 31.71,
+        "yMm": 58.29,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice1Out",
+        "label": "Voice 1 to output A / off / B",
+        "xMm": 32.42,
+        "yMm": 73.83,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "A",
+          "Off",
+          "B"
+        ],
+        "default": "A",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice1Mod",
+        "label": "Voice 1 modulation X / off / Y",
+        "xMm": 32.42,
+        "yMm": 87.61,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "X",
+          "Off",
+          "Y"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice2Level",
+        "label": "Voice 2 level",
+        "xMm": 50.6,
+        "yMm": 63.94,
+        "kind": "fader",
+        "diameterMm": 1.42,
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "travelMm": 41.86,
+        "color": "#141417",
+        "markColor": "#f2a0a0",
+        "capWidthMm": 8.16,
+        "capLengthMm": 11.0
+      },
+      {
+        "id": "voice2Knob1",
+        "label": "Voice 2 knob 1",
+        "xMm": 64.31,
+        "yMm": 40.09,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice2Knob2",
+        "label": "Voice 2 knob 2",
+        "xMm": 64.31,
+        "yMm": 58.29,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice2Out",
+        "label": "Voice 2 to output A / off / B",
+        "xMm": 65.03,
+        "yMm": 73.83,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "A",
+          "Off",
+          "B"
+        ],
+        "default": "A",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice2Mod",
+        "label": "Voice 2 modulation X / off / Y",
+        "xMm": 65.03,
+        "yMm": 87.61,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "X",
+          "Off",
+          "Y"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice3Level",
+        "label": "Voice 3 level",
+        "xMm": 82.49,
+        "yMm": 63.94,
+        "kind": "fader",
+        "diameterMm": 1.42,
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "travelMm": 41.86,
+        "color": "#141417",
+        "markColor": "#f2a0a0",
+        "capWidthMm": 8.16,
+        "capLengthMm": 11.0
+      },
+      {
+        "id": "voice3Knob1",
+        "label": "Voice 3 knob 1",
+        "xMm": 96.38,
+        "yMm": 40.09,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice3Knob2",
+        "label": "Voice 3 knob 2",
+        "xMm": 96.38,
+        "yMm": 58.29,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice3Out",
+        "label": "Voice 3 to output A / off / B",
+        "xMm": 97.1,
+        "yMm": 73.83,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "A",
+          "Off",
+          "B"
+        ],
+        "default": "A",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice3Mod",
+        "label": "Voice 3 modulation X / off / Y",
+        "xMm": 97.1,
+        "yMm": 87.61,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "X",
+          "Off",
+          "Y"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice4Level",
+        "label": "Voice 4 level",
+        "xMm": 114.55,
+        "yMm": 63.94,
+        "kind": "fader",
+        "diameterMm": 1.42,
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "travelMm": 41.86,
+        "color": "#141417",
+        "markColor": "#f2a0a0",
+        "capWidthMm": 8.16,
+        "capLengthMm": 11.0
+      },
+      {
+        "id": "voice4Knob1",
+        "label": "Voice 4 knob 1",
+        "xMm": 128.45,
+        "yMm": 40.09,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice4Knob2",
+        "label": "Voice 4 knob 2",
+        "xMm": 128.45,
+        "yMm": 58.29,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice4Out",
+        "label": "Voice 4 to output A / off / B",
+        "xMm": 129.16,
+        "yMm": 73.83,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "A",
+          "Off",
+          "B"
+        ],
+        "default": "A",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice4Mod",
+        "label": "Voice 4 modulation X / off / Y",
+        "xMm": 129.16,
+        "yMm": 87.61,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "X",
+          "Off",
+          "Y"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice5Level",
+        "label": "Voice 5 level",
+        "xMm": 146.44,
+        "yMm": 63.94,
+        "kind": "fader",
+        "diameterMm": 1.42,
+        "min": 0,
+        "max": 10,
+        "default": 7,
+        "travelMm": 41.86,
+        "color": "#141417",
+        "markColor": "#f2a0a0",
+        "capWidthMm": 8.16,
+        "capLengthMm": 11.0
+      },
+      {
+        "id": "voice5Knob1",
+        "label": "Voice 5 knob 1",
+        "xMm": 160.7,
+        "yMm": 40.09,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice5Knob2",
+        "label": "Voice 5 knob 2",
+        "xMm": 160.7,
+        "yMm": 58.29,
+        "kind": "knob",
+        "diameterMm": 7.1,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#141417",
+        "bodyColor": "#141417",
+        "mark": "line",
+        "markColor": "#f2f2ee"
+      },
+      {
+        "id": "voice5Out",
+        "label": "Voice 5 to output A / off / B",
+        "xMm": 161.41,
+        "yMm": 73.83,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "A",
+          "Off",
+          "B"
+        ],
+        "default": "A",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "voice5Mod",
+        "label": "Voice 5 modulation X / off / Y",
+        "xMm": 161.41,
+        "yMm": 87.61,
+        "kind": "switch",
+        "diameterMm": 5.68,
+        "options": [
+          "X",
+          "Off",
+          "Y"
+        ],
+        "default": "Off",
+        "physicalType": "toggle",
+        "color": "#c9cbce",
+        "axis": "horizontal"
+      },
+      {
+        "id": "shift",
+        "label": "Shift / Select",
+        "xMm": 184.21,
+        "yMm": 84.6,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "ctlAll",
+        "label": "Ctl all / Func",
+        "xMm": 197.04,
+        "yMm": 84.6,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "run",
+        "label": "Run / Page",
+        "xMm": 209.69,
+        "yMm": 84.6,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step1Button",
+        "label": "Step 1: VOICE1 / BANK",
+        "xMm": 19.78,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step2Button",
+        "label": "Step 2: VOICE2 / CHAIN",
+        "xMm": 32.42,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step3Button",
+        "label": "Step 3: VOICE3 / LEN TRK",
+        "xMm": 45.07,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step4Button",
+        "label": "Step 4: VOICE4 / LEN GLB",
+        "xMm": 57.72,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step5Button",
+        "label": "Step 5: VOICE5 / CTL RST",
+        "xMm": 70.55,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step6Button",
+        "label": "Step 6: EXT / CTL CMT",
+        "xMm": 83.02,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step7Button",
+        "label": "Step 7: MOD X / SLEW",
+        "xMm": 95.85,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step8Button",
+        "label": "Step 8: MOD Y / TEMPO",
+        "xMm": 108.32,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step9Button",
+        "label": "Step 9: PTN1 / MICRO",
+        "xMm": 120.97,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step10Button",
+        "label": "Step 10: PTN2 / CLEAR",
+        "xMm": 133.62,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step11Button",
+        "label": "Step 11: PTN3 / COPY",
+        "xMm": 146.44,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step12Button",
+        "label": "Step 12: PTN4 / CPY STP",
+        "xMm": 159.09,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step13Button",
+        "label": "Step 13: PTN5 / PASTE",
+        "xMm": 171.92,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step14Button",
+        "label": "Step 14: PTN6 / RND PTN",
+        "xMm": 184.57,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step15Button",
+        "label": "Step 15: PTN7 / STORE",
+        "xMm": 197.4,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      },
+      {
+        "id": "step16Button",
+        "label": "Step 16: PTN8 / ADV",
+        "xMm": 210.22,
+        "yMm": 111.45,
+        "kind": "button",
+        "diameterMm": 9.93,
+        "physicalType": "pushbutton",
+        "color": "#1b1c20",
+        "bezel": "#101114",
+        "keycap": {
+          "widthMm": 11.71,
+          "heightMm": 8.87
+        }
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 15.5,
+        "y": 6.18,
+        "diameterMm": 5.32,
+        "color": "#15161a",
+        "drive": "hex"
+      },
+      {
+        "x": 212.9,
+        "y": 4.95,
+        "diameterMm": 5.32,
+        "color": "#15161a",
+        "drive": "hex"
+      },
+      {
+        "x": 15.32,
+        "y": 127.52,
+        "diameterMm": 5.32,
+        "color": "#15161a",
+        "drive": "hex"
+      },
+      {
+        "x": 213.79,
+        "y": 127.17,
+        "diameterMm": 5.32,
+        "color": "#15161a",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "Power USB-C 5V",
+        "xMm": 30.3,
+        "yMm": 20,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://neutral-labs.com/scrooge",
+      "label": "Maker's pictures of the desktop unit: places and colours, measured"
+    },
+    {
+      "url": "https://neutral-labs.com/scrooge/downloads/Scrooge-v1.3-manual.pdf",
+      "label": "Maker's manual: jacks and controls"
+    },
+    {
+      "url": "https://www.exploding-shed.com/neutral-labs-scrooge-desktop/100003",
+      "label": "Dealer: 230 x 133 x 55 mm. The slope of the top, the height with knobs and the place of the USB socket are estimated"
+    }
+  ]
+}

@@ -1,0 +1,1478 @@
+{
+  "variants": {
+    "mad-sound-factory/drop.top": {
+      "panel": "#2b2b2e",
+      "ink": "#eeeeea",
+      "finish": "powder",
+      "metal": "#c9cbce",
+      "hole": "#0d0d0f",
+      "led": "#4a0d0d",
+      "red": "#e0221c"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "ring": [
+        19.72,
+        17.0
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        19.72,
+        17.0
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "1/2",
+      "at": [
+        19.72,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 5.45,
+      "weight": 700
+    },
+    {
+      "ring": [
+        40.08,
+        17.0
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        40.08,
+        17.0
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "1",
+      "at": [
+        40.08,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 1.82,
+      "weight": 700
+    },
+    {
+      "ring": [
+        60.45,
+        18.31
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        60.45,
+        18.31
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "2",
+      "at": [
+        60.45,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 1.82,
+      "weight": 700
+    },
+    {
+      "ring": [
+        80.81,
+        18.31
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        80.81,
+        18.31
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "4",
+      "at": [
+        80.81,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 1.82,
+      "weight": 700
+    },
+    {
+      "ring": [
+        100.1,
+        18.31
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        100.1,
+        18.31
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "8",
+      "at": [
+        100.1,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 1.82,
+      "weight": 700
+    },
+    {
+      "ring": [
+        123.04,
+        18.31
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        123.04,
+        18.31
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "16",
+      "at": [
+        123.04,
+        27.03
+      ],
+      "cap": 2.16,
+      "length": 3.63,
+      "weight": 700
+    },
+    {
+      "text": "CLOCK DIVIDER",
+      "at": [
+        71.81,
+        7.63
+      ],
+      "cap": 2.16,
+      "length": 23.61,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 25.55,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "line": [
+        [
+          25.51,
+          17.44
+        ],
+        [
+          34.3,
+          17.66
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          45.87,
+          17.44
+        ],
+        [
+          54.66,
+          17.66
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          66.23,
+          17.44
+        ],
+        [
+          75.02,
+          17.66
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          86.6,
+          17.44
+        ],
+        [
+          94.32,
+          17.66
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          105.89,
+          17.44
+        ],
+        [
+          117.25,
+          17.66
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        144.69,
+        19.4
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        144.69,
+        19.4
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "TRI",
+      "at": [
+        144.9,
+        29.21
+      ],
+      "cap": 2.16,
+      "length": 5.45,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.39,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        166.34,
+        19.62
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        166.34,
+        19.62
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "TRI",
+      "at": [
+        165.91,
+        29.21
+      ],
+      "cap": 2.16,
+      "length": 5.45,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.39,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        187.99,
+        20.71
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        187.99,
+        20.71
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "SQ",
+      "at": [
+        187.99,
+        30.52
+      ],
+      "cap": 2.16,
+      "length": 3.63,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.58,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        209.64,
+        19.62
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        209.64,
+        19.62
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "OUTPUT",
+      "at": [
+        209.64,
+        30.3
+      ],
+      "cap": 2.16,
+      "length": 10.9,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 12.84,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "text": "LFO 1",
+      "at": [
+        144.9,
+        9.59
+      ],
+      "cap": 2.16,
+      "length": 9.08,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.03,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "text": "LFO 2",
+      "at": [
+        176.84,
+        9.59
+      ],
+      "cap": 2.16,
+      "length": 9.08,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.03,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        21.01,
+        40.55
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        21.01,
+        40.55
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "TRIG IN",
+      "at": [
+        21.01,
+        51.01
+      ],
+      "cap": 2.16,
+      "length": 12.71,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 14.66,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        41.58,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        41.58,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "VCO FREQ",
+      "at": [
+        41.58,
+        47.96
+      ],
+      "cap": 2.16,
+      "length": 14.53,
+      "weight": 700
+    },
+    {
+      "ring": [
+        61.95,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        61.95,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "CUTOFF",
+      "at": [
+        62.16,
+        50.14
+      ],
+      "cap": 2.16,
+      "length": 10.9,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 12.84,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        82.31,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        82.31,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "NG FREQ",
+      "at": [
+        82.53,
+        47.53
+      ],
+      "cap": 2.16,
+      "length": 12.71,
+      "weight": 700
+    },
+    {
+      "ring": [
+        102.67,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        102.67,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "NG VCA",
+      "at": [
+        102.25,
+        47.53
+      ],
+      "cap": 2.16,
+      "length": 10.9,
+      "weight": 700
+    },
+    {
+      "ring": [
+        123.25,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        123.25,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "NG MODE",
+      "at": [
+        123.25,
+        47.53
+      ],
+      "cap": 2.16,
+      "length": 12.71,
+      "weight": 700
+    },
+    {
+      "ring": [
+        144.69,
+        39.46
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        144.69,
+        39.46
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "LFO 1 FREQ",
+      "at": [
+        144.26,
+        48.62
+      ],
+      "cap": 2.16,
+      "length": 18.16,
+      "weight": 700
+    },
+    {
+      "ring": [
+        166.34,
+        38.59
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        166.34,
+        38.59
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "LFO 2 GATE",
+      "at": [
+        166.12,
+        47.74
+      ],
+      "cap": 2.16,
+      "length": 18.16,
+      "weight": 700
+    },
+    {
+      "ring": [
+        189.27,
+        40.77
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        189.27,
+        40.77
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        189.06,
+        50.14
+      ],
+      "cap": 2.16,
+      "length": 9.08,
+      "weight": 700
+    },
+    {
+      "text": "<32>",
+      "at": [
+        189.27,
+        54.07
+      ],
+      "cap": 2.16,
+      "length": 7.26,
+      "weight": 700
+    },
+    {
+      "ring": [
+        210.71,
+        40.77
+      ],
+      "r": 5.19,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        210.71,
+        40.77
+      ],
+      "r": 2.38,
+      "fill": "$hole"
+    },
+    {
+      "text": "RESET",
+      "at": [
+        210.49,
+        49.92
+      ],
+      "cap": 2.16,
+      "length": 9.08,
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          194.85,
+          40.99
+        ],
+        [
+          205.14,
+          40.99
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          153.05,
+          29.21
+        ],
+        [
+          183.49,
+          36.19
+        ]
+      ],
+      "dash": "dashed",
+      "weight": "hair",
+      "arrow": "end"
+    },
+    {
+      "curve": [
+        [
+          41.58,
+          50.58
+        ],
+        [
+          43.3,
+          61.7
+        ],
+        [
+          49.09,
+          67.15
+        ],
+        [
+          55.52,
+          76.3
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair"
+    },
+    {
+      "curve": [
+        [
+          83.6,
+          50.58
+        ],
+        [
+          97.32,
+          57.34
+        ],
+        [
+          105.89,
+          52.98
+        ],
+        [
+          117.04,
+          60.61
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair"
+    },
+    {
+      "curve": [
+        [
+          103.75,
+          50.58
+        ],
+        [
+          116.61,
+          56.25
+        ],
+        [
+          133.76,
+          51.89
+        ],
+        [
+          136.76,
+          88.95
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          144.9,
+          51.45
+        ],
+        [
+          147.05,
+          60.61
+        ],
+        [
+          147.26,
+          119.47
+        ],
+        [
+          141.47,
+          126.66
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair",
+      "radius": 2
+    },
+    {
+      "line": [
+        [
+          168.48,
+          51.45
+        ],
+        [
+          183.06,
+          71.51
+        ],
+        [
+          192.06,
+          88.51
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair",
+      "radius": 2
+    },
+    {
+      "curve": [
+        [
+          124.11,
+          50.58
+        ],
+        [
+          159.48,
+          64.97
+        ],
+        [
+          133.76,
+          121.65
+        ],
+        [
+          159.05,
+          128.63
+        ]
+      ],
+      "arrow": "end",
+      "weight": "hair"
+    },
+    {
+      "text": "TUNE",
+      "at": [
+        30.65,
+        82.41
+      ],
+      "cap": 2.38,
+      "length": 7.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "FM",
+      "at": [
+        60.02,
+        101.37
+      ],
+      "cap": 2.38,
+      "length": 4.0,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        27.65,
+        121.65
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "ENV FM",
+      "at": [
+        60.88,
+        138.87
+      ],
+      "cap": 2.38,
+      "length": 11.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 13.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "TUNE",
+      "at": [
+        87.88,
+        79.79
+      ],
+      "cap": 2.38,
+      "length": 7.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "FM",
+      "at": [
+        124.54,
+        82.63
+      ],
+      "cap": 2.38,
+      "length": 4.0,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 5.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "VCA",
+      "at": [
+        134.61,
+        115.33
+      ],
+      "cap": 2.38,
+      "length": 5.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        95.17,
+        148.68
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700
+    },
+    {
+      "text": "MODE",
+      "at": [
+        130.33,
+        146.72
+      ],
+      "cap": 2.38,
+      "length": 7.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        162.26,
+        85.46
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "FM",
+      "at": [
+        171.48,
+        143.67
+      ],
+      "cap": 2.38,
+      "length": 4.0,
+      "weight": 700
+    },
+    {
+      "text": "RATE",
+      "at": [
+        202.35,
+        91.35
+      ],
+      "cap": 2.38,
+      "length": 7.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "SHAPE",
+      "at": [
+        208.35,
+        133.42
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700
+    },
+    {
+      "text": "SUB",
+      "at": [
+        22.29,
+        159.15
+      ],
+      "cap": 2.38,
+      "length": 5.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "VCO",
+      "at": [
+        55.3,
+        170.05
+      ],
+      "cap": 2.38,
+      "length": 5.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "-1OCT",
+      "at": [
+        91.96,
+        179.2
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "CLICK",
+      "at": [
+        129.9,
+        178.11
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "NOISE",
+      "at": [
+        165.69,
+        175.93
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "MASTER",
+      "at": [
+        205.56,
+        169.61
+      ],
+      "cap": 2.38,
+      "length": 11.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 13.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "BIAS",
+      "at": [
+        33.01,
+        199.48
+      ],
+      "cap": 2.38,
+      "length": 7.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "SATURATE",
+      "at": [
+        72.45,
+        209.07
+      ],
+      "cap": 2.38,
+      "length": 15.98,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 17.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "MAD",
+      "at": [
+        154.76,
+        211.91
+      ],
+      "cap": 2.16,
+      "length": 5.45,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.39,
+        "height": 3.89,
+        "r": 1
+      }
+    },
+    {
+      "text": "VCA",
+      "at": [
+        154.76,
+        216.92
+      ],
+      "cap": 2.38,
+      "length": 5.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.94,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "CUTOFF",
+      "at": [
+        190.56,
+        201.66
+      ],
+      "cap": 2.38,
+      "length": 11.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 13.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "DROP",
+      "at": [
+        113.61,
+        218.88
+      ],
+      "cap": 3.46,
+      "length": 11.62,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 13.57,
+        "height": 5.19,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        112.75,
+        202.31
+      ],
+      "r": 13.4,
+      "dash": "dashed"
+    },
+    {
+      "ring": [
+        112.75,
+        202.31
+      ],
+      "r": 17.29,
+      "dash": "dashed"
+    },
+    {
+      "text": "RANGE",
+      "at": [
+        189.27,
+        112.71
+      ],
+      "cap": 2.38,
+      "length": 9.99,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 11.93,
+        "height": 4.11,
+        "r": 1
+      }
+    },
+    {
+      "text": "TONE",
+      "at": [
+        42.66,
+        97.23
+      ],
+      "cap": 3.03,
+      "length": 10.17,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 12.11,
+        "height": 4.76,
+        "r": 1
+      }
+    },
+    {
+      "text": "NOISE",
+      "at": [
+        105.25,
+        75.0
+      ],
+      "cap": 3.03,
+      "length": 12.71,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 14.66,
+        "height": 4.76,
+        "r": 1
+      }
+    },
+    {
+      "text": "LFO 1",
+      "at": [
+        178.56,
+        90.04
+      ],
+      "cap": 3.03,
+      "length": 12.71,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 14.66,
+        "height": 4.76,
+        "r": 1
+      }
+    },
+    {
+      "text": "LFO 2",
+      "at": [
+        210.07,
+        100.28
+      ],
+      "cap": 3.03,
+      "length": 12.71,
+      "weight": 700,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 14.66,
+        "height": 4.76,
+        "r": 1
+      }
+    },
+    {
+      "ring": [
+        97.74,
+        100.28
+      ],
+      "r": 17.29,
+      "fill": "$led"
+    },
+    {
+      "ring": [
+        97.74,
+        100.28
+      ],
+      "r": 19.24,
+      "dash": "dashed"
+    },
+    {
+      "ring": [
+        165.48,
+        104.86
+      ],
+      "r": 13.19,
+      "fill": "$led"
+    },
+    {
+      "ring": [
+        165.48,
+        104.86
+      ],
+      "r": 15.13,
+      "dash": "dashed"
+    },
+    {
+      "text": "QUANTUM DEPLETION STOCHASTIC NOISE GENERATOR",
+      "at": [
+        97.74,
+        122.3
+      ],
+      "cap": 1.51,
+      "length": 41.07
+    },
+    {
+      "text": "DROP",
+      "at": [
+        27.01,
+        215.83
+      ],
+      "cap": 9.51,
+      "length": 32.86,
+      "weight": 800
+    },
+    {
+      "text": "MSF",
+      "at": [
+        207.49,
+        215.83
+      ],
+      "cap": 9.51,
+      "length": 22.48,
+      "weight": 800
+    }
+  ]
+}

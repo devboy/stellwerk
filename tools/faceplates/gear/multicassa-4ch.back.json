@@ -1,0 +1,74 @@
+{
+  "variants": {
+    "lep/multicassa-4ch.back": {
+      "panel": "#141416",
+      "ink": "#f1f1f3",
+      "finish": "powder",
+      "hole": "#050506",
+      "metal": "#c9cbce"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        75,
+        14,
+        10,
+        12
+      ],
+      "fill": "$hole",
+      "radius": 1
+    },
+    {
+      "ring": [
+        80,
+        20
+      ],
+      "r": 3.2,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        80,
+        20
+      ],
+      "r": 1.2,
+      "fill": "$hole"
+    },
+    {
+      "box": [
+        95,
+        14,
+        10,
+        12
+      ],
+      "fill": "$hole",
+      "radius": 1
+    },
+    {
+      "ring": [
+        100,
+        20
+      ],
+      "r": 3.2,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        100,
+        20
+      ],
+      "r": 1.2,
+      "fill": "$hole"
+    }
+  ]
+}

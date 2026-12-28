@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "neutral-labs/scrooge.back": {
+      "panel": "#d6a262",
+      "ink": "#3a2a18",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": []
+}

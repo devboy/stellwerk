@@ -1,0 +1,662 @@
+{
+  "variants": {
+    "fieldtone/box-of-uncertainty.top": {
+      "panel": "#7b4b25",
+      "ink": "#e8eae6",
+      "finish": "satin",
+      "black": "#22272a",
+      "gold": "#dcb86c",
+      "hole": "#08090a"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "shape": [
+        [
+          4.37,
+          4.64
+        ],
+        [
+          235.63,
+          4.64
+        ],
+        [
+          235.63,
+          175.08
+        ],
+        [
+          4.37,
+          175.08
+        ]
+      ],
+      "fill": "$black"
+    },
+    {
+      "text": "box of",
+      "at": [
+        76.81,
+        13.11
+      ],
+      "cap": 3.83,
+      "length": 20.22,
+      "weight": 600
+    },
+    {
+      "text": "uncertainty",
+      "at": [
+        96.22,
+        19.39
+      ],
+      "cap": 3.83,
+      "length": 37.71,
+      "weight": 600
+    },
+    {
+      "text": "particle speed",
+      "at": [
+        14.76,
+        17.21
+      ],
+      "cap": 2.73,
+      "length": 18.58,
+      "weight": 600,
+      "rotate": 20
+    },
+    {
+      "line": [
+        [
+          4.04,
+          17.09
+        ],
+        [
+          23.05,
+          24.0
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "power",
+      "at": [
+        85.28,
+        50.53
+      ],
+      "cap": 2.73,
+      "length": 8.47,
+      "weight": 600,
+      "rotate": -90
+    },
+    {
+      "line": [
+        [
+          88.84,
+          55.58
+        ],
+        [
+          88.84,
+          45.48
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "particle length",
+      "at": [
+        105.79,
+        60.64
+      ],
+      "cap": 2.73,
+      "length": 20.22,
+      "weight": 600,
+      "rotate": -23
+    },
+    {
+      "line": [
+        [
+          97.11,
+          68.17
+        ],
+        [
+          117.24,
+          59.64
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "particle pitch",
+      "at": [
+        18.04,
+        76.21
+      ],
+      "cap": 2.73,
+      "length": 17.49,
+      "weight": 600,
+      "rotate": 37
+    },
+    {
+      "line": [
+        [
+          8.26,
+          73.29
+        ],
+        [
+          23.54,
+          84.8
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "fragment level",
+      "at": [
+        156.08,
+        78.12
+      ],
+      "cap": 2.73,
+      "length": 20.22,
+      "weight": 600,
+      "rotate": 0
+    },
+    {
+      "line": [
+        [
+          145.15,
+          81.67
+        ],
+        [
+          167.02,
+          81.67
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "occult emanation",
+      "at": [
+        167.29,
+        35.78
+      ],
+      "cap": 2.73,
+      "length": 15.3,
+      "weight": 600,
+      "rotate": 13
+    },
+    {
+      "line": [
+        [
+          158.23,
+          37.34
+        ],
+        [
+          174.75,
+          41.15
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "fragment speed",
+      "at": [
+        183.42,
+        58.18
+      ],
+      "cap": 2.73,
+      "length": 19.67,
+      "weight": 600,
+      "rotate": -38
+    },
+    {
+      "line": [
+        [
+          177.2,
+          67.54
+        ],
+        [
+          194.01,
+          54.42
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "fragment length",
+      "at": [
+        157.18,
+        107.89
+      ],
+      "cap": 2.73,
+      "length": 21.31,
+      "weight": 600,
+      "rotate": 27
+    },
+    {
+      "line": [
+        [
+          145.33,
+          105.85
+        ],
+        [
+          165.79,
+          116.26
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "fragment space",
+      "at": [
+        157.72,
+        154.6
+      ],
+      "cap": 2.73,
+      "length": 19.13,
+      "weight": 600,
+      "rotate": 23
+    },
+    {
+      "line": [
+        [
+          146.77,
+          153.81
+        ],
+        [
+          165.9,
+          161.92
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "particle level",
+      "at": [
+        83.92,
+        165.25
+      ],
+      "cap": 2.73,
+      "length": 16.94,
+      "weight": 600,
+      "rotate": 52
+    },
+    {
+      "line": [
+        [
+          75.4,
+          160.12
+        ],
+        [
+          86.84,
+          174.75
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "text": "capture",
+      "at": [
+        206.38,
+        157.88
+      ],
+      "cap": 2.73,
+      "length": 10.38,
+      "weight": 600,
+      "rotate": -35
+    },
+    {
+      "line": [
+        [
+          203.49,
+          164.23
+        ],
+        [
+          213.34,
+          157.34
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          62.32,
+          51.08
+        ],
+        [
+          71.89,
+          61.18
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          69.43,
+          80.85
+        ],
+        [
+          49.48,
+          90.96
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          79.27,
+          88.77
+        ],
+        [
+          71.07,
+          127.56
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          146.51,
+          89.86
+        ],
+        [
+          172.21,
+          103.25
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          202.0,
+          60.36
+        ],
+        [
+          194.08,
+          96.97
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          150.07,
+          134.93
+        ],
+        [
+          167.02,
+          128.92
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        124.92,
+        16.12
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        147.88,
+        12.84
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        171.94,
+        16.93
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        182.05,
+        32.5
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        171.94,
+        49.17
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        147.61,
+        53.81
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        123.83,
+        48.62
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        114.81,
+        33.05
+      ],
+      "r": 5.74,
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          131.41,
+          15.19
+        ],
+        [
+          141.39,
+          13.76
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          154.35,
+          13.94
+        ],
+        [
+          165.47,
+          15.83
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          175.51,
+          22.43
+        ],
+        [
+          178.48,
+          27.01
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          178.65,
+          38.11
+        ],
+        [
+          175.34,
+          43.56
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          165.49,
+          50.4
+        ],
+        [
+          154.05,
+          52.58
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          141.2,
+          52.41
+        ],
+        [
+          130.24,
+          50.02
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          120.54,
+          42.95
+        ],
+        [
+          118.09,
+          38.72
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          118.17,
+          27.42
+        ],
+        [
+          121.56,
+          21.74
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "ring": [
+        218.41,
+        78.66
+      ],
+      "r": 6.83,
+      "fill": "$gold"
+    },
+    {
+      "ring": [
+        218.41,
+        78.66
+      ],
+      "r": 4.65,
+      "fill": "$hole"
+    },
+    {
+      "line": [
+        [
+          218.41,
+          86.04
+        ],
+        [
+          218.41,
+          142.85
+        ]
+      ],
+      "color": "$gold",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          171.66,
+          150.23
+        ],
+        [
+          210.75,
+          150.23
+        ]
+      ],
+      "color": "$gold",
+      "weight": "rule"
+    },
+    {
+      "ring": [
+        168.11,
+        150.23
+      ],
+      "r": 3.28,
+      "color": "$gold"
+    },
+    {
+      "text": "Fieldtone",
+      "at": [
+        27.06,
+        165.52
+      ],
+      "cap": 3.55,
+      "length": 20.77,
+      "color": "$gold",
+      "weight": 700
+    }
+  ]
+}

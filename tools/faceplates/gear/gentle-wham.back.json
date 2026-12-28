@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "herbs-and-stones/gentle-wham.back": {
+      "panel": "#18191c",
+      "ink": "#f1f2f3",
+      "finish": "powder",
+      "hole": "#050506",
+      "metal": "#b9bdc2"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        115.5,
+        20.5,
+        9,
+        13
+      ],
+      "fill": "$hole",
+      "radius": 1
+    },
+    {
+      "ring": [
+        120,
+        27
+      ],
+      "r": 3.2,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        120,
+        27
+      ],
+      "r": 1.2,
+      "fill": "$hole"
+    },
+    {
+      "ring": [
+        148,
+        27
+      ],
+      "r": 5,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        148,
+        27
+      ],
+      "r": 2.2,
+      "fill": "$hole"
+    }
+  ]
+}

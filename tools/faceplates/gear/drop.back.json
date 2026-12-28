@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "mad-sound-factory/drop.back": {
+      "panel": "#2b2b2e",
+      "ink": "#eeeeea",
+      "finish": "powder",
+      "metal": "#c9cbce",
+      "hole": "#0d0d0f"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "ring": [
+        102.51,
+        26.39
+      ],
+      "r": 4.56,
+      "fill": "$metal"
+    },
+    {
+      "ring": [
+        102.51,
+        26.39
+      ],
+      "r": 1.98,
+      "fill": "$hole"
+    },
+    {
+      "text": "POWER",
+      "at": [
+        18.64,
+        13.1
+      ],
+      "cap": 1.79,
+      "length": 7.14,
+      "weight": 700
+    },
+    {
+      "text": "ON",
+      "at": [
+        18.64,
+        16.47
+      ],
+      "cap": 1.79,
+      "length": 2.98,
+      "weight": 700
+    },
+    {
+      "text": "POWER",
+      "at": [
+        37.87,
+        13.1
+      ],
+      "cap": 1.79,
+      "length": 7.14,
+      "weight": 700
+    },
+    {
+      "text": "USB-C",
+      "at": [
+        37.87,
+        16.27
+      ],
+      "cap": 1.79,
+      "length": 7.14,
+      "weight": 700
+    },
+    {
+      "text": "5V 1A",
+      "at": [
+        37.87,
+        19.44
+      ],
+      "cap": 1.79,
+      "length": 7.14,
+      "weight": 700
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [
+        56.91,
+        13.1
+      ],
+      "cap": 1.79,
+      "length": 14.68,
+      "weight": 700
+    },
+    {
+      "text": "LINE OUT",
+      "at": [
+        78.72,
+        13.1
+      ],
+      "cap": 1.79,
+      "length": 11.7,
+      "weight": 700
+    },
+    {
+      "text": "COMMON",
+      "at": [
+        102.71,
+        13.1
+      ],
+      "cap": 1.79,
+      "length": 8.73,
+      "weight": 700
+    },
+    {
+      "text": "GROUND",
+      "at": [
+        102.71,
+        16.27
+      ],
+      "cap": 1.79,
+      "length": 8.73,
+      "weight": 700
+    },
+    {
+      "text": "MSF",
+      "at": [
+        130.86,
+        15.08
+      ],
+      "cap": 5.36,
+      "length": 15.07,
+      "weight": 800
+    },
+    {
+      "text": "DROP",
+      "at": [
+        179.44,
+        23.21
+      ],
+      "cap": 23.4,
+      "length": 77.75,
+      "weight": 800
+    }
+  ]
+}

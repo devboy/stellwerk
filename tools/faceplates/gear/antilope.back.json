@@ -1,0 +1,140 @@
+{
+  "variants": {
+    "manifold-research-centre/antilope.back": {
+      "panel": "#232426",
+      "ink": "#eceae4",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "x",
+      "at": [
+        18.47,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 2.67,
+      "weight": 700
+    },
+    {
+      "text": "f",
+      "at": [
+        42.6,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 2.08,
+      "weight": 700
+    },
+    {
+      "text": "ø",
+      "at": [
+        69.4,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 2.67,
+      "weight": 700
+    },
+    {
+      "text": ".clk",
+      "at": [
+        82.81,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 8.01,
+      "weight": 700
+    },
+    {
+      "text": "midi",
+      "at": [
+        113.49,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 8.9,
+      "weight": 700
+    },
+    {
+      "text": "hp",
+      "at": [
+        140.6,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 4.75,
+      "weight": 700
+    },
+    {
+      "text": "out",
+      "at": [
+        172.77,
+        9.76
+      ],
+      "cap": 3.26,
+      "length": 6.53,
+      "weight": 700
+    },
+    {
+      "text": "in",
+      "at": [
+        204.04,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 3.56,
+      "weight": 700
+    },
+    {
+      "text": "pwr",
+      "at": [
+        262.72,
+        11.83
+      ],
+      "cap": 3.26,
+      "length": 8.01,
+      "weight": 700
+    },
+    {
+      "text": "cv",
+      "at": [
+        37.23,
+        25.72
+      ],
+      "cap": 3.26,
+      "length": 5.04,
+      "weight": 700
+    },
+    {
+      "text": "r",
+      "at": [
+        156.68,
+        26.02
+      ],
+      "cap": 3.26,
+      "length": 1.78,
+      "weight": 700
+    },
+    {
+      "text": "l",
+      "at": [
+        190.64,
+        26.02
+      ],
+      "cap": 3.26,
+      "length": 1.19,
+      "weight": 700
+    }
+  ]
+}
