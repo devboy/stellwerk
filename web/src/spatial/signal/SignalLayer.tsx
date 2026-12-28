@@ -171,10 +171,7 @@ export function SignalLayer({
             <p className="signal-heading" aria-hidden="true">
               Tags
             </p>
-            <ul
-              className="signal-tags"
-              aria-label="Tags"
-            >
+            <ul className="signal-tags" aria-label="Tags">
               {tags.map(({ id, label, color }, index) => (
                 <li key={id}>
                   <button
