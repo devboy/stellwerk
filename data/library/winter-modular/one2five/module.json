@@ -1,0 +1,153 @@
+{
+  "id": "winter-modular/one2five",
+  "manufacturer": "Winter Modular",
+  "model": "ONE2FIVE",
+  "aliases": [
+    "ONE2FIVE MIDI Thru & Splitter",
+    "ONE2FIVE MIDI Thru"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A MIDI thru box: one input, DIN or TRS, chosen by a switch, repeated on three DIN outputs and two TRS outputs, each set to type A or B at the back.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 4,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/winter-modular-one2five-midi-thru-splitter",
+    "label": "Dealer page (SchneidersLaden): +12 V 4 mA; no other rail stated"
+  },
+  "ports": [
+    {
+      "id": "indin",
+      "label": "MIDI IN DIN",
+      "xMm": 15.4,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "socket": "din-ring",
+      "color": "#17181a",
+      "turnDeg": 180
+    },
+    {
+      "id": "intrs",
+      "label": "MIDI IN TRS",
+      "xMm": 24.0,
+      "yMm": 34.9,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.6,
+      "midiType": "switchable",
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "MIDI OUT 1",
+      "xMm": 15.3,
+      "yMm": 49.9,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "socket": "din-ring",
+      "color": "#17181a",
+      "turnDeg": 180
+    },
+    {
+      "id": "out2",
+      "label": "MIDI OUT 2",
+      "xMm": 15.2,
+      "yMm": 74.1,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "socket": "din-ring",
+      "color": "#17181a",
+      "turnDeg": 180
+    },
+    {
+      "id": "out3",
+      "label": "MIDI OUT 3",
+      "xMm": 15.1,
+      "yMm": 99.0,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16.0,
+      "socket": "din-ring",
+      "color": "#17181a",
+      "turnDeg": 180
+    },
+    {
+      "id": "out4",
+      "label": "MIDI OUT 4 (A/B)",
+      "xMm": 6.4,
+      "yMm": 115.0,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.6,
+      "midiType": "switchable",
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out5",
+      "label": "MIDI OUT 5 (A/B)",
+      "xMm": 23.6,
+      "yMm": 115.0,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.6,
+      "midiType": "switchable",
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "type",
+      "label": "MIDI IN TYPE",
+      "xMm": 5.7,
+      "yMm": 35.2,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "DIN5",
+        "A",
+        "B"
+      ],
+      "default": "DIN5",
+      "travelMm": 2.8,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.4,
+      "color": "#4a4b50"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.9
+    },
+    {
+      "x": 7.5,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://winter-modular.com/product/one2five/",
+      "label": "Maker page and front picture: jacks, switch, width as measured"
+    },
+    {
+      "url": "https://schneidersladen.de/en/winter-modular-one2five-midi-thru-splitter",
+      "label": "Dealer page: current (states 8 HP, but the panel in the pictures is 6 HP wide)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

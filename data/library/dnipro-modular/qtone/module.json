@@ -1,0 +1,184 @@
+{
+  "id": "dnipro-modular/qtone",
+  "manufacturer": "Dnipro Modular",
+  "model": "QTone",
+  "aliases": [
+    "qTone"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A two-channel quantizer with a bank of editable scales per channel, glide, offset and transpose, two assignable CV inputs and an arpeggio mode.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.dnipro-modular.net/s/qTone_manual_20.pdf",
+    "label": "Maker manual 2.0: +12 V 50 mA, -12 V 20 mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "CH 1 OUT",
+      "xMm": 4.9,
+      "yMm": 82.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out2",
+      "label": "CH 2 OUT",
+      "xMm": 25.4,
+      "yMm": 82.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "trig1",
+      "label": "CH 1 TRIG",
+      "xMm": 4.9,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "trig2",
+      "label": "CH 2 TRIG",
+      "xMm": 25.4,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "in1",
+      "label": "CH 1 IN",
+      "xMm": 4.9,
+      "yMm": 112.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "in2",
+      "label": "CH 2 IN",
+      "xMm": 25.4,
+      "yMm": 112.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 15.3,
+      "yMm": 89.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.3,
+      "yMm": 104.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "ENCODER",
+      "xMm": 15.2,
+      "yMm": 38.5,
+      "kind": "encoder",
+      "diameterMm": 12.8,
+      "color": "#1d1e21",
+      "bodyColor": "#1d1e21",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "track1",
+      "label": "TRACK 1",
+      "xMm": 5.1,
+      "yMm": 55.8,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#1d1e21",
+      "bezel": "#3a3b40"
+    },
+    {
+      "id": "track2",
+      "label": "TRACK 2",
+      "xMm": 25.3,
+      "yMm": 55.8,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#1d1e21",
+      "bezel": "#3a3b40"
+    },
+    {
+      "id": "cv",
+      "label": "CV MENU",
+      "xMm": 14.9,
+      "yMm": 66.8,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#1d1e21",
+      "bezel": "#3a3b40"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 3.0
+    },
+    {
+      "x": 5.0,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.dnipro-modular.net/s/qTone_manual_20.pdf",
+      "label": "Maker manual 2.0: jacks, controls, current"
+    },
+    {
+      "url": "https://www.dnipro-modular.net/qtone",
+      "label": "Maker page and panel picture: width, depth, layout (the page states 45 mA and 22 mA)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

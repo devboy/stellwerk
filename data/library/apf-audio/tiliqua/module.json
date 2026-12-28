@@ -1,0 +1,201 @@
+{
+  "id": "apf-audio/tiliqua",
+  "manufacturer": "apf.audio",
+  "model": "Tiliqua",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "An open FPGA audio tool with four inputs and four outputs, MIDI, USB and a display output; it holds several programs, from effects and synth voices to a sampler, chosen at start.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/apf.audio-tiliqua",
+    "label": "Dealer page (SchneidersLaden): +12 V 150 mA, -12 V 20 mA"
+  },
+  "ports": [
+    {
+      "id": "in0",
+      "label": "IN 0",
+      "xMm": 7.2,
+      "yMm": 15.4,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.2,
+      "yMm": 29.2,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.2,
+      "yMm": 43.0,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 7.2,
+      "yMm": 56.7,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out0",
+      "label": "OUT 0",
+      "xMm": 7.2,
+      "yMm": 70.5,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.2,
+      "yMm": 84.3,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 7.2,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 7.2,
+      "yMm": 111.9,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "midi",
+      "label": "MIDI IN",
+      "xMm": 23.4,
+      "yMm": 112.1,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.0,
+      "midiType": "A",
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "dbg",
+      "label": "DBG USB",
+      "xMm": 20.85,
+      "yMm": 27.0,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9.0,
+      "socket": "usb-c"
+    },
+    {
+      "id": "usb2",
+      "label": "USB2",
+      "xMm": 20.85,
+      "yMm": 35.85,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9.0,
+      "socket": "usb-c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "ENCODER",
+      "xMm": 22.8,
+      "yMm": 15.4,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "grip": "fluted",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 22.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 22.5,
+      "y": 125.5
+    }
+  ],
+  "sockets": [
+    {
+      "socket": "hdmi",
+      "x": 20.2,
+      "y": 51.0,
+      "widthMm": 15.0,
+      "turnDeg": 90
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://apfaudio.github.io/tiliqua/quickstart/tlq_module.html",
+      "label": "Maker documentation: jacks, encoder, USB ports, display output"
+    },
+    {
+      "url": "https://github.com/apfaudio/tiliqua-hardware/blob/main/hardware/tiliqua-panel/tiliqua-panel.kicad_pcb",
+      "label": "Maker panel board file (open hardware): width and places"
+    },
+    {
+      "url": "https://schneidersladen.de/en/apf.audio-tiliqua",
+      "label": "Dealer page: width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places of the jacks, encoder and openings are from the maker's panel board file; sizes are approximate."
+}
