@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deskUnder, type Met, type Under } from './pickOrder.ts';
+import type { CablePick } from './cablePicker.ts';
+import { deskUnder, holderReach, whoseCable, type Met, type Under } from './pickOrder.ts';
 
 const cable: Met = { target: { on: 'cable', cable: '1' }, distance: 900 },
   plug: Met = { target: { on: 'plug', cable: '1', side: 'to' }, distance: 900 },
@@ -35,6 +36,13 @@ test('with an empty hand, or with no jack under it, the cable in front is what i
   assert.equal(deskUnder({ ...met, ownJack: null, cable }), cable);
 });
 
+test('a cable drawn across a jack of a device is taken by an empty hand only', () => {
+  const across = { ...cable, across: true };
+  assert.equal(deskUnder({ ...met, holding: false, ownJack: null, panel: jack(950), cable: across }), across);
+  const near = jack(950);
+  assert.equal(deskUnder({ ...met, ownJack: null, panel: near, cable: across }), near);
+});
+
 const plant = (distance: number): Met => ({ target: { on: 'thing', thing: 'studio:plant' }, distance });
 /** A pointer beside the rack, on the holder, with the face of nothing under it. */
 const atHolder: Under = { ...met, holding: false, ownJack: null, own: Infinity, holder: 800 };
@@ -53,4 +61,25 @@ test('a cable in front of a device is what is pointed at, the holder in front of
   const lying: Met = { ...cable, distance: 700 };
   assert.equal(deskUnder({ ...atHolder, holder: null, cable: lying, body: () => body }), lying);
   assert.equal(deskUnder({ ...atHolder, holder: 500, cable: lying }), null);
+});
+
+/** As picked from the whole desk: the rack's cable under the pointer, one between things only near and in front. */
+const picked = (cableId: string, exact: boolean): CablePick => ({
+  plug: null,
+  cable: { cableId, distance: 1600, exact },
+});
+const between = (id: string) => id === 'desk-cable';
+
+test('a cable of the rack at hand is left to the rack, which the desk hears how far off it is', () => {
+  assert.deepEqual(whoseCable(picked('c1', true), between), { desk: null, own: 1600 });
+  assert.deepEqual(whoseCable(picked('desk-cable', false), between), {
+    desk: { target: { on: 'cable', cable: 'desk-cable' }, distance: 1600, across: false },
+    own: Infinity,
+  });
+});
+
+test('the cable holder is not taken from behind a cable that the pointer would choose', () => {
+  assert.equal(holderReach(Infinity, picked('c1', true), false), 1600);
+  assert.equal(holderReach(1500, picked('c1', true), false), 1500);
+  assert.equal(holderReach(Infinity, picked('c1', true), true), Infinity);
 });

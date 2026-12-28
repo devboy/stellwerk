@@ -5,9 +5,9 @@ import { scaled } from '../../design/scale.ts';
 import type { DeskScene, DeskTarget } from '../../views/desk.ts';
 import { createClickCounter, type Turn } from '../../views/rackGesture.ts';
 import { PICK_SLOP_PX, SNAP_PX } from '../aim.ts';
-import { pickCables, type PickCable } from '../cablePicker.ts';
+import { pickCables } from '../cablePicker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
-import { DEPTH_TOLERANCE_MM, deskUnder, type Met } from '../pickOrder.ts';
+import { DEPTH_TOLERANCE_MM, deskUnder, whoseCable, type Met } from '../pickOrder.ts';
 import { pointedDeskJack } from '../../views/deskJacks.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
@@ -142,35 +142,16 @@ export function createDeskPointer({
     return own === SPEAKERS ? null : { target: { on: 'thing', thing: own }, distance: found.distance };
   };
 
-  /** The cables that are not the rack's at hand: those between things, and those of other racks. */
-  const theirs = (shown: DeskScene) => {
-    const between = new Set(shown.cables.map(({ id }) => id));
-    return {
-      between,
-      *all(): Iterable<PickCable> {
-        for (const cable of cables.pickable())
-          if (between.has(cable.id) || unscoped(cable.id).thing !== null) yield cable;
-      },
-    };
-  };
-  const cableTarget = (shown: DeskScene, ray: THREE.Ray, front: number): Met | null => {
-    const { between, all } = theirs(shown),
-      { plug, cable } = pickCables(
+  const cableUnder = (shown: DeskScene, ray: THREE.Ray, front: number) =>
+    whoseCable(
+      pickCables(
         ray,
         rig.pixelReach(1, canvas.clientHeight),
-        all(),
+        cables.pickable(),
         distance => distance > front + DEPTH_TOLERANCE_MM,
       ),
-      found = plug ?? cable;
-    if (!found) return null;
-    const { thing } = unscoped(found.cableId);
-    if (!between.has(found.cableId))
-      return thing === null ? null : { target: { on: 'thing', thing }, distance: found.distance };
-    return {
-      target: plug ? { on: 'plug', cable: found.cableId, side: plug.side } : { on: 'cable', cable: found.cableId },
-      distance: found.distance,
-    };
-  };
+      found => shown.cables.some(({ id }) => id === found),
+    );
 
   /** What of the desk the ray meets before anything of the rack at hand. */
   const hit = (ray: THREE.Ray): Met | null => {
@@ -182,14 +163,16 @@ export function createDeskPointer({
       rack = picker.pick(ray, jackReach(), holding ? 'jacks' : 'all'),
       own = Math.min(rack.surface?.distance ?? Infinity, rack.site?.distance ?? Infinity),
       jack = holding ? (picker.ring(ray) ?? rack.site) : null,
-      panel = panelTarget(shown, ray);
+      panel = panelTarget(shown, ray),
+      cable = cableUnder(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray)));
     return deskUnder({
       holding,
       ownJack: jack?.distance ?? null,
-      own,
+      // With a cable in the hand the cables of the rack are not pointed at.
+      own: holding ? own : Math.min(own, cable.own),
       holder: holder(ray)?.distance ?? null,
       panel,
-      cable: cableTarget(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray))),
+      cable: cable.desk,
       body() {
         const near = bodies.hit(ray, distance => reach() * distance);
         return near && { target: { on: 'thing', thing: near.thing }, distance: near.distance };
@@ -197,8 +180,11 @@ export function createDeskPointer({
       blocker: () => picker.blockerDistance(ray),
     });
   };
-  /** Whether the ray meets nothing of the rack at hand either. */
-  const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;
+  /** Whether the ray meets nothing of the rack at hand either, no cable that hangs out past its case included. */
+  const free = (shown: DeskScene, ray: THREE.Ray) =>
+    !picker.surfaces(ray).length &&
+    picker.blockerDistance(ray) === Infinity &&
+    cableUnder(shown, ray, Infinity).own === Infinity;
 
   /** The thing whose body the pointer is on, as the desk was last told. */
   let named: string | null = null;
@@ -331,7 +317,7 @@ export function createDeskPointer({
           if (event.button !== 0 || !event.isPrimary) return false;
           const ray = rayAt(at),
             found = hit(ray);
-          beside = !found && free(ray) ? at : null;
+          beside = !found && free(shown, ray) ? at : null;
           if (!found || found.target.on === 'plug') return false;
           canvas.setPointerCapture(event.pointerId);
           press = {
