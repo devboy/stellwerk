@@ -19,10 +19,11 @@ type Options = {
 
 /** Where every module is to be seen: in the rack, on the stage of the focus, or following the hand that carries it. */
 export function useCarrying({ latest, layout, store, onStage }: Options) {
-  const { project, opened, modulesInHand, drop, focusedId, animations } = latest.current!;
+  const { rack, opened, animations } = latest.current!,
+    { project, modulesInHand = null, drop = null, focusedId = null } = rack ?? {};
   const [air, setAir] = useState<Point>({ x: 0, y: 0 });
   const carrying = useMemo(
-    (): Carrying | null => modulesInHand && drop && { project, layout, hand: modulesInHand, drop },
+    (): Carrying | null => (project && modulesInHand && drop ? { project, layout, hand: modulesInHand, drop } : null),
     [project, layout, modulesInHand, drop],
   );
   const { width, height } = store.stage.view;
@@ -46,8 +47,9 @@ export function useCarrying({ latest, layout, store, onStage }: Options) {
 
   /** Lets the modules in hand follow the pointer at this place in the window, wherever the camera has gone meanwhile. */
   const carryTo = (pointer: Point) => {
-    const { modulesInHand: carried, drop: plan, project: now, onAim } = latest.current!;
-    if (!carried || !plan) return;
+    const { rack: inView, onAim } = latest.current!,
+      { modulesInHand: carried, drop: plan, project: now } = inView ?? {};
+    if (!carried || !plan || !now) return;
     const at = toWorld(store.camera, pointer),
       aim = aimAt({ project: now, layout, hand: carried }, at);
     if (!sameAim(plan.aim, aim)) onAim(aim);
@@ -63,12 +65,12 @@ export function useFollowingCamera(
   pointer: RefObject<Point>,
   { carryTo, liftInto }: Pick<ReturnType<typeof useCarrying>, 'carryTo' | 'liftInto'>,
 ) {
-  const { modulesInHand } = latest.current!;
+  const modulesInHand = latest.current!.rack?.modulesInHand;
   useEffect(() => {
     if (!modulesInHand) return;
     liftInto(toWorld(store.camera, pointer.current!));
     return store.onSettle(() => {
-      if (latest.current!.drop?.aim.on === 'nowhere') carryTo(pointer.current!);
+      if (latest.current!.rack?.drop?.aim.on === 'nowhere') carryTo(pointer.current!);
     });
   }, [modulesInHand, store]);
 }

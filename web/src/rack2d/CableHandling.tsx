@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
-import type { Connection, Endpoint, Project } from '../generated/contracts';
+import type { Patched } from '../model/patched.ts';
+import type { Connection, Endpoint } from '../generated/contracts';
 import { continues, heldCable, savedCable, type CableInHand, type CableSide } from '../model/cableInHand';
 import type { Rope } from '../hardware/rope';
 import { equalEndpoints } from '../model/projectIndex';
@@ -12,7 +13,7 @@ import { dropRope, holdRope, ropePoints, type HeldRope } from './heldRope';
 import { jackFinder, onStack, stationaryPlug } from './plugs';
 
 type Props = {
-  project: Project;
+  project: Patched;
   modules: ReadonlyMap<string, Bounds>;
   /** Where the pointer is on the canvas. */
   pointer: RefObject<Point>;
@@ -31,7 +32,7 @@ const LOOSE_PLUG_MM = 3.1;
 const HELD_SHADOW = { x: 1.2, y: 2.4 };
 
 /** The place a plug takes in this jack: its own if it was pulled out of there, otherwise on top. */
-function levelIn(project: Project, jack: Endpoint, hand: CableInHand) {
+function levelIn(project: Patched, jack: Endpoint, hand: CableInHand) {
   const stack = jackStack(project, jack),
     own = hand.kind === 'replug' ? stack.findIndex(({ id }) => id === hand.cableId) : -1;
   return own < 0 ? stack.length : own;

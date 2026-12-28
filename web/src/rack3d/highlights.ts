@@ -7,7 +7,7 @@ import { resolveControlPhysicalSite } from '../hardware/physicalControlBinding.t
 import type { RowStretch } from '../model/moduleInHand.ts';
 import { HP_MM } from '../generated/contracts.ts';
 import { indexProject } from '../model/projectIndex.ts';
-import { type SceneProps } from '../views/scene.ts';
+import { patchOf, type SceneProps, type SceneRack } from '../views/scene.ts';
 import { joinedOutputs } from '../model/stacks.ts';
 import type { ModuleInPicture } from '../views/focus/followModule.ts';
 import type { ScreenBox, ScreenPoint } from '../overlays/placement.ts';
@@ -55,7 +55,7 @@ function rowFrame(
 
 /** Where the modules in hand would fit, and what a click would do. */
 function handFrames(
-  { modulesInHand: hand, drop, fitting, project }: SceneProps,
+  { modulesInHand: hand, drop, fitting, project }: SceneRack,
   surface: RowSurface,
   panelOf: (instanceId: string) => PickPanel | undefined,
   onDesk: DeskLanding,
@@ -110,11 +110,13 @@ export function highlightsFor(
 ): Highlights {
   const frames = new Map<string, FrameTarget>(),
     rims = new Map<string, RimLook>();
-  const { selectedIds, selectedInstanceId, selectedCableIds, menuCableId, cableInHand, part, project } = props;
+  const { selectedCableIds, menuCableId, cableInHand, rack } = props,
+    { selectedIds = [], selectedInstanceId, part, focusedId } = rack ?? {},
+    project = patchOf(props);
   for (const id of selectedIds) {
     const panel = panelOf(id);
     // In focus the light on the module says enough.
-    if (panel && id !== props.focusedId)
+    if (panel && id !== focusedId)
       frames.set(id, {
         key: `module:${id}`,
         host: panel.object,
@@ -191,14 +193,14 @@ export function highlightsFor(
   if (desk?.chosen?.on === 'jack') mark(desk.chosen.thing, 'port', desk.chosen.id, 'primary');
   const plugged = (cableInHand && heldCable(project, cableInHand)?.plugged) || (away && endpointOf(away, desk.atHand));
   if (plugged) mark(plugged.instanceId, 'port', plugged.portId, 'hovered');
-  const marked = props.marks.flatMap(mark => {
+  const marked = (rack?.marks ?? []).flatMap(mark => {
     if ('cableId' in mark) {
       rims.set(mark.cableId, 'selected');
       return [];
     }
     return rowFrame(surface, mark, MARKED[mark.kind]) ?? [];
   });
-  return { frames: [...frames.values(), ...handFrames(props, surface, panelOf, onDesk), ...marked], rims };
+  return { frames: [...frames.values(), ...(rack ? handFrames(rack, surface, panelOf, onDesk) : []), ...marked], rims };
 }
 
 const corner = new THREE.Vector3();

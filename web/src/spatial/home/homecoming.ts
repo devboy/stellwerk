@@ -1,4 +1,4 @@
-import type { Project } from '../../generated/contracts.ts';
+import type { Patched } from '../../model/patched.ts';
 import type { FollowingCables } from '../followingCables.ts';
 import type { MovableRack } from '../movableRack.ts';
 import type { Director } from '../motion/director.ts';
@@ -12,7 +12,7 @@ export type Homecoming = {
   /** Remembers where every module is seen, before the rack changes. */
   remember(): void;
   /** The rack has changed and everything is where it belongs now. Sends modules that were seen elsewhere on their way. */
-  begin(project: Project, animated: boolean): void;
+  begin(project: Patched, animated: boolean): void;
   active(): boolean;
   /** Cables hang differently now. */
   rehang(): void;
@@ -37,7 +37,7 @@ export function createHomecoming({
 }): Homecoming {
   const seen = new Map<string, Pose>(),
     home = createPose();
-  let project: Project | null = null,
+  let project: Patched | null = null,
     away: ReadonlySet<string> = new Set();
   const readCables = () => {
     if (project) cables.read(project);

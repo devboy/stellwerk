@@ -1,4 +1,4 @@
-import type { CablesShown, SceneProps } from '../views/scene.ts';
+import type { CablesShown, FoundModules } from '../views/scene.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { CableToBe } from '../model/cableInHand.ts';
 import { cableActions } from './actions/cableActions.ts';
@@ -22,7 +22,7 @@ export type WorkbenchInside = Workbench & {
   aimAt(rowId: string, xHp: number): void;
   setCablesShown(shown: CablesShown): void;
   /** Lets the modules found by the search stand in front of the rack. */
-  showFound(found: SceneProps['found']): void;
+  showFound(found: FoundModules | null): void;
   editMenu(field: 'tags' | 'note'): void;
   /** Leaves whatever is on top: a sheet, the hand, the menu, the focus, the selection. */
   back(): void;

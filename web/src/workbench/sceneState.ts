@@ -1,9 +1,9 @@
 import type { Project } from '../generated/contracts';
 import type { Rack2DProps } from '../rack2d/Rack2D';
 import type { Scene3DProps } from '../rack3d/view/updates';
-import type { SceneProps, SceneSlots } from '../views/scene';
+import type { SceneProps, SceneRack, SceneSlots } from '../views/scene';
 import { moduleIds, NOTHING, oneCable, oneModule, toggleCable, toggleModule } from '../model/selection';
-import { CASE_MODE, type CasePreview, type Workbench } from './api';
+import { CASE_MODE, type CasePreview, type RackInView, type Workbench } from './api';
 import { type Shown } from '../model/marks';
 import type { HandControl } from './useHand';
 import type { DeskControl } from '../desk/useDesk';
@@ -17,10 +17,10 @@ import type { useViewReports } from './useViewReports';
 type RackViewProps = Omit<Scene3DProps & Rack2DProps, keyof SceneSlots | 'onDragInstead' | 'cableFact'>;
 
 type Parts = {
-  /** The rack at hand, by its id. */
-  rack: string;
-  /** With whatever is in the hand, or the other state that is being looked at. */
-  project: Project;
+  /** Null on a desk without one. */
+  rack: RackInView | null;
+  /** What is drawn of it: with whatever is in the hand, or the other state that is being looked at. */
+  project: Project | undefined;
   shown: Shown | null;
   casing: CasePreview | null;
   hand: HandControl;
@@ -37,20 +37,14 @@ type Parts = {
   /** Knobs and switches can be noted: it is the project itself that is looked at, and it can be changed. */
   turns: boolean;
   desk: DeskControl;
+  found: SceneRack['found'];
 } & Pick<
   RackViewProps,
-  | 'highlightedCables'
-  | 'lit'
-  | 'found'
-  | 'cameraRequest'
-  | 'presentation'
-  | 'studioEnvironment'
-  | 'showRulers'
-  | 'animations'
+  'highlightedCables' | 'lit' | 'cameraRequest' | 'presentation' | 'studioEnvironment' | 'showRulers' | 'animations'
 >;
 
 const NO_IDS: ReadonlySet<string> = new Set(),
-  NO_MARKS: SceneProps['marks'] = [];
+  NO_MARKS: SceneRack['marks'] = [];
 
 /** Puts together what the two views get, and says what each thing asked for in the rack does. */
 export function sceneState({
@@ -71,6 +65,7 @@ export function sceneState({
   turning,
   turns,
   desk,
+  found,
   ...display
 }: Parts): RackViewProps {
   const { selection, part, select, selectedCables } = selected;
@@ -78,32 +73,42 @@ export function sceneState({
   /** How the control of the module in focus can be turned. */
   const turnable = (instanceId: string, controlId: string) => {
     const control =
-      turns && instanceId === focusedId
+      turns && project && instanceId === focusedId
         ? indexProject(project)
             .definitionOf(instanceId)
             ?.controls.find(({ id }) => id === controlId)
         : undefined;
     return control ? positioningOf(control) : null;
   };
+  const inRack: SceneRack | null =
+    rack && project
+      ? {
+          project,
+          part,
+          focusedId,
+          selectedInstanceId: inHand ? null : selection.kind === 'modules' ? selection.primary : null,
+          selectedIds: inHand ? NO_IDS : selected.selectedIds,
+          modulesInHand: inHand?.modules ?? null,
+          drop: inHand?.drop ?? null,
+          fitting: hand.fitting,
+          found,
+          marks: shown?.marks ?? casing?.marks ?? NO_MARKS,
+          reportCase: casing?.report ?? null,
+          resizingCase: !!casing?.resizing,
+          // While the case is being made, the rack is only its preview; on a phone it is only there to be looked at.
+          ...((casing || lookOnly) && ONLY_LOOKED_AT),
+        }
+      : null;
   return {
     ...display,
-    opened: shown ? `look:${shown.name}:${shown.visit?.rack ?? ''}` : rack,
-    project,
-    part,
-    focusedId,
-    selectedInstanceId: inHand ? null : selection.kind === 'modules' ? selection.primary : null,
-    selectedIds: inHand ? NO_IDS : selected.selectedIds,
+    // Without a rack the desk itself is what a view remembers things by.
+    opened: shown ? `look:${shown.name}:${shown.visit?.rack ?? ''}` : (rack?.id ?? `desk:${desk.scene?.id}`),
+    rack: inRack,
     selectedCableId: selectedCables.size === 1 ? menuCableId : null,
     selectedCableIds: selectedCables,
     menuCableId,
     cableInHand: hand.hand.kind === 'cable' ? hand.hand.cable : null,
     missedJack: hand.missed,
-    modulesInHand: inHand?.modules ?? null,
-    drop: inHand?.drop ?? null,
-    fitting: hand.fitting,
-    marks: shown?.marks ?? casing?.marks ?? NO_MARKS,
-    reportCase: casing?.report ?? null,
-    resizingCase: !!casing?.resizing,
     pullsPlugs: !sheet && !shown,
     desk: casing ? null : desk.scene,
     deskComing: !casing && desk.coming,
@@ -175,19 +180,22 @@ export function sceneState({
       if (!shown && hand.hand.kind === 'empty') openSheet(CASE_MODE);
     },
     ...desk.rackHandlers(),
-    // While the case is being made, the rack is only its preview; on a phone it is only there to be looked at.
     ...((casing || lookOnly) && ONLY_LOOKING),
   };
 }
 
-const ONLY_LOOKING = {
+/** What of the rack is left out while it is only looked at. */
+const ONLY_LOOKED_AT = {
   selectedInstanceId: null,
   selectedIds: NO_IDS,
   part: null,
+  focusedId: null,
+} satisfies Partial<SceneRack>;
+
+const ONLY_LOOKING = {
   selectedCableId: null,
   selectedCableIds: NO_IDS,
   menuCableId: null,
-  focusedId: null,
   highlightedCables: null,
   onSelect() {},
   onSelectPart() {},

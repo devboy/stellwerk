@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 import { emphasise, REST_MS, type PointedAt } from '../../views/cableEmphasis.ts';
-import type { SceneProps } from '../../views/scene.ts';
+import { patchOf, type SceneProps } from '../../views/scene.ts';
 import { stageLight, type StageSituation } from '../../views/stageLight.ts';
 import { UNREADY_ROOM } from '../../design/arrival.ts';
 import { LIT } from '../../design/scene.ts';
@@ -25,12 +25,12 @@ import { handOf } from '../../views/deskHandlers.ts';
 import type { Endpoint } from '../../generated/contracts.ts';
 import { risenBacks } from '../../model/desk/risenBacks.ts';
 import type { Patching } from './patching.ts';
-import type { RackModel } from './rackModel.ts';
+import type { AtHand } from './rackAtHand.ts';
 import type { SpecialViews } from './specialViews.ts';
 
 export type LookParts = {
   rig: CameraRig;
-  model: RackModel;
+  model: AtHand;
   things: DeskThings;
   overlay: DeskOverlay;
   /** The jacks the camera was sent to, whose backs stand up although nobody points at them. */
@@ -94,9 +94,10 @@ export function createLook({
     resting: number | undefined;
 
   const light = (situation: StageSituation) => {
-    const staged = views.focusBounds();
+    const staged = views.focusBounds(),
+      rack = things.hand();
     const lit = attentionFor(situation, {
-      rack: { object: model.object, bounds: model.cabinet.bounds },
+      rack: rack && { object: rack.object, bounds: rack.cabinet.bounds },
       closeUp: staged ? { object: model.object, bounds: staged } : null,
       panelOf: id => model.panels.get(id),
     });
@@ -127,7 +128,8 @@ export function createLook({
   };
   /** Frames, rims, lit jacks, the cables that come forward and the light, as the props and the pointer ask. Nothing moves. */
   const show = () => {
-    const { project, cableInHand: hand, desk, animations } = props();
+    const { cableInHand: hand, desk, animations } = props(),
+      project = patchOf(props());
     const { plusAt, plusNear } = props();
     overlay.plus(plusAt ?? null, !!plusNear, animations);
     // While a view has the things elsewhere, no back folds up where a device no longer is.

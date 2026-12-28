@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Patched } from '../../model/patched.ts';
 import { LIT } from '../../design/scene.ts';
 import type { Project } from '../../generated/contracts.ts';
 import type { LitScene } from '../../rack3d/attention.ts';
@@ -23,7 +24,7 @@ export type FlatPassage = {
    * Lays out the plan. Every module has to be where it belongs, and every cable has to hang. `bounds` is what all of it
    * takes, as seen from the rack.
    */
-  read(project: Project, plan: FlatPlan, bounds: THREE.Box3, cameFrom: CameraPose): void;
+  read(project: Patched, plan: FlatPlan, bounds: THREE.Box3, cameFrom: CameraPose): void;
   /** `progress` leads from the rack at 0 to the plan at 1. It takes the camera along. */
   show(progress: number): void;
   light(): LitScene;

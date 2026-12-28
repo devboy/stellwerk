@@ -1,4 +1,5 @@
-import type { Connection, Definition, Endpoint, Project } from '../generated/contracts.ts';
+import type { Connection, Definition, Endpoint } from '../generated/contracts.ts';
+import type { Patched } from '../model/patched.ts';
 import { heldCable, otherSide, type CableInHand, type CableSide } from '../model/cableInHand.ts';
 import { equalEndpoints, indexProject } from '../model/projectIndex.ts';
 import { panelPoint } from '../hardware/panelPoint.ts';
@@ -34,7 +35,7 @@ export function shownScale(shown: Bounds, { panelHeightMm }: Definition): number
 }
 
 /** Looks up where a jack is on the rack, with the modules where they are drawn right now. */
-export function jackFinder(project: Project, modules: ReadonlyMap<string, Bounds>) {
+export function jackFinder(project: Patched, modules: ReadonlyMap<string, Bounds>) {
   const { instances, definitionOf } = indexProject(project);
   return ({
     instanceId,
@@ -64,7 +65,7 @@ export function onStack(jack: Point, level: number): Point {
 
 export type PluggedCable = { cable: Connection; from: PlugPlace; to: PlugPlace };
 
-function plugFinder(project: Project, modules: ReadonlyMap<string, Bounds>, hand: CableInHand | null) {
+function plugFinder(project: Patched, modules: ReadonlyMap<string, Bounds>, hand: CableInHand | null) {
   const find = jackFinder(project, modules);
   // A plug in the user's hand has left its stack, and the ones above it have moved down.
   const isHeld = (cable: Connection, side: CableSide) =>
@@ -92,7 +93,7 @@ function plugFinder(project: Project, modules: ReadonlyMap<string, Bounds>, hand
 
 /** All cables with both ends plugged in, in project order: that is also the order of the plugs in each stack. */
 export function pluggedCables(
-  project: Project,
+  project: Patched,
   modules: ReadonlyMap<string, Bounds>,
   hand: CableInHand | null = null,
 ): PluggedCable[] {
@@ -107,7 +108,7 @@ export function pluggedCables(
 
 /** The end of the cable in hand that stays plugged in. A new cable starts on top of what is in the jack already. */
 export function stationaryPlug(
-  project: Project,
+  project: Patched,
   modules: ReadonlyMap<string, Bounds>,
   hand: CableInHand,
 ): Pick<PlugPlace, 'at' | 'radius' | 'level' | 'count'> | null {

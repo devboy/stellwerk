@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SPEAKERS, type Endpoint, type Project } from '../../generated/contracts.ts';
+import { SPEAKERS, type Endpoint } from '../../generated/contracts.ts';
 import { type CableInHand, type CableSide } from '../../model/cableInHand.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import { cableRings } from '../../model/jackRing.ts';
@@ -26,9 +26,11 @@ import { partSolids, knobSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import { handOf } from '../../views/deskHandlers.ts';
 import type { createStackCounts } from '../stackCounts.ts';
-import type { RackModel } from './rackModel.ts';
+import type { AtHand } from './rackAtHand.ts';
 import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
+import { patchOf } from '../../views/scene.ts';
+import type { Patched } from '../../model/patched.ts';
 
 export type PatchingParts = {
   cables: CableLayer;
@@ -36,7 +38,7 @@ export type PatchingParts = {
   counts: ReturnType<typeof createStackCounts>;
   stand: CableStand;
   picker: Picker;
-  model: RackModel;
+  model: AtHand;
   things: DeskThings;
   speakers: SpeakerJacks;
   /** Of the desk, whose folded-up backs take their jacks with them. */
@@ -94,7 +96,7 @@ export function createPatching({
   /** Worked out when first asked for, until the cables are hung anew. */
   let listed: ReadonlyMap<string, SceneJack> | null = null;
   /** Pointing somewhere else changes none of the inviting jacks, so they are kept. */
-  let known: { hand: CableInHand; project: Project; seats: CableSeats; among: string; jacks: LitJack[] } | null = null;
+  let known: { hand: CableInHand; project: Patched; seats: CableSeats; among: string; jacks: LitJack[] } | null = null;
 
   /** The cable in hand is seen up close, so it also rests on knobs and on the plugs of all others. */
   const handObstacles = (): Obstacle[] => {
@@ -164,7 +166,8 @@ export function createPatching({
     const { desk } = props();
     if (!desk) return things.standing()[0];
     if (instanceId === SPEAKERS || instanceId === LOOSE) return undefined;
-    return things.of(unscoped(instanceId).thing ?? (deviceOf(desk, instanceId) ? instanceId : desk.atHand));
+    const thing = unscoped(instanceId).thing ?? (deviceOf(desk, instanceId) ? instanceId : desk.atHand);
+    return thing === null ? undefined : things.of(thing);
   };
 
   return {
@@ -174,7 +177,8 @@ export function createPatching({
     panelOfJack: (instanceId, portId) => jacks().get(endpointKey({ instanceId, portId }))?.panel,
     hang(atHome) {
       listed = null;
-      const { project, opened, presentation, cableInHand, resizingCase, animations, desk } = props(),
+      const { opened, presentation, cableInHand, rack, animations, desk } = props(),
+        project = patchOf(props()),
         connections = desk ? deskConnections(project, desk) : project.patch.connections;
       anchors.clear();
       model.modules.collectAnchors(anchors);
@@ -213,7 +217,7 @@ export function createPatching({
         return !!id && (id === carried || overlay.liftOf(id) > 0);
       };
       const stretched: ReadonlySet<string> = desk ? endsOn(aloft) : new Set();
-      const resting = atHome && handOf(props()) !== 'modules' && !resizingCase && !carried;
+      const resting = atHome && handOf(props()) !== 'modules' && !rack?.resizingCase && !carried;
       const framed = new Map<Standing['unit'], CableFrame>();
       const frameAt = ({ instanceId }: Endpoint) => {
         const unit = thingOf(instanceId)?.unit;
@@ -244,7 +248,7 @@ export function createPatching({
     },
     plugOnTop(jack) {
       const top = seats.tops.get(endpointKey(jack));
-      for (const { id, from, to } of top ? props().project.patch.connections : [])
+      for (const { id, from, to } of top ? patchOf(props()).patch.connections : [])
         for (const [side, endpoint] of [
           ['from', from],
           ['to', to],
@@ -255,7 +259,7 @@ export function createPatching({
       return null;
     },
     invitingJacks(hand, within) {
-      const { project } = props(),
+      const project = patchOf(props()),
         among = within ? [...within].join() : '';
       if (known?.hand === hand && known.project === project && known.seats === seats && known.among === among)
         return known.jacks;

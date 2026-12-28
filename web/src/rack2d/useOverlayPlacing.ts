@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
-import type { Project } from '../generated/contracts';
+import type { Patched } from '../model/patched.ts';
 import { panelPoint } from '../hardware/panelPoint';
 import type { Overlays } from '../overlays/RackOverlays';
 import type { ScreenBox } from '../overlays/placement';
@@ -87,7 +87,7 @@ function followFocus(
 type Options = {
   canvas: RefObject<HTMLElement | null>;
   store: CameraStore;
-  project: Project;
+  project: Patched;
   modules: ReadonlyMap<string, Bounds>;
   /** Where the modules stand around the focused one, once they have arrived there. */
   neighbours: ReadonlyMap<string, Bounds> | null;

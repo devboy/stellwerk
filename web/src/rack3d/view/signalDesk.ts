@@ -3,13 +3,14 @@
  * speakers, and the one patch that says who feeds whom among all of them.
  */
 import * as THREE from 'three';
-import { SPEAKER_PORTS, SPEAKERS, type Gear, type Project } from '../../generated/contracts.ts';
+import { SPEAKER_PORTS, SPEAKERS, type Gear } from '../../generated/contracts.ts';
 import { gearFace, topDepthMm } from '../../hardware/gearFace.ts';
 import { SPEAKER_JACKS } from '../../model/desk/cables.ts';
 import { scoped } from '../../model/desk/ends.ts';
 import { deskPatch } from '../../model/desk/wiring.ts';
 import type { Values } from '../../views/desk.ts';
-import type { SceneProps } from '../../views/scene.ts';
+import { patchOf, type SceneProps } from '../../views/scene.ts';
+import type { Patched } from '../../model/patched.ts';
 import { createFlap } from '../desk/flap.ts';
 import type { DeskLibraries } from '../desk/libraries.ts';
 import { standOf } from '../gear/body.ts';
@@ -30,7 +31,7 @@ export type SignalDesk = {
   /** Read anew whenever the views settle where everything belongs. */
   parts(): Iterable<readonly [string, MovablePart]>;
   /** The desk as one patch with the room it takes; null without a desk, where the rack is all there is. */
-  wired(): { project: Project; caseBounds: THREE.Box3 } | null;
+  wired(): { project: Patched; caseBounds: THREE.Box3 } | null;
   dispose(): void;
 };
 
@@ -41,7 +42,7 @@ export type SignalDeskParts = {
   layout(): WorkspaceLayout;
   /** Where the rack at hand stands. */
   stands(): THREE.Matrix4;
-  props(): Pick<SceneProps, 'project' | 'desk'>;
+  props(): Pick<SceneProps, 'rack' | 'desk'>;
 };
 
 export function createSignalDesk({
@@ -171,7 +172,8 @@ export function createSignalDesk({
       yield [SPEAKERS, pair()];
     },
     wired() {
-      const { project, desk } = props();
+      const { desk } = props(),
+        project = patchOf(props());
       if (!desk) return null;
       const toRack = stands().clone().invert(),
         caseBounds = new THREE.Box3();

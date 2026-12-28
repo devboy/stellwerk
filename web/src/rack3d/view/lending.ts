@@ -9,7 +9,8 @@ import { endpointOf } from '../../model/desk/wiring.ts';
 import type { DeskThings } from './deskThings.ts';
 import { lentTable } from './lentTable.ts';
 import type { Pipeline } from './pipeline.ts';
-import type { RackModel } from './rackModel.ts';
+import type { AtHand } from './rackAtHand.ts';
+import type { SceneRack } from '../../views/scene.ts';
 import type { SpecialViews } from './specialViews.ts';
 import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
@@ -17,19 +18,21 @@ import type { Scene3DProps } from './updates.ts';
 const LOADING_UPLOAD_MS = 10;
 const LOOK_AGAIN_MS = 50;
 
-const NOTHING_GOING_ON = {
+const NOTHING_IN_THE_RACK = {
   selectedInstanceId: null,
   selectedIds: new Set<string>(),
   part: null,
+  modulesInHand: null,
+  drop: null,
+  fitting: [],
+  focusedId: null,
+} satisfies Partial<SceneRack>;
+const NOTHING_GOING_ON = {
   selectedCableId: null,
   selectedCableIds: new Set<string>(),
   menuCableId: null,
   highlightedCables: null,
   cableInHand: null,
-  modulesInHand: null,
-  drop: null,
-  fitting: [],
-  focusedId: null,
   lit: null,
 } satisfies Partial<Scene3DProps>;
 
@@ -56,8 +59,14 @@ function deskCableDrawn<Props extends Scene3DProps>() {
 export function createCostume<Props extends Scene3DProps>(own: () => Props) {
   let costume: Costume | null = null;
   const drawn = deskCableDrawn<Props>();
+  const dressed = (props: Props, worn: Costume): Props => ({
+    ...props,
+    ...NOTHING_GOING_ON,
+    ...worn,
+    rack: props.rack && { ...props.rack, ...NOTHING_IN_THE_RACK },
+  });
   return {
-    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : drawn(own())),
+    props: (): Props => (costume ? dressed(own(), costume) : drawn(own())),
     worn: () => costume !== null,
     wear(next: Costume | null) {
       costume = next;
@@ -74,7 +83,7 @@ export type LendingParts = {
   room: Room;
   cables: CableLayer;
   stand: CableStand;
-  model: RackModel;
+  model: AtHand;
   things: DeskThings;
   surroundings: Surroundings;
   look: Look;
