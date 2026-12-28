@@ -1,0 +1,430 @@
+{
+  "id": "fancy-synthesis/rung-divisions",
+  "manufacturer": "Fancy Synthesis",
+  "model": "Rung Divisions",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Seven clock divisions, each switched to one of two OR buses, beside an eight-bit shift register that turns them into looping or chaotic patterns as gates and two stepped voltages, with noise.",
+  "does": [
+    "sequencer",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 58,
+    "minus12Ma": 42
+  },
+  "powerSource": {
+    "url": "https://www.fancysynthesis.net/manuals/rung-divisions-manual.pdf",
+    "label": "Manual, technical specification: +12 V 58 mA / −12 V 42 mA"
+  },
+  "ports": [
+    {
+      "id": "div8",
+      "label": "Divide by 8 out",
+      "xMm": 17.99,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div7",
+      "label": "Divide by 7 out",
+      "xMm": 17.99,
+      "yMm": 29.38,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div6",
+      "label": "Divide by 6 out",
+      "xMm": 17.99,
+      "yMm": 43.26,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div5",
+      "label": "Divide by 5 out",
+      "xMm": 17.99,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div4",
+      "label": "Divide by 4 out",
+      "xMm": 17.99,
+      "yMm": 71.36,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div3",
+      "label": "Divide by 3 out",
+      "xMm": 17.99,
+      "yMm": 85.41,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "div2",
+      "label": "Divide by 2 out",
+      "xMm": 17.99,
+      "yMm": 99.37,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "bus1",
+      "label": "Bus 1 out",
+      "xMm": 29.81,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "bus2",
+      "label": "Bus 2 out",
+      "xMm": 41.46,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "noise",
+      "label": "Noise out",
+      "xMm": 53.28,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "bit1",
+      "label": "1-Bit out",
+      "xMm": 29.81,
+      "yMm": 29.38,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "bit3",
+      "label": "3-Bit out",
+      "xMm": 41.46,
+      "yMm": 29.38,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "bit8",
+      "label": "8-Bit out",
+      "xMm": 53.28,
+      "yMm": 29.38,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "direction",
+      "label": "Direction in",
+      "xMm": 31.95,
+      "yMm": 75.81,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "length",
+      "label": "Length CV in",
+      "xMm": 49.0,
+      "yMm": 75.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "clock",
+      "label": "Clock in",
+      "xMm": 17.82,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "reset",
+      "label": "Reset in",
+      "xMm": 29.81,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "data",
+      "label": "Data in",
+      "xMm": 41.46,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4,
+      "nut": "round"
+    },
+    {
+      "id": "chance",
+      "label": "Chance CV in",
+      "xMm": 53.28,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "bus8",
+      "label": "/8 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 15.25,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus7",
+      "label": "/7 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 29.38,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus6",
+      "label": "/6 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 43.26,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus5",
+      "label": "/5 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 57.4,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus4",
+      "label": "/4 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 71.36,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus3",
+      "label": "/3 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 85.41,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus2",
+      "label": "/2 bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 99.37,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "bus1",
+      "label": "Clock bus switch",
+      "kind": "switch",
+      "xMm": 5.83,
+      "yMm": 113.34,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Bus1",
+        "Off",
+        "Bus2"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "write",
+      "label": "Data write switch",
+      "kind": "switch",
+      "xMm": 31.95,
+      "yMm": 93.81,
+      "diameterMm": 5.4,
+      "physicalType": "toggle",
+      "options": [
+        "High",
+        "Off",
+        "Low"
+      ],
+      "default": "Off",
+      "nut": "round"
+    },
+    {
+      "id": "directionButton",
+      "label": "Direction button",
+      "kind": "button",
+      "xMm": 31.95,
+      "yMm": 54.57,
+      "diameterMm": 7.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "lengthKnob",
+      "label": "Length",
+      "kind": "knob",
+      "xMm": 49.43,
+      "yMm": 54.66,
+      "diameterMm": 11.2,
+      "mark": "none",
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "grip": "notched",
+      "markColor": "#c9cbce"
+    },
+    {
+      "id": "chanceKnob",
+      "label": "Chance",
+      "kind": "knob",
+      "xMm": 49.6,
+      "yMm": 93.98,
+      "diameterMm": 11.2,
+      "mark": "stripe",
+      "default": 7,
+      "color": "#19191c",
+      "bodyColor": "#19191c",
+      "grip": "notched",
+      "markColor": "#c9cbce"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fancysynthesis.net/products/rung-divisions",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://www.fancysynthesis.net/manuals/rung-divisions-manual.pdf",
+      "label": "Manual, this edition 2026: 12 HP, depth 35 mm, jacks, switches and knobs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 3.0
+    },
+    {
+      "x": 7.54,
+      "y": 125.33
+    },
+    {
+      "x": 53.28,
+      "y": 125.33
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

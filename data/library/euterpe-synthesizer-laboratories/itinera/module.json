@@ -1,0 +1,286 @@
+{
+  "id": "euterpe-synthesizer-laboratories/itinera",
+  "manufacturer": "Euterpe Synthesizer Laboratories",
+  "model": "Itinera",
+  "aliases": [
+    "Itinera Vertice First Stage"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "The first stage of the Vertice filter bank: a preamp with transistor overload into a low, band, high pass or notch filter with a diode or transistor resonance path, and two feedback functions under voltage control.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://euterpesynth.com/product/itinera/",
+    "label": "Maker product page: approx. 10 mA @ +12V, 0 mA @ +5V; nothing is said of −12V"
+  },
+  "ports": [
+    {
+      "id": "audio1",
+      "label": "Audio in 1",
+      "xMm": 6.43,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "audio2",
+      "label": "Audio in 2",
+      "xMm": 19.53,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvFlat",
+      "label": "CV input flat",
+      "xMm": 32.64,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cv",
+      "label": "CV input",
+      "xMm": 45.83,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvFormant",
+      "label": "CV Formant",
+      "xMm": 58.94,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cvVindicta",
+      "label": "CV Vindicta",
+      "xMm": 72.05,
+      "yMm": 113.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "Audio out",
+      "xMm": 84.98,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "Cf",
+      "kind": "knob",
+      "xMm": 20.82,
+      "yMm": 23.13,
+      "diameterMm": 31.4,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "inputLevel",
+      "label": "Input level",
+      "kind": "knob",
+      "xMm": 52.94,
+      "yMm": 20.39,
+      "diameterMm": 18.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "cvLevel",
+      "label": "CV level",
+      "kind": "knob",
+      "xMm": 78.47,
+      "yMm": 20.39,
+      "diameterMm": 18.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "emphasis",
+      "label": "Emphasis",
+      "kind": "knob",
+      "xMm": 20.73,
+      "yMm": 59.28,
+      "diameterMm": 19.2,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "formant",
+      "label": "Formant",
+      "kind": "knob",
+      "xMm": 53.46,
+      "yMm": 56.97,
+      "diameterMm": 18.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "vindicta",
+      "label": "Vindicta",
+      "kind": "knob",
+      "xMm": 78.04,
+      "yMm": 56.97,
+      "diameterMm": 18.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "capFinish": "plastic",
+      "faceShare": 0.66
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "kind": "switch",
+      "xMm": 21.42,
+      "yMm": 88.49,
+      "diameterMm": 19,
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "startDeg": -130,
+      "endDeg": -40,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "overload",
+      "label": "Overload",
+      "kind": "switch",
+      "xMm": 44.63,
+      "yMm": 87.55,
+      "diameterMm": 14.6,
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    },
+    {
+      "id": "attitude",
+      "label": "Attitude",
+      "kind": "switch",
+      "xMm": 62.62,
+      "yMm": 87.55,
+      "diameterMm": 14.6,
+      "physicalType": "toggle",
+      "options": [
+        "Diode",
+        "Transistor"
+      ],
+      "default": "Diode"
+    },
+    {
+      "id": "innesco",
+      "label": "Innesco",
+      "kind": "switch",
+      "xMm": 80.61,
+      "yMm": 87.55,
+      "diameterMm": 14.6,
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://euterpesynth.com/product/itinera/",
+      "label": "Maker product page: 18 HP, 22 mm deep, front picture"
+    },
+    {
+      "url": "https://euterpesynth.com/wp-content/uploads/2025/01/Itinera-Manualetto_STAMPA.pdf",
+      "label": "User’s manual: knobs, switches and jacks"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 2.91
+    },
+    {
+      "x": 83.78,
+      "y": 2.91
+    },
+    {
+      "x": 7.37,
+      "y": 125.76
+    },
+    {
+      "x": 83.78,
+      "y": 125.76
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

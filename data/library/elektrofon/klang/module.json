@@ -1,0 +1,226 @@
+{
+  "id": "elektrofon/klang",
+  "manufacturer": "Elektrofon",
+  "model": "Klang",
+  "aliases": [
+    "Klang (2025)"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A four-voice controller and chord sequencer: an encoder for each voice sets its note on a round display, chords are stored as progressions and leave as four voltages, stepped by trigger, voltage, reset and transpose inputs.",
+  "does": [
+    "sequencer",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 2
+  },
+  "powerSource": {
+    "url": "https://manuals.elektrofon.no/KLANG",
+    "label": "Manual, electrical: 12 V about 23 mA, −12 V below 2 mA, no 5 V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Voice 1 out",
+      "xMm": 9.85,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#ffcc33"
+    },
+    {
+      "id": "out2",
+      "label": "Voice 2 out",
+      "xMm": 26.9,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#ff8a4c"
+    },
+    {
+      "id": "out3",
+      "label": "Voice 3 out",
+      "xMm": 43.86,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#dfe4b4"
+    },
+    {
+      "id": "out4",
+      "label": "Voice 4 out",
+      "xMm": 60.82,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#80dcc0"
+    },
+    {
+      "id": "traverse",
+      "label": "Traverse in",
+      "xMm": 15.59,
+      "yMm": 91.83,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#232225"
+    },
+    {
+      "id": "direction",
+      "label": "Direction in",
+      "xMm": 28.78,
+      "yMm": 91.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#232225"
+    },
+    {
+      "id": "reset",
+      "label": "Reset in",
+      "xMm": 42.15,
+      "yMm": 91.83,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#232225"
+    },
+    {
+      "id": "transpose",
+      "label": "Transpose in",
+      "xMm": 55.43,
+      "yMm": 91.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "round",
+      "nutColor": "#232225"
+    }
+  ],
+  "controls": [
+    {
+      "id": "voice1",
+      "label": "Voice 1",
+      "kind": "encoder",
+      "xMm": 14.99,
+      "yMm": 17.39,
+      "diameterMm": 12.8,
+      "color": "#ffcc33",
+      "bodyColor": "#ffcc33",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "voice2",
+      "label": "Voice 2",
+      "kind": "encoder",
+      "xMm": 14.99,
+      "yMm": 58.34,
+      "diameterMm": 12.8,
+      "color": "#ff8a4c",
+      "bodyColor": "#ff8a4c",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "voice3",
+      "label": "Voice 3",
+      "kind": "encoder",
+      "xMm": 55.68,
+      "yMm": 58.34,
+      "diameterMm": 12.8,
+      "color": "#dbd193",
+      "bodyColor": "#dbd193",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "voice4",
+      "label": "Voice 4",
+      "kind": "encoder",
+      "xMm": 55.68,
+      "yMm": 17.39,
+      "diameterMm": 12.8,
+      "color": "#80dcc0",
+      "bodyColor": "#80dcc0",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "browse",
+      "label": "Browse chords",
+      "kind": "encoder",
+      "xMm": 35.38,
+      "yMm": 67.68,
+      "diameterMm": 15.8,
+      "color": "#77795e",
+      "bodyColor": "#77795e",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "minus",
+      "label": "Remove chord key",
+      "kind": "button",
+      "xMm": 15.85,
+      "yMm": 75.22,
+      "diameterMm": 9.2,
+      "physicalType": "pushbutton",
+      "color": "#232226"
+    },
+    {
+      "id": "plus",
+      "label": "Add chord key",
+      "kind": "button",
+      "xMm": 54.91,
+      "yMm": 75.22,
+      "diameterMm": 9.2,
+      "physicalType": "pushbutton",
+      "color": "#232226"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://elektrofon.no/",
+      "label": "Maker page: 14 HP, depth 20 mm, front picture of the current Klang"
+    },
+    {
+      "url": "https://manuals.elektrofon.no/KLANG",
+      "label": "Manual: encoders, browse encoder, buttons, inputs and outputs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 3.0
+    },
+    {
+      "x": 63.22,
+      "y": 3.0
+    },
+    {
+      "x": 7.54,
+      "y": 125.5
+    },
+    {
+      "x": 63.22,
+      "y": 125.5
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

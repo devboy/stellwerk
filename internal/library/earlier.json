@@ -1539,6 +1539,9 @@
 	"e-rm/polygogo": [
 		"4291269c9222a846"
 	],
+	"elektrofon/klang": [
+		"ac34ba1d0709f6a7"
+	],
 	"empress-effects/zoia-euroburo": [
 		"05070bc7dd0c2430",
 		"cd70a6036a17199e",
@@ -1888,6 +1891,9 @@
 	"ethereal-electronics/shooting-stars": [
 		"bab11d3c9b5fab4e"
 	],
+	"euterpe-synthesizer-laboratories/itinera": [
+		"64829f0a624aa89c"
+	],
 	"expert-sleepers/disting-ex": [
 		"30de9f5f0e746bf2",
 		"b16f8efff283f918"
@@ -1962,6 +1968,12 @@
 		"504ae181f8d6a3ee",
 		"aef4f073942f09e1",
 		"e9de9c74f6ab9b89"
+	],
+	"fancy-synthesis/k-accumulator": [
+		"dac7ec236595cb2e"
+	],
+	"fancy-synthesis/rung-divisions": [
+		"af98c9cc2869f067"
 	],
 	"fieldtone/weaver-modular": [
 		"0bcab8464c218003"
@@ -2128,6 +2140,9 @@
 	"industrial-music-electronics/stillson-hammer-mkii": [
 		"d5715c6b102de884",
 		"e9219a9fd3479986"
+	],
+	"infinite-digits/ezeptocore": [
+		"afba2a24a8e52c05"
 	],
 	"instruo/1f": [
 		"e8f06dfa480eb180"
@@ -3764,6 +3779,9 @@
 		"1e8e89445e885564",
 		"46ed610ccdd835a3"
 	],
+	"ritual-electronics/amnis": [
+		"601057f4c319e1c2"
+	],
 	"ritual-electronics/crypta": [
 		"c20b9b3d18f0978e"
 	],
@@ -3791,6 +3809,9 @@
 	],
 	"ritual-electronics/reseaux": [
 		"a795ee07305ca23b"
+	],
+	"robaux-musique/dcsn3": [
+		"bafde6f2a93ba721"
 	],
 	"roland/system-500-512": [
 		"1ef90031a329fe6b",
@@ -4584,6 +4605,9 @@
 	],
 	"xodes/asd": [
 		"349c8a2c8f27fa92"
+	],
+	"xodes/gr2": [
+		"ae583c7127a834fd"
 	],
 	"xodes/lb5-1u": [
 		"9657dbf073cedf01",
