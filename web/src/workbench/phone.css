@@ -1,0 +1,41 @@
+/* A phone has one bar, one list under its name, and nothing else over the picture. Everything is a finger wide. */
+.phone-bar, .phone-list, .studio[data-look-only] .zoom-control { --finger: 44px; }
+.phone-bar {
+  position: absolute; z-index: var(--over-sheet); display: flex; align-items: center; gap: var(--gap-1);
+  top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+}
+.phone-bar .k-logo { padding: 0 4px; }
+.phone-bar h1 { display: flex; flex: 1; min-width: 0; font-size: var(--text-m); font-weight: 620; }
+.phone-bar .k-menu-trigger { min-height: var(--finger); max-width: 100%; gap: 6px; padding: 0 6px; }
+.phone-bar .rack-name { max-width: none; min-width: 0; }
+.phone-bar .k-choice { flex: none; flex-wrap: nowrap; }
+.phone-bar .k-choice span { justify-content: center; min-width: var(--finger); min-height: var(--finger); padding: 0 8px; }
+.phone-bar .k-icon-button, .phone-list .k-icon-button, .studio[data-look-only] .zoom-control .k-icon-button { width: var(--finger); height: var(--finger); }
+/* A finger leaves no pointer behind to take a name away again. */
+.phone-bar .k-tip__text, .phone-list .k-tip__text, .studio[data-look-only] .zoom-control .k-tip__text { display: none; }
+/* There is no line of hints below, and the corner is free. */
+.studio[data-look-only] .zoom-control { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); }
+
+.phone-scrim { position: absolute; z-index: var(--over-notice); inset: 0; background: rgb(6 6 7 / .4); }
+.phone-list {
+  position: absolute; z-index: var(--over-notice); left: 50%; bottom: 0; translate: -50%; display: flex; flex-direction: column;
+  width: min(100%, 720px); max-height: calc(100% - 72px - env(safe-area-inset-top)); border-radius: var(--round-2) var(--round-2) 0 0;
+  padding: var(--gap-2) max(var(--gap-2), env(safe-area-inset-right)) 0 max(var(--gap-2), env(safe-area-inset-left));
+  animation: k-rise var(--move) var(--settle) backwards;
+}
+.phone-list > header { display: flex; align-items: center; gap: var(--gap-2); padding-left: 12px; }
+.phone-list > header h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.phone-list__body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: max(var(--gap-3), env(safe-area-inset-bottom)); }
+.phone-list__body > p { padding: var(--gap-2) 12px; }
+.phone-list__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; column-gap: var(--gap-3); }
+.phone-list h3 { padding: var(--gap-3) 12px var(--gap-1); color: var(--light-3); font-size: var(--text-s); font-weight: 600; }
+.phone-list .k-row { min-height: var(--finger); }
+.phone-list .k-row__text > small { white-space: normal; }
+.phone-list__own { margin-top: var(--gap-2) !important; border-top: 1px solid var(--hairline-faint); }
+
+/* Fingers on the picture belong to it, also while one view folds into the other: the browser would zoom the page. */
+.studio[data-look-only] .rack-surface { touch-action: none; }
+
+/* The opening moment belongs to the rack alone. */
+.phone-bar { transition: opacity var(--travel); }
+:root:is([data-opening], [data-arriving]) .phone-bar:not(:focus-within) { opacity: 0; transition: none; }

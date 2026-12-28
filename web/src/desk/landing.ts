@@ -4,8 +4,8 @@ import type { Desk, DeskOp, Thing } from '../generated/contracts.ts';
 import { aThing } from '../model/desk/thingWords.ts';
 import { nextPlace } from '../model/desk/nextPlace.ts';
 import type { Size } from '../model/desk/outline.ts';
-import { inSteps, obstaclesOf, type Standing } from './layout.ts';
-import { givingWay, type StudioStanding } from './studio.ts';
+import { inSteps, obstaclesOf, type Standing } from '../model/desk/layout.ts';
+import { givingWay, type StudioStanding } from '../model/desk/studio.ts';
 
 /** The desk it was asked for from, as it was then. */
 export type Asked = {
@@ -35,7 +35,11 @@ export function landing(from: Asked, rack: string, name: string, size: Size, id:
     title: `Added ${aThing(name, { rack })}`,
     ops: [
       ...put.map((thing): DeskOp => ({ put: { thing } })),
-      ...givingWay(from.studio, [...from.standing, { thing: put.at(-1)!, name, size, beside: [], place }]),
+      ...givingWay(
+        from.studio,
+        [...from.standing, { thing: put.at(-1)!, name, size, beside: [], place }],
+        from.desk?.holder,
+      ),
     ],
     members: [...things, ...put].flatMap(thing => thing.rack ?? []),
     racks: [],

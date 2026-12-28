@@ -9,13 +9,16 @@
 .signal-name[data-faint], .signal-choices button[data-faint] { opacity: .38; }
 
 /* The kinds of signal and the tags share one bar right under the modules, above what can be done. */
-.signal-choices { position: absolute; bottom: 66px; left: 50%; display: flex; width: max-content; max-width: calc(100% - 2 * var(--edge)); transform: translateX(-50%); pointer-events: auto; }
+.signal-choices { position: absolute; bottom: 66px; left: 50%; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; width: max-content; max-width: calc(100% - 2 * var(--edge)); transform: translateX(-50%); pointer-events: auto; }
 .signal-kinds, .signal-tags { display: flex; gap: 4px; list-style: none; }
 .signal-heading { flex: none; align-self: center; padding: 0 6px 0 4px; color: var(--light-3); font-size: var(--text-s); font-weight: 600; }
-/* The kinds stay where they are; tags that don't fit beside them scroll. */
-.signal-kinds { flex: none; }
-.signal-tags { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
-.signal-kinds + .signal-heading { margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--lit); }
+/* Both take as many lines as they need, so that nothing is ever cut off. */
+.signal-kinds, .signal-tags { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+/* What is shown, where no line at the top has room for it: whole, on a line of its own. */
+[data-flow-showing]:not(:empty) { display: flex; flex-basis: 100%; justify-content: center; }
+.signal-tags { min-width: 0; }
+.signal-group { display: flex; min-width: 0; max-width: 100%; }
+.signal-kinds + .signal-group .signal-heading { margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--lit); }
 .signal-choices li { flex: none; }
 .signal-choices button { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 8px; border: 0; border-radius: var(--round); background: none; color: var(--light-2); white-space: nowrap; cursor: pointer; transition: color var(--quick), opacity var(--quick), background var(--quick); }
 .signal-choices button:is(:hover, [aria-pressed='true']) { color: var(--light); background: var(--lit); opacity: 1; }

@@ -27,6 +27,7 @@
       "yMm": 19.65,
       "direction": "in",
       "signal": "audio",
+      "level": "modular",
       "diameterMm": 8,
       "nut": "slotted",
       "turnDeg": 80

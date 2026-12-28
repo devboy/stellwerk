@@ -12,6 +12,7 @@ import {
   type ModulesInHand,
   type Point,
 } from '../../model/moduleInHand';
+import { puttingDown } from '../../model/edits/modules';
 import { createNames } from '../../model/names';
 import { indexProject } from '../../model/projectIndex';
 import { EMPTY, type HandCore } from './held';
@@ -23,6 +24,7 @@ export function moduleHandling({
   hold,
   ready,
   save,
+  send,
   notify,
   keepsModules,
   unlock,
@@ -94,10 +96,11 @@ export function moduleHandling({
         return;
       }
       // Only what was shown is put down: nothing if the project has changed since.
-      if (
-        !(await save(current => (current === seen ? putDown(current, carried, plan) : current), new Set(carried.ids)))
-      )
-        return;
+      const edit = puttingDown(seen, carried, aim);
+      const done = edit
+        ? (await send(edit, { seen, newId: carried.added[0]?.id })).done
+        : await save(current => (current === seen ? putDown(current, carried, plan) : current), new Set(carried.ids));
+      if (!done) return;
       hold(EMPTY);
       onPlaced(carried.ids, carried.leader);
     },

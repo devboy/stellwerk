@@ -93,8 +93,11 @@ export type CableLayer = {
   emphasise(emphasis: CableEmphasis): boolean;
   /** Puts a bright edge around these cables and no others. Returns whether anything changed. */
   setRims(rims: ReadonlyMap<string, RimLook>): boolean;
-  /** Works out how waiting cables hang, for as long as there is time. Returns whether any of them changed. */
-  hang(budgetMs: number): boolean;
+  /**
+   * Works out how waiting cables hang, for as long as there is time. Returns whether any of them changed. `unseen` says
+   * that nothing looks at them before the last one hangs: they are then shaded once, at that point.
+   */
+  hang(budgetMs: number, when?: { unseen: boolean }): boolean;
   /** How many cables still wait for that. */
   waiting(): number;
   /** Advances the short movements after a change and reports whether any cable is still moving. */
@@ -431,7 +434,7 @@ export function createCableLayer(): CableLayer {
       }
       return changed;
     },
-    hang(budgetMs) {
+    hang(budgetMs, { unseen } = { unseen: false }) {
       started ||= waiting.size === 0;
       const until = performance.now() + budgetMs,
         before = waiting.size;
@@ -441,7 +444,8 @@ export function createCableLayer(): CableLayer {
         hung += 1;
         if (performance.now() >= until) break;
       }
-      if (before > 0) shade();
+      // Shading compares all cables with one another, so what nobody sees yet is not shaded again with every one.
+      if (before > 0 && !(unseen && waiting.size)) shade();
       return before > 0;
     },
     waiting: () => waiting.size,

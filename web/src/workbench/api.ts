@@ -7,6 +7,8 @@ import type { TogetherStep } from '../client/desk/racks';
  *
  * and is listed in `features.ts`. Keys, hints, search and the overview of keys all read the same actions.
  */
+import type { CarryOptions } from '../client/edits/createEdits';
+import type { Edit, Outcome } from '../model/edits/list';
 import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
@@ -21,6 +23,7 @@ import type { Around } from '../model/desk/around.ts';
 import type { RackScene } from '../rack3d/rackScene.ts';
 import type { RowReport } from '../casing/places.ts';
 import type { Selection } from '../model/selection.ts';
+import type { ExampleItem } from '../files/exampleList.ts';
 import type { TagFilter } from './useTagFilter.ts';
 import type { Tagging } from './useTagging.ts';
 
@@ -101,7 +104,7 @@ export type Feature = {
     text: string;
     /** What it names, if that is not the rack at hand. */ project?: Project;
     locked?: boolean;
-    /** A sentence on what kind of rack this is, for the card of a phone, which has no bar to say it. */
+    /** A sentence on what kind of rack this is, for the list of a phone, which has no room to say it otherwise. */
     about?: string;
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
@@ -114,10 +117,18 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
+  /** Stays in the top bar, beside what there is to say about saving. */
+  sign?: ReactNode;
   /** What it does with a file that turned out to be of one of these kinds. */
   opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
   /** Opens the file of an example under its title, or the copy of it that is here and unchanged. */
   opensExample?(file: File, title: string): Promise<unknown>;
+  /** What is shipped to look at, for who offers it outside the page of files. */
+  examples?: {
+    /** Empty until asked for. */ items: readonly ExampleItem[];
+    load(): void;
+    open(name: string): unknown;
+  };
   /** What it can put into a file. */
   saves?: readonly Saving[];
   /** What more there is to say about a cable that is pointed at. */
@@ -159,6 +170,8 @@ export type Notice = {
   stays?: boolean;
   /** It answers nothing the user did, so it waits for empty hands and for other help to be done. */
   uninvited?: boolean;
+  /** It tells of one's own racks and what became of them. A phone, where one only looks, is not told. */
+  ofOwnRacks?: boolean;
 };
 
 export type Wiring = {
@@ -174,6 +187,8 @@ export interface Workbench {
   wiring: Wiring;
   /** Saves one change, which is also one undo. Resolves to false if nothing was saved. Changes run one after another. `about` names it where its effect alone wouldn't say what was done. */
   change(change: (project: Project) => Project, lead?: ReadonlySet<string>, about?: ChangeAbout): Promise<boolean>;
+  /** A click as one of the edits of model/edits, which is one change and one undo like `change`. */
+  carryOut(edit: Edit, options?: CarryOptions): Promise<Outcome>;
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   /** Whether modules and case of the open rack are locked, as far as the workbench has heard. */

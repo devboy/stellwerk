@@ -5,7 +5,7 @@ import type { Action, Feature } from './api.ts';
 
 /** What changes nothing and is about what is in the picture, or leads away from it to what is one's own. */
 const FREE = [
-  ...['back', 'keys', 'about', 'display', 'library', 'studio.sounds', 'cables.shown', 'desk.frame'],
+  ...['back', 'keys', 'about', 'display', 'library', 'studio.sounds', 'cables.shown', 'desk.frame', 'agent'],
   ...['focus', 'focus.leave', 'files.load', 'planning.racks', 'planning.new', 'planning.new-desk', 'share.photo'],
 ];
 const FREE_KINDS = ['view.', 'module.panel.', 'planning.open.', 'visit.'];

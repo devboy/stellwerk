@@ -74,7 +74,8 @@ export function NoticePlace({ store, view, workbench }: Props) {
     if (hasRecovery) return <Recovery store={store} />;
     if (error) return <NoticeLine key={error} tone="problem" text={error} onLeave={dismissError} />;
     if (outdated) return <NewVersionNotice />;
-    if (notice && showsNow(notice, may))
+    const { lookOnly } = view.display;
+    if (notice && showsNow(notice, may) && !(lookOnly && notice.ofOwnRacks))
       return (
         <NoticeLine
           key={notice.serial}
@@ -93,7 +94,7 @@ export function NoticePlace({ store, view, workbench }: Props) {
           onLeave={view.dismissNotice}
         />
       );
-    if (!lastChange || !changeText) return null;
+    if (!lastChange || !changeText || lookOnly) return null;
     const action =
       lastChange.how === 'undone'
         ? { label: 'Redo', keys: keyNames('shift+mod+z'), run: workbench.redo }

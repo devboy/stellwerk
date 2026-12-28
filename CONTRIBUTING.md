@@ -25,7 +25,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
 | `site`, `webp` | building the public page, small pictures |
 
-**Web** (`web/src/`). Four layers lie at the bottom, each importing only from itself and those below. Every folder above them is a view or a feature: they may import each other, but `layers.edges.txt` lists who does today, and `layers.test.ts` refuses a new one.
+**Web** (`web/src/`). Four layers lie at the bottom, each importing only from itself and those below. Every folder above them is a view or a feature: they may import each other, but `layers.edges.txt` lists who does today, and `layers.test.ts` refuses a new one. In the same way `writes.txt` lists the files that change stored data past the store in `client/store`, or for it, and `writes.test.ts` refuses a new one.
 
 | | |
 | --- | --- |
@@ -74,11 +74,21 @@ A 1U module is entered like any other, and its panel height says which of the tw
 
 `make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier, and adds the new forms of modules to `internal/library/earlier.json`: run it after changing a module, or `make check` asks for it. `make build` builds the app.
 
-`make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the two `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+`make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
+
+### A test with the pointer
+
+A change that people see or touch comes with a test that does it with the pointer, as they would: one file in `web/smoke/pointer/`, usually 20 to 40 lines.
+
+- `scenario(name, startServer, run)` starts the app and a clean browser, and fails on any error in its console.
+- `studio(page)` has what one does with keys and in the flat view: `addModule`, `patch`, `tagChosenCable`, `putOnDesk`, `undo`, `saved`, `copyLink`.
+- `handIn3D(page)` is the hand in 3D: `settled` finds a jack once it holds still, `place` any other thing, `click` and `takeCable` do what they say, and `until` waits for whatever has to happen and says so if it does not.
+
+Wait for what happens, never for a time. `make build VITE_TEST_HOOKS=1`, then `make smoke-pointer ONLY="part of the name"`. The room is switched off, as it takes minutes without a graphics chip. See the test fail without your change once; a test that can't fail is no use.
 
 ## A release
 
-A push to `main` is checked by GitHub and published only if all of it is green. `make quick` is the check before a push of one's own. Where several branches are joined first: `tools/release/check.sh <worktree>` on the joined head, then `tools/release/publish.sh <commit> "<message>"` from a clean checkout of `main`, which merges, pushes and waits for the run.
+A change goes into `main` as a pull request, and everything on `main` is published. [tools/release/README.md](tools/release/README.md) says how. `make quick` is the check before a push of one's own.
 
 ## Style
 

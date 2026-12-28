@@ -18,6 +18,8 @@ export type RackFacts = {
   site(instanceId: string, siteId: string): CanvasPoint;
   module(instanceId: string): CanvasPoint;
   holder(color: string): CanvasPoint;
+  /** Where the bare end of the holder's comb is seen, beside its cables: `'start'` or `'end'` of it. */
+  steel(end: string): CanvasPoint;
   plug(cableId: string, side: CableSide): CanvasPoint;
   cable(cableId: string): CanvasPoint;
   /** Every jack as it is now, by the key of its end: what cables are placed by. */
@@ -80,6 +82,11 @@ export function inspectRack(scene: Inspected): RackFacts {
       return box ? [(box.left + box.right) / 2, (box.top + box.bottom) / 2] : null;
     },
     holder: color => at(stand.plug(color)?.position.add(new THREE.Vector3(0, -45, 0))),
+    steel(end) {
+      const { min, max } = stand.frame(),
+        point = new THREE.Vector3(end === 'start' ? min.x - 4 : max.x + 4, max.y, (min.z + max.z) / 2);
+      return at(point.applyMatrix4(stand.object.parent!.matrixWorld));
+    },
     plug(cableId, side) {
       const seat = seats().plugs.get(seatKey(cableId, side));
       return at(seat?.position.clone().addScaledVector(seat.normal, 7));

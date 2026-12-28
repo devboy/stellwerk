@@ -36,6 +36,8 @@ export const STUDIO_SIZE = {
   headphones: { width: HEADPHONES.width, depth: HEADPHONES.width, height: 110, crown: 130 },
 } as const;
 export type StudioDecor = keyof typeof STUDIO_SIZE;
+/** The id a thing of the studio goes by wherever things of the desk are meant. */
+export const studioId = (kind: string) => `studio:${kind}`;
 export const STUDIO_NAMES: Readonly<Record<StudioDecor, string>> = {
   plant: 'Plant',
   lamp: 'Lamp',

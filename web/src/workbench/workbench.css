@@ -26,6 +26,8 @@
 .rack-state { padding: 0 6px; color: var(--light-3); font-size: var(--text-s); white-space: nowrap; }
 .rack-state[data-problem] { color: var(--warn); }
 .hint-place { position: absolute; z-index: var(--over-labels); left: 50%; bottom: 18px; max-width: calc(100% - 340px); transform: translateX(-50%); }
+/* The zoom of the flat view, in the corner opposite the cable holder and in line with the hints. */
+.zoom-control { position: absolute; z-index: var(--over-labels); right: calc(var(--edge) - 6px); bottom: 18px; display: flex; gap: 2px; }
 .in-hand { display: inline-flex; align-items: center; gap: var(--gap-2); }
 .in-hand[data-tone='shifts'] span { color: var(--warn); }
 .in-hand[data-tone='blocked'] span { color: var(--refuse); }
@@ -40,15 +42,7 @@
 .about-sheet p { margin: 0; }
 .about-sheet a { color: var(--light); text-underline-offset: 3px; }
 .about-sheet .k-small { color: var(--light-3); }
-.look-card { position: absolute; z-index: var(--over-notice); left: 50%; bottom: 24px; display: grid; justify-items: start; gap: var(--gap-3); width: min(360px, calc(100% - 32px)); padding: var(--gap-4); border-radius: var(--round-2); transform: translateX(-50%); }
-.look-card :is(h2, p) { margin: 0; line-height: 1.45; }
-/* Here the card says who this is, so the name stays beside the mark. */
-.look-card .k-wordmark { display: block; }
-/* A phone on its side has no height to spare: the card steps out of the rack's way, to the left. */
-@media (pointer: coarse) and (max-height: 500px) {
-  .look-card { left: max(12px, env(safe-area-inset-left)); bottom: 12px; width: min(260px, 42%); padding: var(--gap-3); gap: var(--gap-2); transform: none; font-size: var(--text-s); }
-}
-/* A phone has the picture and nothing on it, and no keys to name. */
+/* A phone has no labels in the picture and no keys to name. */
 .studio[data-look-only] :is(.floating, .k-keys) { display: none; }
 .notice-place { pointer-events: none; position: absolute; z-index: var(--over-notice); left: 50%; bottom: 78px; transform: translateX(-50%); }
 .notice-place > :not(.k-notice--passing) { pointer-events: auto; }
@@ -144,7 +138,7 @@
 @media (max-width: 900px) {
   .search-place .k-search__line input { font-size: var(--text-l); }
   .hint-place { max-width: calc(100% - 24px); }
-  .edge-holder { bottom: 72px; }
+  .edge-holder, .zoom-control { bottom: 72px; }
 }
 .k-row__picture .thumbnail { height: 44px; }
 .nothing-found { margin: var(--gap-3) 0; color: var(--light-2); }
@@ -162,8 +156,8 @@
 .hand-colours i { width: 12px; height: 12px; border-radius: 50%; background: var(--colour); box-shadow: 0 0 0 1px var(--rim, rgb(0 0 0 / .5)); }
 
 /* The opening moment belongs to the rack alone. Then the controls come. */
-:is(.hint-place, .top-left, .top-right, .edge-holder, .look-card) { transition: opacity var(--travel); }
-:root:is([data-opening], [data-arriving]) :is(.hint-place, .top-left, .top-right, .edge-holder, .look-card):not(:focus-within) { opacity: 0; transition: none; }
+:is(.hint-place, .top-left, .top-right, .edge-holder, .zoom-control) { transition: opacity var(--travel); }
+:root:is([data-opening], [data-arriving]) :is(.hint-place, .top-left, .top-right, .edge-holder, .zoom-control):not(:focus-within) { opacity: 0; transition: none; }
 .other-colour { box-sizing: border-box; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#fa82a2, #e7bb68, #75e1ba, #83bbff, #c6a3fb, #fa82a2); cursor: pointer; appearance: none; }
 .other-colour::-webkit-color-swatch-wrapper { padding: 0; }
 .other-colour::-webkit-color-swatch { border: 0; border-radius: 50%; opacity: 0; }

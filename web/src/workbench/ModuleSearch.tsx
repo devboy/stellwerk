@@ -12,7 +12,7 @@ import { keyNames } from './keys';
 import { withPanel, type PanelOption } from '../model/moduleLook';
 import type { FoundModules } from '../views/scene';
 import { tookPanel, useLastPanels } from '../views/lastPanels';
-import { findModules, type FoundModule } from './searchTerms';
+import { findModules, type FoundModule } from '../model/searchTerms';
 import { searchPlace } from '../views/searchPlace';
 import { DESK_CHOICE } from '../desk/useDesk';
 import { ADD_TO_DESK } from '../desk/words';

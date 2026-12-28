@@ -3,16 +3,17 @@ import type { DeskEnd } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { MenuField } from '../workbench/useSelection.ts';
-import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
+import { DeskCableMenu, ThingMenu, type HolderWay } from './DeskMenu.tsx';
 
 type Props = {
   workbench: Workbench;
   cable: DeskCableView | undefined;
-  /** `leaves` is false for what has to stay. */
-  thing: { id: string; name: string; leaves: boolean } | undefined;
+  /** `leaves` is false for what has to stay, `moves` for what goes with its rack. */
+  thing: { id: string; name: string; leaves: boolean; moves?: boolean; ways?: readonly HolderWay[] } | undefined;
   name(end: DeskEnd): string;
   field: { field: MenuField; serial: number } | null;
-  onStyle(cable: string, style: { color?: string; annotation?: string }): Promise<boolean>;
+  onColor(cable: string, color: string): void;
+  onNote(cable: string, annotation: string): Promise<boolean>;
   onUnplug(cable: DeskCableView, side: CableSide): void;
   onRemoveCable(cable: string): void;
   onTake(thing: string): void;
@@ -20,7 +21,7 @@ type Props = {
 };
 
 /** What belongs beside what is chosen on the desk. */
-export function DeskMenus({ workbench, cable, thing, name, field, onStyle, ...on }: Props) {
+export function DeskMenus({ workbench, cable, thing, name, field, onColor, onNote, ...on }: Props) {
   if (cable)
     return (
       <DeskCableMenu
@@ -29,8 +30,8 @@ export function DeskMenus({ workbench, cable, thing, name, field, onStyle, ...on
         cable={cable}
         from={name(cable.from)}
         to={name(cable.to)}
-        onColor={color => void onStyle(cable.id, { color })}
-        onNote={annotation => onStyle(cable.id, { annotation })}
+        onColor={color => onColor(cable.id, color)}
+        onNote={annotation => onNote(cable.id, annotation)}
         onUnplug={side => on.onUnplug(cable, side)}
         onRemove={() => on.onRemoveCable(cable.id)}
         field={field}
@@ -39,7 +40,8 @@ export function DeskMenus({ workbench, cable, thing, name, field, onStyle, ...on
   return thing ? (
     <ThingMenu
       name={thing.name}
-      onTake={() => on.onTake(thing.id)}
+      onTake={thing.moves === false ? undefined : () => on.onTake(thing.id)}
+      ways={thing.ways}
       onRemove={thing.leaves ? () => on.onTakeAway(thing.id) : undefined}
     />
   ) : null;

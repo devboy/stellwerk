@@ -4,7 +4,7 @@ import { knownDesk } from '../model/desk/knownDesk.ts';
 import type { Gear } from '../generated/contracts.ts';
 import type { Visit } from '../model/marks.ts';
 import type { DeskScene } from '../views/desk.ts';
-import { partsOf, standingOf } from './layout.ts';
+import { partsOf, standingOf } from '../model/desk/layout.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { useFootprints } from './useFootprints.ts';
 
@@ -41,12 +41,14 @@ export function useLookedAtDesk(visit: Visit | undefined): {
     });
     if (!views) return null;
     return {
+      id: table.desk.id,
       things: views,
       atHand: atHand.thing.id,
       cables: cableViews(cables, partsOf(things, racks, gear)),
       tags: table.desk.tags ?? [],
       selectedThing: null,
       studio: table.desk.studio ?? [],
+      holder: table.desk.holder,
       pointedThing: null,
       selectedCable: null,
       chosen: null,

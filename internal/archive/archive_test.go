@@ -4,13 +4,17 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
+	"github.com/devboy/stellwerk/internal/sharelink"
 )
 
 // An older Stellwerk reads format 1 and calls anything newer than that newer, not broken.
@@ -58,10 +62,12 @@ func TestADeskNeedsTheReaderThatKnowsAllOfIt(t *testing.T) {
 	tagged.Format, tagged.Tags = 3, []desk.DeskTag{{ID: "mix", Label: "Mix", Color: "#e7bb68"}}
 	tagged.Cables = []desk.DeskCable{plain.Cables[0]}
 	tagged.Cables[0].Tags = []string{"mix"}
+	held := tagged
+	held.Format, held.Holder = 4, &desk.Holder{Right: true}
 	for says, c := range map[string]struct {
 		desk   desk.Desk
 		format int
-	}{"as ever": {plain, 3}, "the lamp is off": {furnished, 5}, "a cable has a tag": {tagged, 6}} {
+	}{"as ever": {plain, 3}, "the lamp is off": {furnished, 5}, "a cable has a tag": {tagged, 6}, "the holder hangs right": {held, 7}} {
 		data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: c.desk, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}}, time.Time{})
 		if err != nil {
 			t.Fatal(err)
@@ -73,6 +79,130 @@ func TestADeskNeedsTheReaderThatKnowsAllOfIt(t *testing.T) {
 		if err != nil || read.Table == nil || !reflect.DeepEqual(read.Table.Desk, c.desk) {
 			t.Errorf("%s: %+v, %v", says, read.Table, err)
 		}
+	}
+}
+
+func TestTheNameOfADeskIsKeptInBothFilesAndAsksForTheNewestReader(t *testing.T) {
+	plain := desk.Desk{Format: 1, ID: "on-rack", Things: []desk.Thing{{ID: "rack", Rack: "rack"}}, Cables: []desk.DeskCable{}}
+	named := plain
+	named.Format, named.Name = desk.Format, "Studio"
+	for format, d := range map[int]desk.Desk{3: plain, 8: named} {
+		for kind, a := range map[Kind]Archive{
+			KindDesk:       {Kind: KindDesk, Table: &Table{Desk: d, Racks: map[string]Rack{"rack": {Name: "rack", Project: project.Blank()}}}},
+			KindEverything: {Kind: KindEverything, Everything: planning.Everything{Desks: []desk.Desk{d}}},
+		} {
+			data, _, err := Write(a, time.Time{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := formatIn(t, data); got != format {
+				t.Errorf("%s %q: format %d", kind, d.Name, got)
+			}
+			read, err := Read(data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := read.Desks
+			if kind == KindDesk {
+				got = []desk.Desk{read.Table.Desk}
+			}
+			if !reflect.DeepEqual(got, []desk.Desk{d}) {
+				t.Errorf("%s: %+v", kind, got)
+			}
+		}
+	}
+}
+
+func TestADeskWithEveryNewerThingSaysTheNewestNumberEverywhere(t *testing.T) {
+	// The ids are those a link gives, so that the desk comes out of one as it went in.
+	all, _, err := desk.Desk{Format: 1, ID: "linked", Things: []desk.Thing{{ID: "t1", Rack: "r1"}, {ID: "t2", Gear: "maker/box"}},
+		Cables: []desk.DeskCable{{ID: "c1", From: desk.DeskEnd{Thing: "t2", Port: "out"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: "left"}}}}.Apply([]desk.DeskOp{
+		{Tag: &desk.PutTag{Tag: project.Path{ID: "g1", Label: "Mix", Color: "#e7bb68", ConnectionIDs: []string{"c1"}}}},
+		{Holder: &desk.Holder{Stand: &desk.Place{X: 20, Z: 4}}},
+		{Rename: &desk.RenameDesk{Name: "Studio"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	unnamed, _, err := all.Apply([]desk.DeskOp{{Rename: &desk.RenameDesk{}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	unheld, _, err := unnamed.Apply([]desk.DeskOp{{Holder: &desk.Holder{}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for says, c := range map[string]struct {
+		desk             desk.Desk
+		kept, link, file int
+	}{
+		"all of it":            {all, desk.Format, sharelink.Format, Format},
+		"without the name":     {unnamed, 4, 5, formatHolder},
+		"with the holder back": {unheld, 3, 4, formatTags},
+	} {
+		if c.desk.Format != c.kept {
+			t.Errorf("%s: desk format %d", says, c.desk.Format)
+		}
+		data, err := json.Marshal(desk.Kept{Desk: c.desk})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if kept, err := desk.DecodeKept(data); err != nil || !reflect.DeepEqual(kept.Desk, c.desk) {
+			t.Errorf("%s, kept: %+v, %v", says, kept.Desk, err)
+		}
+		code, _, err := sharelink.EncodeDesk(c.desk, map[string]project.Project{"r1": project.Blank()}, nil, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		linked, _, err := sharelink.DecodeDesk(code, nil)
+		if err != nil || !strings.HasPrefix(code, fmt.Sprintf("%d.", c.link)) || !sharelink.IsDesk(code) || !reflect.DeepEqual(linked.Desk, c.desk) {
+			t.Errorf("%s, link: %.10s %+v, %v", says, code, linked.Desk, err)
+		}
+		for kind, a := range map[Kind]Archive{
+			KindDesk:       {Kind: KindDesk, Table: &Table{Desk: c.desk, Racks: map[string]Rack{"r1": {Name: "rack", Project: project.Blank()}}}},
+			KindEverything: {Kind: KindEverything, Everything: planning.Everything{Desks: []desk.Desk{c.desk}}},
+		} {
+			data, _, err := Write(a, time.Time{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := formatIn(t, data); got != c.file {
+				t.Errorf("%s, %s: format %d", says, kind, got)
+			}
+			read, err := Read(data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := read.Desks
+			if kind == KindDesk {
+				got = []desk.Desk{read.Table.Desk}
+			}
+			if !reflect.DeepEqual(got, []desk.Desk{c.desk}) {
+				t.Errorf("%s, %s: %+v", says, kind, got)
+			}
+		}
+	}
+}
+
+func TestADeskWithoutARackIsKeptWithEverythingButNotReadFromItsOwnFile(t *testing.T) {
+	alone := desk.Desk{Format: 1, ID: "boxes", Things: []desk.Thing{{ID: "ot", Gear: "maker/box"}}, Cables: []desk.DeskCable{}}
+	empty := desk.Desk{Format: desk.Format, ID: "bare", Name: "Studio", Things: []desk.Thing{}, Cables: []desk.DeskCable{}}
+	for _, d := range []desk.Desk{alone, empty} {
+		data, _, err := Write(Archive{Kind: KindDesk, Table: &Table{Desk: d}}, time.Time{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := Read(data); !errors.Is(err, ErrNewer) {
+			t.Errorf("%s: %v", d.ID, err)
+		}
+	}
+	data, _, err := Write(Archive{Kind: KindEverything, Everything: planning.Everything{Desks: []desk.Desk{alone, empty}}}, time.Time{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read, err := Read(data)
+	if err != nil || !reflect.DeepEqual(read.Desks, []desk.Desk{alone, empty}) {
+		t.Errorf("%+v, %v", read.Desks, err)
 	}
 }
 

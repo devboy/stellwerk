@@ -1,4 +1,6 @@
 import type { Project } from '../generated/contracts.ts';
+import { transaction, type Database } from '../backend/local/database.ts';
+import { HISTORY_DATABASE } from '../backend/local/names.ts';
 
 /** Undo and redo steps that belong to one saved state of the project, identified by the server's hash of it. */
 export type KeptHistory = {
@@ -11,41 +13,20 @@ export type KeptHistory = {
   arrived?: Map<Project, readonly string[]>;
 };
 
-const DATABASE = 'stellwerk-history',
-  STORE = 'history',
+const DATABASE: Database = {
+  name: HISTORY_DATABASE,
+  version: 1,
+  stores: ['history'],
+  blocked: 'history database is blocked',
+};
+const STORE = 'history',
   LIVE = 'current';
 
 /** Every rack has its own history, so undo never leads from one version into another. The keys are the ones histories are kept under already. */
 const keyOf = (rack: string | undefined) => (rack ? `/api/planning/versions/${rack}/project` : LIVE);
 
-function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 1);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore(STORE);
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('history database is blocked'));
-  });
-}
-
-async function withStore<Result>(
-  access: IDBTransactionMode,
-  use: (store: IDBObjectStore) => IDBRequest<Result>,
-): Promise<Result> {
-  const database = await open();
-  try {
-    return await new Promise((resolve, reject) => {
-      const transaction = database.transaction(STORE, access),
-        request = use(transaction.objectStore(STORE));
-      transaction.oncomplete = () => resolve(request.result);
-      transaction.onerror = transaction.onabort = () => reject(transaction.error);
-    });
-  } finally {
-    database.close();
-  }
-}
+const withStore = <Result>(access: IDBTransactionMode, use: (store: IDBObjectStore) => IDBRequest<Result>) =>
+  transaction(DATABASE, [STORE], access, at => use(at(STORE)));
 
 /** Keeps the history across reloads. The steps share almost all of their data, which the browser stores only once. */
 export async function keepHistory(rack: string | undefined, history: KeptHistory): Promise<void> {

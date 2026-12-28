@@ -1,7 +1,7 @@
 /** What can be done on the desk right now, by what is chosen and what is in the hands. */
 import { SPEAKERS, type DeskCable, type DeskEnd, type Port } from '../generated/contracts.ts';
 import type { DeskDoings } from './deskActions.ts';
-import type { Standing } from './layout.ts';
+import type { Standing } from '../model/desk/layout.ts';
 import type { Chosen } from './useChosen.ts';
 
 export type Situation = {

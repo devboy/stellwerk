@@ -1,3 +1,4 @@
+import { useAgent } from '../agent/useAgent';
 import { useCaseMode } from '../casing/useCaseMode';
 import { useKeeping } from '../keeping/useKeeping';
 import { usePlanning } from '../planning';
@@ -16,4 +17,5 @@ export const FEATURES: readonly ((workbench: Workbench) => Feature)[] = [
   useShare,
   useKeeping,
   useSounds,
+  useAgent,
 ];

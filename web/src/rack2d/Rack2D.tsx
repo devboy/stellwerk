@@ -45,7 +45,8 @@ export type Rack2DProps = SceneProps & {
   showRulers: boolean;
 };
 
-export function Rack2D(props: Rack2DProps) {
+/** `asked` is false while the other view is asked for and this one only takes part in the change. */
+export function Rack2D(props: Rack2DProps & { asked: boolean }) {
   const {
     project,
     selectedInstanceId,
@@ -89,12 +90,14 @@ export function Rack2D(props: Rack2DProps) {
   const camera = useRackCamera(
       canvas,
       layout,
-      desk ? 'desk' : props.opened,
+      desk ? `desk ${desk.id}` : props.opened,
       animations,
       onStage,
       focusedId,
       desk?.closeUp ?? null,
+      !!cableInHand || !!desk?.cableInHand,
       props.cameraRequest,
+      props.asked,
     ),
     { store, settledScale } = camera;
   useStayingPut(store, layout.content, board?.desk, desk?.atHand);
@@ -114,8 +117,7 @@ export function Rack2D(props: Rack2DProps) {
     const hand = handOf(latest.current);
     performClick(handlersOf(latest.current), meaningOfPress({ target, shift, hand }).click, target, shift);
   }, []);
-  useNavigationInput(root, canvas, camera, spaceHeld);
-  const { events, move, moving, followPress } = useRackPress({
+  const { events, move, moving, followPress, pinching } = useRackPress({
     canvas,
     store,
     spaceHeld,
@@ -136,6 +138,7 @@ export function Rack2D(props: Rack2DProps) {
     pullsPlugs: props.pullsPlugs,
     modulesIn: box => modulesWithin(layout.modules, box),
   });
+  useNavigationInput(root, canvas, camera, spaceHeld, pinching);
   const { pointed, pointer, show } = usePointed({
       canvas,
       store,

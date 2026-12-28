@@ -1,11 +1,11 @@
 import type { Project } from '../../generated/contracts';
+import { UNDO_STEPS } from '../../model/limits.ts';
 import { preserveProjectReferences } from '../../model/preserveProjectReferences.ts';
 import type { KeptHistory } from '../historyStore';
 import { pushUndoSnapshot, recordRedoApplied, recordUndoApplied } from '../projectHistory.ts';
 import type { About, HeldRack, Histories, History, LastChange } from '../session.ts';
 import type { SessionStore } from './store.ts';
 
-const HISTORY_LIMIT = 60;
 /** Counted across all documents, so that two changes never have the same number, and the later one has the higher. */
 let serial = 0;
 export const nextSerial = () => ++serial;
@@ -60,7 +60,7 @@ export function createSessionHistory(rack: string | undefined, store: SessionSto
     /** A change that was saved. */
     changed(before: Project, after: Project, known?: About) {
       about.set(before, known ?? {});
-      record({ past: pushUndoSnapshot(store.state().past, before, HISTORY_LIMIT), future: [] }, after);
+      record({ past: pushUndoSnapshot(store.state().past, before, UNDO_STEPS), future: [] }, after);
       tell('done', before, after, known);
     },
     /** One step back or forth that was saved: `target` is the project now, `previous` the one before. */

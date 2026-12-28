@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { chromium } from 'playwright-core';
+import { chromium, type BrowserContextOptions } from 'playwright-core';
 import { openProfile, type Profile } from './profile.ts';
 
 /**
@@ -21,7 +21,10 @@ export type Served = { url: string; close(): Promise<void> };
 export function scenario<Site extends Served>(
   name: string,
   serve: () => Promise<Site>,
-  run: (site: Site, newProfile: (preferences?: Record<string, unknown>) => Promise<Profile>) => Promise<void>,
+  run: (
+    site: Site,
+    newProfile: (preferences?: Record<string, unknown>, device?: BrowserContextOptions) => Promise<Profile>,
+  ) => Promise<void>,
   /** `chip` draws with the computer's graphics chip, for what takes too long in software; a runner has none. */
   graphics: 'software' | 'chip' = 'software',
 ) {
@@ -36,8 +39,8 @@ export function scenario<Site extends Served>(
       args: [...(graphics === 'chip' ? ['--enable-gpu'] : SOFTWARE_3D), '--ignore-gpu-blocklist'],
     });
     try {
-      await run(site, async preferences => {
-        const profile = await openProfile(browser, new URL(site.url).origin, preferences);
+      await run(site, async (preferences, device) => {
+        const profile = await openProfile(browser, new URL(site.url).origin, preferences, device);
         profiles.push(profile);
         return profile;
       });
@@ -55,11 +58,12 @@ export function scenario<Site extends Served>(
   });
 }
 
+/** The files bear the name of the scenario, without what GitHub refuses in the name of a file it keeps. */
 async function keepEvidence(name: string, profiles: readonly Profile[]) {
   await mkdir(ARTIFACTS, { recursive: true });
   await Promise.all(
     profiles.map(async ({ page, console, problems }, index) => {
-      const file = join(ARTIFACTS, `${name.replaceAll(' ', '-')}-${index + 1}`);
+      const file = join(ARTIFACTS, `${name.replaceAll(/[^\p{L}\p{N}]+/gu, '-')}-${index + 1}`);
       await writeFile(`${file}.log`, [...console, ...problems].join('\n'));
       // A page that hangs must not hide the failure that led here.
       await page.screenshot({ path: `${file}.png`, timeout: 30_000 }).catch(() => {});

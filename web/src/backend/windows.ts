@@ -1,6 +1,7 @@
 /** Several windows of this site work on the same racks. Each tells the others when it has changed something. */
 import { wires, type OperationName } from '../generated/contracts.ts';
 import type { AppBackend } from './index.ts';
+import { SITE_CHANNEL } from './local/names.ts';
 
 type Listener = () => void;
 const here = new Set<Listener>(),
@@ -9,7 +10,7 @@ let channel: BroadcastChannel | null = null;
 
 function connected() {
   if (!channel) {
-    channel = new BroadcastChannel('stellwerk');
+    channel = new BroadcastChannel(SITE_CHANNEL);
     channel.onmessage = () => elsewhere.forEach(listener => listener());
   }
   return channel;

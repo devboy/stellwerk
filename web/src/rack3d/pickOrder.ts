@@ -1,4 +1,5 @@
 /** Who gets the pointer where the rack at hand and the rest of the desk lie behind one another. */
+import { studioId } from '../model/desk/decor.ts';
 import type { DeskTarget } from '../views/desk.ts';
 
 export type Met = { target: DeskTarget; distance: number };
@@ -30,6 +31,7 @@ export type Under = {
  * 1. The nearer along the ray wins.
  * 2. Among things about as far off, one with a use of its own (a jack, a knob, a cable, the cable holder) wins over one
  *    that is only chosen (a thing of the studio, the body of a case or device).
+ *    What takes a cable out of the holder is never the holder itself, however far in front its body begins.
  * 3. With a cable in the hand a jack is what is wanted: one of the rack wins over whatever cable or thing lies in front
  *    of it, unless another jack is nearer.
  */
@@ -44,6 +46,7 @@ export function deskUnder({ holding, ownJack, own, holder, panel, cable, body, b
     nearest = solid && (!found || solid.distance < found.distance) ? solid : found,
     front = Math.min(own, blocker());
   if (!nearest || nearest.distance > front + DEPTH_TOLERANCE_MM) return null;
+  if (holder !== null && nearest.target.on === 'thing' && nearest.target.thing === studioId('holder')) return null;
   // Only clearly in front of the holder does what is merely chosen go before it.
   return holder !== null && nearest.distance >= holder - DEPTH_TOLERANCE_MM ? null : nearest;
 }

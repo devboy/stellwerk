@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { beginPress } from '../views/rackGesture';
+import type { CameraRequest } from '../views/scene';
 import type { Workbench } from './api';
 import { after, lessonNow, START, type Deed, type Lesson, type Progress } from './lessons';
 import { usePreference } from '../client/preferences';
@@ -32,10 +33,46 @@ function useLookingAround(wanted: boolean, looked: () => void) {
   }, [wanted]);
 }
 
+/** Calls `zoomed` once someone zooms the flat picture: a pinch, a wheel turn with ⌘ or Ctrl, or a key or button for it. */
+function useZooming(wanted: boolean, camera: CameraRequest | undefined, zoomed: () => void) {
+  const latest = useRef(zoomed);
+  latest.current = zoomed;
+  /** What was asked of the camera before this was wanted says nothing. */
+  const before = useRef(camera?.serial);
+  useEffect(() => {
+    if (camera?.serial === before.current) return;
+    before.current = camera?.serial;
+    if (wanted && (camera?.to === 'closer' || camera?.to === 'further')) latest.current();
+  }, [camera?.serial]);
+  useEffect(() => {
+    if (!wanted) return;
+    const onRack = (event: Event) => event.target instanceof Element && !!event.target.closest('.rack-surface');
+    const wheel = (event: WheelEvent) => {
+      if ((event.ctrlKey || event.metaKey) && onRack(event)) latest.current();
+    };
+    // Two fingers: Safari says so itself, elsewhere it is a second finger coming down.
+    const gesture = (event: Event) => {
+      if (onRack(event)) latest.current();
+    };
+    const finger = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' && !event.isPrimary && onRack(event)) latest.current();
+    };
+    window.addEventListener('wheel', wheel, { capture: true, passive: true });
+    window.addEventListener('gesturestart', gesture, true);
+    window.addEventListener('pointerdown', finger, true);
+    return () => {
+      window.removeEventListener('wheel', wheel, true);
+      window.removeEventListener('gesturestart', gesture, true);
+      window.removeEventListener('pointerdown', finger, true);
+    };
+  }, [wanted]);
+}
+
 /** Follows what a newcomer does, and says what to teach next. It is kept in the browser and ends for good. */
 export function useFirstSteps(
-  { hand, sheet, selection, focusedId, project }: Workbench,
+  { hand, sheet, selection, focusedId, project, view }: Workbench,
   soundOn: boolean,
+  camera: CameraRequest | undefined,
 ): { lesson: Lesson | null; did(deed: Deed): void } {
   const [progress, setProgress] = usePreference<Progress>('firstSteps', START);
   // Several deeds can come in before the next render.
@@ -45,7 +82,8 @@ export function useFirstSteps(
     const next = after(latest.current, deed);
     if (next !== latest.current) setProgress((latest.current = next));
   };
-  const lesson = lessonNow(progress, soundOn, !project.instances.length);
+  const flat = view === '2D';
+  const lesson = lessonNow(progress, soundOn, !project.instances.length, flat);
   const adds = sheet === 'modules' || (hand.kind === 'modules' && hand.modules.added.length > 0);
   const looks = !!focusedId || selection.kind === 'modules';
 
@@ -72,5 +110,6 @@ export function useFirstSteps(
     before.current = { cables, hand: hand.kind };
   }, [cables, hand.kind]);
   useLookingAround(lesson === 'look', () => did('looked'));
+  useZooming(flat && !progress.learnt.includes('zoom'), camera, () => did('zoomed'));
   return { lesson, did };
 }
