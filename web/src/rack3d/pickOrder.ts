@@ -1,11 +1,43 @@
 /** Who gets the pointer where the rack at hand and the rest of the desk lie behind one another. */
 import { studioId } from '../model/desk/decor.ts';
+import { unscoped } from '../model/desk/ends.ts';
 import type { DeskTarget } from '../views/desk.ts';
+import type { CablePick } from './cablePicker.ts';
 
 export type Met = { target: DeskTarget; distance: number };
 
 /** Cables lie on panels and on each other; this much in front of one doesn't hide it. */
 export const DEPTH_TOLERANCE_MM = 4;
+
+/**
+ * Who answers for the cable or plug the ray takes of all that hang there: the desk, or the rack at hand, and then only how
+ * far off it is. One pick over all of them, so that a cable between things that only passes near never goes before one of
+ * the rack that is under the pointer. `between` says whether a cable is one between things.
+ */
+export function whoseCable(
+  { plug, cable }: CablePick,
+  between: (cableId: string) => boolean,
+): { desk: Met | null; own: number } {
+  const found = plug ?? cable;
+  if (!found) return { desk: null, own: Infinity };
+  const { thing } = unscoped(found.cableId),
+    { distance } = found;
+  if (between(found.cableId))
+    return {
+      desk: {
+        target: plug ? { on: 'plug', cable: found.cableId, side: plug.side } : { on: 'cable', cable: found.cableId },
+        distance,
+      },
+      own: Infinity,
+    };
+  return thing === null
+    ? { desk: null, own: distance }
+    : { desk: { target: { on: 'thing', thing }, distance }, own: Infinity };
+}
+
+/** How far along the ray the cable holder is still taken from: not past a cable that the pointer would choose. */
+export const holderReach = (front: number, { plug, cable }: CablePick, holding: boolean) =>
+  Math.min(front, (!holding && (plug ?? cable)?.distance) || Infinity);
 
 export type Under = {
   /** A cable is in the hand. */

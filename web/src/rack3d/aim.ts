@@ -6,6 +6,7 @@ import { choosePatchTarget, type PlugTarget } from '../model/patchTarget.ts';
 import { jackOf, type RackTarget } from '../views/rackGesture.ts';
 import type { Pointed } from '../views/scene.ts';
 import { pickCables } from './cablePicker.ts';
+import { holderReach } from './pickOrder.ts';
 import type { HoverTarget, PointerWorld } from './pointerInput.ts';
 
 export const PICK_SLOP_PX = 7;
@@ -45,8 +46,18 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
   const ring = cableInHand && seen(picker.ring(ray)),
     site = ring || (found?.exact || !(cableInHand && dragged) ? found : null);
   const front = Math.min(surface?.distance ?? Infinity, picker.blockerDistance(ray));
-  // A jack that is wanted also goes before the cables that hang in the holder.
-  const loose = ring ? null : world.holder(ray, front);
+  const picked =
+    presentation.cables === 'none'
+      ? { plug: null, cable: null }
+      : pickCables(
+          ray,
+          rig.pixelReach(1, canvas.clientHeight),
+          world.cables(),
+          distance => distance > front + CABLE_DEPTH_TOLERANCE_MM,
+        );
+  // What hangs in the holder is taken where nothing is in front of it, a cable that the pointer would choose included. A
+  // jack that is wanted goes before both.
+  const loose = ring ? null : world.holder(ray, holderReach(front, picked, !!cableInHand));
   if (loose)
     return {
       target: { on: 'holder', color: loose.color },
@@ -76,15 +87,6 @@ export function aimAlong(world: AimWorld, ray: THREE.Ray, collecting: boolean, d
     return cable ? { on: 'plug', cableId, side, endpoint: cable[side] } : null;
   };
 
-  const picked =
-    presentation.cables === 'none'
-      ? { plug: null, cable: null }
-      : pickCables(
-          ray,
-          rig.pixelReach(1, canvas.clientHeight),
-          world.cables(),
-          distance => distance > front + CABLE_DEPTH_TOLERANCE_MM,
-        );
   const jack = part?.target.on === 'jack' ? part : null,
     taken = jack && world.topPlug(jackOf(jack.target)!);
   const plug = picked.plug
