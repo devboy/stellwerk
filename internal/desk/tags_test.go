@@ -28,7 +28,7 @@ func wired(t *testing.T) Desk {
 func TestADeskAsksForANewerReaderOnlyWhileItHasTags(t *testing.T) {
 	before := wired(t)
 	marked, back, err := before.Apply([]DeskOp{tagged("bass", "Bass", "a")})
-	if err != nil || before.Format != FormatPlain || marked.Format != Format {
+	if err != nil || before.Format != FormatPlain || marked.Format != formatTags {
 		t.Fatalf("%d, %d, %v", before.Format, marked.Format, err)
 	}
 	read, err := Decode([]byte(asJSON(t, marked)))
