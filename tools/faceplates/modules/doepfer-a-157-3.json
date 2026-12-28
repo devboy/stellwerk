@@ -1,0 +1,135 @@
+{
+ "variants": {
+  "doepfer/a-157-3": {
+   "panel": "#dddee0",
+   "ink": "#141517",
+   "black": "#17181a",
+   "white": "#f4f4f2",
+   "lamp": "#6e1210",
+   "finish": "brushed"
+  }
+ },
+ "maker": "DOEPFER",
+ "name": "Control.Inp.",
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "A157-3",
+   "at": [
+    15.4,
+    3.28
+   ],
+   "cap": 1.9,
+   "length": 7.37
+  },
+  {
+   "text": "Start",
+   "at": [
+    18.84,
+    12.86
+   ],
+   "cap": 1.7,
+   "length": 6.02,
+   "align": "end"
+  },
+  {
+   "text": "Stop",
+   "at": [
+    18.84,
+    26.37
+   ],
+   "cap": 1.7,
+   "length": 4.86,
+   "align": "end"
+  },
+  {
+   "text": "Reset",
+   "at": [
+    18.84,
+    39.56
+   ],
+   "cap": 1.7,
+   "length": 6.02,
+   "align": "end"
+  },
+  {
+   "text": "Clock",
+   "at": [
+    18.84,
+    52.83
+   ],
+   "cap": 1.7,
+   "length": 5.44,
+   "align": "end"
+  },
+  {
+   "text": "Func.1",
+   "at": [
+    18.84,
+    66.18
+   ],
+   "cap": 1.7,
+   "length": 6.6,
+   "align": "end"
+  },
+  {
+   "text": "Func.2",
+   "at": [
+    18.84,
+    79.36
+   ],
+   "cap": 1.7,
+   "length": 6.6,
+   "align": "end"
+  },
+  {
+   "text": "Func.3",
+   "at": [
+    18.84,
+    92.87
+   ],
+   "cap": 1.7,
+   "length": 6.6,
+   "align": "end"
+  },
+  {
+   "text": "Func.4",
+   "at": [
+    18.84,
+    106.22
+   ],
+   "cap": 1.7,
+   "length": 6.6,
+   "align": "end"
+  }
+ ],
+ "title": {
+  "at": [
+   10.16,
+   8.44
+  ],
+  "cap": 2.2,
+  "length": 17.4,
+  "weight": 550
+ },
+ "sign": {
+  "at": [
+   9.99,
+   120.23
+  ],
+  "cap": 2.1,
+  "length": 14
+ }
+}

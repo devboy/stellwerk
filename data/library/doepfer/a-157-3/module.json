@@ -1,0 +1,218 @@
+{
+  "id": "doepfer/a-157-3",
+  "manufacturer": "Doepfer",
+  "model": "A-157-3",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Start, stop, reset and clock for the A-157 trigger sequencer, each as a key and a jack, with four more function inputs. It works only together with the A-157-1 matrix, which carries the current figure of the set.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "start",
+      "label": "Start",
+      "xMm": 5.98,
+      "yMm": 17.61,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "xMm": 5.98,
+      "yMm": 30.96,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 5.98,
+      "yMm": 44.47,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 5.98,
+      "yMm": 57.99,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "func1",
+      "label": "Func.1",
+      "xMm": 5.98,
+      "yMm": 71.42,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "func2",
+      "label": "Func.2",
+      "xMm": 5.98,
+      "yMm": 84.77,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "func3",
+      "label": "Func.3",
+      "xMm": 5.98,
+      "yMm": 98.28,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "func4",
+      "label": "Func.4",
+      "xMm": 5.98,
+      "yMm": 111.55,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    }
+  ],
+  "controls": [
+    {
+      "id": "startKey",
+      "label": "Start",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 18.02,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "stopKey",
+      "label": "Stop",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 31.53,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "resetKey",
+      "label": "Reset",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 44.64,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "clockKey",
+      "label": "Clock",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 58.31,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "func1Key",
+      "label": "Func.1",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 71.58,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "func2Key",
+      "label": "Func.2",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 84.85,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "func3Key",
+      "label": "Func.3",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 98.2,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    },
+    {
+      "id": "func4Key",
+      "label": "Func.4",
+      "kind": "button",
+      "xMm": 17.12,
+      "yMm": 111.63,
+      "diameterMm": 4.0,
+      "physicalType": "pushbutton",
+      "color": "#232326",
+      "bezel": "#3a3a3e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 3.03
+    },
+    {
+      "x": 7.37,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a157.htm",
+      "label": "Maker page: width 4 HP, depth 45 mm; current is one figure for the whole set, entered with the A-157-1"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A157_2_3_Manual.pdf",
+      "label": "Maker manual: jacks and keys"
+    },
+    {
+      "url": "https://doepfer.de/presse/A-157_front.jpg",
+      "label": "Maker's press picture of the set: places and lettering"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,129 @@
+{
+  "id": "doepfer/a-157-2",
+  "manufacturer": "Doepfer",
+  "model": "A-157-2",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "The eight trigger outputs of the A-157 trigger sequencer, one per track, each with a lamp. It works only together with the A-157-1 matrix, which carries the current figure of the set.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Trigger 1",
+      "xMm": 12.78,
+      "yMm": 16.79,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out2",
+      "label": "Trigger 2",
+      "xMm": 12.78,
+      "yMm": 30.47,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out3",
+      "label": "Trigger 3",
+      "xMm": 12.78,
+      "yMm": 43.82,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out4",
+      "label": "Trigger 4",
+      "xMm": 12.78,
+      "yMm": 57.58,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out5",
+      "label": "Trigger 5",
+      "xMm": 12.78,
+      "yMm": 71.01,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out6",
+      "label": "Trigger 6",
+      "xMm": 12.78,
+      "yMm": 84.36,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out7",
+      "label": "Trigger 7",
+      "xMm": 12.78,
+      "yMm": 97.95,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    },
+    {
+      "id": "out8",
+      "label": "Trigger 8",
+      "xMm": 12.78,
+      "yMm": 111.22,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "sleeveColor": "#232326"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 3.03
+    },
+    {
+      "x": 7.37,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a157.htm",
+      "label": "Maker page: width 4 HP, depth 35 mm; current is one figure for the whole set, entered with the A-157-1"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A157_2_3_Manual.pdf",
+      "label": "Maker manual: jacks and keys"
+    },
+    {
+      "url": "https://doepfer.de/presse/A-157_front.jpg",
+      "label": "Maker's press picture of the set: places and lettering"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

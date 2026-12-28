@@ -1,0 +1,395 @@
+{
+ "variants": {
+  "addac-system/addac218": {
+   "panel": "#18181a",
+   "ink": "#f2f2ee",
+   "field": "#c9ced2",
+   "dark": "#18181a",
+   "finish": "powder"
+  }
+ },
+ "maker": "ADDAC SYSTEM",
+ "name": "ADDAC218",
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "ADDAC",
+   "at": [
+    15.1,
+    3.44
+   ],
+   "cap": 2.0,
+   "length": 8.2
+  },
+  {
+   "text": "ATTENUVERTERS",
+   "at": [
+    11.75,
+    7.83
+   ],
+   "cap": 1.6,
+   "length": 14.2
+  },
+  {
+   "text": "2020",
+   "at": [
+    17.34,
+    122.73
+   ],
+   "cap": 1.0,
+   "length": 2.72
+  },
+  {
+   "box": [
+    0.56,
+    9.35,
+    19.02,
+    12.78
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.56,
+    22.81,
+    19.02,
+    11.27
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.56,
+    34.63,
+    19.02,
+    11.68
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "text": "IN",
+   "at": [
+    5.17,
+    11.27
+   ],
+   "cap": 0.9,
+   "length": 1.04
+  },
+  {
+   "text": "OUT",
+   "at": [
+    14.69,
+    11.27
+   ],
+   "cap": 0.9,
+   "length": 2.21
+  },
+  {
+   "text": "CH1",
+   "at": [
+    9.93,
+    20.75
+   ],
+   "cap": 1.1,
+   "length": 2.55
+  },
+  {
+   "text": "IN",
+   "at": [
+    5.17,
+    23.64
+   ],
+   "cap": 0.9,
+   "length": 1.04
+  },
+  {
+   "text": "OUT",
+   "at": [
+    14.69,
+    23.64
+   ],
+   "cap": 0.9,
+   "length": 2.21
+  },
+  {
+   "text": "CH2",
+   "at": [
+    9.93,
+    32.99
+   ],
+   "cap": 1.1,
+   "length": 2.55
+  },
+  {
+   "text": "IN",
+   "at": [
+    5.17,
+    35.6
+   ],
+   "cap": 0.9,
+   "length": 1.04
+  },
+  {
+   "text": "OUT",
+   "at": [
+    14.69,
+    35.6
+   ],
+   "cap": 0.9,
+   "length": 2.21
+  },
+  {
+   "text": "CH3",
+   "at": [
+    9.93,
+    45.08
+   ],
+   "cap": 1.1,
+   "length": 2.55
+  },
+  {
+   "line": [
+    [
+     9.51,
+     23.09
+    ],
+    [
+     9.51,
+     24.74
+    ],
+    [
+     8.25,
+     24.74
+    ]
+   ],
+   "arrow": "end",
+   "weight": "hair",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     9.51,
+     35.18
+    ],
+    [
+     9.51,
+     36.83
+    ],
+    [
+     8.25,
+     36.83
+    ]
+   ],
+   "arrow": "end",
+   "weight": "hair",
+   "headStyle": "open"
+  },
+  {
+   "box": [
+    0.56,
+    47.0,
+    18.88,
+    26.11
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.7,
+    67.62,
+    18.6,
+    5.22
+   ],
+   "fill": "$field",
+   "color": "$field",
+   "radius": 0.8
+  },
+  {
+   "text": "ATTENUVERTER",
+   "at": [
+    10.07,
+    52.09
+   ],
+   "cap": 1.1,
+   "length": 9.0
+  },
+  {
+   "text": "-",
+   "at": [
+    3.5,
+    66.25
+   ],
+   "cap": 1.3,
+   "length": 1.0
+  },
+  {
+   "text": "+",
+   "at": [
+    16.5,
+    66.25
+   ],
+   "cap": 1.3,
+   "length": 1.1
+  },
+  {
+   "text": "CH1",
+   "at": [
+    2.38,
+    71.61
+   ],
+   "cap": 1.1,
+   "length": 2.55,
+   "color": "$dark"
+  },
+  {
+   "box": [
+    0.56,
+    73.53,
+    18.88,
+    22.68
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.7,
+    90.71,
+    18.6,
+    5.22
+   ],
+   "fill": "$field",
+   "color": "$field",
+   "radius": 0.8
+  },
+  {
+   "text": "ATTENUVERTER",
+   "at": [
+    10.07,
+    75.18
+   ],
+   "cap": 1.1,
+   "length": 9.0
+  },
+  {
+   "text": "-",
+   "at": [
+    3.5,
+    89.75
+   ],
+   "cap": 1.3,
+   "length": 1.0
+  },
+  {
+   "text": "+",
+   "at": [
+    16.5,
+    89.75
+   ],
+   "cap": 1.3,
+   "length": 1.1
+  },
+  {
+   "text": "CH2",
+   "at": [
+    2.38,
+    94.69
+   ],
+   "cap": 1.1,
+   "length": 2.55,
+   "color": "$dark"
+  },
+  {
+   "box": [
+    0.56,
+    96.62,
+    18.88,
+    22.4
+   ],
+   "radius": 1.0,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.7,
+    113.66,
+    18.6,
+    5.09
+   ],
+   "fill": "$field",
+   "color": "$field",
+   "radius": 0.8
+  },
+  {
+   "text": "ATTENUVERTER",
+   "at": [
+    10.07,
+    98.13
+   ],
+   "cap": 1.1,
+   "length": 9.0
+  },
+  {
+   "text": "-",
+   "at": [
+    3.5,
+    112.7
+   ],
+   "cap": 1.3,
+   "length": 1.0
+  },
+  {
+   "text": "+",
+   "at": [
+    16.5,
+    112.7
+   ],
+   "cap": 1.3,
+   "length": 1.1
+  },
+  {
+   "text": "CH3",
+   "at": [
+    2.38,
+    117.51
+   ],
+   "cap": 1.1,
+   "length": 2.55,
+   "color": "$dark"
+  }
+ ],
+ "title": {
+  "at": [
+   15.24,
+   5.63
+  ],
+  "cap": 1.25,
+  "length": 7,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   11.05,
+   120.81
+  ],
+  "cap": 1.6,
+  "length": 13.6
+ }
+}
