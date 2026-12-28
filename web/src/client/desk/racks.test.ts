@@ -101,6 +101,8 @@ function open(
 ) {
   let loads = 0,
     offline = false;
+  const lost = new Set<string>(),
+    stalled = new Map<string, Promise<void>>();
   const at = (rack: string | undefined) => {
     const id = rack ?? 'rack';
     if (!stored.has(id)) stored.set(id, { project: project(`${id} 0`), revision: 0 });
@@ -113,7 +115,9 @@ function open(
   });
   const store: Racks = {
     async loadRack({ rack }) {
+      await stalled.get(rack ?? 'rack');
       if (offline) throw new TypeError('offline');
+      if (lost.has(rack ?? 'rack')) throw new BackendError({ kind: 'missing', error: 'It is gone.' });
       loads++;
       return answer(rack);
     },
@@ -139,6 +143,13 @@ function open(
     racks,
     loads: () => loads,
     cutOff: () => (offline = true),
+    lose: (rack: string) => lost.add(rack),
+    /** Holds back reading this rack until the function it gives is called. */
+    stall(rack: string) {
+      const { promise, resolve } = Promise.withResolvers<void>();
+      stalled.set(rack, promise);
+      return resolve;
+    },
     name: (rack: string) => at(rack).project.name,
     rename: (name: string) => () => project(name),
     take: (id: string) => racks.take(id === 'rack' ? null : { rack: id }),
@@ -534,4 +545,103 @@ test('tagging a cable of the rack and one of the desk is one step, taken back an
   await racks.undo();
   await racks.undo();
   assert.deepEqual(labels(), both);
+});
+
+const gearOnly = (id: string): DeskOp[] => [{ put: { thing: { id, gear: 'x/y', place: { x: 9, z: 0 } } } }];
+const standing = (racks: ReturnType<typeof open>['racks']) =>
+  racks.desk()?.desk.things.map(thing => thing.rack ?? thing.id) ?? null;
+
+test('a last rack that is gone at the start gives way to the first one, with its desk', async () => {
+  const desks = deskShelf();
+  const before = open(desks);
+  await before.take('rack');
+  await before.racks.changeDesk(gearOnly('box'), 'gear');
+  const { racks, take, shown, lose } = open(desks);
+  lose('b');
+  assert.equal(await take('b'), false, 'so that the start takes the first one instead');
+  assert.equal(racks.state().snapshot, null);
+  assert.equal(await take('rack'), true);
+  await settled();
+  assert.deepEqual([shown(), racks.state().document, standing(racks)], ['rack 0', null, ['rack', 'box']]);
+});
+
+test('of two racks taken one after the other only the last is in view, with its desk', async () => {
+  const desks = deskShelf();
+  const before = open(desks);
+  for (const id of ['b', 'c']) {
+    await before.take(id);
+    await before.racks.changeDesk(gearOnly(`of-${id}`), 'gear');
+  }
+  const { racks, take, shown } = open(desks);
+  await take('rack');
+  await Promise.all([take('b'), take('c')]);
+  await settled();
+  assert.deepEqual([shown(), standing(racks), [...racks.others()]], ['c 0', ['c', 'of-c'], []]);
+  assert.equal(racks.state().busy, false);
+});
+
+test('a rack another window puts on a desk is shown on it, with what else stands there', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>();
+  const here = open(desks, stored);
+  await here.take('rack');
+  await settled();
+  assert.equal(here.racks.desk(), null);
+  const there = open(desks, stored);
+  await there.take('rack');
+  await there.racks.changeDesk([beside('b')], 'Put b on the desk');
+
+  await here.racks.follow();
+  assert.deepEqual(standing(here.racks), ['rack', 'b']);
+  assert.equal(here.racks.others().get('b')?.name, 'b 0');
+});
+
+test('until its desk has been looked for a rack says so, and a change made meanwhile lands on that desk', async () => {
+  const desks = deskShelf();
+  const gear = gearOnly('box')[0]!;
+  await desks.store.changeDesk({
+    id: 'seed',
+    desk: 'theirs',
+    base: '',
+    ops: [{ put: { thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } } } }, gear],
+  });
+  const { promise, resolve: find } = Promise.withResolvers<void>(),
+    { desksNow } = desks.store;
+  let looks = 0;
+  desks.store.desksNow = async () => {
+    if (!looks++) await promise;
+    return desksNow();
+  };
+  const { racks, take } = open(desks);
+  await take('rack');
+  await settled();
+  assert.deepEqual([racks.deskSought(), racks.desk()], [false, null]);
+  assert.equal(await racks.changeDesk(gearOnly('second'), 'more gear'), true);
+  assert.equal(racks.desk()?.desk.id, 'theirs');
+  find();
+  await settled();
+  assert.equal(racks.deskSought(), true);
+  assert.deepEqual(standing(racks), ['rack', 'box', 'second']);
+  assert.equal((await desksNow()).desks.length, 1);
+});
+
+test('the rack in view stays, with its desk, until the next one has been read', async () => {
+  const desks = deskShelf();
+  const before = open(desks);
+  await before.take('rack');
+  await before.racks.changeDesk([beside('b')], 'Put b on the desk');
+  const { racks, take, shown, stall } = open(desks);
+  await take('rack');
+  await settled();
+  const read = stall('c'),
+    seen = () => [shown(), standing(racks), racks.others().get('b')?.name],
+    here = ['rack 0', ['rack', 'b'], 'b 0'];
+  const taken = take('c');
+  assert.equal(racks.state().busy, true);
+  await settled();
+  assert.deepEqual(seen(), here);
+  read();
+  await taken;
+  await settled();
+  assert.deepEqual([shown(), racks.desk(), racks.others().size], ['c 0', null, 0]);
 });
