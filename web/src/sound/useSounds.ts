@@ -11,18 +11,21 @@ const ONE_STEP_MS = 150;
 export const useSoundSwitch = () => usePreference('sounds', false);
 
 /** Lets plugs and panels be heard, if the user wants that. */
-export function useSounds({ hand, rack, desk }: Workbench): Feature {
+export function useSounds({ hand, pulledOfDesk, rack, desk }: Workbench): Feature {
   const [on, setOn] = useSoundSwitch(),
     player = useRef<ReturnType<typeof createSounds> | null>(null);
-  /** A rack is heard by its own plugs and panels; without one, those of the desk are. */
-  const now: (Audible & { ofRack: boolean }) | null = rack
-      ? {
-          ofRack: true,
-          hand,
-          connections: rack.project.patch.connections,
-          placements: rack.project.case.placements,
-        }
-      : desk && { ofRack: false, hand, connections: desk.cables, placements: desk.things },
+  /** A rack is heard by its own panels; without one, the things of the desk are. */
+  const now: (Audible & { ofRack: boolean }) | null =
+      rack || desk
+        ? {
+            ofRack: !!rack,
+            hand,
+            connections: rack?.project.patch.connections,
+            deskCables: desk?.cables,
+            pulledOfDesk,
+            placements: rack ? rack.project.case.placements : desk!.things,
+          }
+        : null,
     before = useRef(now),
     last = useRef(-Infinity);
   useEffect(() => {
@@ -33,7 +36,7 @@ export function useSounds({ hand, rack, desk }: Workbench): Feature {
     if (!sound || performance.now() - last.current < ONE_STEP_MS) return;
     last.current = performance.now();
     (player.current ??= createSounds()).play(sound);
-  }, [on, now?.hand, now?.connections, now?.placements]);
+  }, [on, now?.hand, now?.connections, now?.deskCables, now?.placements]);
   useEffect(
     () => () => {
       player.current?.dispose();

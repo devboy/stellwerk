@@ -261,6 +261,8 @@ export interface Workbench {
   patchName: string;
 
   hand: Hand;
+  /** The cable in the hand was pulled out of the desk, which `hand` does not tell apart from a fresh one. */
+  pulledOfDesk: boolean;
   /** Turns knobs, pulls sliders and clicks switches, to note where they stand. */
   turning: Turning;
   /** Takes a cable from the holder, or starts one in a jack. */

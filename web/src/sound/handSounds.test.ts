@@ -8,7 +8,14 @@ const patched = [1],
   repatched = [1, 2],
   mounted = [1],
   remounted = [1, 2];
-const at = (hand: Hand, connections = patched, placements = mounted): Audible => ({ hand, connections, placements });
+const deskCables: unknown[] = [];
+const at = (hand: Hand, connections = patched, placements = mounted, cables = deskCables): Audible => ({
+  hand,
+  connections,
+  deskCables: cables,
+  placements,
+  pulledOfDesk: false,
+});
 const empty: Hand = { kind: 'empty' };
 const cable = (kind: string) => ({ kind: 'cable', cable: { kind } }) as Hand;
 const modules = (...added: unknown[]) =>
@@ -24,6 +31,14 @@ test('every deliberate step with the hand has its own sound', () => {
     'plug',
     'plugged in with the next cable in the hand',
   );
+  assert.equal(
+    soundBetween(at(cable('new')), at(empty, patched, mounted, [1])),
+    'plug',
+    'plugged in between two devices beside a rack',
+  );
+  const out = { ...at(cable('loose')), pulledOfDesk: true };
+  assert.equal(soundBetween(at(empty), out), 'unplug', 'a cable between devices comes out of its jack');
+  assert.equal(soundBetween(out, at(empty)), 'plug', 'and goes back into it');
   assert.equal(soundBetween(at(empty), at(modules())), 'lift');
   assert.equal(soundBetween(at(modules()), at(empty, patched, remounted)), 'place');
 });
