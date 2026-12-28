@@ -16,7 +16,7 @@ import (
 // adds a module of their own may write what they like; here a new word is added on purpose.
 var signals = []string{
 	"audio", "CV", "pitch CV", "pitch", "gate", "trigger", "clock", "sync", "DIN sync", "reset", "noise", "footswitch",
-	"MIDI", "USB", "I2C", "patch link",
+	"MIDI", "USB", "I2C", "patch link", "ground",
 }
 
 // A field that nothing reads is a fact that is lost, mostly by a slip of its name.
