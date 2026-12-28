@@ -1,6 +1,6 @@
 import { pictureFrames } from '../frames/pictureFrames.ts';
 import { TIMES } from '../design/motion.ts';
-import { between, panBy, zoomAt, type Camera, type CloseShot, type Insets, type Point, type Stage } from './camera.ts';
+import { between, panBy, zoomAt, type Camera, type CloseShot, type Point, type Stage } from './camera.ts';
 
 type Listener = (camera: Camera) => void;
 
@@ -27,11 +27,11 @@ export class CameraStore {
   #frame = 0;
   #settling: ReturnType<typeof setTimeout> | undefined;
   #flight: { from: Camera; to: Camera; start: number } | null = null;
-  #covered: (() => Insets) | undefined;
+  #measure: (() => Pick<Stage, 'covered' | 'room'>) | undefined;
 
-  /** `covered` measures what lies over the canvas right now. */
-  constructor(covered?: () => Insets) {
-    this.#covered = covered;
+  /** `measure` says what the camera is held to on the canvas right now. */
+  constructor(measure?: () => Pick<Stage, 'covered' | 'room'>) {
+    this.#measure = measure;
   }
 
   get camera() {
@@ -50,7 +50,7 @@ export class CameraStore {
   }
   /** The stage with what lies over the canvas, which is looked at once for every movement. */
   get limits() {
-    this.#stage.covered ??= this.#covered?.();
+    if (!this.#stage.covered) Object.assign(this.#stage, this.#measure?.());
     return this.#stage;
   }
   setStage({ content, view }: Stage) {
