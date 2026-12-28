@@ -107,6 +107,7 @@ export function useProject() {
     upcoming: racks.upcoming,
     deletedRacks: racks.deleted,
     deleteDesk: racks.deleteDesk,
+    renameDesk: racks.renameDesk,
     broughtBack: racks.broughtBack,
     deletedElsewhere,
     undo: racks.undo,

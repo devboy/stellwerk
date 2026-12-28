@@ -8,7 +8,7 @@ const FREE = [
   ...['back', 'keys', 'about', 'display', 'library', 'studio.sounds', 'cables.shown', 'desk.frame', 'agent'],
   ...['focus', 'focus.leave', 'files.load', 'planning.racks', 'planning.new', 'planning.new-desk', 'share.photo'],
 ];
-const FREE_KINDS = ['view.', 'module.panel.', 'planning.open.', 'visit.'];
+const FREE_KINDS = ['view.', 'module.panel.', 'planning.open.', 'planning.desk.open.', 'visit.'];
 const isFree = ({ id, during }: Action) =>
   !!during || FREE.includes(id) || FREE_KINDS.some(kind => id.startsWith(kind));
 
@@ -39,7 +39,11 @@ export function rackInBar({ shown, title, rackName, project }: Named): {
     const { table, rack } = shown.visit;
     // A desk without a rack goes by what stands on it, which is what the look is called.
     return {
-      title: { mark: title?.mark, text: rack === null ? shown.name : table.racks[rack]!.name },
+      // A desk with a name is what was shared, so the word on it marks that and not one of its racks.
+      title: {
+        mark: table.desk.name ? undefined : title?.mark,
+        text: rack === null ? shown.name : table.racks[rack]!.name,
+      },
       project: shown.project,
     };
   }

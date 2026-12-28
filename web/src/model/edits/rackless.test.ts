@@ -20,6 +20,7 @@ const TRIED: { [N in EditName]: { params: ParamsOf<N>; works: boolean } } = {
   move_module: { params: { instances: ['a'], row: 'top', hp: 0 }, works: false },
   add_device: { params: { gear: 'maker/box' }, works: true },
   remove_device: { params: { thing: 'box-2' }, works: true },
+  rename_desk: { params: { name: 'Live set' }, works: true },
   plug_cable: { params: usb, works: true },
   replug_cable: { params: { cable: 'd1', ...usb }, works: true },
   unplug_cable: { params: { cables: ['d1'] }, works: true },

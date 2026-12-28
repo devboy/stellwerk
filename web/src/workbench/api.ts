@@ -110,6 +110,8 @@ export type Feature = {
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
   };
+  /** Set while the desk in view is named in the top bar. An empty name takes its name off. */
+  namingDesk?: { onName(name: string): void; onClose(): void };
   /** Offered in the sheet of the patch, beside its cables. */
   forPatch?: { label: string; icon?: IconName; run(): void };
   /** What the saved patch is called that is plugged in, if it is one. */
@@ -201,8 +203,13 @@ export type RackInView = {
 export interface Workbench {
   /** Null without a rack in view. */
   rack: RackInView | null;
-  /** What stands where the name of a rack stands while none is in view: the desk's own. Null with a rack. */
+  /**
+   * What the desk in view goes by where it stands for all of it: its own name, or, with no rack in view, what stands on
+   * it. Null for a desk without a name that has a rack in view.
+   */
   deskName: string | null;
+  /** The name the user gave the desk in view, or the one that is looked at. */
+  namedDesk: string | null;
   /** Nothing stands on the desk in view, so there is nothing to cable. */
   bare: boolean;
   /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
@@ -220,6 +227,8 @@ export interface Workbench {
   deletedElsewhere: string | null;
   /** Takes all that stands on a desk off it, and deletes these racks with it, as one step of Undo. */
   deleteDesk(desk: string, racks?: readonly string[]): Promise<boolean>;
+  /** Names a desk, or with an empty name takes its name; one step of Undo. */
+  renameDesk(desk: string, name: string): Promise<unknown>;
   redo(): void;
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;

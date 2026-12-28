@@ -7,7 +7,8 @@ import { scenario } from '../scenario.ts';
 /** The Racks sheet of a window. */
 function racksOf(page: Page) {
   const sheet = page.getByTestId('planning-racks'),
-    row = (name: string) => sheet.getByRole('button', { name: new RegExp(`^${name}\\b`) });
+    // A desk may go by the same name as its rack; only the rack says how many modules it has.
+    row = (name: string) => sheet.getByRole('button', { name: new RegExp(`^${name}\\b.*module`) });
   return {
     row,
     deleted: sheet.getByText('1 deleted, can be brought back'),
