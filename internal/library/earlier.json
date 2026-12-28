@@ -541,6 +541,7 @@
 		"5b5f4fcc6eb888c8"
 	],
 	"apf-audio/tiliqua-screen": [
+		"66d96a162397ab0d",
 		"c1ca998f8b634ea3"
 	],
 	"apollo-view/vamp": [
@@ -745,7 +746,8 @@
 		"0fb3ea549ec0f2d6"
 	],
 	"befaco/trs-1u": [
-		"3c3a77e439d1a7d4"
+		"3c3a77e439d1a7d4",
+		"80b8a6ac0f724fb8"
 	],
 	"befaco/vc-adsr": [
 		"76b475c332894d93"
@@ -2554,6 +2556,7 @@
 	],
 	"intellijel/usb-extender-1u": [
 		"50334aa138b36836",
+		"56b33d3bcefe8c69",
 		"c90e05cb20904ee6",
 		"df2b74fd8054eb5b",
 		"e14064e84ea190a1"
@@ -2582,7 +2585,8 @@
 	"intellijel/xy-io-1u": [
 		"4a20833152e7c629",
 		"7d0b4b14a4316a02",
-		"c0aa23e79e55354a"
+		"c0aa23e79e55354a",
+		"db7f9248f99f61f8"
 	],
 	"intellijel/zeroscope-1u": [
 		"96e8862fc91efe12",
@@ -2732,6 +2736,7 @@
 		"5ddb0dad0610d849"
 	],
 	"make-noise/brains": [
+		"59671329f772fe92",
 		"71a07ea334544bfc"
 	],
 	"make-noise/bruxa": [
@@ -4133,6 +4138,7 @@
 	],
 	"synthrotek/rib-1u": [
 		"3ae3de8cfce33a4d",
+		"a9ea5114edae6505",
 		"e3a220878b4f2dd0"
 	],
 	"synthrotek/stereo-output-mixer-1u": [
@@ -4158,10 +4164,12 @@
 		"47b62ed0bfc59e7b"
 	],
 	"tesseract-modular/tex-mix-4-mono-channels": [
+		"54201f85a034a49c",
 		"5cb3ee269292c099"
 	],
 	"tesseract-modular/tex-mix-4-stereo-channels": [
-		"ac3f353e083c017b"
+		"ac3f353e083c017b",
+		"bec809a86009377d"
 	],
 	"tesseract-modular/tex-mix-master-section": [
 		"a6d92782ac717b92"
