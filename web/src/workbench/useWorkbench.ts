@@ -167,7 +167,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     if (!table) return project;
     return taggedTogether(project ?? NOTHING_PATCHED, table);
   }, [project, table?.cables, table?.tags]);
-  const tagging = useTagging(tagged, carryOut, editing.changeTags),
+  const tagging = useTagging(carryOut, editing.changeTags),
     tagFilter = useTagFilter(tagged);
   // The menu stands at the cable chosen last.
   const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);

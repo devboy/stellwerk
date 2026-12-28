@@ -84,7 +84,15 @@
 .cable-menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cable-tags { display: grid; gap: var(--gap-2); }
 .cable-tags .cable-menu__row { gap: 6px 10px; }
-.cable-tags__take { color: var(--light-3); }
+.cable-tags[data-open] > .cable-menu__row { min-height: 26px; }
+.cable-tags__none { color: var(--light-3); }
+.tag-entry { display: grid; gap: var(--gap-2); }
+/* Two lines, however many there are: the menu keeps its height while one types. */
+.tag-entry__list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; height: 56px; overflow-y: auto; scrollbar-width: none; }
+.tag-entry__list .chip-button { height: 26px; padding: 0 9px; border-radius: 99px; background: var(--lit); }
+.tag-entry__list [aria-selected=true] { background: var(--light); }
+.tag-entry__list [aria-selected=true] .k-chip { color: var(--dusk); }
+.cable-menu .tag-entry__keys { overflow: hidden; color: var(--light-3); text-overflow: ellipsis; white-space: nowrap; }
 /* Its place is measured, see useBarPlace; there it wraps rather than go under anything. */
 .tag-line { position: absolute; z-index: var(--over-labels); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--gap-2); width: fit-content; margin-inline: auto; padding: 4px 4px 4px var(--gap-3); font-size: var(--text-s); white-space: nowrap; }
 .tag-line[data-row] { flex-wrap: nowrap; }
@@ -95,7 +103,6 @@
 .cable-menu__note { display: inline-flex; align-items: center; gap: 6px; }
 .cable-menu__note, .chip-button { padding: 0; border: 0; background: none; color: var(--light-2); font: inherit; text-align: left; cursor: pointer; }
 .chip-button[data-offered] { opacity: .66; }
-.chip-button[data-offered='before'] { opacity: 1; }
 .chip-button:is(:hover, :focus-visible) { opacity: 1; filter: brightness(1.25); }
 .chip-button:focus-visible, .cable-menu__note:focus-visible { outline: 2px solid var(--light); outline-offset: 2px; border-radius: 3px; }
 
