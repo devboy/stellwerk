@@ -11,13 +11,11 @@ import { copyPose, createPose, poseOf, type PanelSize, type Pose } from './motio
 export type MovableRack = DirectedRack & {
   /** Where the rack stands in the world; poses and frames are measured from there. */
   stands(): THREE.Matrix4;
-  /** Takes note of where everything belongs. Everything has to be there, with current world matrices. */
-  settle(): void;
   /**
-   * The same while some are away: what was noted of those still there stays, what has come is noted and what has gone is
-   * forgotten.
+   * Takes note of where everything belongs, with current world matrices. What has been placed elsewhere keeps the note it
+   * has; what has come is noted and what has gone is forgotten.
    */
-  follow(): void;
+  settle(): void;
   /** The rack at hand; visitors from the desk are not among them. */
   ids(): Iterable<string>;
   /** Where a module is seen now, whether it belongs there or not. */
@@ -58,13 +56,17 @@ export function createMovableRack(
   read: () => Iterable<readonly [string, MovablePart]>,
   stands: () => THREE.Matrix4,
 ): MovableRack {
-  const parts = new Map<string, Part>();
-  const note = (keep: ReadonlyMap<string, Part>) => {
+  const parts = new Map<string, Part>(),
+    /** What has been placed somewhere else and not been put back, by whomever. */
+    elsewhere = new Set<string>();
+  /** Where a thing belongs is noted only while it is there; what is elsewhere keeps the note it has. */
+  const settle = () => {
     const there = [...read()];
     toRack.copy(stands()).invert();
     const noted = there.map(([id, part]): [string, Part] => {
-      const known = keep.get(id);
-      if (known?.object === part.object) return [id, known];
+      const known = parts.get(id);
+      if (known?.object === part.object && elsewhere.has(id)) return [id, known];
+      elsewhere.delete(id);
       const pose = poseOf(
         createPose(),
         frame.multiplyMatrices(toRack, part.object.matrixWorld).multiply(part.panel),
@@ -77,8 +79,7 @@ export function createMovableRack(
   };
   return {
     stands,
-    settle: () => note(new Map()),
-    follow: () => note(new Map(parts)),
+    settle,
     ids: () => [...parts].flatMap(([id, part]) => (part.visiting ? [] : [id])),
     seenAt(id, into) {
       if (!parts.has(id)) return;
@@ -130,9 +131,11 @@ export function createMovableRack(
       return part?.size ?? null;
     },
     place(id, next) {
+      elsewhere.add(id);
       parts.get(id)?.place(frame.multiplyMatrices(stands(), next));
     },
     restore(id) {
+      elsewhere.delete(id);
       parts.get(id)?.restore();
     },
   };

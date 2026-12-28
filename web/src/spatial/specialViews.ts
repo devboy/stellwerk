@@ -144,7 +144,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     },
     fold: takeovers.fold,
     stand: takeovers.stand,
-    remember: takeovers.remember,
+    recall: takeovers.recall,
     handOver() {
       const modulesInHand = props().rack?.modulesInHand;
       if (!modulesInHand) {
