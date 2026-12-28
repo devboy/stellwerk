@@ -1,0 +1,474 @@
+{
+  "id": "teenage-engineering/ep-136",
+  "manufacturer": "Teenage Engineering",
+  "model": "EP-136 K.O. Sidekick",
+  "description": "Two-channel stereo mixer, audio interface and effects unit on batteries",
+  "kind": [
+    "mixer",
+    "effect",
+    "interface"
+  ],
+  "size": {
+    "widthMm": 88,
+    "heightMm": 16,
+    "depthMm": 240
+  },
+  "body": {
+    "widthMm": 88,
+    "depthMm": 240,
+    "heightMm": 15,
+    "edgeMm": 0.8,
+    "feetMm": 1,
+    "color": "#b6b8b9"
+  },
+  "top": {
+    "finish": "grey",
+    "ports": [],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 75.85,
+        "yMm": 4.31,
+        "kind": "switch",
+        "diameterMm": 4.8,
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": [
+          "on",
+          "off"
+        ],
+        "default": "off",
+        "travelMm": 8.5,
+        "capWidthMm": 4.8,
+        "capLengthMm": 4.8,
+        "color": "#f25410"
+      },
+      {
+        "id": "ch1Gain",
+        "label": "Channel 1 gain",
+        "xMm": 16.0,
+        "yMm": 72.31,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#f25410",
+        "bodyColor": "#f25410",
+        "mark": "none",
+        "markColor": "#f4f4f2",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch1High",
+        "label": "Channel 1 high",
+        "xMm": 16.0,
+        "yMm": 96.31,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e9e9e6",
+        "bodyColor": "#e9e9e6",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch1Mid",
+        "label": "Channel 1 mid",
+        "xMm": 16.0,
+        "yMm": 120.15,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#77797b",
+        "bodyColor": "#77797b",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch1Low",
+        "label": "Channel 1 low",
+        "xMm": 16.0,
+        "yMm": 144.15,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#1d1c1d",
+        "bodyColor": "#1d1c1d",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch1Cue",
+        "label": "Channel 1 cue",
+        "xMm": 16.0,
+        "yMm": 164.15,
+        "kind": "button",
+        "diameterMm": 8,
+        "physicalType": "pushbutton",
+        "keycap": {
+          "widthMm": 16,
+          "heightMm": 8
+        },
+        "color": "#1d1c1d",
+        "bezel": "#0c0c0d"
+      },
+      {
+        "id": "ch1Fader",
+        "label": "Channel 1 fader",
+        "xMm": 16.0,
+        "yMm": 192.0,
+        "kind": "fader",
+        "diameterMm": 2.3,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "travelMm": 27,
+        "capWidthMm": 8,
+        "capLengthMm": 8,
+        "grip": "ball",
+        "color": "#97999b",
+        "markColor": "#97999b"
+      },
+      {
+        "id": "ch1Fx",
+        "label": "Channel 1 FX",
+        "xMm": 16.0,
+        "yMm": 220.0,
+        "kind": "button",
+        "diameterMm": 8,
+        "physicalType": "pushbutton",
+        "keycap": {
+          "widthMm": 16,
+          "heightMm": 8
+        },
+        "color": "#85878a",
+        "bezel": "#0c0c0d"
+      },
+      {
+        "id": "ch2Gain",
+        "label": "Channel 2 gain",
+        "xMm": 40.0,
+        "yMm": 72.31,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#f25410",
+        "bodyColor": "#f25410",
+        "mark": "none",
+        "markColor": "#f4f4f2",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch2High",
+        "label": "Channel 2 high",
+        "xMm": 40.0,
+        "yMm": 96.31,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e9e9e6",
+        "bodyColor": "#e9e9e6",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch2Mid",
+        "label": "Channel 2 mid",
+        "xMm": 40.0,
+        "yMm": 120.15,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#77797b",
+        "bodyColor": "#77797b",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch2Low",
+        "label": "Channel 2 low",
+        "xMm": 40.0,
+        "yMm": 144.15,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#1d1c1d",
+        "bodyColor": "#1d1c1d",
+        "mark": "tab",
+        "markColor": "#e9e9e6",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "ch2Cue",
+        "label": "Channel 2 cue",
+        "xMm": 40.0,
+        "yMm": 164.15,
+        "kind": "button",
+        "diameterMm": 8,
+        "physicalType": "pushbutton",
+        "keycap": {
+          "widthMm": 16,
+          "heightMm": 8
+        },
+        "color": "#1d1c1d",
+        "bezel": "#0c0c0d"
+      },
+      {
+        "id": "ch2Fader",
+        "label": "Channel 2 fader",
+        "xMm": 40.0,
+        "yMm": 192.0,
+        "kind": "fader",
+        "diameterMm": 2.3,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "travelMm": 27,
+        "capWidthMm": 8,
+        "capLengthMm": 8,
+        "grip": "ball",
+        "color": "#97999b",
+        "markColor": "#97999b"
+      },
+      {
+        "id": "ch2Fx",
+        "label": "Channel 2 FX",
+        "xMm": 40.0,
+        "yMm": 220.0,
+        "kind": "button",
+        "diameterMm": 8,
+        "physicalType": "pushbutton",
+        "keycap": {
+          "widthMm": 16,
+          "heightMm": 8
+        },
+        "color": "#85878a",
+        "bezel": "#0c0c0d"
+      },
+      {
+        "id": "forcePad",
+        "label": "Force pad",
+        "xMm": 71.85,
+        "yMm": 120.15,
+        "kind": "button",
+        "diameterMm": 15.8,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 15.8,
+          "oval": true
+        },
+        "color": "#cfd0d1",
+        "bezel": "#77797b"
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 71.85,
+        "yMm": 144.15,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#e9e9e6",
+        "bodyColor": "#e9e9e6",
+        "mark": "none",
+        "markColor": "#f4f4f2",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "modStick",
+        "label": "Mod stick",
+        "xMm": 71.85,
+        "yMm": 164.15,
+        "kind": "fader",
+        "diameterMm": 2.3,
+        "min": -5,
+        "max": 5,
+        "default": 0,
+        "axis": "horizontal",
+        "travelMm": 7,
+        "capWidthMm": 8,
+        "capLengthMm": 8,
+        "color": "#f25410",
+        "markColor": "#f25410"
+      },
+      {
+        "id": "phones",
+        "label": "Phones level",
+        "xMm": 71.85,
+        "yMm": 200.0,
+        "kind": "knob",
+        "diameterMm": 15.6,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#77797b",
+        "bodyColor": "#77797b",
+        "mark": "none",
+        "markColor": "#f4f4f2",
+        "grip": "smooth",
+        "faceShare": 0.5,
+        "riseMm": 10
+      },
+      {
+        "id": "select",
+        "label": "Select",
+        "xMm": 71.85,
+        "yMm": 220.0,
+        "kind": "button",
+        "diameterMm": 8,
+        "physicalType": "pushbutton",
+        "keycap": {
+          "widthMm": 16,
+          "heightMm": 8
+        },
+        "color": "#d3d4d5",
+        "bezel": "#0c0c0d"
+      }
+    ],
+    "screens": [
+      {
+        "x": 64.0,
+        "y": 64.15,
+        "width": 16.0,
+        "height": 32.0,
+        "color": "#0b0807"
+      }
+    ]
+  },
+  "back": {
+    "finish": "grey",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 31.95,
+        "yMm": 9.11,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c",
+        "color": "#77797b"
+      },
+      {
+        "id": "ch2In",
+        "label": "Input CH 2",
+        "xMm": 47.6,
+        "yMm": 8.52,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.3,
+        "nut": "round",
+        "nutColor": "#f25410"
+      },
+      {
+        "id": "ch1In",
+        "label": "Input CH 1",
+        "xMm": 55.65,
+        "yMm": 8.52,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.3,
+        "nut": "round",
+        "nutColor": "#f25410"
+      },
+      {
+        "id": "auxIn",
+        "label": "Aux input",
+        "xMm": 63.64,
+        "yMm": 8.52,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.3,
+        "nut": "round",
+        "nutColor": "#f25410"
+      },
+      {
+        "id": "output",
+        "label": "Output",
+        "xMm": 76.18,
+        "yMm": 8.52,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.3,
+        "nut": "round",
+        "nutColor": "#dddedb"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "grey",
+    "ports": [
+      {
+        "id": "cueOut",
+        "label": "Cue output",
+        "xMm": 72.09,
+        "yMm": 8.52,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.3,
+        "nut": "round",
+        "nutColor": "#b6b8b9"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://teenage.engineering/store/ep-136",
+      "label": "Maker's pictures, connectors, size 240 x 88 x 16 mm"
+    },
+    {
+      "url": "https://teenage.engineering/guides/ep-136",
+      "label": "Guide: the maker's drawing of the top, the controls"
+    }
+  ]
+}

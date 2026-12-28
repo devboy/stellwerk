@@ -1,0 +1,74 @@
+{
+ "variants": {
+  "teenage-engineering/ep-136.back": {
+   "panel": "#b6b8b9",
+   "ink": "#1a1a1b",
+   "pale": "#dddedb",
+   "orange": "#f25410",
+   "mid": "#77797b",
+   "black": "#1d1c1d",
+   "white": "#f4f4f2",
+   "finish": "satin"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    24.03,
+    0.0,
+    15.78,
+    12.81
+   ],
+   "fill": "$mid"
+  },
+  {
+   "box": [
+    39.81,
+    0.0,
+    32.02,
+    12.81
+   ],
+   "fill": "$orange"
+  },
+  {
+   "box": [
+    71.83,
+    0.0,
+    16.17,
+    12.81
+   ],
+   "fill": "$pale"
+  },
+  {
+   "box": [
+    0.0,
+    0.0,
+    24.03,
+    3.17
+   ],
+   "fill": "$pale"
+  },
+  {
+   "box": [
+    0.0,
+    12.81,
+    88.0,
+    3.1
+   ],
+   "fill": "$black"
+  }
+ ]
+}
