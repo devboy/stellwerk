@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 export type OpenMenu = {
   /** What it is about. While that is the same, the menu stands where it opened, whatever moves under it. */
   of: string;
-  /** What it opens beside: the chosen cable or the chosen thing of the desk. */
-  beside: 'cable' | 'thing';
+  /** What it opens beside: the chosen cable, of several the last, or the chosen thing of the desk. */
+  beside: { on: 'cable' | 'thing'; id: string };
   /**
    * One is at work in it, so the picture answers the pointer with nothing but a press: nothing under it is named, lifted
    * or lit.

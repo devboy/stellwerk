@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'rea
 import type { Patched } from '../model/patched.ts';
 import { panelPoint } from '../hardware/panelPoint';
 import type { Overlays } from '../overlays/RackOverlays';
-import type { ScreenBox } from '../overlays/placement';
+import { endReach, RUN_POINTS, type CableSpot, type ScreenBox } from '../overlays/placement';
 import { getSceneModules } from '../model/projectIndex';
 import type { CableSide } from '../model/cableInHand';
 import type { FollowsModule } from '../views/focus/followModule';
@@ -13,7 +13,7 @@ import { boundsOnScreen, toScreen, type Bounds, type Camera, type Point } from '
 import { openBelow } from './cameraFraming';
 import type { CameraStore } from './cameraStore';
 import type { Picked } from './picking';
-import { middleOfCable, pluggedCables, shownScale } from './plugs';
+import { alongCable, middleOfCable, pluggedCables, shownScale } from './plugs';
 
 const boxOf = (at: Point, reach: number): ScreenBox => ({
   left: at.x - reach,
@@ -149,7 +149,7 @@ export function useOverlayPlacing({
       };
       // The menu belongs to a cable of the rack or to one between things.
       const menued = cable ?? desk.cable,
-        middle = menued && toScreen(now, middleOfCable(menued.from, menued.to));
+        spot = menued && spotOf(now, menued, 'id' in menued ? menued.id : menued.cable.id, jacks);
       const thing = desk.thing && boxOnScreen(now, desk.thing);
       const hovered = () => {
         if (!element?.isConnected) return null;
@@ -170,13 +170,10 @@ export function useOverlayPlacing({
               ? { left: seen.x, top: seen.y, right: seen.x + seen.width, bottom: seen.y + seen.height }
               : null,
           plugs: { from: plug('from'), to: plug('to') },
-          cable: middle && inView(middle) ? boxOf(middle, 12) : null,
-          jacks: menued && {
-            own: [asPoint(toScreen(now, menued.from.at)), asPoint(toScreen(now, menued.to.at))],
-            others: jacks.map(({ at }) => asPoint(toScreen(now, at))),
-          },
+          cable: spot && inView(toScreen(now, middleOfCable(menued!.from, menued!.to))) ? spot : null,
           hovered: hovered(),
           thing,
+          thingId: desk.thingId,
           answers: store.flying ? null : setOut.current,
           plus: desk.plus && plusOnScreen(now, desk.plus),
         },
@@ -195,6 +192,23 @@ export function useOverlayPlacing({
     placeNow.current();
   }, [asked]);
   return { overlays, focusSheet, titles };
+}
+
+/** Where the menu of this cable opens: at its middle, clear of its ends. Everything lies flat, so this is how it stays. */
+function spotOf(
+  now: Camera,
+  { from, to }: Pick<NonNullable<DeskPlaces['cable']>, CableSide>,
+  cable: string,
+  jacks: readonly { at: Point }[],
+): CableSpot {
+  const onScreen = (at: Point) => asPoint(toScreen(now, at));
+  return {
+    cable,
+    at: boxOf(toScreen(now, middleOfCable(from, to)), 12),
+    ends: [from, to].map(({ at }) => boxOf(toScreen(now, at), endReach(now.scale))),
+    run: alongCable(from, to, RUN_POINTS).map(onScreen),
+    jacks: jacks.map(({ at }) => onScreen(at)),
+  };
 }
 
 const boxOnScreen = (now: Camera, bounds: Bounds): ScreenBox => {

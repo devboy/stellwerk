@@ -145,6 +145,18 @@ export function hangingPath(from: CableEnd, to: CableEnd) {
   return `M${start.x} ${start.y} C${a.x} ${a.y},${b.x} ${b.y},${end.x} ${end.y}`;
 }
 
+/** Points along the curve of a cable. */
+export function alongCable(from: CableEnd, to: CableEnd, count: number): Point[] {
+  const [start, a, b, end] = hangingCurve(from, to);
+  return Array.from({ length: count }, (_, index) => {
+    const t = index / (count - 1),
+      u = 1 - t,
+      on = (axis: 'x' | 'y') =>
+        u ** 3 * start[axis] + 3 * u * u * t * a[axis] + 3 * u * t * t * b[axis] + t ** 3 * end[axis];
+    return { x: on('x'), y: on('y') };
+  });
+}
+
 export function middleOfCable(from: CableEnd, to: CableEnd): Point {
   const [a, b] = hangingPoints(from, to),
     middle = (axis: 'x' | 'y') => (from.at[axis] + 3 * a[axis] + 3 * b[axis] + to.at[axis]) / 8;

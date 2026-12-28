@@ -4,29 +4,30 @@ import { REST_MS } from '../../views/cableEmphasis.ts';
 import type { ModuleInPicture } from '../../views/focus/followModule.ts';
 import { HP_MM } from '../../generated/contracts.ts';
 import { patchOf, type SceneProps } from '../../views/scene.ts';
-import type { JacksToKeepClear, ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
+import type { CableSpot, ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { RowOnScreen } from '../../casing/places.ts';
 import type { Cabinet } from '../cabinet.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CableAnchor } from '../cableRoute.ts';
-import { endpointKey, seatKey, type CableSeats } from '../cableSeats.ts';
+import { seatKey, type CableSeats } from '../cableSeats.ts';
 import { cornersInPicture, moduleInPicture, panelBox, pointBox, type RowSurface } from '../highlights.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
 import { createRackSight } from '../rackSight.ts';
-import { boxInPicture, jacksInView, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
+import { cableSpot } from './cableSpot.ts';
+import { boxInPicture, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
 
 /** The selected module, the selected cable, and what the pointer is over. */
 export type ScreenPlaces = {
   module: ScreenBox | null;
-  cable: ScreenBox | null;
+  cable: CableSpot | null;
   hovered: ScreenBox | null;
-  jacks?: JacksToKeepClear;
   plugs: Record<CableSide, ScreenBox | null>;
   focused: ModuleInPicture | null;
   /** The thing of the desk that is in hand or chosen, and where the + stands. */
   thing: ScreenBox | null;
+  thingId: string | null;
   plus: ScreenPoint | null;
   /** The request to the camera, by its number, that has led to this picture; null while the camera is on its way. */
   answers: number | undefined | null;
@@ -65,7 +66,9 @@ export type Seen = {
   /** Whether a special view has the rack, which is then not lost however little of it is in the picture. */
   elsewhere(): boolean;
   /** The space of the thing in hand or chosen, the + in the world, and the chosen cable between things. */
-  desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null; cable: string | null };
+  desk(): { thing: THREE.Box3 | null; thingId: string | null; plus: THREE.Vector3 | null; cable: string | null };
+  /** Where this jack of a device will be once the back it is on stands, or null if that is where it is. */
+  risenJack(thing: string, port: string): CableAnchor | null;
   /** The request to the camera that the picture is the answer to, or null while it is on its way. */
   answers(): number | undefined | null;
   /** Whether the signal flow has the desk: its things are not where their handles would act on them. */
@@ -73,7 +76,7 @@ export type Seen = {
 };
 
 /** The signal flow shows the patch alone, without a handle of the desk or of a rack on it. */
-const NO_HANDLES = { thing: null, plus: null, cable: null };
+const NO_HANDLES = { thing: null, thingId: null, plus: null, cable: null };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
 const HOLDER_SEEN_PX = 40;
@@ -133,21 +136,26 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
       ),
     };
   };
-  const cableJacks = (cableId: string, view: Viewport) => {
-    const cable = patchOf(props()).patch.connections.find(({ id }) => id === cableId);
-    return jacksInView(
-      seen.patching.anchors,
-      cable ? [endpointKey(cable.from), endpointKey(cable.to)] : [],
-      camera,
-      view,
-    );
+  /** Where the menu of this cable opens, whatever is still coming up under it. */
+  const spotOf = (cable: string, view: Viewport): CableSpot | null => {
+    const taken = placeOnCable(cable),
+      line = cables.line(cable);
+    if (!taken || !line) return null;
+    const between = props().desk?.cables.find(({ id }) => id === cable),
+      { plugs } = seen.patching.seats();
+    const ends = (['from', 'to'] as const).flatMap(side => {
+      const now = plugs.get(seatKey(cable, side)),
+        settled = between && seen.risenJack(between[side].thing, between[side].port);
+      return now ? [{ now, settled: settled ?? now }] : [];
+    });
+    return cableSpot({ cable, taken, line, ends }, seen.patching.anchors.values(), camera, view);
   };
   const reportPlaces = () => {
     const view = viewportOf(host),
       { menuCableId, rack } = props(),
       { selectedInstanceId, focusedId } = rack ?? {},
       project = patchOf(props());
-    const { thing, plus, cable: between } = seen.flow() ? NO_HANDLES : seen.desk(),
+    const { thing, thingId, plus, cable: between } = seen.flow() ? NO_HANDLES : seen.desk(),
       // The menu belongs to a cable of the rack or to one between things.
       menued = menuCableId ?? between;
     const chosen = project.patch.connections.find(({ id }) => id === menuCableId),
@@ -158,15 +166,14 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     };
     const panel = seen.panel(selectedInstanceId ?? ''),
       hoveredAt = hoveredPlace(),
-      cableAt = menued ? placeOnCable(menued) : null,
       at = plus && pointBox(plus, camera, view, 0);
     reports.onPlacesMoved(
       {
         thing: thing && boxInPicture(thing, camera, view),
         plus: at && { left: at.left, top: at.top },
         module: panel ? panelBox(panel, camera, view) : null,
-        cable: cableAt && pointBox(cableAt, camera, view, 10),
-        jacks: cableAt ? cableJacks(menued!, view) : undefined,
+        thingId,
+        cable: menued ? spotOf(menued, view) : null,
         hovered: hoveredAt && pointBox(hoveredAt, camera, view, 14),
         plugs: { from: plugAt('from'), to: plugAt('to') },
         focused: focused ? focusInPicture(focused, view) : null,

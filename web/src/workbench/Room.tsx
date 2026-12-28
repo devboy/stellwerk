@@ -100,7 +100,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     menuCables.length && workbench.rack
       ? {
           of: menuCables.join(),
-          beside: 'cable',
+          beside: { on: 'cable', id: menuCables.at(-1)! },
           holdsPointer: true,
           content: (
             <CableMenu

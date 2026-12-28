@@ -14,6 +14,10 @@ export function createEased(halfLife: number, still?: number) {
     get value() {
       return value;
     },
+    /** Where it is going, or is. */
+    get aimed() {
+      return to;
+    },
     get there() {
       return value === to;
     },

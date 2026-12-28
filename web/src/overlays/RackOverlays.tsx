@@ -2,29 +2,48 @@ import { useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode,
 import { ObjectLabel } from '../design';
 import type { CableSide } from '../model/cableInHand';
 import type { OpenMenu } from '../views/openMenu';
+import { coveredEdges } from '../views/covered';
 import { Grip } from './Grip';
 import type { Label, OverlayContent } from './labels';
-import { createArrangement, type Floating, type JacksToKeepClear, type ScreenBox, type ScreenPoint } from './placement';
+import {
+  createArrangement,
+  noticeRoom,
+  type Floating,
+  type CableSpot,
+  type ScreenBox,
+  type ScreenPoint,
+} from './placement';
 import './overlays.css';
 
 /** Where on the screen the things are that something floats beside, as a view tells it with every frame. */
 export type OverlayPlaces = {
   /** The selected module. */
   module: ScreenBox | null;
-  /** The place on the selected cable where its menu opens. */
-  cable: ScreenBox | null;
+  /** Where the menu of the selected cable opens. */
+  cable: CableSpot | null;
   /** The request to the camera, by its number, that has led to this picture; null while the camera is on its way. */
   answers: number | undefined | null;
   /** What the pointer is on. */
   hovered: ScreenBox | null;
   plugs: Record<CableSide, ScreenBox | null>;
-  jacks?: JacksToKeepClear;
   /** The thing of the desk that is in the hand or chosen. */
   thing?: ScreenBox | null;
+  thingId?: string | null;
   /** Where on the free desk the + stands. */
   plus?: ScreenPoint | null;
 };
 export type Overlays = { follow(places: OverlayPlaces, view: ScreenBox, obstacles?: readonly ScreenBox[]): void };
+
+/** The part of the picture where a menu may open: clear of the bars, and of what is said for a while above the lower one. */
+function menuRoom(picture: Element, view: ScreenBox): ScreenBox {
+  const { left, top, right, bottom } = coveredEdges(picture, true);
+  return {
+    left: view.left + left,
+    top: Math.max(view.top, top),
+    right: view.right - right,
+    bottom: view.bottom - Math.max(bottom, noticeRoom()),
+  };
+}
 
 /** In this order they get their place, so a grip stays on what it takes and a name makes way. */
 const SLOTS = ['plus', 'from', 'to', 'module', 'thing', 'menu', 'title', 'thingName', 'pointed'] as const;
@@ -59,6 +78,16 @@ export function RackOverlays(props: Props) {
   const named = useRef<{ words: string; box: ScreenBox } | null>(null);
   const words = content.pointed ? `${content.pointed.title}|${content.pointed.detail}` : '';
 
+  /** Where the menu opens. It has no place yet while the picture does not show what it is about, or is on its way. */
+  const opening = ({ beside: { on, id } }: OpenMenu, places: OverlayPlaces, view: ScreenBox) => {
+    const { answers, thing, thingId, cable: spot } = places;
+    if (answers !== asked) return { box: null };
+    if (on === 'thing') return { box: (thingId === id && thing) || null };
+    return spot?.cable === id
+      ? { box: spot.at, cable: { spot, room: menuRoom(elements.current.get('menu')!.offsetParent!, view) } }
+      : { box: null };
+  };
+
   const arrange = () => {
     if (!last.current) return;
     const { places, view, obstacles } = last.current;
@@ -79,18 +108,7 @@ export function RackOverlays(props: Props) {
         case 'module':
           return [{ key, size, as: 'module-grip', box: places.module }];
         case 'menu':
-          if (!menu) return [];
-          return [
-            {
-              key,
-              size,
-              as: 'menu',
-              of: menu.of,
-              beside: menu.beside,
-              box: (places.answers === asked && (menu.beside === 'thing' ? places.thing : places.cable)) || null,
-              jacks: places.jacks,
-            },
-          ];
+          return menu ? [{ key, size, as: 'menu', of: menu.of, ...opening(menu, places, view) }] : [];
         case 'title':
           return [{ key, size, as: 'label', box: places.module }];
         case 'pointed':
