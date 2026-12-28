@@ -1,0 +1,166 @@
+{
+  "id": "shakmat/clock-o-pawn-mk2",
+  "manufacturer": "Shakmat",
+  "model": "Clock O'Pawn mk2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Clock source with clock, sixteenth, accent and reset outputs, transport buttons, tap tempo, grooves and humanising. It follows MIDI clock on a TRS jack whose type jumpers set, and listens to a select bus.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/cop2/COP2-User_Manual.pdf",
+    "label": "Maker manual, current draw: 55 mA @ 12V, 0 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 5.64,
+      "yMm": 15.57,
+      "direction": "in",
+      "signal": "clock / MIDI",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "midiType": "switchable"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 24.37,
+      "yMm": 15.57,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 5.64,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "acc",
+      "label": "ACC",
+      "xMm": 15.0,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "voltage": "0 / 5 V"
+    },
+    {
+      "id": "sixteenth",
+      "label": "16th",
+      "xMm": 24.37,
+      "yMm": 30.46,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "round",
+      "voltage": "0 / 5 V"
+    }
+  ],
+  "controls": [
+    {
+      "id": "previous",
+      "label": "Previous / LOAD",
+      "xMm": 8.12,
+      "yMm": 78.52,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#141416"
+    },
+    {
+      "id": "next",
+      "label": "Next / SAVE",
+      "xMm": 22.0,
+      "yMm": 78.52,
+      "kind": "button",
+      "diameterMm": 7.6,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#141416"
+    },
+    {
+      "id": "function",
+      "label": "Function / TAP",
+      "xMm": 6.99,
+      "yMm": 95.44,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#141416"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "xMm": 23.13,
+      "yMm": 95.44,
+      "kind": "button",
+      "diameterMm": 7.8,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#141416"
+    },
+    {
+      "id": "play",
+      "label": "Play / Pause / Tap",
+      "xMm": 15.0,
+      "yMm": 110.45,
+      "kind": "button",
+      "diameterMm": 13.6,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.56,
+      "y": 3.16
+    },
+    {
+      "x": 7.56,
+      "y": 125.45
+    }
+  ],
+  "screens": [
+    {
+      "x": 3.84,
+      "y": 46.37,
+      "width": 22.68,
+      "height": 9.93,
+      "color": "#151210"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shakmat.com/products/clock-o-pawn-mk2/",
+      "label": "Maker product page: width, depth, front picture"
+    },
+    {
+      "url": "https://shakmat.com/doc/cop2/COP2-User_Manual.pdf",
+      "label": "Maker manual: panel drawing, jacks, buttons, MIDI type"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

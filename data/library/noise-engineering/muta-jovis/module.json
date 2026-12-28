@@ -1,0 +1,187 @@
+{
+  "id": "noise-engineering/muta-jovis",
+  "manufacturer": "Noise Engineering",
+  "model": "Muta Jovis",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.32,
+  "description": "Four mute switches for gates and triggers, with a light on every channel that is open. The inputs are normalled in a circle, so one signal can feed up to four outputs; it mutes without power too.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/muta-jovis/",
+    "label": "Maker manual, power: +12 V 0 to 30 mA, -12 V 0 to 30 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 4.95,
+      "yMm": 62.68,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 15.25,
+      "yMm": 70.08,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.08,
+      "yMm": 76.64,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 15.25,
+      "yMm": 84.23,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 4.95,
+      "yMm": 90.67,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 15.44,
+      "yMm": 98.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 4.95,
+      "yMm": 104.05,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 15.25,
+      "yMm": 112.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute1",
+      "label": "Mute 1",
+      "xMm": 6.31,
+      "yMm": 12.74,
+      "kind": "switch",
+      "diameterMm": 6.6,
+      "physicalType": "toggle",
+      "options": [
+        "Mute",
+        "On"
+      ],
+      "default": "On",
+      "axis": "horizontal"
+    },
+    {
+      "id": "mute2",
+      "label": "Mute 2",
+      "xMm": 14.16,
+      "yMm": 25.61,
+      "kind": "switch",
+      "diameterMm": 6.6,
+      "physicalType": "toggle",
+      "options": [
+        "Mute",
+        "On"
+      ],
+      "default": "On",
+      "axis": "horizontal"
+    },
+    {
+      "id": "mute3",
+      "label": "Mute 3",
+      "xMm": 6.31,
+      "yMm": 38.42,
+      "kind": "switch",
+      "diameterMm": 6.6,
+      "physicalType": "toggle",
+      "options": [
+        "Mute",
+        "On"
+      ],
+      "default": "On",
+      "axis": "horizontal"
+    },
+    {
+      "id": "mute4",
+      "label": "Mute 4",
+      "xMm": 14.35,
+      "yMm": 51.35,
+      "kind": "switch",
+      "diameterMm": 6.6,
+      "physicalType": "toggle",
+      "options": [
+        "Mute",
+        "On"
+      ],
+      "default": "On",
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.96
+    },
+    {
+      "x": 7.34,
+      "y": 125.87
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/muta-jovis/",
+      "label": "Maker product page: identity, width, front picture"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/muta-jovis/",
+      "label": "Maker manual: jacks, switches, voltages, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

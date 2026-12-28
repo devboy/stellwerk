@@ -1,0 +1,938 @@
+{
+  "id": "xaoc-devices/samarkanda",
+  "manufacturer": "Xaoc Devices",
+  "model": "Samarkanda",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four delay channels of 0.5 ms to 15 s each, stacked, linked or used alone, with hold, reverse, clock sync, tap tempo and 1 V/octave time control. The default positions of the two switches of every channel are assumed.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 210,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xaocdevices.com/main/samarkanda/",
+    "label": "Maker product page and manual: current draw +210mA / -85mA"
+  },
+  "ports": [
+    {
+      "id": "aInput",
+      "label": "A INPUT",
+      "xMm": 7.54,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aTime",
+      "label": "A TIME",
+      "xMm": 20.24,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aSync",
+      "label": "A SYNC",
+      "xMm": 32.98,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aMixOut",
+      "label": "A MIX OUT",
+      "xMm": 45.77,
+      "yMm": 17.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aFbInput",
+      "label": "A FB INPUT",
+      "xMm": 7.54,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aReverseIn",
+      "label": "A REVERSE",
+      "xMm": 20.24,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aHoldIn",
+      "label": "A HOLD",
+      "xMm": 32.98,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aWetOut",
+      "label": "A WET OUT",
+      "xMm": 45.77,
+      "yMm": 31.96,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aFbckCv",
+      "label": "A FBCK CV",
+      "xMm": 7.54,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "aMixCv",
+      "label": "A MIX CV",
+      "xMm": 45.77,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bInput",
+      "label": "B INPUT",
+      "xMm": 60.8,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bTime",
+      "label": "B TIME",
+      "xMm": 73.5,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bSync",
+      "label": "B SYNC",
+      "xMm": 86.24,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bMixOut",
+      "label": "B MIX OUT",
+      "xMm": 99.03,
+      "yMm": 17.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bFbInput",
+      "label": "B FB INPUT",
+      "xMm": 60.8,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bReverseIn",
+      "label": "B REVERSE",
+      "xMm": 73.5,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bHoldIn",
+      "label": "B HOLD",
+      "xMm": 86.24,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bWetOut",
+      "label": "B WET OUT",
+      "xMm": 99.03,
+      "yMm": 31.96,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bFbckCv",
+      "label": "B FBCK CV",
+      "xMm": 60.8,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "bMixCv",
+      "label": "B MIX CV",
+      "xMm": 99.03,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cInput",
+      "label": "C INPUT",
+      "xMm": 114.06,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cTime",
+      "label": "C TIME",
+      "xMm": 126.76,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cSync",
+      "label": "C SYNC",
+      "xMm": 139.5,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cMixOut",
+      "label": "C MIX OUT",
+      "xMm": 152.29,
+      "yMm": 17.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cFbInput",
+      "label": "C FB INPUT",
+      "xMm": 114.06,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cReverseIn",
+      "label": "C REVERSE",
+      "xMm": 126.76,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cHoldIn",
+      "label": "C HOLD",
+      "xMm": 139.5,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cWetOut",
+      "label": "C WET OUT",
+      "xMm": 152.29,
+      "yMm": 31.96,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cFbckCv",
+      "label": "C FBCK CV",
+      "xMm": 114.06,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "cMixCv",
+      "label": "C MIX CV",
+      "xMm": 152.29,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dInput",
+      "label": "D INPUT",
+      "xMm": 167.32,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dTime",
+      "label": "D TIME",
+      "xMm": 180.02,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dSync",
+      "label": "D SYNC",
+      "xMm": 192.76,
+      "yMm": 17.91,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dMixOut",
+      "label": "D MIX OUT",
+      "xMm": 205.55,
+      "yMm": 17.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dFbInput",
+      "label": "D FB INPUT",
+      "xMm": 167.32,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dReverseIn",
+      "label": "D REVERSE",
+      "xMm": 180.02,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dHoldIn",
+      "label": "D HOLD",
+      "xMm": 192.76,
+      "yMm": 31.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dWetOut",
+      "label": "D WET OUT",
+      "xMm": 205.55,
+      "yMm": 31.96,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dFbckCv",
+      "label": "D FBCK CV",
+      "xMm": 167.32,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "dMixCv",
+      "label": "D MIX CV",
+      "xMm": 205.55,
+      "yMm": 45.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "aReverse",
+      "label": "A REVERSE",
+      "xMm": 20.24,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "aHold",
+      "label": "A HOLD",
+      "xMm": 32.98,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "aTap",
+      "label": "A TAP TEMPO",
+      "xMm": 26.67,
+      "yMm": 54.57,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "aFbck",
+      "label": "A FBCK",
+      "xMm": 12.62,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "aMix",
+      "label": "A MIX",
+      "xMm": 40.6,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "aTime",
+      "label": "A TIME",
+      "xMm": 26.67,
+      "yMm": 98.43,
+      "kind": "knob",
+      "diameterMm": 28,
+      "default": 0.62,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "aBehaviour",
+      "label": "A BEHAVIOUR",
+      "xMm": 4.83,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "Analog",
+        "Digital"
+      ],
+      "default": "Digital"
+    },
+    {
+      "id": "aRange",
+      "label": "A RANGE",
+      "xMm": 48.43,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "X1",
+        "X10",
+        "X100"
+      ],
+      "default": "X10"
+    },
+    {
+      "id": "bReverse",
+      "label": "B REVERSE",
+      "xMm": 73.5,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "bHold",
+      "label": "B HOLD",
+      "xMm": 86.24,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "bTap",
+      "label": "B TAP TEMPO",
+      "xMm": 79.93,
+      "yMm": 54.57,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "bFbck",
+      "label": "B FBCK",
+      "xMm": 65.88,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bMix",
+      "label": "B MIX",
+      "xMm": 93.86,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bTime",
+      "label": "B TIME",
+      "xMm": 79.93,
+      "yMm": 98.43,
+      "kind": "knob",
+      "diameterMm": 28,
+      "default": 0.62,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bBehaviour",
+      "label": "B BEHAVIOUR",
+      "xMm": 58.09,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "Analog",
+        "Digital"
+      ],
+      "default": "Digital"
+    },
+    {
+      "id": "bRange",
+      "label": "B RANGE",
+      "xMm": 101.69,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "X1",
+        "X10",
+        "X100"
+      ],
+      "default": "X10"
+    },
+    {
+      "id": "cReverse",
+      "label": "C REVERSE",
+      "xMm": 126.76,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "cHold",
+      "label": "C HOLD",
+      "xMm": 139.5,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "cTap",
+      "label": "C TAP TEMPO",
+      "xMm": 133.19,
+      "yMm": 54.57,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "cFbck",
+      "label": "C FBCK",
+      "xMm": 119.14,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cMix",
+      "label": "C MIX",
+      "xMm": 147.12,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cTime",
+      "label": "C TIME",
+      "xMm": 133.19,
+      "yMm": 98.43,
+      "kind": "knob",
+      "diameterMm": 28,
+      "default": 0.62,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cBehaviour",
+      "label": "C BEHAVIOUR",
+      "xMm": 111.35,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "Analog",
+        "Digital"
+      ],
+      "default": "Digital"
+    },
+    {
+      "id": "cRange",
+      "label": "C RANGE",
+      "xMm": 154.95,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "X1",
+        "X10",
+        "X100"
+      ],
+      "default": "X10"
+    },
+    {
+      "id": "dReverse",
+      "label": "D REVERSE",
+      "xMm": 180.02,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "dHold",
+      "label": "D HOLD",
+      "xMm": 192.76,
+      "yMm": 45.94,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "dTap",
+      "label": "D TAP TEMPO",
+      "xMm": 186.45,
+      "yMm": 54.57,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "dFbck",
+      "label": "D FBCK",
+      "xMm": 172.4,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "dMix",
+      "label": "D MIX",
+      "xMm": 200.38,
+      "yMm": 66.93,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "default": 0.2,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "dTime",
+      "label": "D TIME",
+      "xMm": 186.45,
+      "yMm": 98.43,
+      "kind": "knob",
+      "diameterMm": 28,
+      "default": 0.62,
+      "color": "#1d1b1d",
+      "bodyColor": "#151315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "dBehaviour",
+      "label": "D BEHAVIOUR",
+      "xMm": 164.61,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "Analog",
+        "Digital"
+      ],
+      "default": "Digital"
+    },
+    {
+      "id": "dRange",
+      "label": "D RANGE",
+      "xMm": 208.21,
+      "yMm": 114.61,
+      "kind": "switch",
+      "diameterMm": 4.8,
+      "physicalType": "toggle",
+      "options": [
+        "X1",
+        "X10",
+        "X100"
+      ],
+      "default": "X10"
+    },
+    {
+      "id": "linkAB",
+      "label": "LINK A-B",
+      "xMm": 53.22,
+      "yMm": 86.41,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "linkBC",
+      "label": "LINK B-C",
+      "xMm": 106.48,
+      "yMm": 86.41,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "linkCD",
+      "label": "LINK C-D",
+      "xMm": 159.74,
+      "yMm": 86.41,
+      "kind": "button",
+      "diameterMm": 5.9,
+      "physicalType": "pushbutton",
+      "color": "#a9a8a6",
+      "bezel": "#77767a"
+    },
+    {
+      "id": "purge",
+      "label": "PURGE / SHIFT",
+      "xMm": 53.22,
+      "yMm": 104.49,
+      "kind": "button",
+      "diameterMm": 3,
+      "physicalType": "pushbutton",
+      "color": "#1d1b1d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.49,
+      "y": 2.92
+    },
+    {
+      "x": 7.49,
+      "y": 125.44
+    },
+    {
+      "x": 205.5,
+      "y": 2.92
+    },
+    {
+      "x": 205.5,
+      "y": 125.44
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xaocdevices.com/main/samarkanda/",
+      "label": "Maker product page: width 42 HP, depth, current, front picture"
+    },
+    {
+      "url": "http://xaocdevices.com/manuals/xaoc_samarkanda_manual_A4.pdf",
+      "label": "Maker manual rev. 1953/1.0: panel drawing, jacks, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

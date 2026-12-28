@@ -1,0 +1,144 @@
+{
+  "id": "doepfer/a-134-2",
+  "manufacturer": "Doepfer",
+  "model": "A-134-2",
+  "aliases": [
+    "A134-2",
+    "A-134-2 Dual VC Crossfader",
+    "A-134-2 Dual Voltage Controlled Crossfader"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two voltage-controlled crossfaders, DC-coupled for audio and control voltages. CV 1 and input 1B are normalled to the lower unit; a jumper makes the control symmetrical or asymmetrical.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1342.htm",
+    "label": "Maker page: Strombedarf/Current +20mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 13.53,
+      "yMm": 16.02,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1a",
+      "label": "In 1A",
+      "xMm": 13.53,
+      "yMm": 29.61,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1b",
+      "label": "In 1B",
+      "xMm": 13.53,
+      "yMm": 43.37,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 13.53,
+      "yMm": 56.63,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 45,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 13.53,
+      "yMm": 71.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2a",
+      "label": "In 2A",
+      "xMm": 13.53,
+      "yMm": 84.14,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 50,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2b",
+      "label": "In 2B",
+      "xMm": 13.53,
+      "yMm": 97.9,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 13.53,
+      "yMm": 111.49,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 10,
+      "nut": "hex",
+      "turnDeg": 35,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.22,
+      "y": 2.43
+    },
+    {
+      "x": 7.22,
+      "y": 125.89
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1342.htm",
+      "label": "Maker page: jacks, normalling, width, depth, current, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

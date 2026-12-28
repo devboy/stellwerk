@@ -1,0 +1,296 @@
+{
+  "id": "4ms-company/sism",
+  "manufacturer": "4ms Company",
+  "model": "SISM",
+  "aliases": [
+    "Shifting Inverting Signal Mingler",
+    "Shifting Inverting Signal Mingler (SISM)"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Four channels that scale, invert and offset audio or control voltages, with a mix, a mix of the unpatched channels, and outputs for the positive and the negative part of it. Inputs 1 and 3 are normalled to 2 and 4.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 51,
+    "minus12Ma": 51,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/sism.php",
+    "label": "Maker product page: +12V rail 51mA max, -12V rail 51mA max"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.28,
+      "yMm": 20.24,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 52.96,
+      "yMm": 20.24,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.28,
+      "yMm": 43.52,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 52.96,
+      "yMm": 43.52,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 7.28,
+      "yMm": 66.48,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 52.96,
+      "yMm": 66.48,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 7.28,
+      "yMm": 89.12,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 52.96,
+      "yMm": 89.12,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "plusSlice",
+      "label": "+ SLICE",
+      "xMm": 7.12,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "minusSlice",
+      "label": "− SLICE",
+      "xMm": 22.48,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "mixSw",
+      "label": "MIX (SW)",
+      "xMm": 37.36,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 52.56,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "scale1",
+      "label": "SCALE 1",
+      "xMm": 22.56,
+      "yMm": 17.84,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "shift1",
+      "label": "SHIFT 1",
+      "xMm": 37.84,
+      "yMm": 17.84,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "scale2",
+      "label": "SCALE 2",
+      "xMm": 22.56,
+      "yMm": 41.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "shift2",
+      "label": "SHIFT 2",
+      "xMm": 37.84,
+      "yMm": 41.04,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "scale3",
+      "label": "SCALE 3",
+      "xMm": 22.56,
+      "yMm": 64.56,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "shift3",
+      "label": "SHIFT 3",
+      "xMm": 37.84,
+      "yMm": 64.56,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "scale4",
+      "label": "SCALE 4",
+      "xMm": 22.56,
+      "yMm": 88.0,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    },
+    {
+      "id": "shift4",
+      "label": "SHIFT 4",
+      "xMm": 37.84,
+      "yMm": 88.0,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "default": 0.5,
+      "color": "#141416",
+      "bodyColor": "#1b1b1e",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f7f7f5"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3.12
+    },
+    {
+      "x": 53.2,
+      "y": 3.12
+    },
+    {
+      "x": 7.6,
+      "y": 124.8
+    },
+    {
+      "x": 53.2,
+      "y": 124.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/sism.php",
+      "label": "Maker product page: jacks, knobs, normalling, width, depth, current, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
