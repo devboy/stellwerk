@@ -13,7 +13,7 @@ import type { ModuleInPicture } from '../views/focus/followModule.ts';
 import type { ScreenBox, ScreenPoint } from '../overlays/placement.ts';
 import type { RimLook } from './cableRim.ts';
 import { capShape, panelShape, siteShape, type FrameLook, type FrameTarget } from './highlightFrames.ts';
-import { JACK_RING_MM, PANEL_FRONT_Z } from './hardwareParts.ts';
+import { PANEL_FRONT_Z, ringRadiusMm } from './hardwareParts.ts';
 import type { PickPanel } from './picker.ts';
 import type { HoverTarget } from './pointerInput.ts';
 
@@ -158,7 +158,7 @@ export function highlightsFor(
     const panel = panelOfJack(instanceId, id),
       site = panel?.sites.find(item => item.kind === 'port' && item.id === id);
     if (!panel || site?.kind !== 'port') return;
-    const radiusMm = JACK_RING_MM * 1.3,
+    const radiusMm = ringRadiusMm(site.socket) * 1.3,
       key = `aimed:${instanceId}:${id}`;
     frames.set(key, {
       key,

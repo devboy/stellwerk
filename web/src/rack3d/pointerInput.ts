@@ -1,3 +1,4 @@
+import type { HeldOffer } from '../model/leads.ts';
 import * as THREE from 'three';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Endpoint } from '../generated/contracts.ts';
@@ -27,7 +28,7 @@ export type HoverTarget = {
   instanceId?: string;
   site?: { kind: 'port' | 'control'; id: string };
   cable?: { id: string; side?: CableSide; at: THREE.Vector3 };
-  holder?: string;
+  holder?: HeldOffer;
 };
 
 export type PointerWorld = {
@@ -45,8 +46,8 @@ export type PointerWorld = {
   topPlug(jack: Endpoint): PlugTarget | null;
   /** The plug the ray meets exactly as it is drawn, before any cable. */
   plugUnder(ray: THREE.Ray): { cableId: string; side: CableSide; distance: number } | null;
-  /** The colour of the cables in the holder that the ray meets before `limit`. */
-  holder(ray: THREE.Ray, limit: number): { color: string; distance: number } | null;
+  /** The lead in the holder that the ray meets before `limit`. */
+  holder(ray: THREE.Ray, limit: number): (HeldOffer & { distance: number }) | null;
   /** Moves the cable in hand to where the pointer is, over a jack if there is one within reach. */
   onHand(ray: THREE.Ray, jack: Endpoint | null, cameraMoves: boolean): void;
   /** Moves the modules in hand to where the pointer is. */
@@ -157,7 +158,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     hand,
     looseCable() {
       const { cableInHand } = world.props();
-      return cableInHand?.kind === 'loose' ? cableInHand.color : null;
+      return cableInHand?.kind === 'loose' ? { color: cableInHand.color, lead: cableInHand.lead } : null;
     },
     pullsPlugs: () => world.props().pullsPlugs,
     panning: () => spaceHeld,

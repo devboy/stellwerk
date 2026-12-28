@@ -1,6 +1,8 @@
 import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { addCable, endpointInfo, recolorCables, repatchCable } from './commands.ts';
 import { unpluggable } from './cableWords.ts';
+import { leadFor, portRefusal, type Lead } from './leads.ts';
+import { jackStack } from './stacks.ts';
 import { equalEndpoints } from './projectIndex.ts';
 import { bringTags, onCable, type Tag } from './tags.ts';
 import type { Patched } from './patched.ts';
@@ -10,6 +12,8 @@ export type CableSide = 'from' | 'to';
 /** What a cable that is not in the project yet will be like. */
 export type CableToBe = {
   color: string;
+  /** What kind it is, once that is settled: one from the holder says it, and so does the first end that goes in. */
+  lead?: Lead;
   /** The tags it is going to carry, which the place it goes to need not know. */ tags?: readonly Tag[];
 };
 
@@ -28,12 +32,18 @@ export const otherSide = (side: CableSide): CableSide => (side === 'from' ? 'to'
 /** The end that stays in its jack. */
 export const pluggedSide = (hand: Extract<CableInHand, { kind: 'replug' }>) => otherSide(hand.side);
 
-export const takeLooseCable = ({ color, tags }: CableToBe): CableInHand => ({ kind: 'loose', color, tags });
-export const takeNewCable = (from: Endpoint, { color, tags }: CableToBe): CableInHand => ({
+export const takeLooseCable = ({ color, tags, lead }: CableToBe): CableInHand => ({
+  kind: 'loose',
+  color,
+  tags,
+  lead,
+});
+export const takeNewCable = (from: Endpoint, { color, tags, lead }: CableToBe): CableInHand => ({
   kind: 'new',
   from,
   color,
   tags,
+  lead,
 });
 export const recolorHand = (hand: CableInHand, color: string): CableInHand => ({ ...hand, color });
 
@@ -91,12 +101,22 @@ export function plugIn(project: Project, hand: Exclude<CableInHand, { kind: 'loo
   return hand.color ? recolorCables(moved, [hand.cableId], hand.color) : moved;
 }
 
-/** Why the held end cannot go into this jack, as its plug does not fit, or null. */
+/** The kind of lead in hand: what the jack or pin its other end is in says, else what it was taken as. */
+export function leadInHand(project: Patched, hand: CableInHand): Lead | undefined {
+  const plugged = heldCable(project, hand)?.plugged,
+    port = plugged && endpointInfo(project, plugged).port;
+  return port ? leadFor(port) : hand.kind === 'replug' ? undefined : hand.lead;
+}
+
+/** Why the held end cannot go into this jack or onto this pin, or null. */
 export function whyUnpluggable(project: Patched, hand: CableInHand, endpoint: Endpoint): string | null {
+  const to = endpointInfo(project, endpoint).port;
+  if (!to) return null;
   const plugged = heldCable(project, hand)?.plugged,
     from = plugged && endpointInfo(project, plugged).port,
-    to = endpointInfo(project, endpoint).port;
-  return from && to ? unpluggable(from, to) : null;
+    own = hand.kind === 'replug' ? hand.cableId : null,
+    held = jackStack(project, endpoint).filter(({ id }) => id !== own).length;
+  return (from && unpluggable(from, to)) ?? portRefusal(to, leadInHand(project, hand), held) ?? null;
 }
 
 /** Whether a cable from the held one's other end to this jack is the usual thing to do. Unusual pairs still work. */

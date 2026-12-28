@@ -6,6 +6,7 @@ import { createNames } from '../../model/names.ts';
 import { canMove } from '../../model/placement.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import { tagsOfCable } from '../../model/tags.ts';
+import { cableLead } from '../../model/leads.ts';
 import { panelActions } from '../../views/focus/panelActions.ts';
 import { cableUnder, moduleOf } from '../../views/rackGesture.ts';
 import type { Action, RackInView } from '../api.ts';
@@ -17,7 +18,12 @@ export function copyPointedCable(w: WorkbenchInside): boolean {
   const target = w.pointed()?.target,
     cableId = target && cableUnder(target),
     original = cableId ? w.wiring.project.patch.connections.find(({ id }) => id === cableId) : undefined;
-  if (original) w.takeCopy({ color: original.color ?? PALETTE[0]!, tags: tagsOfCable(w.tags.project, original.id) });
+  if (original)
+    w.takeCopy({
+      color: original.color ?? PALETTE[0]!,
+      tags: tagsOfCable(w.tags.project, original.id),
+      lead: cableLead(w.wiring.project, original),
+    });
   return !!original;
 }
 

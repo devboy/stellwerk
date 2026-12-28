@@ -1,3 +1,4 @@
+import type { Lead } from '../model/leads.ts';
 import type { Endpoint } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { CableTarget, PlugTarget } from '../model/patchTarget.ts';
@@ -10,7 +11,8 @@ export type RackTarget =
   | ({ on: 'jack' | 'control'; id: string } & OnModule)
   | PlugTarget
   | CableTarget
-  | { on: 'holder'; color: string }
+  /** A lead in the holder; without `lead` it is one of the cable holder's patch cables or whatever is brought back to it. */
+  | { on: 'holder'; color: string; lead?: Lead }
   /** Something of the desk beside the rack at hand. */
   | { on: 'desk'; at: DeskTarget }
   | { on: 'nothing' };
@@ -154,7 +156,7 @@ export type RackHandlers = {
   onSelectPart(part: Extract<RackTarget, { id: string }>): void;
   onSelectCable(cableId: string, extend: boolean): void;
   onClear(): void;
-  onTakeLoose(color: string): void;
+  onTakeLoose(color: string, lead?: Lead): void;
   /** `again` asks for another cable afterwards. */
   onPlugIn(jack: Endpoint, again: boolean): void;
   /** A plug that was dragged is let go: it goes into this jack, or back, but never stays in the hand. */
@@ -198,7 +200,7 @@ export function performClick(handlers: RackHandlers, click: ClickMeaning | null,
         handlers.onSelectCable(target.cableId, click === 'extend-cable');
       return;
     case 'take-loose':
-      if (target.on === 'holder') handlers.onTakeLoose(target.color);
+      if (target.on === 'holder') handlers.onTakeLoose(target.color, target.lead);
       return;
     case 'plug-in':
       if (jack) handlers.onPlugIn(jack, shift);
@@ -213,7 +215,7 @@ type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose' | 'onDeskClick'> 
 /** Takes along what a drag began on. */
 export function pullFrom(handlers: Pulling, from: RackTarget) {
   if (from.on === 'plug') handlers.onPullPlug(from.cableId, from.side);
-  else if (from.on === 'holder') handlers.onTakeLoose(from.color);
+  else if (from.on === 'holder') handlers.onTakeLoose(from.color, from.lead);
   else if (from.on === 'desk' && from.at.on === 'plug') handlers.onPullPlug(from.at.cable, from.at.side);
 }
 

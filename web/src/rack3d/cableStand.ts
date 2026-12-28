@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { springStep, SPRINGS, type Moving, type Spring } from '../design/motion.ts';
 import { caseFrontAt, type Cabinet } from './cabinet.ts';
 import { JACKET_RADIUS } from './cableBody.ts';
+import type { HeldOffer, Lead } from '../model/leads.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { createRubber } from './cableRubber.ts';
 import { createGlide } from './glide.ts';
@@ -15,9 +16,12 @@ import { standard } from './surfaceMaterial.ts';
  * How the holder is put up: screwed to the right side of the case rather than the left, or standing by itself about the
  * middle of its own frame.
  */
-export type HolderSetup = { right?: boolean; apart?: boolean };
+export type HolderSetup = { right?: boolean; apart?: boolean; /** Clip leads hang in it too. */ clips?: boolean };
 
-/** The holder of the cables: a folded steel comb with patch cables hanging in it by colour. */
+/**
+ * The holder of the cables: a folded steel comb with patch cables hanging in it by colour, and clip leads beside them
+ * where there are pins to clip them to.
+ */
 export type CableStand = {
   object: THREE.Group;
   /** Puts it up by the case or on its post. When that changes it glides there. */
@@ -25,12 +29,12 @@ export type CableStand = {
   arrange(cabinet: Cabinet | null, deskY: number, setup?: HolderSetup): void;
   /** Takes it out of the picture: it takes no room and cannot be pointed at until it is arranged again. */
   putAway(): void;
-  /** The colour whose cables the ray meets before `limit`, with the distance to them. */
-  pick(ray: THREE.Ray, limit: number): { color: string; distance: number } | null;
-  /** The plug of the front cable of a colour. */
-  plug(color: string): CableAnchor | null;
-  /** Lifts the front cable of the colour pointed at and leaves out the one in the hand. Returns whether the picture changed. */
-  show(state: { pointed: string | null; taken: string | null }): boolean;
+  /** The lead whose colour the ray meets before `limit`, with the distance to it. */
+  pick(ray: THREE.Ray, limit: number): (HeldOffer & { distance: number }) | null;
+  /** The plug or clip of the front lead of a colour. */
+  plug(color: string, lead: Lead): CableAnchor | null;
+  /** Lifts the front one of what is pointed at and leaves out the one in the hand. Returns whether the picture changed. */
+  show(state: { pointed: HeldOffer | null; taken: HeldOffer | null }): boolean;
   /** Lets the holder get to its place and the cables lift and swing out. Returns false once everything is still. */
   step(seconds: number, animated: boolean): boolean;
   bounds(): THREE.Box3;
@@ -59,6 +63,15 @@ const POST = { radius: 4.5, base: 30, baseHeight: 5, clear: 14 };
 /** A plug rests on the comb with its shoulder; only the strain relief reaches through the slot. */
 const SHOULDER_MM = 17;
 const HANG_MM = { shortest: 84, longest: 112 };
+/** A clip bites onto the comb itself, so only its jaws stand above it. */
+const CLIP_SEAT_MM = 4.5;
+/** How thick the wire of a clip lead is beside a patch cable. */
+const CLIP_WIRE = 0.62;
+/** A clip lead's slot and its half width, and what lies between the last one and the first cable. */
+const CLIP_SLOT_MM = 5.2,
+  CLIP_SLOT_HALF_MM = 1.7,
+  GROUP_GAP_MM = 3;
+const around = new THREE.Box3();
 const LIFT_MM = 9;
 /** How far the end of a cable is off to the side at a swing of 1, in millimetres. */
 const SWING_MM = 30;
@@ -142,10 +155,20 @@ function sheathed(
   return geometry;
 }
 
-/** One cable that hangs by its first plug, which points up. The origin is where that plug's contact begins. */
-function hangingCable({ straight, contact }: PlugShapes, color: THREE.Color, seed: number): Hanging {
-  const length = HANG_MM.shortest + vary(seed) * (HANG_MM.longest - HANG_MM.shortest),
-    tail = -PLUG_TAIL.straight.up;
+/**
+ * One lead that hangs by its first plug or clip, which points up. The origin is where that plug's contact begins, or
+ * where the clip takes hold.
+ */
+function hangingCable(
+  { straight, contact, others }: PlugShapes,
+  lead: Lead,
+  color: THREE.Color,
+  seed: number,
+): Hanging {
+  const end = lead === 'clip' ? others.clip : straight,
+    reach = PLUG_TAIL[lead === 'clip' ? 'clip' : 'straight'].up,
+    length = HANG_MM.shortest + vary(seed) * (HANG_MM.longest - HANG_MM.shortest),
+    tail = -reach;
   const curl = (vary(seed + 3) - 0.5) * 7,
     out = (vary(seed + 7) - 0.35) * 7,
     turn = vary(seed + 13) * 1.6 - 0.8;
@@ -162,8 +185,8 @@ function hangingCable({ straight, contact }: PlugShapes, color: THREE.Color, see
   );
   const RINGS = 40,
     SIDES = 9,
-    tube = new THREE.TubeGeometry(line, RINGS, JACKET_RADIUS, SIDES),
-    end = line.getPoint(1),
+    tube = new THREE.TubeGeometry(line, RINGS, JACKET_RADIUS * (lead === 'clip' ? CLIP_WIRE : 1), SIDES),
+    far = line.getPoint(1),
     along = line.getTangent(1);
   const ringOf = (index: number) => Math.floor(index / (SIDES + 1));
   sheathed(
@@ -173,13 +196,13 @@ function hangingCable({ straight, contact }: PlugShapes, color: THREE.Color, see
   );
   const upper = new THREE.Matrix4().makeRotationX(Math.PI),
     lower = new THREE.Matrix4().compose(
-      end.clone().addScaledVector(along, PLUG_TAIL.straight.up),
+      far.clone().addScaledVector(along, reach),
       new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), along.negate()),
       new THREE.Vector3(1, 1, 1),
     );
   const both = (shape: THREE.BufferGeometry) => [upper, lower].map(at => shape.clone().applyMatrix4(at));
   const axis = new THREE.Vector3(0, 1, 0);
-  const colored = joined([tube, ...both(straight.body).map(part => sheathed(part, () => axis))]),
+  const colored = joined([tube, ...both(end.body).map(part => sheathed(part, () => axis))]),
     count = colored.getAttribute('position').count;
   colored.setAttribute(
     'color',
@@ -190,14 +213,15 @@ function hangingCable({ straight, contact }: PlugShapes, color: THREE.Color, see
   );
   return {
     colored,
-    metal: joined([...both(straight.metal), ...both(contact)]),
-    line: [new THREE.Vector3(), ...line.getPoints(8), end.clone().addScaledVector(along, -PLUG_TAIL.straight.up)],
+    // A clip's jaws are its contact.
+    metal: joined([...both(end.metal), ...(lead === 'patch' ? both(contact) : [])]),
+    line: [new THREE.Vector3(), ...line.getPoints(8), far.clone().addScaledVector(along, -reach)],
   };
 }
 
-/** The comb seen from above, with its slots open to the front. */
-function comb(width: number, slots: readonly number[]): THREE.BufferGeometry {
-  const { depth, thickness, slot, slotEnd } = PLATE,
+/** The comb seen from above, with its slots open to the front, each at `x` and `slot` wide to either side. */
+function comb(width: number, slots: readonly { x: number; slot: number }[]): THREE.BufferGeometry {
+  const { depth, thickness, slotEnd } = PLATE,
     shape = new THREE.Shape(),
     front = depth,
     corner = 3;
@@ -206,7 +230,7 @@ function comb(width: number, slots: readonly number[]): THREE.BufferGeometry {
   shape.absarc(-width / 2 + corner, corner, corner, -Math.PI / 2, -Math.PI, true);
   shape.lineTo(-width / 2, front - corner);
   shape.absarc(-width / 2 + corner, front - corner, corner, Math.PI, Math.PI / 2, true);
-  for (const x of slots) {
+  for (const { x, slot } of slots) {
     // The mouth of a slot is rounded, so a cable finds its way in.
     shape.lineTo(x - slot - 1.2, front);
     shape.quadraticCurveTo(x - slot, front, x - slot, front - 1.6);
@@ -233,15 +257,51 @@ const still = (): Moving => ({ value: 0, speed: 0 });
 export function createCableStand(colors: readonly string[]): CableStand {
   const object = new THREE.Group();
   object.name = 'cable-stand';
-  const width = colors.length * SLOT_MM + 9 + ARM_MM,
-    slots = colors.map((_, index) => (index - (colors.length - 1) / 2) * SLOT_MM - 1.5 - ARM_MM / 2);
   const steel = standard({ color: 0x202223, metalness: 0.25, roughness: 0.52 });
   const brass = standard({ color: 0xb08a4a, metalness: 1, roughness: 0.3 });
   const plugMetal = standard({ color: 0xd3d1ca, metalness: 1, roughness: 0.2 });
   const { material: jacket } = createRubber({ vertexColors: true });
 
-  object.add(
-    mesh(
+  const plugs = createPlugShapes();
+  const rowZ = (row: number) => PLATE.slotEnd + 2.5 + row * ROW_MM;
+  /** The two meshes of what hangs, and what swings them both. */
+  const hangs = ({ colored, metal }: { colored: THREE.BufferGeometry; metal: THREE.BufferGeometry }, combY: number) => {
+    const meshes = [mesh(colored, jacket), mesh(metal, plugMetal)],
+      swings = [swinging(colored, combY, LONGEST_MM), swinging(metal, combY, LONGEST_MM)];
+    return {
+      meshes,
+      swing: (sideways: number, forwards: number) => {
+        for (const swing of swings) swing(sideways, forwards);
+      },
+    };
+  };
+
+  /** A comb with its slots and leads: the cables by their colours, and with `clips` as many clip leads beside them. */
+  const build = (clips: boolean) => {
+    // The clip leads hang at the far end from the case. They are slimmer, so one of each colour has room enough in a
+    // short stretch, every second one a row further back, and the holder stays within the room a rack leaves it.
+    const leads = clips ? colors.length * CLIP_SLOT_MM + GROUP_GAP_MM : 0,
+      cables = colors.length * SLOT_MM,
+      width = leads + cables + 9 + ARM_MM,
+      from = -width / 2 + 3;
+    const offers = [
+      ...(clips
+        ? colors.map((color, index) => ({
+            color,
+            lead: 'clip' as Lead,
+            x: from + (index + 0.5) * CLIP_SLOT_MM,
+            row: index % 2,
+          }))
+        : []),
+      ...colors.map((color, index) => ({
+        color,
+        lead: 'patch' as Lead,
+        x: from + leads + (index + 0.5) * SLOT_MM,
+        row: 1,
+      })),
+    ];
+    const slots = offers.map(({ x, lead }) => ({ x, slot: lead === 'clip' ? CLIP_SLOT_HALF_MM : PLATE.slot }));
+    const comb3d = mesh(
       joined(
         [
           comb(width, slots),
@@ -259,97 +319,86 @@ export function createCableStand(colors: readonly string[]): CableStand {
       ),
       steel,
       { name: 'stand-comb' },
-    ),
-  );
-  const screw = () =>
-    new THREE.CylinderGeometry(3.6, 3.6, 3.4, 24)
-      .rotateZ(Math.PI / 2)
-      .translate(width / 2 - FLANGE.thickness - 1.7, 0, 0);
-  object.add(
-    mesh(
+    );
+    const screw = () =>
+      new THREE.CylinderGeometry(3.6, 3.6, 3.4, 24)
+        .rotateZ(Math.PI / 2)
+        .translate(width / 2 - FLANGE.thickness - 1.7, 0, 0);
+    const screws = mesh(
       joined([screw().translate(0, -FLANGE.height + 9, 8), screw().translate(0, -FLANGE.height + 9, PLATE.depth - 8)]),
       brass,
       { name: 'stand-screws' },
-    ),
-  );
-
-  // From the comb down to a round foot on the desk; drawn one millimetre long and stretched to the height.
-  const post = mesh(new THREE.CylinderGeometry(POST.radius, POST.radius, 1, 20).translate(0, -0.5, 0), steel, {
-      name: 'stand-post',
-    }),
-    base = mesh(
-      new THREE.CylinderGeometry(POST.base, POST.base, POST.baseHeight, 40).translate(0, POST.baseHeight / 2, 0),
-      steel,
-      { name: 'stand-base' },
     );
-  post.position.set(width / 2 - POST.radius - FLANGE.thickness, 0, POST.radius);
-  base.position.copy(post.position);
+    // From the comb down to a round foot on the desk; drawn one millimetre long and stretched to the height.
+    const post = mesh(new THREE.CylinderGeometry(POST.radius, POST.radius, 1, 20).translate(0, -0.5, 0), steel, {
+        name: 'stand-post',
+      }),
+      base = mesh(
+        new THREE.CylinderGeometry(POST.base, POST.base, POST.baseHeight, 40).translate(0, POST.baseHeight / 2, 0),
+        steel,
+        { name: 'stand-base' },
+      );
+    post.position.set(width / 2 - POST.radius - FLANGE.thickness, 0, POST.radius);
+    base.position.copy(post.position);
 
-  const plugs = createPlugShapes(),
-    seatY = SHOULDER_MM + 0.4;
-  const rowZ = (row: number) => PLATE.slotEnd + 2.5 + row * ROW_MM;
-  /** The two meshes of what hangs, and what swings them both. */
-  const hangs = ({ colored, metal }: { colored: THREE.BufferGeometry; metal: THREE.BufferGeometry }, combY: number) => {
-    const meshes = [mesh(colored, jacket), mesh(metal, plugMetal)],
-      swings = [swinging(colored, combY, LONGEST_MM), swinging(metal, combY, LONGEST_MM)];
-    return {
-      meshes,
-      swing: (sideways: number, forwards: number) => {
-        for (const swing of swings) swing(sideways, forwards);
+    const seatY = ({ lead }: HeldOffer) => (lead === 'clip' ? CLIP_SEAT_MM : SHOULDER_MM + 0.4);
+    // A second cable of each colour hangs behind the one that is taken.
+    const behindParts = colors.map((color, index) => {
+      const offer = offers[offers.length - colors.length + index]!,
+        { colored, metal, line } = hangingCable(plugs, 'patch', new THREE.Color(color), index * 11 + 2),
+        seat = [offer.x, seatY(offer), rowZ(0)] as const;
+      return {
+        colored: colored.translate(...seat),
+        metal: metal.translate(...seat),
+        line: line.map(point => point.clone().add(new THREE.Vector3(...seat))),
+      };
+    });
+    const behind = hangs(
+      {
+        colored: joined(behindParts.map(({ colored }) => colored)),
+        metal: joined(behindParts.map(({ metal }) => metal)),
       },
-    };
+      0,
+    );
+    const columns = offers.map((offer, index) => {
+      const front = new THREE.Group(),
+        cable = hangingCable(plugs, offer.lead, new THREE.Color(offer.color), index * 11 + 17),
+        parts = hangs(cable, -seatY(offer));
+      front.add(...parts.meshes);
+      front.position.set(offer.x, seatY(offer), rowZ(offer.row));
+      const behindLine = offer.lead === 'patch' ? [behindParts[index - (offers.length - colors.length)]!.line] : [];
+      const lines = [cable.line.map(point => point.clone().add(front.position)), ...behindLine];
+      const swing: Swing = { lift: still(), sideways: still(), forwards: still() };
+      return { color: offer.color, lead: offer.lead, rest: seatY(offer), front, parts, lines, swing };
+    });
+    const group = new THREE.Group();
+    group.add(comb3d, screws, ...behind.meshes, ...columns.map(({ front }) => front));
+    /** The holder with its leads, around its own origin. */
+    const extent = new THREE.Box3().setFromObject(group);
+    return { clips, width, group, post, base, behind, columns, extent };
   };
-  const behindParts = colors.map((color, index) => {
-    const { colored, metal, line } = hangingCable(plugs, new THREE.Color(color), index * 11 + 2),
-      seat = [slots[index]!, seatY, rowZ(0)] as const;
-    return {
-      colored: colored.translate(...seat),
-      metal: metal.translate(...seat),
-      line: line.map(point => point.clone().add(new THREE.Vector3(...seat))),
-    };
-  });
-  const behind = hangs(
-    {
-      colored: joined(behindParts.map(({ colored }) => colored)),
-      metal: joined(behindParts.map(({ metal }) => metal)),
-    },
-    0,
-  );
-  object.add(...behind.meshes);
-  const columns = colors.map((color, index) => {
-    const front = new THREE.Group(),
-      cable = hangingCable(plugs, new THREE.Color(color), index * 11 + 17),
-      parts = hangs(cable, -seatY);
-    front.add(...parts.meshes);
-    front.position.set(slots[index]!, seatY, rowZ(1));
-    object.add(front);
-    const lines = [cable.line.map(point => point.clone().add(front.position)), behindParts[index]!.line];
-    return { color, front, parts, lines, swing: { lift: still(), sideways: still(), forwards: still() } as Swing };
-  });
-  plugs.dispose();
+  let built = build(false);
+  object.add(built.group);
 
   const local = new THREE.Ray(),
     hit = new THREE.Vector3(),
     inverse = new THREE.Matrix4(),
     box = new THREE.Box3();
-  /** The holder with its cables, around its own origin; where it belongs and where it is on the way there. */
-  const extent = new THREE.Box3().setFromObject(object),
-    place = new THREE.Vector3(),
+  /** Where the holder belongs and where it is on the way there. */
+  const place = new THREE.Vector3(),
     way = createGlide<{ x: number; y: number; z: number }>();
   const moveTo = ({ x, y, z }: { x: number; y: number; z: number }) => {
     object.position.set(x, y, z);
     object.updateMatrixWorld(true);
   };
-  const around = new THREE.Box3(
-    new THREE.Vector3(-width / 2, -LONGEST_MM, 0),
-    new THREE.Vector3(width / 2, seatY + 16, PLATE.depth + 10),
-  );
-  let pointed: string | null = null,
-    taken: string | null = null;
+  let pointed: HeldOffer | null = null,
+    taken: HeldOffer | null = null;
+  const same = (a: HeldOffer | null, b: HeldOffer | null) => a?.color === b?.color && a?.lead === b?.lead;
+  const columnOf = (offer: HeldOffer) => built.columns.findIndex(column => same(column, offer));
   /** A cable leaves or comes back, and the ones beside it feel it. */
-  const push = (color: string, strength: number) => {
-    const at = columns.findIndex(column => column.color === color);
-    columns.forEach(({ swing }, index) => {
+  const push = (offer: HeldOffer, strength: number) => {
+    const at = columnOf(offer);
+    built.columns.forEach(({ swing }, index) => {
       if (at < 0) return;
       const away = Math.abs(index - at),
         felt = strength * PUSH.next ** away;
@@ -357,11 +406,15 @@ export function createCableStand(colors: readonly string[]): CableStand {
       swing.forwards.speed += felt * (away ? 0.3 : 1);
     });
   };
+  const hideTaken = () => {
+    for (const column of built.columns) column.front.visible = !same(column, taken);
+  };
   const pose = () => {
+    const { columns, behind } = built;
     let sideways = 0,
       forwards = 0;
-    for (const { front, parts, swing } of columns) {
-      front.position.y = seatY + swing.lift.value * LIFT_MM;
+    for (const { front, rest, parts, swing } of columns) {
+      front.position.y = rest + swing.lift.value * LIFT_MM;
       parts.swing(swing.sideways.value, swing.forwards.value);
       sideways += swing.sideways.value / columns.length;
       forwards += swing.forwards.value / columns.length;
@@ -371,8 +424,19 @@ export function createCableStand(colors: readonly string[]): CableStand {
 
   return {
     object,
-    arrange(cabinet, deskY, { right = false, apart = false } = {}) {
+    arrange(cabinet, deskY, { right = false, apart = false, clips = false } = {}) {
       object.visible = true;
+      if (clips !== built.clips) {
+        object.remove(built.group, built.post, built.base);
+        // Its materials go on to the next one.
+        built.group.traverse(child => child instanceof THREE.Mesh && child.geometry.dispose());
+        built.post.geometry.dispose();
+        built.base.geometry.dispose();
+        built = build(clips);
+        object.add(built.group);
+        hideTaken();
+      }
+      const { width, post, base, extent } = built;
       const outlines = cabinet?.outlines ?? [],
         parts = outlines.map(({ points, minX, maxX }) => ({
           minX,
@@ -420,11 +484,14 @@ export function createCableStand(colors: readonly string[]): CableStand {
     },
     pick(ray, limit) {
       if (!object.visible) return null;
+      const { width, columns } = built;
       local.copy(ray).applyMatrix4(inverse.copy(object.matrixWorld).invert());
+      around.min.set(-width / 2, -LONGEST_MM, 0);
+      around.max.set(width / 2, SHOULDER_MM + 0.4 + 16, PLATE.depth + 10);
       if (!local.intersectBox(around, hit)) return null;
-      let nearest: { color: string; distance: number } | null = null,
+      let nearest: (HeldOffer & { distance: number }) | null = null,
         least = REACH_MM ** 2;
-      for (const { color, lines } of columns)
+      for (const { color, lead, lines } of columns)
         for (const line of lines)
           for (let index = 1; index < line.length; index += 1) {
             const beside = local.distanceSqToSegment(line[index - 1]!, line[index]!, hit),
@@ -432,36 +499,41 @@ export function createCableStand(colors: readonly string[]): CableStand {
               distance = hit.distanceTo(local.origin);
             if (distance < limit && (apart < least || (!apart && distance < nearest!.distance))) {
               least = apart;
-              nearest = { color, distance };
+              nearest = { color, lead, distance };
             }
           }
       return nearest;
     },
-    plug(color) {
-      const column = columns.find(item => item.color === color) ?? columns[0];
+    plug(color, lead) {
+      const column = built.columns[columnOf({ color, lead })] ?? built.columns[0];
       return column
-        ? { position: column.front.getWorldPosition(new THREE.Vector3()), normal: new THREE.Vector3(0, -1, 0) }
+        ? {
+            position: column.front.getWorldPosition(new THREE.Vector3()),
+            normal: new THREE.Vector3(0, -1, 0),
+            ...(column.lead === 'clip' && { socket: 'pin' }),
+          }
         : null;
     },
     show(next) {
-      if (next.pointed === pointed && next.taken === taken) return false;
-      if (next.taken !== taken) {
+      if (same(next.pointed, pointed) && same(next.taken, taken)) return false;
+      if (!same(next.taken, taken)) {
         if (taken) {
           // It comes back into its slot from above.
-          const { swing } = columns.find(({ color }) => color === taken) ?? columns[0]!;
-          swing.lift.value = 1;
+          const column = built.columns[columnOf(taken)] ?? built.columns[0]!;
+          column.swing.lift.value = 1;
           push(taken, PUSH.own);
         }
         if (next.taken) push(next.taken, PUSH.own * 0.7);
       }
       ({ pointed, taken } = next);
-      for (const { color, front } of columns) front.visible = color !== taken;
+      hideTaken();
       return true;
     },
     step(seconds, animated) {
       let moving = false;
-      for (const { color, swing } of columns) {
-        const wanted = color === pointed && color !== taken ? 1 : 0;
+      for (const column of built.columns) {
+        const { swing } = column,
+          wanted = same(column, pointed) && !same(column, taken) ? 1 : 0;
         if (!animated) {
           if (swing.lift.value !== wanted || swing.sideways.value || swing.forwards.value) moving = true;
           Object.assign(swing, { lift: { value: wanted, speed: 0 }, sideways: still(), forwards: still() });
@@ -479,7 +551,8 @@ export function createCableStand(colors: readonly string[]): CableStand {
     bounds: () => box.clone(),
     frame() {
       if (!object.visible) return new THREE.Box3();
-      const { x, y, z } = place;
+      const { x, y, z } = place,
+        { width, post } = built;
       const steel = new THREE.Box3(
         new THREE.Vector3(x - width / 2, y - FLANGE.height, z),
         new THREE.Vector3(x + width / 2, y + FLANGE.thickness, z + PLATE.depth),
@@ -487,15 +560,21 @@ export function createCableStand(colors: readonly string[]): CableStand {
       if (post.parent === object) steel.min.y -= post.scale.y - FLANGE.height;
       return steel;
     },
-    apart: () => object.visible && post.parent === object,
+    apart: () => object.visible && built.post.parent === object,
     obstacle() {
-      const { x, y, z } = place;
+      const { x, y, z } = place,
+        { width } = built;
       return boxSolid(
         { minX: x - width / 2, maxX: x + width / 2, minZ: z, maxZ: z + PLATE.depth },
         y - FLANGE.height,
         y + 2,
       );
     },
-    dispose: () => disposeMeshes(object),
+    dispose() {
+      // Whichever way it is up, what is not hung on it has to go too.
+      object.add(built.post, built.base);
+      disposeMeshes(object);
+      plugs.dispose();
+    },
   };
 }

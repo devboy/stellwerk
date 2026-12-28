@@ -1,3 +1,4 @@
+import type { Lead } from '../../model/leads.ts';
 import * as THREE from 'three';
 import type { CableSide } from '../../model/cableInHand.ts';
 import type { CableLayer } from '../cableLayer.ts';
@@ -17,7 +18,7 @@ export type WorldPoint = [x: number, y: number, z: number];
 export type RackFacts = {
   site(instanceId: string, siteId: string): CanvasPoint;
   module(instanceId: string): CanvasPoint;
-  holder(color: string): CanvasPoint;
+  holder(color: string, lead?: Lead): CanvasPoint;
   /** Where the bare end of the holder's comb is seen, beside its cables: `'start'` or `'end'` of it. */
   steel(end: string): CanvasPoint;
   plug(cableId: string, side: CableSide): CanvasPoint;
@@ -81,7 +82,7 @@ export function inspectRack(scene: Inspected): RackFacts {
         box = panel && panelBox(panel, camera, view());
       return box ? [(box.left + box.right) / 2, (box.top + box.bottom) / 2] : null;
     },
-    holder: color => at(stand.plug(color)?.position.add(new THREE.Vector3(0, -45, 0))),
+    holder: (color, lead = 'patch') => at(stand.plug(color, lead)?.position.add(new THREE.Vector3(0, -45, 0))),
     steel(end) {
       const { min, max } = stand.frame(),
         point = new THREE.Vector3(end === 'start' ? min.x - 4 : max.x + 4, max.y, (min.z + max.z) / 2);

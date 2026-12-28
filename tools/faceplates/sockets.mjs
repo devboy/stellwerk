@@ -138,6 +138,17 @@ function xlr({ x, y, d, color = '#17181a', direction, socket, turn: turned = 0 }
   ].join('');
 }
 
+/** A bare pin from the front: its washer and the rounded top of the post. */
+function pin({ x, y, d, color }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r, 0.6),
+    circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#2e3134', 'stroke-width': 0.14 }),
+    circle(x, y, r * 0.66, { fill: '#101214' }),
+    circle(x, y, r * 0.46, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.1 }),
+  ].join('');
+}
+
 /** A phono jack: a bright shell around an insulator in the colour of its channel. */
 function rca({ x, y, d, color = '#e9e9e6' }) {
   const r = d / 2;
@@ -225,6 +236,7 @@ function bnc({ x, y, d, turn: turned = 0 }) {
 }
 
 const SOCKETS = {
+  pin,
   din: dinSocket,
   'din-ring': dinRing,
   6.35: quarterInch,

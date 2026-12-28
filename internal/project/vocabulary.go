@@ -241,8 +241,10 @@ const (
 	SocketHDMI     Socket = "hdmi"
 	SocketHDMIMini Socket = "hdmi-mini"
 	SocketTOSLINK  Socket = "toslink"
+	// SocketPin is a bare metal pin on a panel. Only the crocodile clip of a clip lead holds on to it.
+	SocketPin Socket = "pin"
 )
 
 func (Socket) Values() []Socket {
-	return []Socket{SocketDIN, SocketDINRing, Socket635, SocketRCA, SocketXLR, SocketCombo, SocketBNC, SocketUSBA, SocketUSBB, SocketUSBC, SocketUSBMini, SocketUSBMicro, SocketHDMI, SocketHDMIMini, SocketTOSLINK}
+	return []Socket{SocketDIN, SocketDINRing, Socket635, SocketRCA, SocketXLR, SocketCombo, SocketBNC, SocketUSBA, SocketUSBB, SocketUSBC, SocketUSBMini, SocketUSBMicro, SocketHDMI, SocketHDMIMini, SocketTOSLINK, SocketPin}
 }

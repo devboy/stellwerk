@@ -32,6 +32,7 @@ h1 { max-width: 22ch; font-size: clamp(36px, 5.2vw, 76px); font-weight: 560; fon
 .panel:not(.used) { opacity: .5; }
 .panel text { fill: var(--light); font-weight: 600; text-anchor: middle; }
 .cables path { fill: none; stroke-linecap: round; } .cables .shadow { stroke: #000; stroke-opacity: .5; stroke-width: 3; } .cables .edge { stroke: var(--rim, #060607); stroke-width: 3.4; } .cables .line { stroke: currentColor; stroke-width: 2.2; }
+.cables .clip .shadow { stroke-width: 1.7; } .cables .clip .edge { stroke-width: 1.9; } .cables .clip .line { stroke-width: 1.1; }
 .plug { fill: currentColor; stroke: var(--rim, #060607); stroke-width: .6; } .tip { fill: #060607; }
 [data-cable] { transition: opacity .17s; } .showing [data-cable]:not(.on) { opacity: .1; }
 

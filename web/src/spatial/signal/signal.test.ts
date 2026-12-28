@@ -24,6 +24,8 @@ const PORTS = [
   port('audio', 'out', 'audio'),
   port('m1', 'both'),
   port('m2', 'both'),
+  { ...port('pin', 'both'), socket: 'pin' as const },
+  { ...port('pin2', 'both'), socket: 'pin' as const },
 ];
 /** Cables as "a.out>b.in". */
 function patch(...cables: string[]): Project {
@@ -303,4 +305,16 @@ test('a desk without a rack is one patch of its devices and speakers, and its ca
     [['x', 'drums', 'mixer', 'audio']],
   );
   assert.deepEqual(moduleIds, ['drums', 'mixer']);
+});
+
+test('pins without a direction are each a node of their own, not one multiple that carries a signal on', () => {
+  const { streams } = readSignals(patch('a.gate>b.m1', 'a.pin>b.pin', 'c.pin2>d.pin2'));
+  assert.deepEqual(
+    streams.map(({ kind, certain }) => [kind, certain]),
+    [
+      ['gate', true],
+      ['unknown', false],
+      ['unknown', false],
+    ],
+  );
 });

@@ -3,6 +3,7 @@ import type { PublicDesk } from './publicDesk.ts';
 import { layoutRack } from '../../rack2d/rackLayout.ts';
 import { outlinesOf } from '../../rack2d/outlines.ts';
 import { pluggedCables, hangingPath } from '../../rack2d/plugs.ts';
+import { isPin } from '../../model/leads.ts';
 import { concentricControlRings } from '../../hardware/concentricControls.ts';
 import { createNames } from '../../model/names.ts';
 import { isIndependentPhysicalControl } from '../../hardware/physicalControlBinding.ts';
@@ -37,6 +38,8 @@ export type PublicCable = {
   path: string;
   ends: [Dot, Dot];
   note: string | null;
+  /** A clip lead from pin to pin, which is drawn thinner. */
+  clip?: true;
 };
 export type PublicJack = { module: string; jack: string };
 export type PublicGroup = {
@@ -59,7 +62,7 @@ export type PublicPanel = Box & {
   blank: BlankFace | null;
 };
 export type Shape =
-  | ({ kind: 'jack' | 'knob' | 'ring' | 'button' | 'screw' } & Dot)
+  | ({ kind: 'jack' | 'pin' | 'knob' | 'ring' | 'button' | 'screw' } & Dot)
   | ({ kind: 'slot'; /** Turned clockwise about its middle, in degrees. */ turn?: number } & Box);
 export type Box = { x: number; y: number; width: number; height: number };
 export type Dot = { x: number; y: number; radius: number };
@@ -139,7 +142,7 @@ function shapesOf(definition: Definition): Shape[] {
     return own?.body.shape === 'circle'
       ? [
           {
-            kind: 'jack',
+            kind: isPin(port) ? 'pin' : 'jack',
             x: rounded(own.xMm),
             y: rounded(own.yMm),
             radius: rounded(own.body.radiusMm),
@@ -260,6 +263,7 @@ export function publicPatch(project: Project, choice: PublicChoice): PublicExpor
           Dot,
         ],
         note: noteOf(cable.annotation),
+        ...(from.pin && to.pin && { clip: true as const }),
       })),
       groups: project.patch.paths.flatMap(({ label, color, connectionIds, annotation }) => {
         const cables = connectionIds.flatMap(id => places.get(id) ?? []);

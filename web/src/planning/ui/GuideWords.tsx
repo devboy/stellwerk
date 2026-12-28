@@ -50,7 +50,9 @@ export function GuideWords({
       <End
         module={end.module}
         name={end.name}
-        place={[end.role && ROLE[end.role], end.place].filter(Boolean).join(' · ')}
+        place={[end.pin ? [end.role, 'pin'].filter(Boolean).join(' ') : end.role && ROLE[end.role], end.place]
+          .filter(Boolean)
+          .join(' · ')}
         stacked={ends!.some(isLong)}
       />
     </span>

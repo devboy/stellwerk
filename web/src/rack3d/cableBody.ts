@@ -86,6 +86,8 @@ const AROUND = Float64Array.from({ length: (SIDES + 1) * 2 }, (_, index) =>
   (index % 2 ? Math.sin : Math.cos)(((index >> 1) / SIDES) * Math.PI * 2),
 );
 export const JACKET_RADIUS = 1.75;
+/** A clip lead is a single thin wire. */
+const THIN = 0.62;
 /** A cable that carries many wires, as HDMI does, is thicker. */
 const THICK = 1.45;
 const PLUG_INSERTION = 1.2;
@@ -447,7 +449,8 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
           plug.quaternion.setFromRotationMatrix(basis.makeBasis(exit, outward, spoke.crossVectors(exit, outward)));
         else plug.quaternion.setFromUnitVectors(axisY, outward);
         contact.visible = !kind && lifts[index]! > 0.01;
-        slot.seated = onPlug ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
+        // A clip holds on above the panel, so it lays no shadow ring around anything.
+        slot.seated = onPlug || kind === 'clip' ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
         kinds.straight.visible = !exit && !kind;
         kinds.stackable.visible = !!exit;
         for (const group of slot.others.values()) group.visible = false;
@@ -460,7 +463,10 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       });
       seat();
       version += 1;
-      radius = JACKET_RADIUS * (ends.some(end => plugKind(end.socket)?.startsWith('hdmi')) ? THICK : 1);
+      const kinds = ends.map(end => plugKind(end.socket));
+      radius =
+        JACKET_RADIUS *
+        (kinds.some(kind => kind?.startsWith('hdmi')) ? THICK : kinds.every(kind => kind === 'clip') ? THIN : 1);
       drawJacket(points);
     },
     style(color) {

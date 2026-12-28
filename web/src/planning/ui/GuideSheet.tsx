@@ -130,8 +130,8 @@ export function GuideSheet({
             {steps.map(item => (
               <ListRow
                 key={item.key}
-                title={item.ends ? `${item.ends[0].module} → ${item.ends[1].module}` : item.title}
-                detail={item.ends ? `${item.ends[0].name} → ${item.ends[1].name}` : item.detail}
+                title={item.ends ? `${item.ends[0].module} ${item.joint} ${item.ends[1].module}` : item.title}
+                detail={item.ends ? `${item.ends[0].name} ${item.joint} ${item.ends[1].name}` : item.detail}
                 picture={item.color ? <Swatch color={item.color} name="" /> : undefined}
                 fact={done.has(item.key) ? 'Done' : item.kind === 'unplug' ? 'Unplug' : undefined}
                 on={item === step}

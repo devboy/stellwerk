@@ -2,6 +2,7 @@
 import type { DeskCable, Gear, Project } from '../generated/contracts.ts';
 import { cableHint } from '../model/cableHint.ts';
 import { cableWords } from '../model/cableWords.ts';
+import { jointOf } from '../model/leads.ts';
 import { portAt, type DeskParts } from '../model/desk/cables.ts';
 import type { Position } from '../model/knobPosition.ts';
 import type { DeskCableView, ThingView } from '../views/desk.ts';
@@ -47,5 +48,6 @@ export const cableViews = (cables: readonly DeskCable[], parts: DeskParts): Desk
       loose: { from: from === null, to: to === null },
       words: from && to ? cableWords(from, to) : null,
       hint: from && to ? cableHint(from, to) : null,
+      joint: jointOf(from ?? undefined, to ?? undefined),
     };
   });

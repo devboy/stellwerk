@@ -109,6 +109,786 @@
         "signal": "CV",
         "diameterMm": 8,
         "nut": "hex"
+      },
+      {
+        "id": "gnd1",
+        "label": "Ground 1",
+        "xMm": 46.48,
+        "yMm": 17.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "gnd2",
+        "label": "Ground 2",
+        "xMm": 218.07,
+        "yMm": 17.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "converter1In",
+        "label": "Pulse converter 1 input",
+        "xMm": 90.4,
+        "yMm": 17.49,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "converter2In",
+        "label": "Pulse converter 2 input",
+        "xMm": 122.4,
+        "yMm": 17.49,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "converter3In",
+        "label": "Pulse converter 3 input",
+        "xMm": 154.05,
+        "yMm": 17.49,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "converter4In",
+        "label": "Pulse converter 4 input",
+        "xMm": 186.06,
+        "yMm": 17.49,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact1",
+        "label": "Contact of adapter 1",
+        "xMm": 26.38,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact2",
+        "label": "Contact of adapter 2",
+        "xMm": 58.39,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact3",
+        "label": "Contact of converter 1",
+        "xMm": 90.57,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact4",
+        "label": "Contact of converter 2",
+        "xMm": 122.4,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact5",
+        "label": "Contact of converter 3",
+        "xMm": 154.41,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact6",
+        "label": "Contact of converter 4",
+        "xMm": 186.24,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact7",
+        "label": "Contact of adapter 3",
+        "xMm": 218.07,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "contact8",
+        "label": "Contact of adapter 4",
+        "xMm": 250.07,
+        "yMm": 33.49,
+        "direction": "both",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar1",
+        "label": "Cell 1 PULSAR output",
+        "xMm": 26.38,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra1",
+        "label": "Cell 1 LYRA output",
+        "xMm": 14.29,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut1",
+        "label": "Cell 1 CV output",
+        "xMm": 26.38,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn1",
+        "label": "Cell 1 CV input",
+        "xMm": 14.29,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass1",
+        "label": "Cell 1 PASS output",
+        "xMm": 26.38,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In1",
+        "label": "Cell 1 X2 input",
+        "xMm": 14.29,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut1",
+        "label": "Cell 1 TRIG output",
+        "xMm": 26.38,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn1",
+        "label": "Cell 1 TRIG input",
+        "xMm": 14.29,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar2",
+        "label": "Cell 2 PULSAR output",
+        "xMm": 58.39,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra2",
+        "label": "Cell 2 LYRA output",
+        "xMm": 46.48,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut2",
+        "label": "Cell 2 CV output",
+        "xMm": 58.39,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn2",
+        "label": "Cell 2 CV input",
+        "xMm": 46.48,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass2",
+        "label": "Cell 2 PASS output",
+        "xMm": 58.39,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In2",
+        "label": "Cell 2 X2 input",
+        "xMm": 46.48,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut2",
+        "label": "Cell 2 TRIG output",
+        "xMm": 58.39,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn2",
+        "label": "Cell 2 TRIG input",
+        "xMm": 46.48,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar3",
+        "label": "Cell 3 PULSAR output",
+        "xMm": 90.57,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra3",
+        "label": "Cell 3 LYRA output",
+        "xMm": 78.13,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut3",
+        "label": "Cell 3 CV output",
+        "xMm": 90.57,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn3",
+        "label": "Cell 3 CV input",
+        "xMm": 78.13,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass3",
+        "label": "Cell 3 PASS output",
+        "xMm": 90.57,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In3",
+        "label": "Cell 3 X2 input",
+        "xMm": 78.13,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut3",
+        "label": "Cell 3 TRIG output",
+        "xMm": 90.57,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn3",
+        "label": "Cell 3 TRIG input",
+        "xMm": 78.13,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar4",
+        "label": "Cell 4 PULSAR output",
+        "xMm": 122.4,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra4",
+        "label": "Cell 4 LYRA output",
+        "xMm": 110.31,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut4",
+        "label": "Cell 4 CV output",
+        "xMm": 122.4,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn4",
+        "label": "Cell 4 CV input",
+        "xMm": 110.31,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass4",
+        "label": "Cell 4 PASS output",
+        "xMm": 122.4,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In4",
+        "label": "Cell 4 X2 input",
+        "xMm": 110.31,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut4",
+        "label": "Cell 4 TRIG output",
+        "xMm": 122.4,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn4",
+        "label": "Cell 4 TRIG input",
+        "xMm": 110.31,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar5",
+        "label": "Cell 5 PULSAR output",
+        "xMm": 154.41,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra5",
+        "label": "Cell 5 LYRA output",
+        "xMm": 142.14,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut5",
+        "label": "Cell 5 CV output",
+        "xMm": 154.41,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn5",
+        "label": "Cell 5 CV input",
+        "xMm": 142.14,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass5",
+        "label": "Cell 5 PASS output",
+        "xMm": 154.41,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In5",
+        "label": "Cell 5 X2 input",
+        "xMm": 142.14,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut5",
+        "label": "Cell 5 TRIG output",
+        "xMm": 154.41,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn5",
+        "label": "Cell 5 TRIG input",
+        "xMm": 142.14,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar6",
+        "label": "Cell 6 PULSAR output",
+        "xMm": 186.24,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra6",
+        "label": "Cell 6 LYRA output",
+        "xMm": 174.15,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut6",
+        "label": "Cell 6 CV output",
+        "xMm": 186.24,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn6",
+        "label": "Cell 6 CV input",
+        "xMm": 174.15,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass6",
+        "label": "Cell 6 PASS output",
+        "xMm": 186.24,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In6",
+        "label": "Cell 6 X2 input",
+        "xMm": 174.15,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut6",
+        "label": "Cell 6 TRIG output",
+        "xMm": 186.24,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn6",
+        "label": "Cell 6 TRIG input",
+        "xMm": 174.15,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar7",
+        "label": "Cell 7 PULSAR output",
+        "xMm": 218.07,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra7",
+        "label": "Cell 7 LYRA output",
+        "xMm": 206.15,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut7",
+        "label": "Cell 7 CV output",
+        "xMm": 218.07,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn7",
+        "label": "Cell 7 CV input",
+        "xMm": 206.15,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass7",
+        "label": "Cell 7 PASS output",
+        "xMm": 218.07,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In7",
+        "label": "Cell 7 X2 input",
+        "xMm": 206.15,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut7",
+        "label": "Cell 7 TRIG output",
+        "xMm": 218.07,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn7",
+        "label": "Cell 7 TRIG input",
+        "xMm": 206.15,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pulsar8",
+        "label": "Cell 8 PULSAR output",
+        "xMm": 250.07,
+        "yMm": 45.58,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "lyra8",
+        "label": "Cell 8 LYRA output",
+        "xMm": 237.98,
+        "yMm": 57.5,
+        "direction": "out",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvOut8",
+        "label": "Cell 8 CV output",
+        "xMm": 250.07,
+        "yMm": 69.78,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "cvIn8",
+        "label": "Cell 8 CV input",
+        "xMm": 237.98,
+        "yMm": 81.7,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "pass8",
+        "label": "Cell 8 PASS output",
+        "xMm": 250.07,
+        "yMm": 93.61,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "x2In8",
+        "label": "Cell 8 X2 input",
+        "xMm": 237.98,
+        "yMm": 105.88,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigOut8",
+        "label": "Cell 8 TRIG output",
+        "xMm": 250.07,
+        "yMm": 117.62,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
+      },
+      {
+        "id": "trigIn8",
+        "label": "Cell 8 TRIG input",
+        "xMm": 237.98,
+        "yMm": 129.71,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 5,
+        "socket": "pin"
       }
     ],
     "controls": [

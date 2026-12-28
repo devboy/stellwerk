@@ -175,7 +175,8 @@ export const EDITS = [
   {
     name: 'plug_cable',
     title: 'Plug in a cable',
-    description: 'Plugs a new cable between two jacks.',
+    description:
+      'Plugs a new cable between two jacks. Between two pins (jacks marked pin) it is a clip lead; up to 4 share a pin.',
     reads: false,
     params: { from: jack('One jack.'), to: jack('The other jack.'), color: optional(color) },
   },

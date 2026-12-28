@@ -1,4 +1,6 @@
 import { colorKey, colorName, PALETTE } from '../../model/cableColor.ts';
+import { endpointInfo } from '../../model/commands.ts';
+import { isPin } from '../../model/leads.ts';
 import { NOTHING_PATCHED } from '../../model/patched.ts';
 import { createNames } from '../../model/names.ts';
 import { NOTHING } from '../../model/selection.ts';
@@ -38,7 +40,14 @@ export function cableActions(
       keys: ['c'],
       when: () => empty && !w.bare,
       run: startCable,
-      hint: { label: jack ? 'Cable from here' : 'Take a cable', rank: cables.length || (primary && !jack) ? 4 : 0 },
+      hint: {
+        label: !jack
+          ? 'Take a cable'
+          : isPin(endpointInfo(project, jack).port)
+            ? 'Clip lead from here'
+            : 'Cable from here',
+        rank: cables.length || (primary && !jack) ? 4 : 0,
+      },
     },
     {
       id: 'cable.back',
@@ -101,7 +110,8 @@ export function cableActions(
     ...(cable
       ? (['from', 'to'] as const).flatMap((side): Action[] => {
           const order = jackStack(project, cable[side]).map(({ id }) => id);
-          return order.length < 2 || order.at(-1) === cable.id
+          // Clips on a pin sit beside each other, so none is on top.
+          return order.length < 2 || order.at(-1) === cable.id || isPin(endpointInfo(project, cable[side]).port)
             ? []
             : [
                 {

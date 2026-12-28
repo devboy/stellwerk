@@ -11,7 +11,8 @@ import { BLANK_PANEL } from '../views/blankFace';
 import { panelPoint } from '../hardware/panelPoint';
 import { handleAnchorKey, type Activate } from './anchorKeys';
 import { AnchorLabels } from './AnchorLabels';
-import { CONCENTRIC_RADIUS_SCALE, controlGlyph, jackGlyph, slotGlyph } from './glyphs';
+import { CONCENTRIC_RADIUS_SCALE, controlGlyph, jackGlyph, pinGlyph, slotGlyph } from './glyphs';
+import { isPin, portNoun } from '../model/leads';
 import { OutlineShape } from './OutlineShape';
 import { outlinesOf } from './outlines';
 import { PanelPhoto } from './panelPhoto';
@@ -240,10 +241,10 @@ function RackPanelImpl({
             port,
             outline,
             {
-              'aria-label': `${definition.manufacturer} ${definition.model}, jack ${port.label}`,
+              'aria-label': `${definition.manufacturer} ${definition.model}, ${portNoun(port)} ${port.label}`,
             },
             pendingPortId === port.id ? ' pending' : chosenPortId === port.id ? ' chosen' : '',
-            () => jackGlyph(outline!.body, port.color),
+            () => (isPin(port) ? pinGlyph(outline!.body, port.color) : jackGlyph(outline!.body, port.color)),
           );
         })}
         {controls.map(control => {

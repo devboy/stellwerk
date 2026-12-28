@@ -35,24 +35,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    31.11,
-    15.26
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    15.26
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      22.39,
@@ -67,24 +49,6 @@
    "weight": 0.35,
    "arrow": "end",
    "headStyle": "open"
-  },
-  {
-   "ring": [
-    31.11,
-    25.84
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    25.84
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "line": [
@@ -103,24 +67,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    31.11,
-    36.62
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    36.62
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      22.39,
@@ -135,24 +81,6 @@
    "weight": 0.35,
    "arrow": "end",
    "headStyle": "open"
-  },
-  {
-   "ring": [
-    31.11,
-    47.51
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    47.51
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "line": [
@@ -171,24 +99,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    31.11,
-    58.39
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    58.39
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      22.39,
@@ -203,24 +113,6 @@
    "weight": 0.35,
    "arrow": "end",
    "headStyle": "open"
-  },
-  {
-   "ring": [
-    31.11,
-    69.37
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    69.37
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "line": [
@@ -239,24 +131,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    31.11,
-    80.05
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    80.05
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      22.39,
@@ -271,24 +145,6 @@
    "weight": 0.35,
    "arrow": "end",
    "headStyle": "open"
-  },
-  {
-   "ring": [
-    31.11,
-    90.83
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    90.83
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "box": [
@@ -300,132 +156,6 @@
    "free": true,
    "color": "$ink",
    "radius": 2.2
-  },
-  {
-   "ring": [
-    47.28,
-    15.06
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    15.06
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    63.74,
-    15.06
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    15.06
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    47.28,
-    25.94
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    25.94
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    63.74,
-    25.94
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    25.94
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    47.28,
-    36.93
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    36.93
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    63.74,
-    36.93
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    36.93
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    47.28,
-    47.91
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    47.91
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -444,24 +174,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    47.91
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    47.91
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -530,24 +242,6 @@
    "weight": 0.3
   },
   {
-   "ring": [
-    47.28,
-    58.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    58.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      43.55,
@@ -564,24 +258,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    58.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    58.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -841,24 +517,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    87.75,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    87.75,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      84.02,
@@ -893,24 +551,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    87.75,
-    24.43
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    87.75,
-    24.43
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -949,24 +589,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    97.45,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    97.45,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      100.18,
@@ -983,24 +605,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    97.45,
-    24.43
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    97.45,
-    24.43
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1039,24 +643,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    106.86,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    106.86,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      109.59,
@@ -1073,24 +659,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    106.86,
-    24.43
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    106.86,
-    24.43
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1129,24 +697,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    116.36,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    116.36,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      119.1,
@@ -1163,24 +713,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    116.36,
-    24.43
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    116.36,
-    24.43
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1235,24 +767,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    116.36,
-    38.64
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    116.36,
-    38.64
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1329,24 +843,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    132.28,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    132.28,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      128.55,
@@ -1372,24 +868,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    132.28,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    132.28,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1419,24 +897,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    132.28,
-    33.8
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    132.28,
-    33.8
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      135.02,
@@ -1462,24 +922,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    132.28,
-    43.07
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    132.28,
-    43.07
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1520,24 +962,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    47.28,
-    74.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    74.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      50.01,
@@ -1554,24 +978,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    74.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    74.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1592,24 +998,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    47.28,
-    83.17
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    83.17
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      50.01,
@@ -1626,24 +1014,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    83.17
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    83.17
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1851,24 +1221,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    47.28,
-    114.51
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    114.51
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      43.55,
@@ -1894,24 +1246,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    114.51
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    114.51
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -1959,24 +1293,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    47.28,
-    123.88
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.28,
-    123.88
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      43.55,
@@ -2002,24 +1318,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    63.74,
-    123.88
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.74,
-    123.88
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -2087,24 +1385,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    15.43,
-    105.94
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    105.94
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "1",
    "at": [
     24.25,
@@ -2121,24 +1401,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    15.43,
-    119.55
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    119.55
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "2",
@@ -2159,24 +1421,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    15.43,
-    133.05
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    133.05
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "3",
    "at": [
     24.25,
@@ -2193,24 +1437,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    15.43,
-    146.85
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    146.85
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "KTR",
@@ -2251,42 +1477,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    15.43,
-    164.28
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    164.28
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    31.11,
-    164.28
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    164.28
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      16.32,
@@ -2401,42 +1591,6 @@
    "free": true,
    "color": "$ink",
    "radius": 2.2
-  },
-  {
-   "ring": [
-    47.77,
-    164.28
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.77,
-    164.28
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    63.45,
-    164.28
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.45,
-    164.28
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "line": [
@@ -2555,42 +1709,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    15.43,
-    204.58
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    204.58
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    31.11,
-    204.58
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    204.58
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      16.32,
@@ -2707,42 +1825,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    47.77,
-    204.58
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    47.77,
-    204.58
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
-   "ring": [
-    63.45,
-    204.58
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    63.45,
-    204.58
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "line": [
     [
      48.65,
@@ -2857,24 +1939,6 @@
    "free": true,
    "color": "$ink",
    "radius": 2.2
-  },
-  {
-   "ring": [
-    15.43,
-    244.99
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    244.99
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "1",
@@ -2886,24 +1950,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    31.11,
-    244.99
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    244.99
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "2",
    "at": [
     32.29,
@@ -2911,24 +1957,6 @@
    ],
    "cap": 1.9,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    15.43,
-    254.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    254.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "3",
@@ -2940,24 +1968,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    31.11,
-    254.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    254.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "4",
    "at": [
     32.29,
@@ -2967,24 +1977,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    15.43,
-    265.04
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    15.43,
-    265.04
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "5",
    "at": [
     16.61,
@@ -2992,24 +1984,6 @@
    ],
    "cap": 1.9,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    31.11,
-    265.04
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    31.11,
-    265.04
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "6",
@@ -3151,24 +2125,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    123.81,
-    245.19
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    123.81,
-    245.19
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      120.86,
@@ -3259,24 +2215,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    101.66,
-    154.71
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    154.71
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      97.93,
@@ -3322,24 +2260,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    101.66,
-    164.08
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    164.08
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      104.4,
@@ -3367,24 +2287,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    101.66,
-    195.01
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    195.01
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      104.4,
@@ -3410,24 +2312,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    101.66,
-    204.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    204.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -3491,24 +2375,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    183.83,
-    245.19
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    183.83,
-    245.19
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -3601,24 +2467,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    161.68,
-    154.71
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    161.68,
-    154.71
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      157.95,
@@ -3664,24 +2512,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    161.68,
-    164.08
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    161.68,
-    164.08
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      164.41,
@@ -3709,24 +2539,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    161.68,
-    195.01
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    161.68,
-    195.01
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      164.41,
@@ -3752,24 +2564,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    161.68,
-    204.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    161.68,
-    204.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -3833,24 +2627,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    244.09,
-    245.19
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    244.09,
-    245.19
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -3943,24 +2719,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    221.94,
-    154.71
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    221.94,
-    154.71
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      218.21,
@@ -4006,24 +2764,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    221.94,
-    164.08
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    221.94,
-    164.08
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      224.68,
@@ -4051,24 +2791,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    221.94,
-    195.01
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    221.94,
-    195.01
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      224.68,
@@ -4094,24 +2816,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    221.94,
-    204.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    221.94,
-    204.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -4175,24 +2879,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    304.3,
-    245.19
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    304.3,
-    245.19
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -4285,24 +2971,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    282.16,
-    154.71
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    282.16,
-    154.71
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      278.42,
@@ -4348,24 +3016,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    282.16,
-    164.08
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    282.16,
-    164.08
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      284.89,
@@ -4393,24 +3043,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    282.16,
-    195.01
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    282.16,
-    195.01
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      284.89,
@@ -4436,24 +3068,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    282.16,
-    204.79
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    282.16,
-    204.79
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -4617,24 +3231,6 @@
    "radius": 1.6
   },
   {
-   "ring": [
-    101.66,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      97.93,
@@ -4712,24 +3308,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    101.66,
-    114.61
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    114.61
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      97.93,
@@ -4755,24 +3333,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    101.66,
-    123.88
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    101.66,
-    123.88
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -4820,24 +3380,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    147.96,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    147.96,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      144.23,
@@ -4872,24 +3414,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    176.38,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    176.38,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "MIX IN",
@@ -4962,24 +3486,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    162.37,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    162.37,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      158.63,
@@ -5039,24 +3545,6 @@
    "weight": 0.35,
    "arrow": "end",
    "headStyle": "open"
-  },
-  {
-   "ring": [
-    162.37,
-    43.38
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    162.37,
-    43.38
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5120,24 +3608,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    162.37,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    162.37,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      158.63,
@@ -5199,24 +3669,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    162.37,
-    123.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    162.37,
-    123.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      158.63,
@@ -5276,24 +3728,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    222.73,
-    43.38
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    222.73,
-    43.38
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5391,24 +3825,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    222.73,
-    123.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    222.73,
-    123.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      218.99,
@@ -5470,24 +3886,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    192.65,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    192.65,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      188.91,
@@ -5513,24 +3911,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    192.65,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    192.65,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5560,24 +3940,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    192.65,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    192.65,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      188.91,
@@ -5605,24 +3967,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    208.72,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    208.72,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      204.98,
@@ -5648,24 +3992,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    208.72,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    208.72,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5695,24 +4021,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    208.72,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    208.72,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      204.98,
@@ -5738,24 +4046,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    222.92,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    222.92,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5785,24 +4075,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    222.92,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    222.92,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      225.66,
@@ -5830,24 +4102,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    236.94,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    236.94,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      233.2,
@@ -5873,24 +4127,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    236.94,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    236.94,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -5920,24 +4156,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    236.94,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    236.94,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      233.2,
@@ -5965,24 +4183,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    253.25,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    253.25,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      249.52,
@@ -6008,24 +4208,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    253.25,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    253.25,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -6055,24 +4237,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    253.25,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    253.25,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      249.52,
@@ -6098,24 +4262,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    269.42,
-    14.96
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    269.42,
-    14.96
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -6145,24 +4291,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    269.42,
-    24.53
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    269.42,
-    24.53
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      272.15,
@@ -6188,24 +4316,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    269.42,
-    34.11
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    269.42,
-    34.11
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -6474,24 +4584,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    283.43,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    283.43,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      279.7,
@@ -6551,24 +4643,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    283.43,
-    123.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    283.43,
-    123.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -6717,24 +4791,6 @@
    "weight": 0.3
   },
   {
-   "ring": [
-    321.45,
-    38.64
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    321.45,
-    38.64
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      317.72,
@@ -6778,24 +4834,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    343.99,
-    38.64
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    38.64
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      340.26,
@@ -6830,24 +4868,6 @@
    ],
    "cap": 1.6,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    366.04,
-    38.64
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    366.04,
-    38.64
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -6911,24 +4931,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    343.99,
-    74.31
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    74.31
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      340.26,
@@ -6954,24 +4956,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    321.45,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    321.45,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -7017,24 +5001,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    343.99,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      340.26,
@@ -7060,24 +5026,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    366.04,
-    83.68
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    366.04,
-    83.68
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -7141,24 +5089,6 @@
    "color": "$ink"
   },
   {
-   "ring": [
-    343.99,
-    114.61
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    114.61
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "text": "DLY",
    "at": [
     342.62,
@@ -7166,24 +5096,6 @@
    ],
    "cap": 2.1,
    "color": "$ink"
-  },
-  {
-   "ring": [
-    343.99,
-    123.88
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    123.88
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "text": "REV",
@@ -7222,24 +5134,6 @@
    "free": true,
    "color": "$ink",
    "radius": 2.2
-  },
-  {
-   "ring": [
-    343.99,
-    164.08
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    164.08
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -7335,24 +5229,6 @@
    "headStyle": "open"
   },
   {
-   "ring": [
-    343.99,
-    195.31
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    195.31
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      346.72,
@@ -7401,24 +5277,6 @@
    "weight": 0.3
   },
   {
-   "ring": [
-    343.99,
-    204.48
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    343.99,
-    204.48
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      346.72,
@@ -7453,24 +5311,6 @@
    ],
    "color": "$ink",
    "weight": 0.3
-  },
-  {
-   "ring": [
-    357.9,
-    204.48
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    357.9,
-    204.48
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [
@@ -7574,24 +5414,6 @@
    "radius": 2.2
   },
   {
-   "ring": [
-    328.51,
-    244.69
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    328.51,
-    244.69
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
-  },
-  {
    "shape": [
     [
      331.24,
@@ -7608,24 +5430,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "ring": [
-    358.88,
-    244.69
-   ],
-   "r": 1.6,
-   "fill": "$hole",
-   "color": "$hole"
-  },
-  {
-   "ring": [
-    358.88,
-    244.69
-   ],
-   "r": 0.9,
-   "fill": "$steel",
-   "color": "$steel"
   },
   {
    "shape": [

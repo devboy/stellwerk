@@ -27,7 +27,7 @@ export type Port = {
   sleeveColor?: string;
   turnDeg?: number;
   nutColor?: string;
-  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
+  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink' | 'pin';
   midiType?: 'A' | 'B' | 'switchable' | 'both';
   level?: 'modular' | 'line';
   kept?: boolean;
@@ -143,7 +143,7 @@ export type ScrewHead = {
   drive?: string;
 };
 export type PanelSocket = {
-  socket: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
+  socket: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink' | 'pin';
   x: number;
   y: number;
   widthMm: number;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Patched } from '../model/patched.ts';
 import type { Connection, Endpoint } from '../generated/contracts.ts';
+import type { Lead } from '../model/leads.ts';
 import { continues, heldCable, pluggedSide, savedCable, type CableInHand } from '../model/cableInHand.ts';
 import { createRope, type Point3, type Rope } from '../hardware/rope.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
@@ -28,8 +29,10 @@ export type HeldCableInput = {
   /** The line of a cable that hangs in the rack. */
   line(cableId: string): readonly Point3[] | null;
   animated: boolean;
-  /** Where a cable of this colour hangs in the holder. */
-  holderPlug(color: string): CableAnchor | null;
+  /** Where a lead of this colour hangs in the holder. */
+  holderPlug(color: string, lead: Lead): CableAnchor | null;
+  /** The kind of lead in hand, which its free ends are drawn as; none while it can still become either. */
+  lead: Lead | undefined;
 };
 
 /**
@@ -74,16 +77,20 @@ const NUDGE = { seconds: 0.28, turns: 2, millimetres: 4 };
 const plugTip = ({ position, normal, lift }: HandPose) =>
   position.clone().addScaledVector(normal, lift - CONTACT_LENGTH);
 
-/** The plug that sits at the first point of a line, with its jacket leaving along it. */
-function plugAtStart(points: readonly Point3[]): CableAnchor {
+/** The plug or clip that sits at the first point of a line, with its jacket leaving along it. */
+function plugAtStart(points: readonly Point3[], socket?: CableAnchor['socket']): CableAnchor {
   const first = new THREE.Vector3().copy(points[0] as THREE.Vector3),
     normal = new THREE.Vector3()
       .copy(points[2] as THREE.Vector3)
       .sub(first)
       .normalize();
   return {
-    position: first.addScaledVector(normal, -plugTail({ position: new THREE.Vector3(), normal }).position.length()),
+    position: first.addScaledVector(
+      normal,
+      -plugTail({ position: new THREE.Vector3(), normal, socket }).position.length(),
+    ),
     normal,
+    ...(socket && { socket }),
   };
 }
 
@@ -129,14 +136,19 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     age: number;
   };
   let held: Held | null = null,
-    obstacles: readonly Obstacle[] = [];
+    obstacles: readonly Obstacle[] = [],
+    lead: Lead | undefined;
   const falling = new Set<Falling>();
 
   const pushOut = (point: Point3) => {
     for (const obstacle of obstacles) obstacle.pushOut(point, CABLE_CLEARANCE);
   };
-  const draw = ({ body, rope, line, sway, other, loose }: Held, shake: number) => {
-    if (!other.endpoint) other.anchor = plugAtStart(rope.points);
+  /** An end that is in nothing yet, or near what this kind does not go into, shows the plug or clip of its kind. */
+  const worn = <End extends CableAnchor>(end: End): End =>
+    lead === 'clip' ? { ...end, socket: 'pin' } : lead && end.socket === 'pin' ? { ...end, socket: undefined } : end;
+  const draw = ({ body, rope, line, sway, other, loose: free }: Held, shake: number) => {
+    if (!other.endpoint) other.anchor = plugAtStart(rope.points, lead === 'clip' ? 'pin' : undefined);
+    const loose = worn(free);
     const lifts = [other.lift, loose.lift + shake] as const,
       // With one end hanging free there is no arch to stand in.
       shape = other.endpoint ? heldArch(plugTail(other.anchor, lifts[0]), plugTail(loose, lifts[1])) : null;
@@ -166,16 +178,20 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     // The first plug of a loose cable went into a jack: the other one, still hanging, comes up to the hand.
     if (hand.kind === 'new' && before?.hand.kind === 'loose')
       return {
-        loose: { ...plugAtStart(before.rope.points), lift: 0 },
+        loose: { ...plugAtStart(before.rope.points, lead === 'clip' ? 'pin' : undefined), lift: 0 },
         points: [...before.rope.points].reverse().map(point => ({ ...point })),
       };
     if (hand.kind === 'replug') {
       const known = line(hand.cableId),
         points = known && hand.side === 'from' ? [...known].reverse() : known;
-      if (points) return { loose: { ...plugAtStart([...points].reverse()), lift: 0 }, points };
+      if (points)
+        return {
+          loose: { ...plugAtStart([...points].reverse(), lead === 'clip' ? 'pin' : undefined), lift: 0 },
+          points,
+        };
     }
     if (hand.kind === 'loose') {
-      const hanging = holderPlug(hand.color);
+      const hanging = holderPlug(hand.color, hand.lead ?? 'patch');
       if (hanging)
         return { loose: { position: hanging.position.clone(), normal: hanging.normal.clone(), lift: CONTACT_LENGTH } };
     }
@@ -209,13 +225,17 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     const lift = hand.kind === 'new' && !points ? START_LIFT : 0;
     const rope = createRope({
       start: anchor ? ropeEnd(anchor, lift) : null,
-      end: ropeEnd(loose, loose.lift),
+      end: ropeEnd(worn(loose), loose.lift),
       from: points,
       swings: animated,
       bendRadius: BEND_RADIUS,
       pushOut,
     });
-    const other = { endpoint: cable.plugged, anchor: anchor ?? plugAtStart(rope.points), lift };
+    const other = {
+      endpoint: cable.plugged,
+      anchor: anchor ?? plugAtStart(rope.points, lead === 'clip' ? 'pin' : undefined),
+      lift,
+    };
     return {
       hand,
       body,
@@ -269,7 +289,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       body,
       rope,
       off,
-      plugs: [other.anchor, loose],
+      plugs: [other.anchor, worn(loose)],
       from: ends,
       lifts: [Math.max(other.lift, 0.1), loose.lift],
       age: 0,
@@ -282,7 +302,10 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     object,
     sync(input) {
       const { project, connections, hand, seats } = input;
-      if (hand) obstacles = input.obstacles;
+      if (hand) {
+        obstacles = input.obstacles;
+        lead = input.lead;
+      }
       let handed: HandedCable | null = null,
         before: Held | null = null;
       if (held) {
@@ -364,7 +387,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
           moved = true;
         }
         if (other.endpoint) rope.holdStart(ropeEnd(other.anchor, other.lift));
-        rope.holdEnd(ropeEnd(loose, loose.lift + shake));
+        rope.holdEnd(ropeEnd(worn(loose), loose.lift + shake));
         const swaying = animated && held.sway.follow(between(other.anchor, loose), seconds);
         if (rope.step(seconds) || moved || swaying) {
           draw(held, shake);
@@ -385,6 +408,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
               .clone()
               .add(new THREE.Vector3().copy(ends[index] as THREE.Vector3).sub(fall.from[index]!)),
             normal: plug.normal,
+            socket: plug.socket,
           })) as unknown as [CableAnchor, CableAnchor];
           fall.body.fade(1 - (fall.age / FALL_S) ** 2);
           const left = 1 - fall.age / FALL_S;

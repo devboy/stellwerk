@@ -1,3 +1,4 @@
+import { cableJoint } from './leads.ts';
 import type { Patched } from './patched.ts';
 import type { Project } from '../generated/contracts.ts';
 import { createNames } from './names.ts';
@@ -63,7 +64,7 @@ export function findItems(project: Patched, query: string): FoundItem[] {
   }
   for (const cable of project.patch.connections) {
     const { from, to } = cable,
-      name = `${names.place(from)} → ${names.place(to)}`;
+      name = `${names.place(from)} ${cableJoint(project, cable)} ${names.place(to)}`;
     add(
       { key: cable.id, group: 'Cables', title: name, detail: '', color: cable.color, selection: oneCable(cable.id) },
       [cable.id, cable.annotation, names.inFull(from), names.inFull(to)],

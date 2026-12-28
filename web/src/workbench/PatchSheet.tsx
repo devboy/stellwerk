@@ -10,6 +10,7 @@ import { addTag, findTag, namesOnCable, newTagColor, newTagId } from '../model/t
 import type { Feature, Workbench } from './api';
 import { TagList, type DeskLine } from './TagList';
 import { connectionWords } from '../model/commands';
+import { cableJoint } from '../model/leads';
 
 /** The whole patch: its tags, and the cables they leave. Pointing at a line lights up its cables in the rack; choosing a cable goes there. */
 export function PatchSheet({
@@ -46,10 +47,10 @@ export function PatchSheet({
   const row = (cable: Connection) => (
     <ListRow
       key={cable.id}
-      title={`${names.module(cable.from.instanceId)} → ${names.module(cable.to.instanceId)}`}
+      title={`${names.module(cable.from.instanceId)} ${cableJoint(project, cable)} ${names.module(cable.to.instanceId)}`}
       detail={[
         tagsOn(cable.id),
-        `${names.jack(cable.from)} → ${names.jack(cable.to)}`,
+        `${names.jack(cable.from)} ${cableJoint(project, cable)} ${names.jack(cable.to)}`,
         connectionWords(project, cable),
         cable.annotation,
       ]

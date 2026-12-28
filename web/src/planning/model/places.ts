@@ -4,6 +4,7 @@ import { createNames, type Names } from '../../model/names.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isReal } from '../../model/placement.ts';
 import { spotName } from '../../model/place.ts';
+import { isPin } from '../../model/leads.ts';
 
 /** Says in words what and where things are in one state of the rack. */
 export type Places = Names & {
@@ -13,6 +14,8 @@ export type Places = Names & {
   hp(instanceId: string): number;
   jackExists(jack: Endpoint): boolean;
   role(jack: Endpoint): 'output' | 'input' | null;
+  /** Whether it is a bare pin and no jack. */
+  pin(jack: Endpoint): boolean;
 };
 
 /** The two ends of a cable as they are read: from the output to the input, whichever end was plugged in first. */
@@ -40,6 +43,7 @@ export function createPlaces(project: Placed): Places {
   return {
     ...names,
     at,
+    pin: ({ instanceId, portId }) => isPin(definitionOf(instanceId)?.ports.find(({ id }) => id === portId)),
     role: ({ instanceId, portId }) =>
       ROLES[definitionOf(instanceId)?.ports.find(({ id }) => id === portId)?.direction ?? 'unknown'],
     of(id) {

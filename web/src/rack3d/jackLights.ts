@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { JackRing } from '../model/jackRing.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import { JACK_RING_MM } from './hardwareParts.ts';
+import { ringRadiusMm } from './hardwareParts.ts';
 import { RING, ringBreaksTable } from './ringBreaks.ts';
 
 /** A jack with the scale its module is shown at. */
@@ -136,7 +136,10 @@ export function createJackLights(): JackLights {
         );
         geometry.setAttribute(
           'size',
-          new THREE.InstancedBufferAttribute(new Float32Array(jacks.map(({ scale }) => scale * JACK_RING_MM)), 1),
+          new THREE.InstancedBufferAttribute(
+            new Float32Array(jacks.map(({ scale, seat }) => scale * ringRadiusMm(seat.socket))),
+            1,
+          ),
         );
       }
       if (jacks.length)

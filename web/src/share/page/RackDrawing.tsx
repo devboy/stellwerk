@@ -26,6 +26,13 @@ function Part({ shape }: { shape: Shape }) {
         <circle className="hole" cx={x} cy={y} r={radius * 0.46} />
       </>
     );
+  if (kind === 'pin')
+    return (
+      <>
+        <circle className="hole" cx={x} cy={y} r={radius} />
+        <circle className="nut" cx={x} cy={y} r={radius * 0.5} />
+      </>
+    );
   if (kind === 'screw') return <circle className="screw" cx={x} cy={y} r={radius} />;
   if (kind === 'button') return <circle className="button" cx={x} cy={y} r={radius * 0.8} />;
   return (
@@ -85,15 +92,15 @@ export function RackDrawing({ rack, cables }: Pick<PublicPatch, 'rack' | 'cables
         <Panel key={index} panel={panel} />
       ))}
       <g className="cables">
-        {cables.map(({ path, color, ends }, index) => (
-          <g key={index} data-cable={index} style={{ color, ...rimStyle(color) }}>
+        {cables.map(({ path, color, ends, clip }, index) => (
+          <g key={index} data-cable={index} className={clip && 'clip'} style={{ color, ...rimStyle(color) }}>
             <path className="shadow" d={path} transform="translate(0.8 1.6)" />
             <path className="edge" d={path} />
             <path className="line" d={path} />
             {ends.map(({ x, y, radius }, end) => (
               <g key={end}>
-                <circle className="plug" cx={x} cy={y} r={radius} />
-                <circle className="tip" cx={x} cy={y} r={radius * 0.36} />
+                <circle className="plug" cx={x} cy={y} r={clip ? radius * 0.6 : radius} />
+                {!clip && <circle className="tip" cx={x} cy={y} r={radius * 0.36} />}
               </g>
             ))}
           </g>

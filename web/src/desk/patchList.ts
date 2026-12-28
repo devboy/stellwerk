@@ -13,7 +13,7 @@ export const patchLines = (
   cables.map(cable => ({
     id: cable.id,
     color: cable.color ?? PALETTE[0]!,
-    title: `${name(cable.from)} → ${name(cable.to)}`,
+    title: `${name(cable.from)} ${cable.joint} ${name(cable.to)}`,
     detail: [
       ...(['from', 'to'] as const).map(side => (cable.loose[side] ? `Loose: was ${name(cable[side])}` : '')),
       cable.words ?? '',

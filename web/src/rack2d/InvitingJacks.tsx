@@ -6,7 +6,8 @@ import { getSceneModules } from '../model/projectIndex';
 import type { Bounds } from './camera';
 import { jackFinder } from './plugs';
 
-const RING_MM = 5;
+const RING_MM = 5,
+  PIN_RING_MM = 3.2;
 /** An output's ring is broken as in 3D: into this many pieces, which fill this much of the circle. */
 const SEGMENTS = 8,
   FILLED = 0.67;
@@ -42,7 +43,7 @@ export const InvitingJacks = memo(function InvitingJacks({
           place = ring && find(jack);
         if (!ring || !place) continue;
         const { at, scale } = place,
-          radius = RING_MM * scale,
+          radius = (place.pin ? PIN_RING_MM : RING_MM) * scale,
           key = `${ring.form} ${opacity(ring)} ${radius}`,
           group = alike.get(key) ?? { radius, ring, path: '' };
         group.path += `M${at.x - radius} ${at.y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;

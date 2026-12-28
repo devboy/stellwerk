@@ -115,7 +115,7 @@ export function replugCable(params: ParamsOf<'replug_cable'>, snapshot: Snapshot
   if (unmoved && (params.color ?? found.cable.color) === found.cable.color)
     return { racks: new Map(), ops: [], value: id };
   const parts = deskParts(snapshot),
-    no = jackRefusal(parts, a, b, snapshot.desk.cables, found.on === 'desk' ? id : undefined);
+    no = jackRefusal(parts, a, b, snapshot.desk.cables, id);
   if (no) return refuse(no.text);
   const home = cableHome(deskThings(snapshot), a, b),
     // Within its rack the one end that stays keeps its side; a cable kept anew takes the ends as given.

@@ -82,7 +82,9 @@ type Port struct {
 	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack, "rca" for a phono jack in Color, "xlr"
 	// for a three-pin socket (an output has pins, an input holes), "combo" for one that takes XLR and quarter-inch,
 	// "bnc" for a bayonet socket, "usb-a", "usb-b", "usb-c", "usb-mini" or "usb-micro", "hdmi" of any size, or "toslink"
-	// for an optical one; DiameterMM is the width of the last three kinds.
+	// for an optical one; DiameterMM is the width of the last three kinds. "pin" is a bare metal pin that a crocodile clip
+	// holds on to, DiameterMM then being the width of its foot; several clips share one, and its Direction is "both"
+	// where the maker gives none.
 	Socket Socket `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// MidiType is how a MIDI jack of 3.5 or 6.35 mm is wired, "A" or "B" or "switchable"; empty where no source says.
 	MidiType MidiType `json:"midiType,omitempty" yaml:"midiType,omitempty"`

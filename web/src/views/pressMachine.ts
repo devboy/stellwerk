@@ -1,3 +1,4 @@
+import type { Lead } from '../model/leads.ts';
 import type { Endpoint } from '../generated/contracts.ts';
 import type { CableInHand } from '../model/cableInHand.ts';
 import { callingOff } from './press/callOff.ts';
@@ -39,8 +40,8 @@ export type ViewDrag = {
 /** What a press needs from the view it happens on. */
 export type PressSurface = {
   hand(): HandFull;
-  /** The colour of the cable in the hand while neither of its ends is in a jack. */
-  looseCable(): string | null;
+  /** The colour and kind of the cable in the hand while neither of its ends is in a jack. */
+  looseCable(): { color: string; lead?: Lead } | null;
   pullsPlugs(): boolean;
   /** Space is held down. */
   panning(): boolean;

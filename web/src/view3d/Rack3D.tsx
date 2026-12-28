@@ -31,7 +31,7 @@ function targetOf(project: ReturnType<typeof patchOf>, hover: HoverTarget | null
     const connection = project.patch.connections.find(({ id }) => id === cableId);
     return connection ? { on: 'plug', cableId, side, endpoint: connection[side] } : { on: 'nothing' };
   }
-  if (holder) return { on: 'holder', color: holder };
+  if (holder) return { on: 'holder', ...holder };
   if (!instanceId) return { on: 'nothing' };
   return site
     ? { on: site.kind === 'port' ? 'jack' : 'control', instanceId, id: site.id }

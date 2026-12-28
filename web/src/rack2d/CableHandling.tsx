@@ -1,16 +1,15 @@
 import { useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
 import type { Patched } from '../model/patched.ts';
 import type { Connection, Endpoint } from '../generated/contracts';
-import { continues, heldCable, savedCable, type CableInHand, type CableSide } from '../model/cableInHand';
+import { continues, heldCable, leadInHand, savedCable, type CableInHand, type CableSide } from '../model/cableInHand';
 import type { Rope } from '../hardware/rope';
 import { equalEndpoints } from '../model/projectIndex';
-import { jackStack } from '../model/stacks';
 import { landCable } from './cableLanding';
-import { own, Plug } from './cables';
+import { Clip, own, Plug } from './cables';
 import { toWorld, type Bounds, type Point } from './camera';
 import type { CameraStore } from './cameraStore';
 import { dropRope, holdRope, ropePoints, type HeldRope } from './heldRope';
-import { jackFinder, onStack, stationaryPlug } from './plugs';
+import { nextSeat, stationaryPlug } from './plugs';
 
 type Props = {
   project: Patched;
@@ -30,13 +29,6 @@ type Released = { rope: Rope; cable: SVGGElement };
 
 const LOOSE_PLUG_MM = 3.1;
 const HELD_SHADOW = { x: 1.2, y: 2.4 };
-
-/** The place a plug takes in this jack: its own if it was pulled out of there, otherwise on top. */
-function levelIn(project: Patched, jack: Endpoint, hand: CableInHand) {
-  const stack = jackStack(project, jack),
-    own = hand.kind === 'replug' ? stack.findIndex(({ id }) => id === hand.cableId) : -1;
-  return own < 0 ? stack.length : own;
-}
 
 /** The cable the user is handling: one plug in its jack, the other at the pointer, and the cable swinging between them. */
 function HeldCable({
@@ -58,10 +50,8 @@ function HeldCable({
   const colour = heldCable(project, hand)?.color || '#e3a85c';
   const overId = over && `${over.instanceId} ${over.portId}`;
   const socket = useRef<Point | null>(null);
-  socket.current = useMemo(() => {
-    const jack = over && jackFinder(project, modules)(over);
-    return jack && onStack(jack.at, levelIn(project, over, hand));
-  }, [project, modules, hand, overId]);
+  socket.current = useMemo(() => over && nextSeat(project, modules, over, hand), [project, modules, hand, overId]);
+  const clip = leadInHand(project, hand) === 'clip';
 
   const held = useRef<HeldRope | null>(null);
   // Layout effects, so that the last frame is cancelled before the lines it draws are gone.
@@ -98,23 +88,34 @@ function HeldCable({
 
   if (!plug && hand.kind !== 'loose') return null;
   const radius = plug?.radius ?? LOOSE_PLUG_MM;
+  const origin = { x: 0, y: 0 },
+    end = clip ? (
+      <Clip at={origin} colour={colour} />
+    ) : (
+      <Plug at={origin} radius={radius} level={0} count={1} colour={colour} />
+    );
   return (
-    <g ref={whole} className="rack2d-held-cable" style={own(colour)} aria-hidden="true">
+    <g
+      ref={whole}
+      className={`rack2d-held-cable${clip ? ' rack2d-clip-lead' : ''}`}
+      style={own(colour)}
+      aria-hidden="true"
+    >
       <g ref={group} className="rack2d-rope">
         <path className="rack2d-cable-shadow" transform={`translate(${HELD_SHADOW.x} ${HELD_SHADOW.y})`} />
         <path className="rack2d-cable-edge" />
         <path className="rack2d-cable" style={{ stroke: colour }} />
       </g>
       {plug ? (
-        <Plug {...plug} colour={colour} />
+        plug.pin ? (
+          <Clip at={plug.at} pin={plug.pin} colour={colour} />
+        ) : (
+          <Plug {...plug} colour={colour} />
+        )
       ) : (
-        <g ref={hangingPlug}>
-          <Plug at={{ x: 0, y: 0 }} radius={radius} level={0} count={1} colour={colour} />
-        </g>
+        <g ref={hangingPlug}>{end}</g>
       )}
-      <g ref={loosePlug}>
-        <Plug at={{ x: 0, y: 0 }} radius={radius} level={0} count={1} colour={colour} />
-      </g>
+      <g ref={loosePlug}>{end}</g>
     </g>
   );
 }

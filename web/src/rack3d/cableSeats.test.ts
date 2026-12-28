@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import type { Connection } from '../generated/contracts.ts';
+import type { CableAnchor } from './cableRoute.ts';
 import { endpointKey, NEW_CABLE, seatCables, seatKey } from './cableSeats.ts';
 import { STACK_HEIGHT } from './plugShapes.ts';
 
@@ -9,7 +10,7 @@ const jack = (portId: string) => ({ instanceId: 'm', portId });
 const cable = (id: string, from: string, to: string): Connection => ({ id, from: jack(from), to: jack(to) });
 const upright = new THREE.Vector3(0, 0, 1),
   flat = new THREE.Vector3(0, 1, 0);
-const jacks = new Map(
+const jacks = new Map<string, CableAnchor>(
   ['a', 'b', 'c', 'd', 'e'].map((id, index) => [
     endpointKey(jack(id)),
     { position: new THREE.Vector3(index * 20, 0, 0), normal: id === 'e' ? flat : upright },
@@ -67,4 +68,23 @@ test('a new cable sits on top while its other end is still in hand', () => {
   assert.ok(plugs.get(seatKey('1', 'from'))!.exit);
   assert.equal(plugs.get(NEW_CABLE)!.position.z, STACK_HEIGHT);
   assert.equal(next.get(endpointKey(jack('a')))!.position.z, 2 * STACK_HEIGHT);
+});
+
+test('the clips on one pin lean apart, and another one turns none of those that are there', () => {
+  const pins = new Map(jacks).set(endpointKey(jack('a')), {
+    position: new THREE.Vector3(),
+    normal: upright,
+    socket: 'pin',
+  });
+  const on = (count: number) => {
+    const cables = ['b', 'c', 'd', 'b'].slice(0, count).map((to, index) => cable(String(index), 'a', to)),
+      { plugs, next } = seatCables(cables, pins);
+    return { seats: cables.map(({ id }) => plugs.get(seatKey(id, 'from'))!), next: next.get(endpointKey(jack('a')))! };
+  };
+  const { seats } = on(4);
+  for (const [index, seat] of seats.entries())
+    for (const other of seats.slice(index + 1)) assert.ok(seat.normal.angleTo(other.normal) > 0.5);
+  const three = on(3);
+  assert.deepEqual(three.seats, seats.slice(0, 3));
+  assert.ok(three.next.normal.angleTo(seats[3]!.normal) < 1.6, 'the next one waits on a free side');
 });

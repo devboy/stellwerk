@@ -2,7 +2,7 @@
   "id": "soma-laboratory/pulsar-23",
   "manufacturer": "SOMA Laboratory",
   "model": "PULSAR-23",
-  "description": "Semi-modular analog drum machine with clip-lead pins (drawn, not patchable here) and eight mini-jack adapters",
+  "description": "Semi-modular analog drum machine patched with clip leads on its pins, with eight mini-jack adapters",
   "kind": [
     "drum-machine",
     "synth"
@@ -118,6 +118,1216 @@
         "diameterMm": 8,
         "nut": "round",
         "nutColor": "#c4c5c8"
+      },
+      {
+        "id": "mini1Pin",
+        "label": "Mini-jack adapter 1 pin",
+        "xMm": 31.11,
+        "yMm": 15.26,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini2Pin",
+        "label": "Mini-jack adapter 2 pin",
+        "xMm": 31.11,
+        "yMm": 25.84,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini3Pin",
+        "label": "Mini-jack adapter 3 pin",
+        "xMm": 31.11,
+        "yMm": 36.62,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini4Pin",
+        "label": "Mini-jack adapter 4 pin",
+        "xMm": 31.11,
+        "yMm": 47.51,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini5Pin",
+        "label": "Mini-jack adapter 5 pin",
+        "xMm": 31.11,
+        "yMm": 58.39,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini6Pin",
+        "label": "Mini-jack adapter 6 pin",
+        "xMm": 31.11,
+        "yMm": 69.37,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini7Pin",
+        "label": "Mini-jack adapter 7 pin",
+        "xMm": 31.11,
+        "yMm": 80.05,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "mini8Pin",
+        "label": "Mini-jack adapter 8 pin",
+        "xMm": 31.11,
+        "yMm": 90.83,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack1Pin",
+        "label": "1/4 jack 1 pin",
+        "xMm": 15.43,
+        "yMm": 244.99,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack2Pin",
+        "label": "1/4 jack 2 pin",
+        "xMm": 31.11,
+        "yMm": 244.99,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack3Pin",
+        "label": "1/4 jack 3 pin",
+        "xMm": 15.43,
+        "yMm": 254.96,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack4Pin",
+        "label": "1/4 jack 4 pin",
+        "xMm": 31.11,
+        "yMm": 254.96,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack5Pin",
+        "label": "1/4 jack 5 pin",
+        "xMm": 15.43,
+        "yMm": 265.04,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "jack6Pin",
+        "label": "1/4 jack 6 pin",
+        "xMm": 31.11,
+        "yMm": 265.04,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "midiCv1",
+        "label": "MIDI CV 1 KTR",
+        "xMm": 15.43,
+        "yMm": 105.94,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "midiCv2",
+        "label": "MIDI CV 2",
+        "xMm": 15.43,
+        "yMm": 119.55,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "midiCv3",
+        "label": "MIDI CV 3",
+        "xMm": 15.43,
+        "yMm": 133.05,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "midiCv4",
+        "label": "MIDI CV 4",
+        "xMm": 15.43,
+        "yMm": 146.85,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "attenuator1In",
+        "label": "Attenuator 1 in",
+        "xMm": 31.11,
+        "yMm": 164.28,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator1Out",
+        "label": "Attenuator 1 out",
+        "xMm": 15.43,
+        "yMm": 164.28,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator2In",
+        "label": "Attenuator 2 in",
+        "xMm": 63.45,
+        "yMm": 164.28,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator2Out",
+        "label": "Attenuator 2 out",
+        "xMm": 47.77,
+        "yMm": 164.28,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator3In",
+        "label": "Attenuator 3 in",
+        "xMm": 31.11,
+        "yMm": 204.58,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator3Out",
+        "label": "Attenuator 3 out",
+        "xMm": 15.43,
+        "yMm": 204.58,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator4In",
+        "label": "Attenuator 4 in",
+        "xMm": 63.45,
+        "yMm": 204.58,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "attenuator4Out",
+        "label": "Attenuator 4 out",
+        "xMm": 47.77,
+        "yMm": 204.58,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "diodeAnode",
+        "label": "Diode anode +",
+        "xMm": 47.28,
+        "yMm": 15.06,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "diodeCathode",
+        "label": "Diode cathode −",
+        "xMm": 63.74,
+        "yMm": 15.06,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "capacitorSmallLeft",
+        "label": "Capacitor 0.1 µF, left",
+        "xMm": 47.28,
+        "yMm": 25.94,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "capacitorSmallRight",
+        "label": "Capacitor 0.1 µF, right",
+        "xMm": 63.74,
+        "yMm": 25.94,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "capacitorLargeLeft",
+        "label": "Capacitor 10 µF, left",
+        "xMm": 47.28,
+        "yMm": 36.93,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "capacitorLargeRight",
+        "label": "Capacitor 10 µF, right",
+        "xMm": 63.74,
+        "yMm": 36.93,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "converter1In",
+        "label": "Pulse converter 1 in",
+        "xMm": 47.28,
+        "yMm": 47.91,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "gate"
+      },
+      {
+        "id": "converter1Out",
+        "label": "Pulse converter 1 out",
+        "xMm": 63.74,
+        "yMm": 47.91,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "converter2In",
+        "label": "Pulse converter 2 in",
+        "xMm": 47.28,
+        "yMm": 58.79,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "gate"
+      },
+      {
+        "id": "converter2Out",
+        "label": "Pulse converter 2 out",
+        "xMm": 63.74,
+        "yMm": 58.79,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "shaos1Bit",
+        "label": "SHAOS 1BIT",
+        "xMm": 47.28,
+        "yMm": 74.11,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "gate"
+      },
+      {
+        "id": "shaos1BitSh",
+        "label": "SHAOS 1BIT S/H",
+        "xMm": 47.28,
+        "yMm": 83.17,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "gate"
+      },
+      {
+        "id": "shaos2Bit",
+        "label": "SHAOS 2BIT",
+        "xMm": 63.74,
+        "yMm": 74.11,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "shaos3BitSh",
+        "label": "SHAOS 3BIT S/H",
+        "xMm": 63.74,
+        "yMm": 83.17,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "shaosSh",
+        "label": "SHAOS S/H",
+        "xMm": 47.28,
+        "yMm": 114.51,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "shaosClk",
+        "label": "SHAOS CLK",
+        "xMm": 47.28,
+        "yMm": 123.88,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "shaosData",
+        "label": "SHAOS DATA",
+        "xMm": 63.74,
+        "yMm": 114.51,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "gate"
+      },
+      {
+        "id": "shaosMod",
+        "label": "SHAOS MOD",
+        "xMm": 63.74,
+        "yMm": 123.88,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "clockClk",
+        "label": "CLOCK CLK",
+        "xMm": 87.75,
+        "yMm": 14.96,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clock16",
+        "label": "CLOCK 16",
+        "xMm": 97.45,
+        "yMm": 14.96,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clock8",
+        "label": "CLOCK 8",
+        "xMm": 106.86,
+        "yMm": 14.96,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clock4",
+        "label": "CLOCK 4",
+        "xMm": 116.36,
+        "yMm": 14.96,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clock2",
+        "label": "CLOCK 2",
+        "xMm": 87.75,
+        "yMm": 24.43,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clock1",
+        "label": "CLOCK 1",
+        "xMm": 97.45,
+        "yMm": 24.43,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clockHalf",
+        "label": "CLOCK 0.5",
+        "xMm": 106.86,
+        "yMm": 24.43,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clockQuarter",
+        "label": "CLOCK 0.25",
+        "xMm": 116.36,
+        "yMm": 24.43,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "clockMod",
+        "label": "CLOCK MOD",
+        "xMm": 116.36,
+        "yMm": 38.64,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "lrst",
+        "label": "LRST looper restart",
+        "xMm": 132.28,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "noise",
+        "label": "NOISE",
+        "xMm": 132.28,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "plus10",
+        "label": "+10V",
+        "xMm": 132.28,
+        "yMm": 33.8,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "gnd",
+        "label": "GND",
+        "xMm": 132.28,
+        "yMm": 43.07,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "bdMod",
+        "label": "BD MOD",
+        "xMm": 101.66,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bdWtf",
+        "label": "BD WTF?",
+        "xMm": 101.66,
+        "yMm": 114.61,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "bdOmg",
+        "label": "BD OMG!",
+        "xMm": 101.66,
+        "yMm": 123.88,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin"
+      },
+      {
+        "id": "bdExt",
+        "label": "BD EXT",
+        "xMm": 101.66,
+        "yMm": 154.71,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "bdOut",
+        "label": "BD OUT",
+        "xMm": 101.66,
+        "yMm": 164.08,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "bdEnv",
+        "label": "BD ENV",
+        "xMm": 101.66,
+        "yMm": 195.01,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bdTrig",
+        "label": "BD TRIG",
+        "xMm": 101.66,
+        "yMm": 204.79,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "bdClk",
+        "label": "BD CLK",
+        "xMm": 123.81,
+        "yMm": 245.19,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "bassCvIn",
+        "label": "BASS CV IN",
+        "xMm": 147.96,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassModShape",
+        "label": "BASS MOD SHAPE",
+        "xMm": 162.37,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassModWarp",
+        "label": "BASS MOD WARP",
+        "xMm": 162.37,
+        "yMm": 43.38,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassModAmt",
+        "label": "BASS MOD AMT",
+        "xMm": 162.37,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassModLpf",
+        "label": "BASS MOD LPF FR",
+        "xMm": 162.37,
+        "yMm": 123.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassExt",
+        "label": "BASS EXT",
+        "xMm": 161.68,
+        "yMm": 154.71,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "bassOut",
+        "label": "BASS OUT",
+        "xMm": 161.68,
+        "yMm": 164.08,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "bassEnv",
+        "label": "BASS ENV",
+        "xMm": 161.68,
+        "yMm": 195.01,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "bassTrig",
+        "label": "BASS TRIG",
+        "xMm": 161.68,
+        "yMm": 204.79,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "bassClk",
+        "label": "BASS CLK",
+        "xMm": 183.83,
+        "yMm": 245.19,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "mixIn",
+        "label": "MIX IN",
+        "xMm": 176.38,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "sdModNoise",
+        "label": "SD MOD noise",
+        "xMm": 222.73,
+        "yMm": 43.38,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "sdModBpf",
+        "label": "SD MOD BPF FR",
+        "xMm": 222.73,
+        "yMm": 123.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "sdExt",
+        "label": "SD EXT",
+        "xMm": 221.94,
+        "yMm": 154.71,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "sdOut",
+        "label": "SD OUT",
+        "xMm": 221.94,
+        "yMm": 164.08,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "sdEnv",
+        "label": "SD ENV",
+        "xMm": 221.94,
+        "yMm": 195.01,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "sdTrig",
+        "label": "SD TRIG",
+        "xMm": 221.94,
+        "yMm": 204.79,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "sdClk",
+        "label": "SD CLK",
+        "xMm": 244.09,
+        "yMm": 245.19,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "hhtModNoise",
+        "label": "HHT MOD noise",
+        "xMm": 283.43,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "hhtModHpf",
+        "label": "HHT MOD HPF FR",
+        "xMm": 283.43,
+        "yMm": 123.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "hhtExt",
+        "label": "HHT EXT",
+        "xMm": 282.16,
+        "yMm": 154.71,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "hhtOut",
+        "label": "HHT OUT",
+        "xMm": 282.16,
+        "yMm": 164.08,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "hhtEnv",
+        "label": "HHT ENV",
+        "xMm": 282.16,
+        "yMm": 195.01,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "hhtTrig",
+        "label": "HHT TRIG",
+        "xMm": 282.16,
+        "yMm": 204.79,
+        "direction": "both",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "hhtClk",
+        "label": "HHT CLK",
+        "xMm": 304.3,
+        "yMm": 245.19,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "clock"
+      },
+      {
+        "id": "vca1In",
+        "label": "VCA 1 IN",
+        "xMm": 192.65,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "vca1Out",
+        "label": "VCA 1 OUT",
+        "xMm": 192.65,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "vca1Cv",
+        "label": "VCA 1 CV",
+        "xMm": 192.65,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "vca2In",
+        "label": "VCA 2 IN",
+        "xMm": 208.72,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "vca2Out",
+        "label": "VCA 2 OUT",
+        "xMm": 208.72,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "vca2Cv",
+        "label": "VCA 2 CV",
+        "xMm": 208.72,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "inverter1In",
+        "label": "INV 1 IN",
+        "xMm": 222.92,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "inverter1Out",
+        "label": "INV 1 OUT",
+        "xMm": 222.92,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "inverter2In",
+        "label": "INV 2 IN",
+        "xMm": 236.94,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "inverter2Out",
+        "label": "INV 2 OUT",
+        "xMm": 236.94,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "inverter2Cv",
+        "label": "INV 2 CV",
+        "xMm": 236.94,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "switch1In",
+        "label": "Switch 1 IN",
+        "xMm": 253.25,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "switch1Out",
+        "label": "Switch 1 OUT",
+        "xMm": 253.25,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "switch1Cv",
+        "label": "Switch 1 CV",
+        "xMm": 253.25,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "switch2In",
+        "label": "Switch 2 IN",
+        "xMm": 269.42,
+        "yMm": 14.96,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "switch2Out",
+        "label": "Switch 2 OUT",
+        "xMm": 269.42,
+        "yMm": 24.53,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio / CV"
+      },
+      {
+        "id": "switch2Cv",
+        "label": "Switch 2 CV",
+        "xMm": 269.42,
+        "yMm": 34.11,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxModTime",
+        "label": "FX MOD TIME",
+        "xMm": 321.45,
+        "yMm": 38.64,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxMad",
+        "label": "FX MAD!",
+        "xMm": 343.99,
+        "yMm": 38.64,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxModClk",
+        "label": "FX MOD CLK",
+        "xMm": 366.04,
+        "yMm": 38.64,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxDlyIn",
+        "label": "FX DLY in",
+        "xMm": 343.99,
+        "yMm": 74.31,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "fxModTune",
+        "label": "FX MOD TUNE",
+        "xMm": 321.45,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxRevIn",
+        "label": "FX REV in",
+        "xMm": 343.99,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "fxModFb",
+        "label": "FX MOD FB",
+        "xMm": 366.04,
+        "yMm": 83.68,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "fxDlyOut",
+        "label": "FX DLY out",
+        "xMm": 343.99,
+        "yMm": 114.61,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "fxRevOut",
+        "label": "FX REV out",
+        "xMm": 343.99,
+        "yMm": 123.88,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "audio"
+      },
+      {
+        "id": "lfoMod",
+        "label": "LFO MOD",
+        "xMm": 343.99,
+        "yMm": 164.08,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "lfoSquare",
+        "label": "LFO square",
+        "xMm": 343.99,
+        "yMm": 195.31,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "lfoTriangle",
+        "label": "LFO triangle",
+        "xMm": 343.99,
+        "yMm": 204.48,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "lfoSync",
+        "label": "LFO SYNC",
+        "xMm": 357.9,
+        "yMm": 204.48,
+        "direction": "in",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "trigger"
+      },
+      {
+        "id": "sensor1",
+        "label": "CV sensor 1",
+        "xMm": 328.51,
+        "yMm": 244.69,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
+      },
+      {
+        "id": "sensor2",
+        "label": "CV sensor 2",
+        "xMm": 358.88,
+        "yMm": 244.69,
+        "direction": "out",
+        "diameterMm": 3.2,
+        "socket": "pin",
+        "signal": "CV"
       }
     ],
     "controls": [

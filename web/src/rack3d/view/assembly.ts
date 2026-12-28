@@ -1,3 +1,5 @@
+import { pinsInView } from '../../model/desk/wiring.ts';
+import { patchOf } from '../../views/scene.ts';
 import * as THREE from 'three';
 import { interfaceScale } from '../../design/scale.ts';
 import { PALETTE } from '../../model/cableColor.ts';
@@ -99,6 +101,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
     room,
     picker,
     desk: () => props().desk ?? null,
+    pins: () => pinsInView(patchOf(props()), props().desk),
     studioVisible: () => props().studioEnvironment,
     opened: () => `${props().opened}:${!!props().desk}`,
   });

@@ -5,6 +5,7 @@ import { namesOnCable } from '../../model/tags.ts';
 import { cableKey, compareRacks, type ModuleChange } from './compareRacks.ts';
 import { createPlaces, inReadingOrder, type Places } from './places.ts';
 import { connectionWords } from '../../model/commands.ts';
+import { cableJoint } from '../../model/leads.ts';
 
 export type StepEnd = {
   jack: Endpoint;
@@ -12,6 +13,7 @@ export type StepEnd = {
   name: string;
   place: string;
   /** What the jack is, where that is known. */ role: 'output' | 'input' | null;
+  /** A bare pin and no jack. */ pin: boolean;
 };
 
 /** One thing to do by hand at the real rack. */
@@ -28,6 +30,8 @@ export type Step = {
   cableId?: string;
   /** What plugs into the two jacks, where that is worth saying. */
   plugs?: string;
+  /** Between the names of the two ends: an arrow, or a dash for a plain connection of two pins. */
+  joint?: '→' | '–';
   /** The modules it happens at. */
   instanceIds: readonly string[];
   /** Whether the old or the new state shows where it happens. */
@@ -49,6 +53,7 @@ function cableStep(
     name: places.jack(jack),
     place: rackOf(jack.instanceId) ?? places.of(jack.instanceId),
     role: places.role(jack),
+    pin: places.pin(jack),
   });
   const [first, second] = inReadingOrder(places, cable),
     ends = [end(first), end(second)] as const;
@@ -57,6 +62,7 @@ function cableStep(
     kind,
     ends,
     plugs: connectionWords(project, cable) ?? undefined,
+    joint: cableJoint(project, cable),
     cableId: cable.id,
     color: cable.color,
     note: cable.annotation,
