@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Button, Empty, IconButton, ListRow, Sheet, TextArea } from '../../design';
 import { useSavedText } from '../../views/useSavedText';
-import type { Project } from '../../generated/contracts';
+import type { RackInView } from '../../workbench/api';
 import { allCablesWords, countCables, TO_THE_DESK } from '../../model/cableCount';
 import { cablesAt } from '../../model/desk/around';
 import { placePatch } from '../model/savedPatch';
@@ -38,7 +38,7 @@ function PatchNote({ planner, id, note }: { planner: Planner; id: string; note: 
 
 type Props = {
   planner: Planner;
-  project: Project;
+  rack: RackInView;
   /** The name of the patch shown in the rack without being plugged in. */
   shown: { name: string } | null;
   asking: Asking;
@@ -56,7 +56,7 @@ type Props = {
 /** The list of saved patches with what can be done to each, and the questions that brings up. */
 export function PatchesSheet({
   planner,
-  project,
+  rack: { project, around },
   shown,
   asking,
   onAsk: setAsking,
@@ -70,7 +70,6 @@ export function PatchesSheet({
 }: Props) {
   const { patches, openPatch, unsavedCables } = planner,
     deleted = deletedOnes(planner.workspace).patches,
-    { around } = planner.workbench,
     count = countCables(project, cablesAt(around)),
     cables = count.rack + count.desk,
     pluggedIn = allCablesWords(count, TO_THE_DESK);

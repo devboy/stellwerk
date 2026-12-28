@@ -11,7 +11,7 @@ import { givingWay, type StudioStanding } from '../model/desk/studio.ts';
 export type Asked = {
   /** Null while the rack stood alone. */
   desk: Desk | null;
-  rack: string;
+  /** The rack that was in view when it was asked for, if one was. */ rack: string | null;
   standing: readonly Standing[];
   studio: readonly StudioStanding[];
   /** The racks there already were; only another one is the one that was asked for. */
@@ -31,7 +31,7 @@ export function landing(from: Asked, rack: string, name: string, size: Size, id:
           .map(({ thing }) => (things.length ? { ...thing, id: id() } : thing));
   const put: Thing[] = [...alone, { id: id(), rack, place: inSteps(place) }];
   return {
-    desk: from.desk?.id ?? { ownOf: from.rack },
+    desk: from.desk?.id ?? { ownOf: from.rack! },
     title: `Added ${aThing(name, { rack })}`,
     ops: [
       ...put.map((thing): DeskOp => ({ put: { thing } })),

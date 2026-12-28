@@ -8,25 +8,57 @@ import { equalEndpoints } from '../../model/projectIndex.ts';
 import { tagsOfCable } from '../../model/tags.ts';
 import { panelActions } from '../../views/focus/panelActions.ts';
 import { cableUnder, moduleOf } from '../../views/rackGesture.ts';
-import type { Action } from '../api.ts';
+import type { Action, RackInView } from '../api.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 import type { Chosen } from './chosen.ts';
 
+/** Copies the cable under the pointer into the hand, and says whether there was one. */
+export function copyPointedCable(w: WorkbenchInside): boolean {
+  const target = w.pointed()?.target,
+    cableId = target && cableUnder(target),
+    original = cableId ? w.wiring.project.patch.connections.find(({ id }) => id === cableId) : undefined;
+  if (original) w.takeCopy({ color: original.color ?? PALETTE[0]!, tags: tagsOfCable(w.tags.project, original.id) });
+  return !!original;
+}
+
+/** What goes into the hand by copying, and out of it again, whether or not a rack is in view. */
+export function handActions(w: WorkbenchInside, { empty, oneOrMore, ids }: Chosen, copy: () => void): Action[] {
+  const many = ids.length > 1 ? `${ids.length} modules` : 'the module';
+  return [
+    {
+      id: 'copy',
+      title: oneOrMore ? `Copy ${many} into the hand` : 'Copy what is under the pointer into the hand',
+      words: 'duplicate pipette same',
+      group: 'Modules',
+      keys: ['q', 'mod+d'],
+      when: () => empty,
+      run: copy,
+      hint: oneOrMore ? { label: 'Copy', rank: 2.4 } : undefined,
+    },
+    {
+      id: 'hand.empty',
+      title: 'Empty the hand',
+      group: 'Modules',
+      keys: ['q', 'mod+d'],
+      when: () => !empty,
+      run: w.putBack,
+    },
+  ];
+}
+
 /** Picking up, copying, placing, turning, locking and removing modules, and the settings on their panels. */
-export function moduleActions(
-  w: WorkbenchInside,
-  { ids, instances, placements, empty, primary, cables, cable, jack, carriesModules, oneOrMore, change }: Chosen,
-): Action[] {
-  const { project } = w,
+export function moduleActions(w: WorkbenchInside, rack: RackInView, chosen: Chosen): Action[] {
+  const { ids, instances, empty, primary, cables, cable, jack, carriesModules, oneOrMore, change } = chosen;
+  const { project } = rack,
     names = createNames(project);
-  const chosen = ids.flatMap(id => instances.get(id) ?? []),
+  const picked = ids.flatMap(id => instances.get(id) ?? []),
     many = ids.length > 1 ? `${ids.length} modules` : 'the module';
-  const rights = moduleRights(project, ids, w.modulesLocked);
+  const rights = moduleRights(project, ids, rack.modulesLocked);
   /** Does it unless a lock holds them; then that is said, with the way out. */
   const free = (work: () => void) => () => {
     if (rights.held === 'rack') w.refusesRebuild();
     else if (rights.held === 'modules') {
-      const locked = chosen.filter(item => item.locked).map(({ id }) => id);
+      const locked = picked.filter(item => item.locked).map(({ id }) => id);
       w.notify({
         text: `${locked.length === 1 ? `${names.module(locked[0]!)} is` : `${locked.length} modules are`} locked. Unlock to change.`,
         tone: 'problem',
@@ -64,16 +96,8 @@ export function moduleActions(
       w.copyModules(ids, ...holding());
       return;
     }
-    const target = w.pointed()?.target,
-      cableId = target && cableUnder(target),
-      original = cableId ? w.wiring.project.patch.connections.find(({ id }) => id === cableId) : undefined;
-    if (original) {
-      w.takeCopy({
-        color: original.color ?? PALETTE[0]!,
-        tags: tagsOfCable(w.tags.project, original.id),
-      });
-      return;
-    }
+    if (copyPointedCable(w)) return;
+    const target = w.pointed()?.target;
     const like = instances.get((target && moduleOf(target)) || '');
     const module = like && project.definitions.find(({ id }) => id === like.definitionId);
     if (module) w.takeNewModule(module, like.variant);
@@ -123,30 +147,13 @@ export function moduleActions(
       words: 'position hp row type',
       group: 'Modules',
       keys: ['shift+g'],
-      when: () => carriesModules || (oneOrMore && chosen.every(canMove)),
+      when: () => carriesModules || (oneOrMore && picked.every(canMove)),
       run: () => {
         if (carriesModules) w.openSheet('place');
         else if (primary) w.placeExactly(ids, primary);
       },
     },
-    {
-      id: 'copy',
-      title: oneOrMore ? `Copy ${many} into the hand` : 'Copy what is under the pointer into the hand',
-      words: 'duplicate pipette same',
-      group: 'Modules',
-      keys: ['q', 'mod+d'],
-      when: () => empty,
-      run: copy,
-      hint: oneOrMore ? { label: 'Copy', rank: 2.4 } : undefined,
-    },
-    {
-      id: 'hand.empty',
-      title: 'Empty the hand',
-      group: 'Modules',
-      keys: ['q', 'mod+d'],
-      when: () => !empty,
-      run: w.putBack,
-    },
+    ...handActions(w, chosen, copy),
     {
       id: 'module.add',
       title: 'Add a module',
@@ -173,17 +180,17 @@ export function moduleActions(
       words: 'rotate',
       group: 'Modules',
       keys: ['r'],
-      when: () => oneOrMore && chosen.every(canRotateInstance),
+      when: () => oneOrMore && picked.every(canRotateInstance),
       run: () => change(current => rotateModules(current, ids)),
       hint: { label: 'Turn', rank: 2.2 },
     },
     {
       id: 'module.lock',
-      title: chosen.every(({ locked }) => locked) ? `Unlock ${many}` : `Lock ${many} in place`,
+      title: picked.every(({ locked }) => locked) ? `Unlock ${many}` : `Lock ${many} in place`,
       group: 'Modules',
       keys: ['l'],
       when: () => oneOrMore,
-      run: () => change(current => lockModules(current, ids, !chosen.every(({ locked }) => locked))),
+      run: () => change(current => lockModules(current, ids, !picked.every(({ locked }) => locked))),
     },
     {
       id: 'module.park',
@@ -206,7 +213,7 @@ export function moduleActions(
         w.putDown();
       },
     },
-    ...(empty ? panelActions(w, ids) : []),
+    ...(empty ? panelActions(rack, ids) : []),
     {
       id: 'module.remove',
       title: `Remove ${many}`,

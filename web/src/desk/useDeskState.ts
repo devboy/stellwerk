@@ -33,7 +33,7 @@ export function useDeskState(
   desk: Desk | null,
   /** The other racks on the desk, as they are now. */
   standingRacks: ReadonlyMap<string, Project>,
-  rack: string,
+  /** The id of the rack in view, or null. */ rack: string | null,
   project: Project | undefined,
   rackName: string,
   /** The gear is wanted before there is any on the desk, to choose from. */ wantsGear: boolean,
@@ -47,14 +47,20 @@ export function useDeskState(
     offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
   const read = useOfferedRacks(offered.map(({ id }) => id));
   const racks = useMemo(
-    () => new Map([...heldOn(things), ...read, ...standingRacks, ...(project ? [[rack, project] as const] : [])]),
+    () =>
+      new Map([
+        ...heldOn(things),
+        ...read,
+        ...standingRacks,
+        ...(rack !== null && project ? [[rack, project] as const] : []),
+      ]),
     [things, read, standingRacks, rack, project],
   );
   const footprints = useFootprints(racks);
   const atHand = things.find(thing => thing.rack === rack);
-  /** The rack at hand stands on every desk, also before there is one. */
+  /** A rack at hand stands on every desk, also before there is one. */
   const onDesk = useMemo(
-    (): readonly Thing[] => (atHand ? things : [...deskOfOne(rack).things, ...things]),
+    (): readonly Thing[] => (atHand || rack === null ? things : [...deskOfOne(rack).things, ...things]),
     [atHand, things, rack],
   );
   const standing = useMemo(

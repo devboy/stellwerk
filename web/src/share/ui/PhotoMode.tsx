@@ -3,16 +3,18 @@ import { PhotoBar, PhotoSettings } from './PhotoControls.tsx';
 import { TimeBar } from './TimeBar.tsx';
 import { useLive, type Live } from './live.ts';
 import { usePhotoMode, type PhotoMode as Mode } from './usePhotoMode.ts';
-import type { Workbench } from '../../workbench/api.ts';
+import type { RackInView, Workbench } from '../../workbench/api.ts';
 import { Viewfinder, type Picture } from './Viewfinder.tsx';
 import './share.css';
 
 /** While a film is being set up, the last picture stays. */
 const NOTHING_YET: Picture = { frame: () => null };
 
+type Props = { workbench: Workbench; rack: RackInView; live: Live<Mode> };
+
 /** The rack in a large frame with a few words below it. More can be set beside it, and one key leaves only the picture. */
-export default function PhotoMode({ workbench, live }: { workbench: Workbench; live: Live<Mode> }) {
-  const mode = usePhotoMode(workbench);
+export default function PhotoMode({ workbench, rack, live }: Props) {
+  const mode = usePhotoMode(workbench, rack);
   useLive(live, mode);
   const { studio, ready, bare, more, work, viewfinder, settings, aspect, picture, hand, transport } = mode;
   if (!studio || !hand)

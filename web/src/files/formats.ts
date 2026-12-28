@@ -8,10 +8,13 @@ import { download } from '../workbench/fileActions.ts';
 
 export type Format = { id: string; title: string; run(): void };
 
-export function otherFormats({ project, document, patchName, notify, wiring, around }: Workbench): readonly Format[] {
+export function otherFormats({ rack, patchName, notify, wiring }: Workbench): readonly Format[] {
+  // Both are about a rack; the desk goes into a file of its own.
+  if (!rack) return [];
+  const { project, document, around } = rack;
   /** The desk's cables from the list the printed sheet is made of. */
   const onDesk = () => {
-    const desk = new Set(around?.cables.map(({ id }) => id));
+    const desk = new Set(around.cables.map(({ id }) => id));
     return patchSteps(wiring.project, wiring.rackOf).flatMap(({ cableId, ends, plugs, color, note }) => {
       if (!ends || !desk.has(cableId!)) return [];
       const [from, to] = ends.map(({ module, name }) => `${module} ${name}`);

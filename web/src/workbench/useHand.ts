@@ -10,6 +10,7 @@ import {
   stretchesOf,
   type Aim,
 } from '../model/moduleInHand';
+import { NOTHING_PATCHED } from '../model/patched';
 import { PALETTE } from '../model/cableColor';
 import type { RackHand } from './api';
 import { usePreference } from '../client/preferences';
@@ -21,7 +22,8 @@ import { moduleHandling } from './hand/moduleHandling';
 function useHeldIn(project: Project | undefined, held: Held) {
   // The cable, the jack or the module may have been removed by someone else in the meantime.
   const cable = useMemo(
-    () => (project && held.cable && heldCable(project, held.cable) ? held.cable : null),
+    // A loose one needs no rack: it may be for the desk.
+    () => (held.cable && heldCable(project ?? NOTHING_PATCHED, held.cable) ? held.cable : null),
     [project, held.cable],
   );
   const modules = useMemo(

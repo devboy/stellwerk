@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useRackName } from '../client/rackNames';
 import { Choice, Icon, IconButton, ListRow, Logo } from '../design';
 import type { BarThings } from '../desk/DeskBar';
-import { RACK_ID } from '../planning/model/workspace';
 import type { Feature, View, Workbench } from './api';
 import { phoneOffer, type PhoneOffer } from './phoneOffer';
 import { rackInBar } from './visiting';
@@ -10,7 +9,7 @@ import './phone.css';
 
 /** The one bar of a phone: who this is, what is shown and what else there is to look at, and how it is shown. */
 export function PhoneBar({
-  workbench: { document, project, shown, view, setView, camera },
+  workbench: { rack, shown, view, setView, camera },
   desk,
   features,
 }: {
@@ -20,8 +19,8 @@ export function PhoneBar({
 }) {
   const examples = features.find(feature => feature.examples)?.examples,
     given = features.find(({ title }) => title)?.title,
-    rackName = useRackName(document?.rack ?? RACK_ID),
-    { title } = rackInBar({ shown, title: given, rackName, project });
+    rackName = useRackName(rack?.id ?? ''),
+    { title } = rackInBar({ shown, title: given, rackName, project: rack?.project });
   const offer = phoneOffer({
     title: { ...title, about: given?.about },
     linked: !!shown?.visit,
@@ -46,7 +45,7 @@ export function PhoneBar({
             onClick={() => setListed(!listed)}
           >
             {offer.mark && <span className="rack-mark">{offer.mark}</span>}
-            <span className="rack-name">{offer.name}</span>
+            <span className="rack-name">{offer.name || 'Look at'}</span>
             <Icon name="down" size={16} />
           </button>
         </h1>

@@ -94,14 +94,15 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     { menuCableId } = scene;
   const { show: onDragInstead, tip } = useDragTip(hand.kind === 'empty' && !workbench.focusedId && !sheet);
   const slots: SceneSlots = {
-    cableMenu: menuCableId ? (
+    cableMenu: menuCableId && workbench.rack && (
       <CableMenu
         key={[...scene.selectedCableIds].join()}
         workbench={workbench}
+        rack={workbench.rack}
         cableIds={[...scene.selectedCableIds]}
         field={view.menuField}
       />
-    ) : null,
+    ),
     focusSheet:
       focused && hand.kind !== 'modules'
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />

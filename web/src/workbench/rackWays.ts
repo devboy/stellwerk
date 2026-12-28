@@ -1,3 +1,4 @@
+import type { Patched } from '../model/patched.ts';
 import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
 import { equalEndpoints, indexProject } from '../model/projectIndex.ts';
 import { jackStack } from '../model/stacks.ts';
@@ -55,7 +56,7 @@ export function jackAfter(project: Project, instanceId: string, portId: string |
 
 /** The cable that leads away from a jack, preferring the one that was followed here, and the jack at its other end. */
 export function otherEnd(
-  project: Project,
+  project: Patched,
   jack: Endpoint,
   followed: string | null,
 ): { cable: Connection; jack: Endpoint } | null {

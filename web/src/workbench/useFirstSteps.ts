@@ -42,7 +42,7 @@ function useZooming(wanted: boolean, camera: CameraRequest | undefined, zoomed: 
 
 /** Follows what a newcomer does, and says what to teach next. It is kept in the browser and ends for good. */
 export function useFirstSteps(
-  { hand, sheet, selection, focusedId, project, view }: Workbench,
+  { hand, sheet, selection, focusedId, rack, view }: Workbench,
   soundOn: boolean,
   camera: CameraRequest | undefined,
 ): { lesson: Lesson | null; did(deed: Deed): void } {
@@ -55,7 +55,9 @@ export function useFirstSteps(
     if (next !== latest.current) setProgress((latest.current = next));
   };
   const flat = view === '2D';
-  const lesson = lessonNow(progress, soundOn, !project.instances.length, flat);
+  const project = rack?.project;
+  // All there is to teach is about a rack.
+  const lesson = project ? lessonNow(progress, soundOn, !project.instances.length, flat) : null;
   const adds = sheet === 'modules' || (hand.kind === 'modules' && hand.modules.added.length > 0);
   const looks = !!focusedId || selection.kind === 'modules';
 
@@ -75,8 +77,8 @@ export function useFirstSteps(
   useEffect(() => {
     if (selection.kind !== 'cables') did('went-on');
   }, [selection]);
-  const before = useRef({ cables: project.patch.connections.length, hand: hand.kind });
-  const cables = project.patch.connections.length;
+  const before = useRef({ cables: project?.patch.connections.length ?? 0, hand: hand.kind });
+  const cables = project?.patch.connections.length ?? 0;
   useEffect(() => {
     if (before.current.hand === 'cable' && cables > before.current.cables) did('plugged');
     before.current = { cables, hand: hand.kind };

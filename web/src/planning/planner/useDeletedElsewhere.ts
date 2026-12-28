@@ -9,7 +9,7 @@ export function useDeletedElsewhere(
   latest: RefObject<Workbench>,
   store: ReturnType<typeof usePlanningWorkspace>,
   workspace: PlanningWorkspace | undefined | null,
-  openId: string,
+  openId: string | null,
   attempt: (work: () => Promise<unknown>) => Promise<boolean>,
 ) {
   const open = workspace?.versions.find(({ id }) => id === openId),

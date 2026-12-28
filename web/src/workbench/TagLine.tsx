@@ -1,3 +1,4 @@
+import { NOTHING_PATCHED } from '../model/patched';
 import { useRef, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { Button, Swatch } from '../design';
@@ -45,8 +46,10 @@ function FlowTagLine(props: Props) {
   );
 }
 
-const countWords = ({ workbench: { project, tagFilter }, between }: Props) =>
-  shownCablesWords(countCables(project, between, tagFilter.cables), countCables(project, between));
+const countWords = ({ workbench: { rack, tagFilter }, between }: Props) => {
+  const project = rack?.project ?? NOTHING_PATCHED;
+  return shownCablesWords(countCables(project, between, tagFilter.cables), countCables(project, between));
+};
 
 function Words({
   bar,

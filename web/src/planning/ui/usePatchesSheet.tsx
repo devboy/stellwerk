@@ -69,24 +69,27 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false);
   const isOpen = workbench.sheet === PATCHES,
-    { project, around } = workbench,
+    rack = workbench.rack,
+    project = rack?.project,
+    around = rack?.around ?? null,
     wanted = useRested(here),
     seen = isOpen ? planner?.patches.find(patch => patch.id === wanted && patch !== planner.openPatch) : undefined;
   const shown = useMemo(
-    () => (seen ? { project: placePatch(project, seen, around).project, marks: [], name: seen.name } : null),
+    () => (seen && project ? { project: placePatch(project, seen, around).project, marks: [], name: seen.name } : null),
     [project, seen, around],
   );
   useScenery(workbench, isOpen, {
     shown,
-    cables: isOpen ? allCables(shown?.project ?? project) : null,
+    cables: isOpen && project ? allCables(shown?.project ?? project) : null,
     light: null,
   });
-  if (!planner) return { actions: [], sheet: null, forPatch: undefined };
+  // A patch is plugged into a rack, so without one there is nothing to do with them.
+  if (!planner || !rack) return { actions: [], sheet: null, forPatch: undefined };
   const { patches, openPatch, unsavedCables } = planner,
     { openSheet } = workbench,
     deleted = deletedOnes(planner.workspace).patches;
   const chosen = patches.find(({ id }) => id === here) ?? openPatch ?? patches[0],
-    count = countCables(project, cablesAt(around)),
+    count = countCables(rack.project, cablesAt(around)),
     cables = count.rack + count.desk;
   const show = (next: Asking) => {
     if (!isOpen) {
@@ -235,7 +238,7 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     sheet: isOpen ? (
       <PatchesSheet
         planner={planner}
-        project={project}
+        rack={rack}
         shown={shown}
         asking={asking}
         onAsk={setAsking}

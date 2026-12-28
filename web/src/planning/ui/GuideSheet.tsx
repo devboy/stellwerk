@@ -44,7 +44,7 @@ export function GuideSheet({
   const title = pair ? 'Rebuild' : 'Patch guide',
     from = pair
       ? `From ${nameOf(pair.before)} to ${nameOf(pair.after)}`
-      : [planner.openPatch?.name, planner.open.name].filter(Boolean).join(' · ');
+      : [planner.openPatch?.name, planner.open?.name].filter(Boolean).join(' · ');
   const cables = count && allCablesWords(count);
   const close = () => workbench.openSheet(null);
   const hints = step
@@ -91,7 +91,7 @@ export function GuideSheet({
             {!listed.on && (
               <GuideWords
                 step={step}
-                project={pair ? (shown?.project ?? workbench.project) : workbench.wiring.project}
+                project={(pair && (shown?.project ?? workbench.rack?.project)) || workbench.wiring.project}
                 wholeNote={wholeNote.on}
               />
             )}

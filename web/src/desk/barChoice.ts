@@ -5,7 +5,7 @@ export type NamedThing = { id: string; kind: 'rack' | 'gear' };
  * What choosing a thing by its name in the bar does: a rack comes to hand, a device is chosen, and the camera goes to
  * that very thing, also when it is at hand already.
  */
-export const barChoice = ({ id, kind }: NamedThing, atHand: string) => ({
+export const barChoice = ({ id, kind }: NamedThing, atHand: string | null) => ({
   /** Whether another rack has to be opened first. */
   opens: kind === 'rack' && id !== atHand,
   chooses: kind === 'gear',

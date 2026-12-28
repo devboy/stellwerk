@@ -15,14 +15,16 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
     [link, setLink] = useState<Link | null>(null),
     [problem, setProblem] = useState(''),
     [copied, setCopied] = useState(false);
-  const rack = workbench.document?.rack,
-    project = workbench.project,
-    desk = whole ? (workbench.deskId ?? undefined) : undefined;
+  const inView = workbench.rack,
+    rack = inView?.document?.rack,
+    // Without a rack the desk is all there is to hand out.
+    desk = whole || !inView ? (workbench.deskId ?? undefined) : undefined;
   useEffect(() => {
     let current = true;
     setLink(null);
     setCopied(false);
     setProblem('');
+    if (!inView && !desk) return;
     backend()
       .makeLink({ rack, desk, notes })
       .then(
@@ -36,7 +38,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
     return () => {
       current = false;
     };
-  }, [rack, desk, notes, project]);
+  }, [rack, desk, notes, inView?.project ?? workbench.desk]);
 
   const address = link && linkTo(pageOfLinks(), link),
     long = !!address && address.length > LONGEST_SENSIBLE;
@@ -62,7 +64,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
       <h3 id="link-share-title" className="k-heading">
         A link to this {desk ? 'desk' : 'rack'}
       </h3>
-      {workbench.deskId && (
+      {workbench.deskId && inView && (
         <Choice
           label="What the link holds"
           value={whole ? 'desk' : 'rack'}

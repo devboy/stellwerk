@@ -1,18 +1,12 @@
 import type { Instance } from '../../generated/contracts';
 import { tookPanel } from '../lastPanels';
-import type { Workbench } from '../../workbench/api';
+import type { RackInView } from '../../workbench/api';
 import { choosePanel } from '../../model/commands';
 import { indexProject } from '../../model/projectIndex';
 import { Thumbnail } from '../ui/Thumbnail';
 
 /** Which faceplate the module has, each with a small picture. Nothing where there is only one. */
-export function PanelChoice({
-  workbench: { project, change },
-  instance,
-}: {
-  workbench: Workbench;
-  instance: Instance;
-}) {
+export function PanelChoice({ rack: { project, change }, instance }: { rack: RackInView; instance: Instance }) {
   const options = indexProject(project).panelsOf(instance.id);
   if (!options.length) return null;
   const choose = async (variant: string) => {
