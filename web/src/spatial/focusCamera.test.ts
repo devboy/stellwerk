@@ -17,6 +17,7 @@ import { createModuleGeometryLibrary, type ModuleKit } from '../rack3d/moduleObj
 import { createSurfaceLibrary } from '../rack3d/surfaces.ts';
 import { createCameraDirector, type CameraDirector } from '../rack3d/view/cameraDirector.ts';
 import { createFrame, type Due, type FrameParts } from '../rack3d/view/frame.ts';
+import type { SignalDesk } from '../rack3d/view/signalDesk.ts';
 import type { SpecialViews } from '../rack3d/view/specialViews.ts';
 import { createUpdates, type RackSceneProps } from '../rack3d/view/updates.ts';
 import type { SceneRack } from '../views/scene.ts';
@@ -89,7 +90,11 @@ const PLACES: { where: string; stands: THREE.Matrix4 }[] = [
   { where: ' of a turned rack', stands: new THREE.Matrix4().makeRotationY(Math.PI / 3).setPosition(700, 0, 150) },
 ];
 
-function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
+function createScene(
+  animations: boolean,
+  stands: THREE.Matrix4,
+  signalDesk: SignalDesk = { parts: () => [], wired: () => null, dispose() {} },
+): Scene {
   covering = [];
   const bounds = CABINET.bounds,
     rack = new THREE.Group(),
@@ -175,7 +180,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   };
   let director: CameraDirector;
   const views = createSpecialViews({
-    signalDesk: { parts: () => [], wired: () => null },
+    signalDesk,
     modules: modules as never,
     cables: cables as never,
     rig,
@@ -256,7 +261,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   );
   const follow = createUpdates({
     rack() {
-      views.remember();
+      views.recall();
       for (const id of IDS) set(id, homes.get(id)!);
       views.refresh();
     },
@@ -469,3 +474,57 @@ test('a module moved within its rack travels there; one of another rack with the
   scene.move('rack', CABINET.bounds.min.x + 60, 'another rack');
   assert.equal(scene.views.away(), false);
 });
+
+/** A desk with a device that the signal world takes in, which is moved while the view still has it elsewhere. */
+function movedWhileAway(close: boolean) {
+  const device = new THREE.Group();
+  const wired = {
+    ...PROJECT,
+    instances: [...PROJECT.instances, { id: 'device', definitionId: 'c', status: 'owned', values: {} }],
+    patch: { connections: [...PROJECT.patch.connections, cable('3', 'rack', 'device')] },
+  } as unknown as Project;
+  const scene = createScene(false, new THREE.Matrix4(), {
+    // Like the devices of a desk, it remembers where it stood when the view took note of it.
+    *parts() {
+      const home = device.position.clone();
+      yield [
+        'device',
+        {
+          object: device,
+          size: { width: 70, height: 128.5 },
+          panel: new THREE.Matrix4(),
+          place(seen: THREE.Matrix4) {
+            seen.decompose(device.position, device.quaternion, device.scale);
+            device.updateMatrixWorld(true);
+          },
+          restore() {
+            device.position.copy(home);
+            device.updateMatrixWorld(true);
+          },
+          awayJack: () => null,
+        },
+      ];
+    },
+    wired: () => ({ project: wired, caseBounds: CABINET.bounds }),
+    dispose() {},
+  });
+  signal(scene, true);
+  scene.run(SETTLE);
+  assert.notEqual(device.position.length(), 0, 'the view has taken it elsewhere');
+  // Closed in one step, the view is no longer open, and has the device until a frame brings it home.
+  if (close) signal(scene, false);
+  scene.views.recall();
+  device.position.set(100, 0, 0);
+  device.updateMatrixWorld(true);
+  scene.views.refresh();
+  scene.run(SETTLE);
+  if (!close) signal(scene, false);
+  scene.run(SETTLE);
+  assert.deepEqual(device.position.toArray(), [100, 0, 0]);
+}
+
+test('a device moved on the desk while an open view has it elsewhere is back at its new place afterwards', () =>
+  movedWhileAway(false));
+
+test('so is one moved right after the view was closed in one step, before a frame has brought it home', () =>
+  movedWhileAway(true));

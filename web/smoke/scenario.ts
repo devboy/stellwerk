@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import type { BrowserContextOptions } from 'playwright-core';
-import { openChrome } from './browser.ts';
+import { type Graphics, HAS_CHIP, openChrome } from './browser.ts';
 import { openProfile, type Profile } from './profile.ts';
 
 export const ROOT = resolve(import.meta.dirname, '../..');
@@ -19,11 +19,11 @@ export function scenario<Site extends Served>(
     site: Site,
     newProfile: (preferences?: Record<string, unknown>, device?: BrowserContextOptions) => Promise<Profile>,
   ) => Promise<void>,
-  /** `chip` draws with the computer's graphics chip, for what takes too long in software; a runner has none. */
-  graphics: 'software' | 'chip' = 'software',
+  graphics: Graphics = 'software',
 ) {
   // Only against a hang: every wait inside has its own end.
-  test(name, { timeout: 900_000 }, async () => {
+  const skip = graphics === 'only chip' && !HAS_CHIP && 'it takes minutes without a graphics chip';
+  test(name, { timeout: 900_000, skip }, async () => {
     const site = await serve(),
       profiles: Profile[] = [];
     const browser = await openChrome(graphics);
