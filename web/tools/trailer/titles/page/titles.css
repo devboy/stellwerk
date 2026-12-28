@@ -1,0 +1,109 @@
+@import '../../../../src/design/tokens.css';
+@import '../../../../src/design/brand.css';
+
+/* Pixels are pixels of the film. No shadow, no glow, no gradient. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+#titles {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--light);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.layer[hidden] {
+  display: none;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+
+/* A word's mask: its lower edge is the line it comes from, with room for what hangs below. */
+.rise {
+  display: grid;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.2em;
+  margin: 0 -0.08em;
+  line-height: 1;
+}
+.rise__inner {
+  display: block;
+  white-space: pre;
+} /* A crisp dark edge is all that sets the pointer off from what is under it. */
+.cursor__body {
+  fill: var(--light);
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.cursor__ring,
+.cursor__ring-casing {
+  fill: none;
+}
+.cursor__ring-casing {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.cursor__ring {
+  stroke: var(--lamp);
+  stroke-width: 3;
+}
+
+/* The end card. */
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  background: var(--dusk);
+}
+.end__lockup {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  color: var(--light);
+}
+.end__lockup .k-mark {
+  width: 224px;
+  height: 224px;
+}
+.end__lockup .k-wordmark {
+  display: block;
+  height: 106px;
+}
+/* It opens the film, so it stands larger than at the end. */
+.intro .end__lockup {
+  gap: 76px;
+}
+.intro .k-mark {
+  width: 314px;
+  height: 314px;
+}
+.intro .k-wordmark {
+  height: 148px;
+}
+.end__line {
+  font-size: 58px;
+  font-weight: 560;
+  color: var(--light);
+}
+.end__address {
+  font-size: 66px;
+  font-weight: 500;
+  color: var(--light-2);
+}

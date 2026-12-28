@@ -1,0 +1,4 @@
+/* The place a plug goes: the plug's own shape, faintly lit, waiting. */
+.logo-socket {
+  fill: var(--lit-more);
+}
