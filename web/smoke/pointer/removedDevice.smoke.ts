@@ -1,10 +1,10 @@
 // A device taken off the desk in the flat view is let go of by 3D: the switch back throws nothing.
 import { studio } from '../app.ts';
-import { startServer } from '../builtServer.ts';
+import { startSmallServer } from '../builtServer.ts';
 import { handIn3D } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
-scenario('pointer: the views switch after a device left the desk', startServer, async (server, newProfile) => {
+scenario('pointer: the views switch after a device left the desk', startSmallServer, async (server, newProfile) => {
   const { page } = await newProfile(),
     app = studio(page),
     device = page.locator('[data-thing-kind="gear"]');

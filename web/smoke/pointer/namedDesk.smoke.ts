@@ -3,10 +3,11 @@
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: a named desk', startServer, async (server, newProfile) => {
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     { page } = profile,
     app = studio(page);
   await page.goto(server.url);
@@ -82,7 +83,7 @@ scenario('pointer: a named desk', startServer, async (server, newProfile) => {
 });
 
 scenario('pointer: the keys of a list whose desks come late', startServer, async (server, newProfile) => {
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     { page } = profile,
     app = studio(page),
     atHand = page.locator('[data-testid=rack-menu] .rack-name'),

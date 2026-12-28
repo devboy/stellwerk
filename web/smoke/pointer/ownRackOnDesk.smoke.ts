@@ -1,10 +1,11 @@
 // A rack of one's own goes from the choice of what to add onto the desk, as it is after another window has changed it.
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: one of your racks is put on the desk', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     atHand = page.locator('[data-testid=rack-menu] .rack-name'),
     racks = page.getByTestId('planning-racks');

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { Locator, Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 type Box = { x: number; y: number; width: number; height: number };
@@ -30,7 +31,7 @@ async function rackBox(page: Page): Promise<Box> {
 }
 
 scenario('pointer: a deleted rack keeps its place on the desk', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     gear = app.gearOnDesk();
   const add = async (choice: RegExp) => {

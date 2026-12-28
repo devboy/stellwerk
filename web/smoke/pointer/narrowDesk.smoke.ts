@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import type { Locator } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: the bar of a named desk in a narrow window', startServer, async (server, newProfile) => {
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     { page } = profile,
     app = studio(page);
   await page.goto(server.url);

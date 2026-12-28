@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: a chip at the edge leads to the speakers', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     chip = page.getByRole('button', { name: /^Speakers [↖↑↗]/ });
   await page.setViewportSize({ width: 1440, height: 900 });

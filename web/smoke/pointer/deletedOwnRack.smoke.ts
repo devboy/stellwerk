@@ -2,12 +2,12 @@
 // reload; from the rack's menu and from the list, in 2D and in 3D.
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
-import { startServer } from '../builtServer.ts';
+import { startSmallServer } from '../builtServer.ts';
 import { scenario } from '../scenario.ts';
 
 scenario(
   'pointer: a deleted rack on a desk of its own comes back into view',
-  startServer,
+  startSmallServer,
   async (server, newProfile) => {
     const profile = await newProfile({ view: '2D' }),
       { page } = profile,
@@ -77,5 +77,4 @@ scenario(
     await app.undo();
     assert.equal(await name.textContent(), 'Night Shift');
   },
-  'chip',
 );

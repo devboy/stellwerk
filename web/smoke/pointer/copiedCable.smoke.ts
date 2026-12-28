@@ -1,10 +1,11 @@
 // A copy of a cable of the desk keeps its tags, also those no cable of the rack has.
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: a copied desk cable keeps its tag', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page);
   await page.goto(server.url);
   await app.see2D();

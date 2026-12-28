@@ -19,14 +19,14 @@ export function scenario<Site extends Served>(
     site: Site,
     newProfile: (preferences?: Record<string, unknown>, device?: BrowserContextOptions) => Promise<Profile>,
   ) => Promise<void>,
-  graphics: Graphics = 'software',
+  graphics: Graphics = 'any',
 ) {
   // Only against a hang: every wait inside has its own end.
   const skip = graphics === 'only chip' && !HAS_CHIP && 'it takes minutes without a graphics chip';
   test(name, { timeout: 900_000, skip }, async () => {
     const site = await serve(),
       profiles: Profile[] = [];
-    const browser = await openChrome(graphics);
+    const browser = await openChrome();
     try {
       await run(site, async (preferences, device) => {
         const profile = await openProfile(browser, new URL(site.url).origin, preferences, device);

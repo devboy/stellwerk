@@ -10,6 +10,9 @@ export type Profile = Awaited<ReturnType<typeof openProfile>>;
  */
 const PLAIN = { animations: false, studioEnvironment: false, slow3D: true };
 
+/** In 2D, and on a runner 3D is not built behind it: only once the page is asked for it, as on any computer too slow for it. */
+export const FLAT = { view: '2D', slow3D: false };
+
 /** While a runner's processor still draws 3D, the page can go more than half a minute without giving a new frame. */
 const PATIENCE_MS = 120_000;
 /** Without a request for this long, the page is done loading. */

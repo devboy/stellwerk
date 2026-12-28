@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from './app.ts';
-import { startEarlierServer, type BuiltServer } from './builtServer.ts';
+import { startSmallEarlierServer, type BuiltServer } from './builtServer.ts';
 import { apart, endsAt, handIn3D, PLUG_MM, STEPS, type World } from './hand.ts';
+import { FLAT } from './profile.ts';
 import { scenario } from './scenario.ts';
 
 /** What of the app may hold a back up, for the report of a back that stayed up. */
@@ -22,8 +23,7 @@ async function rackAndDevice(server: BuiltServer, page: Page) {
   await page.goto(server.url);
   await app.see2D();
   await app.putOnDesk('BeatStep Pro');
-  await page.keyboard.press('v');
-  await app.seeIn3D();
+  await app.changeTo3D();
   // How 3D opens depends on whether it was built before the device came: ask for the whole desk, as one does by the key.
   await page.keyboard.press('0');
 
@@ -90,7 +90,7 @@ async function rackAndDevice(server: BuiltServer, page: Page) {
     raise,
     fold,
     /** The first free jacks of the rack that are in sight. */
-    rackJacks: (await hand.jacks()).filter(jack => ['pam', 'metro', 'maths'].includes(jack.thing) && jack.at),
+    rackJacks: (await hand.jacks()).filter(jack => jack.thing === 'maths' && jack.at),
     deviceJack: () => hand.jack(thing, port),
     rest: async () => void (resting = await restingJack()),
   };
@@ -105,8 +105,8 @@ async function letGo(page: Page, whileChosen: () => Promise<void> = async () => 
   await unplug.waitFor({ state: 'hidden' });
 }
 
-scenario('desk cables, from the device to the rack', startEarlierServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+scenario('desk cables, from the device to the rack', startSmallEarlierServer, async (server, newProfile) => {
+  const { page } = await newProfile(FLAT),
     { app, hand, raise, fold, rackJacks, deviceJack, rest } = await rackAndDevice(server, page),
     { thing, port } = rackJacks[0]!;
   await hand.takeCable();
@@ -133,8 +133,8 @@ scenario('desk cables, from the device to the rack', startEarlierServer, async (
   assert.equal((await hand.report()).hung, hung, 'cables are still being worked out at rest');
 });
 
-scenario('desk cables, from the rack to the device', startEarlierServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+scenario('desk cables, from the rack to the device', startSmallEarlierServer, async (server, newProfile) => {
+  const { page } = await newProfile(FLAT),
     { app, hand, raise, fold, rackJacks } = await rackAndDevice(server, page),
     from = await hand.settled(rackJacks[1]!.thing, rackJacks[1]!.port);
   await hand.takeCable();
@@ -164,8 +164,8 @@ scenario('desk cables, from the rack to the device', startEarlierServer, async (
   await app.undo();
 });
 
-scenario('desk cables, pulled off by the plug', startEarlierServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+scenario('desk cables, pulled off by the plug', startSmallEarlierServer, async (server, newProfile) => {
+  const { page } = await newProfile(FLAT),
     { app, hand, raise, rackJacks } = await rackAndDevice(server, page),
     { thing, port } = rackJacks[0]!;
   await hand.takeCable();

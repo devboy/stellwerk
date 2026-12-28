@@ -6,6 +6,7 @@ import { handIn3D } from '../hand.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: every tag of the signal flow is whole', startServer, async (server, newProfile) => {
+  // The signal flow is drawn in 3D, which is built meanwhile.
   const { page } = await newProfile({ view: '2D' }),
     app = studio(page),
     hand = handIn3D(page);

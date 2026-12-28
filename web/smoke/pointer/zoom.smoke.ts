@@ -1,37 +1,14 @@
 // The flat view zoomed with the pointer, and worked in while it is close.
 import assert from 'node:assert/strict';
-import type { Locator, Page } from 'playwright-core';
+import type { Locator } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
-
-/** Where the flat view's camera has come to rest. */
-const camera = (page: Page) =>
-  page.locator('.rack2d-scene').evaluate(async scene => {
-    let seen = '';
-    for (let still = 0; still < 30; still = scene.style.transform === seen ? still + 1 : 0) {
-      seen = scene.style.transform;
-      await new Promise(requestAnimationFrame);
-    }
-    return seen;
-  });
-
-async function middle(element: Locator) {
-  const { x, y, width, height } = (await element.boundingBox())!;
-  return { x: x + width / 2, y: y + height / 2, width };
-}
-
-/** A trackpad pinch as the browser reports it: the wheel turned with Ctrl, negative to come closer. */
-async function pinch(page: Page, at: { x: number; y: number }, turn: number, times: number) {
-  await page.mouse.move(at.x, at.y);
-  await page.keyboard.down('Control');
-  for (let step = 0; step < times; step++) await page.mouse.wheel(0, turn);
-  await page.keyboard.up('Control');
-  return camera(page);
-}
+import { camera, middle, pinch } from '../zooming.ts';
 
 scenario('pointer: the flat view zooms, and is worked in close up', startServer, async (server, newProfile) => {
-  const { page, quiet } = await newProfile({ view: '2D' }),
+  const { page, quiet } = await newProfile(FLAT),
     app = studio(page),
     flat = page.getByTestId('rack2d'),
     jack = (id: string) => flat.getByTestId(`rack-port-pam-${id}`),
@@ -119,14 +96,6 @@ scenario('pointer: the flat view zooms, and is worked in close up', startServer,
   }
   await page.setViewportSize(window);
   await page.keyboard.press('0');
-
-  const left = await pinch(page, await middle(bluebox), -20, 6);
-  await page.keyboard.press('v');
-  await app.seeIn3D();
-  await flat.waitFor({ state: 'detached' });
-  await page.keyboard.press('v');
-  await app.see2D();
-  assert.equal(await camera(page), left, 'the view is where it was left');
 
   // With a cable in hand the button still fits, and leaves the cable its colour; the key 0 colours it and moves nothing.
   const inHand = page.getByRole('group', { name: 'Colour' }),

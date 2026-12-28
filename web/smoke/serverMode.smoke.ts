@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import { studio } from './app.ts';
 import { startServer } from './builtServer.ts';
+import { FLAT } from './profile.ts';
 import { scenario } from './scenario.ts';
 
 scenario('server mode', startServer, async (server, newProfile) => {
   // In 2D: 3D is the same page in both modes and is looked at in the other one.
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     app = studio(profile.page);
 
   await profile.page.goto(server.url);
@@ -14,7 +15,6 @@ scenario('server mode', startServer, async (server, newProfile) => {
   const { from, to } = await app.moveElsewhere('grit');
   assert.notDeepEqual(to, from);
 
-  await app.seeAllLoaded();
   await profile.quiet();
   await profile.page.reload();
   await app.standsAt('grit', to);

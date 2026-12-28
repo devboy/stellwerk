@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright-core';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 /** Those of the example one starts with: Night Shift and a TR-1000 beside it. */
@@ -36,7 +37,7 @@ function deskOf(page: Page) {
 }
 
 scenario('pointer: the last rack of a desk deleted in another window', startServer, async (server, newProfile) => {
-  const profile = await newProfile({ view: '2D' }),
+  const profile = await newProfile(FLAT),
     { page } = profile,
     here = deskOf(page);
   await page.goto(server.url);

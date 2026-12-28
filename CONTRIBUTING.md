@@ -107,7 +107,7 @@ A change that people see or touch comes with a test that does it with the pointe
 - `studio(page)` has what one does with keys and in the flat view: `addModule`, `patch`, `tagChosenCable`, `putOnDesk`, `undo`, `saved`, `copyLink`.
 - `handIn3D(page)` is the hand in 3D: `settled` finds a jack once it holds still, `place` any other thing, `click` and `takeCable` do what they say, and `until` waits for whatever has to happen and says so if it does not.
 
-Wait for what happens, never for a time. `make build VITE_TEST_HOOKS=1`, then `make smoke-pointer ONLY="part of the name"`. The room is switched off, as it takes minutes without a graphics chip. See the test fail without your change once; a test that can't fail is no use.
+Wait for what happens, never for a time. `make build VITE_TEST_HOOKS=1`, then `make smoke-pointer ONLY="part of the name"`. On a Mac its graphics chip draws, which takes seconds; `SOFTWARE=1` draws as GitHub's machines do, slowly, and the app then finds the computer slow. A test that stays in 2D opens its page with `FLAT`, one in 3D that is not about a full rack with `startSmallServer`: both save it most of its time there. The room is switched off, as it takes minutes without a graphics chip. See the test fail without your change once; a test that can't fail is no use.
 
 ### The nightly walk
 

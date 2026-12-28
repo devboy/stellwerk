@@ -2,12 +2,13 @@
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 const WHY = 'Two modules would lie on each other.';
 
 scenario('pointer: a step that can never be undone holds nothing up', startServer, async (server, newProfile) => {
-  const { page, problems } = await newProfile({ view: '2D' }),
+  const { page, problems } = await newProfile(FLAT),
     app = studio(page);
   await page.goto(server.url);
   await app.see2D();

@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
+import { FLAT } from '../profile.ts';
 import { scenario } from '../scenario.ts';
 
 scenario('pointer: another rack of the desk is taken to hand', startServer, async (server, newProfile) => {
-  const { page } = await newProfile({ view: '2D' }),
+  const { page } = await newProfile(FLAT),
     app = studio(page),
     atHand = (name: string, on = page) => on.locator('[data-testid=rack-menu] .rack-name', { hasText: name }).waitFor(),
     besides = (on = page) => on.locator('[data-testid=rack2d] [data-thing-kind="rack"]');
