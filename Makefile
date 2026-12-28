@@ -55,8 +55,10 @@ check-go: check-gofmt
 check-types: web/node_modules
 	npm --prefix web run check
 
+# TESTS narrows it to some folders or files; CI does, by what has changed (tools/ci).
+TESTS ?= web/src web/bridge web/tools web/walk tools
 check-node: web/node_modules
-	node --experimental-strip-types --test $$(find web/src web/bridge web/tools web/walk tools -name '*.test.ts' -o -name '*.test.mjs' | sort)
+	node --experimental-strip-types --test $$(find $(TESTS) -name '*.test.ts' -o -name '*.test.mjs' | sort -u)
 
 check-format: web/node_modules
 	$(PRETTIER) --check
@@ -105,9 +107,13 @@ smoke:
 	$(MAKE) site BASE=/stellwerk/ VITE_AGENT=1
 	$(MAKE) smoke-agent
 
+# SHARD=1/4 runs only that part of the files of `smoke-browser` or `smoke-pointer`; CI runs the parts side by side.
+part = $(if $(SHARD),$$(node tools/ci/shards.mjs $(SHARD) $(1)),$(1))
+
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
-	node --experimental-strip-types --test --test-concurrency=1 web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs
+	files="$(call part,web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs)" && \
+		node --experimental-strip-types --test --test-concurrency=1 $$files
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 # ONLY runs the scenarios whose name holds it.
@@ -116,7 +122,8 @@ smoke-desk:
 
 # What the author of a change shows with the pointer, one file each: CONTRIBUTING.md says how. The same build.
 smoke-pointer:
-	node --experimental-strip-types --test --test-concurrency 1 $(if $(ONLY),--test-name-pattern "$(ONLY)") web/smoke/pointer/*.smoke.ts
+	files="$(call part,web/smoke/pointer/*.smoke.ts)" && \
+		node --experimental-strip-types --test --test-concurrency 1 $(if $(ONLY),--test-name-pattern "$(ONLY)") $$files
 
 # Needs no build: renders the app's sounds from their source.
 smoke-sounds:

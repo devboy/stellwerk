@@ -1,45 +1,90 @@
 name: CI
 
+# Runs what a change calls for. Which part of the repository calls for what is said in tools/ci/areas.mjs alone.
 on:
   pull_request:
   push:
     # `join/` is what tools/release/join.mjs checks before exactly that commit becomes main.
     branches: [main, 'join/**']
+  # Everything once a night, whatever has changed.
+  schedule:
+    - cron: '41 1 * * *'
   workflow_dispatch:
+    inputs:
+      since:
+        description: Run only what changed since this commit (the full hash); everything when empty
+        default: ''
 
 permissions:
   contents: read
 
-# A newer push takes over: each job that tests cancels the same job of an older run. The older run then can't publish,
-# because publishing needs all of them. The job that publishes is in no such group, so it is never cut off, and it can't
-# come after that of a newer run: that one's tests only finish once the older tests are over or cancelled.
+# A newer push to a pull request takes over. Every other run has a group of its own and is never cut off.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  # A commit that was checked as a join is not checked again on main: the page that was tried there is published.
-  tried:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  select:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       actions: read
+      deployments: read
     outputs:
-      run: ${{ steps.find.outputs.run }}
+      run: ${{ steps.plan.outputs.run }}
+      targets: ${{ steps.plan.outputs.targets }}
+      tests: ${{ steps.plan.outputs.tests }}
+      tried: ${{ steps.plan.outputs.tried }}
     steps:
-      - id: find
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The merge GitHub makes of a pull request and, as its first parent, the branch it goes into.
+          fetch-depth: 2
+      - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success" \
-            -q '[.workflow_runs[] | select(.head_branch | startswith("join/")) | .id][0] // ""')
-          echo "run=$run" >> "$GITHUB_OUTPUT"
+          SINCE: ${{ inputs.since }}
+        run: node tools/ci/plan.mjs
 
-  go:
-    needs: tried
-    if: ${{ !cancelled() && !needs.tried.outputs.run }}
+  # For every change: what must not get into a public repository, and that the choice of jobs still fits the code.
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make check-content
+      - run: node --test tools/ci/*.test.mjs
+
+  # Types, format, the tests that need no browser, and the sounds: of each only what is called for.
+  unit:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'unit')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: ci-${{ github.ref }}-go
-      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - if: needs.select.outputs.targets
+        env:
+          TARGETS: ${{ needs.select.outputs.targets }}
+          TESTS: ${{ needs.select.outputs.tests }}
+        run: |
+          # shellcheck disable=SC2086 # each target is a word of its own
+          make -j $TARGETS
+      - if: contains(fromJSON(needs.select.outputs.run), 'sounds')
+        run: make smoke-sounds
+
+  go:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'go')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,30 +96,11 @@ jobs:
           go-version: stable
       - run: make check-go
 
-  web:
-    needs: tried
-    if: ${{ !cancelled() && !needs.tried.outputs.run }}
+  server:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'server')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: ci-${{ github.ref }}-web
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/toolchain
-      - run: make -j check-content check-types check-node check-format
-      - run: make smoke-sounds
-
-  build:
-    needs: tried
-    if: ${{ !cancelled() && !needs.tried.outputs.run }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: ci-${{ github.ref }}-build
-      cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,21 +119,14 @@ jobs:
 
   # What is done with the pointer, most of it in 3D, which takes minutes where there is no graphics chip: side by side.
   desk:
-    needs: tried
-    if: ${{ !cancelled() && !needs.tried.outputs.run }}
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'desk')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: from the device, make: smoke-desk ONLY="from the device" }
-          - { name: from the rack, make: smoke-desk ONLY="from the rack" }
-          - { name: pointer, make: smoke-pointer }
-    name: desk (${{ matrix.name }})
-    concurrency:
-      group: ci-${{ github.ref }}-desk-${{ matrix.name }}
-      cancel-in-progress: true
+        from: [device, rack]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,23 +136,45 @@ jobs:
         with:
           # The scenarios ask the app about jacks and cables, which only such a build answers. It is not published.
           target: build VITE_TEST_HOOKS=1
-      - run: xvfb-run -a make ${{ matrix.make }}
+      - run: xvfb-run -a make smoke-desk ONLY="from the ${{ matrix.from }}"
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: smoke-desk-${{ matrix.name }}
+          name: smoke-desk-${{ matrix.from }}
+          path: build/smoke
+          if-no-files-found: ignore
+
+  pointer:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'pointer')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: ./.github/actions/make-with-faces
+        with:
+          target: build VITE_TEST_HOOKS=1
+      - run: xvfb-run -a make smoke-pointer SHARD=${{ matrix.part }}/${{ strategy.job-total }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-pointer-${{ matrix.part }}
           path: build/smoke
           if-no-files-found: ignore
 
   # The released bridge and a page built to take an agent, end to end. That page is not published.
   agent:
-    needs: tried
-    if: ${{ !cancelled() && !needs.tried.outputs.run }}
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'agent')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: ci-${{ github.ref }}-agent
-      cancel-in-progress: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -150,62 +191,46 @@ jobs:
           path: build/smoke
           if-no-files-found: ignore
 
+  # The page as it is published, used once in a browser. Not built again where this commit was already tried as a join.
   page:
-    needs: tried
-    if: ${{ !cancelled() }}
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'page') && !needs.select.outputs.tried
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: read
-    concurrency:
-      group: ci-${{ github.ref }}-page
-      cancel-in-progress: true
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: ${{ !needs.tried.outputs.run }}
-        uses: ./.github/actions/toolchain
-      - if: ${{ !needs.tried.outputs.run }}
-        uses: ./.github/actions/make-with-faces
+      - uses: ./.github/actions/toolchain
+      - uses: ./.github/actions/make-with-faces
         with:
           target: site VITE_AGENT=1
-      # Before the page is kept for publishing, so that what is published has been used once in a browser.
-      - if: ${{ !needs.tried.outputs.run }}
-        run: xvfb-run -a make smoke-browser
+      - run: xvfb-run -a make smoke-browser SHARD=${{ matrix.part }}/${{ strategy.job-total }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: smoke-browser
+          name: smoke-browser-${{ matrix.part }}
           path: build/smoke
           if-no-files-found: ignore
-      - if: startsWith(github.ref, 'refs/heads/join/')
+      # Kept for publishing. Every part builds the same page, and publishing waits for all of them.
+      - if: >-
+          matrix.part == 1 && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+          && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/join/'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tried-page
           path: build/site
           include-hidden-files: true
           retention-days: 2
-      - if: needs.tried.outputs.run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: tried-page
-          path: build/site
-          run-id: ${{ needs.tried.outputs.run }}
-          github-token: ${{ github.token }}
-      # A page left open over this release still finds the parts it has not loaded yet.
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: node tools/release/keepPreviousAssets.mjs build/site
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: build/site
 
-  # The one status a branch rule has to require of a pull request.
+  # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
-    if: always() && github.event_name == 'pull_request'
-    needs: [go, web, build, desk, agent, page]
+    if: always()
+    needs: [select, content, unit, go, server, desk, pointer, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -213,12 +238,33 @@ jobs:
       - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: exit 1
 
+  # Of two pushes in a row the older may get this far last. It then leaves publishing to the newer one, which has
+  # checked everything that is not published yet, the older change included.
+  newest:
+    needs: [select, checks]
+    if: >-
+      !cancelled() && needs.checks.result == 'success' && contains(fromJSON(needs.select.outputs.run), 'page')
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      is: ${{ steps.tip.outputs.is }}
+    steps:
+      - id: tip
+        run: |
+          tip=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          echo "is=$([ "$tip" = "$GITHUB_SHA" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   publish:
-    if: ${{ !cancelled() && !failure() && needs.page.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
-    needs: [go, web, build, desk, agent, page]
+    needs: [select, newest]
+    if: ${{ !cancelled() && needs.newest.outputs.is == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -227,5 +273,20 @@ jobs:
     concurrency:
       group: pages
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The page that was tried: in the run of the join, or else in this one.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tried-page
+          path: build/site
+          run-id: ${{ needs.select.outputs.tried || github.run_id }}
+          github-token: ${{ github.token }}
+      # A page left open over this release still finds the parts it has not loaded yet.
+      - run: node tools/release/keepPreviousAssets.mjs build/site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/site
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
