@@ -167,10 +167,10 @@ export type OverlayContent = {
 
 /** What floats over a thing of the desk: its grip while it is chosen, and in the hand whether it fits. */
 function thingContent({ desk, cableInHand, modulesInHand }: Showing): OverlayContent['thing'] {
-  const { inHand = null, selectedThing = null, pointedThing = null, things = [] } = desk ?? {};
+  const { inHand = null, selectedThing = null, fixedThing, pointedThing = null, things = [] } = desk ?? {};
   const nameOf = (thing: string) => things.find(({ id }) => id === thing)?.name;
   if (!inHand) {
-    const takes = cableInHand || modulesInHand ? null : selectedThing,
+    const takes = cableInHand || modulesInHand || selectedThing === fixedThing ? null : selectedThing,
       // The chosen thing has its menu to name it.
       title = !selectedThing && pointedThing ? nameOf(pointedThing) : undefined;
     return { takes, label: title ? { title } : null };
