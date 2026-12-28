@@ -96,6 +96,13 @@ jobs:
           done
           node --experimental-strip-types web/tools/pictures/report.ts build/pictures/before build/pictures/now build/pictures/out > build/pictures/report.txt || true
           { echo '## Pictures against the day before'; echo; sed 's/^/    /' build/pictures/report.txt; } | tee -a "$GITHUB_STEP_SUMMARY"
+      # Where it goes wrong the night turns red.
+      - if: ${{ !cancelled() && !inputs.walks }}
+        run: |
+          make site BASE=/stellwerk/
+          if make smoke-picture; then said='is as it should be'; else said='is **not** as it should be, see the log'; fi
+          printf '## The picture on the share page\n\nIt %s.\n' "$said" >> "$GITHUB_STEP_SUMMARY"
+          [ "$said" = 'is as it should be' ]
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
