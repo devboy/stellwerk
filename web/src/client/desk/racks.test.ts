@@ -8,6 +8,7 @@ import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
 import { tagsOfDesk } from '../../model/desk/cableTags.ts';
 import { namesOnCable, tagCables } from '../../model/tags.ts';
+import { openLastRack } from '../inView/lastRack.ts';
 import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
 
 const project = (name: string): Project => ({
@@ -551,16 +552,17 @@ const gearOnly = (id: string): DeskOp[] => [{ put: { thing: { id, gear: 'x/y', p
 const standing = (racks: ReturnType<typeof open>['racks']) =>
   racks.desk()?.desk.things.map(thing => thing.rack ?? thing.id) ?? null;
 
-test('a last rack that is gone at the start gives way to the first one, with its desk', async () => {
+test('a last rack that is gone at the start gives way to the first one, with its desk', async t => {
   const desks = deskShelf();
   const before = open(desks);
   await before.take('rack');
   await before.racks.changeDesk(gearOnly('box'), 'gear');
-  const { racks, take, shown, lose } = open(desks);
+  const { racks, shown, lose } = open(desks);
   lose('b');
-  assert.equal(await take('b'), false, 'so that the start takes the first one instead');
-  assert.equal(racks.state().snapshot, null);
-  assert.equal(await take('rack'), true);
+  const storage = { getItem: () => JSON.stringify({ rack: 'b' }) };
+  Object.assign(globalThis, { window: { sessionStorage: storage } });
+  t.after(() => void delete (globalThis as { window?: unknown }).window);
+  assert.equal(await openLastRack(racks.take), true);
   await settled();
   assert.deepEqual([shown(), racks.state().document, standing(racks)], ['rack 0', null, ['rack', 'box']]);
 });
