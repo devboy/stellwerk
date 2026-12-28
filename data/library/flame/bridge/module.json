@@ -1,0 +1,111 @@
+{
+  "id": "flame/bridge",
+  "manufacturer": "Flame",
+  "model": "Bridge",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 12,
+  "description": "One end of a passive bridge of eight jacks: the set is two of these 2 HP panels on an 80 cm ribbon cable, each jack wired to the same one at the far end. Jacks 1 to 4, and 5 to 8, are normalled together, so they also serve as long-distance multiples.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "jack1",
+      "label": "1",
+      "xMm": 4.91,
+      "yMm": 14.78,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack2",
+      "label": "2",
+      "xMm": 4.91,
+      "yMm": 25.57,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack3",
+      "label": "3",
+      "xMm": 5.0,
+      "yMm": 36.77,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack4",
+      "label": "4",
+      "xMm": 5.08,
+      "yMm": 48.15,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack5",
+      "label": "5",
+      "xMm": 5.0,
+      "yMm": 80.19,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack6",
+      "label": "6",
+      "xMm": 5.0,
+      "yMm": 90.98,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack7",
+      "label": "7",
+      "xMm": 5.0,
+      "yMm": 101.94,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack8",
+      "label": "8",
+      "xMm": 5.16,
+      "yMm": 113.31,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 4.15
+    },
+    {
+      "x": 5.0,
+      "y": 124.18
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://flame.fortschritt-musik.de/flame2/news.html",
+      "label": "Maker news page, 30.06.2025: two 2 HP panels, eight jacks each, passive, 12 mm deep"
+    },
+    {
+      "url": "https://schneidersladen.de/en/flame-bridge",
+      "label": "Dealer page: pictures of the panels. The power it lists is not used, the maker says there is none"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

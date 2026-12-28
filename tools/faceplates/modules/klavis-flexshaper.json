@@ -1,0 +1,380 @@
+{
+  "variants": {
+    "klavis/flexshaper": {
+      "finish": "satin",
+      "panel": "#d9d7cd",
+      "ink": "#19191b",
+      "black": "#151517",
+      "white": "#f2f2ee"
+    }
+  },
+  "screwStyle": "oval",
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 15.28,
+      "y": 20.82,
+      "d": 3,
+      "color": "#8d8a7e",
+      "lit": false
+    },
+    {
+      "x": 15.2,
+      "y": 24.93,
+      "d": 3,
+      "color": "#8d8a7e",
+      "lit": false
+    },
+    {
+      "x": 11.68,
+      "y": 29.81,
+      "d": 3,
+      "color": "#a08a62",
+      "lit": false
+    },
+    {
+      "x": 15.2,
+      "y": 108.11,
+      "d": 3.2,
+      "color": "#d9c94a",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        0.0,
+        0.0,
+        30.48,
+        7.97
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0
+    },
+    {
+      "box": [
+        0.0,
+        120.19,
+        30.48,
+        8.31
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0
+    },
+    {
+      "box": [
+        0.0,
+        11.14,
+        1.32,
+        105.54
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 1
+    },
+    {
+      "box": [
+        29.16,
+        11.14,
+        1.32,
+        105.54
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 1
+    },
+    {
+      "line": [
+        [
+          2.72,
+          35.81
+        ],
+        [
+          27.76,
+          35.81
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          2.72,
+          49.86
+        ],
+        [
+          27.76,
+          49.86
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          2.72,
+          63.91
+        ],
+        [
+          27.76,
+          63.91
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          2.72,
+          77.96
+        ],
+        [
+          27.76,
+          77.96
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          2.72,
+          92.01
+        ],
+        [
+          27.76,
+          92.01
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "text": "Flexshaper",
+      "at": [
+        2.64,
+        2.58
+      ],
+      "cap": 2.9,
+      "length": 15.4,
+      "align": "start",
+      "color": "$white",
+      "slant": 12,
+      "weight": 600
+    },
+    {
+      "text": "VC Signal Shaper",
+      "at": [
+        4.74,
+        5.85
+      ],
+      "cap": 1.5,
+      "length": 15,
+      "align": "start",
+      "color": "$white",
+      "weight": 700
+    },
+    {
+      "text": "Klavis",
+      "at": [
+        20.38,
+        124.19
+      ],
+      "cap": 2.8,
+      "length": 11,
+      "color": "$white",
+      "weight": 800
+    },
+    {
+      "text": "Input",
+      "at": [
+        7.99,
+        15.81
+      ],
+      "cap": 1.8,
+      "length": 5.8,
+      "weight": 700
+    },
+    {
+      "text": "Clip",
+      "at": [
+        15.2,
+        17.6
+      ],
+      "cap": 1.8,
+      "length": 4,
+      "weight": 700
+    },
+    {
+      "text": "Gain",
+      "at": [
+        22.31,
+        15.21
+      ],
+      "cap": 1.8,
+      "length": 5,
+      "weight": 700
+    },
+    {
+      "box": [
+        3.86,
+        27.41,
+        22.49,
+        4.97
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 2.4
+    },
+    {
+      "text": "Bipolar",
+      "at": [
+        19.24,
+        29.85
+      ],
+      "cap": 1.8,
+      "length": 7.8,
+      "color": "$white",
+      "weight": 700
+    },
+    {
+      "text": "Ceiling",
+      "at": [
+        15.11,
+        38.25
+      ],
+      "cap": 1.8,
+      "length": 9.0,
+      "weight": 700
+    },
+    {
+      "dot": [
+        25.82,
+        47.97
+      ],
+      "r": 0.75
+    },
+    {
+      "text": "Mid-up",
+      "at": [
+        15.11,
+        52.13
+      ],
+      "cap": 1.8,
+      "length": 7.7,
+      "weight": 700
+    },
+    {
+      "dot": [
+        27.41,
+        56.11
+      ],
+      "r": 0.75
+    },
+    {
+      "text": "Halfway",
+      "at": [
+        15.11,
+        66.18
+      ],
+      "cap": 1.8,
+      "length": 9.0,
+      "weight": 700
+    },
+    {
+      "dot": [
+        22.31,
+        66.56
+      ],
+      "r": 0.75
+    },
+    {
+      "text": "Mid-down",
+      "at": [
+        15.11,
+        80.23
+      ],
+      "cap": 1.8,
+      "length": 10.2,
+      "weight": 700
+    },
+    {
+      "dot": [
+        17.22,
+        84.21
+      ],
+      "r": 0.75
+    },
+    {
+      "text": "Floor",
+      "at": [
+        15.11,
+        94.28
+      ],
+      "cap": 1.8,
+      "length": 6.4,
+      "weight": 700
+    },
+    {
+      "dot": [
+        18.8,
+        104.17
+      ],
+      "r": 0.75
+    },
+    {
+      "box": [
+        2.81,
+        106.06,
+        10.19,
+        7.88
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.8
+    },
+    {
+      "text": "Unipolar",
+      "at": [
+        7.91,
+        108.12
+      ],
+      "cap": 1.7,
+      "length": 9,
+      "color": "$white",
+      "weight": 700
+    },
+    {
+      "box": [
+        17.22,
+        106.06,
+        10.19,
+        7.88
+      ],
+      "free": true,
+      "fill": "$black",
+      "radius": 0.8
+    },
+    {
+      "text": "Bipolar",
+      "at": [
+        22.31,
+        108.12
+      ],
+      "cap": 1.7,
+      "length": 7.8,
+      "color": "$white",
+      "weight": 700
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "after-later-audio/g-and-t",
+  "manufacturer": "After Later Audio",
+  "model": "G&T",
+  "aliases": [
+    "G&T Gates and Triggers"
+  ],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "A gate and trigger converter: the upper half gives triggers at the rise and the fall of a gate, the lower half turns a trigger into a gate of set length with a trigger at its end. The trigger input takes the fall output when nothing is patched.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20210910035934/https://afterlateraudio.com/products/gt-gates-and-triggers",
+    "label": "Maker shop page (archived 2021-09-10): 2 HP, 12V: 25mA, -12V: 8mA"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE IN",
+      "xMm": 5.28,
+      "yMm": 30.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "rise",
+      "label": "RISE",
+      "xMm": 5.28,
+      "yMm": 41.74,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "fall",
+      "label": "FALL",
+      "xMm": 5.28,
+      "yMm": 53.98,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.28,
+      "yMm": 88.77,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gateFall",
+      "label": "GATE FALL",
+      "xMm": 5.28,
+      "yMm": 101.01,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gateOut",
+      "label": "GATE OUT",
+      "xMm": 5.28,
+      "yMm": 112.97,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "gateLength",
+      "label": "GATE LENGTH",
+      "kind": "knob",
+      "xMm": 5.28,
+      "yMm": 71.42,
+      "diameterMm": 9.1,
+      "default": 5,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.88,
+      "y": 2.83
+    },
+    {
+      "x": 5.28,
+      "y": 125.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20210910035934/https://afterlateraudio.com/products/gt-gates-and-triggers",
+      "label": "Maker shop page (archived; the live shop answered 429): width, power, functions, picture. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

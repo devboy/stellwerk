@@ -1,0 +1,123 @@
+{
+  "variants": {
+    "flame/bridge": {
+      "finish": "satin",
+      "panel": "#1d1e21",
+      "ink": "#eeeeec"
+    }
+  },
+  "screwStyle": "oval",
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "1",
+      "at": [
+        1.02,
+        9.33
+      ],
+      "cap": 1.6,
+      "length": 0.7,
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        1.02,
+        20.12
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "3",
+      "at": [
+        1.02,
+        31.32
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "4",
+      "at": [
+        1.02,
+        42.7
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "5",
+      "at": [
+        1.02,
+        74.74
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "6",
+      "at": [
+        1.02,
+        85.53
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "7",
+      "at": [
+        1.02,
+        96.49
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "8",
+      "at": [
+        1.02,
+        107.86
+      ],
+      "cap": 1.6,
+      "length": 1.0,
+      "weight": 700
+    },
+    {
+      "text": "FLAME",
+      "at": [
+        5.0,
+        61.59
+      ],
+      "cap": 2.0,
+      "length": 7,
+      "weight": 600
+    },
+    {
+      "text": "BRIDGE",
+      "at": [
+        5.0,
+        65.62
+      ],
+      "cap": 2.4,
+      "length": 9.6,
+      "weight": 750
+    }
+  ]
+}

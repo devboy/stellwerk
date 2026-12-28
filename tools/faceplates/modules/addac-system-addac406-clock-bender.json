@@ -1,0 +1,504 @@
+{
+  "variants": {
+    "addac-system/addac406-clock-bender": {
+      "finish": "satin",
+      "panel": "#1a1b1e",
+      "ink": "#eeeeec"
+    }
+  },
+  "screwStyle": "hole",
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 7.08,
+      "y": 106.08,
+      "d": 3,
+      "color": "#c4a92c",
+      "lit": false
+    },
+    {
+      "x": 20.19,
+      "y": 106.08,
+      "d": 3,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 33.12,
+      "y": 106.08,
+      "d": 3,
+      "color": "#8d1f1f",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        0.79,
+        7.82,
+        38.63,
+        27.37
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.79,
+        35.97,
+        13.11,
+        26.24
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        14.6,
+        35.97,
+        11.01,
+        13.38
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        14.6,
+        50.13,
+        11.01,
+        12.25
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        26.39,
+        35.97,
+        13.2,
+        26.24
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.79,
+        63.16,
+        39.15,
+        25.29
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.79,
+        89.32,
+        12.23,
+        13.55
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        13.63,
+        89.32,
+        13.11,
+        13.55
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        27.27,
+        89.32,
+        12.67,
+        13.55
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        0.79,
+        103.74,
+        12.41,
+        17.72
+      ],
+      "free": true,
+      "color": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        13.55,
+        103.74,
+        13.28,
+        17.72
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        27.18,
+        103.74,
+        12.76,
+        17.72
+      ],
+      "free": true,
+      "fill": "$ink",
+      "radius": 1.2
+    },
+    {
+      "text": "CLOCK BENDER",
+      "at": [
+        12.59,
+        2.71
+      ],
+      "cap": 2.4,
+      "length": 17.4,
+      "align": "start",
+      "weight": 600
+    },
+    {
+      "text": "ADDAC406",
+      "at": [
+        12.67,
+        5.17
+      ],
+      "cap": 1.3,
+      "length": 7.2,
+      "align": "start",
+      "weight": 600
+    },
+    {
+      "text": "BPM",
+      "at": [
+        7.34,
+        38.25
+      ],
+      "cap": 1.7,
+      "length": 3.6,
+      "weight": 600
+    },
+    {
+      "text": "MULTIPLIER",
+      "at": [
+        7.34,
+        40.77
+      ],
+      "cap": 1.7,
+      "length": 9,
+      "weight": 600
+    },
+    {
+      "text": "BEATS",
+      "at": [
+        32.95,
+        38.25
+      ],
+      "cap": 1.7,
+      "length": 5.6,
+      "weight": 600
+    },
+    {
+      "text": "DURATION",
+      "at": [
+        32.95,
+        40.77
+      ],
+      "cap": 1.7,
+      "length": 8.2,
+      "weight": 600
+    },
+    {
+      "text": "TRIGGER",
+      "at": [
+        20.1,
+        37.23
+      ],
+      "cap": 1.3,
+      "length": 5.8,
+      "weight": 600
+    },
+    {
+      "text": "LOOP",
+      "at": [
+        20.1,
+        51.31
+      ],
+      "cap": 1.3,
+      "length": 3.4,
+      "weight": 600
+    },
+    {
+      "text": "(FINE)",
+      "at": [
+        20.1,
+        60.95
+      ],
+      "cap": 1.3,
+      "length": 4,
+      "weight": 600
+    },
+    {
+      "text": "1SHOT",
+      "at": [
+        24.21,
+        55.48
+      ],
+      "cap": 1.3,
+      "length": 4.2,
+      "rotate": -90,
+      "weight": 600
+    },
+    {
+      "text": "LEFT CURVE",
+      "at": [
+        6.99,
+        75.55
+      ],
+      "cap": 1.3,
+      "length": 9,
+      "weight": 600
+    },
+    {
+      "text": "(FINE MULT.)",
+      "at": [
+        6.99,
+        77.54
+      ],
+      "cap": 1.3,
+      "length": 9.2,
+      "weight": 600
+    },
+    {
+      "text": "-",
+      "at": [
+        3.06,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 0.9,
+      "weight": 600
+    },
+    {
+      "text": "+",
+      "at": [
+        11.01,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 1.2,
+      "weight": 600
+    },
+    {
+      "text": "BALANCE",
+      "at": [
+        20.1,
+        75.55
+      ],
+      "cap": 1.3,
+      "length": 6.4,
+      "weight": 600
+    },
+    {
+      "text": "(PAUSE)",
+      "at": [
+        20.1,
+        77.54
+      ],
+      "cap": 1.3,
+      "length": 5.6,
+      "weight": 600
+    },
+    {
+      "text": "-",
+      "at": [
+        16.17,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 0.9,
+      "weight": 600
+    },
+    {
+      "text": "+",
+      "at": [
+        24.12,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 1.2,
+      "weight": 600
+    },
+    {
+      "text": "RIGHT CURVE",
+      "at": [
+        33.12,
+        75.55
+      ],
+      "cap": 1.3,
+      "length": 9.6,
+      "weight": 600
+    },
+    {
+      "text": "(FINE DUR.)",
+      "at": [
+        33.12,
+        77.54
+      ],
+      "cap": 1.3,
+      "length": 8.4,
+      "weight": 600
+    },
+    {
+      "text": "-",
+      "at": [
+        29.19,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 0.9,
+      "weight": 600
+    },
+    {
+      "text": "+",
+      "at": [
+        37.14,
+        73.55
+      ],
+      "cap": 1.3,
+      "length": 1.2,
+      "weight": 600
+    },
+    {
+      "text": "TRIGGER IN",
+      "at": [
+        7.17,
+        101.13
+      ],
+      "cap": 1.4,
+      "length": 8,
+      "weight": 600
+    },
+    {
+      "text": "AMMOUNT",
+      "at": [
+        20.1,
+        101.13
+      ],
+      "cap": 1.4,
+      "length": 6.8,
+      "weight": 600
+    },
+    {
+      "text": "DURATION",
+      "at": [
+        33.21,
+        101.13
+      ],
+      "cap": 1.4,
+      "length": 6.8,
+      "weight": 600
+    },
+    {
+      "text": "CLOCK IN",
+      "at": [
+        7.08,
+        119.98
+      ],
+      "cap": 1.4,
+      "length": 6.4,
+      "weight": 600
+    },
+    {
+      "box": [
+        13.72,
+        118.94,
+        12.85,
+        2.17
+      ],
+      "free": true,
+      "fill": "$panel",
+      "radius": 1
+    },
+    {
+      "text": "OUTPUT A",
+      "at": [
+        20.15,
+        119.98
+      ],
+      "cap": 1.4,
+      "length": 7,
+      "weight": 600
+    },
+    {
+      "box": [
+        27.44,
+        118.94,
+        12.24,
+        2.17
+      ],
+      "free": true,
+      "fill": "$panel",
+      "radius": 1
+    },
+    {
+      "text": "OUTPUT B",
+      "at": [
+        33.56,
+        119.98
+      ],
+      "cap": 1.4,
+      "length": 7,
+      "weight": 600
+    },
+    {
+      "text": "2026",
+      "at": [
+        12.32,
+        124.65
+      ],
+      "cap": 1.1,
+      "length": 2.8,
+      "align": "start",
+      "weight": 700
+    },
+    {
+      "text": "ADDAC SYSTEM",
+      "at": [
+        12.32,
+        126.83
+      ],
+      "cap": 1.6,
+      "length": 13.4,
+      "align": "start",
+      "weight": 700
+    }
+  ]
+}
