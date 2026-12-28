@@ -1,5 +1,4 @@
 // The cable holder is stood on the desk and hung up again by the pointer, in 3D.
-import assert from 'node:assert/strict';
 import { studio } from '../app.ts';
 import { startServer } from '../builtServer.ts';
 import { handIn3D, type Seen } from '../hand.ts';
@@ -56,26 +55,31 @@ scenario(
     await hand.pointAt(held);
     await page.keyboard.press('g');
     await hand.pointAt({ x: held.x + 1, y: held.y });
-    // It is put down at the first spot around there where the hand names nothing in the way.
-    const refused = page.getByText(/^(Too close to|The desk does not reach)/).first();
-    let spot: Seen | undefined;
-    for (const dy of [0, 25, -25, 50])
-      for (const dx of [-25, -50, -80, 15, -120]) {
-        if (spot) break;
-        const at = { x: held.x + dx, y: held.y + dy };
-        await hand.pointAt(at);
-        if (
-          !(await refused.waitFor({ timeout: 1000 }).then(
-            () => true,
-            () => false,
-          ))
+    // Some spots around there are taken: the hand says where a click puts it down.
+    const fits = page.getByText('Click puts it down');
+    for (const [dx, dy] of [
+      [20, -40],
+      [20, -60],
+      [40, -40],
+      [0, -60],
+    ] as const) {
+      await hand.pointAt({ x: held.x + dx, y: held.y + dy });
+      if (
+        await fits.waitFor({ timeout: 3000 }).then(
+          () => true,
+          () => false,
         )
-          spot = at;
-      }
-    assert.ok(spot, 'the stand fits nowhere around where it was taken');
-    await hand.click(spot);
+      )
+        break;
+    }
+    await fits.waitFor();
+    await page.mouse.down();
+    await page.mouse.up();
     await moved.waitFor();
+    await page.getByText('in the hand').waitFor({ state: 'hidden' });
 
+    // Still chosen, the stand wears its grip over the cables.
+    await page.keyboard.press('Escape');
     await hand.atRest();
     await hand.click(await hand.until(() => hand.place('holder', COLOR), 'no cable of the holder is in sight'));
     await hand.until(async () => (await hand.report()).holding, 'the click on a cable of the stand took none');
