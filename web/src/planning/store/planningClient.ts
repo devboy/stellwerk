@@ -22,11 +22,14 @@ export const noteFile = async (file: File, target: string, member = '') =>
 export const restateRack = (id: string, states: readonly string[], present: boolean) =>
   backend().restatePassport({ rack: rackOfVersion(id), states: [...states], present });
 
-/** The content of a version with its revision, without opening it. */
-export async function loadVersionState(id: string): Promise<{ project: Project; etag: string }> {
+/**
+ * The content of a version with its revision as stored at this moment, without opening it: for whatever has to know
+ * whether it has changed meanwhile. What is only looked at is read as held, from `pageRacks`.
+ */
+export async function loadVersionStateNow(id: string): Promise<{ project: Project; etag: string }> {
   const { project, revision } = await (id === AS_LOCKED
     ? backend().loadLockedRack()
     : backend().loadRack({ rack: rackOfVersion(id) }));
   return { project, etag: revision };
 }
-export const loadVersion = async (id: string): Promise<Project> => (await loadVersionState(id)).project;
+export const loadVersionNow = async (id: string): Promise<Project> => (await loadVersionStateNow(id)).project;

@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { backend } from '../backend/index.ts';
+import { useMemo } from 'react';
 import { useGear } from '../client/gear.ts';
 import { rackLine } from '../model/desk/choice.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { deskOfOne } from '../model/desk/ownDesk.ts';
-import { RACK_ID } from '../planning/model/workspace.ts';
+import { pageRacks } from '../client/store/pageRacks.ts';
+import { useKept } from '../client/store/useKept.ts';
 import { partsOf, present, lieLoose, standingOf } from '../model/desk/layout.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
@@ -12,18 +12,21 @@ import { useOwnRacks } from './useOwnRacks.ts';
 const NO_RACKS: ReadonlyMap<string, Project> = new Map();
 const NO_THINGS: readonly Thing[] = [];
 
-/** Racks that are not on the desk, read once each, for what they would take of it. */
+/** Racks that are not on the desk, as held, for what they would take of it. */
 function useOfferedRacks(ids: readonly string[]): ReadonlyMap<string, Project> {
-  const [read, setRead] = useState(NO_RACKS);
-  const missing = ids.filter(id => !read.has(id)).join();
-  useEffect(() => {
-    for (const id of missing ? missing.split(',') : [])
-      void backend()
-        .loadRack({ rack: id === RACK_ID ? undefined : id })
-        .then(({ project }) => setRead(known => new Map(known).set(id, project)));
-  }, [missing]);
-  return read;
+  const key = ids.join();
+  const source = useMemo(() => pageRacks.many(ids), [key]);
+  return useKept(source, held => held.value) ?? NO_RACKS;
 }
+
+/** What is still held of the racks on the desk, for one that was just offered and is not open yet. */
+const heldOn = (things: readonly Thing[]): ReadonlyMap<string, Project> =>
+  new Map(
+    things.flatMap(({ rack }) => {
+      const project = rack && pageRacks.rack(rack).held().value;
+      return project ? [[rack, project] as const] : [];
+    }),
+  );
 
 /** What stands on the desk of the rack at hand, with all that is needed to draw and measure it. */
 export function useDeskState(
@@ -44,8 +47,8 @@ export function useDeskState(
     offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
   const read = useOfferedRacks(offered.map(({ id }) => id));
   const racks = useMemo(
-    () => new Map([...read, ...standingRacks, ...(project ? [[rack, project] as const] : [])]),
-    [read, standingRacks, rack, project],
+    () => new Map([...heldOn(things), ...read, ...standingRacks, ...(project ? [[rack, project] as const] : [])]),
+    [things, read, standingRacks, rack, project],
   );
   const footprints = useFootprints(racks);
   const atHand = things.find(thing => thing.rack === rack);
