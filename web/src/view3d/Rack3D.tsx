@@ -114,7 +114,7 @@ export function Rack3D(props: Rack3DProps) {
   const carry = (pointerId: number, at: { x: number; y: number }, time: number) =>
     sceneRef.current?.followPress(pointerId, at, time) ?? true;
   return (
-    <section className="rack3d" aria-label="Rack in 3D">
+    <section className="rack3d" aria-label={rack ? 'Rack in 3D' : 'Desk in 3D'}>
       <div className="rack3d__canvas" data-testid="rack3d-canvas" ref={hostRef} />
       {!unavailable && (
         <>
