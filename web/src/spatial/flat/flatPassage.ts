@@ -34,10 +34,15 @@ export type FlatPassage = {
 /** From so far away, the height of a knob shifts nothing by more than a pixel. */
 const FAR_MM = 9000;
 const ROWS_SPREAD = 0.2;
-/** The light closes in on the plan from all around, in millimetres. */
+/**
+ * The light over the plan, in millimetres. Nothing on its way there may leave it, or it would darken and come up again:
+ * so it holds the plan and all that stands until most have arrived, and only then closes in on the plan.
+ */
 const WIDE = 5000,
   LIT_DEPTH = 70,
-  LIT_EDGE = 24;
+  REACH = 300,
+  LIT_EDGE = 24,
+  CLOSES_FROM = 0.7;
 const KEY = { across: -900, up: 900, ahead: 2300 };
 
 export function createFlatPassage({
@@ -57,8 +62,7 @@ export function createFlatPassage({
     layout: Layout = { modules: new Map() },
     from: CameraPose | null = null,
     to: CameraPose | null = null,
-    drawn = false,
-    halfHeight = 0;
+    drawn = false;
   const object = new THREE.Object3D(),
     place = {
       key: 'plan',
@@ -68,6 +72,9 @@ export function createFlatPassage({
       light: 1,
       soft: WIDE,
     };
+  const flat = new THREE.Box3(),
+    everything = new THREE.Box3(),
+    box = new THREE.Box3();
   const lit = { room: 1, places: [place] },
     key: KeyPlace = { from: new THREE.Vector3(), onto: new THREE.Vector3(), part: 0 };
 
@@ -121,13 +128,14 @@ export function createFlatPassage({
         distance: FAR_MM,
         fov: THREE.MathUtils.radToDeg(2 * Math.atan(seen.height / 2 / FAR_MM)),
       };
-      place.center.copy(onPlan(middle.x, middle.y));
-      key.onto.copy(place.center).applyMatrix4(toRack);
+      const centre = onPlan(middle.x, middle.y);
+      flat.setFromCenterAndSize(centre, new THREE.Vector3(2 * WIDE, plan.extent.height, 2 * LIT_DEPTH));
+      everything.copy(bounds).applyMatrix4(stands).union(flat);
+      key.onto.copy(centre).applyMatrix4(toRack);
       key.from
-        .copy(place.center)
+        .copy(centre)
         .add(new THREE.Vector3(KEY.across, KEY.up, KEY.ahead))
         .applyMatrix4(toRack);
-      halfHeight = plan.extent.height / 2;
     },
     show(progress) {
       cables.pass(progress > 0 && progress < 1);
@@ -138,8 +146,12 @@ export function createFlatPassage({
       const part = glide(progress);
       lit.room = 1 - part;
       place.light = 1 + (LIT.signals - 1) * part;
-      place.half.set(WIDE, WIDE + (halfHeight - WIDE) * part, WIDE + (LIT_DEPTH - WIDE) * part);
-      place.soft = WIDE + (LIT_EDGE - WIDE) * part;
+      const closing = THREE.MathUtils.smoothstep(part, CLOSES_FROM, 1);
+      box.min.lerpVectors(everything.min, flat.min, closing);
+      box.max.lerpVectors(everything.max, flat.max, closing);
+      box.getCenter(place.center);
+      box.getSize(place.half).multiplyScalar(0.5);
+      place.soft = mix(REACH, LIT_EDGE, closing);
       key.part = part;
       if (from && to) rig.setPose(progress >= 1 ? to : progress <= 0 ? from : throughLens(from, to, part));
       if (progress <= 0) {
