@@ -15,22 +15,26 @@ const refuse = (socket: Duplex) =>
 
 function channelOf(clock: Clock, socket: WebSocket, freed: () => void): Channel {
   let to: ChannelEvents | undefined;
+  /** Once a goodbye is sent, the next page need not wait for this one to answer it. */
+  const giveUp = () => {
+    freed();
+    clock.after(CLOSING_MS, () => socket.terminate());
+  };
   socket.on('message', (data, binary) => {
     // Frames still in flight after a goodbye are of no interest.
     if (socket.readyState !== socket.OPEN) return;
-    if (binary) socket.close(1003);
-    else to?.frame(String(data));
+    if (!binary) return to?.frame(String(data));
+    socket.close(1003);
+    giveUp();
   });
   socket.on('close', () => to?.closed());
-  // Too large or broken frames: ws closes the connection, and `close` follows.
-  socket.on('error', () => {});
+  // Too large or broken frames: ws has sent its goodbye by now, and `close` follows when the other side lets it.
+  socket.on('error', giveUp);
   return {
     send: frame => socket.send(frame),
     close: () => {
-      // The next page need not wait for this one to answer the goodbye.
-      freed();
       socket.close(1000);
-      clock.after(CLOSING_MS, () => socket.terminate());
+      giveUp();
     },
     listen: listener => void (to = listener),
     // `ws` has one limit for the whole server and offers no other way; it is read for each frame's header.

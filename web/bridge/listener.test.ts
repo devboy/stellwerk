@@ -13,7 +13,7 @@ import {
 import { PUBLIC_PAGE, readArgs } from './args.ts';
 import type { Channel } from './channel.ts';
 import { fakeClock } from './fakeClock.ts';
-import { freePort, knock, LOCAL_ORIGIN } from './fakePage.ts';
+import { freePort, knock, LOCAL_ORIGIN, until } from './fakePage.ts';
 import { loopbackListener } from './listener.ts';
 import { mayUpgrade } from './upgrade.ts';
 
@@ -148,6 +148,25 @@ test('a frame over the limit or in binary ends the connection, and the limit gro
     }
     page.send(frame);
     assert.equal(await ended.promise, code);
+  }
+});
+
+test('a page that is turned away for its frame does not keep the place, even if it never reads why', async t => {
+  for (const frame of ['x'.repeat(MAX_UNPAIRED_FRAME_BYTES + 1), Buffer.from('{}')]) {
+    const { port } = await listening(t);
+    const deaf = await knock(port);
+    assert.ok(deaf instanceof WebSocket);
+    deaf.on('error', () => {});
+    deaf.pause();
+    deaf.send(frame);
+    let next: WebSocket | undefined;
+    await until(async () => {
+      const got = await knock(port);
+      if (got instanceof WebSocket) next = got;
+      return next !== undefined;
+    });
+    next!.terminate();
+    deaf.terminate();
   }
 });
 
