@@ -150,6 +150,9 @@
 		"9f085a69c79b3ba3",
 		"e21e4c625cad7024"
 	],
+	"4ms-company/mini-peg": [
+		"d03a48a34560c8e1"
+	],
 	"4ms-company/pingable-envelope-generator": [
 		"3363e923c74cb76f"
 	],
@@ -965,6 +968,10 @@
 	"blukac/endless-processor": [
 		"f286f7b8f0f8a918"
 	],
+	"boredbrain-music/monitr": [
+		"7d1d94eacf99d017",
+		"f4a6365b80ccec9f"
+	],
 	"boredbrain-music/xcelon": [
 		"3a029302fc36aa38"
 	],
@@ -1041,6 +1048,9 @@
 	"der-mann-mit-der-maschine/p2b8": [
 		"091f2d0c8c2de2de",
 		"3ed0c0572e7d59be"
+	],
+	"der-mann-mit-der-maschine/x7": [
+		"02d1872779652f3e"
 	],
 	"divkid/divskip": [
 		"384ced7928c32dbd"
@@ -1464,6 +1474,9 @@
 		"cd70a6036a17199e",
 		"da9276a87aacb169"
 	],
+	"endorphin-es/airstreamer": [
+		"d0b5de26057e4502"
+	],
 	"endorphin-es/autopilot-1u": [
 		"584983236c6fed95"
 	],
@@ -1488,6 +1501,9 @@
 	"endorphin-es/ghost": [
 		"29c11c062ef7ee0f"
 	],
+	"endorphin-es/godspeed": [
+		"ffb3a541b6b2a844"
+	],
 	"endorphin-es/golden-master": [
 		"d9a5fae672560216"
 	],
@@ -1495,6 +1511,9 @@
 		"68f6c0d3d2b713c8",
 		"da3ecadd3834def5",
 		"f0f8e5b7ef6c4c42"
+	],
+	"endorphin-es/grand-terminal": [
+		"fed035a15cc1b443"
 	],
 	"endorphin-es/milky-way": [
 		"f9fdda0f90c22b87"
@@ -1515,6 +1534,10 @@
 		"9ff5024e295164ac",
 		"b3ea90f193aefcbc",
 		"eb0b58054401f375"
+	],
+	"endorphin-es/shuttle-control": [
+		"b3203807e75aa8f3",
+		"fe24ee97dbde1427"
 	],
 	"endorphin-es/squawk-dirty-to-me": [
 		"17d57d626b2ceba9",
@@ -3764,6 +3787,10 @@
 	"sovage-engineering/chicane-1u": [
 		"e5c340a62d8a32d6"
 	],
+	"sovage-engineering/l-ecorcheur": [
+		"36b3e60a2190fdb9",
+		"376dc90824bd3879"
+	],
 	"squarp-instruments/hermod": [
 		"3101f1f09822bd1c",
 		"694d3215bff92c77",
@@ -4256,6 +4283,9 @@
 	"wmd/mscl": [
 		"06369e3124b35aad"
 	],
+	"wmd/overseer": [
+		"cc54da9ea703ed17"
+	],
 	"wmd/performance-mixer": [
 		"ac91260cc9796691"
 	],
@@ -4295,6 +4325,10 @@
 	"worng-electronics/soundstage-ii": [
 		"0ac71e53e010b5d5",
 		"ecc020a1faf32a34"
+	],
+	"x1l3/shard": [
+		"c40d2183badb9f45",
+		"f61d75aad80b16d3"
 	],
 	"xaoc-devices/batumi": [
 		"46e5babae8fdf6d1"

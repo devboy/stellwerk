@@ -1,0 +1,206 @@
+{
+  "id": "endorphin-es/godspeed",
+  "manufacturer": "Endorphin.es",
+  "model": "Godspeed",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A digital through-zero oscillator that tunes itself to the nearest note, with a wavefolder, a sub oscillator, noise and pre-patched linear FM. A compact lead or bass voice.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Godspeed_manual_200518.pdf",
+    "label": "Maker manual: +12V: 120 mA, -12V: 45mA (the product page states 100 mA)"
+  },
+  "ports": [
+    {
+      "id": "evenOdd",
+      "label": "EVEN/ODD",
+      "xMm": 6.36,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "sineFold",
+      "label": "SINE/FOLD",
+      "xMm": 24.73,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 7.64,
+      "yMm": 27.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "softSync",
+      "label": "SOFT SYNC",
+      "xMm": 7.45,
+      "yMm": 40.27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "hardSync",
+      "label": "HARD SYNC",
+      "xMm": 22.55,
+      "yMm": 40.27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "furthCv",
+      "label": "FURTHRRRRR CV IN",
+      "xMm": 7.45,
+      "yMm": 52.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "moodCv",
+      "label": "MOOD INDEX CV IN",
+      "xMm": 22.45,
+      "yMm": 75.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 7.55,
+      "yMm": 95.64,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    },
+    {
+      "id": "keyIn",
+      "label": "KEY IN 1V/OCT",
+      "xMm": 22.27,
+      "yMm": 113.64,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "32' 16' 8'",
+      "xMm": 22.27,
+      "yMm": 28.18,
+      "kind": "switch",
+      "diameterMm": 8.0,
+      "physicalType": "toggle",
+      "options": [
+        "32'",
+        "16'",
+        "8'"
+      ],
+      "default": "16'",
+      "axis": "horizontal"
+    },
+    {
+      "id": "furthrrrrr",
+      "label": "FURTHRRRRR",
+      "xMm": 20.45,
+      "yMm": 57.55,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 0,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "moodIndex",
+      "label": "MOOD INDEX",
+      "xMm": 8.91,
+      "yMm": 78.64,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 0,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 20.73,
+      "yMm": 97.73,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 6.82,
+      "yMm": 113.0,
+      "kind": "button",
+      "diameterMm": 8.4,
+      "physicalType": "pushbutton",
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.09,
+      "y": 2.91
+    },
+    {
+      "x": 22.91,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/discontinued/p/godspeed",
+      "label": "Maker page: width, depth and the black front picture"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Godspeed_manual_200518.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

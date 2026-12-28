@@ -1,0 +1,256 @@
+{
+  "id": "boredbrain-music/monitr",
+  "manufacturer": "Boredbrain Music",
+  "model": "Monitr",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "The end of a rack: a two-channel stereo VCA mixer with master volume, VU meters, a mute switch, balanced quarter-inch outputs and a headphone amplifier that can cue either channel.",
+  "does": [
+    "connection",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.boredbrainmusic.com/User%20Guides/Monitr-UserGuide_1.0.pdf",
+    "label": "Maker user guide: Power: +12 V 85 mA, -12 V 65 mA"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "IN 1 L",
+      "xMm": 8.73,
+      "yMm": 14.27,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "in1R",
+      "label": "IN 1 R",
+      "xMm": 21.64,
+      "yMm": 14.27,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "in2L",
+      "label": "IN 2 L",
+      "xMm": 8.73,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "in2R",
+      "label": "IN 2 R",
+      "xMm": 21.64,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "vca1",
+      "label": "VCA 1 CV",
+      "xMm": 8.73,
+      "yMm": 39.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "vca2",
+      "label": "VCA 2 CV",
+      "xMm": 21.64,
+      "yMm": 39.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "nutColor": "#2a2a2e",
+      "sleeveColor": "#a4a6aa"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 41.36,
+      "yMm": 17.73,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 15.0,
+      "socket": "6.35",
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 41.36,
+      "yMm": 36.64,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 15.0,
+      "socket": "6.35",
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "xMm": 41.36,
+      "yMm": 55.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 15.0,
+      "socket": "6.35",
+      "nutColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "PHONES LEVEL",
+      "xMm": 10.73,
+      "yMm": 55.45,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "default": 5,
+      "color": "#a9abae",
+      "bodyColor": "#1c1d20",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cue",
+      "label": "CUE SOURCE",
+      "xMm": 25.36,
+      "yMm": 68.18,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "CH1",
+        "MSTR",
+        "CH2"
+      ],
+      "default": "MSTR",
+      "travelMm": 2.6,
+      "capWidthMm": 3.0,
+      "capLengthMm": 2.6,
+      "color": "#55565c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "xMm": 25.27,
+      "yMm": 84.73,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "default": 5,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "chan1",
+      "label": "CHAN 1",
+      "xMm": 10.64,
+      "yMm": 110.18,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 7,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "chan2",
+      "label": "CHAN 2",
+      "xMm": 40.0,
+      "yMm": 110.18,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "default": 7,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE OUTPUT",
+      "xMm": 25.36,
+      "yMm": 106.73,
+      "kind": "switch",
+      "diameterMm": 2.0,
+      "physicalType": "slide",
+      "options": [
+        "ON",
+        "MUTE"
+      ],
+      "default": "ON",
+      "travelMm": 2.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 3.0,
+      "color": "#55565c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 3.0
+    },
+    {
+      "x": 43.45,
+      "y": 3.0
+    },
+    {
+      "x": 7.27,
+      "y": 125.55
+    },
+    {
+      "x": 43.45,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.boredbrainmusic.com/User%20Guides/Monitr-UserGuide_1.0.pdf",
+      "label": "Maker user guide: jacks, controls, width, depth, current and panel drawing"
+    },
+    {
+      "url": "https://www.boredbrainmusic.com/products/monitr/5306657000000086786",
+      "label": "Maker product page and front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
