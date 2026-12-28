@@ -15,7 +15,10 @@ scenario('pointer: a step that can never be undone holds nothing up', startServe
   await app.gearOnDesk().first().waitFor();
   const own = await app.rack();
   await app.addModule('Steppy');
+  await app.saved(/^Added Steppy at Flat, HP 83/);
   await app.addModule('Steppy');
+  // Not before it is saved: the answer given below is meant for the step back alone.
+  await app.saved(/^Added Steppy at Flat, HP 91/);
   const both = await app.rack();
 
   // The rules of the server cannot be broken from here, so its answer is given in its place.
