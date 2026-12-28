@@ -23,7 +23,7 @@ export const speakers: Walk = {
     await hand.atRest();
     const jack = (name: string) => page.getByTestId('rack2d').getByTestId(`rack-port-${name}`).first(),
       putBack = page.getByText('Put back', { exact: true });
-    await page.keyboard.press('c');
+    await hand.takeCable();
     await putBack.waitFor();
     await app.press(jack('maths-out3'));
     await page.getByText('Click the other jack').waitFor();
