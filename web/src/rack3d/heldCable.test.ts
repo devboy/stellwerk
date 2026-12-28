@@ -121,3 +121,37 @@ test('the saved cable takes over at once, also when the hand is described anew i
   held.sync({ ...input, connections: saved, hand: hand() });
   assert.equal(held.object.children.length, 0);
 });
+
+test('carried away from its jack and back, again and again, the cable changes its shape without a jump', () => {
+  const from = { instanceId: 'module', portId: 'out' },
+    normal = new THREE.Vector3(0, 0, 1),
+    anchors = new Map([[endpointKey(from), { position: new THREE.Vector3(), normal }]]),
+    hand = { kind: 'new' as const, from, color: '#77b7a5' },
+    held = createHeldCable(body as unknown as () => CableBody);
+  const project = { instances: [], modules: [], patch: { connections: [] } } as unknown as Project;
+  held.sync({
+    // A jack that only the desk knows of, so that the project needn't.
+    project,
+    connections: [],
+    plugged: null,
+    hand,
+    seats: seatCables([], anchors, hand),
+    obstacles: [],
+    line: () => null,
+    animated: true,
+    holderPlug: () => null,
+  });
+  let before: readonly THREE.Vector3[] = [],
+    most = 0;
+  // Twenty times between 20 and 150 mm, across where the arch gives way to a hanging rope.
+  for (let frame = 0; frame < 20 * 90; frame += 1) {
+    const away = 85 - 65 * Math.cos((frame / 90) * 2 * Math.PI);
+    held.aim({ position: new THREE.Vector3(away, 0, 0), normal, lift: 9 }, false);
+    held.step(1 / 60, true);
+    const { line } = held.seen();
+    if (frame > 90) most = Math.max(most, ...line.map((point, index) => point.distanceTo(before[index]!)));
+    before = line;
+  }
+  // The hand itself moves up to 4.5 mm a frame.
+  assert.ok(most < 14, `jumps by ${most.toFixed(1)} mm`);
+});
