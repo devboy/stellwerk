@@ -2,7 +2,8 @@ import { useImperativeHandle, useRef, type Ref, useState } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { middleOf, outlinesAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
 import { studioOnDesk, studioSet } from '../model/desk/decor.ts';
-import { studioId, type DeskScene } from '../views/desk';
+import { studioId } from '../model/desk/decor.ts';
+import { type DeskScene } from '../views/desk';
 
 const LINE_MM = 50;
 /** The size of a name, and how wide a letter of it is for that size. */

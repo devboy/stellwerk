@@ -185,9 +185,10 @@ export function SharePage(props: PageProps) {
                 ))}
               </ul>
               <ul>
-                {patch.desk.cables.map(({ from, to, color }, index) => (
+                {patch.desk.cables.map(({ from, to, color, tags }, index) => (
                   <li key={index} style={{ color }}>
                     {from} → {to}
+                    {tags.length > 0 && <small> {tags.join(', ')}</small>}
                   </li>
                 ))}
               </ul>

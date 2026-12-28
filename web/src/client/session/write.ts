@@ -1,3 +1,4 @@
+import { isKind } from '../../backend/errors.ts';
 import type { Project } from '../../generated/contracts';
 import { reconcile } from '../reconcile.ts';
 import type { HeldRack, Racks } from '../session.ts';
@@ -13,8 +14,8 @@ export type Write = {
 };
 
 /**
- * One write, and whatever became of it. True if the change is saved. Otherwise the unsaved copy is kept, and the history
- * forgotten if the stored project is no longer the one it leads to.
+ * One write, and whatever became of it. True if the change is saved. Otherwise the unsaved copy is kept unless the rules
+ * refused the change, and the history forgotten if the stored project is no longer the one it leads to.
  */
 export function createWrite(rack: string | undefined, racks: Racks, store: SessionStore, history: SessionHistory) {
   return async ({ what, target, operation, matches, unsaved }: Write): Promise<boolean> => {
@@ -42,11 +43,13 @@ export function createWrite(rack: string | undefined, racks: Racks, store: Sessi
         store.fail('Your change is saved, although the connection was interrupted.');
         return true;
       }
-      store.recover(unsaved);
       if (outcome === 'refused') {
+        // A change the rules refuse would be refused again, so no copy of it is worth keeping.
+        if (!isKind(cause, 'invalid') && !isKind(cause, 'locked')) store.recover(unsaved);
         store.set({ saveState: 'rejected' });
         store.fail(messageOf(cause));
       } else {
+        store.recover(unsaved);
         store.set({ needsReload: true, saveState: 'uncertain' });
         store.fail(`The project was changed elsewhere. Your ${what} was not applied. Reload to continue.`);
         history.forget();

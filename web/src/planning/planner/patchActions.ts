@@ -1,5 +1,6 @@
 import type { Project } from '../../generated/contracts';
 import { cablesAt } from '../../model/desk/around.ts';
+import { withoutCables } from '../../model/desk/cableTags.ts';
 import { counted } from '../../model/counted.ts';
 import { capturePatch, clearPatch, countChangedSettings, placePatch, type PlacedPatch } from '../model/savedPatch';
 import { addPatch, deletePatch, notePatch, renamePatch, replacePatch, restorePatch } from '../model/workspace';
@@ -93,7 +94,8 @@ export function patchActions(
         leftovers.forget();
         if (!(await changeable(openId))) return false;
         const title = 'Took all cables out',
-          ops = cablesAt(latest.current.around).map(({ id }) => ({ disconnect: { cable: id } }));
+          { around } = latest.current,
+          { ops } = withoutCables(around ?? { cables: [] }, new Set(cablesAt(around).map(({ id }) => id)));
         if (!ops.length) return latest.current.change(clearPatch, undefined, { title });
         const hasRackCables = clearPatch(latest.current.project) !== latest.current.project;
         return latest.current.changeCables(hasRackCables ? clearPatch : null, ops, title);

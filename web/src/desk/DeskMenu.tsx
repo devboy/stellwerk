@@ -1,7 +1,9 @@
-import { Button, Keys, TextField } from '../design';
+import { Button } from '../design';
 import type { DeskCableView } from '../views/desk.ts';
-import { useSavedText } from '../views/useSavedText.ts';
+import type { Workbench } from '../workbench/api.ts';
+import { CableWriting } from '../workbench/CableWriting.tsx';
 import { ColorRow } from '../workbench/ColorRow.tsx';
+import type { MenuField } from '../workbench/useSelection.ts';
 import './desk.css';
 
 /** What a thing on the desk offers, beside it. */
@@ -24,6 +26,7 @@ export function ThingMenu({ name, onTake, onRemove }: { name: string; onTake(): 
 }
 
 type Props = {
+  workbench: Workbench;
   cable: DeskCableView;
   from: string;
   to: string;
@@ -31,14 +34,12 @@ type Props = {
   onNote(note: string): Promise<boolean>;
   onUnplug(side: 'from' | 'to'): void;
   onRemove(): void;
-  /** The note is being written. */
-  writing: boolean;
-  onWriting(writing: boolean): void;
+  /** The field asked for with a key. */
+  field: { field: MenuField; serial: number } | null;
 };
 
-/** What a cable between things is, beside it: its ends, its plugs, colour and note. */
-export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRemove, writing, onWriting }: Props) {
-  const note = useSavedText(cable.annotation ?? '', onNote);
+/** What a cable between things is, beside it: its ends, its plugs, colour, tags and note. */
+export function DeskCableMenu({ workbench, cable, from, to, onColor, onNote, onUnplug, onRemove, field }: Props) {
   return (
     <div
       className="cable-menu k-solid k-ui"
@@ -59,31 +60,13 @@ export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRe
         <Button onClick={() => onUnplug('from')}>Unplug at the start</Button>
         <Button onClick={() => onUnplug('to')}>at the end</Button>
       </div>
-      {writing ? (
-        <TextField
-          label="Note"
-          autoFocus
-          placeholder="What is it for?"
-          {...note}
-          onBlur={() => {
-            note.onBlur();
-            onWriting(false);
-          }}
-        />
-      ) : (
-        <div className="cable-menu__row cable-menu__foot">
-          <button type="button" className="cable-menu__note" onClick={() => onWriting(true)}>
-            {cable.annotation || (
-              <>
-                Note <Keys names={['N']} />
-              </>
-            )}
-          </button>
-          <Button look="remove" keys={['⌫']} onClick={onRemove}>
-            Remove
-          </Button>
-        </div>
-      )}
+      <CableWriting
+        workbench={workbench}
+        cableIds={[cable.id]}
+        field={field}
+        note={{ text: cable.annotation ?? '', save: onNote }}
+        onRemove={onRemove}
+      />
     </div>
   );
 }
