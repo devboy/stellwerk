@@ -1,5 +1,5 @@
 import type { RackVersion } from '../../generated/contracts';
-import { Button, IconButton, ListRow, Sheet } from '../../design';
+import { Button, Icon, IconButton, ListRow, Sheet } from '../../design';
 import { counted } from '../../model/counted';
 import { canDelete, deletedGroups } from '../model/racks';
 import { isLocked, versions } from '../model/workspace';
@@ -129,7 +129,8 @@ export function RacksSheet({
           ]
             .filter(Boolean)
             .join(' · ')}
-          icon={locked ? 'lock' : isVariation ? 'versions' : 'rack'}
+          kind="rack"
+          fact={(locked || isVariation) && <Icon name={locked ? 'lock' : 'versions'} size={16} />}
           on={version.id === open?.id}
           onClick={() => onOpen(version.id)}
         />
@@ -183,7 +184,7 @@ export function RacksSheet({
                 }}
                 title={name}
                 detail={detail}
-                icon="desk"
+                kind="desk"
                 on={openNow}
                 onClick={() => onOpenDesk(id)}
               />
@@ -208,6 +209,7 @@ export function RacksSheet({
             {deleted.map(({ rack, variations }) => (
               <ListRow
                 key={rack.id}
+                kind="rack"
                 title={rack.name}
                 detail={[
                   `Deleted ${when(rack.deletedAt!)}`,

@@ -1,3 +1,4 @@
+import { KIND_DRAWINGS } from './kindDrawings';
 import { following } from './scale';
 
 /** One family: 20 px, a 1.5 px line, round ends, open shapes where the thing itself is open. */
@@ -16,7 +17,6 @@ const PATHS = {
   jack: 'M10 16.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM10 12.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z',
   knob: 'M10 16.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM10 10.5 13 7',
   module: 'M6 3h8v14H6zM10 6.5h.01M10 13.5h.01',
-  rack: 'M3 4h14v12H3zM3 10h14M8 4v6M12 10v6',
   lift: 'M5 9V3h10v6zM3 13h3l1.5 2h5l1.5-2h3M10 17v.01',
   turn: 'M4 10a6 6 0 0 1 10.3-4.2L16.5 8M16.5 4v4h-4M16 10a6 6 0 0 1-10.3 4.2L3.5 12M3.5 16v-4h4',
   frame: 'M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4',
@@ -34,7 +34,7 @@ const PATHS = {
   edit: 'm4 16 .8-3.5L13.5 3.8l2.7 2.7L7.5 15.2zM12 5.3 14.7 8',
   lock: 'M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9',
   unlock: 'M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 5.8-1',
-  desk: 'M2.5 8h15M4.5 8v8M15.5 8v8M7 8V5h6v3',
+  ...KIND_DRAWINGS,
   play: 'M6.5 4.5l9 5.5-9 5.5z',
   pause: 'M7 4.5v11M13 4.5v11',
   sound: 'M3 8v4h3l4 3.5v-11L6 8zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10',
@@ -54,10 +54,19 @@ export type IconName = keyof typeof PATHS;
 
 const DOTS: ReadonlySet<IconName> = new Set(['more', 'grip', 'keyboard']);
 
-export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+export function Icon({
+  name,
+  size = 20,
+  kind,
+}: {
+  name: IconName;
+  size?: number;
+  /** Marks it as the drawing of a kind of thing. */ kind?: string;
+}) {
   return (
     <svg
       className="k-icon"
+      data-kind={kind}
       viewBox="0 0 20 20"
       style={{ width: following(size), height: following(size) }}
       fill="none"

@@ -3,6 +3,8 @@
   transition: background var(--at-once);
 }
 .k-row > .k-icon { color: var(--light-3); }
+/* What a row is has to be seen at a glance, so it is as bright as its name. */
+.k-row > .k-icon[data-kind] { color: var(--light); }
 .k-row__text { flex: 1; min-width: 0; }
 .k-row__text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-row__text > span { font-weight: 530; }

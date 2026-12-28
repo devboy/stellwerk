@@ -13,7 +13,7 @@
 .top-right { right: calc(var(--edge) - 6px); }
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
 .desk-bar__name { color: var(--light-3); font: inherit; }
-.desk-bar__empty { display: flex; align-items: center; padding: 0 var(--gap-1); color: var(--light-2); }
+.desk-bar__empty { display: flex; align-items: center; gap: var(--gap-1); padding: 0 var(--gap-1); color: var(--light-2); }
 .desk-bar__at-hand .k-menu-trigger:not([aria-expanded='true']) { background: var(--lit); }
 .top-left h1 .k-menu-trigger, .desk-bar__list .k-menu-trigger { color: var(--light); }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
@@ -30,6 +30,8 @@
 .desk-bar__group .k-menu-trigger { padding-inline: 13px; }
 .desk-bar__group :is(.desk-bar__name, .desk-bar__list .k-menu-trigger) { color: var(--light-3); }
 @media (max-width: 1279px) { .rack-name { max-width: 112px; } .desk-title .rack-name { max-width: 170px; } }
+/* Below this a bar that names more than one thing has no room for the drawings of the kinds: names would be cut for them. */
+@media (max-width: 1099px) { .top-left:has(> .desk-title, .desk-bar__name, .desk-bar__list) .k-icon[data-kind] { display: none; } }
 /* On a phone the two bars don't fit beside each other. */
 @media (max-width: 600px) {
   .top-right { top: 66px; }
