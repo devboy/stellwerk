@@ -41,13 +41,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The merge GitHub makes of a pull request and, as its first parent, the branch it goes into.
-          fetch-depth: 2
+          # All of it: a test of the definitions lists the forms the modules had in the history.
+          fetch-depth: 0
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
           SINCE: ${{ inputs.since }}
         run: node tools/ci/plan.mjs
+      # A change to definitions alone: what reads and judges them, see areas.mjs. Here and not in a job of its own, which
+      # would wait for a machine a second time.
+      - if: contains(fromJSON(steps.plan.outputs.run), 'definitions')
+        uses: ./.github/actions/go
+      - if: contains(fromJSON(steps.plan.outputs.run), 'definitions')
+        run: make check-definitions
       # Where the sources or data of the faces are new, they are drawn here once, not by every job that shows them.
       - id: faces
         if: steps.plan.outputs.faces == 'true'
@@ -106,21 +112,6 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/go
       - run: make check-go
-
-  # A change to definitions alone: what reads and judges them, and no browser. See areas.mjs.
-  definitions:
-    needs: select
-    if: contains(fromJSON(needs.select.outputs.run), 'definitions')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # A test lists the forms the modules had in the history.
-          fetch-depth: 0
-      - uses: ./.github/actions/go
-      - run: make check-definitions
 
   server:
     needs: select
@@ -285,7 +276,7 @@ jobs:
   # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
     if: always()
-    needs: [select, content, unit, go, definitions, server, desk, pointer, agent, page]
+    needs: [select, content, unit, go, server, desk, pointer, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -340,8 +331,12 @@ jobs:
           github-token: ${{ github.token }}
       # A page left open over this release still finds the parts it has not loaded yet.
       - run: node tools/release/keepPreviousAssets.mjs build/site
+      # Named by the attempt: what a failed one uploaded stays, and two of one name stop the deployment for good.
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: build/site
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
