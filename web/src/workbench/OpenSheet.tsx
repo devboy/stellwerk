@@ -16,7 +16,8 @@ import { DESK_CHOICE } from '../desk/useDesk';
 type Props = {
   workbench: WorkbenchInside;
   view: ReturnType<typeof useWorkbench>;
-  shown: SceneProps['project'];
+  /** The rack in view as it is drawn, or none. */
+  shown: SceneProps['project'] | undefined;
   features: readonly Feature[];
   files: Action[];
 };
@@ -36,7 +37,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
     case 'modules':
       return workbench.rack && <ModuleSearch workbench={workbench} rack={workbench.rack} />;
     case 'place':
-      return <PlaceSearch workbench={workbench} shown={shown} />;
+      return shown && <PlaceSearch workbench={workbench} shown={shown} />;
     case 'keys':
       return (
         <KeySheet

@@ -76,6 +76,14 @@ test('nothing imports from a layer above its own', () => {
   );
 });
 
+// No rack in view is said by null. Read as the live rack, it would be renamed, locked or written in its place.
+test('nothing above the client takes a missing rack for the live one', () => {
+  const found = readdirSync(root, { recursive: true, encoding: 'utf8' })
+    .filter(name => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name) && !within(name, ['client']))
+    .filter(file => /\?\?\s*RACK_ID\b/.test(readFileSync(join(root, file), 'utf8')));
+  assert.deepEqual(found, []);
+});
+
 for (const [folder, above] of Object.entries(BELOW)) {
   test(`${folder} imports nothing from ${above.join(' or ')}`, () => {
     assert.deepEqual(

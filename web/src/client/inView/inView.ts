@@ -4,6 +4,7 @@
  * share a desk. Of the documents it knows only what the hub does with any.
  */
 import type { Desk, DeskOp } from '../../generated/contracts';
+import type { Document } from '../session';
 import { messageOf } from '../../loading/parts.ts';
 import { deskOfOne, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
@@ -19,6 +20,9 @@ export type InView = { rack: RackId; desk: DeskId | null } | { rack: null; desk:
 
 /** What the hub calls the document of a desk begins with this; that of a rack is its id. */
 export const DESK = 'desk/';
+
+/** The id of the rack a document is, where null is the live one. */
+export const rackOfDocument = (document: Document | null): RackId => document?.rack ?? RACK_ID;
 
 /** What the hub calls what is in view. */
 export const keyOf = ({ rack, desk }: InView): string => rack ?? DESK + desk;

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import type { CableSide } from '../model/cableInHand';
-import type { SceneProps } from '../views/scene';
 import type { FilmCamera } from '../rack3d/view/filmCamera';
 import type { Action, Workbench } from './api';
 
@@ -54,18 +53,18 @@ const centre = (element: Element | null | undefined) => {
 /** Lets browser tests see what the studio is doing, in a build made with VITE_TEST_HOOKS. It only reads, but for the camera it lends to a film. */
 export function useTestHook(
   workbench: Workbench,
-  scene: Pick<SceneProps, 'menuCableId'>,
+  menuCableId: string | null,
   actions: readonly Action[],
   saving: boolean,
 ) {
-  const latest = useRef({ workbench, scene, actions, saving });
-  latest.current = { workbench, scene, actions, saving };
+  const latest = useRef({ workbench, menuCableId, actions, saving });
+  latest.current = { workbench, menuCableId, actions, saving };
   useEffect(() => {
     if (!import.meta.env.VITE_TEST_HOOKS) return;
     const studio = (): WorkbenchReport => {
       const {
           workbench: { hand, selection, part, view, sheet, focusedId, scene3D },
-          scene: { menuCableId },
+          menuCableId,
           actions: all,
           saving: busy,
         } = latest.current,

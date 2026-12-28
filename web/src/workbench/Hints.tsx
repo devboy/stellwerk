@@ -117,23 +117,24 @@ export function Hints({
 }: {
   workbench: WorkbenchInside;
   actions: readonly Action[];
-  /** The project with the hand in it. */
-  shown: Project;
+  /** The rack in view with the hand in it, or none. */
+  shown: Project | undefined;
   /** Shows a newcomer around while the hand is empty. */
   guide: ReactNode;
   desk: Pick<DeskControl, 'held' | 'cableFrom'>;
 }) {
   const { hand } = workbench,
     carried = hand.kind === 'modules' ? hand.modules : null;
-  const room = useMemo((): Room | null => carried && roomFor(shown, carried), [shown, carried]);
+  const room = useMemo((): Room | null => carried && roomFor(shown!, carried), [shown, carried]);
   const stuck = room?.room === false ? room : null;
   const pointed = usePointedModule(workbench),
-    refusal = hand.kind === 'cable' ? refusalAt(shown, pointed) : null;
-  const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown, hand.modules, hand.drop) : null;
+    refusal = hand.kind === 'cable' && shown ? refusalAt(shown, pointed) : null;
+  // Modules are only ever in the hand with a rack in view.
+  const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown!, hand.modules, hand.drop) : null;
   const offeredPlace = useMemo(
     () =>
-      carried && shown.case.rows.some(row => isOffered(row.id))
-        ? fittingPlaces(shown, carried).find(place => isOffered(place.rowId))
+      carried && shown!.case.rows.some(row => isOffered(row.id))
+        ? fittingPlaces(shown!, carried).find(place => isOffered(place.rowId))
         : undefined,
     [shown, carried],
   );
@@ -145,7 +146,7 @@ export function Hints({
   ) : stuck ? (
     <NoRoomLead
       workbench={workbench}
-      what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown).module(carried!.leader)}
+      what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown!).module(carried!.leader)}
       widerHp={stuck.widerHp}
     />
   ) : drop ? (

@@ -180,7 +180,6 @@ workbench > hardware
 workbench > keeping
 workbench > loading
 workbench > model
-workbench > planning/model
 workbench > rack2d
 workbench > rack3d
 workbench > release

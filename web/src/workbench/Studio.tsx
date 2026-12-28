@@ -10,13 +10,15 @@ import { useProject } from '../client/useProject';
 export function Studio() {
   const store = useProject(),
     { project, error, load } = store,
+    /** A desk is in view with a rack that has been read, or by itself. */
+    there = !!project || (store.inView.rack === null && !!store.desk),
     [edits] = useState(() => createStudioEdits(store.racks));
   const [size] = useInterfaceSize();
   useLayoutEffect(() => followWindow(size), [size]);
   useLayoutEffect(() => {
-    if (error && !project) endStartScreen();
-  }, [error, project]);
-  if (project)
+    if (error && !there) endStartScreen();
+  }, [error, there]);
+  if (there)
     return (
       <ErrorBoundary wholeApp>
         <EditsProvider value={edits}>
@@ -24,7 +26,7 @@ export function Studio() {
         </EditsProvider>
       </ErrorBoundary>
     );
-  // Until the project is there the start screen is all there is to see.
+  // Until the desk is there the start screen is all there is to see.
   return error ? (
     <main className="opening k-ui">
       <h1>Stellwerk</h1>
