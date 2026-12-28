@@ -51,7 +51,8 @@ test('desks with a name, with more than one thing or only devices stand first wi
   });
 });
 
-test('a deleted rack is left out, and an unnamed desk that is left with devices waits for it', () => {
-  assert.deepEqual(shape([desk('waiting', [{ rack: 'gone' }, { gear: 'x/box' }])]).desks, []);
+test('a deleted rack counts for nothing, so a desk of deleted racks is a desk of its devices', () => {
+  assert.deepEqual(shape([desk('devices', [{ rack: 'gone' }, { gear: 'x/box' }])]).desks, [['devices', []]]);
+  assert.deepEqual(shape([desk('one', [{ rack: 'gone' }, { rack: 'a' }])]).desks, []);
   assert.deepEqual(shape([desk('named', [{ rack: 'gone' }], 'Studio')]).desks, [['named', []]]);
 });

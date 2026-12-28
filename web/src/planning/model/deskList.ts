@@ -20,8 +20,8 @@ export function listDesks(
   const listed = desks.flatMap(desk => {
     const racks = desk.things.flatMap(({ rack }) => (rack && versions.get(rack)) || []),
       devices = desk.things.filter(({ gear }) => gear).length,
-      // One that names a deleted rack and no other comes back with that rack, so it is not listed by its devices.
-      byItself = racks.length + devices > 1 || (devices > 0 && !desk.things.some(({ rack }) => rack));
+      // A deleted rack stays on its desk unseen and counts for nothing.
+      byItself = racks.length + devices > 1 || (devices > 0 && !racks.length);
     return desk.name || byItself ? [{ desk, racks }] : [];
   });
   const placed = new Set(listed.flatMap(({ racks }) => racks.map(({ id }) => id)));
