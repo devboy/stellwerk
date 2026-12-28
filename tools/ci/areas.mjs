@@ -4,7 +4,8 @@
 //
 // A check is one of: `types`, `format`, `sounds`, `go`; a part of the app as built (`server`, `desk`, `pointer`,
 // `agent`, `page`); or `test:<folder or file>` for the tests found there. `pictures` is no job of ci.yml: it marks what
-// can change how something is drawn, which the Pictures workflow asks drawn.mjs about after a merge.
+// can change how something is drawn, which the Pictures workflow asks drawn.mjs about after a merge. `published` is none
+// either: it says that the published page changes, so that a run that publishes builds and tries it.
 
 /** What runs the app as built. */
 export const APP = ['server', 'desk', 'pointer', 'agent', 'page'];
@@ -27,8 +28,19 @@ const WEB_APP = [
 /** The Go program and the browser's core: the web tests start it and read what it generates and its cases. */
 const GO = ['go', 'types', 'test:web/src', ...APP, 'pictures'];
 
+/**
+ * A module or a device, the drawing of its face and the lists that index them: read and judged by the parser's tests.
+ * This holds only for a change of nothing else (select.mjs); the app with all of them is tried every night.
+ */
+export const DEFINITIONS = ['definitions', 'published', 'pictures'];
+
 /** [what it is, which paths, what a change to one of them runs] */
 export const AREAS = [
+  [
+    'module and device definitions',
+    /^data\/(library\/(?!cases\/)[^/]+\/[^/]+\/module|gear\/[^/]+\/[^/]+\/gear|library\/(shared-names|makers))\.json$|^tools\/faceplates\/(modules|gear)\/[^/]+\.json$|^internal\/library\/earlier\.json$/,
+    DEFINITIONS,
+  ],
   // Data and public files are built into the program and the page, whatever their ending.
   ['library, gear and examples', /^data\//, EVERYTHING],
   ['files the page serves', /^web\/public\//, WEB_APP],

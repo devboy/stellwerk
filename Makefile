@@ -1,4 +1,4 @@
-.PHONY: faces warm pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent trailer trailer-shoot
+.PHONY: check-definitions faces warm pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent trailer trailer-shoot
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -53,6 +53,10 @@ check-go: check-gofmt
 	# The browser mode must go on compiling, without server code.
 	GOOS=js GOARCH=wasm go vet $(WASM_PACKAGES)
 	! GOOS=js GOARCH=wasm go list -deps $(WASM_PACKAGES) | grep -qxE 'net/http|os/exec|github.com/devboy/stellwerk/internal/(filestore|durable|panelasset|httpapi|share|site)'
+
+# What reads and judges the definitions of modules and devices: all that CI asks of a change to them alone.
+check-definitions:
+	go test ./data/... ./cmd/earlierforms ./internal/gear ./internal/library
 
 check-types: web/node_modules
 	npm --prefix web run check

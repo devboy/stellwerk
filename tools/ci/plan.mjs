@@ -66,7 +66,7 @@ function checks() {
 }
 
 const found = checks(),
-  plan = jobs(found.checks),
+  plan = jobs(found.checks, { publishing: event !== 'pull_request' }),
   joined = tried();
 if (joined) Object.assign(plan, { run: plan.run.filter(job => job === 'page'), targets: '', tests: '', faces: false });
 

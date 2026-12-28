@@ -107,6 +107,21 @@ jobs:
       - uses: ./.github/actions/go
       - run: make check-go
 
+  # A change to definitions alone: what reads and judges them, and no browser. See areas.mjs.
+  definitions:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.run), 'definitions')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # A test lists the forms the modules had in the history.
+          fetch-depth: 0
+      - uses: ./.github/actions/go
+      - run: make check-definitions
+
   server:
     needs: select
     if: contains(fromJSON(needs.select.outputs.run), 'server')
@@ -270,7 +285,7 @@ jobs:
   # The one status a branch rule has to require of a pull request. A job that was not called for counts as passed.
   checks:
     if: always()
-    needs: [select, content, unit, go, server, desk, pointer, agent, page]
+    needs: [select, content, unit, go, definitions, server, desk, pointer, agent, page]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
