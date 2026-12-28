@@ -20,7 +20,7 @@ import {
   unmarkRealRack,
   versions,
 } from '../model/workspace';
-import { loadVersionState, noteFile, rackOfVersion, restateRack } from '../store/planningClient';
+import { loadVersionStateNow, noteFile, rackOfVersion, restateRack } from '../store/planningClient';
 import type { PlannerContext } from './context';
 import type { Planner } from '../usePlanner';
 
@@ -225,7 +225,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     makeLike: (targetId, sourceId) =>
       attempt(async () => {
         await settle(openId);
-        const { project: wanted } = await loadVersionState(sourceId);
+        const { project: wanted } = await loadVersionStateNow(sourceId);
         latest.current.openSheet(null);
         if (!(await openRack(targetId)) || !(await changeable(targetId))) return false;
         const target = version(targetId).name,
@@ -237,7 +237,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           targetId,
           async () =>
             (await latest.current.change(() => wanted, undefined, { title: `Made ${target} like ${source}` })) &&
-            sameBuild((await loadVersionState(targetId)).project, wanted),
+            sameBuild((await loadVersionStateNow(targetId)).project, wanted),
         );
         if (!rebuilt) return false;
         takeOver([before, wanted]);
@@ -246,7 +246,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
     needsRebuilding: async (targetId, sourceId) => {
       if (!isLocked(workspace, targetId)) return false;
       await settle(openId);
-      const [target, source] = await Promise.all([loadVersionState(targetId), loadVersionState(sourceId)]);
+      const [target, source] = await Promise.all([loadVersionStateNow(targetId), loadVersionStateNow(sourceId)]);
       return !sameBuild(target.project, source.project);
     },
     acceptChange: () =>

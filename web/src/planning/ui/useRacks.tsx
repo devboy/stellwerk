@@ -44,10 +44,16 @@ export function useRacks(
     [coming, setComing] = useState<Case | null>(null);
   const recent = useRecentRacks(planner?.open.id ?? RACK_ID),
     lately = (id: string) => recent.indexOf(id) + 1 || Infinity;
-  const sizes = useRackSizes({ id: planner?.open.id ?? RACK_ID, project: workbench.project });
   const isOpen = workbench.sheet === RACKS,
     wanted = useRested(here),
     seen = planner?.versions.find(({ id }) => id === wanted && id !== planner.open.id);
+  const sizes = useRackSizes(
+    { id: planner?.open.id ?? RACK_ID, project: workbench.project },
+    // All of them are listed on the screen; the question names the size of the one.
+    (planner?.versions ?? [])
+      .map(({ id }) => id)
+      .filter(id => id !== planner!.open.id && (isOpen || id === doomed?.id)),
+  );
   const { project } = useVersionProject(isOpen && seen ? seen.id : null, null);
   const shown = useMemo(
     () => (project && seen ? { project, marks: [], name: seen.name, giveWay: () => setHere(null) } : null),
@@ -90,13 +96,11 @@ export function useRacks(
   const { open, families, workspace } = planner,
     { openSheet } = workbench;
   const chosen = planner.versions.find(({ id }) => id === here) ?? open;
-  const readSizes = () => sizes.read(planner.versions.filter(({ id }) => id !== open.id).map(({ id }) => id));
 
   const showScreen = (deletedToo = false) => {
     setHere(null);
     setRenaming(null);
     setShowDeleted(deletedToo);
-    readSizes();
     openSheet(RACKS);
   };
   const switchTo = (id: string) => {
@@ -115,7 +119,6 @@ export function useRacks(
       workbench.notify({ text: `The modules of ${locked.name} are locked. Unlock them before you delete it.` });
       return;
     }
-    sizes.read([id]);
     void keptDesks().then(
       desks => setDoomed({ id, between: cablesInto(desks, goesWith(workspace, id)) }),
       cause => workbench.notify({ text: messageOf(cause), tone: 'problem' }),

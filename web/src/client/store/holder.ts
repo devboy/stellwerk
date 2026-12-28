@@ -6,9 +6,12 @@ export type Holder<Value> = Reading<Value> & {
   hold(next: Held<Value>): void;
 };
 
+/** What is held of anything before it is read. */
+export const UNREAD: Held<never> = { value: null, revision: '', trouble: null };
+
 /** `watch` is called when the first reader comes, and what it returns when the last one is gone. */
 export function createHolder<Value>(watch: () => () => void): Holder<Value> {
-  let held: Held<Value> = { value: null, revision: '', trouble: null },
+  let held: Held<Value> = UNREAD,
     unwatch = () => {};
   const readers = new Set<() => void>();
   return {
