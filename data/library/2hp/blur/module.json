@@ -1,0 +1,144 @@
+{
+  "id": "2hp/blur",
+  "manufacturer": "2hp",
+  "model": "Blur",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 46,
+  "description": "A spectral processor that stretches and smears incoming audio, from nearly unchanged to long reverb-like pads. Time, vibe and mix each take a control voltage.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://static1.squarespace.com/static/573b5370b09f9524489340f2/t/68ed813e2647db5904417055/1760395582425/2hp_Blur.pdf",
+    "label": "2hp Blur manual: +12V=85mA, -12V=7mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 4.64,
+      "yMm": 14.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV",
+      "xMm": 4.64,
+      "yMm": 28.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "vibeCv",
+      "label": "VIBE CV",
+      "xMm": 4.64,
+      "yMm": 54.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 4.64,
+      "yMm": 84.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 4.64,
+      "yMm": 111.27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 12
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 4.64,
+      "yMm": 41.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "vibe",
+      "label": "VIBE",
+      "xMm": 4.64,
+      "yMm": 68.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 4.64,
+      "yMm": 97.45,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 2.45,
+      "y": 2.73
+    },
+    {
+      "x": 2.45,
+      "y": 125.27
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://static1.squarespace.com/static/573b5370b09f9524489340f2/t/68ed813e2647db5904417055/1760395582425/2hp_Blur.pdf",
+      "label": "2hp Blur manual: jacks, knobs, 2 HP, depth, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/2hp-blur-black",
+      "label": "SchneidersLaden product page: black front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

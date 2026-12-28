@@ -1,0 +1,127 @@
+{
+  "variants": {
+    "alm-busy-circuits/ppexp2": {
+      "panel": "#d8dcda",
+      "ink": "#141416",
+      "finish": "brushed",
+      "green": "#2f9e6c"
+    }
+  },
+  "maker": "ALM",
+  "screwStyle": "oval",
+  "sign": {
+    "at": [
+      4.73,
+      118.91
+    ],
+    "cap": 4.4,
+    "length": 6.91
+  },
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "leds": [
+    {
+      "x": 5.0,
+      "y": 44.55,
+      "d": 2.91,
+      "color": "$green",
+      "lit": true
+    }
+  ],
+  "title": {
+    "text": "PPX2",
+    "at": [
+      4.55,
+      8.45
+    ],
+    "cap": 2.55,
+    "length": 8.0,
+    "weight": 900
+  },
+  "print": [
+    {
+      "line": [
+        [
+          0.91,
+          10.55
+        ],
+        [
+          8.18,
+          10.55
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "text": "x24",
+      "at": [
+        4.73,
+        26.09
+      ],
+      "cap": 2.0,
+      "length": 4.18
+    },
+    {
+      "line": [
+        [
+          5.0,
+          39.27
+        ],
+        [
+          5.0,
+          42.55
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "text": "Run",
+      "at": [
+        4.73,
+        48.64
+      ],
+      "cap": 2.0,
+      "length": 4.18
+    },
+    {
+      "text": "MIDI",
+      "at": [
+        4.73,
+        97.18
+      ],
+      "cap": 2.0,
+      "length": 5.64
+    },
+    {
+      "text": "Out",
+      "at": [
+        4.73,
+        100.36
+      ],
+      "cap": 2.0,
+      "length": 4.18
+    },
+    {
+      "line": [
+        [
+          0.91,
+          114.09
+        ],
+        [
+          8.73,
+          114.09
+        ]
+      ],
+      "weight": 0.3
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "id": "steady-state-fate/ssg-stereo-field",
+  "manufacturer": "Steady State Fate",
+  "model": "SSG Stereo Field",
+  "aliases": [
+    "Steady State Gate Stereo Field",
+    "SSGSF"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A stereo low-pass gate with a mid-side stage: VCA and filter with vactrol-like decay, wave folding, saturation or chaos, and control of the stereo width.",
+  "does": [
+    "filter",
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 120,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251124132950/https://steadystatefate.com/products/steady-state-gate-stereo-field",
+    "label": "SSF product page (Internet Archive, 24 Nov 2025): Current: +/-120mA"
+  },
+  "ports": [
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 6.64,
+      "yMm": 84.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "excite",
+      "label": "EXCITE",
+      "xMm": 18.91,
+      "yMm": 84.82,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 17
+    },
+    {
+      "id": "qCv",
+      "label": "Q-FCTR",
+      "xMm": 31.55,
+      "yMm": 84.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 34
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ",
+      "xMm": 44.09,
+      "yMm": 84.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 51
+    },
+    {
+      "id": "inL",
+      "label": "IN-L",
+      "xMm": 6.64,
+      "yMm": 98.27,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 23
+    },
+    {
+      "id": "cvGate",
+      "label": "CV/GATE",
+      "xMm": 18.91,
+      "yMm": 98.27,
+      "direction": "in",
+      "signal": "CV/gate",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE",
+      "xMm": 31.55,
+      "yMm": 98.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 57
+    },
+    {
+      "id": "outL",
+      "label": "OUT-L",
+      "xMm": 44.09,
+      "yMm": 98.27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 14
+    },
+    {
+      "id": "inR",
+      "label": "IN-R",
+      "xMm": 6.64,
+      "yMm": 111.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 46
+    },
+    {
+      "id": "fieldCv",
+      "label": "FIELD",
+      "xMm": 18.91,
+      "yMm": 111.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 3
+    },
+    {
+      "id": "envOut",
+      "label": "ENV OUT",
+      "xMm": 31.55,
+      "yMm": 111.36,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outR",
+      "label": "OUT-R",
+      "xMm": 44.09,
+      "yMm": 111.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 37
+    }
+  ],
+  "controls": [
+    {
+      "id": "field",
+      "label": "FIELD",
+      "xMm": 9.73,
+      "yMm": 17.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f4f4f4",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "qFactor",
+      "label": "Q-FACTOR",
+      "xMm": 41.36,
+      "yMm": 17.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f4f4f4",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "fieldType",
+      "label": "NEAR / FAR",
+      "xMm": 15.27,
+      "yMm": 41.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "NEAR",
+        "FAR"
+      ],
+      "default": "NEAR",
+      "diameterMm": 3.4,
+      "travelMm": 2.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "timbreMode",
+      "label": "TIMBRE mode",
+      "xMm": 15.27,
+      "yMm": 59.09,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "QAOS",
+        "SAT",
+        "FOLD"
+      ],
+      "default": "QAOS",
+      "diameterMm": 3.4,
+      "travelMm": 4.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "qaos",
+      "label": "QAOS / OFF",
+      "xMm": 34.36,
+      "yMm": 41.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "QAOS"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.4,
+      "travelMm": 2.6,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "response",
+      "label": "filter type",
+      "xMm": 34.27,
+      "yMm": 59.09,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "2PLP",
+        "1PLP",
+        "BP"
+      ],
+      "default": "2PLP",
+      "diameterMm": 3.4,
+      "travelMm": 4.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "cal",
+      "label": "CAL",
+      "xMm": 38.18,
+      "yMm": 30.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.2,
+      "drive": "slot",
+      "color": "#b99a55"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 6.09,
+      "yMm": 50.36,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 1.8,
+      "travelMm": 33,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 25.18,
+      "yMm": 50.36,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 1.8,
+      "travelMm": 33,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 44.18,
+      "yMm": 50.36,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 1.8,
+      "travelMm": 33,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.27,
+      "y": 2.91
+    },
+    {
+      "x": 43.0,
+      "y": 2.91
+    },
+    {
+      "x": 7.27,
+      "y": 125.27
+    },
+    {
+      "x": 42.73,
+      "y": 125.27
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/SSGSF_Quick_start.pdf?v=1761051015",
+      "label": "SSF QuickStart: inputs, outputs, switches"
+    },
+    {
+      "url": "https://web.archive.org/web/20251124132950/https://steadystatefate.com/products/steady-state-gate-stereo-field",
+      "label": "SSF product page, archived 24 Nov 2025: width, depth, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/steady-state-fate-ssg-stereo-field",
+      "label": "SchneidersLaden product page: front picture, size, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

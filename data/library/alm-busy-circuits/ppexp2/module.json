@@ -1,0 +1,89 @@
+{
+  "id": "alm-busy-circuits/ppexp2",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "PPEXP2",
+  "aliases": [
+    "PPx2",
+    "ALM034-EX2"
+  ],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A small expander for Pamela's PRO Workout with MIDI clock and the x24 clock and run signals of DIN sync, to clock outside gear or a second Pam without using the main outputs.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261128101549/https://busycircuits.com/pages/alm034-ex2",
+    "label": "ALM PPEXP2 page (Internet Archive, 28 Nov 2026): Supply: +12V 40mA / -12V 20mA"
+  },
+  "ports": [
+    {
+      "id": "x24",
+      "label": "x24",
+      "xMm": 5.0,
+      "yMm": 19.09,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 12
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 5.0,
+      "yMm": 35.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 5.0,
+      "yMm": 107.27,
+      "direction": "out",
+      "signal": "MIDI",
+      "midiType": "switchable",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 25
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 6.36,
+      "y": 2.91
+    },
+    {
+      "x": 6.36,
+      "y": 125.27
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128101549/https://busycircuits.com/pages/alm034-ex2",
+      "label": "ALM product page, archived 28 Nov 2026: outputs, size, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20251207024354/https://assets.busycircuits.com/docs/alm034-manual.pdf",
+      "label": "ALM Pamela's PRO Workout manual, expanders: what they connect to and put out"
+    },
+    {
+      "url": "https://schneidersladen.de/en/alm-busy-circuits-ppexp2-ppx2",
+      "label": "SchneidersLaden product page: front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

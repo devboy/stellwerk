@@ -1,0 +1,279 @@
+{
+  "id": "befaco/atte",
+  "manufacturer": "Befaco",
+  "model": "Atte",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four attenuators, each switchable to invert. Inputs pass on downwards when nothing is patched, so one signal can be split, and the first gives a manual voltage from 10 V.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250314120431/https://www.befaco.org/docs/ATTE/ATTE_User_Manual.pdf",
+    "label": "Befaco Atte user manual (Internet Archive, 14 Mar 2025): +12V: 60mA, -12: 50mA, 5v: 0"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 5.0,
+      "yMm": 76.55,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 15.0,
+      "yMm": 76.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 5.0,
+      "yMm": 89.27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 15.0,
+      "yMm": 89.27,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "inC",
+      "label": "IN C",
+      "xMm": 5.0,
+      "yMm": 101.09,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outC",
+      "label": "OUT C",
+      "xMm": 15.0,
+      "yMm": 101.09,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "inD",
+      "label": "IN D",
+      "xMm": 5.0,
+      "yMm": 113.91,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "xMm": 15.0,
+      "yMm": 113.91,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "LEVEL A",
+      "xMm": 12.09,
+      "yMm": 13.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#ececea",
+      "bodyColor": "#ececea",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#17171a",
+      "startDeg": -145,
+      "endDeg": 145
+    },
+    {
+      "id": "signA",
+      "label": "MODE A",
+      "xMm": 2.82,
+      "yMm": 13.73,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "−",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "travelMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "levelB",
+      "label": "LEVEL B",
+      "xMm": 12.09,
+      "yMm": 29.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#c9cacc",
+      "bodyColor": "#c9cacc",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#17171a",
+      "startDeg": -145,
+      "endDeg": 145
+    },
+    {
+      "id": "signB",
+      "label": "MODE B",
+      "xMm": 2.82,
+      "yMm": 29.82,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "−",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "travelMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "levelC",
+      "label": "LEVEL C",
+      "xMm": 12.09,
+      "yMm": 45.91,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#77797d",
+      "bodyColor": "#77797d",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1",
+      "startDeg": -145,
+      "endDeg": 145
+    },
+    {
+      "id": "signC",
+      "label": "MODE C",
+      "xMm": 2.82,
+      "yMm": 46.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "−",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "travelMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "levelD",
+      "label": "LEVEL D",
+      "xMm": 12.09,
+      "yMm": 62.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1",
+      "startDeg": -145,
+      "endDeg": 145
+    },
+    {
+      "id": "signD",
+      "label": "MODE D",
+      "xMm": 2.82,
+      "yMm": 62.36,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "−",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "travelMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.91,
+      "y": 2.73
+    },
+    {
+      "x": 6.91,
+      "y": 125.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250314120431/https://www.befaco.org/docs/ATTE/ATTE_User_Manual.pdf",
+      "label": "Befaco user manual, archived 14 Mar 2025: jacks, controls, normalling, 4 HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250311043243/https://www.befaco.org/wp-content/uploads/2025/02/Atte_front_web.png",
+      "label": "Befaco front picture, archived 11 Mar 2025: layout"
+    },
+    {
+      "url": "https://schneidersladen.de/en/befaco-atte",
+      "label": "SchneidersLaden product page: size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
