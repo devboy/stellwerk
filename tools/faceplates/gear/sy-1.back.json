@@ -1,0 +1,192 @@
+{
+ "variants": {
+  "michigan-synth-works/sy-1.back": {
+   "panel": "#484d55",
+   "ink": "#f1f2f0",
+   "red": "#c8222a",
+   "slot": "#131416",
+   "plate": "#555a62",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    11.75,
+    12.89,
+    192.76,
+    28.43
+   ],
+   "free": true,
+   "radius": 4,
+   "fill": "$plate",
+   "color": "$plate"
+  },
+  {
+   "text": "DC 12V",
+   "at": [
+    24.64,
+    19.9
+   ],
+   "cap": 2.84,
+   "length": 12.13
+  },
+  {
+   "text": "300 mA",
+   "at": [
+    24.64,
+    22.93
+   ],
+   "cap": 2.27,
+   "length": 9.48
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    47.76,
+    18.95
+   ],
+   "cap": 3.22,
+   "length": 17.44
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    72.78,
+    18.95
+   ],
+   "cap": 3.22,
+   "length": 11.75
+  },
+  {
+   "text": "MUTE",
+   "at": [
+    97.99,
+    18.95
+   ],
+   "cap": 3.22,
+   "length": 12.51
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    123.58,
+    17.82
+   ],
+   "cap": 3.22,
+   "length": 8.72
+  },
+  {
+   "text": "IN",
+   "at": [
+    123.58,
+    22.37
+   ],
+   "cap": 2.46,
+   "length": 3.03
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    148.98,
+    18.95
+   ],
+   "cap": 3.22,
+   "length": 10.24
+  },
+  {
+   "text": "CH.1 CH.2",
+   "at": [
+    47.76,
+    22.93
+   ],
+   "cap": 2.27,
+   "length": 14.03
+  },
+  {
+   "text": "CH.1 CH.2",
+   "at": [
+    72.78,
+    22.93
+   ],
+   "cap": 2.27,
+   "length": 14.03
+  },
+  {
+   "text": "CH.1 CH.2",
+   "at": [
+    148.98,
+    22.93
+   ],
+   "cap": 2.27,
+   "length": 14.03
+  },
+  {
+   "text": "CH.1-SENSE-CH.2",
+   "at": [
+    184.24,
+    37.53
+   ],
+   "cap": 2.46,
+   "length": 28.43
+  },
+  {
+   "text": "MIDI LEARN",
+   "at": [
+    184.24,
+    40.75
+   ],
+   "cap": 2.08,
+   "length": 16.3
+  },
+  {
+   "text": "MICHIGAN",
+   "at": [
+    245.84,
+    24.26
+   ],
+   "cap": 4.93,
+   "length": 20.47,
+   "weight": 800
+  },
+  {
+   "text": "SYNTH WORKS",
+   "at": [
+    245.84,
+    29.57
+   ],
+   "cap": 2.65,
+   "length": 18.2
+  },
+  {
+   "ring": [
+    24.45,
+    32.98
+   ],
+   "r": 3.6,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    24.45,
+    32.98
+   ],
+   "r": 1.2
+  }
+ ]
+}

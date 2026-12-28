@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "michigan-synth-works/sy-1.right": {
+   "panel": "#484d55",
+   "ink": "#f1f2f0",
+   "red": "#c8222a",
+   "slot": "#131416",
+   "plate": "#555a62",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": []
+}

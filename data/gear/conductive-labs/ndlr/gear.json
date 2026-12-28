@@ -1,0 +1,495 @@
+{
+  "id": "conductive-labs/ndlr",
+  "manufacturer": "Conductive Labs",
+  "model": "NDLR",
+  "description": "Four-part MIDI sequencer and arpeggiator for chords, drone and two motifs; the Rev2 model, black top on red sides",
+  "kind": [
+    "sequencer"
+  ],
+  "size": {
+    "widthMm": 228,
+    "heightMm": 71,
+    "depthMm": 160
+  },
+  "body": {
+    "widthMm": 228,
+    "depthMm": 160,
+    "heightMm": 50,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#232325",
+    "frontHeightMm": 26
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "enc1",
+        "label": "Pad position / strum, chord sequencer, mod 1 and 2",
+        "xMm": 34.04,
+        "yMm": 45.97,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc2",
+        "label": "Pad range / spread, mod 3 and 4",
+        "xMm": 34.04,
+        "yMm": 76.61,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc3",
+        "label": "Drone position / notes / trigger, mod 5 and 6",
+        "xMm": 34.04,
+        "yMm": 107.26,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc4",
+        "label": "Tempo / key / mode, MIDI controllers, mod 7 and 8",
+        "xMm": 34.04,
+        "yMm": 137.1,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc5",
+        "label": "Motif position / pattern length, pattern editor, LFO",
+        "xMm": 193.19,
+        "yMm": 45.97,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc6",
+        "label": "Motif pattern, rhythm editor, settings 1",
+        "xMm": 193.19,
+        "yMm": 76.61,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc7",
+        "label": "Motif clock divide / rhythm length, settings 2",
+        "xMm": 193.19,
+        "yMm": 107.26,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "enc8",
+        "label": "Motif accent / rhythm / offset, settings 3",
+        "xMm": 193.19,
+        "yMm": 137.1,
+        "kind": "encoder",
+        "diameterMm": 14.6,
+        "color": "#17181a",
+        "bodyColor": "#101113",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 18
+      },
+      {
+        "id": "chord1",
+        "label": "Chord I, triad",
+        "xMm": 114.69,
+        "yMm": 43.87,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord2",
+        "label": "Chord II, 7th",
+        "xMm": 143.82,
+        "yMm": 56.13,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord3",
+        "label": "Chord III, sus2",
+        "xMm": 153.33,
+        "yMm": 85.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord4",
+        "label": "Chord IV, alt 2",
+        "xMm": 143.36,
+        "yMm": 114.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord5",
+        "label": "Chord V, alt 1",
+        "xMm": 85.56,
+        "yMm": 114.03,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord6",
+        "label": "Chord VI, sus4",
+        "xMm": 75.74,
+        "yMm": 85.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "chord7",
+        "label": "Chord VII, 6th",
+        "xMm": 85.86,
+        "yMm": 56.13,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#0d0e10",
+        "riseMm": 5
+      },
+      {
+        "id": "playAll",
+        "label": "Play / pause all, mod",
+        "xMm": 74.06,
+        "yMm": 31.77,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "panic",
+        "label": "Motif 1 / 2, panic",
+        "xMm": 154.71,
+        "yMm": 32.42,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "menu",
+        "label": "Menu",
+        "xMm": 114.23,
+        "yMm": 110.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 114.38,
+        "yMm": 125.81,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.8,
+        "color": "#3567b8",
+        "riseMm": 5
+      },
+      {
+        "id": "playPad",
+        "label": "Play / pause pad",
+        "xMm": 74.06,
+        "yMm": 137.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "playDrone",
+        "label": "Play / pause drone",
+        "xMm": 89.08,
+        "yMm": 137.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "playMotif1",
+        "label": "Play / pause motif 1",
+        "xMm": 139.53,
+        "yMm": 137.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      },
+      {
+        "id": "playMotif2",
+        "label": "Play / pause motif 2",
+        "xMm": 154.4,
+        "yMm": 137.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.4,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      }
+    ],
+    "screens": [
+      {
+        "x": 99.97,
+        "y": 60.81,
+        "width": 29.59,
+        "height": 39.68,
+        "color": "#172a6e"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 15.79,
+        "y": 15.16,
+        "diameterMm": 7,
+        "color": "#111213",
+        "drive": "hex"
+      },
+      {
+        "x": 212.21,
+        "y": 16.13,
+        "diameterMm": 7,
+        "color": "#111213",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "midiOutB",
+        "label": "MIDI OUT B",
+        "xMm": 34.99,
+        "yMm": 14.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      },
+      {
+        "id": "midiOutA",
+        "label": "MIDI OUT A",
+        "xMm": 58.09,
+        "yMm": 14.45,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      },
+      {
+        "id": "midiInB",
+        "label": "MIDI IN B",
+        "xMm": 89.73,
+        "yMm": 14.45,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      },
+      {
+        "id": "midiInA",
+        "label": "MIDI IN A",
+        "xMm": 112.16,
+        "yMm": 14.45,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 131.91,
+        "yMm": 10.58,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b"
+      },
+      {
+        "id": "clockOut",
+        "label": "CLK OUT",
+        "xMm": 147.48,
+        "yMm": 12.43,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 7
+      },
+      {
+        "id": "clockIn",
+        "label": "CLK IN",
+        "xMm": 161.88,
+        "yMm": 12.43,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 7
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 189.5,
+        "yMm": 10.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6,
+        "color": "#e8e6dc",
+        "riseMm": 4
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 75.33,
+        "y": 9.41,
+        "diameterMm": 4,
+        "color": "#111113",
+        "drive": "hex"
+      },
+      {
+        "x": 174.43,
+        "y": 27.89,
+        "diameterMm": 5.5,
+        "color": "#b9bbbd",
+        "drive": "hex"
+      }
+    ]
+  },
+  "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 14,
+        "y": 16,
+        "diameterMm": 6.5,
+        "color": "#141416",
+        "drive": "hex"
+      },
+      {
+        "x": 214,
+        "y": 16,
+        "diameterMm": 6.5,
+        "color": "#141416",
+        "drive": "hex"
+      }
+    ]
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 14,
+        "y": 36,
+        "diameterMm": 6.5,
+        "color": "#141416",
+        "drive": "hex"
+      }
+    ]
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 146,
+        "y": 36,
+        "diameterMm": 6.5,
+        "color": "#141416",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260415054557/https://conductivelabs.com/wp-content/uploads/2025/08/The-NDLR-Rev2-User-Manual-for-Firmware-3.3.x-v3.0.pdf",
+      "label": "Maker's Rev2 manual 3.0 (Internet Archive, 15 April 2026): controls, rear connections, size 9.0 x 6.3 x 2.8 in"
+    },
+    {
+      "url": "https://web.archive.org/web/20261022022009/https://conductivelabs.com/cdn/shop/files/card_ndlr_scr90.png",
+      "label": "Maker's pictures of the top, back and angled views (Internet Archive, 22 October 2026): places, colours and slope, measured; the case heights are estimated from them"
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "id": "meng-qi-music/wingie2",
+  "manufacturer": "Meng Qi Music",
+  "model": "Wingie2",
+  "description": "Handheld stereo resonator with two microphones, two little keyboards and three faders; the second version, black aluminium",
+  "kind": [
+    "effect",
+    "synth"
+  ],
+  "size": {
+    "widthMm": 100,
+    "heightMm": 33,
+    "depthMm": 116
+  },
+  "body": {
+    "widthMm": 100,
+    "depthMm": 116,
+    "heightMm": 23,
+    "edgeMm": 1.5,
+    "feetMm": 1,
+    "color": "#1c1c1e"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "source",
+        "label": "Line input / microphone",
+        "xMm": 23.08,
+        "yMm": 17.74,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Line",
+          "Mic"
+        ],
+        "default": "Line",
+        "diameterMm": 6.2,
+        "color": "#d5d7da",
+        "nut": "round"
+      },
+      {
+        "id": "leftOctave",
+        "label": "Left octave",
+        "xMm": 9.55,
+        "yMm": 37.22,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Up",
+          "Middle",
+          "Down"
+        ],
+        "default": "Middle",
+        "diameterMm": 6.2,
+        "color": "#d5d7da",
+        "nut": "round"
+      },
+      {
+        "id": "rightOctave",
+        "label": "Right octave",
+        "xMm": 22.95,
+        "yMm": 36.97,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "Up",
+          "Middle",
+          "Down"
+        ],
+        "default": "Middle",
+        "diameterMm": 6.2,
+        "color": "#d5d7da",
+        "nut": "round"
+      },
+      {
+        "id": "mix",
+        "label": "Mix",
+        "xMm": 35.98,
+        "yMm": 37.22,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 2.8,
+        "travelMm": 31.6,
+        "capWidthMm": 4.4,
+        "capLengthMm": 5.8,
+        "grip": "ball",
+        "color": "#e9e7de"
+      },
+      {
+        "id": "decay",
+        "label": "Decay time",
+        "xMm": 49.26,
+        "yMm": 37.22,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 2.8,
+        "travelMm": 31.6,
+        "capWidthMm": 4.4,
+        "capLengthMm": 5.8,
+        "grip": "ball",
+        "color": "#e9e7de"
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 62.53,
+        "yMm": 37.22,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 2.8,
+        "travelMm": 31.6,
+        "capWidthMm": 4.4,
+        "capLengthMm": 5.8,
+        "grip": "ball",
+        "color": "#e9e7de"
+      },
+      {
+        "id": "leftMode",
+        "label": "Left mode",
+        "xMm": 9.68,
+        "yMm": 56.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightMode",
+        "label": "Right mode",
+        "xMm": 22.83,
+        "yMm": 56.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightCs",
+        "label": "Right C♯",
+        "xMm": 16.13,
+        "yMm": 68.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "rightDs",
+        "label": "Right D♯",
+        "xMm": 29.53,
+        "yMm": 68.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "rightFs",
+        "label": "Right F♯",
+        "xMm": 55.96,
+        "yMm": 68.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "rightGs",
+        "label": "Right G♯",
+        "xMm": 69.35,
+        "yMm": 68.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "rightAs",
+        "label": "Right A♯",
+        "xMm": 82.75,
+        "yMm": 68.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "rightC",
+        "label": "Right C",
+        "xMm": 9.55,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightD",
+        "label": "Right D",
+        "xMm": 22.7,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightE",
+        "label": "Right E",
+        "xMm": 35.86,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightF",
+        "label": "Right F",
+        "xMm": 49.38,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightG",
+        "label": "Right G",
+        "xMm": 62.9,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightA",
+        "label": "Right A",
+        "xMm": 76.05,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "rightB",
+        "label": "Right B",
+        "xMm": 89.7,
+        "yMm": 81.14,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftCs",
+        "label": "Left C♯",
+        "xMm": 16.0,
+        "yMm": 93.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "leftDs",
+        "label": "Left D♯",
+        "xMm": 29.4,
+        "yMm": 93.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "leftFs",
+        "label": "Left F♯",
+        "xMm": 56.2,
+        "yMm": 93.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "leftGs",
+        "label": "Left G♯",
+        "xMm": 69.6,
+        "yMm": 93.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "leftAs",
+        "label": "Left A♯",
+        "xMm": 83.0,
+        "yMm": 93.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#0b0b0c",
+        "riseMm": 4
+      },
+      {
+        "id": "leftC",
+        "label": "Left C",
+        "xMm": 8.93,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftD",
+        "label": "Left D",
+        "xMm": 22.33,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftE",
+        "label": "Left E",
+        "xMm": 35.86,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftF",
+        "label": "Left F",
+        "xMm": 49.26,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftG",
+        "label": "Left G",
+        "xMm": 62.78,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftA",
+        "label": "Left A",
+        "xMm": 76.67,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      },
+      {
+        "id": "leftB",
+        "label": "Left B",
+        "xMm": 90.07,
+        "yMm": 105.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.9,
+        "color": "#e9e7de",
+        "riseMm": 4
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "out",
+        "label": "Line / headphone output",
+        "xMm": 11.95,
+        "yMm": 11.08,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI IN",
+        "xMm": 25.07,
+        "yMm": 11.08,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 8,
+        "midiType": "A",
+        "nut": "round"
+      },
+      {
+        "id": "usb",
+        "label": "USB-C power",
+        "xMm": 48.98,
+        "yMm": 15.16,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      },
+      {
+        "id": "in",
+        "label": "Line input",
+        "xMm": 84.55,
+        "yMm": 10.79,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 3.5,
+        "y": 3.21,
+        "diameterMm": 4.4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 3.5,
+        "y": 20.7,
+        "diameterMm": 4.4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 93.0,
+        "y": 2.92,
+        "diameterMm": 4.4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 93.0,
+        "y": 20.7,
+        "diameterMm": 4.4,
+        "color": "#1b1b1d"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/mengqimusic/Wingie2/releases/download/v3.1/Wingie2.Manual.v3.1.-.EN.pdf",
+      "label": "Maker's manual v3.1: connectors, switches, modes"
+    },
+    {
+      "url": "https://takazudomodular.com/en/products/wingie2-intro/",
+      "label": "Dealer's straight pictures of the top and the connectors: places and colours, measured"
+    },
+    {
+      "url": "https://www.mutanmonkeyinstruments.com/product-page/wingie-mk2",
+      "label": "Dealer's page: 116 x 100 x 33 mm including switches"
+    }
+  ]
+}

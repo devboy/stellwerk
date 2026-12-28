@@ -1,0 +1,105 @@
+{
+ "variants": {
+  "jmt-synth/ld-2.right": {
+   "panel": "#b4b6b8",
+   "ink": "#17150f",
+   "finish": "brushed"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    33.9,
+    31.22,
+    16.08,
+    4.56
+   ],
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "CV IN.2",
+   "at": [
+    41.94,
+    33.5
+   ],
+   "cap": 2.5,
+   "length": 14.47,
+   "weight": 700
+  },
+  {
+   "box": [
+    70.75,
+    31.22,
+    16.08,
+    4.56
+   ],
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "CV IN.1",
+   "at": [
+    78.79,
+    33.5
+   ],
+   "cap": 2.5,
+   "length": 14.47,
+   "weight": 700
+  },
+  {
+   "box": [
+    108.54,
+    31.22,
+    31.62,
+    4.56
+   ],
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "CV IN FOR VCF",
+   "at": [
+    124.35,
+    33.5
+   ],
+   "cap": 2.5,
+   "length": 30.02,
+   "weight": 700
+  },
+  {
+   "box": [
+    150.88,
+    31.22,
+    14.74,
+    4.56
+   ],
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    158.25,
+    33.5
+   ],
+   "cap": 2.5,
+   "length": 13.13,
+   "weight": 700
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "variants": {
+  "meng-qi-music/wingie2.top": {
+   "panel": "#1c1c1e",
+   "ink": "#eeeeea",
+   "slot": "#050506",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 75.93,
+   "y": 56.45,
+   "d": 3.2,
+   "color": "#4a4b4f"
+  },
+  {
+   "x": 89.45,
+   "y": 56.45,
+   "d": 3.2,
+   "color": "#4a4b4f"
+  }
+ ],
+ "print": [
+  {
+   "text": "Line Input",
+   "at": [
+    23.7,
+    13.03
+   ],
+   "cap": 1.86,
+   "length": 9.93
+  },
+  {
+   "text": "Microphone",
+   "at": [
+    24.57,
+    25.81
+   ],
+   "cap": 1.86,
+   "length": 11.91
+  },
+  {
+   "text": "L.Octave",
+   "at": [
+    9.68,
+    32.26
+   ],
+   "cap": 1.86,
+   "length": 8.68
+  },
+  {
+   "text": "R.Octave",
+   "at": [
+    23.08,
+    32.26
+   ],
+   "cap": 1.86,
+   "length": 8.68
+  },
+  {
+   "text": "L.Mode",
+   "at": [
+    8.93,
+    48.14
+   ],
+   "cap": 1.86,
+   "length": 7.2
+  },
+  {
+   "text": "(MIDI CC 0)",
+   "at": [
+    10.67,
+    50.74
+   ],
+   "cap": 1.86,
+   "length": 10.67
+  },
+  {
+   "text": "R.Mode",
+   "at": [
+    22.33,
+    48.14
+   ],
+   "cap": 1.86,
+   "length": 7.2
+  },
+  {
+   "text": "(MIDI CC 0)",
+   "at": [
+    24.07,
+    50.74
+   ],
+   "cap": 1.86,
+   "length": 10.67
+  },
+  {
+   "text": "Mix (MIDI CC 11)",
+   "at": [
+    40.07,
+    45.04
+   ],
+   "cap": 1.86,
+   "length": 20.1,
+   "rotate": -90
+  },
+  {
+   "text": "Decay Time (MIDI CC 1)",
+   "at": [
+    53.23,
+    39.7
+   ],
+   "cap": 1.86,
+   "length": 30.77,
+   "rotate": -90
+  },
+  {
+   "text": "Volume (MIDI CC 7)",
+   "at": [
+    66.5,
+    43.42
+   ],
+   "cap": 1.86,
+   "length": 23.33,
+   "rotate": -90
+  },
+  {
+   "box": [
+    34.58,
+    18.61,
+    2.8,
+    37.22
+   ],
+   "fill": "$slot",
+   "color": "$slot",
+   "radius": 1.4,
+   "free": true
+  },
+  {
+   "box": [
+    47.86,
+    18.61,
+    2.8,
+    37.22
+   ],
+   "fill": "$slot",
+   "color": "$slot",
+   "radius": 1.4,
+   "free": true
+  },
+  {
+   "box": [
+    61.13,
+    18.61,
+    2.8,
+    37.22
+   ],
+   "fill": "$slot",
+   "color": "$slot",
+   "radius": 1.4,
+   "free": true
+  },
+  {
+   "ring": [
+    9.68,
+    10.36
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    7.13,
+    12.9
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    12.22,
+    12.9
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    4.59,
+    15.45
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    9.68,
+    15.45
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    14.76,
+    15.45
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    7.13,
+    17.99
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    12.22,
+    17.99
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    4.59,
+    20.53
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    9.68,
+    20.53
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    14.76,
+    20.53
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    7.13,
+    23.08
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    12.22,
+    23.08
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    9.68,
+    25.62
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    89.33,
+    9.74
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    86.79,
+    12.28
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    91.87,
+    12.28
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    84.24,
+    14.83
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    89.33,
+    14.83
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    94.42,
+    14.83
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    86.79,
+    17.37
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    91.87,
+    17.37
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    84.24,
+    19.91
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    89.33,
+    19.91
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    94.42,
+    19.91
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    86.79,
+    22.46
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    91.87,
+    22.46
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  },
+  {
+   "ring": [
+    89.33,
+    25.0
+   ],
+   "r": 0.85,
+   "fill": "$slot",
+   "color": "$slot"
+  }
+ ]
+}

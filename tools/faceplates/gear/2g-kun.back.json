@@ -1,0 +1,42 @@
+{
+ "variants": {
+  "jmt-synth/2g-kun.back": {
+   "panel": "#f3c9d1",
+   "ink": "#17150f",
+   "finish": "powder",
+   "dark": "#0e0e10"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "ring": [
+    24,
+    19
+   ],
+   "r": 5.5,
+   "fill": "$dark",
+   "color": "$dark"
+  },
+  {
+   "ring": [
+    24,
+    19
+   ],
+   "r": 1.6
+  }
+ ]
+}

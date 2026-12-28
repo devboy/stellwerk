@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "tasty-chips/gr-mega.front": {
+   "panel": "#18191b",
+   "ink": "#eef0f2",
+   "finish": "powder",
+   "wood": "#63402a",
+   "dark": "#050506"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": []
+}

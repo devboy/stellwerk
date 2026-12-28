@@ -1,0 +1,839 @@
+{
+  "id": "jmt-synth/ld-2",
+  "manufacturer": "JMT Synth",
+  "model": "LD-2",
+  "description": "Two-oscillator analogue noise synthesizer with sub-oscillators, many LFOs, filter and delay, in a bare aluminium box with a handle",
+  "kind": [
+    "synth",
+    "effect"
+  ],
+  "size": {
+    "widthMm": 188,
+    "heightMm": 82,
+    "depthMm": 188
+  },
+  "body": {
+    "widthMm": 188,
+    "depthMm": 188,
+    "heightMm": 60,
+    "edgeMm": 6,
+    "feetMm": 0,
+    "color": "#b4b6b8",
+    "finish": "metal"
+  },
+  "top": {
+    "finish": "metal",
+    "ports": [],
+    "controls": [
+      {
+        "id": "masterVol",
+        "label": "Master volume",
+        "xMm": 43.09,
+        "yMm": 20.47,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "level",
+        "label": "Delay level",
+        "xMm": 101.52,
+        "yMm": 20.47,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "repeat",
+        "label": "Delay repeat",
+        "xMm": 136.58,
+        "yMm": 20.47,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "feedback",
+        "label": "Delay feedback",
+        "xMm": 170.18,
+        "yMm": 20.47,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "cutoff",
+        "label": "VCF cut off",
+        "xMm": 17.09,
+        "yMm": 58.67,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "resonance",
+        "label": "VCF resonance",
+        "xMm": 63.1,
+        "yMm": 58.67,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfoLevel",
+        "label": "VCF LFO level",
+        "xMm": 111.31,
+        "yMm": 58.67,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "waveForm",
+        "label": "VCF LFO wave form",
+        "xMm": 141.26,
+        "yMm": 58.67,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "speed",
+        "label": "VCF LFO speed",
+        "xMm": 171.35,
+        "yMm": 58.67,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "subFreq1",
+        "label": "VCO 1 sub frequency",
+        "xMm": 16.8,
+        "yMm": 96.27,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "vco1Vol",
+        "label": "VCO 1 volume",
+        "xMm": 135.85,
+        "yMm": 96.27,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "freq1",
+        "label": "VCO 1 frequency",
+        "xMm": 169.59,
+        "yMm": 96.27,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "subFreq2",
+        "label": "VCO 2 sub frequency",
+        "xMm": 16.8,
+        "yMm": 134.18,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "vco2Vol",
+        "label": "VCO 2 volume",
+        "xMm": 136.14,
+        "yMm": 134.18,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "freq2",
+        "label": "VCO 2 frequency",
+        "xMm": 170.18,
+        "yMm": 134.18,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfoMix",
+        "label": "4 LFO level",
+        "xMm": 17.97,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfo1",
+        "label": "LFO 1",
+        "xMm": 47.77,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfo2",
+        "label": "LFO 2",
+        "xMm": 77.71,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfo3",
+        "label": "LFO 3",
+        "xMm": 108.1,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "lfo4",
+        "label": "LFO 4",
+        "xMm": 138.48,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "noiseLevel",
+        "label": "Noise level",
+        "xMm": 169.59,
+        "yMm": 173.14,
+        "kind": "knob",
+        "diameterMm": 24.4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#d5d7d9",
+        "bodyColor": "#121214",
+        "grip": "knurled",
+        "mark": "none",
+        "faceShare": 0.72,
+        "capFinish": "metal",
+        "skirt": {
+          "color": "#c2c4c7",
+          "knob": 0.62,
+          "dot": "#0f0f10",
+          "sign": "triangle",
+          "finish": "metal"
+        },
+        "riseMm": 20
+      },
+      {
+        "id": "delayOn",
+        "label": "Delay on",
+        "xMm": 73.18,
+        "yMm": 19.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "filterLfo",
+        "label": "VCF LFO",
+        "xMm": 40.76,
+        "yMm": 57.61,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "range",
+        "label": "VCF LFO range",
+        "xMm": 87.5,
+        "yMm": 57.31,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "sub1",
+        "label": "VCO 1 sub oscillator",
+        "xMm": 44.11,
+        "yMm": 95.52,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "quadLfo1",
+        "label": "VCO 1 4 LFO",
+        "xMm": 65.15,
+        "yMm": 95.52,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "vcoLfo1",
+        "label": "VCO 1 LFO",
+        "xMm": 87.21,
+        "yMm": 95.52,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "noise1",
+        "label": "VCO 1 noise",
+        "xMm": 109.12,
+        "yMm": 95.52,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "sub2",
+        "label": "VCO 2 sub oscillator",
+        "xMm": 44.11,
+        "yMm": 134.18,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "quadLfo2",
+        "label": "VCO 2 4 LFO",
+        "xMm": 65.15,
+        "yMm": 134.18,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "vcoLfo2",
+        "label": "VCO 2 LFO",
+        "xMm": 87.21,
+        "yMm": 134.18,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "noise2",
+        "label": "VCO 2 noise",
+        "xMm": 109.12,
+        "yMm": 134.18,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "Off",
+        "diameterMm": 9.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 14.32,
+        "yMm": 17.74,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "default": "On",
+        "diameterMm": 19,
+        "keycap": {
+          "widthMm": 8.6,
+          "heightMm": 14.5
+        },
+        "color": "#0d0d0f"
+      }
+    ]
+  },
+  "back": {
+    "finish": "metal",
+    "ports": [
+      {
+        "id": "output",
+        "label": "OUTPUT",
+        "xMm": 170,
+        "yMm": 30,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "metal",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "metal",
+    "ports": [],
+    "controls": []
+  },
+  "right": {
+    "finish": "metal",
+    "ports": [
+      {
+        "id": "cvIn2",
+        "label": "CV IN.2",
+        "xMm": 41.94,
+        "yMm": 44.22,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8",
+        "level": "modular"
+      },
+      {
+        "id": "cvIn1",
+        "label": "CV IN.1",
+        "xMm": 78.79,
+        "yMm": 44.22,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8",
+        "level": "modular"
+      },
+      {
+        "id": "cvInVcf",
+        "label": "CV IN FOR VCF",
+        "xMm": 124.35,
+        "yMm": 44.22,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8",
+        "level": "modular"
+      },
+      {
+        "id": "input",
+        "label": "INPUT",
+        "xMm": 158.25,
+        "yMm": 44.22,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#c4c6c8"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.jmtsynth.com/ld-2",
+      "label": "Maker's page and diagram: controls, sockets and power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/jmt-synth-ld-2",
+      "label": "Dealer's straight photos of the top and the right side: places and names, measured"
+    }
+  ]
+}

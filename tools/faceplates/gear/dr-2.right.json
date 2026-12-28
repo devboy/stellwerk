@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "modor-music/dr-2.right": {
+   "panel": "#161618",
+   "ink": "#eceeeb",
+   "finish": "powder"
+  }
+ },
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [],
+ "leds": [],
+ "print": []
+}
