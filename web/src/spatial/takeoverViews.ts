@@ -179,8 +179,6 @@ export function createTakeoverViews({
     waits: () => wished,
     heading: signal.heading,
     fold(to, view, arrived) {
-      // The plan folds out of a rack; without one the two views change in one step.
-      if (!props().rack) return false;
       const fold = { to, view, arrived },
         ends = signal.active() || homecoming.active();
       if (!flat.active() && ends) {

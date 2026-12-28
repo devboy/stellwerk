@@ -6,6 +6,9 @@
 /** A desk without a rack is never seen closer than this wide, so that a small device by itself is not blown up. */
 export const LEAST_WIDTH_MM = 700;
 
+/** What is looked at on a desk with nothing on it: the space over the middle of the table. */
+export const BARE_DESK_MM = { width: 1100, depth: 400, height: 300 };
+
 type Stands = { kind: 'rack' | 'gear' };
 
 /** The rack that stands first, which the cable holder hangs on and the light is made for. */

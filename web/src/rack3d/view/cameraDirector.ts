@@ -26,7 +26,7 @@ import {
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
 import { pointBox } from '../highlights.ts';
 import { deskFraming, homeFraming } from '../homeFraming.ts';
-import { cameFirst, firstRack } from '../../views/subject.ts';
+import { BARE_DESK_MM, cameFirst, firstRack } from '../../views/subject.ts';
 import type { PickPanel } from '../picker.ts';
 import { SPEAKER, speakerMiddle } from '../scenery/speakers.ts';
 import { speakersInUse } from './deskCamera.ts';
@@ -200,10 +200,18 @@ export function createCameraDirector({
   };
   /** The corners of the box something on the desk takes of the world. */
   const corners = ({ unit }: Standing) => boxCorners(unit.footprint().case);
-  /** The table's top, which is all there is to see of a bare desk. */
+  /** Where one looks on a bare table. */
   const table = () => {
-    const { minX, maxX, minZ, maxZ, topY } = surroundings.layout.desk;
-    return boxCorners(new THREE.Box3(new THREE.Vector3(minX, topY, minZ), new THREE.Vector3(maxX, topY, maxZ)));
+    const { minX, maxX, minZ, maxZ, topY } = surroundings.layout.desk,
+      { width, depth, height } = BARE_DESK_MM,
+      x = (minX + maxX) / 2,
+      z = (minZ + maxZ) / 2;
+    return boxCorners(
+      new THREE.Box3(
+        new THREE.Vector3(x - width / 2, topY, z - depth / 2),
+        new THREE.Vector3(x + width / 2, topY + height, z + depth / 2),
+      ),
+    );
   };
   /** What a desk without a rack has to show: all that stands on it and the holder's stand, or else the table. */
   const bare = () => {
