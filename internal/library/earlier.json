@@ -1012,9 +1012,15 @@
 	"crey-emporium/noise": [
 		"f8033c6d722f024f"
 	],
+	"crosspatch/triggerpad": [
+		"f94464ba040480ae"
+	],
 	"cwejman/sm-1": [
 		"03ea6c8674c43fdf",
 		"f02e6fa72a502c7e"
+	],
+	"cycle-instruments/tetrachords": [
+		"94cba645412c38c5"
 	],
 	"dave-jones-design/o-tool-plus": [
 		"87631908009a5194",
@@ -1764,6 +1770,9 @@
 	],
 	"erogenous-tones/levit8": [
 		"c82f303a815cceb8"
+	],
+	"ethereal-electronics/shooting-stars": [
+		"bab11d3c9b5fab4e"
 	],
 	"expert-sleepers/disting-ex": [
 		"30de9f5f0e746bf2",
@@ -3078,6 +3087,9 @@
 		"8ddf7784f81622c0",
 		"906621b0eb0a88f5"
 	],
+	"mzourack/diktaat": [
+		"02ed36c0243fb86e"
+	],
 	"nano-modules/alt": [
 		"1bb3fab6bc3574cf"
 	],
@@ -3674,6 +3686,9 @@
 	"schlappi-engineering/three-body": [
 		"ab3d5726c01a0a81"
 	],
+	"seaside-modular/proteus": [
+		"1b410c2b70e1216d"
+	],
 	"shakmat/archers-rig": [
 		"34d9b664364c7c8c",
 		"a1cbd12254298230"
@@ -4043,6 +4058,12 @@
 		"33a41278b344a878",
 		"813f62e4d66fcd4e",
 		"b1aa1fd219eaf613"
+	],
+	"u-he/cvilization": [
+		"21f241981d696d91"
+	],
+	"u-he/wiretap": [
+		"e5f0c48b43f20ad6"
 	],
 	"verbos-electronics/amp-tone": [
 		"c6d401f93262785e",

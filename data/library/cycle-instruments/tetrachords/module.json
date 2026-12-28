@@ -1,0 +1,737 @@
+{
+  "id": "cycle-instruments/tetrachords",
+  "manufacturer": "Cycle Instruments",
+  "model": "Tetrachords",
+  "variant": "",
+  "hp": 36,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A four-track note sequencer for CV and MIDI built around chords: two banks of scale, spread and amount knobs write harmony, with arpeggios, inversions, songs and six assignable CV inputs.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 155,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cycleinstruments.com/tetrachords/",
+    "label": "Cycle Instruments product page: 155mA at +12V, 30mA at -12V"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG IN 1",
+      "xMm": 158.37,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cv1",
+      "label": "CV OUT 1",
+      "xMm": 172.24,
+      "yMm": 14.46,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG IN 2",
+      "xMm": 158.37,
+      "yMm": 27.29,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cv2",
+      "label": "CV OUT 2",
+      "xMm": 172.24,
+      "yMm": 27.29,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG IN 3",
+      "xMm": 158.37,
+      "yMm": 40.12,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cv3",
+      "label": "CV OUT 3",
+      "xMm": 172.24,
+      "yMm": 40.12,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG IN 4",
+      "xMm": 158.37,
+      "yMm": 52.83,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cv4",
+      "label": "CV OUT 4",
+      "xMm": 172.24,
+      "yMm": 52.83,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod1",
+      "label": "MOD 1",
+      "xMm": 158.37,
+      "yMm": 65.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod2",
+      "label": "MOD 2",
+      "xMm": 172.24,
+      "yMm": 65.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod3",
+      "label": "MOD 3",
+      "xMm": 158.37,
+      "yMm": 78.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod4",
+      "label": "MOD 4",
+      "xMm": 172.24,
+      "yMm": 78.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod5",
+      "label": "MOD 5",
+      "xMm": 158.37,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mod6",
+      "label": "MOD 6",
+      "xMm": 172.24,
+      "yMm": 90.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 158.13,
+      "yMm": 109.62,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "midiType": "both"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 172.01,
+      "yMm": 109.62,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "midiType": "switchable"
+    },
+    {
+      "id": "usb",
+      "label": "USB (MIDI)",
+      "xMm": 147.64,
+      "yMm": 109.97,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9,
+      "socket": "usb-c",
+      "turnDeg": 90,
+      "color": "#c9c9cc"
+    }
+  ],
+  "controls": [
+    {
+      "id": "track1",
+      "label": "TRACK 1",
+      "xMm": 7.46,
+      "yMm": 14.93,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "track2",
+      "label": "TRACK 2",
+      "xMm": 7.46,
+      "yMm": 27.17,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "track3",
+      "label": "TRACK 3",
+      "xMm": 7.46,
+      "yMm": 39.42,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "track4",
+      "label": "TRACK 4",
+      "xMm": 7.46,
+      "yMm": 51.78,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "mod",
+      "label": "MOD / UNMOD",
+      "xMm": 5.48,
+      "yMm": 63.32,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "octave",
+      "label": "OCTAVE / MIDI IN",
+      "xMm": 5.48,
+      "yMm": 72.3,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "latch",
+      "label": "LATCH / MIDI OUT",
+      "xMm": 5.48,
+      "yMm": 81.28,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "song",
+      "label": "SONG / SAVE",
+      "xMm": 5.48,
+      "yMm": 92.83,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "prog",
+      "label": "PROG / MIDI CC",
+      "xMm": 5.48,
+      "yMm": 101.81,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "pattern",
+      "label": "PATTERN",
+      "xMm": 5.48,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "scale1",
+      "label": "Scale 1",
+      "xMm": 37.9,
+      "yMm": 18.66,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "spread1",
+      "label": "SPREAD 1",
+      "xMm": 66.01,
+      "yMm": 18.66,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "amount1",
+      "label": "AMOUNT 1",
+      "xMm": 88.05,
+      "yMm": 18.66,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "step1",
+      "label": "RGB button 1",
+      "xMm": 34.75,
+      "yMm": 44.43,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step2",
+      "label": "RGB button 2",
+      "xMm": 52.48,
+      "yMm": 44.43,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step3",
+      "label": "RGB button 3",
+      "xMm": 70.09,
+      "yMm": 44.43,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step4",
+      "label": "RGB button 4",
+      "xMm": 87.93,
+      "yMm": 44.43,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "rev1",
+      "label": "REV 1",
+      "xMm": 100.29,
+      "yMm": 19.36,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "chr1",
+      "label": "CHR 1",
+      "xMm": 100.29,
+      "yMm": 44.31,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "scale2",
+      "label": "Scale 2",
+      "xMm": 37.9,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "spread2",
+      "label": "SPREAD 2",
+      "xMm": 66.01,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "amount2",
+      "label": "AMOUNT 2",
+      "xMm": 88.05,
+      "yMm": 68.8,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "step5",
+      "label": "RGB button 5",
+      "xMm": 34.75,
+      "yMm": 95.04,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step6",
+      "label": "RGB button 6",
+      "xMm": 52.48,
+      "yMm": 95.04,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step7",
+      "label": "RGB button 7",
+      "xMm": 70.09,
+      "yMm": 95.04,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "step8",
+      "label": "RGB button 8",
+      "xMm": 87.93,
+      "yMm": 95.04,
+      "kind": "button",
+      "diameterMm": 11,
+      "physicalType": "pushbutton",
+      "color": "#141518",
+      "keycap": {
+        "widthMm": 12,
+        "heightMm": 12,
+        "dish": true
+      }
+    },
+    {
+      "id": "rev2",
+      "label": "REV 2",
+      "xMm": 100.29,
+      "yMm": 69.97,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "chr2",
+      "label": "CHR 2",
+      "xMm": 100.29,
+      "yMm": 94.81,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "interval",
+      "label": "5 / ♭5 / 4",
+      "xMm": 100.29,
+      "yMm": 79.42,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 110.67,
+      "yMm": 24.61,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "custom",
+      "label": "CUSTOM",
+      "xMm": 110.67,
+      "yMm": 36.03,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "pathButton",
+      "label": "Path button",
+      "xMm": 147.52,
+      "yMm": 36.15,
+      "kind": "button",
+      "diameterMm": 6,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "path",
+      "label": "PATH / SLEW",
+      "xMm": 133.06,
+      "yMm": 20.52,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "xMm": 133.06,
+      "yMm": 55.74,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "inversion",
+      "label": "INVERSION / CHORD VEL",
+      "xMm": 133.06,
+      "yMm": 88.05,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 27.99,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "left",
+      "label": "Previous ◁",
+      "xMm": 44.43,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "right",
+      "label": "Next ▷",
+      "xMm": 60.76,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "arpChord",
+      "label": "ARP / CHORD",
+      "xMm": 78.13,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 10,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "jam",
+      "label": "JAM / READ / WRITE",
+      "xMm": 100.17,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 119.53,
+      "yMm": 110.9,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#161719",
+      "bezel": "#b99a62"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.06,
+      "y": 2.45
+    },
+    {
+      "x": 176.79,
+      "y": 2.45
+    },
+    {
+      "x": 6.06,
+      "y": 125.83
+    },
+    {
+      "x": 176.79,
+      "y": 125.83
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cycleinstruments.com/wp-content/uploads/2024/02/Tetrachords-Manual-24_02_12.pdf",
+      "label": "Cycle Instruments user guide of 2024-02-12: controls, jacks, MIDI"
+    },
+    {
+      "url": "https://cycleinstruments.com/tetrachords/",
+      "label": "Cycle Instruments product page: front photograph, 36 HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are measured from the maker's pictures and approximate. Lamps in the track keys and beside the settings are drawn unlit."
+}
