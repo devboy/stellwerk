@@ -1,4 +1,4 @@
-/** What a cable between two jacks is called, what plugs into them, and what deserves a second look. */
+/** What a cable between two jacks is called and what plugs into them. */
 import type { Port } from '../generated/contracts.ts';
 
 /** MIDI is one of the things a jack's signal names, as in "clock / MIDI" or "USB / MIDI". */
@@ -85,36 +85,3 @@ export function unpluggable(from: Port, to: Port): string | null {
 /** A cable from a jack to another does the usual thing: not both ins and not both outs. */
 export const usualPair = (from: Port, to: Port) =>
   !(from.direction === to.direction && (from.direction === 'in' || from.direction === 'out'));
-
-/** What a jack's signal stands for: pitch is a CV, and triggers and clocks are gates. */
-const signalFamilies = (signal: string) =>
-  signal
-    .toLowerCase()
-    .split('/')
-    .map(part =>
-      part
-        .trim()
-        .replace('pitch cv', 'cv')
-        .replace(/^(trigger|clock)$/, 'gate'),
-    );
-
-/** What deserves a second look before patching a cable physically, or null. It never stands in the way. */
-export function cableHint(source: Port | undefined, target: Port | undefined): string | null {
-  if (source?.direction === 'out' && target?.direction === 'out') return 'unusual: both jacks are outputs';
-  if (source?.direction === 'in' && target?.direction === 'in') return 'unusual: both jacks are inputs';
-  if (source?.direction === 'in' || target?.direction === 'out') return 'check the jack directions';
-  if (!source?.signal || !target?.signal) return null;
-  const linked = [source, target].every(port => plugOf(port) === 'HDMI');
-  if (linked && source.signal !== target.signal) return 'these two speak different links';
-  // A USB socket that does not say MIDI may well carry it.
-  if ([source, target].every(port => plugOf(port) === 'USB')) return null;
-  if (isMidi(source) || isMidi(target)) {
-    if (!isMidi(source) || !isMidi(target)) return 'one end is MIDI, the other is not';
-    const types = [source.midiType, target.midiType];
-    return types.includes('A') && types.includes('B') ? 'type A into type B: the adapter has to cross them' : null;
-  }
-  const taken = signalFamilies(target.signal);
-  return signalFamilies(source.signal).some(kind => taken.includes(kind))
-    ? null
-    : `check levels: ${source.signal} → ${target.signal}`;
-}

@@ -1,0 +1,12 @@
+client/store/pageRackList.ts addVersion
+client/store/pageRackList.ts openRackFile
+client/store/pageRackList.ts restorePlanning
+client/store/pageRackList.ts savePlanning
+client/useProject.ts changeDesk
+client/useProject.ts importModules
+client/useProject.ts savePlanning
+client/useProject.ts saveRack
+keeping/useEverythingFile.ts openEverything
+keeping/useEverythingFile.ts undoOpening
+planning/planner/deskActions.ts changeDesk
+planning/planner/rackActions.ts changeDesk
