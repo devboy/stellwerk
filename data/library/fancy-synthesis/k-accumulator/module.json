@@ -1,0 +1,789 @@
+{
+  "id": "fancy-synthesis/k-accumulator",
+  "manufacturer": "Fancy Synthesis",
+  "model": "K-Accumulator",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A digital complex oscillator with a stereo pair of outputs: a main oscillator shaped through eight morphing phase-modulation positions, a modulator, a looping or triggered function generator, a delta-sigma pattern generator and a quantised root for all of them.",
+  "does": [
+    "source",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 330,
+    "minus12Ma": 28
+  },
+  "powerSource": {
+    "url": "https://www.fancysynthesis.net/manuals/k-accumulator-manual.pdf",
+    "label": "Manual, technical specifications: +12 V 330 mA / −12 V 28 mA, two ribbon connections"
+  },
+  "ports": [
+    {
+      "id": "ufgOut",
+      "label": "UFG out",
+      "xMm": 8.48,
+      "yMm": 15.59,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "ufgGate",
+      "label": "UFG gate out",
+      "xMm": 26.99,
+      "yMm": 15.59,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "dsOut",
+      "label": "Δ-Σ out",
+      "xMm": 45.15,
+      "yMm": 15.59,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "modOut",
+      "label": "Mod out",
+      "xMm": 81.21,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "oscCos",
+      "label": "OSC cosine out",
+      "xMm": 135.1,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "oscSin",
+      "label": "OSC sine out",
+      "xMm": 153.51,
+      "yMm": 15.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "ext",
+      "label": "OSC Ext. in",
+      "xMm": 99.12,
+      "yMm": 18.42,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "dampedCv",
+      "label": "Damped/Pulsar CV in",
+      "xMm": 117.19,
+      "yMm": 39.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "tzpm",
+      "label": "TZPM in",
+      "xMm": 117.19,
+      "yMm": 52.51,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV in",
+      "xMm": 153.51,
+      "yMm": 33.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "skewCv",
+      "label": "Skew CV in",
+      "xMm": 8.82,
+      "yMm": 70.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "shapeCvUfg",
+      "label": "UFG Shape CV in",
+      "xMm": 8.82,
+      "yMm": 101.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "tzfm",
+      "label": "TZFM in",
+      "xMm": 8.82,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "timeCv",
+      "label": "Time 1V in",
+      "xMm": 26.99,
+      "yMm": 88.92,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "trig",
+      "label": "UFG Trig in",
+      "xMm": 26.99,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "lengthCv",
+      "label": "Length CV in",
+      "xMm": 44.98,
+      "yMm": 52.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "clock",
+      "label": "Δ-Σ Clock in",
+      "xMm": 44.98,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "rootCv",
+      "label": "Root 1V in",
+      "xMm": 63.22,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "hmxCv",
+      "label": "HMX/TZ in",
+      "xMm": 81.21,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "oscCv",
+      "label": "OSC 1V/TZ in",
+      "xMm": 99.2,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "shiftCv",
+      "label": "Shift CV in",
+      "xMm": 117.36,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "depthCv",
+      "label": "Depth CV in",
+      "xMm": 135.18,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "shapeCvOsc",
+      "label": "OSC Shape CV in",
+      "xMm": 153.51,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "skew",
+      "label": "Skew",
+      "kind": "knob",
+      "xMm": 6.68,
+      "yMm": 33.24,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "skewAtt",
+      "label": "Skew CV attenuverter",
+      "kind": "knob",
+      "xMm": 8.14,
+      "yMm": 52.09,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "shapeUfg",
+      "label": "UFG Shape",
+      "kind": "knob",
+      "xMm": 8.31,
+      "yMm": 86.09,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "kind": "knob",
+      "xMm": 25.53,
+      "yMm": 51.83,
+      "diameterMm": 14.6,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "timeAtt",
+      "label": "Time CV attenuverter",
+      "kind": "knob",
+      "xMm": 26.3,
+      "yMm": 70.76,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "length",
+      "label": "Length",
+      "kind": "knob",
+      "xMm": 44.72,
+      "yMm": 33.67,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth",
+      "kind": "knob",
+      "xMm": 44.72,
+      "yMm": 83.1,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "chance",
+      "label": "Chance",
+      "kind": "knob",
+      "xMm": 44.72,
+      "yMm": 98.52,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "kind": "knob",
+      "xMm": 62.54,
+      "yMm": 17.39,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "kind": "knob",
+      "xMm": 62.54,
+      "yMm": 51.83,
+      "diameterMm": 14.6,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "rootAtt",
+      "label": "Root CV attenuverter",
+      "kind": "knob",
+      "xMm": 62.54,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "harmonic",
+      "label": "Harmonic",
+      "kind": "knob",
+      "xMm": 81.21,
+      "yMm": 33.24,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "knob",
+      "xMm": 81.21,
+      "yMm": 52.26,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "detune",
+      "label": "Detune",
+      "kind": "knob",
+      "xMm": 81.21,
+      "yMm": 70.76,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "modAtt",
+      "label": "HMX/TZ CV attenuverter",
+      "kind": "knob",
+      "xMm": 81.21,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "damped",
+      "label": "Damped/Pulsar",
+      "kind": "knob",
+      "xMm": 117.36,
+      "yMm": 17.73,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "freq",
+      "label": "Freq.",
+      "kind": "knob",
+      "xMm": 99.63,
+      "yMm": 52.26,
+      "diameterMm": 14.6,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "stretch",
+      "label": "Stretch",
+      "kind": "knob",
+      "xMm": 99.2,
+      "yMm": 70.67,
+      "diameterMm": 6.6,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "kind": "knob",
+      "xMm": 117.36,
+      "yMm": 70.76,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "kind": "knob",
+      "xMm": 135.78,
+      "yMm": 76.67,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "shapeOsc",
+      "label": "OSC Shape",
+      "kind": "knob",
+      "xMm": 154.89,
+      "yMm": 70.76,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "kind": "encoder",
+      "xMm": 135.78,
+      "yMm": 52.26,
+      "diameterMm": 15.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "none"
+    },
+    {
+      "id": "morphAtt",
+      "label": "Morph CV attenuverter",
+      "kind": "knob",
+      "xMm": 154.03,
+      "yMm": 52.26,
+      "diameterMm": 7.2,
+      "grip": "knurled",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "oscAtt",
+      "label": "1V/TZ CV attenuverter",
+      "kind": "knob",
+      "xMm": 99.63,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "shiftAtt",
+      "label": "Shift CV attenuverter",
+      "kind": "knob",
+      "xMm": 118.05,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "depthAtt",
+      "label": "Depth CV attenuverter",
+      "kind": "knob",
+      "xMm": 136.64,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "shapeAtt",
+      "label": "Shape CV attenuverter",
+      "kind": "knob",
+      "xMm": 155.06,
+      "yMm": 95.52,
+      "diameterMm": 10.8,
+      "grip": "notched",
+      "color": "#1b1c20",
+      "bodyColor": "#1b1c20",
+      "mark": "line",
+      "markColor": "#d5d6d8"
+    },
+    {
+      "id": "loop",
+      "label": "Loop / Trig switch",
+      "kind": "switch",
+      "xMm": 26.99,
+      "yMm": 33.75,
+      "diameterMm": 5.4,
+      "options": [
+        "Loop",
+        "Single",
+        "Trig"
+      ],
+      "default": "Loop",
+      "physicalType": "toggle",
+      "nut": "round"
+    },
+    {
+      "id": "pattern",
+      "label": "Pattern switch",
+      "kind": "switch",
+      "xMm": 44.98,
+      "yMm": 64.51,
+      "diameterMm": 5.4,
+      "axis": "horizontal",
+      "options": [
+        "Undo",
+        "Off",
+        "Write"
+      ],
+      "default": "Off",
+      "physicalType": "toggle",
+      "nut": "round"
+    },
+    {
+      "id": "type",
+      "label": "Type button",
+      "kind": "button",
+      "xMm": 19.36,
+      "yMm": 101.26,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "tet",
+      "label": "Tet / JI button",
+      "kind": "button",
+      "xMm": 58.08,
+      "yMm": 33.92,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "crs",
+      "label": "CRS / FIN / OCT button",
+      "kind": "button",
+      "xMm": 58.08,
+      "yMm": 70.76,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "rootSend",
+      "label": "Root send button",
+      "kind": "button",
+      "xMm": 58.08,
+      "yMm": 82.93,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "modSource",
+      "label": "Mod source button",
+      "kind": "button",
+      "xMm": 76.07,
+      "yMm": 82.93,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "sync",
+      "label": "Sync / Track button",
+      "kind": "button",
+      "xMm": 94.92,
+      "yMm": 33.92,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "qtrig",
+      "label": "Q.Trig button",
+      "kind": "button",
+      "xMm": 94.92,
+      "yMm": 82.93,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "hmxSel",
+      "label": "HMX/TZ normal source button",
+      "kind": "button",
+      "xMm": 72.13,
+      "yMm": 107.51,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "oscSel",
+      "label": "1V/TZ normal source button",
+      "kind": "button",
+      "xMm": 90.12,
+      "yMm": 107.51,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "shiftSel",
+      "label": "Shift normal source button",
+      "kind": "button",
+      "xMm": 108.2,
+      "yMm": 107.51,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "depthSel",
+      "label": "Depth normal source button",
+      "kind": "button",
+      "xMm": 126.19,
+      "yMm": 107.51,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "shapeSel",
+      "label": "Shape normal source button",
+      "kind": "button",
+      "xMm": 144.18,
+      "yMm": 107.51,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fancysynthesis.net/products/k-accumulator",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://www.fancysynthesis.net/manuals/k-accumulator-manual.pdf",
+      "label": "Manual: 32 HP, depth 26 mm, jacks, buttons and knobs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 3.68
+    },
+    {
+      "x": 7.54,
+      "y": 125.76
+    },
+    {
+      "x": 154.46,
+      "y": 3.68
+    },
+    {
+      "x": 154.46,
+      "y": 125.76
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

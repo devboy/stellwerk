@@ -1,0 +1,212 @@
+{
+  "id": "robaux-musique/dcsn3",
+  "manufacturer": "Robaux Musique",
+  "model": "DCSN3",
+  "aliases": [
+    "DCSN 3",
+    "Decision Tree"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "A tree of chances for a gate: it goes to one of three outputs and on to one of their three sub-outputs, freely or as a repeating 16-step pattern. It also works as a clock divider.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30
+  },
+  "powerSource": {
+    "url": "https://www.robaux.io/assets/files/robauxDCSN3Manual.pdf",
+    "label": "Manual, installation: about 30 mA from the +12V rail; nothing is said of −12V"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "label": "Input",
+      "xMm": 30.24,
+      "yMm": 50.8,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "b",
+      "label": "Output b",
+      "xMm": 30.24,
+      "yMm": 36.84,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "c",
+      "label": "Output c",
+      "xMm": 42.32,
+      "yMm": 57.83,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "d",
+      "label": "Output d",
+      "xMm": 18.08,
+      "yMm": 57.83,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "e",
+      "label": "Output e",
+      "xMm": 18.08,
+      "yMm": 29.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "f",
+      "label": "Output f",
+      "xMm": 30.24,
+      "yMm": 22.79,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "g",
+      "label": "Output g",
+      "xMm": 42.32,
+      "yMm": 29.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "h",
+      "label": "Output h",
+      "xMm": 54.48,
+      "yMm": 50.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "i",
+      "label": "Output i",
+      "xMm": 54.48,
+      "yMm": 64.94,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "j",
+      "label": "Output j",
+      "xMm": 42.32,
+      "yMm": 71.87,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "k",
+      "label": "Output k",
+      "xMm": 18.08,
+      "yMm": 71.87,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "l",
+      "label": "Output l",
+      "xMm": 6.0,
+      "yMm": 64.94,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    },
+    {
+      "id": "m",
+      "label": "Output m / hidden reset",
+      "xMm": 6.0,
+      "yMm": 50.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pattern",
+      "label": "Random to loop",
+      "kind": "knob",
+      "xMm": 30.24,
+      "yMm": 98.35,
+      "diameterMm": 17.6,
+      "color": "#d9dadc",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#e8e8ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "key",
+      "label": "New sequence / freeze key",
+      "kind": "button",
+      "xMm": 48.4,
+      "yMm": 98.43,
+      "diameterMm": 4.4,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.robaux.io/products/dcsn3",
+      "label": "Maker product page: 12 HP, depth 22 mm, pictures"
+    },
+    {
+      "url": "https://www.robaux.io/assets/files/robauxDCSN3Manual.pdf",
+      "label": "User manual: panel drawing, jacks a to m, knob, key"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.83
+    },
+    {
+      "x": 53.11,
+      "y": 2.83
+    },
+    {
+      "x": 7.45,
+      "y": 125.59
+    },
+    {
+      "x": 53.11,
+      "y": 125.59
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

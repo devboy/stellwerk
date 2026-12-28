@@ -1,0 +1,255 @@
+{
+  "id": "infinite-digits/ezeptocore",
+  "manufacturer": "Infinite Digits",
+  "model": "Ezeptocore",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A stereo sample mangler that streams loops from a memory card and slices, resequences and effects them, with a looping sequencer, clock in and out and a trigger output that follows kicks, snares or transients.",
+  "does": [
+    "source",
+    "drum",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 11
+  },
+  "powerSource": {
+    "url": "https://infinitedigits.co/pdf/ezeptocore_v7.1.1.pdf",
+    "label": "Manual v7.1.1, installation: typically 135 mA from +12V and 11 mA from −12V"
+  },
+  "ports": [
+    {
+      "id": "amenCv",
+      "label": "Amen CV in",
+      "xMm": 4.37,
+      "yMm": 99.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "breakCv",
+      "label": "Break CV in",
+      "xMm": 14.48,
+      "yMm": 99.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "trigOut",
+      "label": "Slice trigger out",
+      "xMm": 24.76,
+      "yMm": 99.12,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "clkOut",
+      "label": "Clock out",
+      "xMm": 34.95,
+      "yMm": 99.12,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "clkIn",
+      "label": "Clock in",
+      "xMm": 4.37,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "tunnelCv",
+      "label": "Tunnel CV in",
+      "xMm": 14.48,
+      "yMm": 113.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "outL",
+      "label": "Out left",
+      "xMm": 24.76,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    },
+    {
+      "id": "outR",
+      "label": "Out right",
+      "xMm": 34.95,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#d9bd85"
+    }
+  ],
+  "controls": [
+    {
+      "id": "amen",
+      "label": "Amen",
+      "kind": "knob",
+      "xMm": 19.28,
+      "yMm": 19.96,
+      "diameterMm": 14.4,
+      "color": "#111113",
+      "bodyColor": "#c9cacc",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f2",
+      "faceShare": 0.88
+    },
+    {
+      "id": "effects",
+      "label": "Effects",
+      "kind": "knob",
+      "xMm": 31.35,
+      "yMm": 41.29,
+      "diameterMm": 7.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "break",
+      "label": "Break",
+      "kind": "knob",
+      "xMm": 7.2,
+      "yMm": 47.12,
+      "diameterMm": 7.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "jump",
+      "label": "Jump",
+      "kind": "knob",
+      "xMm": 31.27,
+      "yMm": 59.54,
+      "diameterMm": 7.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "tunnel",
+      "label": "Tunnel",
+      "kind": "knob",
+      "xMm": 7.62,
+      "yMm": 71.45,
+      "diameterMm": 7.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "reset",
+      "label": "Reset button",
+      "kind": "button",
+      "xMm": 36.67,
+      "yMm": 19.28,
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "bank",
+      "label": "Bank button",
+      "kind": "button",
+      "xMm": 19.7,
+      "yMm": 77.44,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "tap",
+      "label": "Tap tempo button",
+      "kind": "button",
+      "xMm": 31.18,
+      "yMm": 73.67,
+      "diameterMm": 6.4,
+      "physicalType": "pushbutton",
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "mode",
+      "label": "Mode button",
+      "kind": "button",
+      "xMm": 24.76,
+      "yMm": 88.75,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "mult",
+      "label": "X/ button",
+      "kind": "button",
+      "xMm": 34.95,
+      "yMm": 88.75,
+      "diameterMm": 5.2,
+      "physicalType": "pushbutton",
+      "color": "#1a1a1c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shop.infinitedigits.co/collections/ezeptocore/",
+      "label": "Maker shop page: 8 HP, front picture"
+    },
+    {
+      "url": "https://infinitedigits.co/pdf/ezeptocore_v7.1.1.pdf",
+      "label": "Manual v7.1.1: knobs, buttons, inputs and outputs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.68,
+      "y": 3.0
+    },
+    {
+      "x": 6.68,
+      "y": 124.82
+    }
+  ],
+  "coMakers": [
+    "Maneco Labs"
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

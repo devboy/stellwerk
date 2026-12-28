@@ -1,0 +1,134 @@
+{
+  "id": "xodes/gr2",
+  "manufacturer": "XODES",
+  "model": "GR2",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two gate randomisers. Each takes a chance at every rising edge and answers with a momentary and a latching output, with a reset for both; the upper momentary output also feeds the lower input until that is patched. Also made as a 12 HP 1U tile.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.xodes.net/product/gr2-3u-eurorack-dual-gate-randomizer",
+    "label": "Maker product page: +12V 50 mA, −12V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.4,
+      "yMm": 14.91,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "reset1",
+      "label": "Reset 1",
+      "xMm": 9.59,
+      "yMm": 28.87,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "latch1",
+      "label": "Latch 1",
+      "xMm": 5.23,
+      "yMm": 43.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "mom1",
+      "label": "Mom 1",
+      "xMm": 9.68,
+      "yMm": 57.23,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.14,
+      "yMm": 71.27,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "reset2",
+      "label": "Reset 2",
+      "xMm": 9.59,
+      "yMm": 85.07,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "latch2",
+      "label": "Latch 2",
+      "xMm": 5.14,
+      "yMm": 99.29,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    },
+    {
+      "id": "mom2",
+      "label": "Mom 2",
+      "xMm": 9.68,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "nutColor": "#242426"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/gr2-3u-eurorack-dual-gate-randomizer",
+      "label": "Maker product page: 3 HP, depth 35 mm, current, front picture"
+    },
+    {
+      "url": "https://media.xodes.net/gr2/QUICKSTART_GR2.pdf",
+      "label": "Quickstart: inputs, outputs, normalling"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.74
+    },
+    {
+      "x": 7.54,
+      "y": 124.82
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

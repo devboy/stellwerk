@@ -1,0 +1,210 @@
+{
+  "id": "ritual-electronics/amnis",
+  "manufacturer": "Ritual Electronics",
+  "model": "Amnis",
+  "aliases": [
+    "RE012 Amnis"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A digital shift register: clock and data become eight gates, and these three stepped voltages and a smoothed one. A further input is XORed with the data for feedback.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2754?unique=4140f40aff6d2bef3b8ce18cacecbc4a65bd77a4",
+    "label": "Manual, installation: 85 mA on +12V, 10 mA on −12V, 0 mA on +5V"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 7.45,
+      "yMm": 14.14,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 7.45,
+      "yMm": 28.01,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "xMm": 7.45,
+      "yMm": 41.81,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "xor",
+      "label": "XOR",
+      "xMm": 7.45,
+      "yMm": 55.68,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cvOdd",
+      "label": "CV Odd",
+      "xMm": 7.45,
+      "yMm": 69.56,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cvEven",
+      "label": "CV Even",
+      "xMm": 7.45,
+      "yMm": 83.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cvAll",
+      "label": "CV All",
+      "xMm": 7.45,
+      "yMm": 96.97,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "cvSlew",
+      "label": "CV Slew",
+      "xMm": 7.45,
+      "yMm": 110.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate1",
+      "label": "Gate I",
+      "xMm": 22.44,
+      "yMm": 14.14,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate II",
+      "xMm": 22.44,
+      "yMm": 28.01,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate III",
+      "xMm": 22.44,
+      "yMm": 41.81,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate IV",
+      "xMm": 22.44,
+      "yMm": 55.68,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate5",
+      "label": "Gate V",
+      "xMm": 22.44,
+      "yMm": 69.56,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate6",
+      "label": "Gate VI",
+      "xMm": 22.44,
+      "yMm": 83.35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate7",
+      "label": "Gate VII",
+      "xMm": 22.44,
+      "yMm": 96.97,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    },
+    {
+      "id": "gate8",
+      "label": "Gate VIII",
+      "xMm": 22.44,
+      "yMm": 110.68,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/shop/re012-amnis-3",
+      "label": "Maker shop page: front picture"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2754?unique=4140f40aff6d2bef3b8ce18cacecbc4a65bd77a4",
+      "label": "Manual: 6 HP, depth 35 mm, jacks"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.91
+    },
+    {
+      "x": 7.28,
+      "y": 125.5
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
