@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { DeskOp, Project } from '../../generated/contracts.ts';
+import type { Desk, DeskOp, Project } from '../../generated/contracts.ts';
 import { BackendError } from '../../backend/errors.ts';
 import type { KeptHistory } from '../historyStore.ts';
 import { tagsOfDesk } from '../../model/desk/cableTags.ts';
@@ -845,14 +845,14 @@ test('a desk that goes with its racks comes back with them, or stays if the list
   desks.setDeleted = async () => {
     throw new Error('full');
   };
-  assert.equal(await racks.deleteDesk('on-b', ['b']), false);
+  assert.equal(await racks.deleteDesk('on-b', ['b']), null);
   assert.equal(racks.state().error, 'full');
   assert.deepEqual(
     (await kept(desks)).map(things => things.sort()),
     [['b', 'one']],
   );
   desks.setDeleted = real;
-  assert.equal(await racks.deleteDesk('on-b', ['b']), true);
+  assert.notEqual(await racks.deleteDesk('on-b', ['b']), null);
   assert.deepEqual([await kept(desks), [...(await desks.deletedRacks())]], [[], ['b']]);
   assert.equal(await racks.undo(), true, racks.state().error);
   assert.deepEqual(
@@ -884,11 +884,11 @@ test('a desk deleted from the list, in view or not, is brought back by the next 
   await racks.changeDesk(box('one'), 'Added a box');
   await here.take('rack');
   await settled();
-  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.notEqual(await racks.deleteDesk('mine'), null);
   assert.equal(await racks.undo(), true);
   await racks.takeDesk('mine');
   assert.deepEqual(standing(racks), ['one']);
-  assert.equal(await racks.deleteDesk('mine'), true);
+  assert.notEqual(await racks.deleteDesk('mine'), null);
   assert.deepEqual(standing(racks), []);
   assert.equal(await racks.undo(), true);
   assert.deepEqual(standing(racks), ['one']);
@@ -972,4 +972,106 @@ test('without a rack an edit is carried out on the desk, or says that there is n
     (await desks.store.desksNow()).desks[0]!.desk.tags?.map(({ label }) => label),
     ['Gate', 'Low'],
   );
+});
+
+test('with nothing left here Undo names the desk of the last change and takes nothing back', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await settled();
+  assert.equal(await racks.lastElsewhere(), null, 'nothing anywhere');
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  assert.equal(await racks.lastElsewhere(), null, 'the change is here');
+  await here.take('rack');
+  await settled();
+  assert.equal(await racks.undo(), false);
+  const place = await racks.lastElsewhere();
+  assert.equal(place && 'desk' in place && place.desk.id, 'mine');
+  assert.deepEqual(await kept(desks), [['one']]);
+  await racks.takeDesk('mine');
+  assert.equal(await racks.lastElsewhere(), null);
+  assert.equal(await racks.undo(), true);
+});
+
+test('the last change elsewhere was of a rack that stands on no desk, also one its own desk has left alone', async () => {
+  const { window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('b');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await racks.changeDesk([{ takeAway: { thing: 'one' } }], 'Took the box off');
+  await here.take('rack');
+  await settled();
+  assert.deepEqual(await racks.lastElsewhere(), { rack: 'b', document: { rack: 'b' } });
+  await here.take('b');
+  await settled();
+  assert.equal(await racks.undo(), true);
+  assert.deepEqual(standing(racks), ['b', 'one']);
+});
+
+test('nothing is said of a desk or a rack that has been deleted meanwhile', async () => {
+  const stored = new Map<string, Desk>(),
+    desks = deskShelf(stored),
+    here = open(desks),
+    { racks } = here;
+  await racks.takeDesk('mine');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await here.take('b');
+  await racks.commit(here.rename('b1'));
+  await here.take('rack');
+  await settled();
+  await desks.setDeleted(['b'], true);
+  const place = await racks.lastElsewhere();
+  assert.equal(place && 'desk' in place && place.desk.id, 'mine', 'what is older is still there');
+  stored.delete('mine');
+  assert.equal(await racks.lastElsewhere(), null);
+});
+
+test('what another window does elsewhere, and takes back there, is what is said here', async () => {
+  const { window } = shared();
+  const here = window(),
+    there = window();
+  await here.take('rack');
+  await there.racks.takeDesk('mine');
+  await there.racks.changeDesk(box('one'), 'Added a box');
+  assert.equal(await here.racks.undo(), false);
+  const place = await here.racks.lastElsewhere();
+  assert.equal(place && 'desk' in place && place.desk.id, 'mine');
+  await there.racks.undo();
+  assert.equal(await here.racks.lastElsewhere(), null);
+});
+
+test('Undo of a notice takes back its own step, and none once another one is next', async () => {
+  const { window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.commit(here.rename('a1'));
+  const first = await racks.nextStep();
+  await racks.commit(here.rename('a2'));
+  assert.equal(await racks.undo(first), false);
+  assert.deepEqual([here.name('rack'), racks.state().error], ['a2', 'This is not the last change any more']);
+  const second = await racks.nextStep();
+  await racks.takeDesk('mine');
+  assert.equal(await racks.undo(second), false, 'its desk is not in view');
+  assert.equal(here.name('rack'), 'a2');
+  await here.take('rack');
+  await settled();
+  assert.equal(await racks.undo(second), true);
+  assert.equal(here.name('rack'), 'a1');
+});
+
+test('a deletion is said once: nothing that was said before it comes up again', async () => {
+  const { desks, window } = shared();
+  const here = window(),
+    { racks } = here;
+  await here.take('rack');
+  await racks.changeDesk(box('one'), 'Added a box');
+  await remove(desks, here, 'rack');
+  assert.equal(racks.state().lastChange, null);
+  await racks.changeDesk(box('two'), 'Added another box');
+  assert.equal((await racks.deleteDesk(racks.inView().desk!)) === null, false);
+  assert.equal(racks.state().lastChange, null);
 });

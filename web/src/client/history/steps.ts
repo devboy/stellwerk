@@ -68,10 +68,10 @@ export function next(
   return { step: null, mayOwn: id => !waiting.has(id) && !away.has(id) && !(way === 'redo' && anew.length) };
 }
 
-/** The latest step that touches nothing of what is shown. */
-export function elsewhere(steps: Steps, shown: readonly DocumentId[]): Step | null {
+/** The steps that touch nothing of what is shown, the latest first. */
+export function elsewhere(steps: Steps, shown: readonly DocumentId[]): readonly Step[] {
   const here = new Set([...shown, LIST]);
-  return steps.undo.findLast(step => !touches(step, here)) ?? null;
+  return steps.undo.filter(step => !touches(step, here)).reverse();
 }
 
 /** When something done now is said to be: later than all there is, whatever the clock says. */

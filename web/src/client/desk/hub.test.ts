@@ -159,7 +159,7 @@ test('a step whose second part cannot be made leaves nothing behind', async () =
       return false;
     },
   };
-  assert.equal(await hub.together([set('high', 'newer'), refused]), false);
+  assert.equal(await hub.together([set('high', 'newer'), refused]), null);
   assert.deepEqual(values(), ['', '', '']);
   assert.equal(await hub.step('redo'), false);
   assert.deepEqual(refusals, ['no room on the desk'], 'said again after the parts were taken back');

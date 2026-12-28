@@ -1,3 +1,4 @@
+import { NOT_LAST } from '../../client/history/history.ts';
 import { leftDeskWords } from '../../model/desk/leftDesk.ts';
 import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
@@ -14,7 +15,7 @@ function leftBehind(workbench: Workbench, planner: () => Planner) {
 }
 
 /** Says where what one had in view is now, to one who left it for another desk. */
-function sayLeft(workbench: Workbench, name: string, undo: () => Promise<unknown>) {
+function sayLeft(workbench: Workbench, name: string, undo: () => unknown) {
   const words = leftDeskWords(name, workbench.rackForDesk);
   if (words) workbench.notify({ text: words, action: { label: 'Undo', run: () => void undo() } });
 }
@@ -27,7 +28,17 @@ export async function startRack(
 ): Promise<boolean> {
   const left = leftBehind(workbench, planner),
     made = await make();
-  if (made && left) sayLeft(workbench, left.name, () => left.back().then(() => planner().remove(made)));
+  if (made && left) {
+    // Making a rack is no step, so what is noted is the one that was next when it had been made.
+    // Nobody waits for it here: the sheet that asked for the rack closes on the answer of this.
+    const then = workbench.nextStep();
+    sayLeft(workbench, left.name, async () => {
+      if (planner().open?.id !== made || (await workbench.nextStep()) !== (await then))
+        return workbench.notify({ text: NOT_LAST, tone: 'problem' });
+      await left.back();
+      await planner().remove(made);
+    });
+  }
   return !!made;
 }
 

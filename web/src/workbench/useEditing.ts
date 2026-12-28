@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Project } from '../generated/contracts';
+import type { Elsewhere } from '../client/desk/racks';
 import { rackNameOf } from '../client/rackNames';
 import type { CarryOptions } from '../client/edits/createEdits';
 import type { TagEdit } from '../model/desk/cableTags';
@@ -22,6 +23,8 @@ type Options = {
   stopShowing(): void;
   /** Takes away what is said at the foot; after a step it offers to take back what no longer is the latest. */
   dismiss(): void;
+  /** Undo found nothing left to take back here; the last change was made there. */
+  elsewhere(place: Elsewhere): void;
   /** Set while only some changes are possible. */
   locked: Locked | null;
   notify: Workbench['notify'];
@@ -33,7 +36,7 @@ type Options = {
  */
 export function useEditing(
   store: ReturnType<typeof useProject>,
-  { shown, stopShowing, locked, notify, dismiss }: Options,
+  { shown, stopShowing, locked, notify, dismiss, elsewhere }: Options,
 ) {
   const { busy, needsReload, hasRecovery, load, inView } = store;
   // The queue takes its next job when these change, so they change only with what they do.
@@ -49,6 +52,7 @@ export function useEditing(
         upcoming: store.upcoming,
         undo: store.undo,
         redo: store.redo,
+        lastElsewhere: store.lastElsewhere,
         open: store.open,
         openDesk: store.takeDesk,
       }),
@@ -62,6 +66,7 @@ export function useEditing(
         store.upcoming,
         store.undo,
         store.redo,
+        store.lastElsewhere,
         store.open,
         store.takeDesk,
       ],
@@ -101,7 +106,16 @@ export function useEditing(
 
   type Operations = Pick<
     typeof store,
-    'commit' | 'changeDesk' | 'changeBoth' | 'changeTags' | 'changeTogether' | 'upcoming' | 'undo' | 'redo' | 'open'
+    | 'commit'
+    | 'changeDesk'
+    | 'changeBoth'
+    | 'changeTags'
+    | 'changeTogether'
+    | 'upcoming'
+    | 'undo'
+    | 'redo'
+    | 'lastElsewhere'
+    | 'open'
   > & { inView: InView; openDesk: typeof store.takeDesk };
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>, madeIn = here) => {
@@ -146,17 +160,26 @@ export function useEditing(
         latest.current.changeIn(here, ...asked),
     [here],
   );
-  /** The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. */
-  const step = (how: 'undo' | 'redo') => {
-    if (!settled || !letsHistoryStep(shown) || opens.current !== null) return refuse();
+  /**
+   * The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. With
+   * `only` nothing but that step is taken back.
+   */
+  const step = (how: 'undo' | 'redo', only?: number | null): Promise<boolean> => {
+    if (!settled || !letsHistoryStep(shown) || opens.current !== null) {
+      refuse();
+      return Promise.resolve(false);
+    }
     shown?.giveWay?.();
     dismiss();
-    void inThisProject(async operations => {
+    return inThisProject(async operations => {
       if ((await operations.upcoming(how)).some(next => !allows(next.rack, next.now, next.then))) {
         refuseLocked();
         return false;
       }
-      return operations[how]();
+      if (await (how === 'undo' ? operations.undo(only) : operations.redo())) return true;
+      const place = how === 'undo' && only === undefined ? await operations.lastElsewhere() : null;
+      if (place) elsewhere(place);
+      return false;
     });
   };
 
@@ -212,8 +235,9 @@ export function useEditing(
     refuse,
     /** Set while the modules of the rack at hand have to stay where they are; it says why. */
     refuseLocked: locked?.rack === here ? refuseLocked : null,
-    undo: () => step('undo'),
-    redo: () => step('redo'),
+    undo: () => void step('undo'),
+    undoStep: (only: number | null) => step('undo', only),
+    redo: () => void step('redo'),
     open: (next: RackInView['document']) => openInTurn(rackNameOf(rackOfDocument(next)), ({ open }) => open(next)),
     openDesk: (desk: string) => openInTurn('another desk', ({ openDesk }) => openDesk(desk)),
   };

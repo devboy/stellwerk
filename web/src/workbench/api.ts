@@ -219,14 +219,21 @@ export interface Workbench {
   /** False while a conflict has to be dealt with first. */
   canChange: boolean;
   undo(): void;
-  /** These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again. */
-  deletedRacks(racks: readonly string[]): Promise<void>;
+  /** What names the step Undo would take back now, or null without one. */
+  nextStep(): Promise<number | null>;
+  /** Takes back that step if it is still the next one of what is shown, and says so if it is not. */
+  undoStep(step: number | null): Promise<boolean>;
+  /**
+   * These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again.
+   * Answers with what names that step.
+   */
+  deletedRacks(racks: readonly string[]): Promise<number>;
   /** Racks have just been brought back in the list: those of the desk in view are there again. */
   broughtBack(): Promise<void>;
   /** The id of the rack that was in view when another window deleted it, until it is brought back. */
   deletedElsewhere: string | null;
   /** Takes all that stands on a desk off it, and deletes these racks with it, as one step of Undo. */
-  deleteDesk(desk: string, racks?: readonly string[]): Promise<boolean>;
+  deleteDesk(desk: string, racks?: readonly string[]): Promise<number | null>;
   /** Names a desk, or with an empty name takes its name; one step of Undo. */
   renameDesk(desk: string, name: string): Promise<unknown>;
   redo(): void;

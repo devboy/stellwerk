@@ -4,7 +4,10 @@ import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
 import type { FoundModules } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
-import { useRackName } from '../client/rackNames';
+import { rackNameOf, useRackName } from '../client/rackNames';
+import { askGear } from '../client/gear';
+import type { Elsewhere } from '../client/desk/racks';
+import { elsewhereNotice } from './elsewhereNotice';
 import { NOTHING_PATCHED } from '../model/patched';
 import { useProject } from '../client/useProject';
 import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
@@ -55,7 +58,14 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const selected = useSelection(saved),
     { selection, part, select, box, menuField, editMenu } = selected;
   const [followed, setFollowed] = useState<string | null>(null);
-  const editing = useEditing(store, { shown, stopShowing: () => showing.show(null), locked, notify, dismiss }),
+  const editing = useEditing(store, {
+      shown,
+      stopShowing: () => showing.show(null),
+      locked,
+      notify,
+      dismiss,
+      elsewhere: place => void sayElsewhere(place),
+    }),
     { canChange, change, carryOut, refuse, refuseLocked } = editing;
   const hand = useHand({
     project: saved,
@@ -191,6 +201,18 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     else if (hand.hand.kind === 'empty' || hand.saving()) work();
     else hand.putBack();
   };
+  /** Says where the last change was made, with the way there; going there takes nothing back. */
+  const sayElsewhere = async (place: Elsewhere) => {
+    // Without the list of gear a device is called by its id.
+    const list = 'desk' in place && place.desk.things.some(thing => thing.gear) ? await askGear().catch(() => []) : [],
+      gear = new Map(list.map(device => [device.id, device]));
+    const goThere = () => {
+      openSheet(null);
+      const there = 'rack' in place ? workbench.openDocument(place.document) : workbench.openDesk(place.desk.id);
+      void there.then(done => done && camera({ to: 'rack' in place ? 'rack' : 'desk' }));
+    };
+    notify(elsewhereNotice(place, rackNameOf, gear, goThere));
+  };
   /** Nothing that was about the rack in view goes along to another one. */
   const leaveRack = () => {
     hand.putBack();
@@ -244,6 +266,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       showing.show(next);
     },
     undo: () => fromHand(editing.undo),
+    nextStep: store.nextStep,
+    undoStep(step) {
+      let undone = Promise.resolve(false);
+      fromHand(() => void (undone = editing.undoStep(step)));
+      return undone;
+    },
     redo: () => fromHand(editing.redo),
     deletedRacks: store.deletedRacks,
     broughtBack: store.broughtBack,

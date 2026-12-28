@@ -113,6 +113,8 @@ export function useProject() {
     broughtBack: racks.broughtBack,
     deletedElsewhere,
     undo: racks.undo,
+    nextStep: racks.nextStep,
+    lastElsewhere: racks.lastElsewhere,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
       racks.applyBundle(bundle, choices, target, stored => bundleTargetMatches(stored, target, importedTargetIds)),

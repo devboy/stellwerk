@@ -92,6 +92,8 @@
 .studio[data-look-only] :is(.floating, .k-keys) { display: none; }
 .notice-place { pointer-events: none; position: absolute; z-index: var(--over-notice); left: 50%; bottom: 78px; transform: translateX(-50%); }
 .notice-place > :not(.k-notice--passing) { pointer-events: auto; }
+/* Centred from the middle it would be given half the window, which on a phone is too narrow for a sentence. */
+@media (max-width: 600px) { .notice-place { width: max-content; } }
 .search-place { position: absolute; z-index: var(--over-search); inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: start; align-items: start; padding: min(15vh, 150px) 0 96px var(--list-left); background: linear-gradient(90deg, rgb(6 6 7 / .9) 0 38%, rgb(6 6 7 / .62) 62%); animation: dusk-falls var(--move) ease-out; }
 /* In 3D the light in the room does this. The dark behind the list ends with it, because the modules begin right there. */
 .studio:has(.rack3d-layer--shown) .search-place { background: linear-gradient(90deg, rgb(6 6 7 / .86) calc(var(--list-left) + var(--list-width) * .7), transparent calc(var(--list-left) + var(--list-width))); }
