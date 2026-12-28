@@ -3,6 +3,7 @@
   "manufacturer": "Erica Synths",
   "model": "Mindphaser",
   "aliases": ["Hexinverter Mindphaser"],
+  "coMakers": ["Hexinverter"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 128.5,

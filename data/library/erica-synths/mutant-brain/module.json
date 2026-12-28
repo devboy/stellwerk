@@ -3,6 +3,7 @@
   "manufacturer": "Erica Synths",
   "model": "Mutant Brain",
   "aliases": ["Mutant Brain silver", "Hexinverter Mutant Brain"],
+  "coMakers": ["Hexinverter"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

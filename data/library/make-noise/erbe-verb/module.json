@@ -2,6 +2,7 @@
   "id": "make-noise/erbe-verb",
   "manufacturer": "Make Noise",
   "model": "Erbe-Verb",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

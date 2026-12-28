@@ -3,6 +3,7 @@
   "manufacturer": "DivKid",
   "model": "RND STEP",
   "aliases": ["SSF RND STEP", "Steady State Fate x DivKid RND STEP"],
+  "coMakers": ["Steady State Fate"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

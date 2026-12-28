@@ -2,6 +2,7 @@
   "id": "make-noise/echophon",
   "manufacturer": "Make Noise",
   "model": "Echophon",
+  "coMakers": ["soundhack"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

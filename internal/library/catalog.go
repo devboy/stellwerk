@@ -31,6 +31,8 @@ type Entry struct {
 	// Does is what the module does, the main kind first; Aliases are other names it is known by.
 	Does    []project.ModuleKind `json:"does,omitempty"`
 	Aliases []string             `json:"aliases,omitempty"`
+	// CoMakers are those a file may list it under besides its manufacturer.
+	CoMakers []string `json:"coMakers,omitempty"`
 	// Faces are its faceplates, where there is more than one to choose from.
 	Faces          []Face `json:"faces,omitempty"`
 	DefaultVariant string `json:"defaultVariant,omitempty"`
@@ -41,6 +43,8 @@ type Face struct {
 	ID     string `json:"id"`
 	Name   string `json:"name"`
 	Finish string `json:"finish,omitempty"`
+	// PanelMaker is who made it, where that is not the maker of the module.
+	PanelMaker string `json:"panelMaker,omitempty"`
 }
 
 // EntryOf is how a module is listed.
@@ -52,19 +56,19 @@ func EntryOf(d project.Definition) Entry {
 	e := Entry{
 		ID: d.ID, Manufacturer: d.Manufacturer, Model: d.Model, Variant: d.Variant, HP: d.HP, PanelHeightMM: d.PanelHeightMM,
 		DepthMM: d.DepthMM, Power: d.Power, Description: d.Description, Jacks: strings.Join(labels, " "), DefaultVariant: d.DefaultVariant,
-		Does: d.Does, Aliases: d.Aliases,
+		Does: d.Does, Aliases: d.Aliases, CoMakers: d.CoMakers,
 	}
 	for _, v := range d.Variants {
-		e.Faces = append(e.Faces, Face{ID: v.ID, Name: v.Name, Finish: v.Finish})
+		e.Faces = append(e.Faces, Face{ID: v.ID, Name: v.Name, Finish: v.Finish, PanelMaker: v.PanelMaker})
 	}
 	return e
 }
 
 // Outline is the module as far as its entry knows it: enough to recognise it.
 func (e Entry) Outline() project.Definition {
-	d := project.Definition{ID: e.ID, Manufacturer: e.Manufacturer, Model: e.Model, HP: e.HP, PanelHeightMM: e.PanelHeightMM, Aliases: e.Aliases, DefaultVariant: e.DefaultVariant}
+	d := project.Definition{ID: e.ID, Manufacturer: e.Manufacturer, Model: e.Model, HP: e.HP, PanelHeightMM: e.PanelHeightMM, Aliases: e.Aliases, CoMakers: e.CoMakers, DefaultVariant: e.DefaultVariant}
 	for _, f := range e.Faces {
-		d.Variants = append(d.Variants, project.Variant{ID: f.ID, Name: f.Name, Finish: f.Finish})
+		d.Variants = append(d.Variants, project.Variant{ID: f.ID, Name: f.Name, Finish: f.Finish, PanelMaker: f.PanelMaker})
 	}
 	return d
 }
