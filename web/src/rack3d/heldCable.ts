@@ -11,6 +11,7 @@ import { NEW_CABLE, seatKey, type CableSeats } from './cableSeats.ts';
 import type { Obstacle } from './obstacles.ts';
 import { CONTACT_LENGTH } from './plugShapes.ts';
 import { createSway, type Sway } from './sway.ts';
+import { drape } from './drape.ts';
 
 /** Where the plug in the hand should be: what it points at, and how far off that it floats. */
 export type HandPose = CableAnchor & { lift: number };
@@ -139,7 +140,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     const lifts = [other.lift, loose.lift + shake] as const,
       // With one end hanging free there is no arch to stand in.
       shape = other.endpoint ? heldArch(plugTail(other.anchor, lifts[0]), plugTail(loose, lifts[1])) : null;
-    rope.points.forEach((point, index) => {
+    drape(rope.points, rope.length()).forEach((point, index) => {
       const into = line[index]!,
         arch = shape?.arch[index],
         part = shape?.part ?? 0;
