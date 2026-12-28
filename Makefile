@@ -54,9 +54,10 @@ check-go: check-gofmt
 	GOOS=js GOARCH=wasm go vet $(WASM_PACKAGES)
 	! GOOS=js GOARCH=wasm go list -deps $(WASM_PACKAGES) | grep -qxE 'net/http|os/exec|github.com/devboy/stellwerk/internal/(filestore|durable|panelasset|httpapi|share|site)'
 
-# What reads and judges the definitions of modules and devices: all that CI asks of a change to them alone.
+# What reads and judges the definitions of modules and devices: all that CI asks of a change to them alone. The importer
+# is among them: the makers list and what a module says of its makers decide what it matches.
 check-definitions:
-	go test ./data/... ./cmd/earlierforms ./internal/gear ./internal/library
+	go test ./data/... ./cmd/earlierforms ./internal/gear ./internal/library ./internal/modulargridcsv
 
 check-types: web/node_modules
 	npm --prefix web run check
