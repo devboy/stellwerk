@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { Worker } from 'node:worker_threads';
 import { descriptions } from './descriptions.mjs';
+import { codeFiles } from './inputs.mjs';
 import { faces, gear, gearFaces, modules } from './library.mjs';
 import { keptNames, writtenNames } from './sizes.mjs';
 import { toneOf } from './tone.mjs';
@@ -26,34 +27,7 @@ const repository = fileURLToPath(new URL('../../', import.meta.url));
 /** A hash of everything but a face's own facts and description that decides what its drawing looks like. */
 async function codeKey() {
   const hash = createHash('sha256');
-  const own = (await readdir(path.join(repository, 'tools/faceplates'), { recursive: true }))
-    .filter(name => name.endsWith('.mjs') && name !== 'draw.mjs' && name !== 'sheet.mjs')
-    .map(name => `tools/faceplates/${name}`);
-  const app = [
-    'web/src/hardware/concentricControls.ts',
-    'web/src/hardware/controlFootprint.ts',
-    'web/src/hardware/controlOutline.ts',
-    'web/src/hardware/controlPhysicalType.ts',
-    'web/src/hardware/controlPose.ts',
-    'web/src/hardware/gearFace.ts',
-    'web/src/hardware/hardwareColor.ts',
-    'web/src/model/moduleLook.ts',
-    'web/src/hardware/panelPoint.ts',
-    'web/src/hardware/panelScrews.ts',
-    'web/src/hardware/physicalControlBinding.ts',
-    'web/src/hardware/pianoKeys.ts',
-    'web/src/hardware/socketShapes.ts',
-  ];
-  // The lock file stands for the versions of resvg, sharp and fontkit.
-  for (const file of [
-    ...own.sort(),
-    ...app,
-    'web/src/rack3d/panelTexture.ts',
-    'web/src/design/fonts/StellwerkSans.woff2',
-    'web/package-lock.json',
-  ]) {
-    hash.update(file).update(await readFile(path.join(repository, file)));
-  }
+  for (const file of await codeFiles()) hash.update(file).update(await readFile(path.join(repository, file)));
   return hash.digest('hex');
 }
 
