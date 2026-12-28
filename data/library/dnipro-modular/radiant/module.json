@@ -1,0 +1,402 @@
+{
+  "id": "dnipro-modular/radiant",
+  "manufacturer": "Dnipro Modular",
+  "model": "Radiant",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A stereo multi-effect made with Sinevibes: delays, shifters, distortion, reverb, resonator and looper, with a three-band filter, clock sync, reverse and three presets that can be morphed by voltage.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.dnipro-modular.net/s/RADIANT-MANUAL-25.pdf",
+    "label": "Maker manual 2.5: 140 mA +12 V, 40 mA -12 V"
+  },
+  "ports": [
+    {
+      "id": "corecv",
+      "label": "CORE CV",
+      "xMm": 35.7,
+      "yMm": 72.5,
+      "direction": "in",
+      "signal": "CV / trigger",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "incv",
+      "label": "IN CV",
+      "xMm": 7.0,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "mixcv",
+      "label": "MIX CV",
+      "xMm": 64.3,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "hpfcv",
+      "label": "HPF CV",
+      "xMm": 6.8,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "notchcv",
+      "label": "NOTCH CV",
+      "xMm": 18.5,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lpfcv",
+      "label": "LPF CV",
+      "xMm": 30.1,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "spacecv",
+      "label": "SPACE CV",
+      "xMm": 41.6,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "freqcv",
+      "label": "FREQ CV",
+      "xMm": 53.1,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "feedcv",
+      "label": "FEED CV",
+      "xMm": 64.5,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "inl",
+      "label": "L IN / MONO",
+      "xMm": 6.8,
+      "yMm": 110.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "inr",
+      "label": "R IN",
+      "xMm": 18.5,
+      "yMm": 110.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 30.1,
+      "yMm": 110.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "orbitcv",
+      "label": "ORBIT CV",
+      "xMm": 41.6,
+      "yMm": 110.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outl",
+      "label": "L OUT",
+      "xMm": 53.1,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outr",
+      "label": "R OUT",
+      "xMm": 64.5,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 12.0,
+      "yMm": 14.6,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "notch",
+      "label": "NOTCH",
+      "xMm": 35.8,
+      "yMm": 14.6,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 59.0,
+      "yMm": 14.6,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "space",
+      "label": "SPACE",
+      "xMm": 12.0,
+      "yMm": 35.8,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "orbit",
+      "label": "ORBIT",
+      "xMm": 59.0,
+      "yMm": 35.8,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 12.2,
+      "yMm": 57.0,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 59.2,
+      "yMm": 57.0,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#232428",
+      "bodyColor": "#232428",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "core",
+      "label": "CORE",
+      "xMm": 35.6,
+      "yMm": 35.6,
+      "kind": "encoder",
+      "diameterMm": 10.0,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "vcf",
+      "label": "VCF / TEMP",
+      "xMm": 26.7,
+      "yMm": 47.0,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#26304a"
+    },
+    {
+      "id": "func",
+      "label": "FUNC",
+      "xMm": 44.7,
+      "yMm": 47.0,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#26304a"
+    },
+    {
+      "id": "flip",
+      "label": "FLIP / TYPE",
+      "xMm": 28.4,
+      "yMm": 59.6,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#26304a"
+    },
+    {
+      "id": "memo",
+      "label": "MEMO / SAVE",
+      "xMm": 42.9,
+      "yMm": 59.6,
+      "kind": "button",
+      "diameterMm": 5.4,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#26304a"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 21.3,
+      "yMm": 78.2,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 49.8,
+      "yMm": 78.2,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.0
+    },
+    {
+      "x": 63.6,
+      "y": 3.0
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 63.6,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.dnipro-modular.net/s/RADIANT-MANUAL-25.pdf",
+      "label": "Maker manual 2.5: jacks, controls, current, width, depth"
+    },
+    {
+      "url": "https://www.dnipro-modular.net/radiant",
+      "label": "Maker page and panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

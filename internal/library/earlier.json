@@ -518,6 +518,12 @@
 	"antumbra/mult": [
 		"6ccee33d93a837b6"
 	],
+	"apf-audio/tiliqua": [
+		"5b5f4fcc6eb888c8"
+	],
+	"apf-audio/tiliqua-screen": [
+		"c1ca998f8b634ea3"
+	],
 	"arcus-audio/buffered-multiple-1u": [
 		"e83072b479da7837"
 	],
@@ -974,9 +980,15 @@
 	"blukac/endless-processor": [
 		"f286f7b8f0f8a918"
 	],
+	"boredbrain-music/io": [
+		"805e8baefb602fbd"
+	],
 	"boredbrain-music/monitr": [
 		"7d1d94eacf99d017",
 		"f4a6365b80ccec9f"
+	],
+	"boredbrain-music/optx-v2": [
+		"593276eb87de5070"
 	],
 	"boredbrain-music/xcelon": [
 		"3a029302fc36aa38"
@@ -1104,6 +1116,12 @@
 	],
 	"dnipro-modular/krait": [
 		"249767cfc4b0b5bd"
+	],
+	"dnipro-modular/qtone": [
+		"213e0fff5ad7d200"
+	],
+	"dnipro-modular/radiant": [
+		"d4952bc754711612"
 	],
 	"doepfer/a-101-2": [
 		"2b5dcf0473b453d9"
@@ -4247,6 +4265,12 @@
 	],
 	"winter-modular/eloquencer": [
 		"5becab62ca72f319"
+	],
+	"winter-modular/one2five": [
+		"9a2f9b671634413d"
+	],
+	"winter-modular/zaps": [
+		"cd91e7edaee0f268"
 	],
 	"winterbloom/hydrogen": [
 		"ced3eaf04c869182"

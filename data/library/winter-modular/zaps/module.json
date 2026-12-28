@@ -1,0 +1,589 @@
+{
+  "id": "winter-modular/zaps",
+  "manufacturer": "Winter Modular",
+  "model": "Zaps",
+  "aliases": [
+    "ZAPS",
+    "Winter Plankton Zaps"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "description": "A percussion synth voice by Winter Modular and Plankton Electronics: two analogue oscillators with through-zero FM, two envelopes and a high-pass, with twelve sounds per bank that are locked, morphed and randomised per trigger.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 235,
+    "minus12Ma": 93,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://winter-modular.com/wp-content/uploads/2023/03/Zaps-Manual.pdf",
+    "label": "Maker manual: 235 mA at +12 V, 93 mA at -12 V"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 6.0,
+      "yMm": 16.2,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv1",
+      "label": "CV1 / ACC",
+      "xMm": 5.9,
+      "yMm": 29.7,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV2 / SLOT",
+      "xMm": 5.9,
+      "yMm": 43.9,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3",
+      "label": "CV3 / V/O",
+      "xMm": 5.9,
+      "yMm": 57.7,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv4",
+      "label": "CV4 / RND",
+      "xMm": 5.9,
+      "yMm": 71.5,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv5",
+      "label": "CV5 / REL",
+      "xMm": 5.9,
+      "yMm": 85.5,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv6",
+      "label": "CV6 / ALT",
+      "xMm": 5.9,
+      "yMm": 99.2,
+      "direction": "both",
+      "signal": "CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.9,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "fine1",
+      "label": "FINE 1 / PW",
+      "xMm": 22.1,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "coarse1",
+      "label": "COARSE 1 / WAVE",
+      "xMm": 39.0,
+      "yMm": 17.0,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#5c5e63",
+      "bodyColor": "#232428",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "fine2",
+      "label": "FINE 2 / AM WAVE",
+      "xMm": 56.2,
+      "yMm": 19.0,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "coarse2",
+      "label": "COARSE 2 / FM WAVE",
+      "xMm": 73.3,
+      "yMm": 17.0,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#5c5e63",
+      "bodyColor": "#232428",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 104.2,
+      "yMm": 17.0,
+      "kind": "encoder",
+      "diameterMm": 11.2,
+      "color": "#5c5e63",
+      "bodyColor": "#3a3b40",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "env1p1",
+      "label": "ENV 1 > P1",
+      "xMm": 20.5,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "env2p2",
+      "label": "ENV 2 > P2",
+      "xMm": 31.7,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "attack1",
+      "label": "ATTACK 1 / RETRIG 1",
+      "xMm": 43.0,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "rel1",
+      "label": "REL 1 / HOLD 1",
+      "xMm": 54.2,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "attack2",
+      "label": "ATTACK 2 / RETRIG 2",
+      "xMm": 65.4,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "rel2",
+      "label": "REL 2 / HOLD 2",
+      "xMm": 76.8,
+      "yMm": 50.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "am",
+      "label": "AM / ENV 1 > AM",
+      "xMm": 20.5,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "fm",
+      "label": "FM / ENV 1 > FM",
+      "xMm": 31.7,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "xfm",
+      "label": "XFM / MORPH",
+      "xMm": 43.0,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "v1mix",
+      "label": "V1 MIX / HPF 1+2",
+      "xMm": 54.2,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "v2mix",
+      "label": "V2 MIX / NOISE HPF",
+      "xMm": 65.4,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "random",
+      "label": "RANDOM / ALT",
+      "xMm": 76.8,
+      "yMm": 96.8,
+      "kind": "fader",
+      "diameterMm": 2.0,
+      "travelMm": 31.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#17181a",
+      "grip": "lit",
+      "markColor": "#f0352c",
+      "default": 5
+    },
+    {
+      "id": "bank",
+      "label": "BANK / LISTEN",
+      "xMm": 89.8,
+      "yMm": 67.4,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#f47a3c",
+      "physicalType": "pushbutton",
+      "bezel": "#f47a3c"
+    },
+    {
+      "id": "layer",
+      "label": "LAYER",
+      "xMm": 103.0,
+      "yMm": 67.4,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#f08a60",
+      "physicalType": "pushbutton",
+      "bezel": "#e8e8e6"
+    },
+    {
+      "id": "func",
+      "label": "FUNC",
+      "xMm": 116.2,
+      "yMm": 67.4,
+      "kind": "button",
+      "diameterMm": 6.4,
+      "color": "#5c5e63",
+      "physicalType": "pushbutton",
+      "bezel": "#f47a3c"
+    },
+    {
+      "id": "slot1",
+      "label": "1 / EDIT GRP",
+      "xMm": 89.9,
+      "yMm": 78.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot2",
+      "label": "2 / FREEZE",
+      "xMm": 103.0,
+      "yMm": 78.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot3",
+      "label": "3 / REVERT",
+      "xMm": 116.3,
+      "yMm": 78.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot4",
+      "label": "4 / SOUND SET",
+      "xMm": 89.9,
+      "yMm": 90.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot5",
+      "label": "5 / RANDOM",
+      "xMm": 103.0,
+      "yMm": 90.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot6",
+      "label": "6 / MORPH",
+      "xMm": 116.3,
+      "yMm": 90.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot7",
+      "label": "7 / COPY",
+      "xMm": 89.9,
+      "yMm": 101.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot8",
+      "label": "8 / SNAPSHOT",
+      "xMm": 103.0,
+      "yMm": 101.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot9",
+      "label": "9 / FILE",
+      "xMm": 116.3,
+      "yMm": 101.9,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot10",
+      "label": "10 / CV ASSIGN",
+      "xMm": 89.9,
+      "yMm": 113.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot11",
+      "label": "11 / EXTRA",
+      "xMm": 103.0,
+      "yMm": 113.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    },
+    {
+      "id": "slot12",
+      "label": "12 / CONFIG",
+      "xMm": 116.3,
+      "yMm": 113.4,
+      "kind": "button",
+      "diameterMm": 5.6,
+      "physicalType": "pushbutton",
+      "color": "#5c5e63",
+      "bezel": "#d9e2ea"
+    }
+  ],
+  "screens": [
+    {
+      "x": 87.2,
+      "y": 34.6,
+      "width": 31.8,
+      "height": 16.8,
+      "color": "#10162c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.0
+    },
+    {
+      "x": 115.6,
+      "y": 3.0
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 115.6,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 109.6,
+      "y": 73.8,
+      "diameterMm": 4.0,
+      "color": "#2a2b2f",
+      "drive": "hex"
+    },
+    {
+      "x": 109.6,
+      "y": 108.4,
+      "diameterMm": 4.0,
+      "color": "#2a2b2f",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://winter-modular.com/wp-content/uploads/2023/03/Zaps-Manual.pdf",
+      "label": "Maker manual: jacks, controls, current, width"
+    },
+    {
+      "url": "https://winter-modular.com/product/zaps/",
+      "label": "Maker page"
+    },
+    {
+      "url": "https://schneidersladen.de/en/winter-modular-zaps",
+      "label": "Dealer page and front picture: places"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

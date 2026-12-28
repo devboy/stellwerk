@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "apf-audio/tiliqua-screen": {
+      "finish": "powder",
+      "panel": "#17191f",
+      "ink": "#e2c78a",
+      "bezel": "#1f222c",
+      "glass": "#050506"
+    }
+  },
+  "maker": "",
+  "name": "",
+  "title": {
+    "text": "[apf · audio]",
+    "at": [
+      65.0,
+      123.2
+    ],
+    "cap": 3.0,
+    "length": 25.0
+  },
+  "sign": false,
+  "screwStyle": "oval",
+  "print": [
+    {
+      "box": [
+        -0.5,
+        24.6,
+        8.0,
+        7.2
+      ],
+      "free": true,
+      "fill": "$glass",
+      "radius": 3.4,
+      "color": "$glass"
+    },
+    {
+      "box": [
+        -0.5,
+        93.0,
+        8.0,
+        7.2
+      ],
+      "free": true,
+      "fill": "$glass",
+      "radius": 3.4,
+      "color": "$glass"
+    },
+    {
+      "ring": [
+        65.0,
+        63.4
+      ],
+      "r": 63.0,
+      "fill": "$bezel"
+    },
+    {
+      "ring": [
+        65.0,
+        63.4
+      ],
+      "r": 52.6,
+      "fill": "$glass"
+    },
+    {
+      "ring": [
+        65.0,
+        63.4
+      ],
+      "r": 55.0,
+      "color": "$ink"
+    },
+    {
+      "arc": [
+        65.0,
+        63.4
+      ],
+      "r": 59.4,
+      "from": -38,
+      "to": 38,
+      "color": "$ink"
+    },
+    {
+      "arc": [
+        65.0,
+        63.4
+      ],
+      "r": 59.4,
+      "from": 52,
+      "to": 128,
+      "color": "$ink"
+    },
+    {
+      "arc": [
+        65.0,
+        63.4
+      ],
+      "r": 59.4,
+      "from": 232,
+      "to": 308,
+      "color": "$ink"
+    }
+  ],
+  "parts": [],
+  "leds": []
+}

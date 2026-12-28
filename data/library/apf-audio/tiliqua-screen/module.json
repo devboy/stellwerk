@@ -1,0 +1,87 @@
+{
+  "id": "apf-audio/tiliqua-screen",
+  "manufacturer": "apf.audio",
+  "model": "Tiliqua Screen",
+  "aliases": [
+    "Tiliqua-Screen",
+    "TLQ-SCREEN"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A round four-inch display of 720 by 720 pixels for Tiliqua, fed by a cable to its display output; its video input is at the back and the front has no jacks or controls.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/apf.audio-tiliqua-screen",
+    "label": "Dealer page (SchneidersLaden): +12 V 130 mA; the maker's picture says only +12 V is used"
+  },
+  "ports": [],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 124.5,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 124.5,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 18.0,
+      "y": 17.2,
+      "diameterMm": 7.2,
+      "color": "#c9b27c",
+      "drive": "hex"
+    },
+    {
+      "x": 18.0,
+      "y": 108.8,
+      "diameterMm": 7.2,
+      "color": "#c9b27c",
+      "drive": "hex"
+    },
+    {
+      "x": 112.0,
+      "y": 17.2,
+      "diameterMm": 7.2,
+      "color": "#c9b27c",
+      "drive": "hex"
+    },
+    {
+      "x": 112.0,
+      "y": 108.8,
+      "diameterMm": 7.2,
+      "color": "#c9b27c",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://apfaudio.github.io/tiliqua/quickstart/tlq_screen.html",
+      "label": "Maker documentation and pictures: display, connectors at the back, power rail used"
+    },
+    {
+      "url": "https://schneidersladen.de/en/apf.audio-tiliqua-screen",
+      "label": "Dealer page and front pictures: width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places are measured on pictures and approximate."
+}

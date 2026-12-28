@@ -1,0 +1,338 @@
+{
+  "id": "boredbrain-music/optx-v2",
+  "manufacturer": "Boredbrain Music",
+  "model": "Optx v2",
+  "aliases": [
+    "Optx V2"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "An ADAT converter for eight inputs and eight outputs over optical cable, with audio or CV mode for each pair of inputs, DC-coupled outputs and a sample clock of its own.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 260,
+    "minus12Ma": 130,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.boredbrainmusic.com/User%20Guides/Optx-v2-UserGuide_1.1.pdf",
+    "label": "Maker user guide: +12 V 260 mA, -12 V 130 mA with +5 V made on the module (with +5 V from the case: 130 mA, 130 mA, 270 mA)"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.5,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 7.5,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 7.5,
+      "yMm": 38.7,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 7.5,
+      "yMm": 51.3,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 7.5,
+      "yMm": 63.9,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 7.5,
+      "yMm": 76.4,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 7.5,
+      "yMm": 88.9,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 7.5,
+      "yMm": 101.6,
+      "direction": "out",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 43.1,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 43.1,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 43.1,
+      "yMm": 38.7,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 43.1,
+      "yMm": 51.3,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 43.1,
+      "yMm": 63.9,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 43.1,
+      "yMm": 76.4,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 43.1,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    },
+    {
+      "id": "in8",
+      "label": "IN 8",
+      "xMm": 43.1,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "audio / CV",
+      "diameterMm": 8.0,
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode12",
+      "label": "IN 1/2 AUDIO / CV",
+      "xMm": 31.0,
+      "yMm": 20.0,
+      "kind": "switch",
+      "diameterMm": 3.6,
+      "physicalType": "slide",
+      "options": [
+        "AUDIO",
+        "CV"
+      ],
+      "default": "AUDIO",
+      "travelMm": 2.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.4,
+      "color": "#55565c"
+    },
+    {
+      "id": "mode34",
+      "label": "IN 3/4 AUDIO / CV",
+      "xMm": 31.0,
+      "yMm": 45.2,
+      "kind": "switch",
+      "diameterMm": 3.6,
+      "physicalType": "slide",
+      "options": [
+        "AUDIO",
+        "CV"
+      ],
+      "default": "AUDIO",
+      "travelMm": 2.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.4,
+      "color": "#55565c"
+    },
+    {
+      "id": "mode56",
+      "label": "IN 5/6 AUDIO / CV",
+      "xMm": 31.0,
+      "yMm": 70.2,
+      "kind": "switch",
+      "diameterMm": 3.6,
+      "physicalType": "slide",
+      "options": [
+        "AUDIO",
+        "CV"
+      ],
+      "default": "AUDIO",
+      "travelMm": 2.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.4,
+      "color": "#55565c"
+    },
+    {
+      "id": "mode78",
+      "label": "IN 7/8 AUDIO / CV",
+      "xMm": 31.0,
+      "yMm": 95.2,
+      "kind": "switch",
+      "diameterMm": 3.6,
+      "physicalType": "slide",
+      "options": [
+        "AUDIO",
+        "CV"
+      ],
+      "default": "AUDIO",
+      "travelMm": 2.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.4,
+      "color": "#55565c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.0
+    },
+    {
+      "x": 43.1,
+      "y": 3.0
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 43.1,
+      "y": 125.5
+    }
+  ],
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 7.6,
+      "y": 111.8,
+      "widthMm": 10.0,
+      "color": "#1b1c1f"
+    },
+    {
+      "socket": "toslink",
+      "x": 43.0,
+      "y": 111.8,
+      "widthMm": 10.0,
+      "color": "#1b1c1f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.boredbrainmusic.com/User%20Guides/Optx-v2-UserGuide_1.1.pdf",
+      "label": "Maker user guide: jacks, switches, width, depth, current"
+    },
+    {
+      "url": "https://www.boredbrainmusic.com/products/optx-v2/5306657000000637001",
+      "label": "Maker product page and front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

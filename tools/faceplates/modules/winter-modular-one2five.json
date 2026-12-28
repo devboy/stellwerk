@@ -1,0 +1,247 @@
+{
+  "variants": {
+    "winter-modular/one2five": {
+      "finish": "powder",
+      "panel": "#19191c",
+      "ink": "#f4f4f2"
+    }
+  },
+  "maker": "",
+  "name": "",
+  "title": {
+    "text": "ONE2FIVE",
+    "at": [
+      29.2,
+      3.8
+    ],
+    "cap": 2.4,
+    "length": 15.4,
+    "align": "end",
+    "weight": 800
+  },
+  "sign": {
+    "text": "WINTER MODULAR",
+    "at": [
+      20.8,
+      127.2
+    ],
+    "cap": 1.4,
+    "length": 15.6,
+    "weight": 700
+  },
+  "screwStyle": "oval",
+  "print": [
+    {
+      "text": "MULT & CONV",
+      "at": [
+        29.2,
+        6.6
+      ],
+      "cap": 1.9,
+      "align": "end",
+      "length": 15.4
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        29.2,
+        11.9
+      ],
+      "cap": 2.0,
+      "align": "end",
+      "length": 7.6
+    },
+    {
+      "text": "DIN5",
+      "at": [
+        13.4,
+        33.3
+      ],
+      "cap": 1.9,
+      "align": "end",
+      "length": 5.6
+    },
+    {
+      "line": [
+        [
+          14.2,
+          32.3
+        ],
+        [
+          15.6,
+          32.3
+        ],
+        [
+          15.6,
+          29.6
+        ]
+      ]
+    },
+    {
+      "text": "A",
+      "at": [
+        8.4,
+        35.9
+      ],
+      "cap": 1.9
+    },
+    {
+      "text": "B",
+      "at": [
+        8.4,
+        38.5
+      ],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [
+          10.3,
+          35.0
+        ],
+        [
+          10.3,
+          38.6
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          10.3,
+          36.0
+        ],
+        [
+          19.6,
+          36.0
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          15.4,
+          58.6
+        ],
+        [
+          15.4,
+          59.9
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          15.4,
+          64.4
+        ],
+        [
+          15.4,
+          65.4
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          15.4,
+          82.9
+        ],
+        [
+          15.4,
+          90.2
+        ]
+      ]
+    },
+    {
+      "text": "MIDI OUTS",
+      "at": [
+        15.4,
+        63.2
+      ],
+      "cap": 1.9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 13.6,
+        "height": 3.2,
+        "r": 0.4
+      },
+      "length": 12.0
+    },
+    {
+      "line": [
+        [
+          9.0,
+          104.8
+        ],
+        [
+          7.8,
+          106.0
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          21.8,
+          104.8
+        ],
+        [
+          23.0,
+          106.0
+        ]
+      ]
+    },
+    {
+      "text": "A/B",
+      "at": [
+        6.9,
+        108.5
+      ],
+      "cap": 1.9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.4,
+        "height": 3.2,
+        "r": 0.4
+      },
+      "length": 3.8
+    },
+    {
+      "text": "A/B",
+      "at": [
+        23.6,
+        108.5
+      ],
+      "cap": 1.9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.4,
+        "height": 3.2,
+        "r": 0.4
+      },
+      "length": 3.8
+    }
+  ],
+  "leds": [
+    {
+      "x": 27.2,
+      "y": 27.3,
+      "d": 2.2,
+      "color": "#e8d850",
+      "lit": false
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}
