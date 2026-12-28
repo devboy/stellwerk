@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { checked, EDITS, jsonSchemaOf, type EditName, type ParamsOf } from './list.ts';
+import { checked, EDITS, jsonSchemaOf, type EditName, type JsonSchema, type ParamsOf } from './list.ts';
 import { isRefusal, plan } from './plan.ts';
 import { snapshot } from './testSnapshot.ts';
 
@@ -31,6 +31,31 @@ test('input from outside is refused in plain words', () => {
   assert.equal(
     refusal('set_knob', { instance: 'a', control: 'level', value: null }),
     'value has to be text, a number, or true or false',
+  );
+});
+
+test('a text or a list longer than its bound is refused, and the schema says the bound', () => {
+  assert.equal(refusal('add_device', { gear: 'x'.repeat(201) }), 'gear has at most 200 characters');
+  assert.equal(refusal('add_device', { gear: 'x'.repeat(200) }), null);
+  assert.equal(refusal('unplug_cable', { cables: Array(501).fill('c') }), 'cables has at most 500 entries');
+  assert.equal(refusal('tag_cable', { cables: ['c'], tags: ['x'.repeat(101)] }), 'tags[0] has at most 100 characters');
+  assert.equal(
+    refusal('set_knob', { instance: 'a', control: 'level', value: 'x'.repeat(201) }),
+    'value has at most 200 characters',
+  );
+  const unbounded = (schema: JsonSchema, at: string): string[] => {
+    const types = [schema.type].flat();
+    const own =
+      (types.includes('string') && !schema.enum && !schema.maxLength) || (schema.type === 'array' && !schema.maxItems);
+    return [
+      ...(own ? [at] : []),
+      ...(schema.items ? unbounded(schema.items, `${at}[]`) : []),
+      ...Object.entries(schema.properties ?? {}).flatMap(([name, inner]) => unbounded(inner, `${at}.${name}`)),
+    ];
+  };
+  assert.deepEqual(
+    EDITS.flatMap(({ name, params }) => unbounded(jsonSchemaOf(params), name)),
+    [],
   );
 });
 
@@ -88,8 +113,9 @@ test('every edit of the list is taken and has a planner', () => {
 });
 
 test('the list takes nothing of the app along', () => {
-  assert.doesNotMatch(
-    readFileSync(new URL('list.ts', import.meta.url), 'utf8'),
-    /^import|\bimport\(|^export .* from /m,
-  );
+  const source = readFileSync(new URL('list.ts', import.meta.url), 'utf8');
+  assert.deepEqual(source.match(/^import.*$|\bimport\(|^export .* from .*$/gm), [
+    "import { NAME_LENGTH } from '../limits.ts';",
+  ]);
+  assert.doesNotMatch(readFileSync(new URL('../limits.ts', import.meta.url), 'utf8'), /^import|\bimport\(/m);
 });

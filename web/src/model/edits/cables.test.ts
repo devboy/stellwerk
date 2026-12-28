@@ -188,9 +188,5 @@ test('tags go on rack and desk cables in one step, have a longest name, and come
     done(planned('untag_cable', { cables: ['d1'], tag: 't1' }, worn)).ops[0]!.tag!.tag.connectionIds,
     [],
   );
-  assert.equal(
-    refused(planned('tag_cable', { cables: ['c1'], tags: ['x'.repeat(101)] }, onDesk())),
-    "A tag's name has at most 100 characters",
-  );
   assert.equal(refused(planned('untag_cable', { cables: ['c1'], tag: 'nope' }, onDesk())), 'There is no tag "nope"');
 });

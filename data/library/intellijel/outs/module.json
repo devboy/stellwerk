@@ -73,6 +73,7 @@
       "yMm": 64.25,
       "direction": "in",
       "signal": "audio",
+      "level": "modular",
       "diameterMm": 7.8
     },
     {
@@ -82,6 +83,7 @@
       "yMm": 64.25,
       "direction": "in",
       "signal": "audio",
+      "level": "modular",
       "diameterMm": 7.8
     }
   ],

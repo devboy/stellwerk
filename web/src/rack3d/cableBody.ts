@@ -410,8 +410,12 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     },
     drawTogether(together, sheath) {
       const layer = (mesh: THREE.Object3D, away: boolean) => mesh.layers.set(away ? DRAWN_TOGETHER : 0);
-      layer(span, sheath);
-      for (const mesh of solids) if (mesh !== span) layer(mesh, together);
+      // A solid and the twin that lays its depth down go the same way: whoever draws the one draws the other.
+      solids.forEach((mesh, index) => {
+        const away = mesh === span ? sheath : together;
+        layer(mesh, away);
+        layer(silhouettes[index]!, away);
+      });
       for (const { shadow } of plugs) layer(shadow, together);
     },
   };

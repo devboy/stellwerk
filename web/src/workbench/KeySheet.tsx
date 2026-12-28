@@ -4,6 +4,7 @@ import { keyNames } from './keys';
 
 const GROUPS: readonly ActionGroup[] = ['Cables', 'Modules', 'Look around', 'Find', 'Plan', 'Share', 'Studio'];
 const WITH_POINTER = [
+  [`Pinch, ${keyNames('mod')[0]}-scroll`, 'Zoom towards the pointer'],
   ['Click', 'Select; take a cable from the holder; put down what is in the hand'],
   ['Double-click', 'Look closely at a module, and back; so does a click beside it'],
   ['Drag', 'Move the view'],

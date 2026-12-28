@@ -97,7 +97,7 @@ func Open(shelf Shelf, rack *project.Service, desks Desks) *Store {
 // firstWorkspace calls the first version what the rack itself is called, if that can be a version's name.
 func firstWorkspace(rack *project.Service) PlanningWorkspace {
 	list := NewWorkspace()
-	if content, _, _, err := rack.Snapshot(); err == nil && validateName(content.Name) == nil {
+	if content, _, _, err := rack.Snapshot(); err == nil && project.ValidateName(content.Name) == nil {
 		list.Versions[0].Name = content.Name
 	}
 	return list
@@ -488,7 +488,7 @@ func (s *Store) add(origin, revision string, make func(PlanningWorkspace) (strin
 		if err != nil {
 			return err
 		}
-		if err := validateName(name); err != nil {
+		if err := project.ValidateName(name); err != nil {
 			return &InvalidError{err}
 		}
 		// A rack of its own is called so itself too, and not as the one it was made from.

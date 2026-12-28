@@ -86,6 +86,8 @@ type Port struct {
 	Socket Socket `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// MidiType is how a MIDI jack of 3.5 or 6.35 mm is wired, "A" or "B" or "switchable"; empty where no source says.
 	MidiType MidiType `json:"midiType,omitempty" yaml:"midiType,omitempty"`
+	// Level is set where the maker states it; empty leaves it to what the socket and the kind of module tell.
+	Level Level `json:"level,omitempty" yaml:"level,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }

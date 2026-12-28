@@ -1,9 +1,11 @@
 /** What the planners look up in a snapshot: the things of the desk, the racks on it, and where a module or cable is. */
 import type { Connection, DeskCable, DeskEnd, Project, Thing } from '../../generated/contracts.ts';
+import { taggedTogether } from '../desk/cableTags.ts';
 import type { DeskParts } from '../desk/cables.ts';
 import { lieLoose, partsOf, present, standingOf, type Standing } from '../desk/layout.ts';
 import { deskOfOne } from '../desk/ownDesk.ts';
 import { indexProject } from '../projectIndex.ts';
+import { amongTags, type Tag } from '../tags.ts';
 import type { Snapshot } from './plan.ts';
 
 /** The rack at hand stands on every desk, also before there is one. */
@@ -33,6 +35,15 @@ export function openRacks(snapshot: Snapshot): OpenRack[] {
       return project ? [{ id: rack!, thing, project }] : [];
     })
     .sort((a, b) => Number(b.id === snapshot.rack) - Number(a.id === snapshot.rack));
+}
+
+/** The tags of every open rack and of the desk as one list: those of one name are one tag. */
+export function allTags(snapshot: Snapshot): Tag[] {
+  const [atHand, ...others] = openRacks(snapshot);
+  return others.reduce(
+    (all, { project }) => amongTags(all, project.patch.paths),
+    taggedTogether(atHand!.project, snapshot.desk).patch.paths,
+  );
 }
 
 export const rackOfModule = (snapshot: Snapshot, instanceId: string): OpenRack | undefined =>

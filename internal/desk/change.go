@@ -31,7 +31,8 @@ type DeskOp struct {
 	// Studio says where a thing of the studio stands or that it is off; with neither it stands as it always does.
 	Studio *StudioThing `json:"studio,omitempty"`
 	// Holder says where the cable holder is; an empty one puts it back where it always is.
-	Holder *Holder `json:"holder,omitempty"`
+	Holder *Holder     `json:"holder,omitempty"`
+	Rename *RenameDesk `json:"rename,omitempty"`
 }
 
 // PutThing puts a thing on the desk, with the cables it had if it comes back. At is its index among the things; without
@@ -105,6 +106,7 @@ func (o DeskOp) step() (step, error) {
 	add(o.DropTag != nil, o.DropTag)
 	add(o.Studio != nil, o.Studio)
 	add(o.Holder != nil, o.Holder)
+	add(o.Rename != nil, o.Rename)
 	if len(found) != 1 {
 		return nil, fmt.Errorf("an operation does one thing, not %d", len(found))
 	}
@@ -114,6 +116,9 @@ func (o DeskOp) step() (step, error) {
 // build is what makes this desk out of an empty one.
 func (d Desk) build() []DeskOp {
 	ops := []DeskOp{}
+	if d.Name != "" {
+		ops = append(ops, DeskOp{Rename: &RenameDesk{d.Name}})
+	}
 	for _, thing := range d.Things {
 		ops = append(ops, DeskOp{Put: &PutThing{Thing: thing}})
 	}
