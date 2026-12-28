@@ -16,7 +16,7 @@ const MOVES = 2,
 scenario('pointer: 3D shows a device where the flat view has put it', startServer, async (server, newProfile) => {
   // The views fold into each other only with animations on.
   const { page } = await newProfile(
-      // As little as can be drawn: in software each frame of the fold costs seconds.
+      // As little as can be drawn: each move folds the desk twice, which takes many frames, seconds each in software.
       { animations: true, sharpness3D: 'lighter', cables: 'none' },
       { viewport: { width: 480, height: 360 } },
     ),
@@ -41,15 +41,13 @@ scenario('pointer: 3D shows a device where the flat view has put it', startServe
   };
   await page.goto(server.url);
   await app.seeIn3D();
-  // What is drawn for the first time can arrive late and arrange the desk once more, which puts the first move right in
-  // software; the second one is the proof there.
+  // What is drawn for the first time can arrive late and arrange the desk once more, which would put the first move
+  // right; the second one shows the fault then.
   await app.seeAllLoaded();
   const shown = await shownX(),
     stored = await storedX();
   const stale: number[] = [];
-  const t0 = Date.now();
   for (let move = 1; move <= MOVES; move += 1) {
-    console.log('T', move, (Date.now() - t0) / 1000);
     await page.keyboard.press('v');
     await page.locator('.rack3d-layer--shown').waitFor({ state: 'detached' });
     await app.see2D();
@@ -75,4 +73,4 @@ scenario('pointer: 3D shows a device where the flat view has put it', startServe
     if (Math.abs(seen - shown - (now - stored) * DESK_GRID.stepMm) > 1) stale.push(move);
   }
   assert.deepEqual(stale, [], `3D showed an old place after ${stale.length} of ${MOVES} moves: ${stale.join(', ')}`);
-});
+}, 'chip');
