@@ -94,6 +94,7 @@ export function Rack2D(props: Rack2DProps) {
       onStage,
       focusedId,
       desk?.closeUp ?? null,
+      !!cableInHand || !!desk?.cableInHand,
       props.cameraRequest,
     ),
     { store, settledScale } = camera;
