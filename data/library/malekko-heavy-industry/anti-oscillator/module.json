@@ -1,0 +1,196 @@
+{
+  "id": "malekko-heavy-industry/anti-oscillator",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Anti-Oscillator",
+  "aliases": [
+    "Wiard Anti-Oscillator",
+    "Richter Anti-Oscillator",
+    "Anti-Oscillator (Gargoyles)",
+    "Gargoyles"
+  ],
+  "coMakers": [
+    "Wiard"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog triangle-core oscillator designed with Wiard, also known as Gargoyles. Besides the triangle it has the Mayhem output, a square that turns into further waveforms under the Init Wave control and its voltage control, with linear and exponential FM.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20131226014753/http://malekkoheavyindustry.com/product/anti-osc/",
+    "label": "Maker page, archived 2013-12-26: approximately 40mA, no rail named; taken for both"
+  },
+  "ports": [
+    {
+      "id": "expCv",
+      "label": "EXT (exponential FM)",
+      "xMm": 15.7,
+      "yMm": 44.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "linCv",
+      "label": "EXT (linear FM)",
+      "xMm": 55.6,
+      "yMm": 44.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "voct",
+      "label": "1V/OCT",
+      "xMm": 15.6,
+      "yMm": 109.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "tri",
+      "label": "TRI",
+      "xMm": 28.8,
+      "yMm": 109.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "mayhem",
+      "label": "MAYHEM",
+      "xMm": 42.3,
+      "yMm": 109.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "waveCv",
+      "label": "EXT (wave envelope)",
+      "xMm": 55.8,
+      "yMm": 109.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 35.6,
+      "yMm": 30.2,
+      "kind": "knob",
+      "diameterMm": 22.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "exp",
+      "label": "EXP",
+      "xMm": 15.7,
+      "yMm": 63.6,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "lin",
+      "label": "LIN",
+      "xMm": 55.8,
+      "yMm": 63.0,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 35.6,
+      "yMm": 75.3,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "initWave",
+      "label": "INIT WAVE",
+      "xMm": 15.7,
+      "yMm": 87.6,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "waveEnv",
+      "label": "WAVE ENV",
+      "xMm": 55.8,
+      "yMm": 87.3,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#121214",
+      "bodyColor": "#18181a",
+      "grip": "lobed",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#eeeeec",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20131226014753/http://malekkoheavyindustry.com/product/anti-osc/",
+      "label": "Malekko product page, archived 2013-12-26: functions, normalling, width, depth, current"
+    },
+    {
+      "url": "https://postmodular.co.uk/modules/wiard-anti-oscillator/",
+      "label": "postmodular dealer page: front picture, width"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,258 @@
+{
+  "id": "cosmotronic/peradam",
+  "manufacturer": "Cosmotronic",
+  "model": "Peradam",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Side-chained distortion: the input drives a VCA that its own phase-shifted, frequency-doubled side chain modulates, followed by a two-band drive and soft clipper, with feedback that can self-oscillate.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 56,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cosmotronic.nl/modules/peradam/",
+    "label": "Maker page: +12V 56mA, -12V 45mA, 5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "phaseCv",
+      "label": "PHASE",
+      "xMm": 20.3,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 30.5,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.2,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "fbIn",
+      "label": "FB",
+      "xMm": 15.3,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "inject",
+      "label": "INJECT",
+      "xMm": 25.4,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "driveCv",
+      "label": "DRIVE",
+      "xMm": 35.6,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 45.6,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "round",
+      "nutColor": "#ecece8",
+      "sleeveColor": "#ecece8"
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 25.4,
+      "yMm": 16.4,
+      "kind": "knob",
+      "diameterMm": 15.8,
+      "color": "#6d6e70",
+      "bodyColor": "#6d6e70",
+      "grip": "knurled",
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "phase",
+      "label": "PHASE",
+      "xMm": 10.8,
+      "yMm": 35.5,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#6d6e70",
+      "bodyColor": "#6d6e70",
+      "grip": "knurled",
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "harmonics",
+      "label": "HARMONICS",
+      "xMm": 40.0,
+      "yMm": 35.5,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#6d6e70",
+      "bodyColor": "#6d6e70",
+      "grip": "knurled",
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 6.3,
+      "yMm": 62.2,
+      "kind": "fader",
+      "diameterMm": 1.6,
+      "travelMm": 23.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#eeeeea",
+      "default": 0
+    },
+    {
+      "id": "low",
+      "label": "LOW",
+      "xMm": 19.1,
+      "yMm": 62.2,
+      "kind": "fader",
+      "diameterMm": 1.6,
+      "travelMm": 23.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#eeeeea",
+      "default": 0
+    },
+    {
+      "id": "high",
+      "label": "HIGH",
+      "xMm": 31.8,
+      "yMm": 62.2,
+      "kind": "fader",
+      "diameterMm": 1.6,
+      "travelMm": 23.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#eeeeea",
+      "default": 0
+    },
+    {
+      "id": "blend",
+      "label": "BLEND",
+      "xMm": 44.4,
+      "yMm": 62.2,
+      "kind": "fader",
+      "diameterMm": 1.6,
+      "travelMm": 23.0,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#eeeeea",
+      "default": 0
+    },
+    {
+      "id": "boost",
+      "label": "+6dB",
+      "xMm": 25.6,
+      "yMm": 84.1,
+      "kind": "switch",
+      "diameterMm": 3.0,
+      "physicalType": "slide",
+      "options": [
+        "0 dB",
+        "+6 dB"
+      ],
+      "default": "0 dB",
+      "travelMm": 2.0,
+      "capWidthMm": 1.8,
+      "capLengthMm": 2.6,
+      "color": "#111113",
+      "axis": "horizontal"
+    },
+    {
+      "id": "fbTrim",
+      "label": "FB amount",
+      "xMm": 9.6,
+      "yMm": 91.3,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "driveTrim",
+      "label": "DRIVE CV amount",
+      "xMm": 41.3,
+      "yMm": 91.3,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cosmotronic.nl/modules/peradam/",
+      "label": "Cosmotronic product page: front drawing, width, depth, current, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

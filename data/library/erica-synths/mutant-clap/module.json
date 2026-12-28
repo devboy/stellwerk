@@ -1,0 +1,279 @@
+{
+  "id": "erica-synths/mutant-clap",
+  "manufacturer": "Erica Synths",
+  "model": "Mutant Clap",
+  "aliases": [
+    "Hexinverter Mutant Clap"
+  ],
+  "coMakers": [
+    "Hexinverter"
+  ],
+  "variant": "",
+  "hp": 13,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Analog hand clap voice after the TR-909 with its own noise source that also plays alone, a voltage-controlled simulated reverb tail, a band-pass filter, drive and an input for another sound source.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.analoguehaven.com/hexinverterdotnet/mutant-clap/manual.pdf",
+    "label": "Manual v1.03: +75mA, -35mA; Erica Synths and Hexinverter product pages: +29mA, -25mA; the larger figure per rail is used"
+  },
+  "ports": [
+    {
+      "id": "revDecCv",
+      "label": "REV DEC CV",
+      "xMm": 11.9,
+      "yMm": 69.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "extIn",
+      "label": "EXT IN",
+      "xMm": 53.8,
+      "yMm": 69.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 25.7,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH CV",
+      "xMm": 39.8,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 12.0,
+      "yMm": 107.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "acc",
+      "label": "ACC",
+      "xMm": 25.8,
+      "yMm": 107.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 40.0,
+      "yMm": 107.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "filterOut",
+      "label": "FILTER OUT",
+      "xMm": 53.8,
+      "yMm": 107.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 12.11,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 33.01,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "xMm": 53.99,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "revDec",
+      "label": "REV DEC",
+      "xMm": 12.11,
+      "yMm": 46.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 33.01,
+      "yMm": 46.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "ext",
+      "label": "EXT / noise level",
+      "xMm": 53.99,
+      "yMm": 46.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "pitchCvAmount",
+      "label": "PITCH CV amount",
+      "xMm": 33.01,
+      "yMm": 69.5,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#1b1b1d",
+      "markColor": "#d9dadc",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "reverb",
+      "label": "REVERB",
+      "xMm": 11.9,
+      "yMm": 89.74,
+      "kind": "switch",
+      "diameterMm": 8.2,
+      "physicalType": "toggle",
+      "options": [
+        "ext",
+        "off",
+        "int"
+      ],
+      "default": "off",
+      "turnDeg": 30
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 54.1,
+      "yMm": 89.74,
+      "kind": "switch",
+      "diameterMm": 8.2,
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "turnDeg": 30
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/hexinverter-mutant-clap-3278/",
+      "label": "Erica Synths product page: front picture (Edition Noire), depth, +29mA / -25mA"
+    },
+    {
+      "url": "https://hexinverter.net/mutant-clap",
+      "label": "Hexinverter product page: width, depth, current"
+    },
+    {
+      "url": "https://www.analoguehaven.com/hexinverterdotnet/mutant-clap/manual.pdf",
+      "label": "Hexinverter user manual v1.03, copy at Analogue Haven: jacks, controls, switches"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

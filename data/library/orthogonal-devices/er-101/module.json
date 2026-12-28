@@ -1,0 +1,616 @@
+{
+  "id": "orthogonal-devices/er-101",
+  "manufacturer": "Orthogonal Devices",
+  "model": "ER-101",
+  "aliases": [
+    "ER-101 Indexed Quad Sequencer"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Externally clocked four-track sequencer; each track has two control voltage outputs and a gate, with its own loop points, up to 100 patterns, voltage tables, smooth transitions and saved snapshots.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 0,
+    "plus5Ma": 95
+  },
+  "powerSource": {
+    "url": "https://www.orthogonaldevices.com/er-101",
+    "label": "Maker page: about 120mA +12V with the internal 5V regulator (+5V 0), or 25mA +12V and 95mA +5V from the bus. Larger figure per rail"
+  },
+  "screens": [
+    {
+      "x": 41.88,
+      "y": 12.96,
+      "width": 14.53,
+      "height": 8.38,
+      "color": "#560000"
+    },
+    {
+      "x": 90.95,
+      "y": 12.96,
+      "width": 28.79,
+      "height": 8.24,
+      "color": "#560000"
+    },
+    {
+      "x": 41.88,
+      "y": 28.79,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 90.95,
+      "y": 28.79,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 41.88,
+      "y": 44.89,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 90.95,
+      "y": 44.89,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 41.88,
+      "y": 60.99,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 90.95,
+      "y": 60.99,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 41.88,
+      "y": 76.95,
+      "width": 14.53,
+      "height": 8.51,
+      "color": "#560000"
+    },
+    {
+      "x": 90.95,
+      "y": 76.95,
+      "width": 14.4,
+      "height": 8.51,
+      "color": "#560000"
+    }
+  ],
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 27.09,
+      "yMm": 97.63,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 27.09,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t1CvA",
+      "label": "TRACK 1 CV-A",
+      "xMm": 40.18,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t1CvB",
+      "label": "TRACK 1 CV-B",
+      "xMm": 53.13,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t1Gate",
+      "label": "TRACK 1 GATE",
+      "xMm": 66.22,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t2CvA",
+      "label": "TRACK 2 CV-A",
+      "xMm": 79.31,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t2CvB",
+      "label": "TRACK 2 CV-B",
+      "xMm": 92.26,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t2Gate",
+      "label": "TRACK 2 GATE",
+      "xMm": 105.35,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t3CvA",
+      "label": "TRACK 3 CV-A",
+      "xMm": 40.18,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t3CvB",
+      "label": "TRACK 3 CV-B",
+      "xMm": 53.13,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t3Gate",
+      "label": "TRACK 3 GATE",
+      "xMm": 66.22,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t4CvA",
+      "label": "TRACK 4 CV-A",
+      "xMm": 79.31,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t4CvB",
+      "label": "TRACK 4 CV-B",
+      "xMm": 92.26,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nut": "round"
+    },
+    {
+      "id": "t4Gate",
+      "label": "TRACK 4 GATE",
+      "xMm": 105.35,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "table",
+      "label": "TABLE",
+      "xMm": 12.43,
+      "yMm": 16.75,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "ref",
+        "A"
+      ],
+      "default": "A"
+    },
+    {
+      "id": "smooth",
+      "label": "smooth",
+      "xMm": 27.61,
+      "yMm": 17.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "indexFocus",
+      "label": "INDEX focus",
+      "xMm": 66.61,
+      "yMm": 17.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "voltageFocus",
+      "label": "VOLTAGE focus",
+      "xMm": 80.75,
+      "yMm": 17.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "insert",
+      "label": "INSERT",
+      "xMm": 12.56,
+      "yMm": 33.11,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "delete",
+      "label": "DELETE",
+      "xMm": 12.56,
+      "yMm": 49.21,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "math",
+      "label": "MATH",
+      "xMm": 12.56,
+      "yMm": 65.17,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "copy",
+      "label": "COPY",
+      "xMm": 27.61,
+      "yMm": 65.17,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 12.56,
+      "yMm": 81.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 27.61,
+      "yMm": 81.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "loopStart",
+      "label": "LOOP START",
+      "xMm": 119.75,
+      "yMm": 65.17,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "loopEnd",
+      "label": "LOOP END",
+      "xMm": 119.75,
+      "yMm": 81.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#4f7ef2",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "trackFocus",
+      "label": "TRACK focus",
+      "xMm": 66.61,
+      "yMm": 33.11,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "patternFocus",
+      "label": "PATTERN focus",
+      "xMm": 66.61,
+      "yMm": 49.21,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "stepFocus",
+      "label": "STEP focus",
+      "xMm": 66.61,
+      "yMm": 65.17,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "snapshotFocus",
+      "label": "SNAPSHOT focus",
+      "xMm": 66.61,
+      "yMm": 81.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "cvAFocus",
+      "label": "CV-A focus",
+      "xMm": 80.75,
+      "yMm": 33.11,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "cvBFocus",
+      "label": "CV-B focus",
+      "xMm": 80.75,
+      "yMm": 49.21,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "durationFocus",
+      "label": "DURATION focus",
+      "xMm": 80.75,
+      "yMm": 65.17,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "gateFocus",
+      "label": "GATE focus",
+      "xMm": 80.75,
+      "yMm": 81.14,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#66676a",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "leftKnob",
+      "label": "Left knob",
+      "xMm": 29.45,
+      "yMm": 40.7,
+      "kind": "encoder",
+      "diameterMm": 16.0,
+      "color": "#3a3b3d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.8
+    },
+    {
+      "id": "rightKnob",
+      "label": "Right knob",
+      "xMm": 117.91,
+      "yMm": 40.7,
+      "kind": "encoder",
+      "diameterMm": 16.0,
+      "color": "#3a3b3d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.8
+    },
+    {
+      "id": "pause",
+      "label": "PAUSE",
+      "xMm": 12.56,
+      "yMm": 98.41,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#d42a22",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "resetButton",
+      "label": "RESET button",
+      "xMm": 12.56,
+      "yMm": 113.6,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#d42a22",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "commit",
+      "label": "COMMIT",
+      "xMm": 119.75,
+      "yMm": 98.41,
+      "kind": "button",
+      "diameterMm": 8.3,
+      "physicalType": "pushbutton",
+      "color": "#d42a22",
+      "keycap": {
+        "widthMm": 8.3,
+        "heightMm": 8.3
+      }
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 120.14,
+      "yMm": 113.6,
+      "kind": "switch",
+      "diameterMm": 5.6,
+      "physicalType": "toggle",
+      "options": [
+        "follow",
+        "edit",
+        "hold"
+      ],
+      "default": "edit"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.orthogonaldevices.com/er-101",
+      "label": "Orthogonal Devices product page: width, depth, current"
+    },
+    {
+      "url": "https://docs.orthogonaldevices.com/images/er-101-user-manual-f2.09.pdf",
+      "label": "ER-101 user manual, firmware 2.09: front panel drawing, jacks, controls, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
