@@ -533,6 +533,9 @@
 	"apf-audio/tiliqua-screen": [
 		"c1ca998f8b634ea3"
 	],
+	"apollo-view/vamp": [
+		"109718c3994bb2f1"
+	],
 	"arcus-audio/buffered-multiple-1u": [
 		"e83072b479da7837"
 	],
@@ -1084,6 +1087,9 @@
 	"dave-smith-modular/dsm01": [
 		"63c3f983025ef3d4",
 		"90cd3089e2be38b2"
+	],
+	"der-mann-mit-der-maschine/db8e": [
+		"bfde851afba260f3"
 	],
 	"der-mann-mit-der-maschine/droid": [
 		"a1c506e64165cdbc",
@@ -1957,6 +1963,9 @@
 		"aef4f073942f09e1",
 		"e9de9c74f6ab9b89"
 	],
+	"fieldtone/weaver-modular": [
+		"0bcab8464c218003"
+	],
 	"five12/vector-sequencer": [
 		"07dadc0e0bcad39b",
 		"2abd39284b718ae3",
@@ -2665,6 +2674,9 @@
 	],
 	"macbeth-studio-systems/x-series-mk2-dual-oscillator": [
 		"862cfaffd0cdc5a5"
+	],
+	"magerit/laniakea": [
+		"5ddb0dad0610d849"
 	],
 	"make-noise/brains": [
 		"71a07ea334544bfc"
@@ -3421,6 +3433,9 @@
 		"c19832c9847364d8",
 		"cc64caf6a17e308a"
 	],
+	"pindsvik-audio/liho": [
+		"3d233ab144addb8b"
+	],
 	"pittsburgh-modular/adsr": [
 		"371ac2500166917c",
 		"92ab2858e0a0706e"
@@ -4085,6 +4100,9 @@
 	"threetom-modular/steves-ms-22": [
 		"148d5f6076dde8c5",
 		"68d5bfaf9c21ab91"
+	],
+	"threetom-modular/super-stereo-ms-22": [
+		"5351e9b206c29b90"
 	],
 	"tiptop-audio/bd808": [
 		"8c1f26490e716a23"

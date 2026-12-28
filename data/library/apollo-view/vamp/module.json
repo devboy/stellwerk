@@ -1,0 +1,280 @@
+{
+  "id": "apollo-view/vamp",
+  "manufacturer": "Apollo View",
+  "model": "Vamp",
+  "aliases": [
+    "VAMP"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A low-, band- and high-pass Sallen-Key filter with a vacuum tube that saturates the input and limits the resonance, a VCA before or after it and a switchable output clipper. It tracks 1V/Oct and oscillates by itself.",
+  "does": [
+    "filter",
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 230,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.apolloviewmodular.com/manuals/modules/vamp/vamp-manual-v1.0.pdf",
+    "label": "Maker manual, tech specs: 230 mA on +12 V, 70 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "gainCv",
+      "label": "Gain CV",
+      "xMm": 4.9,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    },
+    {
+      "id": "vOct",
+      "label": "1V/Oct",
+      "xMm": 15.1,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    },
+    {
+      "id": "freakCv",
+      "label": "Freak CV",
+      "xMm": 25.3,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    },
+    {
+      "id": "rezCv",
+      "label": "Rez CV",
+      "xMm": 35.4,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 4.9,
+      "yMm": 114.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 35.4,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#111111"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 8.2,
+      "yMm": 15.8,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "low-pass",
+        "band-pass",
+        "high-pass"
+      ],
+      "default": 0
+    },
+    {
+      "id": "freak",
+      "label": "Freak",
+      "xMm": 33,
+      "yMm": 14,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 8,
+      "yMm": 66.8,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "rez",
+      "label": "Rez",
+      "xMm": 32.8,
+      "yMm": 66.8,
+      "kind": "knob",
+      "default": 0.2,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "calibrate",
+      "label": "1V/Oct calibration",
+      "xMm": 20.2,
+      "yMm": 77.2,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 2.2,
+      "min": 0,
+      "max": 1,
+      "color": "#c59a54",
+      "drive": "slot"
+    },
+    {
+      "id": "gainAtt",
+      "label": "Gain CV amount",
+      "xMm": 4.9,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 6.2,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "freakAtt",
+      "label": "Freak CV amount",
+      "xMm": 20.7,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 6.2,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "rezAtt",
+      "label": "Rez CV amount",
+      "xMm": 36.2,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 6.2,
+      "min": 0,
+      "max": 1,
+      "color": "#111111",
+      "bodyColor": "#111111",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "flow",
+      "label": "Flow",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.1,
+      "yMm": 114.2,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        "VCA after filter",
+        "VCA before tube"
+      ],
+      "default": 1
+    },
+    {
+      "id": "fangs",
+      "label": "Fangs",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 25.3,
+      "yMm": 114.2,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "hard clip",
+        "soft clip",
+        "off"
+      ],
+      "default": 2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.apolloviewmodular.com/manuals/modules/vamp/vamp-manual-v1.0.pdf",
+      "label": "Maker manual 1.0: width, depth, controls, jacks and power"
+    },
+    {
+      "url": "https://www.apolloviewmodular.com/modules/vamp",
+      "label": "Maker's product page; its picture shows the panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 32.9,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+{
+  "id": "threetom-modular/super-stereo-ms-22",
+  "manufacturer": "ThreeTom Modular",
+  "model": "Super Stereo MS-22",
+  "aliases": [
+    "Stereo MS-22"
+  ],
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "The stereo form of Steve's MS-22: a low-pass into a high-pass per side, with linked cutoffs, two mono and two stereo modulation matrices, manual CV panning and a switch that keeps or frees the resonance.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 125,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://synthanatomy.com/2026/11/threetom-modular-super-stereo-ms-22-a-double-dose-of-ms-20-analog-filter-madness.html",
+    "label": "Release report: 125 mA on +12 V and 125 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "Audio in L",
+      "xMm": 5.8,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inR",
+      "label": "Audio in R",
+      "xMm": 17.8,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modA",
+      "label": "Mod A",
+      "xMm": 29.3,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modB",
+      "label": "Mod B",
+      "xMm": 41.3,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modCl",
+      "label": "Mod C left",
+      "xMm": 53.2,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modCr",
+      "label": "Mod C right",
+      "xMm": 65.1,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modDl",
+      "label": "Mod D left",
+      "xMm": 76.7,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "modDr",
+      "label": "Mod D right",
+      "xMm": 88.6,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lpfCv",
+      "label": "LPF CV out",
+      "xMm": 100.3,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "hpfCv",
+      "label": "HPF CV out",
+      "xMm": 112.2,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outL",
+      "label": "Audio out L",
+      "xMm": 123.8,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outR",
+      "label": "Audio out R",
+      "xMm": 135.3,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "lpf",
+      "label": "LPF frequency",
+      "xMm": 70.2,
+      "yMm": 23.8,
+      "kind": "knob",
+      "default": 0.7,
+      "diameterMm": 26,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "hpf",
+      "label": "HPF frequency",
+      "xMm": 70.2,
+      "yMm": 69.2,
+      "kind": "knob",
+      "default": 0.2,
+      "diameterMm": 26,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "xMm": 26.8,
+      "yMm": 14,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "linkPolarity",
+      "label": "Link polarity",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 10.6,
+      "yMm": 14.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 26.8,
+      "yMm": 39.2,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 26.5,
+      "yMm": 64,
+      "kind": "knob",
+      "default": 0.2,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "resonanceSafety",
+      "label": "Resonance safety",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 28.2,
+      "yMm": 89.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        "safe",
+        "wild"
+      ],
+      "default": 0,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "aLPF",
+      "label": "Mod A to LPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 5.8,
+      "yMm": 27,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "aGain",
+      "label": "Mod A to gain",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 5.8,
+      "yMm": 39.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "aHPF",
+      "label": "Mod A to HPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 5.8,
+      "yMm": 52.1,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "aResonance",
+      "label": "Mod A to resonance",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 5.8,
+      "yMm": 64.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "bLPF",
+      "label": "Mod B to LPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.8,
+      "yMm": 27,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "bGain",
+      "label": "Mod B to gain",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.8,
+      "yMm": 39.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "bHPF",
+      "label": "Mod B to HPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.8,
+      "yMm": 52.1,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "bResonance",
+      "label": "Mod B to resonance",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.8,
+      "yMm": 64.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "cLPF",
+      "label": "Mod C to LPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 126.2,
+      "yMm": 14.7,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "cGain",
+      "label": "Mod C to gain",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 126.2,
+      "yMm": 39.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "cHPF",
+      "label": "Mod C to HPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 126.2,
+      "yMm": 64.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "dLPF",
+      "label": "Mod D to LPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 136.2,
+      "yMm": 14.7,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "dGain",
+      "label": "Mod D to gain",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 136.2,
+      "yMm": 39.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "dHPF",
+      "label": "Mod D to HPF",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 136.2,
+      "yMm": 64.6,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "collar": "#a8202c",
+      "nut": "round"
+    },
+    {
+      "id": "amountA",
+      "label": "Mod A amount",
+      "xMm": 14.3,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "amountB",
+      "label": "Mod B amount",
+      "xMm": 39.6,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "amountC",
+      "label": "Mod C amount",
+      "xMm": 101.2,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "amountD",
+      "label": "Mod D amount",
+      "xMm": 125.6,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "lpfPan",
+      "label": "LPF CV pan",
+      "xMm": 112.5,
+      "yMm": 14.4,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "gainPan",
+      "label": "Gain CV pan",
+      "xMm": 112.5,
+      "yMm": 39.4,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "hpfPan",
+      "label": "HPF CV pan",
+      "xMm": 112.5,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 11,
+      "min": 0,
+      "max": 1,
+      "color": "#101010",
+      "bodyColor": "#101010",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.threetom.com/product/super-stereo-ms-22/",
+      "label": "Maker's product page: features, width and depth; its pictures show the panel"
+    },
+    {
+      "url": "https://synthanatomy.com/2026/11/threetom-modular-super-stereo-ms-22-a-double-dose-of-ms-20-analog-filter-madness.html",
+      "label": "Release report: power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 134.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 134.5,
+      "y": 125.5
+    }
+  ]
+}

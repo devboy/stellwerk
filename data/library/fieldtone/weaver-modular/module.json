@@ -1,0 +1,252 @@
+{
+  "id": "fieldtone/weaver-modular",
+  "manufacturer": "Fieldtone",
+  "model": "Weaver Modular",
+  "aliases": [
+    "Weaver"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "A one-knob sampler that records two seconds from its microphone or input and makes a new loop at every turn of the big knob. Three loop parts have their own level and trigger output, so it also works as a random rhythm generator.",
+  "does": [
+    "source",
+    "effect",
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "Audio in",
+      "xMm": 7.5,
+      "yMm": 38.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "weaverCv",
+      "label": "Weaver knob CV",
+      "xMm": 7.5,
+      "yMm": 48.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "record",
+      "label": "Record",
+      "xMm": 7.5,
+      "yMm": 59,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "trig1",
+      "label": "Trig out 1",
+      "xMm": 8.8,
+      "yMm": 99.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "trig2",
+      "label": "Trig out 2",
+      "xMm": 24.5,
+      "yMm": 99.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "trig3",
+      "label": "Trig out 3",
+      "xMm": 40.4,
+      "yMm": 99.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "clock",
+      "label": "Clock in",
+      "xMm": 6.5,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "outL",
+      "label": "Audio out L",
+      "xMm": 33.5,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outR",
+      "label": "Audio out R",
+      "xMm": 43.7,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Texture / rhythm",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 21,
+      "yMm": 14,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        "texture",
+        "rhythm"
+      ],
+      "default": 0,
+      "axis": "horizontal"
+    },
+    {
+      "id": "weaver",
+      "label": "Weaver",
+      "xMm": 34.3,
+      "yMm": 54,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 25,
+      "min": 0,
+      "max": 1,
+      "color": "#141414",
+      "bodyColor": "#141414",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "level1",
+      "label": "Loop 1 level",
+      "xMm": 9.2,
+      "yMm": 85.8,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#b9bcc0",
+      "bodyColor": "#141414",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.82
+    },
+    {
+      "id": "level2",
+      "label": "Loop 2 level",
+      "xMm": 25.8,
+      "yMm": 85.8,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#b9bcc0",
+      "bodyColor": "#141414",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.82
+    },
+    {
+      "id": "level3",
+      "label": "Loop 3 level",
+      "xMm": 41.8,
+      "yMm": 85.8,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 10.5,
+      "min": 0,
+      "max": 1,
+      "color": "#b9bcc0",
+      "bodyColor": "#141414",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 18.8,
+      "yMm": 114,
+      "diameterMm": 4,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        "random",
+        "root"
+      ],
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fieldtone.uk/products/weaver-modular",
+      "label": "Maker's product page: features, width and faceplate colours; its pictures show the panel"
+    },
+    {
+      "url": "https://schneidersladen.de/en/fieldtone-weaver-modular-forest-green-orange-led",
+      "label": "Dealer page: jacks and switches, width"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.06,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 43.06,
+      "y": 125.5
+    }
+  ],
+  "defaultVariant": "forest-green",
+  "variants": [
+    {
+      "id": "forest-green",
+      "name": "Forest Green"
+    },
+    {
+      "id": "dusty-pink",
+      "name": "Dusty Pink"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+ "variants": {
+  "apollo-view/vamp": {
+   "panel": "#151516",
+   "ink": "#f3e2c8",
+   "ring": "#c4141c",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "leds": [
+  {
+   "x": 20.4,
+   "y": 43,
+   "d": 19,
+   "color": "#4a4442",
+   "shape": "lens"
+  },
+  {
+   "x": 8,
+   "y": 59.7,
+   "d": 2.8,
+   "color": "#ff3b3b",
+   "lit": true
+  },
+  {
+   "x": 32.3,
+   "y": 59.7,
+   "d": 2.8,
+   "color": "#ff3b3b",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "text": "VAMP",
+   "at": [
+    19.6,
+    5.2
+   ],
+   "cap": 4.2,
+   "length": 10,
+   "weight": 500
+  },
+  {
+   "text": "Mode",
+   "at": [
+    8,
+    22.8
+   ],
+   "cap": 1.9,
+   "length": 5.8,
+   "weight": 700
+  },
+  {
+   "text": "Freak",
+   "at": [
+    32.4,
+    22.8
+   ],
+   "cap": 1.9,
+   "length": 7.2,
+   "weight": 700
+  },
+  {
+   "text": "Gain",
+   "at": [
+    8,
+    75
+   ],
+   "cap": 1.9,
+   "length": 5.6,
+   "weight": 700
+  },
+  {
+   "text": "Rez",
+   "at": [
+    32.3,
+    75
+   ],
+   "cap": 1.9,
+   "length": 4.2,
+   "weight": 700
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 13.9,
+   "from": -42,
+   "to": 42,
+   "color": "$ring",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 12.2,
+   "from": -42,
+   "to": 42,
+   "color": "$ring",
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 13.9,
+   "from": 48,
+   "to": 132,
+   "color": "$ring",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 12.2,
+   "from": 48,
+   "to": 132,
+   "color": "$ring",
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 13.9,
+   "from": 138,
+   "to": 222,
+   "color": "$ring",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 12.2,
+   "from": 138,
+   "to": 222,
+   "color": "$ring",
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 13.9,
+   "from": 228,
+   "to": 312,
+   "color": "$ring",
+   "weight": "heavy"
+  },
+  {
+   "arc": [
+    20.4,
+    43.8
+   ],
+   "r": 12.2,
+   "from": 228,
+   "to": 312,
+   "color": "$ring",
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     4.9,
+     79.8
+    ],
+    [
+     4.9,
+     80.6
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     20.6,
+     79.8
+    ],
+    [
+     20.6,
+     80.6
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     36,
+     79.8
+    ],
+    [
+     36,
+     80.6
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "-",
+   "at": [
+    1.8,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "+",
+   "at": [
+    8,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "-",
+   "at": [
+    17.2,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "+",
+   "at": [
+    23.4,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "-",
+   "at": [
+    32.5,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "+",
+   "at": [
+    39.2,
+    87.8
+   ],
+   "cap": 1.7,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     10,
+     84
+    ],
+    [
+     15.4,
+     84
+    ]
+   ],
+   "weight": "rule",
+   "arrow": "end",
+   "headStyle": "open",
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     25.8,
+     84
+    ],
+    [
+     31.2,
+     84
+    ]
+   ],
+   "weight": "rule",
+   "arrow": "end",
+   "headStyle": "open",
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     4.9,
+     88
+    ],
+    [
+     4.9,
+     94.2
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     20.3,
+     88
+    ],
+    [
+     20.3,
+     89
+    ],
+    [
+     25.4,
+     92
+    ],
+    [
+     25.4,
+     94.2
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     35.6,
+     88
+    ],
+    [
+     35.6,
+     94.2
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "Gain",
+   "at": [
+    4.9,
+    106
+   ],
+   "cap": 1.9,
+   "length": 5.6,
+   "weight": 700
+  },
+  {
+   "text": "1V/Oct",
+   "at": [
+    15.1,
+    106
+   ],
+   "cap": 1.9,
+   "length": 8.4,
+   "weight": 700
+  },
+  {
+   "text": "Freak",
+   "at": [
+    25.3,
+    106
+   ],
+   "cap": 1.9,
+   "length": 7.2,
+   "weight": 700
+  },
+  {
+   "text": "Rez",
+   "at": [
+    35.4,
+    106
+   ],
+   "cap": 1.9,
+   "length": 4.2,
+   "weight": 700
+  },
+  {
+   "text": "In",
+   "at": [
+    4.9,
+    120.8
+   ],
+   "cap": 1.9,
+   "length": 2.4,
+   "weight": 700
+  },
+  {
+   "text": "Flow",
+   "at": [
+    15.1,
+    120.8
+   ],
+   "cap": 1.9,
+   "length": 5.8,
+   "weight": 700
+  },
+  {
+   "text": "Fangs",
+   "at": [
+    25.3,
+    120.8
+   ],
+   "cap": 1.9,
+   "length": 7.2,
+   "weight": 700
+  },
+  {
+   "text": "Out",
+   "at": [
+    35.4,
+    120.8
+   ],
+   "cap": 1.9,
+   "length": 4.2,
+   "color": "$panel",
+   "weight": 700,
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 8.8,
+    "height": 2.8
+   }
+  }
+ ],
+ "maker": "",
+ "name": "",
+ "sign": false,
+ "title": false,
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}
