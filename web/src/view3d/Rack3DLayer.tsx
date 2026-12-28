@@ -8,7 +8,7 @@ import type { RackScene } from '../rack3d/rackScene';
 import type { Rack3DProps } from './Rack3D';
 import type { Sharpness } from '../rack3d/sharpness';
 import { probeGraphics } from './graphicsProbe';
-import { studioGate, useStudioHeld } from './studioGate';
+import { studioGate, useStudioBorrowed, useStudioHeld } from './studioGate';
 import { useFirstFrames } from './useFirstFrames';
 import { OpeningWayOut } from './OpeningWayOut';
 import './rack3dLayer.css';
@@ -85,8 +85,11 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
   const [problem, setProblem] = useState<'outdated' | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0),
     [opening, setOpening] = useState(visible);
-  const held = useStudioHeld(),
-    mayBuild = useAfterPaint(!!held, visible),
+  /** A borrowed studio is built also where the view is kept flat, and stays unseen there. */
+  const shut = useStudioHeld(),
+    borrowed = useStudioBorrowed(),
+    held = borrowed ? null : shut,
+    mayBuild = useAfterPaint(!!held, visible || borrowed),
     // Somebody who was shown the flat view for this computer's sake waits long for the other.
     wasHeld = useRef(false);
   wasHeld.current ||= !!held;
@@ -118,7 +121,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
   }, [held]);
   useEffect(() => {
     if (wanted) return;
-    if (visible) {
+    if (visible || borrowed) {
       setWanted(true);
       return;
     }
@@ -129,7 +132,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     }
     const request = requestIdleCallback(start, { timeout: IDLE_TIMEOUT_MS });
     return () => cancelIdleCallback(request);
-  }, [visible, wanted]);
+  }, [visible, borrowed, wanted]);
 
   const ready = progress >= 1 && !problem && !held,
     three = useRef<RackScene | null>(null);
