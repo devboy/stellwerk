@@ -2,7 +2,7 @@ import type { Project } from '../../generated/contracts';
 import { UNDO_STEPS } from '../../model/limits.ts';
 import { preserveProjectReferences } from '../../model/preserveProjectReferences.ts';
 import { withRepairs } from '../../model/repairs.ts';
-import type { Way } from '../desk/journal.ts';
+import type { Way } from '../history/steps.ts';
 import type { KeptHistory } from '../historyStore';
 import { pushUndoSnapshot, recordRedoApplied, recordUndoApplied } from '../projectHistory.ts';
 import type { About, HeldRack, Histories, History, LastChange } from '../session.ts';

@@ -12,7 +12,8 @@ import type {
   RackState,
 } from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import type { Taken, Way } from './desk/journal.ts';
+import type { Taken } from './history/history.ts';
+import type { Way } from './history/steps.ts';
 import type { KeptHistory } from './historyStore';
 import { rackNameOf } from './rackNames.ts';
 import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';

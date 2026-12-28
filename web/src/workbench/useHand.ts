@@ -102,6 +102,9 @@ export function useHand(options: HandOptions) {
     putBack: () => {
       if (!saving.current) hold(EMPTY);
     },
+    holding,
+    /** What is in the hand is being saved where it was put: it is only shown there until then, and is not put back. */
+    saving: () => saving.current,
     /** Chooses the colour of the next cable, and of the one in hand. */
     chooseColor(next: string) {
       setColor(next);

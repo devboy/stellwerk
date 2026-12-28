@@ -5,7 +5,7 @@ import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
 import { RACK_ID } from '../planning/model/workspace';
-import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
+import { keepDeskRecord, keepHistory, readDeskRecord, readDeskRecords, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
 import { pageDesks } from './store/pageDesks';
 import { learnRackNames } from './rackNames';
@@ -47,14 +47,16 @@ export function useProject() {
         },
         deletedRacks: pageRackList.deletedRacks,
         setDeleted: pageRackList.setDeleted,
-        deletions: {
-          read: () => readDeskRecord('deletions'),
-          keep: deletions => keepDeskRecord('deletions', deletions),
+        steps: {
+          journals: {
+            read: () => readDeskRecords('journal/'),
+            keep: (id, journal) => keepDeskRecord(`journal/${id}`, journal),
+          },
+          deletions: {
+            read: () => readDeskRecord('deletions'),
+            keep: deletions => keepDeskRecord('deletions', deletions),
+          },
         },
-        journal: desk => ({
-          read: () => readDeskRecord(`journal/${desk}`),
-          keep: stacks => keepDeskRecord(`journal/${desk}`, stacks),
-        }),
       },
     ),
   );
