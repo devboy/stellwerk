@@ -60,6 +60,8 @@ export type DeskTarget =
   | { on: 'desk' };
 
 export type DeskState = {
+  /** The desk's own id. */
+  id: string;
   things: readonly ThingView[];
   /** The id of the thing that is the rack at hand. */
   atHand: string;

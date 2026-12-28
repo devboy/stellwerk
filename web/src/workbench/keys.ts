@@ -3,7 +3,7 @@ import type { Action } from './api.ts';
 
 const onMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
-type Pressed = Pick<KeyboardEvent, 'key' | 'code' | 'shiftKey' | 'altKey' | 'metaKey' | 'ctrlKey'>;
+export type Pressed = Pick<KeyboardEvent, 'key' | 'code' | 'shiftKey' | 'altKey' | 'metaKey' | 'ctrlKey'>;
 
 /** Whether the keys pressed are this chord. Letters go by what is printed on the key, digits with Shift by their place. */
 export function matches(chord: string, event: Pressed): boolean {

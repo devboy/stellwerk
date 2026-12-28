@@ -13,6 +13,7 @@ import { rectAround, type Point } from '../model/desk/outline.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import { nextPlace } from '../model/desk/nextPlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
+import { ownDeskId } from '../model/desk/ownDesk.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { useRackName } from '../client/rackNames.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
@@ -284,6 +285,8 @@ export function useDesk(options: Options) {
   const scene: DeskScene | null =
     (shown || options.in3D) && project && views
       ? {
+          // The room stands around a rack that is on no desk yet, in 3D.
+          id: desk?.id ?? ownDeskId(rack, []),
           things: views,
           atHand,
           cables: lines,
