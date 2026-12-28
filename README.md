@@ -8,7 +8,7 @@ Several racks and the gear beside them stand on one desk, with cables between al
 
 **[Open Stellwerk in your browser](https://devboy.github.io/stellwerk/)**: what you do stays in that browser.
 
-![A patched rack, an empty skiff and two drum machines on one desk, in 3D](docs/screenshot.jpg)
+https://github.com/user-attachments/assets/4392297a-13ca-4341-ab2c-9f7ac14d0326
 
 1. Open it: a patched rack with gear beside it is there to turn and try.
 2. Start your own rack by picking a case, or bring yours from ModularGrid as a CSV.
