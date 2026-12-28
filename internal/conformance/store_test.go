@@ -351,6 +351,33 @@ func TestADeskOfGearOnlyIsKeptChangedEmptiedAndBroughtBack(t *testing.T) {
 	})
 }
 
+func TestANameIsReasonEnoughToKeepADesk(t *testing.T) {
+	alone := desk.DeskOp{Put: &desk.PutThing{Thing: desk.Thing{ID: "left", Rack: planning.RackID}}}
+	named := desk.DeskOp{Rename: &desk.RenameDesk{Name: "Studio"}}
+	for says, ops := range map[string][]desk.DeskOp{"a rack alone": {alone, named}, "nothing on it": {named}} {
+		t.Run(says, func(t *testing.T) {
+			each(t, func(t *testing.T, h host) {
+				made := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "one", Desk: "d", Ops: ops})
+				h.reopen(t)
+				kept := must[contract.DeskList](t, h, "loadDesks", contract.None{})
+				if made.Revision == "" || len(kept.Desks) != 1 || kept.Desks[0].Revision != made.Revision || kept.Desks[0].Desk.Name != "Studio" {
+					t.Fatalf("%+v, %+v", made, kept)
+				}
+				gone := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "two", Desk: "d", Base: made.Revision,
+					Ops: []desk.DeskOp{{Rename: &desk.RenameDesk{}}}})
+				h.reopen(t)
+				if kept := must[contract.DeskList](t, h, "loadDesks", contract.None{}); gone.Revision != "" || len(kept.Desks) != 0 || len(kept.Damaged) != 0 {
+					t.Fatalf("a desk without its name is still kept: %+v, %+v", gone, kept)
+				}
+				again := must[contract.ChangedDesk](t, h, "changeDesk", desk.DeskChange{ID: "three", Desk: "d", Ops: gone.Back})
+				if again.Revision != made.Revision {
+					t.Fatalf("Undo does not bring it back: %+v", again)
+				}
+			})
+		})
+	}
+}
+
 func TestADamagedListIsNeverWrittenOver(t *testing.T) {
 	each(t, func(t *testing.T, h host) {
 		copied(t, h, "Idea")

@@ -78,6 +78,7 @@
       "yMm": 113.34,
       "direction": "out",
       "signal": "audio",
+      "level": "line",
       "diameterMm": 8.6,
       "nut": "hex"
     },

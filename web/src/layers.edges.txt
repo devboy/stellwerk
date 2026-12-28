@@ -2,6 +2,9 @@
 . > loading
 . > views
 . > workbench
+agent > .
+agent > model
+agent > workbench
 backend > generated
 backend > loading
 backend > model
@@ -33,7 +36,6 @@ desk > generated
 desk > hardware
 desk > loading
 desk > model
-desk > planning
 desk > planning/model
 desk > rack3d
 desk > views
@@ -166,6 +168,7 @@ welcome > planning
 welcome > share
 welcome > views
 workbench > .
+workbench > agent
 workbench > casing
 workbench > catalog
 workbench > client

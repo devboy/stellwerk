@@ -16,8 +16,6 @@ import (
 	"slices"
 	"strings"
 	"time"
-	"unicode"
-	"unicode/utf8"
 
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/project"
@@ -28,7 +26,6 @@ const RackID = "rack"
 
 const (
 	format        = 1
-	maxName       = 500
 	maxNote       = 20000
 	maxGuideSteps = 5000
 )
@@ -120,7 +117,7 @@ func (w PlanningWorkspace) revision() string {
 
 // freeName is what a rack from outside is called that wants to be named so: with a number if the name is taken.
 func (w PlanningWorkspace) freeName(wanted string) string {
-	if validateName(wanted) != nil {
+	if project.ValidateName(wanted) != nil {
 		wanted = "Rack from a file"
 	}
 	taken := func(name string) bool {
@@ -170,16 +167,6 @@ var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
 // ValidID reports whether a version or patch may be called this.
 func ValidID(id string) bool { return idPattern.MatchString(id) }
 
-func validateName(name string) error {
-	if strings.TrimSpace(name) == "" {
-		return errors.New("a name is required")
-	}
-	if !utf8.ValidString(name) || utf8.RuneCountInString(name) > maxName || strings.IndexFunc(name, unicode.IsControl) >= 0 {
-		return fmt.Errorf("a name can have up to %d characters on one line", maxName)
-	}
-	return nil
-}
-
 func (w PlanningWorkspace) validate() error {
 	if w.Format != format {
 		return fmt.Errorf("unknown format %d", w.Format)
@@ -193,7 +180,7 @@ func (w PlanningWorkspace) validate() error {
 			return fmt.Errorf("invalid or repeated version id %q", version.ID)
 		}
 		seen[version.ID] = true
-		if err := validateName(version.Name); err != nil {
+		if err := project.ValidateName(version.Name); err != nil {
 			return err
 		}
 		if len(version.GuideDone) > maxGuideSteps {
@@ -225,7 +212,7 @@ func (w PlanningWorkspace) validate() error {
 }
 
 func (p SavedPatch) validate() error {
-	if err := validateName(p.Name); err != nil {
+	if err := project.ValidateName(p.Name); err != nil {
 		return err
 	}
 	if len(p.Note) > maxNote {

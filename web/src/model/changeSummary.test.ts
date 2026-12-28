@@ -13,7 +13,6 @@ import {
   removeModule,
   repatchCable,
   rotateModule,
-  unusualCable,
 } from './commands.ts';
 import { restack } from './stacks.ts';
 import { addTag, assignTag, changeTag, removeTag, tagCables } from './tags.ts';
@@ -107,9 +106,9 @@ test('names cables by their jacks and points out unusual ones', () => {
     describeChange(cabled, removeCables(cabled, [cabled.patch.connections[0]!.id])),
     'Removed cable Ballista Blast OUT to A-171-4 CV',
   );
-  assert.match(
-    describeChange(cabled, repatchCable(cabled, cabled.patch.connections[0]!.id, 'to', to('audio')))!,
-    /^Moved cable, now Ballista Blast OUT to A-171-4 AUDIO · check levels: CV → audio$/,
+  assert.equal(
+    describeChange(cabled, repatchCable(cabled, cabled.patch.connections[0]!.id, 'to', to('audio'))),
+    'Moved cable, now Ballista Blast OUT to A-171-4 AUDIO',
   );
   assert.match(describeChange(base, addCable(base, from('out'), from('out2')))!, / · two outputs are joined here$/);
   assert.match(describeChange(base, addCable(base, from('in'), to('cv')))!, / · unusual: both jacks are inputs$/);
@@ -160,26 +159,4 @@ test('names changes to tags, cable details and stacks', () => {
   assert.equal(describeChange(parked, removeModule(parked, 'b')), 'Removed A-171-4 and its 2 cables');
   // Straight out of the rack is the same, in one change.
   assert.equal(describeChange(cabled, removeModule(cabled, 'b')), 'Removed A-171-4 and its 2 cables');
-});
-
-test('a jack that offers or takes the kind is nothing to check', () => {
-  const warned = (sent: string, taken: string) =>
-    unusualCable(
-      {
-        ...base,
-        definitions: [
-          { ...base.definitions[0]!, ports: [port('out', 'out', sent)] },
-          { ...base.definitions[1]!, ports: [port('cv', 'in', taken)] },
-        ],
-      } as Project,
-      { from: from('out'), to: to('cv') },
-    );
-  for (const [sent, taken] of [
-    ['audio/CV', 'CV'],
-    ['pitch CV', 'CV'],
-    ['trigger', 'gate / CV'],
-    ['gate', 'clock'],
-  ])
-    assert.equal(warned(sent!, taken!), null, `${sent} → ${taken}`);
-  assert.equal(warned('CV', 'audio'), 'check levels: CV → audio');
 });

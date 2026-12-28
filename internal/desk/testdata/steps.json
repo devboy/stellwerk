@@ -1684,6 +1684,224 @@
           "holder": {}
         }
       ]
+    },
+    {
+      "says": "a name for the desk",
+      "ops": [
+        {
+          "rename": {
+            "name": "Studio"
+          }
+        }
+      ],
+      "desk": {
+        "format": 5,
+        "id": "d",
+        "name": "Studio",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ],
+        "holder": {
+          "right": true
+        }
+      },
+      "back": [
+        {
+          "rename": {
+            "name": ""
+          }
+        }
+      ]
+    },
+    {
+      "says": "another name",
+      "ops": [
+        {
+          "rename": {
+            "name": "Live set"
+          }
+        }
+      ],
+      "desk": {
+        "format": 5,
+        "id": "d",
+        "name": "Live set",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ],
+        "holder": {
+          "right": true
+        }
+      },
+      "back": [
+        {
+          "rename": {
+            "name": "Studio"
+          }
+        }
+      ]
+    },
+    {
+      "says": "the name taken off",
+      "ops": [
+        {
+          "rename": {
+            "name": ""
+          }
+        }
+      ],
+      "desk": {
+        "format": 4,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 30,
+              "z": 0
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "r",
+            "from": {
+              "thing": "ot",
+              "port": "mainRight"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "right"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "id": "low",
+            "label": "Low end",
+            "annotation": "below 100 Hz",
+            "color": "#83bbff"
+          }
+        ],
+        "studio": [
+          {
+            "kind": "plant",
+            "place": {
+              "x": -40,
+              "z": 4
+            }
+          }
+        ],
+        "holder": {
+          "right": true
+        }
+      },
+      "back": [
+        {
+          "rename": {
+            "name": "Live set"
+          }
+        }
+      ]
     }
   ]
 }

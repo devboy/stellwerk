@@ -11,8 +11,6 @@ export type Tag = Path;
 /** A tag that at least one of some cables carries; `all` says whether every one of them does. */
 export type CarriedTag = { tag: Tag; all: boolean };
 
-export const NAME_LENGTH = 100;
-
 const fold = (name: string) => name.trim().toLocaleLowerCase();
 const withTags = <P extends Patched>(project: P, paths: Tag[]): P =>
   paths === project.patch.paths ? project : { ...project, patch: { ...project.patch, paths } };

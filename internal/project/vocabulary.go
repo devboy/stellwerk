@@ -202,6 +202,18 @@ func (MidiType) Values() []MidiType {
 	return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth}
 }
 
+// Level is how strong the signal of a jack is meant to be.
+type Level string
+
+const (
+	// LevelModular is the level modules patch each other at.
+	LevelModular Level = "modular"
+	// LevelLine is the level of mixers, speakers and headphones.
+	LevelLine Level = "line"
+)
+
+func (Level) Values() []Level { return []Level{LevelModular, LevelLine} }
+
 // SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI" or "USB / MIDI".
 const SignalMIDI = "MIDI"
 

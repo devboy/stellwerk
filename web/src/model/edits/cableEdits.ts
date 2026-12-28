@@ -3,9 +3,10 @@ import type { DeskCable, DeskOp, Project } from '../../generated/contracts.ts';
 import { recolorCables, removeCables } from '../commands.ts';
 import { counted } from '../counted.ts';
 import { tagsOfDesk, tagStep, taggedTogether } from '../desk/cableTags.ts';
-import { assignTag, findTag, NAME_LENGTH, sameName, tagCables } from '../tags.ts';
+import { NAME_LENGTH } from '../limits.ts';
+import { assignTag, findTag, sameName, tagCables } from '../tags.ts';
 import { colorRefusal } from './colors.ts';
-import { findCable, openRacks, type OpenRack } from './desk.ts';
+import { allTags, findCable, openRacks, type OpenRack } from './desk.ts';
 import type { ParamsOf, Refusal } from './list.ts';
 import type { Planned, Snapshot } from './plan.ts';
 import { noCable, refuse } from './words.ts';
@@ -120,7 +121,7 @@ export function untagCable({ cables, tag }: ParamsOf<'untag_cable'>, snapshot: S
     ),
     // A tag of the desk that the rack has too goes by the rack's id in the one list, and may still be asked for by its own.
     named =
-      [...lists, tagsOfDesk(snapshot.desk)].flat().find(({ id }) => id === tag) ??
+      [...lists, tagsOfDesk(snapshot.desk), allTags(snapshot)].flat().find(({ id }) => id === tag) ??
       lists.flat().find(({ label }) => sameName(label, tag));
   if (!named) return refuse(`There is no tag "${tag}"`, 'unchanged');
   return retagged(found, snapshot, (project, ids) =>

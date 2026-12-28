@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button, IconButton, Swatch, TextArea, TextField } from '../design';
 import { createNames } from '../model/names';
-import { changeTag, findTag, joinTags, leavesCables, NAME_LENGTH, removeTag, type Tag } from '../model/tags';
+import { NAME_LENGTH } from '../model/limits';
+import { changeTag, findTag, joinTags, leavesCables, removeTag, type Tag } from '../model/tags';
 import type { Workbench } from './api';
 import { ColorRow } from './ColorRow';
 import { useSavedText } from '../views/useSavedText';
