@@ -1,0 +1,1663 @@
+{
+  "id": "making-sound-machines/plinky-plus",
+  "manufacturer": "Making Sound Machines",
+  "model": "Plinky+",
+  "description": "Touch synthesizer and sampler with eight voices, its jacks on the back",
+  "kind": [
+    "synth",
+    "sampler"
+  ],
+  "size": {
+    "widthMm": 210,
+    "heightMm": 45,
+    "depthMm": 220
+  },
+  "body": {
+    "widthMm": 210,
+    "depthMm": 220,
+    "heightMm": 31,
+    "edgeMm": 2,
+    "feetMm": 3,
+    "color": "#17161b"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "knobA",
+        "label": "A offset",
+        "xMm": 17.48,
+        "yMm": 31.29,
+        "kind": "knob",
+        "diameterMm": 13,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#1a1a1e",
+        "bodyColor": "#131316",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f4",
+        "riseMm": 11
+      },
+      {
+        "id": "knobB",
+        "label": "B offset",
+        "xMm": 50.25,
+        "yMm": 31.29,
+        "kind": "knob",
+        "diameterMm": 13,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#1a1a1e",
+        "bodyColor": "#131316",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f4",
+        "riseMm": 11
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 192.2,
+        "yMm": 31.29,
+        "kind": "knob",
+        "diameterMm": 13,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#1a1a1e",
+        "bodyColor": "#131316",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f2f2f4",
+        "riseMm": 11
+      },
+      {
+        "id": "parameter",
+        "label": "Parameter encoder",
+        "xMm": 159.58,
+        "yMm": 31.29,
+        "kind": "encoder",
+        "diameterMm": 13,
+        "color": "#1a1a1e",
+        "bodyColor": "#131316",
+        "grip": "knurled",
+        "mark": "none",
+        "riseMm": 11
+      },
+      {
+        "id": "pad1_1",
+        "label": "Pad column 1, row 1",
+        "xMm": 17.03,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_1",
+        "label": "Pad column 2, row 1",
+        "xMm": 39.08,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_1",
+        "label": "Pad column 3, row 1",
+        "xMm": 60.97,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_1",
+        "label": "Pad column 4, row 1",
+        "xMm": 82.87,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_1",
+        "label": "Pad column 5, row 1",
+        "xMm": 104.77,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_1",
+        "label": "Pad column 6, row 1",
+        "xMm": 126.66,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_1",
+        "label": "Pad column 7, row 1",
+        "xMm": 148.71,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_1",
+        "label": "Pad column 8, row 1",
+        "xMm": 170.6,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_1",
+        "label": "Pad column 9, row 1",
+        "xMm": 192.5,
+        "yMm": 61.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_2",
+        "label": "Pad column 1, row 2",
+        "xMm": 17.03,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_2",
+        "label": "Pad column 2, row 2",
+        "xMm": 39.08,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_2",
+        "label": "Pad column 3, row 2",
+        "xMm": 60.97,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_2",
+        "label": "Pad column 4, row 2",
+        "xMm": 82.87,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_2",
+        "label": "Pad column 5, row 2",
+        "xMm": 104.77,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_2",
+        "label": "Pad column 6, row 2",
+        "xMm": 126.66,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_2",
+        "label": "Pad column 7, row 2",
+        "xMm": 148.71,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_2",
+        "label": "Pad column 8, row 2",
+        "xMm": 170.6,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_2",
+        "label": "Pad column 9, row 2",
+        "xMm": 192.5,
+        "yMm": 81.88,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_3",
+        "label": "Pad column 1, row 3",
+        "xMm": 17.03,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_3",
+        "label": "Pad column 2, row 3",
+        "xMm": 39.08,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_3",
+        "label": "Pad column 3, row 3",
+        "xMm": 60.97,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_3",
+        "label": "Pad column 4, row 3",
+        "xMm": 82.87,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_3",
+        "label": "Pad column 5, row 3",
+        "xMm": 104.77,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_3",
+        "label": "Pad column 6, row 3",
+        "xMm": 126.66,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_3",
+        "label": "Pad column 7, row 3",
+        "xMm": 148.71,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_3",
+        "label": "Pad column 8, row 3",
+        "xMm": 170.6,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_3",
+        "label": "Pad column 9, row 3",
+        "xMm": 192.5,
+        "yMm": 102.42,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_4",
+        "label": "Pad column 1, row 4",
+        "xMm": 17.03,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_4",
+        "label": "Pad column 2, row 4",
+        "xMm": 39.08,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_4",
+        "label": "Pad column 3, row 4",
+        "xMm": 60.97,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_4",
+        "label": "Pad column 4, row 4",
+        "xMm": 82.87,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_4",
+        "label": "Pad column 5, row 4",
+        "xMm": 104.77,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_4",
+        "label": "Pad column 6, row 4",
+        "xMm": 126.66,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_4",
+        "label": "Pad column 7, row 4",
+        "xMm": 148.71,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_4",
+        "label": "Pad column 8, row 4",
+        "xMm": 170.6,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_4",
+        "label": "Pad column 9, row 4",
+        "xMm": 192.5,
+        "yMm": 122.95,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_5",
+        "label": "Pad column 1, row 5",
+        "xMm": 17.03,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_5",
+        "label": "Pad column 2, row 5",
+        "xMm": 39.08,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_5",
+        "label": "Pad column 3, row 5",
+        "xMm": 60.97,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_5",
+        "label": "Pad column 4, row 5",
+        "xMm": 82.87,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_5",
+        "label": "Pad column 5, row 5",
+        "xMm": 104.77,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_5",
+        "label": "Pad column 6, row 5",
+        "xMm": 126.66,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_5",
+        "label": "Pad column 7, row 5",
+        "xMm": 148.71,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_5",
+        "label": "Pad column 8, row 5",
+        "xMm": 170.6,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_5",
+        "label": "Pad column 9, row 5",
+        "xMm": 192.5,
+        "yMm": 143.49,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_6",
+        "label": "Pad column 1, row 6",
+        "xMm": 17.03,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_6",
+        "label": "Pad column 2, row 6",
+        "xMm": 39.08,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_6",
+        "label": "Pad column 3, row 6",
+        "xMm": 60.97,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_6",
+        "label": "Pad column 4, row 6",
+        "xMm": 82.87,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_6",
+        "label": "Pad column 5, row 6",
+        "xMm": 104.77,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_6",
+        "label": "Pad column 6, row 6",
+        "xMm": 126.66,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_6",
+        "label": "Pad column 7, row 6",
+        "xMm": 148.71,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_6",
+        "label": "Pad column 8, row 6",
+        "xMm": 170.6,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_6",
+        "label": "Pad column 9, row 6",
+        "xMm": 192.5,
+        "yMm": 164.03,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_7",
+        "label": "Pad column 1, row 7",
+        "xMm": 17.03,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_7",
+        "label": "Pad column 2, row 7",
+        "xMm": 39.08,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_7",
+        "label": "Pad column 3, row 7",
+        "xMm": 60.97,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_7",
+        "label": "Pad column 4, row 7",
+        "xMm": 82.87,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_7",
+        "label": "Pad column 5, row 7",
+        "xMm": 104.77,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_7",
+        "label": "Pad column 6, row 7",
+        "xMm": 126.66,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_7",
+        "label": "Pad column 7, row 7",
+        "xMm": 148.71,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_7",
+        "label": "Pad column 8, row 7",
+        "xMm": 170.6,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_7",
+        "label": "Pad column 9, row 7",
+        "xMm": 192.5,
+        "yMm": 184.71,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad1_8",
+        "label": "Pad column 1, row 8",
+        "xMm": 17.03,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad2_8",
+        "label": "Pad column 2, row 8",
+        "xMm": 39.08,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad3_8",
+        "label": "Pad column 3, row 8",
+        "xMm": 60.97,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad4_8",
+        "label": "Pad column 4, row 8",
+        "xMm": 82.87,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad5_8",
+        "label": "Pad column 5, row 8",
+        "xMm": 104.77,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad6_8",
+        "label": "Pad column 6, row 8",
+        "xMm": 126.66,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad7_8",
+        "label": "Pad column 7, row 8",
+        "xMm": 148.71,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad8_8",
+        "label": "Pad column 8, row 8",
+        "xMm": 170.6,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      },
+      {
+        "id": "pad9_8",
+        "label": "Pad column 9, row 8",
+        "xMm": 192.5,
+        "yMm": 205.4,
+        "kind": "button",
+        "diameterMm": 12.5,
+        "physicalType": "touchpad",
+        "keycap": {
+          "widthMm": 12.5,
+          "heightMm": 12.5,
+          "oval": true,
+          "flat": true
+        },
+        "color": "#1c1b21"
+      }
+    ],
+    "screens": [
+      {
+        "x": 78.64,
+        "y": 24.35,
+        "width": 56.48,
+        "height": 14.04,
+        "color": "#050506"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 4.35,
+        "y": 8.34,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 4.35,
+        "y": 43.52,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 205.34,
+        "y": 43.83,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 4.35,
+        "y": 133.52,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 205.94,
+        "y": 133.83,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 3.89,
+        "y": 215.97,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      },
+      {
+        "x": 206.24,
+        "y": 215.97,
+        "diameterMm": 3.4,
+        "color": "#1b1b1d",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "mainR",
+        "label": "Main out R",
+        "xMm": 17.96,
+        "yMm": 11.85,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "mainL",
+        "label": "Main out L",
+        "xMm": 37.32,
+        "yMm": 11.85,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "lineIn",
+        "label": "Line in",
+        "xMm": 49.33,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "euroIn",
+        "label": "Eurorack audio in",
+        "xMm": 59.79,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.5,
+        "nut": "hex",
+        "level": "modular"
+      },
+      {
+        "id": "pitchIn",
+        "label": "Pitch in",
+        "xMm": 114.06,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "gateIn",
+        "label": "Gate in",
+        "xMm": 124.09,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "yIn",
+        "label": "Y CV in",
+        "xMm": 134.26,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "xIn",
+        "label": "X CV in",
+        "xMm": 144.01,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "bIn",
+        "label": "B CV in",
+        "xMm": 153.91,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "aIn",
+        "label": "A CV in",
+        "xMm": 163.8,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "clockIn",
+        "label": "Clock in",
+        "xMm": 173.97,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 183.87,
+        "yMm": 10.58,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 49.62,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "euroOutR",
+        "label": "Eurorack out R",
+        "xMm": 59.79,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "euroOutL",
+        "label": "Eurorack out L",
+        "xMm": 70.53,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "triggerOut",
+        "label": "Trigger out",
+        "xMm": 81.27,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "trigger",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "touchOut",
+        "label": "Touch out",
+        "xMm": 92.44,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "pitchHiOut",
+        "label": "Pitch hi out",
+        "xMm": 103.18,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "pitchLoOut",
+        "label": "Pitch lo out",
+        "xMm": 113.63,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "gateOut",
+        "label": "Gate out",
+        "xMm": 124.09,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "yOut",
+        "label": "Y CV out",
+        "xMm": 134.12,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "xOut",
+        "label": "X CV out",
+        "xMm": 144.01,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "bOut",
+        "label": "B CV out",
+        "xMm": 153.91,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "aOut",
+        "label": "A CV out",
+        "xMm": 163.8,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "clockOut",
+        "label": "Clock out",
+        "xMm": 173.97,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 183.87,
+        "yMm": 23.44,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 7.5,
+        "nut": "hex"
+      },
+      {
+        "id": "usb",
+        "label": "USB-C power and data",
+        "xMm": 194.46,
+        "yMm": 10.58,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 194.75,
+        "yMm": 23.44,
+        "kind": "button",
+        "diameterMm": 7,
+        "physicalType": "pushbutton",
+        "color": "#121215",
+        "bezel": "#c9cbce"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 4.82,
+        "y": 4.79,
+        "diameterMm": 4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 4.82,
+        "y": 26.27,
+        "diameterMm": 4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 205.2,
+        "y": 4.79,
+        "diameterMm": 4,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 205.2,
+        "y": 26.27,
+        "diameterMm": 4,
+        "color": "#1b1b1d"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://plinkysynth.com/",
+      "label": "Maker's page: what Plinky+ has"
+    },
+    {
+      "url": "https://plinkysynth.com/docs/build-guide-plus",
+      "label": "Maker's build guide: the panels before assembly, size"
+    },
+    {
+      "url": "https://www.thonk.co.uk/shop/plinky-plus-assembled/",
+      "label": "Dealer's page: photographs of the assembled back and top, size"
+    }
+  ]
+}

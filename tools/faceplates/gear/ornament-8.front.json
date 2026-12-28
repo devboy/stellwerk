@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "soma-laboratory/ornament-8.front": {
+      "panel": "#141416",
+      "ink": "#f1f1ee",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "print": [
+    {
+      "text": "ORNAMENT-8",
+      "at": [
+        46.0,
+        12.0
+      ],
+      "cap": 5,
+      "length": 46,
+      "weight": 900
+    },
+    {
+      "text": "ORGANISMIC SEQUENCER",
+      "at": [
+        46.0,
+        19.0
+      ],
+      "cap": 2.6,
+      "length": 46
+    },
+    {
+      "text": "DESIGNED BY VLADY NIKIN",
+      "at": [
+        46.0,
+        24.0
+      ],
+      "cap": 2.6,
+      "length": 46
+    }
+  ]
+}

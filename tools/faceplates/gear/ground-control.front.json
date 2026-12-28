@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "endorphin-es/ground-control.front": {
+      "panel": "#c9cacd",
+      "ink": "#151517",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "print": [
+    {
+      "text": "ENDORPHINES",
+      "at": [
+        108.5,
+        22.0
+      ],
+      "cap": 3.2,
+      "length": 28.86,
+      "weight": 800
+    }
+  ]
+}
