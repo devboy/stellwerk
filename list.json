@@ -5,5 +5,8 @@
   { "file": "berghain-2019-04-cover.webp", "width": 500, "wall": "left", "group": "berghain-2019-04" },
   { "file": "berghain-2019-04-lineup.webp", "width": 400, "wall": "left", "group": "berghain-2019-04" },
   { "file": "berghain-2018-01-cover.webp", "width": 340, "wall": "back", "place": 1 },
-  { "file": "berghain-2016-04-cover.webp", "width": 340, "wall": "back", "place": 3 }
+  { "file": "berghain-2016-04-cover.webp", "width": 340, "wall": "back", "place": -1 },
+  { "file": "haeckel-amphoridea-1904.webp", "wall": "back", "place": 0, "ours": true },
+  { "file": "schlemmer-spiel-mit-koepfen-1923.webp", "width": 350, "wall": "right", "group": "prints", "ours": true },
+  { "file": "beardsley-black-cat-1894.webp", "width": 350, "wall": "right", "group": "prints", "ours": true }
 ]
