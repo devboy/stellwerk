@@ -107,7 +107,11 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
     areaLight.keyEven[0]!.set(keyAt.x - keyOnto.x, keyAt.y - keyOnto.y, keyAt.z - keyOnto.z, even * (1 - part));
   };
   let next = 0,
-    stale = LAYER_COUNT;
+    stale = LAYER_COUNT,
+    /** The key lamp has moved since its shadows were last drawn. */
+    swung = false,
+    nextOfKey = 0;
+  const ofKey = ORDER.filter(({ source }) => source === 'key');
   const arrange = (layout: WorkspaceLayout, { own, added, middle: of }: Lit) => {
     const { floorY, room } = layout;
     stale = LAYER_COUNT;
@@ -163,10 +167,12 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
     },
   };
 
-  const drawNext = () => {
-    const { source, layer } = ORDER[next]!;
+  const draw = ({ source, layer }: (typeof ORDER)[number]) => {
     place[source](layer - FIRST_LAYER[source], cameras[source], areaLight.samples[layer]!);
     shadows.render(layer, cameras[source], biases[source], areaLight.matrices[layer]!);
+  };
+  const drawNext = () => {
+    draw(ORDER[next]!);
     next = (next + 1) % ORDER.length;
   };
 
@@ -186,13 +192,24 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
         sizeBefore = size;
       led = key;
       lightKey();
-      if (size !== sizeBefore || !keyAt.equals(fromBefore) || !keyOnto.equals(ontoBefore)) stale = LAYER_COUNT;
+      if (size === sizeBefore && keyAt.equals(fromBefore) && keyOnto.equals(ontoBefore)) return;
+      stale = LAYER_COUNT;
+      swung = true;
     },
     markStale() {
       stale = LAYER_COUNT;
     },
     update() {
       const most = shadows.casting() > MORE_THAN_A_RACK ? LAYERS_PER_FRAME / 2 : LAYERS_PER_FRAME;
+      // While the key lamp moves, all of a frame goes to its own shadows: left behind, they would be those of a lamp
+      // somewhere else, and what turns away from it would darken and brighten by turns.
+      if (swung) {
+        // Half of its layers, also with many casters: with fewer the oldest are too far behind.
+        for (let left = ofKey.length / 2; left > 0; left -= 1, nextOfKey = (nextOfKey + 1) % ofKey.length)
+          draw(ofKey[nextOfKey]!);
+        swung = false;
+        return true;
+      }
       for (let left = most; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
       return stale > 0;
     },
