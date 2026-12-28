@@ -21,7 +21,7 @@ import type { HeldCable } from '../heldCable.ts';
 import type { LitJack } from '../jackLights.ts';
 import { createCableFrames, sharedFrame, type CableFrame } from '../cableFrames.ts';
 import { sceneJacks, type SceneJack } from '../sceneJacks.ts';
-import { barSolid, type Obstacle } from '../obstacles.ts';
+import { amongNeighbours, barSolid, type Obstacle } from '../obstacles.ts';
 import { partSolids, knobSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import { handOf } from '../../views/deskHandlers.ts';
@@ -103,9 +103,11 @@ export function createPatching({
     return [
       ...surroundings.obstacles,
       partSolids(model.panels.values()),
-      ...[...seats.plugs]
-        .filter(([key]) => !key.startsWith(own))
-        .map(([, seat]) => barSolid(seat.position, plugTail(seat).position, 4)),
+      amongNeighbours(
+        [...seats.plugs]
+          .filter(([key]) => !key.startsWith(own))
+          .map(([, seat]) => barSolid(seat.position, plugTail(seat).position, 4)),
+      ),
     ];
   };
 

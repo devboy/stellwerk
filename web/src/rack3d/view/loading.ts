@@ -110,7 +110,7 @@ export async function loadRack({
   }
   await run(applyRack());
   while (!stopped() && cables.waiting()) {
-    cables.hang(0);
+    cables.hang(0, { unseen: true });
     await breather.pause();
   }
   // What draws the cables together is made once they hang, and has to be there to be compiled.
