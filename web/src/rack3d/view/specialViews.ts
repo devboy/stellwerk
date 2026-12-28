@@ -29,6 +29,8 @@ export type SignalPort = {
   enter(open: boolean, animated: boolean): void;
   /** Looks closely at some modules, or at everything there is to see. */
   look(instanceIds: readonly string[] | null, animated: boolean): void;
+  /** What lies over the bottom of the picture, in pixels; the modules and their names are framed above it. */
+  keepClear(pixels: number, animated: boolean): void;
   /** Tells one listener with every frame where names belong. Returns how to stop it. */
   followNames(listener: (at: Nameplates) => void): () => void;
 };

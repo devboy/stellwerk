@@ -30,7 +30,6 @@ client > model
 client > planning/model
 design > model
 desk > .
-desk > backend
 desk > client
 desk > generated
 desk > hardware

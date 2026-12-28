@@ -4,13 +4,21 @@ import { taggedTogether } from '../desk/cableTags.ts';
 import type { DeskParts } from '../desk/cables.ts';
 import { lieLoose, partsOf, present, standingOf, type Standing } from '../desk/layout.ts';
 import { deskOfOne } from '../desk/ownDesk.ts';
+import { NOTHING_PATCHED } from '../patched.ts';
 import { indexProject } from '../projectIndex.ts';
 import { amongTags, type Tag } from '../tags.ts';
 import type { Snapshot } from './plan.ts';
+import { noModule, noRack } from './words.ts';
+
+/** The rack at hand as it is open, or null when none is in view. */
+export const rackAtHand = ({ rack, racks }: Pick<Snapshot, 'rack' | 'racks'>): Project | null =>
+  rack === null ? null : (racks.get(rack) ?? null);
 
 /** The rack at hand stands on every desk, also before there is one. */
 export const deskThings = ({ desk, rack }: Snapshot): readonly Thing[] =>
-  desk.things.some(thing => thing.rack === rack) ? desk.things : [...deskOfOne(rack).things, ...desk.things];
+  rack === null || desk.things.some(thing => thing.rack === rack)
+    ? desk.things
+    : [...deskOfOne(rack).things, ...desk.things];
 
 export const deskParts = (snapshot: Snapshot): DeskParts =>
   partsOf(deskThings(snapshot), snapshot.racks, snapshot.gear);
@@ -42,12 +50,16 @@ export function allTags(snapshot: Snapshot): Tag[] {
   const [atHand, ...others] = openRacks(snapshot);
   return others.reduce(
     (all, { project }) => amongTags(all, project.patch.paths),
-    taggedTogether(atHand!.project, snapshot.desk).patch.paths,
+    taggedTogether(atHand?.project ?? NOTHING_PATCHED, snapshot.desk).patch.paths,
   );
 }
 
 export const rackOfModule = (snapshot: Snapshot, instanceId: string): OpenRack | undefined =>
   openRacks(snapshot).find(({ project }) => indexProject(project).instances.has(instanceId));
+
+/** Why a module that no rack has cannot be changed: it is gone, or there is no rack it could be in. */
+export const missingModule = (snapshot: Snapshot, instanceId: string) =>
+  snapshot.rack === null ? noRack() : noModule(instanceId);
 
 export type FoundCable = { on: 'desk'; cable: DeskCable } | { on: 'rack'; rack: OpenRack; cable: Connection };
 

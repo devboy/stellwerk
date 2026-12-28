@@ -81,7 +81,7 @@
 .link-card__picture > * { grid-area: 1 / 1; }
 .link-card__picture img { display: block; width: 100%; transition: opacity var(--quick); }
 .link-card__picture:not([data-fresh]) img { opacity: .4; }
-.link-card__picture p { place-self: center; color: var(--light-2); }
+.link-card__picture p { place-self: center; padding: 0 var(--gap-4); color: var(--light-2); text-align: center; }
 .link-card figcaption { display: grid; gap: 2px; padding: 12px 16px 15px; }
 .link-card small { color: var(--light-3); font-size: var(--text-s); }
 .link-card strong { font-weight: 600; }

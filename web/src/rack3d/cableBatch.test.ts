@@ -49,3 +49,36 @@ test('each cable is drawn once: with the solid or the see-through ones, or by it
   assert.deepEqual(drawn(), { solid: [1], through: [], alone: [2] });
   factory.dispose();
 });
+
+/** The draw calls a camera makes of what is under an object: the meshes it sees that have something to draw. */
+function calls(object: THREE.Object3D): number {
+  const camera = new THREE.Layers();
+  let drawn = 0;
+  object.updateMatrixWorld();
+  object.traverseVisible(child => {
+    if (!(child instanceof THREE.Mesh) || !child.layers.test(camera)) return;
+    if (child instanceof THREE.InstancedMesh ? child.count : child.geometry.drawRange.count) drawn += 1;
+  });
+  return drawn;
+}
+
+test('cables that step back together cost no more draw calls the more of them there are', () => {
+  const faded = (count: number) => {
+    const factory = createCableFactory(),
+      set = factory.createSet(),
+      scene = new THREE.Group();
+    scene.add(set.together);
+    for (let index = 0; index < count; index += 1) {
+      const cable = set.create();
+      cable.route(jack(index * 500), jack(index * 500 + 100), 0);
+      cable.emphasis(0);
+      scene.add(cable.object);
+    }
+    const drawn = calls(scene);
+    factory.dispose();
+    return drawn;
+  };
+  // Depth and colour, once each for the sheaths, the two parts of the plugs and the shadows under them.
+  assert.equal(faded(12), faded(3));
+  assert.equal(faded(3), 7);
+});

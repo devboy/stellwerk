@@ -1,4 +1,4 @@
-import type { Project } from '../../generated/contracts';
+import type { Placed } from '../../model/patched';
 import type { Step, StepEnd } from '../model/steps';
 import { isTiny, JackCloseUp } from './JackCloseUp';
 
@@ -39,7 +39,7 @@ export function GuideWords({
   wholeNote,
 }: {
   step: Step;
-  project: Project;
+  project: Placed;
   wholeNote: boolean;
 }) {
   const cableEnd = (end: StepEnd) => (

@@ -4,7 +4,6 @@ client/store/pageRackList.ts restorePlanning
 client/store/pageRackList.ts savePlanning
 client/useProject.ts changeDesk
 client/useProject.ts importModules
-client/useProject.ts savePlanning
 client/useProject.ts saveRack
 keeping/useEverythingFile.ts openEverything
 keeping/useEverythingFile.ts undoOpening

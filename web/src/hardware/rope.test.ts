@@ -103,3 +103,48 @@ test('a cable held by one end hangs straight down from it and keeps its length',
   assert.ok(Math.abs(free.x - held.x) < 12, `${free.x} below ${held.x}`);
   assert.ok(held.y - free.y > before * 0.7);
 });
+
+/** The radius of the bend at each point, judged over a few millimetres on either side. */
+function tightest({ points }: Rope) {
+  const along = [0];
+  for (let index = 1; index < points.length; index += 1)
+    along.push(along[index - 1]! + apart(points[index]!, points[index - 1]!));
+  let radius = Infinity;
+  for (let index = 1; index < points.length - 1; index += 1) {
+    let before = index,
+      after = index;
+    while (before > 0 && along[index]! - along[before]! < 4) before -= 1;
+    while (after < points.length - 1 && along[after]! - along[index]! < 4) after += 1;
+    const [a, b, c] = [points[before]!, points[index]!, points[after]!],
+      sides = [apart(a, b), apart(b, c), apart(c, a)],
+      half = (sides[0]! + sides[1]! + sides[2]!) / 2,
+      area = Math.sqrt(Math.max(0, half * (half - sides[0]!) * (half - sides[1]!) * (half - sides[2]!)));
+    if (area > 1e-9) radius = Math.min(radius, (sides[0]! * sides[1]! * sides[2]!) / (4 * area));
+  }
+  return radius;
+}
+
+test('a cable with a bend radius has no kinks, however close the jacks are, also over knobs', () => {
+  const knob = { x: 18, y: -6 },
+    pushOut = (point: Point3) => {
+      const x = point.x - knob.x,
+        y = point.y - knob.y,
+        away = Math.hypot(x, y) || 1;
+      if (point.z >= 18 || away >= 12) return;
+      point.x = knob.x + (x / away) * 12;
+      point.y = knob.y + (y / away) * 12;
+    };
+  for (const span of [0, 12, 35, 90, 220]) {
+    const rope = createRope({
+      start: { at: at(0, 0, 14), direction: out },
+      end: { at: at(span, 0, 24), direction: out },
+      bendRadius: 16,
+      pushOut,
+    });
+    for (let frame = 0; frame < 240; frame += 1) {
+      rope.holdEnd({ at: at(span * (1 + 0.3 * Math.sin(frame / 30)), 12 * Math.sin(frame / 23), 24), direction: out });
+      rope.step(1 / 60);
+      assert.ok(tightest(rope) > 4.5, `span ${span}, frame ${frame}: bends on ${tightest(rope).toFixed(1)} mm`);
+    }
+  }
+});

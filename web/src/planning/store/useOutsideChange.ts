@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { RealRack } from '../../generated/contracts';
 import { describeRebuilt } from '../model/describeRebuilt';
-import { AS_LOCKED, loadVersion } from './planningClient';
+import { AS_LOCKED, loadVersionNow } from './planningClient';
 
 /** What another program did to the locked real rack, in words, or null if nothing. */
 export function useOutsideChange(real: RealRack | undefined): string | null {
@@ -12,7 +12,7 @@ export function useOutsideChange(real: RealRack | undefined): string | null {
     setText(null);
     if (!changed) return;
     let current = true;
-    Promise.all([loadVersion(AS_LOCKED), loadVersion(versionId)])
+    Promise.all([loadVersionNow(AS_LOCKED), loadVersionNow(versionId)])
       .then(
         ([before, after]) => describeRebuilt(before, after),
         () => 'Its modules or its case are different',

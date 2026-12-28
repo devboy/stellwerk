@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Connection, Endpoint, Project } from '../generated/contracts.ts';
-import { continues, heldCable, pluggedSide, type CableInHand } from '../model/cableInHand.ts';
+import { continues, heldCable, pluggedSide, savedCable, type CableInHand } from '../model/cableInHand.ts';
 import { createRope, type Point3, type Rope } from '../hardware/rope.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
 import { plugTail, ropeEnd, type CableBody } from './cableBody.ts';
@@ -15,7 +15,11 @@ export type HandPose = CableAnchor & { lift: number };
 
 export type HeldCableInput = {
   project: Project;
+  /** Every cable of the scene, those of the desk too. */
+  connections: readonly Connection[];
   hand: CableInHand | null;
+  /** The jack of the desk the other end is in, where the rack's own hand doesn't know of it. */
+  plugged: Endpoint | null;
   seats: CableSeats;
   obstacles: readonly Obstacle[];
   /** The line of a cable that hangs in the rack. */
@@ -58,6 +62,8 @@ const FALL_S = 0.3;
 /** The project follows a click within this time, or the cable is still in the hand. */
 const LONGEST_WAIT_S = 1.2;
 const START_LIFT = 9;
+/** A patch cable doesn't bend more tightly than this, in millimetres. */
+const BEND_RADIUS = 16;
 /** The cable in the hand shines a little in its own colour. */
 const HELD_GLOW = 0.35;
 const NUDGE = { seconds: 0.28, turns: 2, millimetres: 4 };
@@ -88,7 +94,9 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
   object.name = 'held-cable';
   type Held = {
     hand: CableInHand;
-    known: ReadonlySet<string>;
+    before: readonly Connection[];
+    /** The jack the other end is in. */
+    end: Endpoint | null;
     body: CableBody;
     rope: Rope;
     /** The end that is not in the hand. Without an endpoint it hangs freely. */
@@ -176,6 +184,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       end: ropeEnd(loose, loose.lift),
       from: points,
       swings: animated,
+      bendRadius: BEND_RADIUS,
       pushOut,
     });
     const other = { endpoint: cable.plugged, anchor: anchor ?? plugAtStart(rope.points), lift };
@@ -189,25 +198,24 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       followsIn: FOLLOW_S,
       pushed: null,
       nudged: null,
-      known: new Set(project.patch.connections.map(({ id }) => id)),
+      before: input.connections,
+      end: cable.plugged ?? input.plugged,
     };
   };
-  /** The cable in the project that this one has become, or null while it is still in the hand. */
-  const finished = ({ hand, known, pushed }: Held, project: Project, letGo: boolean): Connection | null => {
-    const { connections } = project.patch;
-    if (hand.kind === 'loose') return null;
-    if (hand.kind === 'new')
-      return (
-        connections.find(
-          ({ id, from, to }) => !known.has(id) && [from, to].some(end => equalEndpoints(end, hand.from)),
-        ) ?? null
-      );
-    const cable = connections.find(({ id }) => id === hand.cableId);
-    return cable && (letGo || (pushed && equalEndpoints(cable[hand.side], pushed.endpoint))) ? cable : null;
+  /** The cable in the project or on the desk that this one has become, or null while it is still in the hand. */
+  const finished = (
+    { hand, before, end, pushed }: Held,
+    connections: readonly Connection[],
+    letGo: boolean,
+  ): Connection | null => {
+    const cable = savedCable(before, connections, hand, end);
+    // A pulled cable is there all along: it is done once it is let go, or has moved to where its plug went in.
+    if (cable && hand.kind === 'replug' && cable.id === hand.cableId)
+      return letGo || (pushed && equalEndpoints(cable[hand.side], pushed.endpoint)) ? cable : null;
+    return cable;
   };
-  const handOver = ({ hand, rope, other, loose }: Held, cable: Connection): HandedCable => {
-    const pluggedFirst =
-      hand.kind === 'replug' ? hand.side === 'to' : !!other.endpoint && equalEndpoints(cable.from, other.endpoint);
+  const handOver = ({ hand, rope, other, loose, end }: Held, cable: Connection): HandedCable => {
+    const pluggedFirst = hand.kind === 'replug' ? hand.side === 'to' : !!end && equalEndpoints(cable.from, end);
     const points = rope.points.map(point => ({ ...point })),
       lifts = [other.lift, loose.lift] as const;
     return {
@@ -238,19 +246,21 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
   return {
     object,
     sync(input) {
-      const { project, hand, seats } = input;
+      const { project, connections, hand, seats } = input;
       if (hand) obstacles = input.obstacles;
       let handed: HandedCable | null = null,
         before: Held | null = null;
       if (held) {
-        const cable = finished(held, project, held.hand !== hand);
-        if (cable && !(hand && held.hand !== hand && continues(held.hand, hand))) {
+        // The same cable may be described anew while it is held, which is not letting go of it.
+        const kept = !!hand && continues(held.hand, hand),
+          cable = finished(held, connections, !kept);
+        if (cable) {
           handed = handOver(held, cable);
           object.remove(held.body.object);
           held.body.dispose();
           done = held.hand;
           held = null;
-        } else if (hand && held.hand !== hand && continues(held.hand, hand)) {
+        } else if (hand && kept && held.hand !== hand) {
           held.hand = hand;
           held.body.style(heldCable(project, hand)?.color ?? '#c68d57');
         } else if (hand?.kind === 'new' && held.hand.kind === 'loose') {
@@ -263,8 +273,9 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
           held = null;
         }
       }
-      if (hand !== done) done = null;
+      if (done && !(hand && continues(done, hand))) done = null;
       if (hand && !held && !done) held = take({ ...input, hand }, before);
+      if (held && hand) held.end = held.other.endpoint ?? input.plugged;
       const anchor = held && pluggedSeat(held.hand, seats);
       if (held && anchor) held.other.anchor = anchor;
       return handed;
@@ -285,7 +296,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       const line = held?.rope.points.map(({ x, y, z }) => new THREE.Vector3(x, y, z)) ?? [];
       return { tip: held && plugTip(held.loose), middle: line[line.length >> 1] ?? null, line, falling: falling.size };
     },
-    shows: hand => hand !== null && hand !== done,
+    shows: hand => hand !== null && !(done && continues(done, hand)),
     nudge() {
       if (held) held.nudged = 0;
     },

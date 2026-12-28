@@ -41,7 +41,7 @@ function Result({ desk: { written, reveal } }: { desk: Desk }) {
 export default function PageDesk({ workbench, live }: { workbench: Workbench; live: Live<Desk> }) {
   const desk = usePageDesk(workbench);
   useLive(live, desk);
-  const { settings, change, address, patch, text, preview, fresh, work, canWrite, write, stop, close } = desk;
+  const { settings, change, address, patch, text, preview, work, canWrite, write, stop, close } = desk;
   const folders = !!backend().computer;
   return (
     <div className="page-desk k-ui" role="dialog" aria-labelledby="page-desk-title">
@@ -117,7 +117,7 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
           <h3 className="k-heading">The link, as others see it</h3>
           <LinkCard
             picture={preview?.url ?? null}
-            fresh={fresh}
+            status={desk.pictureStatus}
             title={settings.title}
             text={text}
             address={address.url}

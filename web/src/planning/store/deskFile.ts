@@ -1,20 +1,21 @@
 /** Reads all that a file with a desk holds, and what of one's own it touches. */
 import { backend } from '../../backend';
+import { askGear } from '../../client/gear';
 import type { Desk, DeskEnd, FileContent, Gear, Project } from '../../generated/contracts';
 import { lostCables } from '../../model/desk/arrival';
 import { endName } from '../../model/desk/cables';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { asks, racksOfTwin, type DeskArrival } from '../model/deskArrival';
-import { loadVersion, readFile } from './planningClient';
+import { loadVersionNow, readFile } from './planningClient';
 
 const gearById = async (): Promise<ReadonlyMap<string, Gear>> =>
-  new Map((await backend().loadGear()).gear.map(device => [device.id, device]));
+  new Map((await askGear()).map(device => [device.id, device]));
 
 export async function readDeskFile(file: File, found: FileContent): Promise<DeskArrival> {
   const members = await Promise.all(
     found.members!.map(async ({ id }) => {
       const member = { id, found: await readFile(file, '', id) };
-      return asks(member) ? { ...member, seen: await loadVersion(member.found.target!) } : member;
+      return asks(member) ? { ...member, seen: await loadVersionNow(member.found.target!) } : member;
     }),
   );
   const [{ desks }, gear] = await Promise.all([backend().loadDesks(), gearById()]);
@@ -31,7 +32,7 @@ export async function twinOf(
     if (!racks || ![...racks.values()].every(isHere)) continue;
     const same = await Promise.all(
       [...racks].map(async ([theirs, own]) => {
-        const [{ taken }, now] = await Promise.all([readFile(file, own, theirs), loadVersion(own)]);
+        const [{ taken }, now] = await Promise.all([readFile(file, own, theirs), loadVersionNow(own)]);
         return sameContent(taken!, now);
       }),
     );
@@ -53,7 +54,7 @@ export async function lostOnDesk(rack: string, seen: Project, next: Project): Pr
   const others = await Promise.all(
     desk.things.flatMap(thing =>
       thing.rack && thing.rack !== rack
-        ? [loadVersion(thing.rack).then(project => [thing.rack!, project] as const)]
+        ? [loadVersionNow(thing.rack).then(project => [thing.rack!, project] as const)]
         : [],
     ),
   );

@@ -9,7 +9,7 @@ import { compareRacks, isSame } from '../model/compareRacks';
 import { comparisonPicture, type Side } from '../model/comparisonPicture';
 import { isLocked } from '../model/workspace';
 import { lostOnDesk } from '../store/deskFile';
-import { loadVersion } from '../store/planningClient';
+import { loadVersionNow } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import { Differences } from './Differences';
 import { LostCables } from './LostCables';
@@ -61,7 +61,7 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
 
   /** `found` is what was just read of the file; the rack it meets is kept as it stands now. */
   const ask = async (file: File, found: FileContent, spare?: string) => {
-    const seen = await loadVersion(found.target!),
+    const seen = await loadVersionNow(found.target!),
       lost = found.taken ? await lostOnDesk(found.target!, seen, found.taken) : [];
     setAsked({ file, found, seen, lost, spare });
     setSide('after');

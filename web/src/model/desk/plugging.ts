@@ -6,7 +6,8 @@ import { cableHome } from './cables.ts';
 import { bringTagsToDesk } from './cableTags.ts';
 
 type Plugging = {
-  rack: Project;
+  /** The rack at hand, or null when none is in view. */
+  rack: Project | null;
   desk: { things: readonly Thing[]; cables: readonly DeskCable[]; tags: readonly DeskTag[] };
   from: DeskEnd;
   to: DeskEnd;
@@ -53,7 +54,7 @@ export function plugStep(
     cable: DeskCable = { id, from, to, color, annotation },
     plugged = { tags: desk.tags, cables: [...desk.cables.filter(other => other.id !== was?.id), cable] };
   return {
-    ops: [...ops, { connect: { cable } }, ...bringTagsToDesk(out(rack), plugged, onCable(tags, id))],
+    ops: [...ops, { connect: { cable } }, ...bringTagsToDesk(rack && out(rack), plugged, onCable(tags, id))],
     onDesk: id,
     rack: was?.home === 'rack' ? out : null,
   };

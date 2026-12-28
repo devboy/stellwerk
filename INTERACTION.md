@@ -210,7 +210,7 @@ U, "Share a link or a page".
 
 ## Photo mode
 
-H opens it. The rack stands in a frame, with the photo or film and the format below; M shows everything else, H leaves only the picture. In a photo, dragging turns the camera, the wheel goes closer and a click focuses there.
+H opens it. The rack stands in a frame, with the photo or film and the format below; M shows everything else, H leaves only the picture. In a photo, dragging turns the camera, the wheel goes closer and a click focuses there. It shows 3D while it is open, and closing it gives back the view one came from. Sharing (U) takes its pictures of the studio unseen: the view, also the flat one, stays where it is.
 
 With gear or another rack beside it, photos and films show the whole desk, or "Rack" for the one at hand. A tall picture looks along the desk, and "Following a signal" goes from thing to thing along the cables between them.
 

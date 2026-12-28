@@ -1,10 +1,46 @@
 import * as THREE from 'three';
 import type { Point3 } from '../hardware/rope.ts';
+import { createBoxGrid, type BoxGrid } from './boxGrid.ts';
 import type { ProfilePoint } from './cabinetProfile.ts';
 import type { SurfaceRect } from './workspaceLayout.ts';
 
 /** Something solid that cables rest on. Moves a point that entered it, padded by the radius, to the nearest free spot. */
 export type Obstacle = { pushOut(point: Point3, radius: number): void };
+
+/** A solid that knows how far it reaches: it never moves a point of this radius that is outside its bounds. */
+export type BoundedObstacle = Obstacle & { bounds(radius: number): THREE.Box3 };
+
+/** About as far as a small solid and a cable beside it reach. */
+const CELL_MM = 32;
+
+/**
+ * Many small solids as one. It moves a point as all of them would, one after the other in the order given, but asks only
+ * those near it.
+ */
+export function amongNeighbours(solids: readonly BoundedObstacle[]): Obstacle {
+  /** By the radius, which the bounds go by. */
+  const grids = new Map<number, BoxGrid>();
+  return {
+    pushOut(point, radius) {
+      let grid = grids.get(radius);
+      if (!grid) {
+        const bounds = solids.map(solid => solid.bounds(radius));
+        grids.set(radius, (grid = createBoxGrid(bounds, CELL_MM)));
+      }
+      let near = grid.near(point);
+      for (let at = 0; at < near.length; at += 1) {
+        const index = near[at]!,
+          { x, y, z } = point;
+        solids[index]!.pushOut(point, radius);
+        if (point.x === x && point.y === y && point.z === z) continue;
+        // It is somewhere else now, among others: on with those there that have not had their turn.
+        near = grid.near(point);
+        at = -1;
+        while (at + 1 < near.length && near[at + 1]! <= index) at += 1;
+      }
+    },
+  };
+}
 
 /** Everything below a horizontal surface. Points beyond its edge fall freely past it. */
 export function tabletop(area: SurfaceRect, topY: number): Obstacle {
@@ -134,13 +170,17 @@ export function boxSolid(area: SurfaceRect, bottomY: number, topY: number): Obst
   );
 }
 
+/** Rounding may let a point count as inside this far beyond where it mathematically is. */
+const ROUNDING_MM = 1e-6;
+
 /** A round bar with rounded ends, such as a plug that sticks out of a panel. */
-export function barSolid(from: THREE.Vector3, to: THREE.Vector3, thickness: number): Obstacle {
+export function barSolid(from: THREE.Vector3, to: THREE.Vector3, thickness: number): BoundedObstacle {
   const x = to.x - from.x,
     y = to.y - from.y,
     z = to.z - from.z,
     lengthSq = x * x + y * y + z * z || 1;
   return {
+    bounds: radius => new THREE.Box3().setFromPoints([from, to]).expandByScalar(thickness + radius + ROUNDING_MM),
     pushOut(point, radius) {
       const dx = point.x - from.x,
         dy = point.y - from.y,

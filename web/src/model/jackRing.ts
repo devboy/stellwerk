@@ -1,5 +1,6 @@
 /** How the jacks are ringed while a cable is in the hand. This is the one rule for it, for every view. */
-import type { DeskEnd, Endpoint, Port, Project } from '../generated/contracts.ts';
+import type { DeskEnd, Endpoint, Port } from '../generated/contracts.ts';
+import type { Patched } from './patched.ts';
 import { heldCable, type CableInHand } from './cableInHand.ts';
 import { unpluggable, usualPair } from './cableWords.ts';
 import { endpointInfo } from './commands.ts';
@@ -48,7 +49,7 @@ const key = ({ instanceId, portId }: Endpoint) => `${instanceId}\u0000${portId}`
  * its own hand; a desk may hold a cable that the rack knows nothing of.
  */
 export function cableRings(
-  project: Project,
+  project: Patched,
   desk: RingedDesk | null | undefined,
   hand: CableInHand | null,
 ): (end: Endpoint) => JackRing | null {

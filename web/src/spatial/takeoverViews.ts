@@ -52,6 +52,7 @@ export type TakeoverViews = {
   bringForward(cableIds: ReadonlySet<string> | null): void;
   /** Puts a folded rack up again without a movement. */
   stand(): void;
+  keepClear(pixels: number, animated: boolean): void;
   followNames(listener: (at: Nameplates) => void): () => void;
   signalOpen(): boolean;
   /** Whether the view that has the rack shows all of the desk. */
@@ -198,6 +199,7 @@ export function createTakeoverViews({
       flat.stand();
     },
     look: signal.look,
+    keepClear: signal.keepClear,
     bringForward: signal.bringForward,
     releaseCamera: signal.releaseCamera,
     cameraHome: () => flat.cameraHome() ?? signal.cameraHome(),

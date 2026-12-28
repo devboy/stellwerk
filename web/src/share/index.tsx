@@ -11,7 +11,7 @@ const PhotoMode = lazySheet(photoMode),
 
 /** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
 export function useShare(workbench: Workbench): Feature {
-  const { sheet, openSheet, setView } = workbench,
+  const { sheet, openSheet } = workbench,
     photo = useRef<PhotoModeState>(null),
     page = useRef<PageDeskState>(null);
   usePartsAtHand();
@@ -30,10 +30,7 @@ export function useShare(workbench: Workbench): Feature {
         words: 'picture camera film video screenshot instagram export',
         group: 'Share',
         keys: ['h'],
-        run: () => {
-          setView('3D');
-          openSheet(PHOTO);
-        },
+        run: () => openSheet(PHOTO),
       },
       {
         id: 'share.page',

@@ -104,6 +104,8 @@ export function useRackCamera(
     return framed.current.camera;
   };
   const onCover = () => {
+    // What has the picture to itself for a while, as photo mode does, leaves the plan where it was.
+    if (canvas.current!.closest('[data-exclusive]')) return;
     // What covers the other view is no matter of this one; it is looked at again on the way back.
     if (!asked) return;
     if (holdingNow.current) return store.coverChanged();

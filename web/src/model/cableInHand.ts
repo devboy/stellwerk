@@ -3,6 +3,7 @@ import { addCable, endpointInfo, recolorCables, repatchCable } from './commands.
 import { unpluggable } from './cableWords.ts';
 import { equalEndpoints } from './projectIndex.ts';
 import { bringTags, onCable, type Tag } from './tags.ts';
+import type { Patched } from './patched.ts';
 
 export type CableSide = 'from' | 'to';
 
@@ -45,7 +46,7 @@ export function continues(before: CableInHand, now: CableInHand): boolean {
 
 /** The jack the other end is plugged into, if any, and the cable's colour. Null if the cable or that jack is gone. */
 export function heldCable(
-  project: Project,
+  project: Patched,
   hand: CableInHand,
 ): { plugged: Endpoint | null; color: string | undefined; cable?: Connection } | null {
   if (hand.kind === 'loose') return { plugged: null, color: hand.color };
@@ -53,6 +54,24 @@ export function heldCable(
     return endpointInfo(project, hand.from).port ? { plugged: hand.from, color: hand.color } : null;
   const cable = project.patch.connections.find(({ id }) => id === hand.cableId);
   return cable ? { plugged: cable[otherSide(hand.side)], color: hand.color ?? cable.color, cable } : null;
+}
+
+/**
+ * The saved cable that the one in hand has become, whether it is one of a rack or of the desk. `before` are the cables as
+ * they were when it was taken, `now` as they are, and `plugged` is the jack its other end is in, wherever that is. A
+ * pulled cable that is still there under its own id may not have moved at all.
+ */
+export function savedCable(
+  before: readonly Connection[],
+  now: readonly Connection[],
+  hand: CableInHand,
+  plugged: Endpoint | null,
+): Connection | null {
+  const same = hand.kind === 'replug' ? now.find(({ id }) => id === hand.cableId) : undefined;
+  if (same) return same;
+  if (!plugged) return null;
+  const known = new Set(before.map(({ id }) => id));
+  return now.find(({ id, from, to }) => !known.has(id) && [from, to].some(end => equalEndpoints(end, plugged))) ?? null;
 }
 
 /** Whether plugging the held end in here changes nothing: it is its own other end, or the jack it was pulled out of. */
