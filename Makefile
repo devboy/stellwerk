@@ -1,4 +1,4 @@
-.PHONY: pictures wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
+.PHONY: pictures wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -70,12 +70,16 @@ format: web/node_modules
 wall:
 	node tools/wall/fetch.mjs web/public/studio/wall
 
+# What a published page may carry of them: only those the wall's list marks as ours.
+public-wall:
+	node tools/wall/fetch.mjs web/public/studio/wall --public
+
 build: web/node_modules wall
 	npm --prefix web run build
 	node tools/faceplates/build.mjs web/dist/faces --gear data/gear data/library
 	go build -o build/stellwerk ./cmd/stellwerk
 
-site: web/node_modules wall
+site: web/node_modules public-wall
 	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
@@ -83,9 +87,8 @@ site: web/node_modules wall
 	go run ./cmd/site -project "$(PROJECT)"
 
 # The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
-# They are committed, so the walls show only the makers' own pictures.
 still: web/node_modules
-	OWN_WALL_ONLY=1 $(MAKE) site BASE=/
+	$(MAKE) site BASE=/
 	node web/tools/still.mjs build/site web/tools/opening.webp web/tools/preview.jpg
 
 # A page to look at devices with, in 3D and in 2D beside their measures: build/gear/gear.html. It is no part of the app.
@@ -104,7 +107,7 @@ smoke:
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
-	node --experimental-strip-types --test --test-concurrency=1 web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts
+	node --experimental-strip-types --test --test-concurrency=1 web/smoke/browserMode.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 # ONLY runs the scenarios whose name holds it.

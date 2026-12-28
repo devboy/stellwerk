@@ -14,7 +14,7 @@ const WALLS: readonly Wall[] = ['right', 'left'];
 
 /**
  * What of a frame says where it hangs: a side wall or the back wall, there its `place` in the row, and on a side wall the
- * `group` whose frames, following each other, hang together. `ours` marks the makers' own.
+ * `group` whose frames, following each other, hang together. `ours` marks what a published page may carry.
  */
 export type Hung = { width: number; wall: Wall | 'back'; group?: string; place?: number; ours?: boolean };
 export type WallSpot = { x: number; y: number; z: number; turn: number };

@@ -24,15 +24,10 @@ function publicVersion() {
   return hash.digest('hex').slice(0, 12);
 }
 
-/**
- * What the fetched `wall` branch hangs in the studio; without it, nothing. With OWN_WALL_ONLY only the makers' own, for
- * pictures of the app that are committed.
- */
+/** What the fetched `wall` branch hangs in the studio; without it, nothing. */
 function wallPictures() {
   const list = join(root, 'studio/wall/list.json');
-  const listed = existsSync(list) ? readFileSync(list, 'utf8') : '[]';
-  if (!process.env.OWN_WALL_ONLY) return listed;
-  return JSON.stringify((JSON.parse(listed) as { ours?: boolean }[]).filter(({ ours }) => ours));
+  return existsSync(list) ? readFileSync(list, 'utf8') : '[]';
 }
 
 /** The commit that is built, so that the source offered is the source that runs; empty in a copy without history. */

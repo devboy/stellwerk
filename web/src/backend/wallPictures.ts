@@ -10,7 +10,7 @@ const WALLS = ['right', 'left', 'back'] as const;
 type Wall = (typeof WALLS)[number];
 
 /** `width` is that of the print in millimetres; without it, it is as large as a picture may be. */
-/** `place` orders the back wall's row from left to right; `ours` marks the makers' own, which committed pictures show. */
+/** `place` orders the back wall's row from left to right; `ours` marks the pictures a published page may carry. */
 export type ListedPicture = {
   file: string;
   width?: number;
