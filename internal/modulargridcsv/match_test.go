@@ -15,7 +15,7 @@ func module(id, maker, model string, hp float64) project.Definition {
 
 func TestFind(t *testing.T) {
 	maths := module("make-noise/maths", "Make Noise", "MATHS", 20)
-	maths.Variants = []project.Variant{{ID: "black", Name: "Black panel"}, {ID: "silver", Name: "Silver"}}
+	maths.Variants = []project.Variant{{ID: "black", Name: "Black panel"}, {ID: "silver", Name: "Silver"}, {ID: "grayscale", Name: "Grayscale", PanelMaker: "Grayscale"}}
 	old := module("mutable/ripples-old", "Mutable Instruments", "Ripples", 8)
 	ripples := module("mutable/ripples", "Mutable Instruments", "Ripples (2020)", 8)
 	uoc := module("sylph/uo-c", "Sylph Modular", "uO_c (micro Ornament & Crime)", 8)
@@ -43,6 +43,8 @@ func TestFind(t *testing.T) {
 		{"Make Noise", "MATHS (black panel)", 20, "make-noise/maths", "black"},
 		{"Make Noise", "MATHS (white knobs)", 20, "make-noise/maths", ""},
 		{"Make Noise", "Maths (Silver)", 20, "make-noise/maths", "silver"},
+		// Some list a module under who made its faceplate.
+		{"Grayscale", "Maths", 20, "make-noise/maths", ""},
 		{"Mutable Instruments", "Ripples (2020)", 8, "mutable/ripples", ""},
 		{"Intellijel Designs Inc.", "Dixie 2+", 8, "intellijel/dixie", ""},
 		{"Eowave", "Tempete Magnetique", 22, "eowave/tempete", ""},
