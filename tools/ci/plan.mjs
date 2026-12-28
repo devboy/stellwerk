@@ -5,24 +5,12 @@
 // A pull request is held against the branch it goes into. A push to main or to `join/…` is held against the commit
 // that was published last, so that nothing unpublished is ever left unchecked. A nightly run takes everything, and so
 // does one started by hand, unless it names a commit in SINCE.
-import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { EVERYTHING } from './areas.mjs';
+import { api, lastPublished, run } from './github.mjs';
 import { jobs, select } from './select.mjs';
 
-const { GITHUB_EVENT_NAME: event, GITHUB_REF: ref, GITHUB_REPOSITORY: repository, GITHUB_SHA: sha } = process.env;
-
-const run = (program, ...args) => execFileSync(program, args, { encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
-const api = (path, query) => run('gh', 'api', `repos/${repository}/${path}`, '-q', query);
-
-function lastPublished() {
-  const deployments = api('deployments?environment=github-pages&per_page=20', '.[] | "\\(.id) \\(.sha)"');
-  for (const line of deployments.split('\n').filter(Boolean)) {
-    const [id, commit] = line.split(' ');
-    if (api(`deployments/${id}/statuses`, 'any(.state == "success")') === 'true') return commit;
-  }
-  throw new Error('nothing has been published yet');
-}
+const { GITHUB_EVENT_NAME: event, GITHUB_REF: ref, GITHUB_SHA: sha } = process.env;
 
 /** The commit this run is held against; none where everything has to run. */
 function base() {
@@ -68,7 +56,14 @@ function checks() {
 const found = checks(),
   plan = jobs(found.checks, { publishing: event !== 'pull_request' }),
   joined = tried();
-if (joined) Object.assign(plan, { run: plan.run.filter(job => job === 'page'), targets: '', tests: '', faces: false });
+if (joined)
+  Object.assign(plan, {
+    run: plan.run.filter(job => job === 'page'),
+    targets: '',
+    tests: '',
+    faces: false,
+    light: false,
+  });
 
 const outputs = [
   `run=${JSON.stringify(plan.run)}`,
@@ -76,6 +71,7 @@ const outputs = [
   `tests=${plan.tests}`,
   `tried=${joined}`,
   `faces=${plan.faces}`,
+  `light=${plan.light}`,
 ];
 const said = [
   `${found.why}.`,

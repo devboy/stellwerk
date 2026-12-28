@@ -1,4 +1,4 @@
-.PHONY: check-definitions faces warm pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent trailer trailer-shoot
+.PHONY: check-definitions faces warm pictures tidy wall public-wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page bridge smoke smoke-browser smoke-first smoke-server smoke-desk smoke-picture smoke-pointer smoke-sounds smoke-agent trailer trailer-shoot
 
 # The agent bridge as the package a release carries: build/bridge/stellwerk-mcp.tgz. `npx -y ./build/bridge/stellwerk-mcp.tgz` runs it.
 bridge: web/node_modules
@@ -146,6 +146,10 @@ part = $(if $(SHARD),$$(node tools/ci/shards.mjs $(SHARD) $(1)),$(1))
 smoke-browser:
 	files="$(call part,web/smoke/browserMode.smoke.ts web/smoke/firstLook.smoke.ts web/smoke/mainPaths.smoke.ts web/smoke/newVisitor.smoke.ts web/smoke/phone.smoke.ts tools/wall/site.smoke.mjs)" && \
 		node --experimental-strip-types --test --test-concurrency=1 $$files
+
+# The least that shows a built page works: a new visitor gets it, and it carries only public wall pictures.
+smoke-first:
+	node --experimental-strip-types --test --test-concurrency=1 web/smoke/newVisitor.smoke.ts tools/wall/site.smoke.mjs
 
 # Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
 # ONLY runs the scenarios whose name holds it.

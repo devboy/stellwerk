@@ -15,7 +15,7 @@ test('documentation alone runs no job', () => {
 
 test('a tool runs its own tests and nothing of the app', () => {
   const found = jobs(select(['tools/content/rules.mjs']));
-  const own = { targets: 'check-format check-node', tests: 'tools/content', faces: false };
+  const own = { targets: 'check-format check-node', tests: 'tools/content', faces: false, light: false };
   assert.deepEqual(found, { run: ['format', 'unit'], ...own });
 });
 
@@ -120,12 +120,13 @@ const BATCH = [
 
 test('a change of definitions alone runs the parser and nothing of the app', () => {
   const found = jobs(select([...BATCH, 'README.md']));
-  assert.deepEqual(found, { run: ['definitions'], targets: '', tests: '', faces: false });
+  assert.deepEqual(found, { run: ['definitions'], targets: '', tests: '', faces: false, light: false });
 });
 
 test('a run that publishes builds and tries the page that the definitions are in', () => {
   const found = jobs(select(BATCH), { publishing: true });
-  assert.deepEqual([found.run, found.faces], [['definitions', 'page'], true]);
+  assert.deepEqual([found.run, found.faces, found.light], [['definitions', 'page'], true, true]);
+  assert.equal(jobs(select(['web/src/main.tsx']), { publishing: true }).light, false);
 });
 
 test('definitions beside code or other data run everything', () => {

@@ -10,7 +10,7 @@ A check that goes red and then green on the same commit is not to be trusted: it
 
 ## Pictures
 
-Pictures hold nothing up. After a merge that changed something drawn, five pictures of the app are taken on GitHub's Linux machines (`.github/workflows/pictures.yml`) and held against those kept of `main` before it. The run's summary says for each scene how much of it differs, and its artifact `differences` keeps before, after and the differing pixels side by side. A difference fails nothing: look at it, and mend what was not meant. They are drawn in software, by Mesa: two machines draw alike to well below the limit, so nothing is stored in the repository. `gh workflow run Pictures --ref <branch>` takes them of a branch before it goes in.
+Pictures hold nothing up. After a merge that changed something drawn, once CI is done with it and nothing else of `main` waits, five pictures of the app are taken on GitHub's Linux machines (`.github/workflows/pictures.yml`) and held against those kept of `main` before it. The run's summary says for each scene how much of it differs, and its artifact `differences` keeps before, after and the differing pixels side by side. A difference fails nothing: look at it, and mend what was not meant. They are drawn in software, by Mesa: two machines draw alike to well below the limit, so nothing is stored in the repository. `gh workflow run Pictures --ref <branch>` takes them of a branch before it goes in.
 
 What counts as a difference is set in `web/tools/pictures/compare.ts`, the scenes are in `scenes.ts` beside it. The whole list, with a cable in the hand and in 4K, is taken every night on a Mac, whose graphics card draws it as people see it.
 

@@ -1,15 +1,22 @@
 name: Pictures
 
-# Pictures of the app after a merge, held against those kept of `main` before it. They report: nothing waits for them and
+# Pictures of the app after a merge and its CI, held against those kept of `main` before it. They report: nothing waits for them and
 # a difference fails nothing. By hand for a branch, before it goes in: `gh workflow run Pictures --ref <branch>`.
 # The whole list of scenes is taken every night.
 on:
-  push:
+  # After the checks and publishing of a commit on main, and never beside them.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# The commit whose CI has ended, or the branch asked for by hand.
+env:
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
 
 # One run at a time, so that checks and joins find machines. A newer one may take the place of one still waiting, never of
 # one that runs: it compares with what was kept last, so nothing is lost by that.
@@ -18,17 +25,29 @@ concurrency:
 
 # Mesa draws in software here. It takes minutes, but two of these machines draw alike to well below what counts.
 jobs:
-  # None are taken where nothing that can show in a picture has changed since those kept.
+  # None are taken where nothing that can show in a picture has changed since those kept, nor while a newer commit of
+  # main waits for its checks and publishing: its own end asks again.
   drawn:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     outputs:
       key: ${{ steps.look.outputs.key }}
-      wanted: ${{ github.event_name == 'workflow_dispatch' || steps.kept.outputs.cache-hit != 'true' }}
+      wanted: ${{ github.event_name == 'workflow_dispatch' || (steps.kept.outputs.cache-hit != 'true' && steps.busy.outputs.main == '0') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.COMMIT }}
           persist-credentials: false
+      - id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=10" \
+            -q '[.workflow_runs[] | select(.status != "completed")] | length')
+          echo "main=$main" >> "$GITHUB_OUTPUT"
       # Of everything that can show, by tools/ci/areas.mjs, and of the studio's wall, which comes from a branch of its own.
       - id: look
         run: |
@@ -54,6 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.COMMIT }}
           persist-credentials: false
       - uses: ./.github/actions/toolchain
       - id: scenes
@@ -81,6 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.COMMIT }}
           persist-credentials: false
       - uses: ./.github/actions/toolchain
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -103,6 +124,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.COMMIT }}
           persist-credentials: false
       - uses: ./.github/actions/toolchain
       # The latest that were kept, whichever commit of main they were of.
@@ -135,9 +157,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       # What the next merge is compared with.
-      - if: github.event_name == 'push'
+      - if: github.event_name == 'workflow_run'
         run: rm -rf build/pictures/before && cp -R build/pictures/after build/pictures/before
-      - if: github.event_name == 'push'
+      - if: github.event_name == 'workflow_run'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: build/pictures/before
