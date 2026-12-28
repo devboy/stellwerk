@@ -28,7 +28,8 @@ export function plannerContext(base: Omit<PlannerContext, 'say' | 'list' | 'undo
     undoTo: (versionId, before) => () =>
       void attempt(async () => {
         if (!(await changeable(versionId))) return;
-        if (latest.current.rack?.history.past.at(-1) !== before) throw new Error('This is not the last change any more');
+        if (latest.current.rack?.history.past.at(-1) !== before)
+          throw new Error('This is not the last change any more');
         latest.current.undo();
       }),
   };

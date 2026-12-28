@@ -1,3 +1,4 @@
+import type { Placed } from './patched.ts';
 import type { Bank, Instance, Placement, Project, Row } from '../generated/contracts.ts';
 import { indexProject } from './projectIndex.ts';
 
@@ -10,7 +11,7 @@ const OUTSIDE_THE_CASE: Record<Instance['status'], string> = {
   'source-only': 'Source record only',
 };
 
-export function placeOf(project: Project, id: string): Place {
+export function placeOf(project: Placed, id: string): Place {
   const { placements, rows, banks } = indexProject(project);
   const placement = placements.get(id),
     row = placement && rows.get(placement.rowId);

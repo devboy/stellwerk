@@ -26,7 +26,8 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
   const isShown = useCallback((versionId: string) => latest.current.rack?.id === versionId, []);
   /** Waits until the workbench has this version with its modules locked or free. */
   const lockShown = useCallback(
-    (versionId: string, locked: boolean) => until(() => isShown(versionId) && latest.current.rack?.modulesLocked === locked),
+    (versionId: string, locked: boolean) =>
+      until(() => isShown(versionId) && latest.current.rack?.modulesLocked === locked),
     [until, isShown],
   );
   /** Ends looking at something else and waits until this version can be changed, which takes a render. If it cannot, the workbench says why. */

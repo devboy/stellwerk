@@ -8,7 +8,7 @@ import type { Action, Workbench } from '../workbench/api.ts';
 type Options = {
   project: Project | undefined;
   desk: Desk | null;
-  rack: string;
+  rack: string | null;
   rackName: string;
   selection: Selection;
   focusedId: string | null;
@@ -23,7 +23,7 @@ export function useSpeakerStep(options: Options): Action[] {
   const { project, desk, rack, rackName, selection, focusedId, available, camera } = options;
 
   const stepFor = (ids: readonly string[]) => {
-    if (!available || !project) return null;
+    if (!available || !project || rack === null) return null;
     const stands = desk?.things.find(thing => thing.rack === rack),
       // The rack at hand goes by its own id until it stands on a desk.
       thing = stands?.id ?? rack;

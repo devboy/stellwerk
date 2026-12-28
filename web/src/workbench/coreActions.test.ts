@@ -4,11 +4,13 @@ import type { Project } from '../generated/contracts.ts';
 import type { Pointed } from '../views/scene.ts';
 import { takeLooseCable, takeNewCable } from '../model/cableInHand.ts';
 import { planDrop, type ModulesInHand } from '../model/moduleInHand.ts';
+import { NOTHING_PATCHED } from '../model/patched.ts';
 import { NOTHING, oneModule, type Selection } from '../model/selection.ts';
 import { cable, jack, patched } from '../model/testProject.ts';
 import { gather } from './actions.ts';
 import type { Hand } from './api.ts';
 import { coreActions, type WorkbenchInside } from './coreActions.ts';
+import { fileActions } from './fileActions.ts';
 import { hintsOf } from './keys.ts';
 
 const project: Project = patched(cable('1', 'a.out1', 'b.in1'), cable('2', 'a.out2', 'c.in1'));
@@ -40,7 +42,6 @@ function* states(): Generator<{ name: string; workbench: WorkbenchInside }> {
             const workbench = new Proxy(
               {
                 rack: { project } as WorkbenchInside['rack'],
-                project,
                 hand,
                 selection,
                 part,
@@ -49,7 +50,7 @@ function* states(): Generator<{ name: string; workbench: WorkbenchInside }> {
                 followed: null,
                 lost: false,
                 cablesShown: 'all',
-                tags: { project } as WorkbenchInside['tags'],
+                tags: { project } as never,
                 deskCableId: null,
                 menuCableId: hand.kind === 'empty' && selection.kind === 'cables' ? selection.ids.at(-1)! : null,
               } as Partial<WorkbenchInside>,
@@ -101,7 +102,7 @@ const selected = (selection: Selection, known: Partial<WorkbenchInside> = {}): W
   const nothing = () => {};
   return new Proxy(
     {
-      project,
+      rack: { project } as WorkbenchInside['rack'],
       hand: { kind: 'empty' },
       selection,
       part: null,
@@ -112,7 +113,7 @@ const selected = (selection: Selection, known: Partial<WorkbenchInside> = {}): W
       cablesShown: 'all',
       menuCableId: null,
       deskCableId: null,
-      tags: { project } as WorkbenchInside['tags'],
+      tags: { project } as never,
       ...known,
     } as Partial<WorkbenchInside>,
     { get: (all, key) => (key in all ? all[key as keyof typeof all] : nothing) },
@@ -198,4 +199,17 @@ test('the chosen cable of the desk is tagged, noted and copied by the same actio
   for (const id of ['cable.tag', 'cable.note', 'cable.tag.low', 'copy']) can(id)[0]!.run();
   assert.deepEqual(done, ['tags', 'note', [['desk'], ['Low']], { color: '#123456', tags: [tagged.patch.paths[0]] }]);
   assert.deepEqual([can('cable.tag.mix'), can('cable.remove')], [[], []], 'it has that one, and goes by the desk');
+});
+
+test('without a rack in view no module or rack action is offered, but patch, search and the desk are', () => {
+  const desk = selected(NOTHING, { rack: null, wiring: { project: NOTHING_PATCHED, rackOf: () => undefined } });
+  const ids = gather([...coreActions(desk), ...fileActions(desk)], [], null).map(({ id }) => id);
+  const needRack =
+    /^(module\.|knob\.|jack\.|go\.|focus|library$|case$|view\.(rack|actual)$|pick-up$|hand\.(turn|desk)$)/;
+  assert.deepEqual(
+    ids.filter(id => needRack.test(id)),
+    [],
+  );
+  for (const id of ['search', 'patch', 'keys', 'undo', 'redo', 'cable.take', 'about', 'display'])
+    assert.ok(ids.includes(id), id);
 });

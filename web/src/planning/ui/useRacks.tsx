@@ -159,60 +159,60 @@ export function useRacks(
     // Making one needs a case and a library to start from, and the rest is about the rack in view.
     ...(open
       ? ([
-        {
-          id: 'planning.new-desk',
-          title: 'New desk…',
-          words: 'studio start fresh empty rack',
-          group: 'Plan',
-          run: startNewDesk,
-        },
-        {
-          id: 'planning.new',
-          title: 'New rack…',
-          words: 'empty case start',
-          group: 'Plan',
-          run: () => {
-            // Where there is a desk, a new rack comes to it.
-            if (workbench.desk) workbench.putNextRackOnDesk(true);
-            openSheet(NEW_RACK);
+          {
+            id: 'planning.new-desk',
+            title: 'New desk…',
+            words: 'studio start fresh empty rack',
+            group: 'Plan',
+            run: startNewDesk,
           },
-        },
-        {
-          id: 'planning.rename',
-          title: 'Rename this rack',
-          inMenu: 'Rename',
-          group: 'Plan',
-          run: () => setNaming(open.id),
-        },
-        {
-          id: 'planning.duplicate',
-          title: 'Duplicate this rack as a variation',
-          inMenu: 'Duplicate as variation',
-          words: 'copy version idea try',
-          group: 'Plan',
-          keys: ['i'],
-          run: () => duplicate(open.id),
-        },
-        {
-          id: 'planning.lock',
-          title: planner.locked ? 'Unlock the modules' : 'Lock the modules in place',
-          inMenu: 'Lock modules',
-          checked: planner.locked,
-          words: 'protect real rack',
-          group: 'Plan',
-          run: () => void planner.setLocked(!planner.locked),
-        },
-        {
-          id: 'planning.delete',
-          title: 'Delete this rack…',
-          inMenu: 'Delete…',
-          look: 'remove',
-          words: 'remove trash',
-          group: 'Plan',
-          detail: canDelete(workspace, open.id) ? undefined : 'Your only rack can’t be deleted',
-          when: () => canDelete(workspace, open.id),
-          run: () => askToDelete(open.id),
-        },
+          {
+            id: 'planning.new',
+            title: 'New rack…',
+            words: 'empty case start',
+            group: 'Plan',
+            run: () => {
+              // Where there is a desk, a new rack comes to it.
+              if (workbench.desk) workbench.putNextRackOnDesk(true);
+              openSheet(NEW_RACK);
+            },
+          },
+          {
+            id: 'planning.rename',
+            title: 'Rename this rack',
+            inMenu: 'Rename',
+            group: 'Plan',
+            run: () => setNaming(open.id),
+          },
+          {
+            id: 'planning.duplicate',
+            title: 'Duplicate this rack as a variation',
+            inMenu: 'Duplicate as variation',
+            words: 'copy version idea try',
+            group: 'Plan',
+            keys: ['i'],
+            run: () => duplicate(open.id),
+          },
+          {
+            id: 'planning.lock',
+            title: planner.locked ? 'Unlock the modules' : 'Lock the modules in place',
+            inMenu: 'Lock modules',
+            checked: planner.locked,
+            words: 'protect real rack',
+            group: 'Plan',
+            run: () => void planner.setLocked(!planner.locked),
+          },
+          {
+            id: 'planning.delete',
+            title: 'Delete this rack…',
+            inMenu: 'Delete…',
+            look: 'remove',
+            words: 'remove trash',
+            group: 'Plan',
+            detail: canDelete(workspace, open.id) ? undefined : 'Your only rack can’t be deleted',
+            when: () => canDelete(workspace, open.id),
+            run: () => askToDelete(open.id),
+          },
         ] satisfies Action[])
       : []),
     {
@@ -262,17 +262,19 @@ export function useRacks(
     actions,
     title: open
       ? ({
-      mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id)) ? 'Variation' : undefined,
-      text: open.name,
-      locked: planner.locked,
-      naming:
-        naming === open.id
-          ? {
-              onName: (name: string) => void planner.rename(open.id, name),
-              onClose: () => setNaming(null),
-            }
-          : undefined,
-    } satisfies Feature['title'])
+          mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id))
+            ? 'Variation'
+            : undefined,
+          text: open.name,
+          locked: planner.locked,
+          naming:
+            naming === open.id
+              ? {
+                  onName: (name: string) => void planner.rename(open.id, name),
+                  onClose: () => setNaming(null),
+                }
+              : undefined,
+        } satisfies Feature['title'])
       : undefined,
     sheet: isOpen ? (
       <RacksSheet

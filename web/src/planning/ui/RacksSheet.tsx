@@ -52,8 +52,8 @@ export function RacksSheet({
     atRest = !open
       ? 'No rack is open.'
       : open.deletedAt
-      ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
-      : `${open.name} is open.`;
+        ? `${open.name} is open, but was deleted. Bring it back to go on with it.`
+        : `${open.name} is open.`;
   const row = (version: RackVersion, isVariation: boolean) => {
     const size = sizes.of(version.id),
       locked = isLocked(workspace, version.id);

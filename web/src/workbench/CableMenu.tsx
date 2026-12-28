@@ -2,7 +2,7 @@ import { ColorRow } from './ColorRow';
 import { annotateCable, connectionWords, unusualCable } from '../model/commands';
 import { createNames } from '../model/names';
 import { joinedOutputs } from '../model/stacks';
-import type { Workbench } from './api';
+import type { RackInView, Workbench } from './api';
 import { CableWriting } from './CableWriting';
 import type { MenuField } from './useSelection';
 import './workbench.css';
@@ -10,14 +10,17 @@ import './workbench.css';
 /** What a cable is, right beside it: colour, tags and note. For several cables, what can be done to all of them. */
 export function CableMenu({
   workbench,
+  rack,
   cableIds,
   field,
 }: {
   workbench: Workbench;
+  rack: RackInView;
   /** The selected ones; the menu stands at the last. */ cableIds: readonly string[];
   field: { field: MenuField; serial: number } | null;
 }) {
-  const { project, change, carryOut } = workbench,
+  const { project, change } = rack,
+    { carryOut } = workbench,
     cableId = cableIds.at(-1)!,
     cable = project.patch.connections.find(({ id }) => id === cableId)!,
     one = cableIds.length === 1;

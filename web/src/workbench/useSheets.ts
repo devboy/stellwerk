@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { Project } from '../generated/contracts';
 import { oneModule, type Selection } from '../model/selection';
-import { sheetRules } from './sheets';
+import { needsRack, sheetRules } from './sheets';
 
 type Options = {
   /** With whatever is in the hand. */
   project: Project | undefined;
   carriesModules: boolean;
+  hasRack: boolean;
   putBack(): void;
   select(selection: Selection): void;
   /** Another sheet, or none, is open now. */
@@ -17,7 +18,7 @@ type Options = {
  * The one sheet open above the rack, and the module the camera stays with. Both have a panel of their own, and there is
  * room for one: whichever was asked for last is in front.
  */
-export function useSheets({ project, carriesModules, putBack, select, onChange }: Options) {
+export function useSheets({ project, carriesModules, hasRack, putBack, select, onChange }: Options) {
   const [sheet, setSheet] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [under, setUnder] = useState(false);
@@ -46,5 +47,9 @@ export function useSheets({ project, carriesModules, putBack, select, onChange }
     // After stepping back it stays selected, so that one sees where it was.
     if (id ?? focusedId) select(oneModule((id ?? focusedId)!));
   };
+  // A sheet about the rack would go on covering the desk once the rack is gone.
+  useEffect(() => {
+    if (!hasRack && needsRack(sheet)) openSheet(null);
+  }, [hasRack, sheet]);
   return { sheet, frontSheet: front, openSheet, focusedId, focus, setFocused };
 }

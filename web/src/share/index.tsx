@@ -26,31 +26,31 @@ export function useShare(workbench: Workbench): Feature {
     actions: [
       ...(rack
         ? ([
-          {
-            id: 'share.photo',
-            title: 'Photo mode',
-            inMenu: 'Photo and film',
-            words: 'picture camera film video screenshot instagram export',
-            group: 'Share',
-            keys: ['h'],
-            run: () => {
-              setView('3D');
-              openSheet(PHOTO);
+            {
+              id: 'share.photo',
+              title: 'Photo mode',
+              inMenu: 'Photo and film',
+              words: 'picture camera film video screenshot instagram export',
+              group: 'Share',
+              keys: ['h'],
+              run: () => {
+                setView('3D');
+                openSheet(PHOTO);
+              },
             },
-          },
           ] satisfies Action[])
         : []),
       // Without a rack the sheet holds the link to the desk alone.
       ...(rack || workbench.deskId
         ? ([
-          {
-            id: 'share.page',
-            title: 'Share a link or a page',
-            words: 'link website publish export preview send copy url',
-            group: 'Share',
-            keys: ['u'],
-            run: () => openSheet(PAGE),
-          },
+            {
+              id: 'share.page',
+              title: 'Share a link or a page',
+              words: 'link website publish export preview send copy url',
+              group: 'Share',
+              keys: ['u'],
+              run: () => openSheet(PAGE),
+            },
           ] satisfies Action[])
         : []),
       ...inside.filter(({ during }) => during === sheet),

@@ -92,7 +92,11 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
     const kind = looked.found!.kind,
       // Module files go to the library, which belongs to the workbench itself.
       handler =
-        kind === 'modules' ? (workbench.rack ? workbench.openModuleFile : undefined) : features.find(feature => feature.opens?.[kind])?.opens![kind];
+        kind === 'modules'
+          ? workbench.rack
+            ? workbench.openModuleFile
+            : undefined
+          : features.find(feature => feature.opens?.[kind])?.opens![kind];
     if (!handler) return workbench.notify({ text: 'This cannot be opened right now', tone: 'problem' });
     const rest = files.filter(item => item !== looked);
     setFiles(rest);
@@ -148,14 +152,14 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
       },
       ...(workbench.rack
         ? ([
-          {
-            id: 'files.saveRack',
-            title: 'Save this rack to a file',
-            inMenu: 'Save a file…',
-            words: 'export download share send',
-            group: 'Plan',
-            run: () => openSheet(`${SAVE_PAGE}:rack`),
-          },
+            {
+              id: 'files.saveRack',
+              title: 'Save this rack to a file',
+              inMenu: 'Save a file…',
+              words: 'export download share send',
+              group: 'Plan',
+              run: () => openSheet(`${SAVE_PAGE}:rack`),
+            },
           ] satisfies Action[])
         : []),
     ],

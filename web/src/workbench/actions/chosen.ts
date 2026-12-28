@@ -1,4 +1,5 @@
 import { cableIds, moduleIds } from '../../model/selection.ts';
+import { NOTHING_PATCHED } from '../../model/patched.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { positioningOf } from '../../model/knobPosition.ts';
 import type { Project } from '../../generated/contracts.ts';
@@ -6,9 +7,10 @@ import type { WorkbenchInside } from '../coreActions.ts';
 
 /** What the hand holds and what is chosen, as the actions ask about it. */
 export function chosenOf(w: WorkbenchInside) {
-  const { project, hand, selection, part } = w,
+  const { hand, selection, part } = w,
+    project = w.rack?.project ?? NOTHING_PATCHED,
     ids = moduleIds(selection),
-    { instances, placements, definitionOf } = indexProject(project);
+    { instances, definitionOf } = indexProject(project);
   const control =
     w.focusedId && part?.kind === 'control' && part.instanceId === w.focusedId
       ? definitionOf(part.instanceId)?.controls.find(({ id }) => id === part.id)
@@ -20,7 +22,6 @@ export function chosenOf(w: WorkbenchInside) {
   return {
     ids,
     instances,
-    placements,
     empty,
     primary,
     cables,
@@ -34,7 +35,7 @@ export function chosenOf(w: WorkbenchInside) {
     jack: part?.kind === 'port' ? { instanceId: part.instanceId, portId: part.id } : null,
     cable: cables.length === 1 ? project.patch.connections.find(({ id }) => id === cables[0]) : undefined,
     change: (work: (project: Project) => Project) => {
-      void w.change(work, new Set(ids));
+      void w.rack?.change(work, new Set(ids));
     },
   };
 }

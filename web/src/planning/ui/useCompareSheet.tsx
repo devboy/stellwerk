@@ -66,7 +66,8 @@ export function useCompareSheet(workbench: Workbench, planner: Planner | null, r
     at = (rack && planner?.open) || null;
   const isOpen = workbench.sheet === COMPARE,
     others = planner && at ? versions(planner.workspace).filter(({ id }) => id !== at.id) : [];
-  const other = planner && at ? (others.find(({ id }) => id === otherId) ?? likeliest(planner.workspace, at, others)) : undefined;
+  const other =
+    planner && at ? (others.find(({ id }) => id === otherId) ?? likeliest(planner.workspace, at, others)) : undefined;
   const real = planner?.workspace.realRack,
     sinceLocked = otherId === AS_LOCKED && !!real && !real.unlocked;
   const pair =
