@@ -32,7 +32,8 @@
 .phone-list h3 { padding: var(--gap-3) 12px var(--gap-1); color: var(--light-3); font-size: var(--text-s); font-weight: 600; }
 .phone-list .k-row { min-height: var(--finger); }
 .phone-list .k-row__text > small { white-space: normal; }
-.phone-list__own { margin-top: var(--gap-2) !important; border-top: 1px solid var(--hairline-faint); }
+.phone-list__own { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--gap-3); margin-top: var(--gap-2) !important; border-top: 1px solid var(--hairline-faint); }
+.phone-list__own a { display: inline-flex; align-items: center; min-height: var(--finger); color: var(--light); text-underline-offset: 3px; }
 
 /* Fingers on the picture belong to it, also while one view folds into the other: the browser would zoom the page. */
 .studio[data-look-only] .rack-surface { touch-action: none; }

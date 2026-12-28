@@ -1,6 +1,6 @@
 # Contributing
 
-For now only the people working on it open issues and pull requests, as it is early days; comments on the [issues](https://github.com/devboy/stellwerk/issues) are welcome. The rest of this page is for running and changing Stellwerk yourself.
+For now only the people working on it open issues and pull requests, as it is early days; comments on the [issues](https://github.com/devboy/stellwerk/issues) are welcome. To tell us something new, comment on [Feedback: tell us here](https://github.com/devboy/stellwerk/issues/114). The rest of this page is for running and changing Stellwerk yourself.
 
 ## Start
 

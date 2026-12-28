@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Feedback
+    url: https://github.com/devboy/stellwerk/issues/114
+    about: Tell us here what is broken, missing or could be better.
   - name: Security problem
     url: https://github.com/devboy/stellwerk/security/advisories/new
     about: Report it privately, not as an issue.

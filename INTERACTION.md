@@ -46,7 +46,7 @@ Enter with nothing selected selects the first module, the arrows go on from ther
 
 A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two, and one bar at the top: the mark, the name of what is shown and 2D or 3D. Nothing there selects or changes anything, and there is no menu.
 
-The name opens a list at the foot of the window: the examples, on a desk with more than one thing the whole desk and each rack and device to go to, and that one's own is built on a laptop. A desk that comes into view this way is seen whole. A rack from a link has the same bar, marked "Link", and the list says what it is.
+The name opens a list at the foot of the window: the examples, on a desk with more than one thing the whole desk and each rack and device to go to, and that one's own is built on a laptop, with a link to leave feedback beside it. A desk that comes into view this way is seen whole. A rack from a link has the same bar, marked "Link", and the list says what it is.
 
 ## The bar at the top left
 

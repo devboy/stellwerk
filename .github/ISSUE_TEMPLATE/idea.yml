@@ -4,7 +4,7 @@ labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: Ideas are welcome. Pull requests are closed for now, as it is early days, so please tell us here instead of building it first.
+      value: "This form is for the people working on Stellwerk. From outside, issues cannot be opened: please [leave feedback here](https://github.com/devboy/stellwerk/issues/114)."
   - type: textarea
     attributes:
       label: What you would like to do

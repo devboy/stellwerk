@@ -5,6 +5,7 @@ import type { Page } from 'playwright-core';
 import desk from '../../data/examples/night-shift/desk.json' with { type: 'json' };
 import begun from '../../data/examples/night-shift/rack.json' with { type: 'json' };
 import live from '../../data/examples/vile-tensor/desk.json' with { type: 'json' };
+import { FEEDBACK } from '../src/workbench/addresses.ts';
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';
@@ -22,6 +23,17 @@ async function followGuide(page: Page) {
   await guide.getByText(/^2 of /).waitFor();
   await page.keyboard.press('Escape');
   await guide.waitFor({ state: 'detached' });
+}
+
+/** About offers the way to the feedback issue, where a pointer can reach it. */
+async function findFeedback(page: Page) {
+  await page.getByTestId('project-menu').getByRole('button').click();
+  await page.getByRole('menuitem', { name: 'About Stellwerk' }).click();
+  const link = page.getByRole('link', { name: 'Leave feedback' });
+  assert.equal(await link.getAttribute('href'), FEEDBACK);
+  await link.click({ trial: true });
+  await page.getByRole('dialog', { name: 'Stellwerk' }).getByRole('button', { name: 'Close' }).click();
+  await link.waitFor({ state: 'detached' });
 }
 
 /** Leaves what someone has here who kept something, but no rack, before examples were kept with the first change. */
@@ -53,7 +65,9 @@ scenario(
     assert.equal(await search.evaluate(over => getComputedStyle(over).pointerEvents), 'none');
     await page.keyboard.press('Escape');
     await search.waitFor({ state: 'detached' });
+    await findFeedback(page);
     await app.changeTo2D();
+    await findFeedback(page);
     assert.deepEqual(await app.modulesShown(), idsOf(begun));
     await app
       .gearOnDesk()
