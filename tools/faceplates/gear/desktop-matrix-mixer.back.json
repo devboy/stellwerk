@@ -1,0 +1,111 @@
+{
+  "variants": {
+    "erica-synths/desktop-matrix-mixer.back": {
+      "panel": "#1a1b1d",
+      "ink": "#eceeec",
+      "dark": "#111214",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "12V DC",
+      "at": [48.91, 8.33],
+      "cap": 2,
+      "length": 12.5
+    },
+    {
+      "text": "OFF / ON",
+      "at": [70.29, 8.33],
+      "cap": 2,
+      "length": 15.0
+    },
+    {
+      "text": "MIDI IN",
+      "at": [102.54, 8.33],
+      "cap": 2,
+      "length": 11.5
+    },
+    {
+      "text": "OUT2",
+      "at": [127.72, 8.33],
+      "cap": 2,
+      "length": 9.5
+    },
+    {
+      "text": "OUT1",
+      "at": [152.9, 8.33],
+      "cap": 2,
+      "length": 9.0
+    },
+    {
+      "text": "IN2",
+      "at": [178.08, 8.33],
+      "cap": 2,
+      "length": 6.0
+    },
+    {
+      "text": "IN1",
+      "at": [203.26, 8.33],
+      "cap": 2,
+      "length": 5.0
+    },
+    {
+      "box": [44.91, 12.49, 8.0, 8.0],
+      "free": true,
+      "radius": 4,
+      "fill": "#050506",
+      "color": "#050506"
+    },
+    {
+      "ring": [48.91, 16.49],
+      "r": 2.4,
+      "weight": "frame"
+    },
+    {
+      "ring": [48.91, 16.49],
+      "r": 0.7,
+      "weight": "frame"
+    },
+    {
+      "text": "+",
+      "at": [45.47, 25.91],
+      "cap": 1.8,
+      "length": 1.6
+    },
+    {
+      "text": "-",
+      "at": [52.54, 25.91],
+      "cap": 1.8,
+      "length": 1.0
+    },
+    {
+      "ring": [48.91, 25.91],
+      "r": 0.9
+    },
+    {
+      "dot": [48.91, 25.91],
+      "r": 0.35
+    },
+    {
+      "text": ["erica", "synths"],
+      "at": [18.12, 23.19],
+      "cap": 3.3,
+      "length": [11, 13]
+    }
+  ]
+}

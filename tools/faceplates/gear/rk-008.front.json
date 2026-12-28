@@ -1,0 +1,83 @@
+{
+  "variants": {
+    "retrokits/rk-008.front": {
+      "panel": "#1b1b1d",
+      "ink": "#c9c9c4",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [],
+  "leds": [],
+  "print": [
+    {
+      "text": "R",
+      "at": [8.5, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "E",
+      "at": [16.4, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "T",
+      "at": [24.3, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "R",
+      "at": [32.2, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "O",
+      "at": [40.1, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "K",
+      "at": [48.0, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "I",
+      "at": [55.9, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "T",
+      "at": [63.8, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    },
+    {
+      "text": "S",
+      "at": [71.7, 9.0],
+      "cap": 2.2,
+      "length": 1.89,
+      "color": "$ink"
+    }
+  ]
+}

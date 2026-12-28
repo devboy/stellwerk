@@ -1,0 +1,532 @@
+{
+  "id": "erica-synths/echolocator",
+  "manufacturer": "Erica Synths",
+  "model": "Echolocator",
+  "description": "Stereo delay effect with 112dB",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 230,
+    "heightMm": 70,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 230,
+    "depthMm": 132,
+    "heightMm": 45,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#141416"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "gain",
+        "label": "Gain",
+        "xMm": 18.99,
+        "yMm": 29.59,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "orbit",
+        "label": "Orbit",
+        "xMm": 65.65,
+        "yMm": 29.59,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 210.35,
+        "yMm": 29.59,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "time",
+        "label": "Time",
+        "xMm": 115.11,
+        "yMm": 55.79,
+        "kind": "knob",
+        "diameterMm": 32,
+        "min": 0,
+        "max": 10,
+        "default": 4,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "filterQ",
+        "label": "Filter Q",
+        "xMm": 19.14,
+        "yMm": 72.57,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "filterCutoff",
+        "label": "Filter cutoff",
+        "xMm": 65.8,
+        "yMm": 69.18,
+        "kind": "knob",
+        "diameterMm": 24.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "feedback",
+        "label": "Feedback",
+        "xMm": 163.98,
+        "yMm": 69.18,
+        "kind": "knob",
+        "diameterMm": 24.5,
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "pingPong",
+        "label": "Ping pong",
+        "xMm": 210.5,
+        "yMm": 72.57,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "modSpeed",
+        "label": "Mod speed",
+        "xMm": 18.99,
+        "yMm": 108.63,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "modDepth",
+        "label": "Mod depth",
+        "xMm": 52.26,
+        "yMm": 108.63,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "reverb",
+        "label": "Reverb",
+        "xMm": 90.97,
+        "yMm": 105.4,
+        "kind": "knob",
+        "diameterMm": 24.5,
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "dryWet",
+        "label": "Dry/wet",
+        "xMm": 138.07,
+        "yMm": 105.4,
+        "kind": "knob",
+        "diameterMm": 24.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "pitchShift",
+        "label": "Pitch shift",
+        "xMm": 177.08,
+        "yMm": 108.78,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "shimmer",
+        "label": "Shimmer",
+        "xMm": 210.5,
+        "yMm": 108.78,
+        "kind": "knob",
+        "diameterMm": 19.5,
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f1",
+        "faceShare": 0.72,
+        "startDeg": -145,
+        "endDeg": 145
+      },
+      {
+        "id": "data",
+        "label": "Data",
+        "xMm": 163.83,
+        "yMm": 29.73,
+        "kind": "encoder",
+        "diameterMm": 19.5,
+        "color": "#0c0c0e",
+        "bodyColor": "#0c0c0e",
+        "grip": "smooth",
+        "mark": "none",
+        "faceShare": 0.72
+      },
+      {
+        "id": "freeze",
+        "label": "Freeze",
+        "xMm": 41.36,
+        "yMm": 52.55,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10,
+        "color": "#b9bbbd",
+        "bezel": "#77787b"
+      },
+      {
+        "id": "tapTempo",
+        "label": "Tap tempo",
+        "xMm": 188.56,
+        "yMm": 52.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10,
+        "color": "#b9bbbd",
+        "bezel": "#77787b"
+      },
+      {
+        "id": "back",
+        "label": "Back",
+        "xMm": 188.56,
+        "yMm": 29.15,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#b9bbbd",
+        "bezel": "#77787b"
+      }
+    ],
+    "screens": [
+      {
+        "x": 92.59,
+        "y": 21.34,
+        "width": 44.6,
+        "height": 12.81,
+        "color": "#1a0b0d"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "outR",
+        "label": "Right out",
+        "xMm": 59.95,
+        "yMm": 22.95,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outL",
+        "label": "Left out",
+        "xMm": 79.16,
+        "yMm": 22.95,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "footswitch",
+        "label": "Footswitch",
+        "xMm": 100.7,
+        "yMm": 22.95,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "midiThru",
+        "label": "MIDI thru",
+        "xMm": 126.0,
+        "yMm": 20.14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16,
+        "socket": "din-ring",
+        "color": "#18181a"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 147.54,
+        "yMm": 20.14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16,
+        "socket": "din-ring",
+        "color": "#18181a"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 170.49,
+        "yMm": 23.42,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b"
+      },
+      {
+        "id": "inR",
+        "label": "Right in",
+        "xMm": 191.1,
+        "yMm": 22.95,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inL",
+        "label": "Left in (mono)",
+        "xMm": 211.24,
+        "yMm": 22.95,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 32.32,
+        "yMm": 22.95,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 10,
+        "keycap": {
+          "widthMm": 12,
+          "heightMm": 7
+        },
+        "axis": "horizontal",
+        "color": "#111113"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 27.17,
+        "y": 37.0,
+        "diameterMm": 4,
+        "color": "#2b2b2e"
+      },
+      {
+        "x": 203.75,
+        "y": 37.0,
+        "diameterMm": 4,
+        "color": "#2b2b2e"
+      }
+    ]
+  },
+  "left": {
+    "finish": "black",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 8,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#2b2b2e",
+        "drive": "hex"
+      },
+      {
+        "x": 124,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#2b2b2e",
+        "drive": "hex"
+      }
+    ]
+  },
+  "right": {
+    "finish": "black",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 8,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#2b2b2e",
+        "drive": "hex"
+      },
+      {
+        "x": 124,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#2b2b2e",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/echolocator-3229/",
+      "label": "Maker's product page: size and photos of the top"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/784/file_id/571",
+      "label": "User manual: controls, and the drawing of the connections at the back"
+    }
+  ]
+}

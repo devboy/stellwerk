@@ -1,0 +1,137 @@
+{
+  "variants": {
+    "intellijel/metropolix-solo.back": {
+      "panel": "#d8d9dc",
+      "ink": "#1d1e2b",
+      "socket": "#17171a",
+      "steel": "#a9abb0",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "intellijel",
+      "at": [30.92, 18.5],
+      "cap": 7.5,
+      "length": 42.0,
+      "weight": 800
+    },
+    {
+      "text": "USB",
+      "at": [83.82, 9.5],
+      "cap": 1.7,
+      "length": 4.39
+    },
+    {
+      "text": "OUT",
+      "at": [96.58, 9.5],
+      "cap": 1.7,
+      "length": 4.39
+    },
+    {
+      "text": "THRU",
+      "at": [109.21, 9.5],
+      "cap": 1.7,
+      "length": 5.85
+    },
+    {
+      "text": "IN",
+      "at": [121.97, 9.5],
+      "cap": 1.7,
+      "length": 2.92
+    },
+    {
+      "text": "MIDI",
+      "at": [102.76, 26.0],
+      "cap": 1.7,
+      "length": 5.85
+    },
+    {
+      "line": [
+        [83.82, 24.0],
+        [83.82, 26.0],
+        [99.08, 26.0]
+      ]
+    },
+    {
+      "line": [
+        [106.45, 26.0],
+        [121.97, 26.0],
+        [121.97, 23.0]
+      ]
+    },
+    {
+      "text": "O",
+      "at": [135.79, 18.5],
+      "cap": 2.4,
+      "length": 2.06,
+      "over": true,
+      "color": "#eceeec"
+    },
+    {
+      "text": "I",
+      "at": [142.76, 18.5],
+      "cap": 2.4,
+      "length": 2.06,
+      "over": true,
+      "color": "#eceeec"
+    },
+    {
+      "ring": [161.58, 18.5],
+      "r": 5,
+      "fill": "$steel",
+      "free": true
+    },
+    {
+      "ring": [161.58, 18.5],
+      "r": 3.2,
+      "fill": "$socket",
+      "free": true
+    },
+    {
+      "dot": [161.58, 18.5],
+      "r": 0.9,
+      "color": "$steel"
+    },
+    {
+      "text": "-",
+      "at": [158.38, 26.5],
+      "cap": 1.7,
+      "length": 1.0
+    },
+    {
+      "text": "+",
+      "at": [164.78, 26.5],
+      "cap": 1.7,
+      "length": 1.6
+    },
+    {
+      "ring": [161.58, 26.5],
+      "r": 0.9
+    },
+    {
+      "dot": [161.58, 26.5],
+      "r": 0.35
+    },
+    {
+      "text": "15VDC 400mA",
+      "at": [161.58, 30.3],
+      "cap": 1.7,
+      "length": 16.0
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "id": "erica-synths/desktop-matrix-mixer",
+  "manufacturer": "Erica Synths",
+  "model": "Desktop Matrix Mixer",
+  "description": "16 x 16 patch matrix mixer for Eurorack and line signals",
+  "kind": ["mixer", "utility"],
+  "size": {
+    "widthMm": 225,
+    "heightMm": 44,
+    "depthMm": 226
+  },
+  "body": {
+    "widthMm": 225,
+    "depthMm": 220,
+    "heightMm": 39,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#141416"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "outA",
+        "label": "Output A",
+        "xMm": 71.1,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outB",
+        "label": "Output B",
+        "xMm": 78.52,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outC",
+        "label": "Output C",
+        "xMm": 86.02,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outD",
+        "label": "Output D",
+        "xMm": 93.43,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outE",
+        "label": "Output E",
+        "xMm": 100.94,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outF",
+        "label": "Output F",
+        "xMm": 108.35,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outG",
+        "label": "Output G",
+        "xMm": 115.85,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outH",
+        "label": "Output H",
+        "xMm": 123.27,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outI",
+        "label": "Output I",
+        "xMm": 130.77,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outJ",
+        "label": "Output J",
+        "xMm": 138.18,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outK",
+        "label": "Output K",
+        "xMm": 145.69,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outL",
+        "label": "Output L",
+        "xMm": 153.1,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outM",
+        "label": "Output M",
+        "xMm": 160.61,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outN",
+        "label": "Output N",
+        "xMm": 168.02,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outO",
+        "label": "Output O",
+        "xMm": 175.52,
+        "yMm": 36.01,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "outP",
+        "label": "Output P",
+        "xMm": 182.93,
+        "yMm": 51.13,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in1",
+        "label": "Input 1",
+        "xMm": 42.51,
+        "yMm": 69.89,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in2",
+        "label": "Input 2",
+        "xMm": 57.34,
+        "yMm": 77.31,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in3",
+        "label": "Input 3",
+        "xMm": 42.51,
+        "yMm": 84.72,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in4",
+        "label": "Input 4",
+        "xMm": 57.34,
+        "yMm": 92.13,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in5",
+        "label": "Input 5",
+        "xMm": 42.51,
+        "yMm": 99.55,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in6",
+        "label": "Input 6",
+        "xMm": 57.34,
+        "yMm": 106.96,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in7",
+        "label": "Input 7",
+        "xMm": 42.51,
+        "yMm": 114.37,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in8",
+        "label": "Input 8",
+        "xMm": 57.34,
+        "yMm": 121.79,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in9",
+        "label": "Input 9",
+        "xMm": 42.51,
+        "yMm": 129.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in10",
+        "label": "Input 10",
+        "xMm": 57.34,
+        "yMm": 136.61,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in11",
+        "label": "Input 11",
+        "xMm": 42.51,
+        "yMm": 144.02,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in12",
+        "label": "Input 12",
+        "xMm": 57.34,
+        "yMm": 151.44,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in13",
+        "label": "Input 13",
+        "xMm": 42.51,
+        "yMm": 158.85,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in14",
+        "label": "Input 14",
+        "xMm": 57.34,
+        "yMm": 166.26,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in15",
+        "label": "Input 15",
+        "xMm": 42.51,
+        "yMm": 173.68,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      },
+      {
+        "id": "in16",
+        "label": "Input 16",
+        "xMm": 57.34,
+        "yMm": 181.09,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 8.8,
+        "nut": "hex",
+        "nutColor": "#9c968a"
+      }
+    ],
+    "controls": [
+      {
+        "id": "selectY",
+        "label": "Select row",
+        "xMm": 88.5,
+        "yMm": 179.88,
+        "kind": "encoder",
+        "diameterMm": 19,
+        "color": "#0a0a0c",
+        "bodyColor": "#0a0a0c",
+        "grip": "smooth",
+        "mark": "none",
+        "faceShare": 0.6
+      },
+      {
+        "id": "selectX",
+        "label": "Select column",
+        "xMm": 164.15,
+        "yMm": 179.88,
+        "kind": "encoder",
+        "diameterMm": 19,
+        "color": "#0a0a0c",
+        "bodyColor": "#0a0a0c",
+        "grip": "smooth",
+        "mark": "none",
+        "faceShare": 0.6
+      },
+      {
+        "id": "recall",
+        "label": "Recall",
+        "xMm": 111.5,
+        "yMm": 179.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#55494c"
+      },
+      {
+        "id": "save",
+        "label": "Save",
+        "xMm": 126.32,
+        "yMm": 179.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#55494c"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 141.15,
+        "yMm": 179.58,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#55494c"
+      },
+      {
+        "id": "patternPrevious",
+        "label": "Previous pattern",
+        "xMm": 111.5,
+        "yMm": 194.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#55494c"
+      },
+      {
+        "id": "patternNext",
+        "label": "Next pattern",
+        "xMm": 141.15,
+        "yMm": 194.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.2,
+        "color": "#55494c"
+      }
+    ],
+    "screens": [
+      {
+        "x": 88.65,
+        "y": 88.05,
+        "width": 75.34,
+        "height": 74.89,
+        "color": "#3c3b3b"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 102.54,
+        "yMm": 21.01,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.3,
+        "socket": "din-ring",
+        "color": "#18181a"
+      },
+      {
+        "id": "rearOutB",
+        "label": "Output B (6.3 mm)",
+        "xMm": 127.72,
+        "yMm": 19.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 17,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "rearOutA",
+        "label": "Output A (6.3 mm)",
+        "xMm": 152.9,
+        "yMm": 19.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 17,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "rearIn2",
+        "label": "Input 2 (6.3 mm)",
+        "xMm": 178.08,
+        "yMm": 19.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 17,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "rearIn1",
+        "label": "Input 1 (6.3 mm)",
+        "xMm": 203.26,
+        "yMm": 19.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio / CV",
+        "diameterMm": 17,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 70.29,
+        "yMm": 17.21,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["off", "on"],
+        "default": "off",
+        "diameterMm": 10,
+        "keycap": {
+          "widthMm": 12,
+          "heightMm": 4.5
+        },
+        "axis": "horizontal",
+        "color": "#111113"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 37.14,
+        "y": 30.98,
+        "diameterMm": 3.4,
+        "color": "#2b2b2e"
+      },
+      {
+        "x": 190.76,
+        "y": 30.98,
+        "diameterMm": 3.4,
+        "color": "#2b2b2e"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/desktop-matrix-mixer-1982/",
+      "label": "Maker's product page: photos of the top"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/588/file_id/471",
+      "label": "User manual: size and the drawing of the connections at the back"
+    }
+  ]
+}
