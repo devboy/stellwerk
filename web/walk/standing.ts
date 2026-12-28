@@ -2,21 +2,28 @@
 import { apart, endsAt, type Jack } from '../smoke/hand.ts';
 import type { Visitor } from './visitor.ts';
 
-const rounded = (world: readonly number[]) => world.map(Math.round).join(',');
+/** Less than this is no move: a cable ends a hair elsewhere when its plug is turned anew. */
+const HAIR_MM = 2;
 
 /** Every jack and both ends of every cable, by name. */
-export async function standing({ hand }: Visitor) {
+export async function standing({ hand }: Visitor): Promise<ReadonlyMap<string, readonly number[]>> {
   const { lines } = await hand.report();
   return new Map([
-    ...(await hand.jacks()).map(({ thing, port, world }) => [`${thing} ${port}`, rounded(world)] as const),
-    ...lines.map(({ id, ends }) => [`cable ${id}`, ends.map(rounded).join(' ')] as const),
+    ...(await hand.jacks()).map(({ thing, port, world }) => [`${thing} ${port}`, world] as const),
+    ...lines.map(({ id, ends }) => [`cable ${id}`, ends.flat()] as const),
   ]);
 }
 export type Standing = Awaited<ReturnType<typeof standing>>;
 
-/** What stands elsewhere, is gone or is new. */
+/** What stands elsewhere, is gone or is new, and by how much at most along one axis. */
 export const changed = (before: Standing, after: Standing) =>
-  [...new Set([...before.keys(), ...after.keys()])].filter(name => before.get(name) !== after.get(name));
+  [...new Set([...before.keys(), ...after.keys()])].flatMap((name): { name: string; mm: number | string }[] => {
+    const from = before.get(name),
+      to = after.get(name);
+    if (!from || !to) return [{ name, mm: from ? 'gone' : 'new' }];
+    const mm = Math.max(...from.map((value, axis) => Math.abs(value - to[axis]!)));
+    return mm > HAIR_MM ? [{ name, mm: Math.round(mm) }] : [];
+  });
 
 /** A plug and the room it leaves around a jack. */
 const REACH_MM = 45;

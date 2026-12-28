@@ -1,5 +1,5 @@
-// The Chrome a check runs in.
-import { chromium } from 'playwright-core';
+// The browsers a check runs in.
+import { chromium, firefox, webkit } from 'playwright-core';
 
 /**
  * In software 3D is drawn the same way everywhere, so that a computer with a graphics chip goes the same way as a runner.
@@ -18,3 +18,7 @@ export const openChrome = (graphics: 'software' | 'chip') =>
     headless: !onX,
     args: [...(graphics === 'chip' ? CHIP : SOFTWARE), '--ignore-gpu-blocklist'],
   });
+
+/** The engines of Firefox and Safari, as Playwright builds them: `npx playwright-core install firefox webkit`. */
+export const OTHERS = { firefox, webkit };
+export type Other = keyof typeof OTHERS;

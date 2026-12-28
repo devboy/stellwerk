@@ -24,7 +24,8 @@ export async function openProfile(
 ) {
   const context = await browser.newContext({
     viewport: { width: 900, height: 640 },
-    permissions: ['clipboard-read', 'clipboard-write'],
+    // Only Chrome asks before a page reads what was copied.
+    ...(browser.browserType().name() === 'chromium' && { permissions: ['clipboard-read', 'clipboard-write'] }),
     ...device,
   });
   context.setDefaultTimeout(PATIENCE_MS);
