@@ -1,0 +1,53 @@
+{
+ "variants": {
+  "benidub/digital-echo.back": {
+   "panel": "#141416",
+   "ink": "#f0f0ec",
+   "finish": "powder"
+  }
+ },
+ "maker": "Benidub",
+ "name": "Digital Echo",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "ring": [
+    101.04,
+    20
+   ],
+   "r": 5,
+   "color": "#2a2b2e",
+   "fill": "#2a2b2e"
+  },
+  {
+   "ring": [
+    101.04,
+    20
+   ],
+   "r": 3.4,
+   "color": "#08080a",
+   "fill": "#08080a"
+  },
+  {
+   "ring": [
+    101.04,
+    20
+   ],
+   "r": 1.1,
+   "color": "#c0c3c6",
+   "fill": "#c0c3c6"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

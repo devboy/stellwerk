@@ -1,0 +1,124 @@
+{
+ "variants": {
+  "snd/fb-14-mk2.back": {
+   "panel": "#333a41",
+   "ink": "#f0f2f2",
+   "hole": "#0c0e10",
+   "finish": "powder"
+  }
+ },
+ "maker": "SND",
+ "name": "FB-14 Mk2",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "Power 12V AC",
+   "at": [
+    22.44,
+    20.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    22.44,
+    27.7
+   ],
+   "r": 5,
+   "color": "#101012",
+   "fill": "#101012"
+  },
+  {
+   "ring": [
+    22.44,
+    27.7
+   ],
+   "r": 3.2,
+   "color": "#2a2b2e",
+   "fill": "#2a2b2e"
+  },
+  {
+   "ring": [
+    22.44,
+    27.7
+   ],
+   "r": 1.1,
+   "color": "#c0c3c6",
+   "fill": "#c0c3c6"
+  },
+  {
+   "text": "Signal Output",
+   "at": [
+    228.2,
+    20.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "Signal Input",
+   "at": [
+    268.58,
+    20.37
+   ],
+   "cap": 1.8,
+   "color": "$ink"
+  },
+  {
+   "text": "FB-14 Mk2",
+   "at": [
+    363.13,
+    22.27
+   ],
+   "cap": 6.6,
+   "color": "$ink",
+   "weight": 750,
+   "length": 66
+  },
+  {
+   "text": "Discrete Inductive Fixed Filter Bank",
+   "at": [
+    362.17,
+    34.76
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "length": 65
+  },
+  {
+   "text": "Designed & Manufactured by",
+   "at": [
+    434.6,
+    19.56
+   ],
+   "cap": 2.0,
+   "color": "$ink",
+   "weight": 750,
+   "length": 54
+  },
+  {
+   "text": "SND",
+   "at": [
+    446.14,
+    32.05
+   ],
+   "cap": 5,
+   "color": "$ink",
+   "weight": 850,
+   "length": 28
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ]
+}

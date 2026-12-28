@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "snd/fb-14-mk2.top": {
+   "panel": "#333a41",
+   "ink": "#f0f2f2",
+   "hole": "#0c0e10",
+   "finish": "powder"
+  }
+ },
+ "maker": "SND",
+ "name": "FB-14 Mk2",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": []
+}

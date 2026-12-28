@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "teaching-machines/wellspring.top": {
+   "panel": "#141416",
+   "ink": "#eeeeea",
+   "finish": "powder"
+  }
+ },
+ "maker": "Teaching Machines",
+ "name": "Wellspring",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [],
+ "parts": []
+}

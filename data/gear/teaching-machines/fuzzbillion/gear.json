@@ -1,0 +1,452 @@
+{
+  "id": "teaching-machines/fuzzbillion",
+  "manufacturer": "Teaching Machines",
+  "model": "Fuzzbillion",
+  "description": "Analogue distortion for guitar, bass and synthesizers, set with a row of numbered switches",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 170,
+    "heightMm": 80,
+    "depthMm": 147
+  },
+  "body": {
+    "widthMm": 170,
+    "depthMm": 147,
+    "heightMm": 60,
+    "frontHeightMm": 36,
+    "edgeMm": 1.5,
+    "feetMm": 4,
+    "color": "#161618"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "switch1",
+        "label": "Number switch 1",
+        "xMm": 19.34,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch2",
+        "label": "Number switch 2",
+        "xMm": 29.36,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch3",
+        "label": "Number switch 3",
+        "xMm": 39.55,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch4",
+        "label": "Number switch 4",
+        "xMm": 49.75,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch5",
+        "label": "Number switch 5",
+        "xMm": 59.95,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch6",
+        "label": "Number switch 6",
+        "xMm": 69.97,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch7",
+        "label": "Number switch 7",
+        "xMm": 79.99,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch8",
+        "label": "Number switch 8",
+        "xMm": 90.19,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch9",
+        "label": "Number switch 9",
+        "xMm": 100.21,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch10",
+        "label": "Number switch 10",
+        "xMm": 110.23,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "switch11",
+        "label": "Number switch 11",
+        "xMm": 120.42,
+        "yMm": 27.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.6,
+        "color": "#0b0b0c",
+        "riseMm": 2,
+        "keycap": {
+          "widthMm": 6.2,
+          "heightMm": 8.2
+        },
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "default": "0"
+      },
+      {
+        "id": "level",
+        "label": "Output level",
+        "xMm": 148.55,
+        "yMm": 24.96,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#e8571c",
+        "bodyColor": "#e8571c",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.92,
+        "riseMm": 20
+      },
+      {
+        "id": "bypass",
+        "label": "Bypass footswitch",
+        "xMm": 84.38,
+        "yMm": 98.45,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11,
+        "color": "#d5d8da",
+        "riseMm": 16,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Output",
+        "xMm": 68.56,
+        "yMm": 40.17,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13.5,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "levelLeft",
+        "label": "Guitar / line level (output)",
+        "xMm": 133.03,
+        "yMm": 41.19,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5,
+        "color": "#17181a",
+        "riseMm": 2,
+        "options": [
+          "Guitar",
+          "Line"
+        ],
+        "default": "Guitar"
+      }
+    ]
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "input",
+        "label": "Input",
+        "xMm": 79.7,
+        "yMm": 40.17,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13.5,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "levelRight",
+        "label": "Guitar / line level (input)",
+        "xMm": 13.08,
+        "yMm": 41.19,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5,
+        "color": "#17181a",
+        "riseMm": 2,
+        "options": [
+          "Guitar",
+          "Line"
+        ],
+        "default": "Guitar"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://teachingmachines.co.uk/product/fuzzbillion/",
+      "label": "Maker's page: 170 x 60 x 147 mm, Boss style 9 V supply, pictures of top, back and both sides"
+    }
+  ]
+}

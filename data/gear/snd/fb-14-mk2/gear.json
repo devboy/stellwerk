@@ -1,0 +1,421 @@
+{
+  "id": "snd/fb-14-mk2",
+  "manufacturer": "SND",
+  "model": "FB-14 Filterbank Mono MKII",
+  "description": "Mono fixed filter bank of fourteen inductive bands, in one rack unit",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 483,
+    "heightMm": 45,
+    "depthMm": 75
+  },
+  "body": {
+    "widthMm": 483,
+    "depthMm": 58,
+    "heightMm": 44.3,
+    "edgeMm": 0.8,
+    "feetMm": 0,
+    "color": "#333a41"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": []
+  },
+  "front": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "inputGain",
+        "label": "Input gain",
+        "xMm": 42.57,
+        "yMm": 26.2,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band1",
+        "label": "Filter 35 Hz",
+        "xMm": 69.58,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band2",
+        "label": "Filter 65 Hz",
+        "xMm": 96.12,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band3",
+        "label": "Filter 105 Hz",
+        "xMm": 122.65,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band4",
+        "label": "Filter 160 Hz",
+        "xMm": 149.34,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band5",
+        "label": "Filter 240 Hz",
+        "xMm": 175.88,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band6",
+        "label": "Filter 360 Hz",
+        "xMm": 202.57,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band7",
+        "label": "Filter 540 Hz",
+        "xMm": 229.26,
+        "yMm": 25.89,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band8",
+        "label": "Filter 800 Hz",
+        "xMm": 255.9,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band9",
+        "label": "Filter 1.2 kHz",
+        "xMm": 282.63,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band10",
+        "label": "Filter 1.8 kHz",
+        "xMm": 308.88,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band11",
+        "label": "Filter 2.7 kHz",
+        "xMm": 335.45,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band12",
+        "label": "Filter 4 kHz",
+        "xMm": 362.18,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band13",
+        "label": "Filter 7 kHz",
+        "xMm": 388.59,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "band14",
+        "label": "Filter 12 kHz",
+        "xMm": 415.0,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "outputLevel",
+        "label": "Output level",
+        "xMm": 441.57,
+        "yMm": 26.34,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 10,
+        "diameterMm": 16,
+        "color": "#121315",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.72,
+        "riseMm": 17
+      },
+      {
+        "id": "bypass",
+        "label": "Bypass",
+        "xMm": 428.36,
+        "yMm": 12.19,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 4.4,
+        "color": "#0d0e10",
+        "riseMm": 4,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 27.16,
+        "y": 9.84,
+        "diameterMm": 5.5,
+        "color": "#202226"
+      },
+      {
+        "x": 27.16,
+        "y": 34.94,
+        "diameterMm": 5.5,
+        "color": "#202226"
+      },
+      {
+        "x": 456.66,
+        "y": 12.19,
+        "diameterMm": 5.5,
+        "color": "#202226"
+      },
+      {
+        "x": 456.66,
+        "y": 38.28,
+        "diameterMm": 5.5,
+        "color": "#202226"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "output",
+        "label": "Signal output",
+        "xMm": 228.2,
+        "yMm": 30.42,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "input",
+        "label": "Signal input",
+        "xMm": 268.26,
+        "yMm": 30.42,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 123.39,
+        "y": 41.28,
+        "diameterMm": 4.5,
+        "color": "#1a1c1f"
+      },
+      {
+        "x": 356.72,
+        "y": 41.28,
+        "diameterMm": 4.5,
+        "color": "#1a1c1f"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "http://www.s-n-d.com/fb-14_mk2/FB-14_mk2%20user%20manual.pdf",
+      "label": "Maker's manual: controls, the fourteen bands, 12 V AC supply"
+    },
+    {
+      "url": "https://schneidersladen.de/en/snd-fb-14-filterbank-mono-mkii",
+      "label": "Dealer's straight pictures of front and back"
+    },
+    {
+      "url": "https://www.musicstore.com/en_US/USD/SND-FB-14-MkII-mono-Fixed-Filterbank/art-SYN0008012-000",
+      "label": "Depth 58 mm, as a web search summary quoted the listing (not fetched)"
+    }
+  ]
+}

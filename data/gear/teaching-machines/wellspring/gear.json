@@ -1,0 +1,491 @@
+{
+  "id": "teaching-machines/wellspring",
+  "manufacturer": "Teaching Machines",
+  "model": "Wellspring",
+  "description": "Analogue stereo spring reverb with delay, modulation and a filter, standing on the desk or in a rack",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 437,
+    "heightMm": 143,
+    "depthMm": 218
+  },
+  "body": {
+    "widthMm": 437,
+    "depthMm": 200,
+    "heightMm": 133,
+    "edgeMm": 1.5,
+    "feetMm": 10,
+    "color": "#141416"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": []
+  },
+  "front": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "guitarInput",
+        "label": "Guitar input",
+        "xMm": 91.84,
+        "yMm": 31.59,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13.5,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": [
+      {
+        "id": "inputLevel",
+        "label": "Input",
+        "xMm": 26.91,
+        "yMm": 31.88,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 53.82,
+        "yMm": 30.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "On"
+      },
+      {
+        "id": "inputType",
+        "label": "Input line / guitar",
+        "xMm": 109.1,
+        "yMm": 31.3,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Line",
+          "Guitar"
+        ],
+        "default": "Guitar"
+      },
+      {
+        "id": "outputLevel",
+        "label": "Output",
+        "xMm": 410.67,
+        "yMm": 31.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "time1",
+        "label": "Delay time 1",
+        "xMm": 27.49,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "time2",
+        "label": "Delay time 2",
+        "xMm": 53.82,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "feedback",
+        "label": "Delay feedback",
+        "xMm": 91.55,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "modDelay",
+        "label": "Modulation delay",
+        "xMm": 152.39,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 2,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "modFilter",
+        "label": "Modulation filter",
+        "xMm": 190.71,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "modSpeed",
+        "label": "Modulation speed",
+        "xMm": 228.15,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "frequency",
+        "label": "Filter frequency",
+        "xMm": 303.62,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "filterMix",
+        "label": "Filter dry / wet",
+        "xMm": 336.38,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "springMix",
+        "label": "Springs dry / wet",
+        "xMm": 373.23,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "intensity",
+        "label": "Magic intensity",
+        "xMm": 409.5,
+        "yMm": 105.59,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 21,
+        "color": "#161719",
+        "bodyColor": "#161719",
+        "grip": "knurled",
+        "mark": "triangle",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.9,
+        "riseMm": 18
+      },
+      {
+        "id": "follow",
+        "label": "Delay 2 follows delay 1 / free",
+        "xMm": 72.25,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Follow 1",
+          "Free"
+        ],
+        "default": "Free"
+      },
+      {
+        "id": "pingPong",
+        "label": "Delay parallel / ping pong",
+        "xMm": 109.39,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Parallel",
+          "Ping pong"
+        ],
+        "default": "Parallel"
+      },
+      {
+        "id": "lfoType",
+        "label": "Modulation wave: ramp / sine",
+        "xMm": 129.28,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Ramp",
+          "Sine"
+        ],
+        "default": "Sine"
+      },
+      {
+        "id": "delaySync",
+        "label": "Modulation delay sync L+R / invert",
+        "xMm": 169.65,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Sync L+R",
+          "Invert"
+        ],
+        "default": "Sync L+R"
+      },
+      {
+        "id": "filterSync",
+        "label": "Modulation filter sync L+R / invert",
+        "xMm": 207.67,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "Sync L+R",
+          "Invert"
+        ],
+        "default": "Sync L+R"
+      },
+      {
+        "id": "speedRange",
+        "label": "Modulation speed x1 / x10",
+        "xMm": 245.41,
+        "yMm": 104.71,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 6,
+        "options": [
+          "x1",
+          "x10"
+        ],
+        "default": "x1"
+      },
+      {
+        "id": "filterType",
+        "label": "Filter type",
+        "xMm": 272.9,
+        "yMm": 106.18,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "default": 3,
+        "diameterMm": 21,
+        "color": "#0e0f11",
+        "bodyColor": "#0e0f11",
+        "grip": "bar",
+        "mark": "line",
+        "markColor": "#e8e8e6",
+        "riseMm": 22,
+        "startDeg": -60,
+        "endDeg": 30
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 9.07,
+        "y": 21.94,
+        "diameterMm": 8.5,
+        "color": "#b9bcbf"
+      },
+      {
+        "x": 427.93,
+        "y": 21.94,
+        "diameterMm": 8.5,
+        "color": "#b9bcbf"
+      },
+      {
+        "x": 10.24,
+        "y": 110.27,
+        "diameterMm": 8.5,
+        "color": "#b9bcbf"
+      },
+      {
+        "x": 426.46,
+        "y": 109.98,
+        "diameterMm": 8.5,
+        "color": "#b9bcbf"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "inL",
+        "label": "Input L / mono",
+        "xMm": 156.92,
+        "yMm": 83.29,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inR",
+        "label": "Input R",
+        "xMm": 195.63,
+        "yMm": 83.29,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outL",
+        "label": "Output L",
+        "xMm": 257.52,
+        "yMm": 83.29,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outR",
+        "label": "Output R",
+        "xMm": 295.94,
+        "yMm": 83.29,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.5,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "modulation",
+        "label": "Modulation CV in (-5 to +5 V)",
+        "xMm": 327.03,
+        "yMm": 84.23,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 8
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://teachingmachines.co.uk/product/wellspring/",
+      "label": "Maker's page: 3U, 20 cm deep, external supply, pictures of front and back"
+    }
+  ]
+}

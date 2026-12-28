@@ -1,0 +1,480 @@
+{
+ "variants": {
+  "fieldtone/weaver-handheld.top": {
+   "panel": "#3c431f",
+   "ink": "#f2f0e4",
+   "sun": "#f0602a",
+   "dark": "#101113",
+   "finish": "powder"
+  }
+ },
+ "maker": "Fieldtone",
+ "name": "Weaver",
+ "title": false,
+ "sign": false,
+ "type": {
+  "all": {
+   "weight": 650
+  }
+ },
+ "print": [
+  {
+   "text": "input",
+   "at": [
+    14.5,
+    3.6
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     14.7,
+     0.0
+    ],
+    [
+     14.7,
+     2.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  },
+  {
+   "text": "9v",
+   "at": [
+    31.8,
+    3.6
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     32.0,
+     0.0
+    ],
+    [
+     32.0,
+     2.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  },
+  {
+   "text": "clock",
+   "at": [
+    49.2,
+    3.6
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     49.4,
+     0.0
+    ],
+    [
+     49.4,
+     2.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  },
+  {
+   "ring": [
+    29.0,
+    5.8
+   ],
+   "r": 0.9,
+   "color": "$ink"
+  },
+  {
+   "text": "+",
+   "at": [
+    29.0,
+    5.8
+   ],
+   "cap": 0.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "ring": [
+    35.0,
+    5.8
+   ],
+   "r": 0.9,
+   "color": "$ink"
+  },
+  {
+   "text": "−",
+   "at": [
+    35.0,
+    5.8
+   ],
+   "cap": 0.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     29.9,
+     5.8
+    ],
+    [
+     34.1,
+     5.8
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "ring": [
+    32.0,
+    5.8
+   ],
+   "r": 0.5,
+   "color": "#f2f0e4",
+   "fill": "#f2f0e4"
+  },
+  {
+   "ring": [
+    9.2,
+    14.0
+   ],
+   "r": 5.6,
+   "color": "#c9cbce",
+   "fill": "#c9cbce"
+  },
+  {
+   "ring": [
+    9.2,
+    14.0
+   ],
+   "r": 4.6,
+   "color": "#17181a",
+   "fill": "#17181a"
+  },
+  {
+   "line": [
+    [
+     14.8,
+     14.8
+    ],
+    [
+     20.4,
+     16.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  },
+  {
+   "text": "mic",
+   "at": [
+    23.6,
+    16.3
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     40.4,
+     19.3
+    ],
+    [
+     33.5,
+     19.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     49.2,
+     20.4
+    ],
+    [
+     54.8,
+     20.6
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4,
+   "arrow": "end"
+  },
+  {
+   "text": "texture",
+   "at": [
+    33.1,
+    23.1
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "rhythm",
+   "at": [
+    54.4,
+    16.1
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "weaver",
+   "at": [
+    63.4,
+    17.8
+   ],
+   "cap": 2.6,
+   "color": "$sun",
+   "weight": 700,
+   "rotate": -90
+  },
+  {
+   "text": "fieldtone",
+   "at": [
+    63.4,
+    46.5
+   ],
+   "cap": 2.4,
+   "color": "$dark",
+   "weight": 700,
+   "rotate": -90
+  },
+  {
+   "ring": [
+    48.6,
+    41.5
+   ],
+   "r": 11.3,
+   "color": "$sun"
+  },
+  {
+   "dial": [
+    48.6,
+    41.5
+   ],
+   "r": 6.0,
+   "count": 24,
+   "length": 4.4,
+   "color": "$sun",
+   "from": -172.5,
+   "to": 172.5
+  },
+  {
+   "ring": [
+    49.0,
+    41.5
+   ],
+   "r": 5,
+   "color": "#0c0d0f",
+   "fill": "#0c0d0f"
+  },
+  {
+   "dial": [
+    38.2,
+    82.5
+   ],
+   "r": 19.6,
+   "count": 49,
+   "length": 3.0,
+   "color": "$sun",
+   "from": -130,
+   "to": 130
+  },
+  {
+   "dial": [
+    38.2,
+    82.5
+   ],
+   "r": 23.2,
+   "count": 13,
+   "length": 6.0,
+   "color": "$sun",
+   "from": -110,
+   "to": 110
+  },
+  {
+   "arc": [
+    38.2,
+    82.5
+   ],
+   "r": 20.4,
+   "color": "$sun",
+   "weight": 0.4,
+   "from": -130,
+   "to": 130
+  },
+  {
+   "ring": [
+    20.0,
+    93.5
+   ],
+   "r": 2.0,
+   "color": "$sun"
+  },
+  {
+   "ring": [
+    50.2,
+    99.6
+   ],
+   "r": 3.2,
+   "color": "$sun"
+  },
+  {
+   "text": "record",
+   "at": [
+    6.0,
+    99.6
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     17.8,
+     91.8
+    ],
+    [
+     4.6,
+     97.5
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4,
+   "arrow": "end"
+  },
+  {
+   "text": "reset",
+   "at": [
+    22.0,
+    109.4
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     28.2,
+     98.0
+    ],
+    [
+     22.8,
+     106.8
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4,
+   "arrow": "end"
+  },
+  {
+   "text": "output",
+   "at": [
+    13.1,
+    114.6
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "phones",
+   "at": [
+    18.8,
+    117.0
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "on/off",
+   "at": [
+    47.0,
+    115.5
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "level",
+   "at": [
+    50.5,
+    117.8
+   ],
+   "cap": 1.7,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     15.6,
+     119.6
+    ],
+    [
+     15.6,
+     122.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     49.7,
+     119.6
+    ],
+    [
+     49.7,
+     122.0
+    ]
+   ],
+   "color": "$sun",
+   "weight": 0.4
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 49.0,
+   "y": 41.5,
+   "d": 5.4,
+   "color": "#ff6a1f",
+   "lit": true
+  }
+ ]
+}

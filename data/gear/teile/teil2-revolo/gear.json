@@ -1,0 +1,329 @@
+{
+  "id": "teile/teil2-revolo",
+  "manufacturer": "TEILE Elektronik",
+  "model": "TEIL2 Revolo",
+  "description": "Reverb and tremolo pedal for DJs, with sends for a spring tank",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 120,
+    "heightMm": 55,
+    "depthMm": 110
+  },
+  "body": {
+    "widthMm": 120,
+    "depthMm": 101,
+    "heightMm": 35,
+    "edgeMm": 2,
+    "feetMm": 6,
+    "color": "#bfc0c3"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "reverb",
+        "label": "Reverb",
+        "xMm": 21.12,
+        "yMm": 17.47,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "character",
+        "label": "Character",
+        "xMm": 46.88,
+        "yMm": 17.47,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "length",
+        "label": "Length",
+        "xMm": 73.14,
+        "yMm": 17.47,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "air",
+        "label": "Air",
+        "xMm": 98.8,
+        "yMm": 17.47,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "noise",
+        "label": "Noise",
+        "xMm": 46.88,
+        "yMm": 44.81,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "tremolo",
+        "label": "Tremolo",
+        "xMm": 73.14,
+        "yMm": 44.81,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "tempo",
+        "label": "Tempo",
+        "xMm": 98.8,
+        "yMm": 44.81,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "filter",
+        "label": "Filter (high pass)",
+        "xMm": 60.01,
+        "yMm": 85.18,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16,
+        "color": "#121214",
+        "bodyColor": "#121214",
+        "grip": "fluted",
+        "mark": "bar",
+        "markColor": "#f6f6f4",
+        "faceShare": 0.66,
+        "riseMm": 14
+      },
+      {
+        "id": "mixWet",
+        "label": "Mix / wet",
+        "xMm": 21.32,
+        "yMm": 32.97,
+        "kind": "switch",
+        "options": [
+          "Mix",
+          "Wet"
+        ],
+        "default": "Mix",
+        "diameterMm": 7.2,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 7.2,
+          "heightMm": 5
+        },
+        "axis": "horizontal"
+      },
+      {
+        "id": "momentary",
+        "label": "Momentary / on-off",
+        "xMm": 21.32,
+        "yMm": 51.82,
+        "kind": "switch",
+        "options": [
+          "Mom",
+          "Onf"
+        ],
+        "default": "Onf",
+        "diameterMm": 7.2,
+        "color": "#141416",
+        "keycap": {
+          "widthMm": 5,
+          "heightMm": 7.2
+        }
+      },
+      {
+        "id": "onOff",
+        "label": "ONF button",
+        "xMm": 21.32,
+        "yMm": 78.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 24,
+        "color": "#0b0b0d",
+        "riseMm": 10,
+        "bezel": "#1c1d20"
+      },
+      {
+        "id": "tap",
+        "label": "TAP button",
+        "xMm": 98.6,
+        "yMm": 78.96,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 24,
+        "color": "#0b0b0d",
+        "riseMm": 10,
+        "bezel": "#1c1d20"
+      }
+    ]
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "inL",
+        "label": "In L",
+        "xMm": 13.72,
+        "yMm": 20.04,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.6,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inR",
+        "label": "In R",
+        "xMm": 33.95,
+        "yMm": 20.04,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.6,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outL",
+        "label": "Out L",
+        "xMm": 86.26,
+        "yMm": 20.04,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.6,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outR",
+        "label": "Out R",
+        "xMm": 106.2,
+        "yMm": 20.04,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.6,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "send",
+        "label": "Spring tank send",
+        "xMm": 47.97,
+        "yMm": 23.69,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round",
+        "nutColor": "#17181a"
+      },
+      {
+        "id": "return",
+        "label": "Spring tank return",
+        "xMm": 72.05,
+        "yMm": 23.69,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 8,
+        "nut": "round",
+        "nutColor": "#17181a"
+      }
+    ],
+    "controls": [],
+    "sockets": [
+      {
+        "socket": "usb-c",
+        "x": 60.01,
+        "y": 20.33,
+        "widthMm": 9.4
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://teile.life/products/teil2",
+      "label": "Maker's page: 120 x 110 x 55 mm with knobs, pictures of top and back"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0949/7483/7078/files/TEIL2-Revolo-Manual.pdf",
+      "label": "Maker's manual: every control and jack, USB-C power"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "id": "cosmotronic/messor-pedal",
+  "manufacturer": "Cosmotronic",
+  "model": "Messor Pedal",
+  "description": "Analogue stereo compressor pedal with a filtered, external sidechain",
+  "kind": [
+    "effect"
+  ],
+  "size": {
+    "widthMm": 94,
+    "heightMm": 55,
+    "depthMm": 120
+  },
+  "body": {
+    "widthMm": 94,
+    "depthMm": 120,
+    "heightMm": 38,
+    "edgeMm": 4,
+    "feetMm": 2,
+    "color": "#1b2913"
+  },
+  "top": {
+    "finish": "custom",
+    "ports": [],
+    "controls": [
+      {
+        "id": "mix",
+        "label": "Mix (dry / wet)",
+        "xMm": 18.76,
+        "yMm": 17.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 10,
+        "diameterMm": 14.2,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 15
+      },
+      {
+        "id": "threshold",
+        "label": "Threshold",
+        "xMm": 46.9,
+        "yMm": 17.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 14.2,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 15
+      },
+      {
+        "id": "ratio",
+        "label": "Ratio",
+        "xMm": 75.77,
+        "yMm": 17.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 14.2,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 15
+      },
+      {
+        "id": "attack",
+        "label": "Attack",
+        "xMm": 32.74,
+        "yMm": 42.39,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 3,
+        "diameterMm": 10.4,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "release",
+        "label": "Release",
+        "xMm": 61.07,
+        "yMm": 42.39,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 10.4,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "scFilter",
+        "label": "Sidechain filter frequency",
+        "xMm": 46.81,
+        "yMm": 63.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 8,
+        "diameterMm": 10.4,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 13
+      },
+      {
+        "id": "filterMode",
+        "label": "Sidechain filter low / high pass",
+        "xMm": 46.99,
+        "yMm": 76.49,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "diameterMm": 7,
+        "options": [
+          "LP",
+          "HP"
+        ],
+        "default": "HP",
+        "axis": "horizontal"
+      },
+      {
+        "id": "makeupGain",
+        "label": "Make-up gain",
+        "xMm": 18.76,
+        "yMm": 74.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 14.2,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 15
+      },
+      {
+        "id": "inputGain",
+        "label": "Input gain",
+        "xMm": 75.32,
+        "yMm": 74.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 14.2,
+        "color": "#111113",
+        "bodyColor": "#111113",
+        "grip": "fluted",
+        "mark": "line",
+        "markColor": "#f2f2f0",
+        "faceShare": 0.85,
+        "riseMm": 15
+      },
+      {
+        "id": "bypass",
+        "label": "Bypass footswitch",
+        "xMm": 46.9,
+        "yMm": 104.09,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#d5d8da",
+        "riseMm": 16,
+        "options": [
+          "Off",
+          "On"
+        ],
+        "default": "Off"
+      }
+    ]
+  },
+  "left": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "outMono",
+        "label": "Out mono",
+        "xMm": 38.06,
+        "yMm": 19,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outStereo",
+        "label": "Out stereo",
+        "xMm": 59.26,
+        "yMm": 19,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "right": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "inMono",
+        "label": "In mono",
+        "xMm": 81.94,
+        "yMm": 19,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inStereo",
+        "label": "In stereo",
+        "xMm": 60.74,
+        "yMm": 19,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "back": {
+    "finish": "custom",
+    "ports": [
+      {
+        "id": "sidechain",
+        "label": "External sidechain in",
+        "xMm": 47.55,
+        "yMm": 19,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://cosmotronic.nl/modules/messor-pedal/",
+      "label": "Maker's page: 94 x 120 x 55 mm, power, controls, straight picture of the top"
+    },
+    {
+      "url": "https://www.elevatorsound.com/product/cosmotronic-messor-stereo-compressor-pedal/",
+      "label": "Dealer: inputs, outputs and the external sidechain input"
+    }
+  ]
+}
