@@ -3,6 +3,7 @@ package app
 import (
 	"archive/zip"
 	"bytes"
+	"cmp"
 	"context"
 	"errors"
 	"slices"
@@ -67,7 +68,7 @@ func (a App) identifyOwn(data []byte) contract.FileIdentity {
 		if a.ports.Gear != nil && a.knows(file.Table.Desk) != nil {
 			return contract.FileIdentity{Kind: contract.FoundNewer}
 		}
-		// A desk goes by its racks.
+		// A desk goes by its own name, or else by its racks.
 		names := []string{}
 		for _, thing := range file.Table.Desk.Things {
 			if thing.Gear != "" {
@@ -76,7 +77,7 @@ func (a App) identifyOwn(data []byte) contract.FileIdentity {
 				names = append(names, file.Table.Racks[thing.Rack].Name)
 			}
 		}
-		found.Name, found.Racks = strings.Join(names, " and "), len(names)
+		found.Name, found.Racks = cmp.Or(file.Table.Desk.Name, strings.Join(names, " and ")), len(names)
 	case archive.KindEverything:
 		for _, version := range file.Workspace.Versions {
 			if version.DeletedAt == "" {
