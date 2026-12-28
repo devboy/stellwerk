@@ -1,6 +1,6 @@
 import { UNDO_STEPS } from '../model/limits.ts';
 import { shownCode, type PairingCode } from './wire/code.ts';
-import { PAIRING_WAIT_MS } from './wire/protocol.ts';
+import { PAIRING_WAIT_MS, PUBLIC_PAGE } from './wire/protocol.ts';
 
 /** The bridge as the release of this tag carries it. */
 export const releaseUrl = (tag: string, repository = 'devboy/stellwerk') =>
@@ -8,11 +8,14 @@ export const releaseUrl = (tag: string, repository = 'devboy/stellwerk') =>
 const TERMINAL = 'Run this in a terminal.';
 
 /**
- * What starts the bridge: the package released with this version of the app, or the file a build of one's own has
- * packed, which has to be told the page it is served from.
+ * What starts the bridge for the page at this origin: the package released with this version of the app, or the file a
+ * build of one's own has packed. The released one takes the public page unasked; any other page has to be named to it.
  */
-export const bridgeCommand = (file: string | undefined, origin: string, version: string) =>
-  file ? `npx -y file:${file} --page ${origin}` : `npx -y ${releaseUrl(`v${version}`)}`;
+export const bridgeCommand = (file: string | undefined, origin: string, version: string) => {
+  const bridge = file ? `file:${file}` : releaseUrl(`v${version}`);
+  const page = file || origin !== PUBLIC_PAGE ? ` --page ${origin}` : '';
+  return `npx -y ${bridge}${page}`;
+};
 
 export type Client = 'claude' | 'codex' | 'omp' | 'pi';
 

@@ -1,7 +1,6 @@
 /** What the program is started with, and so which pages may connect to it. */
 import { parseArgs } from 'node:util';
-
-export const PUBLIC_PAGE = 'https://devboy.github.io';
+import { PUBLIC_PAGE } from '../src/agent/wire/protocol.ts';
 
 export const HELP = `stellwerk-mcp: lets a coding agent patch in the Stellwerk page you have open (MCP server on stdio).
 

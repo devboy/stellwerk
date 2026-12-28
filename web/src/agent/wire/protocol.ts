@@ -17,6 +17,8 @@ export const portsNamed = (written: string | undefined) => (written ? written.sp
 export const portsOfBuild = (testHooks: string | undefined, written: string | undefined) =>
   testHooks ? portsNamed(written) : AGENT_PORTS;
 export const AGENT_PATH = '/agent';
+/** The origin of the public page, the only one a bridge takes unless it is started with another. */
+export const PUBLIC_PAGE = 'https://devboy.github.io';
 /** Where a bridge on this port listens, as the page's content rule names it in `connect-src`. */
 export const agentOrigin = (port: number) => `ws://127.0.0.1:${port}`;
 export const agentUrl = (port: number) => `${agentOrigin(port)}${AGENT_PATH}`;

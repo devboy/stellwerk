@@ -23,10 +23,18 @@ test('a build with a bridge file of its own offers that file for its own page, a
   }
 });
 
-test('a public build installs the bridge of its own version, never whatever is latest', () => {
-  const url = `https://github.com/devboy/stellwerk/releases/download/v${manifest.version}/stellwerk-mcp.tgz`;
-  for (const { value, install } of clientsFor(bridgeCommand(undefined, 'https://devboy.github.io', manifest.version)))
-    assert.ok(install.endsWith(`-- npx -y ${url}`), value);
+const releasedUrl = `https://github.com/devboy/stellwerk/releases/download/v${manifest.version}/stellwerk-mcp.tgz`;
+const releasedFor = (origin: string) => clientsFor(bridgeCommand(undefined, origin, manifest.version));
+
+test('the public page installs the bridge of its own version, never whatever is latest', () => {
+  for (const { value, install } of releasedFor('https://devboy.github.io'))
+    assert.ok(install.endsWith(`-- npx -y ${releasedUrl}`), value);
+});
+
+test('any other page names itself to the released bridge, by the address it is open at', () => {
+  for (const origin of ['http://127.0.0.1:8123', 'http://localhost:8123', 'https://patch.example.org'])
+    for (const { value, install } of releasedFor(origin))
+      assert.ok(install.endsWith(`-- npx -y ${releasedUrl} --page ${origin}`), `${value} at ${origin}`);
 });
 
 test('the release notes name the same pinned file, and only a commit of main is released', () => {

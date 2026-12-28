@@ -10,7 +10,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import type { PairingCode } from '../src/agent/wire/code.ts';
 import { EDITS, jsonSchemaOf } from '../src/model/edits/list.ts';
 import { bundle } from './bundle.ts';
-import { PUBLIC_PAGE } from './args.ts';
+import { PUBLIC_PAGE } from '../src/agent/wire/protocol.ts';
 import { fakePage, freePort, LOCAL_ORIGIN } from './fakePage.ts';
 import * as words from './words.ts';
 

@@ -10,7 +10,8 @@ import {
   MAX_FRAME_BYTES,
   MAX_UNPAIRED_FRAME_BYTES,
 } from '../src/agent/wire/protocol.ts';
-import { PUBLIC_PAGE, readArgs } from './args.ts';
+import { PUBLIC_PAGE } from '../src/agent/wire/protocol.ts';
+import { readArgs } from './args.ts';
 import type { Channel } from './channel.ts';
 import { fakeClock } from './fakeClock.ts';
 import { freePort, knock, LOCAL_ORIGIN, until } from './fakePage.ts';
