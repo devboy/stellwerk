@@ -2,6 +2,7 @@
   "id": "divkid/path",
   "manufacturer": "DivKid",
   "model": "Path",
+  "aliases": ["Vostok Instruments x DivKid Path"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,
