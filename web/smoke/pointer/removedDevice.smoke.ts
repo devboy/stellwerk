@@ -12,11 +12,12 @@ scenario('pointer: the views switch after a device left the desk', startServer, 
   await page.goto(server.url);
   await app.seeIn3D();
   await hand.atRest();
-  // Only moving views hold on to what moves. Switched on once 3D is open: opening it with them takes minutes where it is
-  // drawn in software.
-  await page.getByRole('button', { name: 'Display' }).click();
-  await page.getByRole('switch', { name: 'Animations' }).click();
-  await page.keyboard.press('Escape');
+  /** Only a moving change of view holds on to what moves; everything else is quicker without. */
+  const animations = async () => {
+    await page.getByRole('button', { name: 'Display' }).click();
+    await page.getByRole('switch', { name: 'Animations' }).click();
+    await page.keyboard.press('Escape');
+  };
 
   const switchTo = async (see: () => Promise<unknown>) => {
     await page.keyboard.press('v');
@@ -35,11 +36,13 @@ scenario('pointer: the views switch after a device left the desk', startServer, 
   };
 
   // Taken off in the flat view, and back by undo.
+  await animations();
   await to2D();
   await device.click({ position: { x: 4, y: 4 } });
   await takeOff();
   await gone();
   await to3D();
+  await animations();
   await app.undo();
   await to2D();
   await device.waitFor();
