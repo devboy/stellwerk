@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { useGear } from '../../client/gear';
 import { pageDesks } from '../../client/store/pageDesks';
+import { pageGearShelf } from '../../client/store/pageGearShelf';
 import { pageRackList } from '../../client/store/pageRackList';
 import { useKept } from '../../client/store/useKept';
 import { counted } from '../../model/counted';
@@ -28,12 +28,14 @@ export type DeskRow = {
 export function useDeskRows(workbench: Workbench, shown: boolean) {
   const desks = useKept(pageDesks, held => held, shown),
     list = useKept(pageRackList, held => held.value, shown),
-    gear = useGear(shown);
+    gear = useKept(pageGearShelf, held => held, shown);
   const latest = useRef(workbench);
   latest.current = workbench;
-  const known = new Map(gear.map(device => [device.id, device]));
-  // Until the gear is read, a device has no name to be called by, so no desk is grouped.
-  const listed = list && listDesks((gear.length && desks.value?.desks.map(({ desk }) => desk)) || [], list);
+  const known = new Map(gear.value?.map(device => [device.id, device]));
+  // Half known, racks would stand in one place now and in another a moment later, under the keys and the pointer. So
+  // nothing is listed until all is read. Where desks or gear cannot be read, the racks are listed by themselves.
+  const ready = !!list && !!(desks.value || desks.trouble) && !!(gear.value || gear.trouble);
+  const listed = ready ? listDesks((gear.value && desks.value?.desks.map(({ desk }) => desk)) || [], list) : null;
   const rows: DeskRow[] = (listed?.desks ?? [])
     .map(({ desk, racks }) => {
       const devices = devicesOn(desk, known),
@@ -58,6 +60,7 @@ export function useDeskRows(workbench: Workbench, shown: boolean) {
     // By name, so that a change of one of them moves no other.
     .sort((a, b) => a.name.localeCompare(b.name));
   return {
+    ready,
     rows,
     others: listed?.others ?? [],
     open(id: string) {

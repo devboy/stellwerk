@@ -236,6 +236,7 @@ Faceplates, cables and names that a film or a prepared shot is about are always 
 One rule for 2D and 3D: `views/stageLight.ts`. At rest, and with something selected, the picture stays as bright as it is.
 
 - A cable that steps back, for whatever reason and in 2D and 3D, becomes see-through so that the jacks under it can be read, and lays no shadow; its plugs keep more of themselves. Pointing at it brings it forward.
+- A click takes what is seen on top: a cable drawn across a jack is chosen there, and the jack is reached beside it. With a cable in hand it is the jack that is meant.
 - A chosen cable says where it goes: all others step back, in the rack and between the things on a desk, its two jacks are ringed and the menu names them. Choosing another cable moves this, several chosen with Shift all stay, and clicking beside them or Escape ends it. This includes the cable that was just plugged in.
 - Cable in the hand: the rack sinks into dusk, other cables step back, every jack its plug goes into gets a ring, in 2D and 3D: a whole line around an input, a broken one around an output, stronger where it completes the cable, a step dimmer where a plug is in it already and in a rack that is not worked on; the module it starts from and the one under the pointer are lit.
 - Focus: the module comes to the front, what feeds it stands on its left, what it feeds on its right, joined by their cables. In 2D the same, laid flat. Only what stands there can be patched; F steps back with the cable still in hand.
