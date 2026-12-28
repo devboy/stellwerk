@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "dato/drum.left": {
+      "panel": "#5f8f86",
+      "ink": "#f7f7f5",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "print": [],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}
