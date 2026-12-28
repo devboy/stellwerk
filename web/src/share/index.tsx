@@ -11,17 +11,12 @@ const PhotoMode = lazySheet(photoMode),
 
 /** Showing the rack to others: photos, short films, and a page with a link preview. None of it changes the project or leaves this computer. */
 export function useShare(workbench: Workbench): Feature {
-  const { sheet, openSheet, setView } = workbench,
+  const { sheet, openSheet } = workbench,
     photo = useRef<PhotoModeState>(null),
     page = useRef<PageDeskState>(null);
   usePartsAtHand();
   const now = useRef(workbench);
   now.current = workbench;
-  /** Pictures are taken of the studio as 3D shows it: rack, desk, room and light. So 3D is shown while they are made. */
-  const openInStudio = (sheet: typeof PHOTO | typeof PAGE) => {
-    setView('3D');
-    openSheet(sheet);
-  };
   const inside = useMemo(() => {
     const leave = () => now.current.openSheet(null);
     return [...photoActions(photo, leave), ...pageActions(page, leave)];
@@ -35,7 +30,7 @@ export function useShare(workbench: Workbench): Feature {
         words: 'picture camera film video screenshot instagram export',
         group: 'Share',
         keys: ['h'],
-        run: () => openInStudio(PHOTO),
+        run: () => openSheet(PHOTO),
       },
       {
         id: 'share.page',
@@ -43,7 +38,7 @@ export function useShare(workbench: Workbench): Feature {
         words: 'link website publish export preview send copy url',
         group: 'Share',
         keys: ['u'],
-        run: () => openInStudio(PAGE),
+        run: () => openSheet(PAGE),
       },
       ...inside.filter(({ during }) => during === sheet),
     ],

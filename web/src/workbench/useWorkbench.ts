@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { studioGate } from '../view3d/studioGate';
 import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
 import type { SceneProps } from '../views/scene';
@@ -282,6 +283,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         notify,
         animations,
         scene3D: reports.scene3D,
+        borrowStudio: studioGate.borrow,
         menuCableId,
         deskCableId: desk.menuCableId,
         followed,

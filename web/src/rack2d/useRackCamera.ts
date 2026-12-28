@@ -90,6 +90,8 @@ export function useRackCamera(
     return framed.current.camera;
   };
   const onCover = () => {
+    // What has the picture to itself for a while, as photo mode does, leaves the plan where it was.
+    if (canvas.current!.closest('[data-exclusive]')) return;
     const was = covered.current,
       now = coveredStage(canvas.current!);
     covered.current = now;

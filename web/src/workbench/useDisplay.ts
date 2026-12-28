@@ -4,7 +4,7 @@ import type { FrameRate } from '../frames/pace';
 import { pictureFrames } from '../frames/pictureFrames';
 import type { Sharpness } from '../rack3d/sharpness';
 import { useSoundSwitch } from '../sound';
-import { studioGate, useStudioHeld } from '../view3d/studioGate';
+import { studioGate, useStudioHeld, useStudioSeen } from '../view3d/studioGate';
 import type { CablesShown } from '../views/scene';
 import type { View } from './api';
 import { usePreference } from '../client/preferences';
@@ -16,7 +16,8 @@ export const useInterfaceSize = () => usePreference<InterfaceSize>('interfaceSiz
 export function useDisplay() {
   const [chosenView, chooseView] = usePreference<View>('view', '3D');
   const held = useStudioHeld(),
-    view: View = held ? '2D' : chosenView;
+    // A picture framed in the 3D view shows that one while it is made, whatever was chosen.
+    view: View = useStudioSeen() ? '3D' : held ? '2D' : chosenView;
   const setView = useCallback(
     (next: View) => {
       if (next === '3D') studioGate.open();

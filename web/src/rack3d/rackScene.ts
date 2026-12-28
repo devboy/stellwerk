@@ -374,6 +374,8 @@ export function createRackScene(
     sharpen,
     complete: () => complete,
     disposed: () => disposed,
+    inView: () => active,
+    settle: () => frame.settle(),
     sync,
     syncDue: () => due.rack,
     dressed(back) {

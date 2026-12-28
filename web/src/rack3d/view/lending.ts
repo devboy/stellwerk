@@ -84,6 +84,10 @@ export type LendingParts = {
   /** Whether the first picture is there, and whether the rack is gone meanwhile. */
   complete(): boolean;
   disposed(): boolean;
+  /** Whether the rack is what is looked at. Where it is not, no frame moves anything on. */
+  inView(): boolean;
+  /** Brings what a view has changed into the picture at once, as frames would. */
+  settle(): void;
   /** Brings the rack in line with the props if it isn't. Returns whether it had to. */
   sync(): void;
   syncDue(): boolean;
@@ -151,9 +155,14 @@ export function createLending(parts: LendingParts) {
   };
   return async function lend(own: () => Scene3DProps, until: AbortSignal): Promise<LentScene | null> {
     // Whatever is away from its place in the rack goes home first.
-    while ((!parts.complete() || views.takesOver()) && !parts.disposed() && !until.aborted)
+    // One that is not looked at is put up at once instead: folded out into the flat view it would wait there for ever.
+    while ((!parts.complete() || (parts.inView() && views.takesOver())) && !parts.disposed() && !until.aborted)
       await new Promise(resolve => setTimeout(resolve, LOOK_AGAIN_MS));
     if (parts.disposed() || until.aborted || costume.worn()) return null;
+    if (!parts.inView()) {
+      views.stand();
+      parts.settle();
+    }
     const { presentation, studioEnvironment } = own();
     look.arrival.end();
     const wear = (next: Costume | null) => {
