@@ -222,6 +222,12 @@
 		"e203712b23afe9d3",
 		"f8bc19407077b59e"
 	],
+	"acid-rain-technology/ripsaw": [
+		"7960a2d15f6716b1"
+	],
+	"acid-rain-technology/ziggurat": [
+		"02c97884abb07a11"
+	],
 	"acidlab/m303": [
 		"07bdd9883a53d685"
 	],
@@ -2523,6 +2529,12 @@
 		"16e9c4428b28f99e",
 		"77bd416b5c28436b"
 	],
+	"macbeth-studio-systems/x-series-mk2-backend-filter": [
+		"d2744ab5b149e928"
+	],
+	"macbeth-studio-systems/x-series-mk2-dual-oscillator": [
+		"862cfaffd0cdc5a5"
+	],
 	"make-noise/brains": [
 		"71a07ea334544bfc"
 	],
@@ -3543,6 +3555,9 @@
 		"6d7c0f5846d29efc",
 		"a9bac0a35fb262d7"
 	],
+	"random-source/serge-mixer-dual-vca": [
+		"2c670ffa9a29c8a8"
+	],
 	"random-source/serge-new-timbral-oscillator": [
 		"24c2258e6cd7f9c2",
 		"e3bdfb9dc2cf4eeb"
@@ -3636,6 +3651,9 @@
 	],
 	"rossum-electro-music/panharmonium": [
 		"139067114ce2d905"
+	],
+	"ryk-modular/side-fx": [
+		"08391bc5a766c257"
 	],
 	"ryk-modular/vector-wave": [
 		"4577d9f562d2146a",
