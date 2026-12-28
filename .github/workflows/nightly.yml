@@ -1,0 +1,130 @@
+name: Nightly walk
+
+# Walks through everything on main once a night, on one of GitHub's Macs, whose graphics card draws the studio as people see
+# it. What goes wrong twice is in the summary of the run; it becomes issues only where the variable NIGHTLY_ISSUES is `on`.
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      walks:
+        description: Names of walks, for only those
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  # Built here, so that the Mac only walks.
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.days.outputs.now }}
+      news: ${{ steps.days.outputs.news }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # What was online a day ago, for the walks over an update.
+      - id: days
+        run: |
+          now=$(git rev-parse HEAD)
+          before=$(git rev-list -1 --first-parent --before='24 hours ago' HEAD)
+          {
+            echo "now=$now"
+            echo "before=$before"
+            echo "news=$([ "$now" = "$before" ] && echo false || echo true)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/toolchain
+      - uses: ./.github/actions/make-with-faces
+        with:
+          target: site BASE=/ VITE_TEST_HOOKS=1
+      - run: |
+          mkdir -p build/night && mv build/site build/night/now
+          git worktree add -q --detach build/earlier '${{ steps.days.outputs.before }}'
+          FACES_CACHE="$PWD/build/faces" make -C build/earlier site BASE=/ VITE_TEST_HOOKS=1
+          mv build/earlier/build/site build/night/before
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages
+          path: build/night
+          include-hidden-files: true
+          retention-days: 1
+
+  walk:
+    needs: pages
+    if: needs.pages.outputs.news == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: build/night
+      - env:
+          WALKS: ${{ inputs.walks }}
+        # Names of walks are single words, to be taken apart here.
+        run: node --experimental-strip-types web/walk/night/run.ts build/night/now build/night/before build/walk $WALKS
+      - if: always()
+        run: cat build/walk/night.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: walk
+          path: build/walk
+          retention-days: 7
+
+  # Macs are few at GitHub. Where none has come after a quarter of an hour the night is left out, and never waits for the next.
+  patience:
+    needs: pages
+    if: needs.pages.outputs.news == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - id: mac
+        run: |
+          for _ in $(seq 30); do
+            sleep 30
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" -q '.jobs[] | select(.name == "walk") | .conclusion // .status')
+            # GitHub gives up by itself too, at about the same time.
+            case "$state" in cancelled) break ;; queued | waiting | pending | '') ;; *) exit 0 ;; esac
+          done
+          echo "No Mac came within a quarter of an hour: nothing was walked this night." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "came=false" >> "$GITHUB_OUTPUT"
+      # A step of its own: the summary is kept when the one before has ended.
+      - if: steps.mac.outputs.came == 'false'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel"
+
+  issues:
+    needs: [pages, walk]
+    if: vars.NIGHTLY_ISSUES == 'on' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: walk
+          path: build/walk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types web/walk/night/tell.ts build/walk/findings.json '${{ needs.pages.outputs.commit }}'
