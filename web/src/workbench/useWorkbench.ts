@@ -187,7 +187,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
   const fromHand = (work: () => void) => {
     if (desk.held) desk.putBack();
-    else if (hand.hand.kind === 'empty') work();
+    // A cable that is being saved is made, though the hand still shows it: Undo waits its turn and takes that back.
+    else if (hand.hand.kind === 'empty' || hand.saving()) work();
     else hand.putBack();
   };
   /** Nothing that was about the rack in view goes along to another one. */

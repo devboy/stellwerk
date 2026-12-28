@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DeskCable, DeskEnd, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { cableHome, endName, savedAsIs, type DeskParts } from '../model/desk/cables.ts';
@@ -27,8 +27,7 @@ type Away = { plugged: DeskEnd; moving: DeskCable | null };
  * said about a cable in the hand goes on holding; only what a jack does is decided here.
  */
 export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, notify, onPlugged }: Options) {
-  const [away, setAway] = useState<Away | null>(null),
-    saving = useRef(false);
+  const [away, setAway] = useState<Away | null>(null);
   const carried = hand.hand.kind === 'cable' ? hand.hand.cable : null;
   useEffect(() => {
     if (!carried) setAway(null);
@@ -56,7 +55,7 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
 
   /** Plugs the held end in here. */
   async function connect(to: DeskEnd) {
-    if (!carried || saving.current) return;
+    if (!carried || hand.saving()) return;
     if (!plugged) {
       setAway({ plugged: to, moving: null });
       return;
@@ -73,11 +72,12 @@ export function useDeskCable({ hand, project, parts, cables, atHand, carryOut, n
       ends = { from: jackRef(plugged), to: jackRef(to), color },
       title = `Patched ${endName(parts, plugged)} to ${endName(parts, to)}`;
     // As with a cable of the rack, the hand keeps it until it is saved, so that there is never none to see.
-    saving.current = true;
-    const made = await carryOut(
-      cable ? { name: 'replug_cable', params: { cable, ...ends } } : { name: 'plug_cable', params: ends },
-      { title, brings: carried.kind === 'replug' ? undefined : carried.tags },
-    ).finally(() => (saving.current = false));
+    const made = await hand.holding(() =>
+      carryOut(cable ? { name: 'replug_cable', params: { cable, ...ends } } : { name: 'plug_cable', params: ends }, {
+        title,
+        brings: carried.kind === 'replug' ? undefined : carried.tags,
+      }),
+    );
     if (!made.done && made.why !== 'unchanged') return;
     hand.putBack();
     if (made.done && home === 'desk') onPlugged(made.value as string);
