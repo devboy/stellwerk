@@ -62,6 +62,8 @@ test('a chosen thing of the desk shows its grip with an empty hand, and in the h
   const things = [{ id: 't', name: 'Octatrack MKII' }],
     desk = { things, selectedThing: 't', inHand: null } as unknown as NonNullable<(typeof rest)['desk']>;
   assert.deepEqual(overlayContent({ ...rest, desk }, knob, false).thing, { takes: 't', label: null });
+  const screwedOn = { ...desk, fixedThing: 't' };
+  assert.equal(overlayContent({ ...rest, desk: screwedOn }, knob, false).thing.takes, null);
   const hovered = { ...desk, selectedThing: null, pointedThing: 't' };
   assert.deepEqual(overlayContent({ ...rest, desk: hovered }, knob, false).thing.label, { title: 'Octatrack MKII' });
   const held = { ...desk, inHand: { thing: 't', fits: false, why: 'The rack stands there' } };

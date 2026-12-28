@@ -24,9 +24,15 @@ export const inSteps = (place: Place): Place => ({ ...place, x: place.x / STEP, 
 
 export const placeAt = (place: Place, { x, z }: Point): Place => ({ ...place, x: snapped(x), z: snapped(z) });
 
-/** `loose` are the modules of a rack that are not in its case. */
-export type Standing = { thing: Thing; name: string; place: Place; loose?: readonly Loose[] } & Footprint;
-export type Measured = Pick<Standing, 'size' | 'beside' | 'loose'>;
+/** `loose` are the modules of a rack that are not in its case; `hangs` says its sides can take the cable holder. */
+export type Standing = {
+  thing: Thing;
+  name: string;
+  place: Place;
+  loose?: readonly Loose[];
+  hangs?: boolean;
+} & Footprint;
+export type Measured = Pick<Standing, 'size' | 'beside' | 'loose' | 'hangs'>;
 
 /** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
 export const present = (things: readonly Thing[], atHand: string, deleted: ReadonlySet<string>): readonly Thing[] =>

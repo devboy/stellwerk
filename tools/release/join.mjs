@@ -105,9 +105,6 @@ async function bringIn(pulls) {
   console.log(
     `${names} on main as ${commit.slice(0, 8)}, ${(await checked('main', commit)) ? 'published' : 'NOT PUBLISHED'}`,
   );
-  // What is built on one of them is offered against main by GitHub once its branch is gone.
-  for (const { headRefName } of merged)
-    succeeds('git', '-C', repository, 'push', '-q', 'origin', '--delete', headRefName);
 }
 
 const pulls = ready(numbers.map(pullRequest));

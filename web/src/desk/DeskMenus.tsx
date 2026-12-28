@@ -3,13 +3,13 @@ import type { DeskEnd } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Workbench } from '../workbench/api.ts';
 import type { MenuField } from '../workbench/useSelection.ts';
-import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
+import { DeskCableMenu, ThingMenu, type HolderWay } from './DeskMenu.tsx';
 
 type Props = {
   workbench: Workbench;
   cable: DeskCableView | undefined;
-  /** `leaves` is false for what has to stay. */
-  thing: { id: string; name: string; leaves: boolean } | undefined;
+  /** `leaves` is false for what has to stay, `moves` for what goes with its rack. */
+  thing: { id: string; name: string; leaves: boolean; moves?: boolean; ways?: readonly HolderWay[] } | undefined;
   name(end: DeskEnd): string;
   field: { field: MenuField; serial: number } | null;
   onColor(cable: string, color: string): void;
@@ -40,7 +40,8 @@ export function DeskMenus({ workbench, cable, thing, name, field, onColor, onNot
   return thing ? (
     <ThingMenu
       name={thing.name}
-      onTake={() => on.onTake(thing.id)}
+      onTake={thing.moves === false ? undefined : () => on.onTake(thing.id)}
+      ways={thing.ways}
       onRemove={thing.leaves ? () => on.onTakeAway(thing.id) : undefined}
     />
   ) : null;

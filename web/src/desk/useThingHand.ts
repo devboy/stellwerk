@@ -3,7 +3,7 @@ import { aThing } from '../model/desk/thingWords.ts';
 import { DESK_GRID, type DeskOp, type Place } from '../generated/contracts.ts';
 import type { Point } from '../model/desk/outline.ts';
 import { turnedBy } from '../model/desk/place.ts';
-import { onDesk } from '../model/desk/studio.ts';
+import { onDesk, studioOp, type StudioKind } from '../model/desk/studio.ts';
 import { inSteps, placeAt, whyNot, type Standing } from '../model/desk/layout.ts';
 
 /** `grip` is where it is held, from its middle; null until the pointer first says where it is. */
@@ -38,7 +38,8 @@ export function useThingHand(
     why,
     take(thing: string, grip: Point | null) {
       const taken = standing.find(item => item.thing.id === thing);
-      if (taken) setHeld({ thing, place: taken.place, grip });
+      // What is screwed to a rack is not carried about by itself.
+      if (taken && !('hung' in taken && taken.hung)) setHeld({ thing, place: taken.place, grip });
     },
     /**
      * The thing goes along with the pointer from where it was taken hold of, and does not jump to it: a handle can be far
@@ -70,7 +71,7 @@ export function useThingHand(
         place = inSteps(now.place);
       await change(
         'studio' in now
-          ? [...makeWay(things), { studio: { kind: now.studio as string, place } }]
+          ? [...makeWay(things), studioOp(now.studio as StudioKind, place)]
           : [
               { place: { thing: now.thing.id, place } },
               ...makeWay(things.map(item => (item.thing.id === now.thing.id ? now : item))),
