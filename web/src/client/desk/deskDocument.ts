@@ -40,7 +40,9 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     lastChange: null,
   };
   let history: Record<Way, DeskStep[]> = { undo: [], redo: [] },
-    loaded = false;
+    loaded = false,
+    /** The history kept was not that of the desk read: the window that saved it may only just be keeping it. */
+    awaited = false;
   const listeners = new Set<() => void>();
   const set = (next: Partial<DeskDocumentState>) => {
     state = { ...state, ...next };
@@ -55,12 +57,16 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
     const { desks, damaged } = await store.desksNow();
     if (damaged.includes(id)) throw new Error('The desk cannot be read. It was left as it is.');
     const found = desks.find(({ desk }) => desk.id === id);
-    if (loaded && (found?.revision ?? '') === state.revision) return;
-    const kept = await histories.read(id);
+    const same = loaded && (found?.revision ?? '') === state.revision;
+    // Again only while there is no step of its own, which what is read would replace.
+    if (same && (!awaited || history.undo.length || history.redo.length)) return;
+    const kept = await histories.read(id),
+      matches = kept?.etag === (found?.revision ?? '');
     // What was done here meanwhile is newer than what was read, and so are its steps.
-    if (state.busy || state.revision !== before) return;
+    if (state.busy || state.revision !== before || (same && !matches)) return;
+    awaited = !matches;
     // One that is not kept has its history too: the step that left it bare can be taken back.
-    history = kept?.etag === (found?.revision ?? '') ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
+    history = matches ? { undo: kept.undo, redo: kept.redo } : { undo: [], redo: [] };
     loaded = true;
     set({
       desk: found?.desk ?? emptyDesk(id),

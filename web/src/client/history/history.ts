@@ -103,6 +103,9 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
       if (!found.step && !found.mayOwn(atHand)) return null;
       const step = found.step ?? { at: 0, parts: [{ id: atHand, from: undefined, to: undefined }] },
         documents = await Promise.all(step.parts.map(({ id }) => (away.has(id) ? null : document(id))));
+      // Another window tells of a change before it has kept the steps of it, which may have come by now.
+      const [only] = documents;
+      if (found.step && !step.deleted && documents.length === 1 && only && !only.has(way)) await only.obstacle();
       // A step of one part whose history is gone, as after a change elsewhere, is past.
       if (step.deleted || step.parts.length > 1 || documents[0]?.has(way)) return { steps, step, documents, away };
       if (!found.step) return null;
