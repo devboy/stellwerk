@@ -9,6 +9,7 @@ import { CABLE_CLEARANCE, heldArch, type CableAnchor } from './cableRoute.ts';
 import { NEW_CABLE, seatKey, type CableSeats } from './cableSeats.ts';
 import type { Obstacle } from './obstacles.ts';
 import { CONTACT_LENGTH } from './plugShapes.ts';
+import { createSway, type Sway } from './sway.ts';
 
 /** Where the plug in the hand should be: what it points at, and how far off that it floats. */
 export type HandPose = CableAnchor & { lift: number };
@@ -84,6 +85,9 @@ function plugAtStart(points: readonly Point3[]): CableAnchor {
   };
 }
 
+const between = (from: CableAnchor, to: CableAnchor) =>
+  new THREE.Vector3().addVectors(from.position, to.position).multiplyScalar(0.5);
+
 const pluggedSeat = (hand: CableInHand, seats: CableSeats) =>
   hand.kind === 'loose'
     ? undefined
@@ -101,6 +105,8 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     rope: Rope;
     /** The line that is drawn: the rope's, or near its jacks the arch it will stand in. */
     line: Point3[];
+    /** What keeps the arch from moving as stiffly as it is worked out. */
+    sway: Sway;
     /** The end that is not in the hand. Without an endpoint it hangs freely. */
     other: { endpoint: Endpoint | null; anchor: CableAnchor; lift: number };
     loose: HandPose;
@@ -127,7 +133,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
   const pushOut = (point: Point3) => {
     for (const obstacle of obstacles) obstacle.pushOut(point, CABLE_CLEARANCE);
   };
-  const draw = ({ body, rope, line, other, loose }: Held, shake: number) => {
+  const draw = ({ body, rope, line, sway, other, loose }: Held, shake: number) => {
     if (!other.endpoint) other.anchor = plugAtStart(rope.points);
     const lifts = [other.lift, loose.lift + shake] as const,
       // With one end hanging free there is no arch to stand in.
@@ -139,6 +145,12 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       into.x = arch ? point.x + (arch.x - point.x) * part : point.x;
       into.y = arch ? point.y + (arch.y - point.y) * part : point.y;
       into.z = arch ? point.z + (arch.z - point.z) * part : point.z;
+      // Most in the middle, and nothing where it leaves the plugs.
+      const along = index / (rope.points.length - 1),
+        give = part * 16 * along * along * (1 - along) * (1 - along);
+      into.x += sway.offset.x * give;
+      into.y += sway.offset.y * give;
+      into.z += sway.offset.z * give;
     });
     body.pose(line, [other.anchor, loose], lifts);
   };
@@ -207,6 +219,7 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
       body,
       rope,
       line: rope.points.map(point => ({ ...point })),
+      sway: createSway(between(other.anchor, loose)),
       other,
       loose,
       wanted: { ...loose, position: loose.position.clone(), normal: loose.normal.clone() },
@@ -350,7 +363,8 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
         }
         if (other.endpoint) rope.holdStart(ropeEnd(other.anchor, other.lift));
         rope.holdEnd(ropeEnd(loose, loose.lift + shake));
-        if (rope.step(seconds) || moved) {
+        const swaying = animated && held.sway.follow(between(other.anchor, loose), seconds);
+        if (rope.step(seconds) || moved || swaying) {
           draw(held, shake);
           moved = true;
         }
