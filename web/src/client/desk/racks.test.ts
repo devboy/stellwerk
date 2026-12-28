@@ -869,7 +869,7 @@ test('a rack that is not in view leaves the other desk it was the last one of, a
   await here.take('rack');
   await racks.undo();
   await racks.takeDesk('on-b');
-  assert.deepEqual(standing(racks).sort(), ['b', 'one']);
+  assert.deepEqual(standing(racks)?.sort(), ['b', 'one']);
 });
 
 test('a deletion that cannot be saved in the list leaves the rack on its desk', async () => {
@@ -883,7 +883,7 @@ test('a deletion that cannot be saved in the list leaves the rack on its desk', 
       throw new Error('full');
     }),
   );
-  assert.deepEqual(standing(racks).sort(), ['one', 'rack']);
+  assert.deepEqual(standing(racks)?.sort(), ['one', 'rack']);
 });
 
 test('a deletion that cannot be undone in the list stays the next step', async () => {
@@ -901,7 +901,7 @@ test('a deletion that cannot be undone in the list stays the next step', async (
   assert.deepEqual(standing(racks), ['one']);
   desks.setDeleted = real;
   assert.equal(await racks.undo(), true);
-  assert.deepEqual(standing(racks).sort(), ['one', 'rack']);
+  assert.deepEqual(standing(racks)?.sort(), ['one', 'rack']);
 });
 
 test('a deletion kept by an older tab is still taken back, and what is kept here stays a list to it', async () => {
