@@ -481,7 +481,9 @@ export function createCameraDirector({
         toSee = wanted;
         wake();
         return;
+      // Nothing is out of reach in 3D for the flat view's chips to name.
       case 'actual':
+      case 'reach':
         return;
       default:
         nudge(wanted.to);

@@ -6,3 +6,5 @@
   font: 620 12px/1 var(--font); font-stretch: 96%; white-space: nowrap;
 }
 .k-keys .k-icon { stroke-width: 1.9; }
+/* A full stop at text size reads as punctuation beside the words, not as a key. */
+.k-keys kbd[data-key='.'] { align-content: center; padding-bottom: 11px; font-size: 22px; }

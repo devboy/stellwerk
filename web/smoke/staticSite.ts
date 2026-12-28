@@ -18,13 +18,16 @@ const TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 };
 
-export async function serveFolder(folder: string, base: string): Promise<Served> {
+/** `folder` may be asked anew for each file, so that another build can take its place under an open page. */
+export async function serveFolder(folder: string | (() => string), base: string): Promise<Served> {
   const server = createServer(async (request, response) => {
     const { pathname } = new URL(request.url!, 'http://site');
     const path = pathname.startsWith(base) && normalize(decodeURIComponent(pathname.slice(base.length - 1)));
     try {
       if (!path) throw new Error('outside the site');
-      const content = await readFile(join(folder, path.endsWith('/') ? `${path}index.html` : path));
+      const content = await readFile(
+        join(typeof folder === 'string' ? folder : folder(), path.endsWith('/') ? `${path}index.html` : path),
+      );
       response
         .writeHead(200, {
           'content-type': TYPES[extname(path.endsWith('/') ? 'index.html' : path)] ?? 'application/octet-stream',
