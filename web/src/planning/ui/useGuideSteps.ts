@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { Workbench } from '../../workbench/api';
 import type { RackMark, Shown } from '../../model/marks';
 import { countEverywhere, stepWords } from '../../model/cableCount';
+import { NOTHING_PATCHED } from '../../model/patched';
 import { indexProject } from '../../model/projectIndex';
 import type { Project } from '../../generated/contracts';
 import { rackDuring } from '../model/rackDuring';
@@ -47,11 +48,13 @@ export function useGuideSteps(
   isOpen: boolean,
   pair: Pair | null,
   at: string | null,
+  /** The steps ticked off while there is no rack whose list could keep them. */ ticked: ReadonlySet<string>,
 ) {
-  const open = planner && { id: planner.open.id, project: workbench.project };
+  const rack = workbench.rack,
+    open = planner?.open && rack ? { id: planner.open.id, project: rack.project } : null;
   const before = useVersionProject(isOpen && pair ? pair.before : null, open),
     after = useVersionProject(isOpen && pair ? pair.after : null, open);
-  const project = isOpen ? workbench.project : null,
+  const project = (isOpen && rack?.project) || null,
     wiring = isOpen ? workbench.wiring : null;
   const steps = useMemo(
     () =>
@@ -64,11 +67,13 @@ export function useGuideSteps(
           : null,
     [pair, before.project, after.project, wiring],
   );
-  const subject = pair?.after ?? planner?.open.id ?? '',
-    done = useMemo(
+  /** The version that keeps what is done. */
+  const subject = pair?.after ?? planner?.open?.id ?? null,
+    kept = useMemo(
       () => new Set(planner?.workspace.versions.find(({ id }) => id === subject)?.guideDone),
       [planner?.workspace, subject],
-    );
+    ),
+    done = subject === null ? ticked : kept;
   const step = steps?.find(({ key }) => key === at) ?? steps?.find(({ key }) => !done.has(key)) ?? steps?.[0],
     index = step ? steps!.indexOf(step) : -1;
 
@@ -82,12 +87,12 @@ export function useGuideSteps(
     () =>
       !pair && steps
         ? countEverywhere(
-            workbench.project,
-            workbench.around?.cables ?? [],
+            rack?.project ?? NOTHING_PATCHED,
+            rack?.around.cables ?? workbench.desk?.cables ?? [],
             new Set(steps.flatMap(({ cableId }) => cableId ?? [])),
           )
         : null,
-    [pair, steps, workbench.project, workbench.around],
+    [pair, steps, rack?.project, rack?.around, workbench.desk],
   );
   const shown = useMemo(
     () =>

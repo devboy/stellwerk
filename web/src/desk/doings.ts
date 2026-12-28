@@ -7,7 +7,7 @@ import type { Chosen } from './useChosen.ts';
 export type Situation = {
   chosen: Chosen;
   standing: readonly Standing[];
-  atHand: string;
+  /** The rack at hand, or null. */ atHand: string | null;
   /** There is a desk to show. */
   shown: boolean;
   quiet: boolean;
@@ -72,7 +72,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     quiet: now.quiet,
     roams,
     shown: now.shown,
-    takeRackAway: acts.canTakeAway(now.atHand) ? acts.takeRackAway : null,
+    takeRackAway: now.atHand !== null && acts.canTakeAway(now.atHand) ? acts.takeRackAway : null,
     choose: acts.choose,
     thing:
       roams && item
@@ -129,7 +129,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     nextThing:
       roams && now.shown
         ? () => {
-            const next = order[(order.indexOf(device ?? now.atHand) + 1) % order.length]!;
+            const next = order[(order.indexOf(device ?? now.atHand ?? '') + 1) % order.length]!;
             if (racks.some(other => other.thing.id === next)) acts.openRack(next);
             else acts.goTo({ on: 'thing', thing: next });
           }

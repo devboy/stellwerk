@@ -1,5 +1,5 @@
 import { oneModule } from '../../model/selection.ts';
-import type { Action } from '../api.ts';
+import type { Action, RackInView } from '../api.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 import { firstModule, jackAfter, neighbour, type Direction } from '../rackWays.ts';
 import type { CablesShown } from '../../views/scene.ts';
@@ -18,12 +18,11 @@ const ARROWS: Record<Direction, [hp: number, rows: number]> = {
   down: [0, 1],
 };
 
-/** Selecting by keys, looking closer, and where the camera stands. */
-export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
-  const { empty, primary, jack, knob, carriesCable, cables, carriesModules } = chosen;
-  const { project, selection } = w;
-  /** With a cable in the hand or chosen, the numbers are its colours. */
-  const colouring = carriesCable || cables.length > 0;
+/** Selecting modules and jacks by keys, and looking closer at one. */
+function moduleLooks(w: WorkbenchInside, rack: RackInView, chosen: Chosen): Action[] {
+  const { empty, primary, jack, knob, carriesModules } = chosen;
+  const { project } = rack,
+    { selection } = w;
   /** A cable that was just plugged in is selected instead of its module, but in focus the module is still the one meant. */
   const here = primary ?? w.focusedId;
   const stepJack = (step: 1 | -1) => {
@@ -107,24 +106,39 @@ export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
       when: () => !knob,
       run: () => arrow(direction),
     })),
+  ];
+}
+
+/** Selecting by keys, looking closer, and where the camera stands. */
+export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
+  const { carriesCable, cables } = chosen,
+    { rack } = w;
+  /** With a cable in the hand or chosen, the numbers are its colours. */
+  const colouring = carriesCable || cables.length > 0;
+  return [
+    ...(rack ? moduleLooks(w, rack, chosen) : []),
     {
       id: 'view.switch',
-      title: w.view === '2D' ? 'Show the rack in 3D' : 'Show the rack in 2D',
+      title: `Show the ${rack ? 'rack' : 'desk'} in ${w.view === '2D' ? '3D' : '2D'}`,
       words: '2d 3d',
       group: 'Look around',
       keys: ['v'],
       run: () => w.setView(w.view === '2D' ? '3D' : '2D'),
     },
-    {
-      id: 'view.rack',
-      title: 'Show the whole rack',
-      words: 'fit home',
-      group: 'Look around',
-      keys: ['0'],
-      when: () => !colouring,
-      run: () => w.camera({ to: 'rack' }),
-      hint: w.lost ? { label: 'Whole rack', rank: -1 } : undefined,
-    },
+    ...(rack
+      ? ([
+          {
+            id: 'view.rack',
+            title: 'Show the whole rack',
+            words: 'fit home',
+            group: 'Look around',
+            keys: ['0'],
+            when: () => !colouring,
+            run: () => w.camera({ to: 'rack' }),
+            hint: w.lost ? { label: 'Whole rack', rank: -1 } : undefined,
+          },
+        ] satisfies Action[])
+      : []),
     {
       id: 'view.closer',
       title: 'Closer',
@@ -143,15 +157,19 @@ export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
       repeats: true,
       run: () => w.camera({ to: 'further' }),
     },
-    {
-      id: 'view.actual',
-      title: 'Show the rack at 100%',
-      words: 'actual size zoom',
-      group: 'Look around',
-      keys: ['9'],
-      when: () => w.view === '2D' && !colouring,
-      run: () => w.camera({ to: 'actual' }),
-    },
+    ...(rack
+      ? ([
+          {
+            id: 'view.actual',
+            title: 'Show the rack at 100%',
+            words: 'actual size zoom',
+            group: 'Look around',
+            keys: ['9'],
+            when: () => w.view === '2D' && !colouring,
+            run: () => w.camera({ to: 'actual' }),
+          },
+        ] satisfies Action[])
+      : []),
     ...(
       [
         ['front', 'Look from the front'],

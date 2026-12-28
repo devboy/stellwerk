@@ -7,7 +7,7 @@ import { LinkShare } from './LinkShare.tsx';
 import { download } from './save.ts';
 import { usePageDesk, type PageDesk as Desk } from './usePageDesk.ts';
 import { useLive, type Live } from './live.ts';
-import type { Workbench } from '../../workbench/api.ts';
+import type { RackInView, Workbench } from '../../workbench/api.ts';
 import './share.css';
 
 function Result({ desk: { written, reveal } }: { desk: Desk }) {
@@ -37,12 +37,11 @@ function Result({ desk: { written, reveal } }: { desk: Desk }) {
   );
 }
 
+type Props = { workbench: Workbench; live: Live<Desk> };
+
 /** Everything about a share page on one screen: the words, what goes out, and the link as others will see it. */
-export default function PageDesk({ workbench, live }: { workbench: Workbench; live: Live<Desk> }) {
-  const desk = usePageDesk(workbench);
-  useLive(live, desk);
-  const { settings, change, address, patch, text, preview, fresh, work, canWrite, write, stop, close } = desk;
-  const folders = !!backend().computer;
+export default function PageDesk({ workbench, live }: Props) {
+  const { rack } = workbench;
   return (
     <div className="page-desk k-ui" role="dialog" aria-labelledby="page-desk-title">
       <header>
@@ -54,9 +53,22 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
             Send a link, or make a page others can look at. Neither publishes anything by itself.
           </p>
         </div>
-        <IconButton icon="close" label="Close" keys={['Esc']} side="left" onClick={close} />
+        <IconButton icon="close" label="Close" keys={['Esc']} side="left" onClick={() => workbench.openSheet(null)} />
       </header>
       <LinkShare workbench={workbench} />
+      {rack && <OwnPage workbench={workbench} rack={rack} live={live} />}
+    </div>
+  );
+}
+
+/** The page about the rack in view, with a picture of it. */
+function OwnPage({ workbench, rack, live }: Props & { rack: RackInView }) {
+  const desk = usePageDesk(workbench, rack);
+  useLive(live, desk);
+  const { settings, change, address, patch, text, preview, fresh, work, canWrite, write, stop } = desk;
+  const folders = !!backend().computer;
+  return (
+    <>
       <h3 className="k-heading page-desk__part">A page of its own</h3>
       <fieldset disabled={work !== null}>
         <TextField
@@ -96,7 +108,7 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
           on={settings.turn}
           onChange={turn => change({ turn })}
         />
-        {workbench.project.definitions.some(hasAddedPicture) && (
+        {rack.project.definitions.some(hasAddedPicture) && (
           <Toggle
             label="Your pictures"
             detail="Pictures you added to modules may belong to others. Without them the page shows the drawn faces"
@@ -151,6 +163,6 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
           </div>
         )}
       </div>
-    </div>
+    </>
   );
 }

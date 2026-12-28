@@ -1,3 +1,5 @@
+import { CASE_MODE, definitionOfSheet, HISTORY } from './api.ts';
+
 /** What an open sheet means for the rest of the studio. */
 type Rules = {
   /** It belongs to working in the rack, so whatever is in the hand stays there. */
@@ -22,3 +24,12 @@ const SHEETS: Readonly<Record<string, Rules>> = {
 };
 
 export const sheetRules = (sheet: string | null): Rules => (sheet !== null && SHEETS[sheet]) || {};
+
+/** The sheets about the rack in view, of the workbench and of its features. */
+const OF_RACK: ReadonlySet<string> = new Set([
+  ...['modules', 'place', 'library', 'library:import', 'case', CASE_MODE, HISTORY, 'photo'],
+  ...['planning.facts', 'planning.compare', 'planning.patches', 'planning.new-rack', 'planning.import'],
+]);
+
+export const needsRack = (sheet: string | null): boolean =>
+  sheet !== null && (OF_RACK.has(sheet) || definitionOfSheet(sheet) !== undefined);

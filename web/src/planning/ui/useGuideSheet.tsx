@@ -12,17 +12,21 @@ const GUIDE = 'planning.guide';
 
 /** Leads through a patch, or through the way from one version to another, one thing at a time at the real rack. */
 export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
-  const [pair, setPair] = useState<Pair | null>(null),
+  const [asked, setPair] = useState<Pair | null>(null),
+    [ticked, setTicked] = useState<ReadonlySet<string>>(new Set()),
     [at, setAt] = useState<string | null>(null),
     [printing, setPrinting] = useState(false);
   const list = useRef<HTMLDivElement>(null),
     [listed, setListed] = useState(false),
     [wholeNote, setWholeNote] = useState(false);
-  const isOpen = workbench.sheet === GUIDE;
-  const guide = useGuideSteps(workbench, planner, isOpen, pair, at),
+  const isOpen = workbench.sheet === GUIDE,
+    { rack } = workbench,
+    // A rebuild is of the rack in view, so it goes with that one.
+    pair = rack ? asked : null;
+  const guide = useGuideSteps(workbench, planner, isOpen, pair, at, ticked),
     { steps, step, index, subject, shown } = guide;
   /** Of a step elsewhere on the desk, the rack at hand holds nothing or one end. */
-  const inRack = step?.instanceIds.filter(id => workbench.project.instances.some(instance => instance.id === id)) ?? [],
+  const inRack = step?.instanceIds.filter(id => rack?.project.instances.some(instance => instance.id === id)) ?? [],
     /* A rebuild is of the rack at hand alone. */
     elsewhere = !pair && !!step?.ends && inRack.length < step.instanceIds.length;
   useScenery(workbench, isOpen, {
@@ -60,15 +64,23 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
     const next = steps?.[Math.max(0, Math.min(steps.length - 1, index + by))];
     if (next) setAt(next.key);
   };
+  const tick = (keys: readonly string[], isDone: boolean) => {
+    if (subject !== null) return void planner.markDone(subject, keys, isDone);
+    setTicked(current => {
+      const next = new Set(current);
+      for (const key of keys) next[isDone ? 'add' : 'delete'](key);
+      return next;
+    });
+  };
   const mark = (isDone: boolean) => {
     if (!step) return;
-    void planner.markDone(subject, [step.key], isDone);
+    tick([step.key], isDone);
     if (isDone) go(1);
     else setAt(step.key);
   };
   const restart = () => {
     setAt(steps?.[0]?.key ?? null);
-    void planner.markDone(subject, steps?.map(({ key }) => key) ?? [], false);
+    tick(steps?.map(({ key }) => key) ?? [], false);
   };
   const during = { during: GUIDE, group: 'Plan', when: () => !!step } as const;
   const actions: Action[] = [

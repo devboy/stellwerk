@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import type { Project } from '../generated/contracts.ts';
 import type { Around } from '../model/desk/around.ts';
-import type { RackInView, Workbench } from './api.ts';
+import type { RackInView } from './api.ts';
 
-type Parts = Omit<RackInView, 'project' | 'around' | 'history'> &
-  Workbench['history'] & {
-    /** Undefined, as `around` is null, while there is no rack. */ project: Project | undefined;
+type Parts = Omit<RackInView, 'id' | 'project' | 'around' | 'history'> &
+  RackInView['history'] & {
+    /** Null, as `project` is undefined and `around` null, while there is no rack. */ id: string | null;
+    project: Project | undefined;
     around: Around | null;
   };
 
@@ -22,7 +23,7 @@ export function useRackInView({
 }: Parts): RackInView | null {
   const history = useMemo(() => ({ past, future }), [past, future]);
   return useMemo(
-    () => (project && around ? { id, document, project, around, change, history, modulesLocked } : null),
+    () => (id !== null && project && around ? { id, document, project, around, change, history, modulesLocked } : null),
     [id, document, project, around, change, history, modulesLocked],
   );
 }

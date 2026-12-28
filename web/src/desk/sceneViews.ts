@@ -9,7 +9,7 @@ import type { Standing } from '../model/desk/layout.ts';
 
 type Things = {
   /** The thing everything else is measured and drawn against: the rack at hand. */
-  atHand: string;
+  atHand: string | null;
   standing: readonly Standing[];
   gear: ReadonlyMap<string, Gear>;
   racks: ReadonlyMap<string, Project>;
@@ -35,7 +35,7 @@ export function thingViews({ atHand, standing, gear, racks, aimed, valuesOf }: T
     const project = racks.get(thing.rack!);
     return project ? [{ ...base, kind: 'rack', rack: thing.rack!, project }] : [];
   });
-  return views.some(({ id }) => id === atHand) ? views : null;
+  return atHand === null || views.some(({ id }) => id === atHand) ? views : null;
 }
 
 export const cableViews = (cables: readonly DeskCable[], parts: DeskParts): DeskCableView[] =>
