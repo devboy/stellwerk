@@ -3,6 +3,7 @@ import type { Project } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
 import { pageDesks } from '../../client/store/pageDesks';
+import { NOT_LAST } from '../../client/history/history';
 import { asHere } from '../../model/desk/arrival';
 import { allOrNothing } from '../model/allOrNothing';
 import { deskName, deskStep, meets, type Member, type RackChoice } from '../model/deskArrival';
@@ -15,7 +16,7 @@ type DeskActions = Pick<Planner, 'saveDeskFile' | 'openDesk' | 'addExample'>;
 
 /** A desk with its racks, out into a file and in from one. */
 export function deskFileActions(context: PlannerContext): DeskActions {
-  const { latest, store, workspace, openId, attempt, say, settle, show } = context;
+  const { latest, store, workspace, openId, attempt, say, undoing, settle, show } = context;
   return {
     saveDeskFile: (desk, called) =>
       attempt(async () => {
@@ -81,7 +82,10 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         else await show({ id: first });
         // Seen as it will be after a reload.
         latest.current.camera({ to: first === undefined ? 'desk' : 'rack' });
-        say(`${name} ${members.length > 1 ? 'are' : 'is'} here`, changes ? () => latest.current.undo() : undefined);
+        say(
+          `${name} ${members.length > 1 ? 'are' : 'is'} here`,
+          changes ? undoing(await latest.current.nextStep()) : undefined,
+        );
         return true;
       }),
     addExample: ({ file, desk, members }, title) =>
@@ -107,8 +111,15 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           if (openId !== null) return show({ id: openId });
           return left ? latest.current.openDesk(left.id) : show(versions(workspace)[0]!);
         };
-        const takeOut = async () => (await goBack()) && latest.current.deleteDesk(id, racks);
-        say(`${title} is in your racks now`, () => void attempt(takeOut));
+        // Arriving is no step of its own, so what is noted is the one that was next when it had.
+        const then = await latest.current.nextStep();
+        const takeOut = async () => {
+          const inView = latest.current.rack?.id;
+          if (!inView || !racks.includes(inView) || (await latest.current.nextStep()) !== then)
+            throw new Error(NOT_LAST);
+          return (await goBack()) && (await latest.current.deleteDesk(id, racks)) !== null;
+        };
+        say(`${title} is in your racks now`, () => attempt(takeOut));
         return true;
       }),
   };

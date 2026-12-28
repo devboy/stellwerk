@@ -162,7 +162,7 @@ test('several deletions in a row are taken back one by one, wherever one is', as
 
 test('a deleted desk comes back after what was put there since is taken off', async () => {
   const { at, seen, first } = await studio();
-  assert.equal(await first.racks.deleteDesk('on-rack', ['b', 'rack']), true);
+  assert.notEqual(await first.racks.deleteDesk('on-rack', ['b', 'rack']), null);
   assert.deepEqual([seen().desks, seen().deleted], [{}, ['b', 'rack']]);
   const there = await at('desk/on-rack');
   await there.racks.changeDesk(device('two'), 'Added a device');

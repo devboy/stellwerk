@@ -67,12 +67,12 @@ export function useDeskRows(workbench: Workbench, shown: boolean) {
     rename: (id: string, name: string) => latest.current.renameDesk(id, name),
     remove(id: string) {
       const { name } = rows.find(row => row.id === id)!;
-      void latest.current.deleteDesk(id).then(done => {
-        if (done)
+      void latest.current.deleteDesk(id).then(step => {
+        if (step !== null)
           latest.current.notify({
             text: `Deleted ${name}`,
             ofOwnRacks: true,
-            action: { label: 'Undo', run: () => latest.current.undo() },
+            action: { label: 'Undo', run: () => void latest.current.undoStep(step) },
           });
       });
     },

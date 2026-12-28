@@ -12,6 +12,7 @@ import {
   taken,
   withNew,
   without,
+  elsewhere,
   withoutDouble,
   type DocumentId,
   type Part,
@@ -62,6 +63,8 @@ type Found = {
 };
 
 const NOTHING: Outcome = { done: false };
+/** What is said where one asks for a certain step back and another one is next. */
+export const NOT_LAST = 'This is not the last change any more';
 
 export function createHistory({ document, list, kept = stepsInMemory() }: Options) {
   let turn: Promise<unknown> = Promise.resolve();
@@ -124,13 +127,25 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
     return null;
   }
 
-  async function take(way: Way, sight: InSight): Promise<Outcome> {
+  /** Whether every document of the step is there with a step to take back. */
+  async function isThere({ parts }: Step, away: Found['away']): Promise<boolean> {
+    for (const { id } of parts) {
+      if (away.has(id)) return false;
+      const held = await document(id);
+      // Brought up to date first: another window may have taken the step back, or the whole desk away.
+      if (!held || (await held.obstacle()) || !held.has('undo')) return false;
+    }
+    return true;
+  }
+
+  async function take(way: Way, sight: InSight, only?: number | null): Promise<Outcome> {
     let found: Found | null;
     try {
       found = await find(way, sight);
     } catch (cause) {
       return { ...NOTHING, refused: messageOf(cause) };
     }
+    if (only !== undefined && found?.step.at !== only) return { ...NOTHING, refused: NOT_LAST };
     if (!found) return NOTHING;
     const { step, documents } = found,
       { parts, deleted } = step,
@@ -206,12 +221,14 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
   }
 
   return {
-    /** A step was made in these places. */
-    did: (step: Omit<Step, 'at'>, places: readonly Place[]): Promise<void> =>
+    /** A step was made in these places. Answers with when, which names it from now on. */
+    did: (step: Omit<Step, 'at'>, places: readonly Place[]): Promise<number> =>
       inTurn(async () => {
-        const steps = withNew(await kept.read(), step, places, Date.now());
+        const steps = withNew(await kept.read(), step, places, Date.now()),
+          { at } = steps.undo.at(-1)!;
         await kept.keep(steps);
-        deletedHere = step.deleted && !step.parts.length ? steps.undo.at(-1)!.at : null;
+        deletedHere = step.deleted && !step.parts.length ? at : null;
+        return at;
       }),
     /** A step was made and taken back at once. Each document is where it was, which may be stored as another revision. */
     gaveUp: (
@@ -226,8 +243,21 @@ export function createHistory({ document, list, kept = stepsInMemory() }: Option
     upcoming: (way: Way, sight: InSight): Promise<Step | null> =>
       // What cannot be read is said by whoever takes the step.
       inTurn(async () => (await find(way, sight).catch(() => null))?.step ?? null),
-    /** Takes one step back or forth. */
-    step: (way: Way, sight: InSight): Promise<Outcome> => inTurn(() => take(way, sight)),
+    /** Takes one step back or forth; with `only` that one and no other. */
+    step: (way: Way, sight: InSight, only?: number | null): Promise<Outcome> => inTurn(() => take(way, sight, only)),
+    /** The latest step elsewhere that can be gone to, if there is nothing left to take back of what is shown. */
+    elsewhere: (sight: InSight): Promise<Step | null> =>
+      inTurn(async () => {
+        try {
+          if (await find('undo', sight)) return null;
+          const away = await list.deleted();
+          for (const step of elsewhere(await kept.read(), sight.beside)) if (await isThere(step, away)) return step;
+          return null;
+        } catch {
+          // Said by whoever takes a step.
+          return null;
+        }
+      }),
   };
 }
 export type History = ReturnType<typeof createHistory>;

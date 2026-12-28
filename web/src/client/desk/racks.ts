@@ -20,8 +20,9 @@ import {
   type SessionState,
 } from '../session.ts';
 import { createKeptSteps, type StepRecords } from '../history/keptSteps.ts';
-import type { Way } from '../history/steps.ts';
+import type { Step, Way } from '../history/steps.ts';
 import { createInView, DESK, type RackId } from '../inView/inView.ts';
+import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { rackNameOf } from '../rackNames.ts';
 import { createPage, type PageState } from '../session/page.ts';
 import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskStore } from './deskDocument.ts';
@@ -49,6 +50,9 @@ export type TogetherStep = {
   /** The racks the step changes, each with what a file brought along. */
   racks: readonly { id: string; change: Change; arrived: readonly string[] }[];
 };
+
+/** Where the last change was made: a desk as it is seen, or a rack that stands on none. */
+export type Elsewhere = { desk: Desk } | { rack: RackId; document: Document | null };
 
 /** How many racks stay open beside the one at hand, with their histories in memory. */
 const WARM = 4;
@@ -106,16 +110,31 @@ export function createRacks(
     const { desk } = view.now();
     return desk === null ? null : (deskDocuments.get(desk) ?? null);
   };
-  const gathered = async (made: Promise<boolean>) => {
-    const done = await made;
-    if (done) {
+  const gathered = async (made: Promise<number | null>) => {
+    const step = await made;
+    if (step !== null) {
       await view.gather();
       await view.stay(false);
     }
-    return done;
+    return step;
   };
 
-  async function step(way: Way): Promise<boolean> {
+  /** Where a step was made, as that is now: a rack may have come to a desk since, or been left alone. */
+  async function placeOf({ on }: Step): Promise<Elsewhere> {
+    const [{ desks: stored }, gone] = await Promise.all([desks.store.desksNow(), desks.deletedRacks()]);
+    const kept = stored.map(({ desk }) => desk),
+      id = on!.startsWith(DESK) ? on!.slice(DESK.length) : null,
+      found = kept.find(desk => (id === null ? desk.things.some(thing => thing.rack === on) : desk.id === id));
+    if (found) return { desk: { ...found, things: found.things.filter(({ rack }) => !rack || !gone.has(rack)) } };
+    const alone = (rack: RackId): Elsewhere => ({ rack, document: documentOf(rack) });
+    if (id === null) return alone(on!);
+    // The own desk of a rack that was left by itself is not kept: it is the rack that one goes to.
+    const rack = /^on-(.+?)(-\d{1,3})?$/.exec(id)?.[1];
+    if (rack && ownDeskId(rack, kept) === id && !gone.has(rack) && (await hub.open(rack))) return alone(rack);
+    return { desk: emptyDesk(id) };
+  }
+
+  async function step(way: Way, only?: number | null): Promise<boolean> {
     const sight = hub.inSight(),
       next = way === 'redo' ? await hub.upcoming(way, sight) : null,
       inView = view.now().rack,
@@ -128,7 +147,7 @@ export function createRacks(
       // A kept desk stays; a rack without one gives way to the first one.
       if ((other || !kept?.revision) && !(await take(other ? documentOf(other) : null))) return false;
     }
-    if (!(await hub.step(way, sight))) return false;
+    if (!(await hub.step(way, sight, only))) return false;
     await view.gather();
     await view.stay(goes);
     return true;
@@ -237,7 +256,8 @@ export function createRacks(
     const desk = await view.ensureDesk();
     if (desk === null) return false;
     const all = [...desk.first, ...(await forKept(desk.key.slice(DESK.length), ops))];
-    return gathered(hub.together([{ id: desk.key, make: onDesk(held => held.apply(all, title)) }], { title }));
+    const made = hub.together([{ id: desk.key, make: onDesk(held => held.apply(all, title)) }], { title });
+    return (await gathered(made)) !== null;
   }
   /**
    * One change of any kept desk, and with it the deletion of these racks, which the next Undo takes back also while
@@ -248,21 +268,21 @@ export function createRacks(
     title: string,
     opsFor: (desk: Desk) => DeskOp[],
     racks: readonly string[] = [],
-  ): Promise<boolean> {
+  ): Promise<number | null> {
     const key = DESK + id,
       held = await hub.open(key);
-    if (!held) return false;
+    if (!held) return null;
     await held.follow();
     const desk = deskDocuments.get(id)?.state().desk,
       ops = desk ? opsFor(desk) : [];
-    if (!ops.length) return false;
+    if (!ops.length) return null;
     const made = onDesk(desk => desk.apply(ops, title)),
       lastly = racks.length ? () => desks.setDeleted(racks, true) : undefined;
     try {
       return await gathered(hub.together([{ id: key, make: made }], { title, deleted: racks, lastly }));
     } catch (cause) {
       page.set({ error: messageOf(cause) });
-      return false;
+      return null;
     }
   }
   /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
@@ -272,13 +292,14 @@ export function createRacks(
     const desk = await view.ensureDesk();
     if (desk === null) return false;
     const all = [...desk.first, ...(await forKept(desk.key.slice(DESK.length), ops))];
-    return hub.together(
+    const made = await hub.together(
       [
         { id: rack, make: inRack(held => held.commit(change, undefined, { title })) },
         { id: desk.key, make: onDesk(held => held.apply(all, title)) },
       ],
       { title },
     );
+    return made !== null;
   }
 
   return {
@@ -315,11 +336,12 @@ export function createRacks(
      * These racks have just been deleted in the list, which is one step of Undo. The desk they stood on keeps their places,
      * and stays in view without them.
      */
-    async deleted(racks: readonly string[]) {
+    async deleted(racks: readonly string[]): Promise<number> {
       const noted = hub.together([], { title: 'Deleted a rack', deleted: racks }),
         { rack } = view.now();
       if (rack !== null && racks.includes(rack)) await view.stay(true);
-      await noted;
+      // A step of no parts is always made.
+      return (await noted)!;
     },
     /** Racks have just been brought back in the list. One that stands on the desk in view is there again. */
     async broughtBack() {
@@ -381,7 +403,7 @@ export function createRacks(
       }));
       const all = await forKept(id, ops);
       if (ops.length) parts.push({ id: DESK + id, make: onDesk(held => held.apply(all, title)) });
-      return !parts.length || gathered(hub.together(parts, { title }));
+      return !parts.length || (await gathered(hub.together(parts, { title }))) !== null;
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
     async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {
@@ -394,7 +416,16 @@ export function createRacks(
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });
     },
-    undo: () => step('undo'),
+    /** Takes back the last change; with `only` that step and no other, which names it as `deleted` or `nextStep` did. */
+    undo: (only?: number | null) => step('undo', only),
+    /** What names the step that Undo would take back now, or null without one. */
+    nextStep: async (): Promise<number | null> => (await hub.upcoming('undo'))?.at ?? null,
+    /** With nothing left to undo here: where the last change was made, if that is somewhere one can go. */
+    async lastElsewhere(): Promise<Elsewhere | null> {
+      const step = await hub.elsewhere();
+      // A list that cannot be read is said by whoever shows it.
+      return step && placeOf(step).catch(() => null);
+    },
     redo: () => step('redo'),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),

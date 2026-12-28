@@ -100,9 +100,9 @@ export function createHub<D extends HeldDocument>({
 
   /**
    * Makes one step of any number of parts. If a part fails, or what comes after them, the ones before it are taken back.
-   * A deletion is one step on every desk it changes.
+   * A deletion is one step on every desk it changes. Answers with what names the step, or null if nothing was made.
    */
-  async function together(parts: readonly Making<D>[], { lastly, ...whole }: Whole = {}): Promise<boolean> {
+  async function together(parts: readonly Making<D>[], { lastly, ...whole }: Whole = {}): Promise<number | null> {
     const made: { id: string; document: D; from: string | undefined }[] = [],
       places = (whole.deleted ? parts : parts.slice(0, 1)).map(({ id }) => placeOf(id));
     const takeBack = async () => {
@@ -115,12 +115,12 @@ export function createHub<D extends HeldDocument>({
       const document = held.get(id)?.document ?? (await open(id)),
         from = document?.revision();
       if (!document || !(await make(document))) {
-        if (!made.length) return false;
+        if (!made.length) return null;
         // Taking the parts back would wipe what was said about the one that failed.
         const why = trouble();
         await takeBack();
         if (why) refuse(why);
-        return false;
+        return null;
       }
       made.push({ id, document, from });
     }
@@ -132,8 +132,7 @@ export function createHub<D extends HeldDocument>({
         if (made.length) await takeBack();
         throw cause;
       }
-    await history.did({ ...whole, parts: did, ...(!whole.deleted && { on: places[0]!.on }) }, places);
-    return true;
+    return history.did({ ...whole, parts: did, ...(!whole.deleted && { on: places[0]!.on }) }, places);
   }
 
   return {
@@ -203,16 +202,22 @@ export function createHub<D extends HeldDocument>({
     beside: (): D[] => (atHand === null ? [] : beside(atHand).flatMap(id => held.get(id)?.document ?? [])),
     /** Makes one step in the document at hand. */
     async make(make: (document: D) => Promise<boolean>, title?: string): Promise<boolean> {
-      return atHand === null ? false : together([{ id: atHand, make }], title === undefined ? {} : { title });
+      if (atHand === null) return false;
+      return (await together([{ id: atHand, make }], title === undefined ? {} : { title })) !== null;
     },
     /** What is shown now, for asking about a step and then taking the same one. */
     inSight,
     /** The next step that way of what is shown, or null without one. */
     upcoming: async (way: Way, sight = inSight()): Promise<Step | null> => sight && history.upcoming(way, sight),
-    /** Takes back, or makes again, what was done last of what is shown. */
-    async step(way: Way, sight = inSight()): Promise<boolean> {
+    /** The latest step on another desk, if nothing is left to take back of what is shown; else null. */
+    async elsewhere(): Promise<Step | null> {
+      const sight = inSight();
+      return sight && history.elsewhere(sight);
+    },
+    /** Takes back, or makes again, what was done last of what is shown; with `only` nothing but that step. */
+    async step(way: Way, sight = inSight(), only?: number | null): Promise<boolean> {
       if (!sight) return false;
-      const { done, refused } = await history.step(way, sight);
+      const { done, refused } = await history.step(way, sight, only);
       if (refused) refuse(refused);
       return done;
     },
