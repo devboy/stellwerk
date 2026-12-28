@@ -2,8 +2,8 @@ import { backend } from '../../backend';
 import type { Project } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
-import { asHere, deskOps } from '../../model/desk/arrival';
-import { emptyDesk } from '../../model/desk/ownDesk';
+import { pageDesks } from '../../client/store/pageDesks';
+import { asHere } from '../../model/desk/arrival';
 import { allOrNothing } from '../model/allOrNothing';
 import { deskName, deskStep, meets, type Member, type RackChoice } from '../model/deskArrival';
 import { deleteVersions } from '../model/workspace';
@@ -94,13 +94,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
             did(() => store.change(current => deleteVersions(current, [version.id])));
             came.set(member.id, version.id);
           }
-          const next = asHere(desk, null, id, rack => came.get(rack)!);
-          await backend().changeDesk({
-            id: crypto.randomUUID(),
-            desk: id,
-            base: '',
-            ops: deskOps(emptyDesk(id), next),
-          });
+          await pageDesks.bringDesk(asHere(desk, null, id, rack => came.get(rack)!));
           return true;
         });
         const racks = [...came.values()];

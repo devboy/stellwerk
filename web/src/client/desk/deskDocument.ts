@@ -3,18 +3,16 @@
  * that each save answered with. It knows no view.
  */
 import { BackendError } from '../../backend/errors.ts';
-import { type ChangedDesk, type Desk, type DeskChange, type DeskList, type DeskOp } from '../../generated/contracts.ts';
+import { type Desk, type DeskChange, type DeskOp } from '../../generated/contracts.ts';
 import { emptyDesk } from '../../model/desk/ownDesk.ts';
+import type { DeskHolder } from '../store/deskHolder.ts';
 import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';
 import type { Way } from './journal.ts';
 import { UNDO_STEPS } from '../../model/limits.ts';
 
-export type DeskStore = {
-  loadDesks(): Promise<DeskList>;
-  changeDesk(change: DeskChange): Promise<ChangedDesk>;
-};
+export type DeskStore = Pick<DeskHolder, 'desksNow' | 'changeDesk'>;
 /** One step as it can be taken back or made again: the operations that do so, and what the step was. */
 export type DeskStep = { ops: DeskOp[]; title: string };
 export type DeskHistory = { etag: string } & Record<Way, DeskStep[]>;
@@ -52,7 +50,7 @@ export function createDeskDocument(id: string, store: DeskStore, histories: Desk
   /** Takes what is stored, with the history kept for exactly that. Nothing happens if it is what is held. */
   async function follow(): Promise<void> {
     if (state.busy) return;
-    const { desks, damaged } = await store.loadDesks();
+    const { desks, damaged } = await store.desksNow();
     if (damaged.includes(id)) throw new Error('The desk cannot be read. It was left as it is.');
     const found = desks.find(({ desk }) => desk.id === id);
     if (loaded && (found?.revision ?? '') === state.revision) return;
