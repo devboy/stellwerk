@@ -20,6 +20,7 @@ import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
 import type { RackMark, Shown } from '../model/marks.ts';
 import type { Document } from '../client/session.ts';
+import type { Moved } from '../client/history/steps.ts';
 import type { Around } from '../model/desk/around.ts';
 import type { RackScene } from '../rack3d/rackScene.ts';
 import type { RowReport } from '../casing/places.ts';
@@ -227,7 +228,7 @@ export interface Workbench {
    * These racks have just been deleted in the list, which the next Undo takes back and the Redo after it does again.
    * Answers with what names that step.
    */
-  deletedRacks(racks: readonly string[]): Promise<number>;
+  deletedRacks(racks: readonly string[], moved?: Moved): Promise<number>;
   /** Racks have just been brought back in the list: those of the desk in view are there again. */
   broughtBack(): Promise<void>;
   /** The id of the rack that was in view when another window deleted it, until it is brought back. */

@@ -344,8 +344,8 @@ export function createRackScene(
       schedule: loop.schedule,
     }),
   );
-  /** The latest request the camera has set out for, by its number. */
-  let setOut = ownProps().cameraRequest?.serial;
+  /** What the scene is in line with, or on its way to. */
+  let heard = ownProps();
   const reporting = createReporting(
     {
       host,
@@ -365,6 +365,7 @@ export function createRackScene(
         return {
           cable: shown && !shown.inHand ? shown.selectedCable : null,
           thing: thing ? gripBox(thing) : (surroundings.studio().find(body => body.thing === id)?.box ?? null),
+          thingId: id ?? null,
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };
       },
@@ -374,7 +375,9 @@ export function createRackScene(
       },
       stands,
       hovered: look.hovered,
-      answers: () => (director.flying() ? null : setOut),
+      risenJack: overlay.risenJack,
+      // A frame drawn before the scene has heard of the latest props shows nothing of what they start.
+      answers: () => (director.flying() || heard !== ownProps() ? null : heard.cameraRequest?.serial),
       besideFocus: views.besideFocus,
       elsewhere: views.occupied,
       flow: views.showsDesk,
@@ -619,7 +622,7 @@ export function createRackScene(
     update() {
       const next = ownProps();
       follow(next);
-      setOut = next.cameraRequest?.serial;
+      heard = next;
       heedDesk();
     },
     followPress: pointer.followPress,

@@ -77,6 +77,7 @@ function fake() {
     library: { list: async () => [], load: async () => [] },
     gear: async () => [],
     deleted: async () => new Set(),
+    stored: async () => new Map(),
     names: rack => `Rack ${rack}`,
     mayChange: () => rules.mayChange(),
     lock: () => rules.lock(),

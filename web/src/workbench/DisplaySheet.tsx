@@ -72,7 +72,11 @@ export function DisplaySheet({ display, rack, onClose }: { display: Display; rac
           ]}
           onChange={display.setFrameRate}
         />
-        <Toggle label="Studio around the rack" on={display.studioEnvironment} onChange={display.setStudioEnvironment} />
+        <Toggle
+          label={rack ? 'Studio around the rack' : 'Studio around the desk'}
+          on={display.studioEnvironment}
+          onChange={display.setStudioEnvironment}
+        />
         <Toggle label="Animations" on={display.animations} onChange={display.setAnimations} />
         <Toggle
           label={rack ? 'Sounds of plugs and modules' : 'Sounds of plugs'}

@@ -26,7 +26,7 @@ export function openDeskMenu({ workbench, cable, thing, name, field, onColor, on
   if (cable)
     return {
       of: cable.id,
-      beside: 'cable',
+      beside: { on: 'cable', id: cable.id },
       holdsPointer: true,
       content: (
         <DeskCableMenu
@@ -46,7 +46,7 @@ export function openDeskMenu({ workbench, cable, thing, name, field, onColor, on
   if (!thing) return null;
   return {
     of: thing.id,
-    beside: 'thing',
+    beside: { on: 'thing', id: thing.id },
     // Two buttons beside a thing one goes on with: its knobs and jacks are pointed at meanwhile.
     holdsPointer: false,
     content: (

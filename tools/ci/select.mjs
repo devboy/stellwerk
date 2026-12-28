@@ -1,5 +1,5 @@
 // Which checks a set of changed paths calls for, by areas.mjs.
-import { AREAS, EVERYTHING } from './areas.mjs';
+import { APP, AREAS, EVERYTHING } from './areas.mjs';
 
 export const checksOf = path => AREAS.find(([, paths]) => paths.test(path))?.[2] ?? EVERYTHING;
 
@@ -11,8 +11,8 @@ export const testRuns = (checks, file) =>
   checks.some(check => check.startsWith('test:') && `${file}/`.startsWith(`${check.slice('test:'.length)}/`));
 
 /**
- * The checks in the words ci.yml reads: the jobs to run, and for the job of the unit tests its make targets and the
- * folders they look in.
+ * The checks in the words ci.yml reads: the jobs to run, for the job of the unit tests its make targets and the
+ * folders they look in, and whether any job draws the faces.
  */
 export function jobs(checks) {
   const tests = checks.filter(check => check.startsWith('test:')).map(check => check.slice('test:'.length));
@@ -22,5 +22,6 @@ export function jobs(checks) {
   ];
   const run = checks.filter(check => !check.startsWith('test:'));
   if (targets.length || checks.includes('sounds')) run.push('unit');
-  return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' ') };
+  const faces = run.some(job => APP.includes(job));
+  return { run: run.sort(), targets: targets.join(' '), tests: tests.sort().join(' '), faces };
 }

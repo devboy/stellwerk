@@ -4,7 +4,7 @@ import { inSteps, obstaclesOf } from '../desk/layout.ts';
 import { nextPlace } from '../desk/nextPlace.ts';
 import { givingWay, studioStanding } from '../desk/studio.ts';
 import { aThing, withItsCables } from '../desk/thingWords.ts';
-import { deskThings, standing } from './desk.ts';
+import { deskThings, kept, standing } from './desk.ts';
 import type { ParamsOf, Refusal } from './list.ts';
 import type { Planned, Snapshot } from './plan.ts';
 import { NO_ROOM_ON_DESK, noGear, noThing, refuse } from './words.ts';
@@ -17,7 +17,7 @@ export function addDevice({ gear }: ParamsOf<'add_device'>, snapshot: Snapshot):
   const there = standing(snapshot),
     studio = studioStanding(there, snapshot.desk.studio ?? []),
     size = { width: device.size.widthMm, depth: device.size.depthMm },
-    place = nextPlace(size, false, obstaclesOf(there));
+    place = nextPlace(size, false, obstaclesOf([...there, ...kept(snapshot)]));
   if (!place) return refuse(NO_ROOM_ON_DESK);
   const id = crypto.randomUUID(),
     added = { id, gear, place: inSteps(place) },

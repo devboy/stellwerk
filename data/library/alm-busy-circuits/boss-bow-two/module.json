@@ -1,0 +1,206 @@
+{
+  "id": "alm-busy-circuits/boss-bow-two",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Boss Bow Two",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "An eight way switch under voltage control that works in both directions, sending one signal to one of eight jacks or picking one of eight. The jack is chosen by voltage and offset, stepped by a clock, or held until the next clock.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm027-manual.pdf",
+    "label": "Maker manual, power: +12V 40mA / -12V 10mA"
+  },
+  "ports": [
+    {
+      "id": "common",
+      "label": "I/O",
+      "xMm": 6.81,
+      "yMm": 20.01,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io1",
+      "label": "I/O 1",
+      "xMm": 34.52,
+      "yMm": 20.01,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io2",
+      "label": "I/O 2",
+      "xMm": 34.52,
+      "yMm": 32.31,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io3",
+      "label": "I/O 3",
+      "xMm": 34.52,
+      "yMm": 44.85,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io4",
+      "label": "I/O 4",
+      "xMm": 34.52,
+      "yMm": 57.4,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io5",
+      "label": "I/O 5",
+      "xMm": 34.52,
+      "yMm": 70.19,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io6",
+      "label": "I/O 6",
+      "xMm": 34.52,
+      "yMm": 82.33,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io7",
+      "label": "I/O 7",
+      "xMm": 34.52,
+      "yMm": 94.96,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "io8",
+      "label": "I/O 8",
+      "xMm": 34.52,
+      "yMm": 107.5,
+      "direction": "both",
+      "signal": "audio / CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 6.81,
+      "yMm": 31.98,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 17.14,
+      "yMm": 32.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "round"
+    },
+    {
+      "id": "control",
+      "label": "Control",
+      "xMm": 6.72,
+      "yMm": 107.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 9.84,
+      "yMm": 56.99,
+      "kind": "button",
+      "diameterMm": 5.8,
+      "physicalType": "pushbutton",
+      "color": "#1682d8"
+    },
+    {
+      "id": "offset",
+      "label": "Offset",
+      "xMm": 14.84,
+      "yMm": 70.27,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "default": 5,
+      "color": "#f4f4f2",
+      "bodyColor": "#1c1c1e",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#111113"
+    },
+    {
+      "id": "attenuverter",
+      "label": "Control attenuverter (-|+)",
+      "xMm": 6.97,
+      "yMm": 88.4,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "default": 5,
+      "color": "#a9abad",
+      "bodyColor": "#1c1c1e",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#111113"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.0,
+      "y": 3
+    },
+    {
+      "x": 7.0,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm027",
+      "label": "Maker product page: size, depth, power, front picture"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm027-manual.pdf",
+      "label": "Maker manual: jacks, controls, modes"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -16,7 +16,6 @@ export type ClickMeaning =
 
 type Situation = {
   hand: 'empty' | 'cable' | 'modules';
-  chosen: Chosen;
   /** The rack at hand, or null. */ rack: string | null;
   thing(id: string): Thing | undefined;
   cable(id: string): DeskCable | undefined;
@@ -46,10 +45,8 @@ export function meaningOfClick(target: DeskTarget, now: Situation): ClickMeaning
     case 'cable':
     case 'plug': {
       if (!cable) return { do: 'choose', chosen: null };
-      // A plug of the chosen cable, or one that hangs loose, comes out.
-      const again = now.chosen?.on === 'cable' && now.chosen.cable === cable.id;
-      if (target.on === 'plug' && (again || now.gone(cable[target.side])))
-        return { do: 'pull', cable, side: target.side };
+      // As on the rack, a click chooses and a drag pulls; only a plug that hangs loose comes out at a click.
+      if (target.on === 'plug' && now.gone(cable[target.side])) return { do: 'pull', cable, side: target.side };
       return { do: 'choose', chosen: { on: 'cable', cable: cable.id } };
     }
     case 'desk':

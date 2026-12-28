@@ -11,8 +11,9 @@ import type { Plus } from './plusBeside';
 
 export type DeskPlaces = {
   thing: Bounds | null;
+  thingId: string | null;
   plus: Plus | null;
-  cable: Record<'from' | 'to', { at: Point; fan: number }> | undefined;
+  cable: ({ id: string } & Record<'from' | 'to', { at: Point; fan: number }>) | undefined;
   /** The names of the things, which nothing should be put on. */
   names: readonly Bounds[];
 };
@@ -31,6 +32,7 @@ export function deskPlaces(
   const cable = selected && joined && things ? cableOnBoard(selected, desk!.cables, joined, things) : undefined;
   return {
     thing: (chosen && things?.get(chosen)) || null,
+    thingId: chosen,
     plus: plusAt ? plus : null,
     cable,
     names: things ? [...things.values()] : [],
@@ -46,10 +48,11 @@ function cableOnBoard(
 ): DeskPlaces['cable'] {
   if (isLoose(cable)) {
     const ends = cableEnds(cable, joined, things, all.filter(isLoose).indexOf(cable));
-    return ends ? { from: { ...ends[0], fan: 0 }, to: { ...ends[1], fan: 0 } } : undefined;
+    return ends ? { id: cable.id, from: { ...ends[0], fan: 0 }, to: { ...ends[1], fan: 0 } } : undefined;
   }
   const connections = [{ id: cable.id, from: joined.endpoint(cable.from), to: joined.endpoint(cable.to) }];
-  return pluggedCables({ ...joined.project, patch: { paths: [], connections } }, joined.modules)[0];
+  const [plugged] = pluggedCables({ ...joined.project, patch: { paths: [], connections } }, joined.modules);
+  return plugged && { id: cable.id, from: plugged.from, to: plugged.to };
 }
 
 /** The speakers' plates say themselves what they are. */

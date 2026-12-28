@@ -85,6 +85,20 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
     collectAnchors(anchors: Map<string, CableAnchor>) {
       collectSiteAnchors(anchors, thing, side.group, side.sites);
     },
+    /** Where this jack is once the back stands, however far it has come up. Null if it does not come up or has no such jack. */
+    risen(port: string): CableAnchor | null {
+      const site = side.sites.find(({ kind, id }) => kind === 'port' && id === port);
+      if (!site || site.kind !== 'port' || !fold.aimed) return null;
+      side.group.updateMatrix();
+      const upright = new THREE.Matrix4()
+        .makeTranslation(hinge.position)
+        .premultiply(object.matrixWorld)
+        .multiply(side.group.matrix);
+      return {
+        position: new THREE.Vector3(site.x, site.y, site.seat).applyMatrix4(upright),
+        normal: new THREE.Vector3(0, 0, 1).transformDirection(upright),
+      };
+    },
     /** Neither coming up nor going down. */
     get still() {
       return fold.there;

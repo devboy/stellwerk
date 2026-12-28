@@ -13,6 +13,7 @@ export type Asked = {
   desk: Desk | null;
   /** The rack that was in view when it was asked for, if one was. */ rack: string | null;
   standing: readonly Standing[];
+  keptPlaces: readonly Standing[];
   studio: readonly StudioStanding[];
   /** The racks there already were; only another one is the one that was asked for. */
   known: ReadonlySet<string>;
@@ -20,7 +21,7 @@ export type Asked = {
 
 /** The step that puts it there, or null without room. */
 export function landing(from: Asked, rack: string, name: string, size: Size, id: () => string): TogetherStep | null {
-  const place = nextPlace(size, true, obstaclesOf(from.standing));
+  const place = nextPlace(size, true, obstaclesOf([...from.standing, ...from.keptPlaces]));
   if (!place) return null;
   const things: readonly Thing[] = from.desk?.things ?? [],
     alone = things.some(thing => thing.rack === from.rack)

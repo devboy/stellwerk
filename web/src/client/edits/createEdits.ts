@@ -7,6 +7,7 @@ import { messageOf } from '../../loading/parts.ts';
 import { describeChange } from '../../model/changeSummary.ts';
 import type { Measured } from '../../model/desk/layout.ts';
 import { deskInSight } from '../../model/desk/inSight.ts';
+import { absent } from '../../model/desk/layout.ts';
 import { deskOfOne } from '../../model/desk/ownDesk.ts';
 import { EDITS, type Edit, type Outcome, type Refusal } from '../../model/edits/list.ts';
 import { isRefusal, needsOf, plan, type Planned, type Snapshot } from '../../model/edits/plan.ts';
@@ -25,6 +26,8 @@ export type Sources = {
   gear(): Promise<readonly Gear[]>;
   /** The racks the list has as deleted. */
   deleted(): Promise<ReadonlySet<string>>;
+  /** Racks as they are stored, for what a deleted one would take of its desk. */
+  stored(racks: readonly string[]): Promise<ReadonlyMap<string, Project>>;
   names(rack: string): string;
   /** Why nothing may be changed now, or null. */
   mayChange(): Refusal | null;
@@ -100,23 +103,36 @@ export function createEdits(racks: Racks, sources: Sources): Edits {
     racks.desk()?.desk === view.kept &&
     racks.others() === view.others;
 
+  /** What the open racks and the deleted ones of the desk take of it. */
+  async function measured(open: ReadonlyMap<string, Project>, away: readonly string[]) {
+    const unread = away.filter(id => !open.has(id));
+    return sources.footprints(unread.length ? new Map([...open, ...(await sources.stored(unread))]) : open);
+  }
+
   async function snapshotOf(edit: Edit, view: View, { newId, brings }: CarryOptions): Promise<Snapshot> {
     const { rack, project } = view,
       // Without a rack in view the desk is there, or nothing would be open.
       desk = view.kept ?? deskOfOne(rack!),
       open = rack !== null && project ? new Map([...view.others, [rack, project]]) : view.others,
       needs = needsOf(edit, { rack, racks: open, desk });
-    const [full, listed, gear, footprints, deleted] = await Promise.all([
+    const deleted = needs.deleted ? await sources.deleted() : new Set<string>(),
+      away = absent(desk.things, rack, deleted);
+    const [full, listed, gear, footprints] = await Promise.all([
       needs.modules.length ? sources.library.load(needs.modules) : [],
       needs.library ? sources.library.list() : [],
       needs.gear ? sources.gear() : [],
-      needs.footprints ? sources.footprints(open) : new Map<string, Measured>(),
-      needs.deleted ? sources.deleted() : new Set<string>(),
+      needs.footprints
+        ? measured(
+            open,
+            away.map(thing => thing.rack!),
+          )
+        : new Map<string, Measured>(),
     ]);
     return {
       rack,
       racks: open,
       desk: deskInSight(desk, deleted, rack),
+      away,
       gear: new Map(gear.map(device => [device.id, device])),
       library: listedModules(full, listed),
       footprints,

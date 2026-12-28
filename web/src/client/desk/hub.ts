@@ -20,7 +20,7 @@ export type HeldDocument = Undoable & {
 /** One part of a step: what is done to which document. */
 export type Making<D> = { id: string; make(document: D): Promise<boolean> };
 /** What a step is besides its parts. */
-export type Whole = Pick<Step, 'title' | 'deleted'> & {
+export type Whole = Pick<Step, 'title' | 'deleted' | 'moved'> & {
   /** Comes after all parts. If it throws, they are taken back. */
   lastly?(): Promise<unknown>;
 };
