@@ -1,0 +1,162 @@
+{
+  "variants": {
+    "rossum-electro-music/locutus": {
+      "panel": "#d8d8d6",
+      "ink": "#1c1d21",
+      "blue": "#1668b4",
+      "orange": "#b4581c",
+      "finish": "satin",
+      "grey": "#4a4c52"
+    },
+    "rossum-electro-music/locutus/silver": {
+      "panel": "#d8d8d6",
+      "ink": "#1c1d21",
+      "blue": "#1668b4",
+      "orange": "#b4581c",
+      "finish": "satin",
+      "grey": "#4a4c52"
+    },
+    "rossum-electro-music/locutus/black": {
+      "panel": "#0c0c0e",
+      "ink": "#dfe1e8",
+      "blue": "#1f86d6",
+      "orange": "#e0782e",
+      "finish": "powder",
+      "grey": "#9a9da6"
+    }
+  },
+  "name": "LOCUTUS",
+  "maker": "rossum",
+  "screwStyle": "hole",
+  "title": {
+    "at": [
+      15,
+      8.9
+    ],
+    "cap": 2.9,
+    "length": 19,
+    "weight": 800,
+    "color": "$blue"
+  },
+  "sign": {
+    "at": [
+      18.8,
+      114.9
+    ],
+    "cap": 2.8,
+    "length": 13,
+    "weight": 700,
+    "color": "$blue"
+  },
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 21.3,
+      "y": 45.5,
+      "d": 3.2,
+      "color": "#8a6a1c",
+      "lit": false
+    },
+    {
+      "x": 21.3,
+      "y": 73.4,
+      "d": 3.2,
+      "color": "#1d3f78",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "text": "MIDI Mediator",
+      "at": [
+        15,
+        13.2
+      ],
+      "cap": 2.4,
+      "length": 21,
+      "color": "$grey",
+      "weight": 400
+    },
+    {
+      "text": "MIDI",
+      "at": [
+        15.2,
+        44.8
+      ],
+      "cap": 2,
+      "length": 5.8,
+      "color": "$grey"
+    },
+    {
+      "text": "IN",
+      "at": [
+        15.2,
+        47.4
+      ],
+      "cap": 2,
+      "length": 2.3,
+      "color": "$grey"
+    },
+    {
+      "text": "MIDI",
+      "at": [
+        15.2,
+        73
+      ],
+      "cap": 2,
+      "length": 5.8,
+      "color": "$grey"
+    },
+    {
+      "text": "OUT",
+      "at": [
+        15.2,
+        75.5
+      ],
+      "cap": 2,
+      "length": 4.8,
+      "color": "$grey"
+    },
+    {
+      "text": "MIDI",
+      "at": [
+        15.2,
+        100.6
+      ],
+      "cap": 2,
+      "length": 5.8,
+      "color": "$grey"
+    },
+    {
+      "text": "THRU",
+      "at": [
+        15.2,
+        103.1
+      ],
+      "cap": 2,
+      "length": 6.6,
+      "color": "$grey"
+    },
+    {
+      "text": "electro-music",
+      "at": [
+        15,
+        119.9
+      ],
+      "cap": 2.6,
+      "length": 23,
+      "color": "$grey",
+      "weight": 400
+    }
+  ]
+}

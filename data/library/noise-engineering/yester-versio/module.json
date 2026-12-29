@@ -1,0 +1,308 @@
+{
+  "id": "noise-engineering/yester-versio",
+  "manufacturer": "Noise Engineering",
+  "model": "Yester Versio",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Stereo three-tap delay firmware on the Versio platform with clock sync and tap tempo, even, triplet and dotted timing, wavefolding and pitch-shifted or chorused echoes. Good for straightforward echoes that can also be pushed far.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/yester-versio/",
+    "label": "Maker manual, power: newer hardware requires 125mA +12v and 10mA -12v, older 70mA +12v and 70mA -12v; no +5v."
+  },
+  "ports": [
+    {
+      "id": "blendCv",
+      "label": "Blend CV",
+      "xMm": 4.47,
+      "yMm": 83.66,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "toneCv",
+      "label": "Tone CV",
+      "xMm": 18.22,
+      "yMm": 83.16,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "regenCv",
+      "label": "Regen CV",
+      "xMm": 31.72,
+      "yMm": 83.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 44.72,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "panCv",
+      "label": "Pan CV",
+      "xMm": 4.41,
+      "yMm": 97.09,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "chorusCv",
+      "label": "Chorus CV",
+      "xMm": 18.03,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "timeCv",
+      "label": "Time CV",
+      "xMm": 31.47,
+      "yMm": 97.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "tap",
+      "label": "Tap",
+      "xMm": 44.69,
+      "yMm": 96.88,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "above +2 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 4.66,
+      "yMm": 111.16,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 18.03,
+      "yMm": 111.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 31.66,
+      "yMm": 111.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 44.72,
+      "yMm": 111.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 7.5,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "regen",
+      "label": "Regen",
+      "xMm": 43.4,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "tone",
+      "label": "Tone",
+      "xMm": 24.9,
+      "yMm": 28.8,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "pan",
+      "label": "Pan",
+      "xMm": 7.4,
+      "yMm": 39.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "xMm": 43.6,
+      "yMm": 39.7,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "chorus",
+      "label": "Chorus",
+      "xMm": 24.84,
+      "yMm": 49.28,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 43.78,
+      "yMm": 60.53,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "division",
+      "label": "Even/Triplet/Dotted",
+      "xMm": 7.69,
+      "yMm": 58.12,
+      "turnDeg": 60,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Even",
+        "Triplet",
+        "Dotted"
+      ],
+      "default": "Even",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "response",
+      "label": "Fade/Octave/Jump",
+      "xMm": 7.94,
+      "yMm": 67.81,
+      "turnDeg": 60,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fade",
+        "Octave",
+        "Jump"
+      ],
+      "default": "Fade",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "tapButton",
+      "label": "Tap",
+      "xMm": 25.91,
+      "yMm": 69.41,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/yester-versio/",
+      "label": "Noise Engineering product page: identity, black panel picture"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/yester-versio/",
+      "label": "Noise Engineering manual: width, depth, jacks, controls, switch settings, power"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/accessibility-documentation/",
+      "label": "Noise Engineering accessibility documentation: control and jack layout"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are those of the other Versio modules, which share the hardware.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}
