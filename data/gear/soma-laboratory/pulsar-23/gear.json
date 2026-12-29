@@ -696,7 +696,7 @@
         "label": "BD WTF?",
         "xMm": 101.66,
         "yMm": 114.61,
-        "direction": "in",
+        "direction": "both",
         "diameterMm": 3.2,
         "socket": "pin"
       },
@@ -705,7 +705,7 @@
         "label": "BD OMG!",
         "xMm": 101.66,
         "yMm": 123.88,
-        "direction": "in",
+        "direction": "both",
         "diameterMm": 3.2,
         "socket": "pin"
       },
