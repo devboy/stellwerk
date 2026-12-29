@@ -19,7 +19,14 @@ export function isParked(instance: Instance, placed: boolean) {
   return !placed && isReal(instance);
 }
 
-export type ModuleObject = { group: THREE.Group; parts: HardwarePart[]; sites: PanelSite[]; outlines: AnchorOutlines };
+export type ModuleObject = {
+  group: THREE.Group;
+  /** The bare panel in `group`. */
+  blank: THREE.Mesh;
+  parts: HardwarePart[];
+  sites: PanelSite[];
+  outlines: AnchorOutlines;
+};
 
 type PanelGeometry = { blank: THREE.BufferGeometry; face: THREE.BufferGeometry };
 
@@ -125,7 +132,6 @@ export function buildModuleObject(
   group.userData = { kind: 'module', instanceId: instance.id };
 
   const blank = new THREE.Mesh(geometry.blank, kit.surfaces.get('panelEdge'));
-  blank.name = 'module-blank';
   blank.userData = group.userData;
   blank.renderOrder = DRAW_ORDER.blank;
   blank.castShadow = blank.receiveShadow = true;
@@ -140,11 +146,11 @@ export function buildModuleObject(
   });
   skinModule(kit, group, definition, faceplateOpacity);
 
-  return { group, ...hardwareOf(definition, instance) };
+  return { group, blank, ...hardwareOf(definition, instance) };
 }
 
 /** What stands on a module's panel, with its controls as they are noted. */
-export function hardwareOf(definition: Definition, instance: Instance): Omit<ModuleObject, 'group'> {
+export function hardwareOf(definition: Definition, instance: Instance): Omit<ModuleObject, 'group' | 'blank'> {
   const { width, height } = panelSize(definition);
   const { sites, parts, outlines } = describePanelHardware(definition, instance);
   return { parts: [...parts, circuitBoard(width, height)], sites, outlines };

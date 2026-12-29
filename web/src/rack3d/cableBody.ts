@@ -7,7 +7,7 @@ import { createCableFinish, createSilhouette, type CablePaint } from './cableFin
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
 import type { ContactShadows } from './contactShadows.ts';
-import { DRAW_ORDER } from './drawOrder.ts';
+import { DRAW_ORDER, DRAWN_TOGETHER } from './drawOrder.ts';
 import { plugKind, PLUG_TAIL, STACK_LEAD_MM, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /** A cable as it is drawn: a jacket along any line, with a plug at either end. It knows nothing about how it hangs. */
@@ -73,9 +73,6 @@ export type CableLook = {
   /** Leaves these to whoever draws them with others, or draws them itself again. */
   drawTogether(plugs: boolean, jacket: boolean): void;
 };
-
-/** Cameras see layer 0 only. What a cable leaves to be drawn with others goes here, and still casts shadows and is pointed at. */
-export const DRAWN_TOGETHER = 3;
 
 /** How much of its colour a cable that is kept in the light shows even in full shadow. */
 const FILL = 0.16;

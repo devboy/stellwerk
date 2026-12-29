@@ -67,7 +67,7 @@ export function createShadowCasters({ casts, side }: Casting = ROOM): ShadowCast
       key = `${material.side}:${bends}`;
     let batch = batches.get(key);
     if (!batch) {
-      batch = createMeshBatch(materialFor(material, 'joined'), bends);
+      batch = createMeshBatch(materialFor(material, 'joined'), { bends });
       batches.set(key, batch);
       scene.add(batch.object);
     }

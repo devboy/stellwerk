@@ -1,18 +1,22 @@
 import * as THREE from 'three';
 
-/** Meshes that look the same apart from their shape, drawn with one call. They may move and change shape; only their outlines are drawn. */
+/** Meshes that look the same apart from their shape, drawn with one call. They may move, hide and change where their points are. */
 export type MeshBatch = {
   object: THREE.Object3D;
   add(source: THREE.Mesh): MeshInBatch;
   dispose(): void;
 };
 export type MeshInBatch = {
-  /** Takes over where the mesh is now, and its shape if that has changed. Returns whether either had. */
-  follow(): boolean;
+  /**
+   * Takes over where the mesh is now, and its shape if that has changed. Returns whether either had. `view` places it
+   * as seen through that instead of in the world, for a batch that stands where the viewer is.
+   */
+  follow(view?: THREE.Matrix4): boolean;
+  show(shown: boolean): void;
   remove(): void;
 };
 
-type Size = { meshes: number; points: number; corners: number };
+export type Size = { meshes: number; points: number; corners: number };
 const START: Record<'fixed' | 'bends', Size> = {
   fixed: { meshes: 256, points: 1 << 17, corners: 1 << 19 },
   bends: { meshes: 32, points: 1 << 15, corners: 1 << 18 },
@@ -20,37 +24,53 @@ const START: Record<'fixed' | 'bends', Size> = {
 const GROWTH = 1.5;
 
 type Shape = { id: number; users: number; version: number };
-type Member = { source: THREE.Mesh; id: number; matrix: Float32Array };
+type Member = { source: THREE.Mesh; id: number; matrix: Float32Array; shown: boolean };
 
 const pointsOf = (geometry: THREE.BufferGeometry) => geometry.getAttribute('position');
 const cornersOf = (geometry: THREE.BufferGeometry) => geometry.index?.count ?? pointsOf(geometry).count;
 export const versionOf = (points: THREE.BufferAttribute | THREE.InterleavedBufferAttribute) =>
   points instanceof THREE.InterleavedBufferAttribute ? points.data.version : points.version;
 
-/** Only where the points are and how they are joined, in the one layout that all members of a batch must share. */
-function outlineOf(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
-  const points = pointsOf(geometry),
-    outline = new THREE.BufferGeometry(),
-    positions = new Float32Array(points.count * 3);
-  for (let index = 0; index < points.count; index += 1) {
-    positions[index * 3] = points.getX(index);
-    positions[index * 3 + 1] = points.getY(index);
-    positions[index * 3 + 2] = points.getZ(index);
+type Attribute = 'position' | 'normal' | 'uv';
+
+/** What of a shape is drawn and how it is joined, in the one layout that all members of a batch must share. */
+function copyOf(geometry: THREE.BufferGeometry, attributes: readonly Attribute[]): THREE.BufferGeometry {
+  const { count } = pointsOf(geometry),
+    copy = new THREE.BufferGeometry();
+  for (const name of attributes) {
+    const from = geometry.getAttribute(name),
+      values = new Float32Array(count * from.itemSize);
+    for (let index = 0; index < count; index += 1)
+      for (let axis = 0; axis < from.itemSize; axis += 1)
+        values[index * from.itemSize + axis] = from.getComponent(index, axis);
+    copy.setAttribute(name, new THREE.BufferAttribute(values, from.itemSize));
   }
-  outline.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  outline.setIndex(
+  copy.setIndex(
     geometry.index ??
       new THREE.BufferAttribute(
-        Uint32Array.from({ length: points.count }, (_, index) => index),
+        Uint32Array.from({ length: count }, (_, index) => index),
         1,
       ),
   );
-  return outline;
+  return copy;
 }
 
-/** `bends` is for meshes that keep changing their shape. */
-export function createMeshBatch(material: THREE.Material, bends = false): MeshBatch {
-  const start = START[bends ? 'bends' : 'fixed'];
+export type MeshBatchOptions = {
+  /** For meshes that keep changing their shape, of which only the points are taken over. */
+  bends?: boolean;
+  /** What of their shapes is drawn; only the outlines unless said. */
+  attributes?: readonly Attribute[];
+  /** What there is room for before it has to grow. */
+  room?: Size;
+  /** Told of each mesh the batch is drawn with, the first and each that takes over when it has to grow. */
+  made?(mesh: THREE.BatchedMesh): void;
+};
+
+export function createMeshBatch(
+  material: THREE.Material,
+  { bends = false, attributes = ['position'], room: asked, made }: MeshBatchOptions = {},
+): MeshBatch {
+  const start = asked ?? START[bends ? 'bends' : 'fixed'];
   const object = new THREE.Group(),
     members = new Set<Member>();
   let shapes = new Map<THREE.BufferGeometry, Shape>(),
@@ -66,6 +86,7 @@ export function createMeshBatch(material: THREE.Material, bends = false): MeshBa
     mesh.perObjectFrustumCulled = mesh.sortObjects = mesh.frustumCulled = false;
     // three.js r180 looks for a batch's colours under a name it doesn't use, and works out the shader anew for every draw.
     Object.assign(mesh, { colorTexture: null });
+    made?.(mesh);
     object.add(mesh);
     return mesh;
   }
@@ -111,7 +132,7 @@ export function createMeshBatch(material: THREE.Material, bends = false): MeshBa
     const { geometry } = member.source;
     let shape = shapes.get(geometry);
     if (!shape) {
-      shape = { id: batch.addGeometry(outlineOf(geometry)), users: 0, version: versionOf(pointsOf(geometry)) };
+      shape = { id: batch.addGeometry(copyOf(geometry, attributes)), users: 0, version: versionOf(pointsOf(geometry)) };
       shapes.set(geometry, shape);
       used.points += pointsOf(geometry).count;
       used.corners += cornersOf(geometry);
@@ -120,14 +141,17 @@ export function createMeshBatch(material: THREE.Material, bends = false): MeshBa
     if (bends) (pointsOf(batch.geometry) as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage);
     used.meshes += 1;
     member.id = batch.addInstance(shape.id);
+    batch.setVisibleAt(member.id, member.shown);
     member.matrix.fill(NaN);
   };
-  const follow = ({ source, id, matrix }: Member) => {
-    const { elements } = source.matrixWorld,
+  const seen = new THREE.Matrix4();
+  const follow = ({ source, id, matrix }: Member, view?: THREE.Matrix4) => {
+    const at = view ? seen.multiplyMatrices(view, source.matrixWorld) : source.matrixWorld,
+      { elements } = at,
       moved = elements.some((value, index) => Math.fround(value) !== matrix[index]);
     if (moved) {
       matrix.set(elements);
-      batch.setMatrixAt(id, source.matrixWorld);
+      batch.setMatrixAt(id, at);
     }
     const points = pointsOf(source.geometry),
       shape = shapes.get(source.geometry)!,
@@ -150,13 +174,18 @@ export function createMeshBatch(material: THREE.Material, bends = false): MeshBa
     object,
     add(source) {
       const { geometry } = source,
-        member: Member = { source, id: -1, matrix: new Float32Array(16) };
+        member: Member = { source, id: -1, matrix: new Float32Array(16), shown: true };
       if (!fits(geometry)) closeUp();
       if (!fits(geometry)) rebuild(geometry);
       enter(member);
       members.add(member);
       return {
-        follow: () => follow(member),
+        follow: view => follow(member, view),
+        show(shown) {
+          if (shown === member.shown) return;
+          member.shown = shown;
+          batch.setVisibleAt(member.id, shown);
+        },
         remove() {
           members.delete(member);
           batch.deleteInstance(member.id);

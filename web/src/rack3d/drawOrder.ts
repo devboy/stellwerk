@@ -1,3 +1,6 @@
+/** The camera does not see this layer: what is on it keeps casting shadows and being picked, but others draw it. */
+export const DRAWN_TOGETHER = 3;
+
 /**
  * Draw order, front of the picture first: what is drawn early hides what is drawn late before its lighting is worked
  * out, and the prints cover most of the frame. Blended surfaces come after all solid ones, in the same order.

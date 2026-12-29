@@ -128,6 +128,9 @@ void main() {
     #else
       // A little in front of a panel, where no other one is.
       vec4 attendedAt = vec4( position.xy, position.z + 8.0, 1.0 );
+      #ifdef USE_BATCHING
+        attendedAt = getBatchingMatrix( getIndirectIndex( gl_DrawID ) ) * attendedAt;
+      #endif
     #endif
     vAttended = attentionRoom[ 0 ].z > 0.5 ? attended( ( modelMatrix * attendedAt ).xyz, int( attentionRoom[ 0 ].y ) ) : 1.0;
   #endif

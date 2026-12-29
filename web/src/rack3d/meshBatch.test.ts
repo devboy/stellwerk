@@ -60,7 +60,7 @@ test('a mesh that changes its shape is drawn in the new one', () => {
 });
 
 test('meshes that all leave and come back, over and over, always find room', () => {
-  const batch = createMeshBatch(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), true);
+  const batch = createMeshBatch(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), { bends: true });
   const meshes = [0, 4, 8].map(x => place(new THREE.SphereGeometry(0.6, 100, 100), x));
   for (let round = 0; round < 8; round += 1) {
     const joined = meshes.map(mesh => batch.add(mesh));
