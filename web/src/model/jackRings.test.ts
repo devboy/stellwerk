@@ -50,7 +50,7 @@ test('a cable from an ordinary module output rings every jack its plug goes into
   // The free inputs are the ones that complete it, outputs would merely work, and a taken jack says so.
   for (const { end, port } of ringed) {
     const ring = ringOf(end)!;
-    assert.equal(ring.form, port.direction === 'out' ? 'out' : 'in');
+    assert.equal(ring.form, port.direction === 'unknown' ? 'in' : port.direction);
     assert.equal(ring.strength, port.direction === 'out' ? 'faint' : 'strong');
     assert.equal(ring.stacked, used(end));
   }

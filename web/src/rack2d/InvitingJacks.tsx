@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react';
 import type { Patched } from '../model/patched.ts';
 import type { Endpoint } from '../generated/contracts';
-import type { JackRing } from '../model/jackRing';
+import { INNER_RING, type JackRing } from '../model/jackRing';
 import { getSceneModules } from '../model/projectIndex';
 import type { Bounds } from './camera';
 import { jackFinder } from './plugs';
@@ -20,7 +20,13 @@ const dashes = (radius: number) => {
   return `${piece * FILLED} ${piece * (1 - FILLED)}`;
 };
 
-/** Quiet rings around the jacks the cable in hand can go into: a whole line around an input, a broken one around an output. */
+const circle = ({ x, y }: { x: number; y: number }, radius: number) =>
+  `M${x - radius} ${y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
+
+/**
+ * Quiet rings around the jacks the cable in hand can go into: a whole line around an input, a broken one around an
+ * output, two whole ones around a jack that goes both ways.
+ */
 export const InvitingJacks = memo(function InvitingJacks({
   project,
   modules,
@@ -46,7 +52,7 @@ export const InvitingJacks = memo(function InvitingJacks({
           radius = (place.pin ? PIN_RING_MM : RING_MM) * scale,
           key = `${ring.form} ${opacity(ring)} ${radius}`,
           group = alike.get(key) ?? { radius, ring, path: '' };
-        group.path += `M${at.x - radius} ${at.y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
+        group.path += circle(at, radius) + (ring.form === 'both' ? circle(at, radius * INNER_RING) : '');
         alike.set(key, group);
       }
     }

@@ -10,8 +10,11 @@ import { deskPatch, endpointOf, type WiredDesk } from './desk/wiring.ts';
 import { equalEndpoints } from './projectIndex.ts';
 
 export type JackRing = {
-  /** Outputs are ringed with a broken line, all other jacks with a whole one. */
-  form: 'in' | 'out';
+  /**
+   * Outputs are ringed with a broken line, jacks that go both ways with two whole ones, and all other jacks, inputs and
+   * those of no known direction, with one whole line.
+   */
+  form: 'in' | 'out' | 'both';
   /** `strong` completes the cable sensibly, `faint` would merely work. */
   strength: 'faint' | 'strong';
   /** A plug is in it, which the held one would go on top of. */
@@ -19,6 +22,9 @@ export type JackRing = {
   /** It is in a rack that is not worked on. */
   elsewhere: boolean;
 };
+
+/** The radius of the second line of a jack that goes both ways, as a share of the first. */
+export const INNER_RING = 0.65;
 
 export type RingedJack = {
   port: Port;
@@ -34,7 +40,7 @@ export type RingedJack = {
 export function jackRing({ port, held, own, elsewhere }: RingedJack, fixed: Port | null, lead?: Lead): JackRing | null {
   if (own || (fixed && unpluggable(fixed, port)) || portRefusal(port, lead, held)) return null;
   return {
-    form: port.direction === 'out' ? 'out' : 'in',
+    form: port.direction === 'unknown' ? 'in' : port.direction,
     strength: !fixed || usualPair(fixed, port) ? 'strong' : 'faint',
     stacked: held > 0,
     elsewhere,
