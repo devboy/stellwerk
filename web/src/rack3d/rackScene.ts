@@ -7,6 +7,7 @@ import { createBreather, runAtOnce } from './backgroundWork.ts';
 import * as THREE from 'three';
 import { createCarriedModules } from './carriedModules.ts';
 import { planBeside } from './deskGear.ts';
+import { allBacks } from './desk/flap.ts';
 import { createSignalDesk } from './view/signalDesk.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
 import { gpuCaughtUp } from './gpuFence.ts';
@@ -216,7 +217,9 @@ export function createRackScene(
     /** The rack that was last at hand, to tell one that comes where there was none. */
     handWas = things.hand();
 
+  const backs = allBacks(overlay, signalDesk);
   const patching = createPatching({
+    backs,
     cables,
     held,
     counts,
@@ -243,10 +246,8 @@ export function createRackScene(
     props,
     refreshPointer: () => pointer.refresh(),
     changed,
-    placed: () => {
-      desk.refresh();
-      revealDesk();
-    },
+    refreshDesk: () => desk.refresh(),
+    placed: () => revealDesk(),
   });
   const look = createLook({
     rig,
@@ -308,6 +309,7 @@ export function createRackScene(
     // In focus it stands in the dark, where a click means stepping back.
     holder: ray => (views.closeUp() ? null : stand.pick(ray, Infinity)),
     overlay,
+    backs,
     surroundings,
     desk: () => (active && !costume.worn() ? (props().desk ?? null) : null),
     cableInHand: () => !!props().cableInHand,

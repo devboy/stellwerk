@@ -24,6 +24,8 @@ export type PositionParts = {
   refreshPointer(): void;
   /** Modules or cables are drawn elsewhere now. */
   changed(): void;
+  /** The pointer's targets on the rest of the desk stand where they are shown now, at home or in a view's places. */
+  refreshDesk(): void;
   /** Modules were put where they belong. */
   placed(): void;
 };
@@ -42,6 +44,7 @@ export function createModulePositions({
   props,
   refreshPointer,
   changed,
+  refreshDesk,
   placed,
 }: PositionParts) {
   const update = () => {
@@ -65,6 +68,7 @@ export function createModulePositions({
       [...model.panels.values()].filter(({ instanceId }) => !closeUp || closeUp.modules.has(instanceId)),
     );
     patching.hang(atHome);
+    refreshDesk();
     const { modulesInHand, drop } = props().rack ?? {};
     // Modules in hand stay where they are offered until the pointer really moves.
     if (!modulesInHand || drop?.aim.on === 'nowhere') refreshPointer();

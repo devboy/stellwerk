@@ -13,6 +13,7 @@ import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
 import { backReach } from '../desk/backReach.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
+import type { Backs } from '../desk/flap.ts';
 import { createPicker, type Picker, type PickPanel } from '../picker.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
 import { endpointOf } from '../../model/desk/wiring.ts';
@@ -35,6 +36,8 @@ export type DeskPointerParts = {
   /** The colour of the cables in the holder that the ray takes one of. */
   holder(ray: THREE.Ray): { distance: number } | null;
   overlay: DeskOverlay;
+  /** The backs that are folded out, whose jacks go before all that is behind them. */
+  backs: Backs;
   surroundings: Surroundings;
   desk(): DeskScene | null;
   cableInHand(): boolean;
@@ -93,6 +96,7 @@ export function createDeskPointer({
   cables,
   holder,
   overlay,
+  backs,
   surroundings,
   desk,
   cableInHand,
@@ -160,7 +164,7 @@ export function createDeskPointer({
   const hit = (ray: THREE.Ray): Met | null => {
     const shown = desk();
     if (!shown) return null;
-    const raised = overlay.pick(ray, jackReach());
+    const raised = backs.pick(ray, jackReach());
     if (raised) return raised;
     const holding = cableInHand(),
       rack = picker.pick(ray, jackReach(), holding ? 'jacks' : 'all'),

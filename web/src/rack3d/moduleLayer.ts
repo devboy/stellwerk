@@ -277,7 +277,7 @@ export function collectSiteAnchors(
   anchors: Map<string, CableAnchor>,
   instanceId: string,
   host: THREE.Object3D,
-  sites: ModuleObject['sites'],
+  sites: Readonly<ModuleObject['sites']>,
 ) {
   let known = seated.get(host);
   if (!known?.at.equals(host.matrixWorld)) {
