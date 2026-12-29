@@ -3418,6 +3418,9 @@
 		"745fcdc94b42f683",
 		"836cdf138e2bb021"
 	],
+	"noise-engineering/yester-versio": [
+		"634717edda5debb9"
+	],
 	"noise-engineering/zularic-repetitor": [
 		"5dee590b62686532",
 		"aa62b6971f136c84"
@@ -3893,6 +3896,9 @@
 	"rossum-electro-music/evolution": [
 		"6b11622d94d748ca"
 	],
+	"rossum-electro-music/locutus": [
+		"bb581746e22d4973"
+	],
 	"rossum-electro-music/morpheus": [
 		"4f84afab07e3d63b"
 	],
@@ -4282,6 +4288,9 @@
 	"tlm-audio/oc-t4-0-1u": [
 		"c95894ae7edfa665",
 		"eaeb70c661866a10"
+	],
+	"touellskouarn/ar-merc-het-brao": [
+		"d6bee13a294ede13"
 	],
 	"touellskouarn/strakal-orsel": [
 		"4c14731ce2cc38a4"

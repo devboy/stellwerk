@@ -1,0 +1,141 @@
+{
+  "id": "rossum-electro-music/locutus",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Locutus",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "MIDI interface for the Assimil8or sampler, joined to it by its own cable behind the panel: MIDI in, out and thru on 5-pin sockets for notes, CCs and preset changes, and CV to MIDI from the sampler's inputs. It does nothing on its own.",
+  "does": [
+    "connection"
+  ],
+  "accessory": true,
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.rossum-electro.com/products/locutus",
+    "label": "Maker page: powered entirely through the ribbon cable from the Assimil8or, draws nothing from the bus board."
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 15,
+      "yMm": 31.4,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "socket": "din-ring",
+      "color": "#141416",
+      "turnDeg": 270
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 15,
+      "yMm": 59.8,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "socket": "din-ring",
+      "color": "#141416",
+      "turnDeg": 270
+    },
+    {
+      "id": "midiThru",
+      "label": "MIDI THRU",
+      "xMm": 15,
+      "yMm": 87.7,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "socket": "din-ring",
+      "color": "#141416",
+      "turnDeg": 270
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 19.2,
+      "y": 22.7,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 4.9,
+      "y": 31.4,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 19.1,
+      "y": 40.2,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 19.2,
+      "y": 51.1,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 4.9,
+      "y": 59.8,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 19.1,
+      "y": 68.6,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 19.2,
+      "y": 79.0,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 4.9,
+      "y": 87.7,
+      "diameterMm": 2.6
+    },
+    {
+      "x": 19.1,
+      "y": 96.5,
+      "diameterMm": 2.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.rossum-electro.com/products/locutus",
+      "label": "Rossum product page: 6 HP, 28 mm deep, sockets, power, picture of the black panel from which places are measured"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0277/4548/4865/files/Locutus_QSG_Install_230902a.pdf",
+      "label": "Rossum installation guide: MIDI sockets and lights, power from the Assimil8or"
+    }
+  ],
+  "annotationStatus": "Places are measured from the maker's picture of the black panel; sizes are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

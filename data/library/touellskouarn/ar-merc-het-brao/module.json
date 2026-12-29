@@ -1,0 +1,323 @@
+{
+  "id": "touellskouarn/ar-merc-het-brao",
+  "manufacturer": "TouellSkouarn",
+  "model": "Ar Merc'het Brao",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "description": "Two channels of overdrive into a resonant 12 dB filter, low or high pass, for stereo or two mono signals, with shared cutoff and resonance knobs and cutoff CV inputs. Takes modular and guitar levels.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.touellskouarn.fr/images/TOUELLSKOUARN_img/documentation/armerchet_manual.pdf",
+    "label": "Maker's manual: +12v 20 mA, -12v 20 mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 8.02,
+      "yMm": 21.09,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 20.78,
+      "yMm": 21.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "stereoOut",
+      "label": "Stereo Output",
+      "xMm": 41.17,
+      "yMm": 21.09,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 60.64,
+      "yMm": 21.09,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 74.32,
+      "yMm": 21.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "cv1",
+      "label": "Cutoff CV 1",
+      "xMm": 15.79,
+      "yMm": 107.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "cv2",
+      "label": "Cutoff CV 2",
+      "xMm": 66.43,
+      "yMm": 107.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode1",
+      "label": "Filter Mode 1",
+      "xMm": 7.63,
+      "yMm": 33.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "HP"
+      ],
+      "default": "HP",
+      "diameterMm": 8,
+      "color": "#d5d7da",
+      "axis": "horizontal"
+    },
+    {
+      "id": "mode2",
+      "label": "Filter Mode 2",
+      "xMm": 74.06,
+      "yMm": 33.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "HP",
+        "LP"
+      ],
+      "default": "LP",
+      "diameterMm": 8,
+      "color": "#d5d7da",
+      "axis": "horizontal"
+    },
+    {
+      "id": "resonance1",
+      "label": "Resonance 1",
+      "xMm": 30.78,
+      "yMm": 38.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#76787e",
+      "bodyColor": "#76787e",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "resonance2",
+      "label": "Resonance 2",
+      "xMm": 52.62,
+      "yMm": 38.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#76787e",
+      "bodyColor": "#76787e",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "cutoff1",
+      "label": "Cutoff 1",
+      "xMm": 13.15,
+      "yMm": 46.63,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "cutoff2",
+      "label": "Cutoff 2",
+      "xMm": 72.09,
+      "yMm": 46.63,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "globalCutoff",
+      "label": "Global Cutoff",
+      "xMm": 22.89,
+      "yMm": 70.21,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "lobed",
+      "skirt": {
+        "color": "#141416",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "globalResonance",
+      "label": "Global Resonance",
+      "xMm": 57.62,
+      "yMm": 70.21,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "lobed",
+      "skirt": {
+        "color": "#141416",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "overdrive1",
+      "label": "Overdrive 1",
+      "xMm": 29.99,
+      "yMm": 93.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "overdrive2",
+      "label": "Overdrive 2",
+      "xMm": 54.99,
+      "yMm": 93.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV In Attenuation",
+      "xMm": 42.36,
+      "yMm": 111.34,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#76787e",
+      "bodyColor": "#76787e",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.63,
+      "y": 3.01
+    },
+    {
+      "x": 73.4,
+      "y": 3.01
+    },
+    {
+      "x": 7.63,
+      "y": 125.49
+    },
+    {
+      "x": 73.4,
+      "y": 125.49
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.touellskouarn.fr/en/eurorack/ar-merc-het-brao",
+      "label": "Maker's page: 16 HP, functions, power, and the front picture from which places are measured"
+    },
+    {
+      "url": "https://www.touellskouarn.fr/images/TOUELLSKOUARN_img/documentation/armerchet_manual.pdf",
+      "label": "Maker's manual: jacks, knobs, switches, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes are measured from the maker picture; which way each filter switch is on is read from the signs beside it."
+}
