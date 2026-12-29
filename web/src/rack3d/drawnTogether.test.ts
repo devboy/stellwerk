@@ -13,8 +13,13 @@ function rackOf(count: number) {
     }),
     scene = new THREE.Scene(),
     rack = new THREE.Group(),
+    camera = new THREE.PerspectiveCamera(),
     shapes = [new THREE.BoxGeometry(2, 2, 2), new THREE.BoxGeometry(1, 1, 1)];
   scene.add(rack, together.object);
+  // Looked at from the side and above: where a mesh is drawn must not depend on where from.
+  camera.position.set(400, 300, 900);
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
   const panels = Array.from({ length: count }, (_, index) => {
     const panel = new THREE.Mesh(shapes[index % 2], material);
     panel.position.x = index * 10;
@@ -28,7 +33,7 @@ function rackOf(count: number) {
     (drawn!.onBeforeRender as (...args: unknown[]) => void)(
       { coordinateSystem: THREE.WebGLCoordinateSystem },
       scene,
-      new THREE.PerspectiveCamera(),
+      camera,
       drawn!.geometry,
       material,
     );

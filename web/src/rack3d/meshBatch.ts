@@ -7,8 +7,11 @@ export type MeshBatch = {
   dispose(): void;
 };
 export type MeshInBatch = {
-  /** Takes over where the mesh is now, and its shape if that has changed. Returns whether either had. */
-  follow(): boolean;
+  /**
+   * Takes over where the mesh is now, and its shape if that has changed. Returns whether either had. `view` places it
+   * as seen through that instead of in the world, for a batch that stands where the viewer is.
+   */
+  follow(view?: THREE.Matrix4): boolean;
   show(shown: boolean): void;
   remove(): void;
 };
@@ -141,12 +144,14 @@ export function createMeshBatch(
     batch.setVisibleAt(member.id, member.shown);
     member.matrix.fill(NaN);
   };
-  const follow = ({ source, id, matrix }: Member) => {
-    const { elements } = source.matrixWorld,
+  const seen = new THREE.Matrix4();
+  const follow = ({ source, id, matrix }: Member, view?: THREE.Matrix4) => {
+    const at = view ? seen.multiplyMatrices(view, source.matrixWorld) : source.matrixWorld,
+      { elements } = at,
       moved = elements.some((value, index) => Math.fround(value) !== matrix[index]);
     if (moved) {
       matrix.set(elements);
-      batch.setMatrixAt(id, source.matrixWorld);
+      batch.setMatrixAt(id, at);
     }
     const points = pointsOf(source.geometry),
       shape = shapes.get(source.geometry)!,
@@ -175,7 +180,7 @@ export function createMeshBatch(
       enter(member);
       members.add(member);
       return {
-        follow: () => follow(member),
+        follow: view => follow(member, view),
         show(shown) {
           if (shown === member.shown) return;
           member.shown = shown;

@@ -7,7 +7,7 @@ import { createMeshBatch, type Size } from './meshBatch.ts';
  * it is shown. The meshes stay where they are for their shadows and whoever asks for them, unseen by the camera.
  */
 export type DrawnTogether = {
-  /** Belongs anywhere in the scene of the meshes; it stays at the origin of the world. */
+  /** Belongs anywhere in the scene of the meshes; where it stands is its own affair. */
   object: THREE.Object3D;
   /** Returns what takes the mesh out again. Its shape must stay as it is. */
   add(mesh: THREE.Mesh): () => void;
@@ -30,11 +30,16 @@ export function createDrawnTogether(
   { renderOrder, receiveShadow, room }: DrawnAs,
 ): DrawnTogether {
   const members = new Map<THREE.Mesh, ReturnType<typeof batch.add>>();
-  const follow = (scene: THREE.Object3D) => {
+  /**
+   * Takes over what each mesh is now. The batch stands where the camera is and each mesh is placed as seen from there,
+   * so that the graphics card works out its corners from the same numbers as for a mesh drawn alone, to the pixel.
+   */
+  const follow = (drawn: THREE.Object3D, scene: THREE.Object3D, camera: THREE.Camera) => {
+    drawn.matrixWorld.copy(camera.matrixWorld);
     for (const [mesh, member] of members) {
       const shown = isShownIn(mesh, scene);
       member.show(shown);
-      if (shown) member.follow();
+      if (shown) member.follow(camera.matrixWorldInverse);
     }
   };
   const batch = createMeshBatch(material, {
@@ -46,12 +51,11 @@ export function createDrawnTogether(
       const prepare = drawn.onBeforeRender;
       // The last moment before it is drawn, whoever draws it: everything is where it belongs by then.
       drawn.onBeforeRender = (...args) => {
-        follow(args[1]);
+        follow(drawn, args[1], args[2]);
         prepare.apply(drawn, args);
       };
     },
   });
-  batch.object.matrixWorldAutoUpdate = false;
 
   return {
     object: batch.object,

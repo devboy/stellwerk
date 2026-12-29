@@ -9,7 +9,7 @@ import type { SurfaceLibrary } from './surfaces.ts';
  * the module is, seen while the module is and lit like it. Its own mesh stays in the module for the shadows.
  */
 export type ModuleBlanks = {
-  /** Belongs anywhere in the scene of the modules; it stays at the origin of the world. */
+  /** Belongs anywhere in the scene of the modules; where it stands is its own affair. */
   object: THREE.Object3D;
   add(blank: THREE.Mesh): ModuleBlank;
   dispose(): void;
