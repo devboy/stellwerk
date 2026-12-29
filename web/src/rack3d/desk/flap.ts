@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Gear } from '../../generated/contracts.ts';
-import type { DeskCableView, ThingView, Values } from '../../views/desk.ts';
+import type { DeskCableView, DeskTarget, ThingView, Values } from '../../views/desk.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { LitPlace } from '../attention.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
@@ -22,6 +22,46 @@ const PLATE_MM = 1.6,
   PLUG_REACH_MM = 17;
 
 type Plugged = { cables: readonly DeskCableView[]; skipped: string | null };
+
+/** The backs that are folded out just now, whoever folded them, as far as a cable is concerned. */
+export type Backs = {
+  /** The jack or plug of such a back that the pointer is on. `ray` is in the world, `reach` its slop per millimetre. */
+  pick(ray: THREE.Ray, reach: number): { distance: number; target: DeskTarget } | null;
+  /** Their fronts. */
+  panels(): PickPanel[];
+  /** Where their jacks are now. They hold for their devices' resting ones. */
+  collectAnchors(anchors: Map<string, CableAnchor>): void;
+};
+
+/** The backs of several as one. */
+export const allBacks = (...sources: readonly Backs[]): Backs => ({
+  pick: (ray, reach) =>
+    sources.flatMap(source => source.pick(ray, reach) ?? []).sort((a, b) => a.distance - b.distance)[0] ?? null,
+  panels: () => sources.flatMap(source => source.panels()),
+  collectAnchors(anchors) {
+    for (const source of sources) source.collectAnchors(anchors);
+  },
+});
+
+/** The nearest jack or plug of these backs on the ray. One counts once it has come up as far as `from`. */
+export function pickBack(
+  flaps: Iterable<readonly [string, Flap]>,
+  ray: THREE.Ray,
+  reach: number,
+  from: number,
+): ReturnType<Backs['pick']> {
+  let best: ReturnType<Backs['pick']> = null;
+  for (const [thing, flap] of flaps) {
+    const found = flap.pick(ray, reach, from);
+    if (!found || (best && best.distance <= found.distance)) continue;
+    const { plug, port } = found.jack;
+    best = {
+      distance: found.distance,
+      target: plug ? { on: 'plug', cable: plug.cable, side: plug.side } : { on: 'jack', thing, id: port.id },
+    };
+  }
+  return best;
+}
 
 /**
  * The back of one device, folded up behind it so that it can be patched from the front: every jack stands straight above
@@ -131,9 +171,12 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
       pose();
       return true;
     },
-    /** The jack or plug the pointer is on. `ray` is in the world, `reach` its slop per millimetre of distance. */
-    pick(ray: THREE.Ray, reach: number) {
-      if (fold.value < 0.5) return null;
+    /**
+     * The jack or plug the pointer is on, once the back has come up as far as `from`. `ray` is in the world, `reach` its
+     * slop per millimetre of distance.
+     */
+    pick(ray: THREE.Ray, reach: number, from: number) {
+      if (fold.value < from) return null;
       local.copy(ray).applyMatrix4(into.copy(hinge.matrixWorld).invert());
       if (!local.intersectPlane(front, hit)) return null;
       const { x, y } = hit,
@@ -149,3 +192,5 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
     },
   };
 }
+
+export type Flap = ReturnType<typeof createFlap>;

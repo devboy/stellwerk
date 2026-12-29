@@ -7,9 +7,9 @@ import * as THREE from 'three';
 import type { Point, Rect } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { LitPlace } from '../attention.ts';
-import type { DeskState, DeskTarget } from '../../views/desk.ts';
+import type { DeskState } from '../../views/desk.ts';
 import type { CableAnchor } from '../cableRoute.ts';
-import { createFlap } from './flap.ts';
+import { createFlap, pickBack, type Flap } from './flap.ts';
 import { createFootprint } from './footprint.ts';
 import { createGrid } from './grid.ts';
 import type { DeskLibraries } from './libraries.ts';
@@ -18,6 +18,8 @@ import { createLift } from './lift.ts';
 
 /** Over the desk around the devices their light runs out without an edge. */
 const DEVICE_SOFT_MM = 120;
+/** A back takes the pointer once it has come up this far. */
+const HALF_UP = 0.5;
 
 /** What holds all devices of the desk, in its millimetres. */
 function gearBounds({ things }: DeskState): THREE.Box3 | null {
@@ -45,7 +47,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     grid = createGrid(),
     footprint = createFootprint(),
     lift = createLift(),
-    flaps = new Map<string, ReturnType<typeof createFlap>>();
+    flaps = new Map<string, Flap>();
   object.name = 'desk-overlay';
   object.add(onDesk, plus.object);
   onDesk.add(grid.object, footprint.object);
@@ -160,19 +162,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       return draw;
     },
     /** The jack or plug of a folded-up back that the pointer is on. `ray` is in the world. */
-    pick(ray: THREE.Ray, reach: number): { distance: number; target: DeskTarget } | null {
-      let best: { distance: number; target: DeskTarget } | null = null;
-      for (const [thing, flap] of flaps) {
-        const found = flap.pick(ray, reach);
-        if (!found || (best && best.distance <= found.distance)) continue;
-        const { plug, port } = found.jack;
-        best = {
-          distance: found.distance,
-          target: plug ? { on: 'plug', cable: plug.cable, side: plug.side } : { on: 'jack', thing, id: port.id },
-        };
-      }
-      return best;
-    },
+    pick: (ray: THREE.Ray, reach: number) => pickBack(flaps, ray, reach, HALF_UP),
     dispose() {
       for (const id of [...flaps.keys()]) drop(id);
       grid.dispose();

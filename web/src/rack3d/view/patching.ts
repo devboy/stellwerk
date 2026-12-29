@@ -9,6 +9,7 @@ import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
 import { cableIdentity, deskConnections, endpointOf, LOOSE } from '../../model/desk/wiring.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
+import type { Backs } from '../desk/flap.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 import { plugTail } from '../cableBody.ts';
@@ -41,7 +42,8 @@ export type PatchingParts = {
   model: AtHand;
   things: DeskThings;
   speakers: SpeakerJacks;
-  /** Of the desk, whose folded-up backs take their jacks with them. */
+  /** The backs that are folded out, which take their jacks with them. */
+  backs: Backs;
   overlay: DeskOverlay;
   surroundings: Surroundings;
   props(): Scene3DProps;
@@ -83,6 +85,7 @@ export function createPatching({
   model,
   things,
   speakers,
+  backs,
   overlay,
   surroundings,
   props,
@@ -132,7 +135,7 @@ export function createPatching({
       for (const [key, anchor] of own) anchors.set(scoped(id!, key), anchor);
     }
     speakers.collectAnchors(anchors);
-    overlay.collectAnchors(anchors);
+    backs.collectAnchors(anchors);
     const beside = new Map<string, number>();
     for (const cable of desk.cables)
       for (const side of ['from', 'to'] as const) {
@@ -161,7 +164,7 @@ export function createPatching({
           ),
         ),
       ...speakers.panels(),
-      ...overlay.panels(),
+      ...backs.panels(),
     ];
   };
   const jacks = () => (listed ??= sceneJacks(jackPanels(), anchors));

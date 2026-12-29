@@ -11,7 +11,7 @@ import { deskPatch } from '../../model/desk/wiring.ts';
 import type { Values } from '../../views/desk.ts';
 import { patchOf, type SceneProps } from '../../views/scene.ts';
 import type { Patched } from '../../model/patched.ts';
-import { createFlap } from '../desk/flap.ts';
+import { createFlap, pickBack, type Backs, type Flap } from '../desk/flap.ts';
 import type { DeskLibraries } from '../desk/libraries.ts';
 import { standOf } from '../gear/body.ts';
 import { describePanelHardware } from '../hardwareParts.ts';
@@ -20,10 +20,14 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { GearUnit } from './gearUnit.ts';
 import { rackParts, standAt, type MovablePart } from './movable.ts';
-import { SPEAKER_PLATE } from './speakerJacks.ts';
+import { describeSpeakerJack, SPEAKER_PLATE } from './speakerJacks.ts';
+import { collectSiteAnchors } from '../moduleLayer.ts';
+import type { PickPanel } from '../picker.ts';
 
 /** A device wider than this would crush the modules around it, so it stands that much smaller among them. */
 const WIDEST_MM = 260;
+/** As close to a jack of a speaker as the pointer has to be, at least. */
+const SPEAKER_REACH_MM = 8;
 /** How far a plug on a raised back or a speaker sits above it. */
 const SEAT_MM = 4;
 
@@ -52,9 +56,15 @@ export function createSignalDesk({
   layout,
   stands,
   props,
-}: SignalDeskParts): SignalDesk {
-  let speakers: ReturnType<typeof buildSpeakerPair> | null = null;
-  const flaps = new Map<GearUnit, ReturnType<typeof createFlap>>();
+  // As `Backs` it has those of the devices it has folded out flat, so that their jacks take a cable as any do.
+}: SignalDeskParts): SignalDesk & Backs {
+  let speakers: ReturnType<typeof buildSpeakerPair> | null = null,
+    /** Where the jacks of that pair are, for a cable as for any other. */ speakerPanels: PickPanel[] = [];
+  /** Those of the pair while it stands among the rest. */
+  const shownSpeakerPanels = () => (speakers?.object.visible ? speakerPanels : []);
+  const flaps = new Map<GearUnit, Flap>();
+  /** By the thing each is the back of. */
+  const backs = () => [...flaps.values()].map(flap => [flap.panel.instanceId, flap] as const);
 
   const takeDown = (unit: GearUnit) => {
     const flap = flaps.get(unit);
@@ -112,7 +122,20 @@ export function createSignalDesk({
 
   /** Stands between the real ones until the signal flow calls them together. */
   const pair = (): MovablePart => {
-    speakers ??= buildSpeakerPair(SPEAKER_PLATE);
+    if (!speakers) {
+      speakers = buildSpeakerPair(SPEAKER_PLATE);
+      const { object, jacks } = speakers;
+      speakerPanels = SPEAKER_JACKS.map((port, index) => {
+        const { sites, outlines } = describeSpeakerJack(port),
+          plate = new THREE.Group();
+        // A plate has its origin in its top left corner; the jack is in the middle of it.
+        plate.position
+          .copy(jacks[index]!)
+          .add(new THREE.Vector3(-SPEAKER_PLATE.width / 2, SPEAKER_PLATE.height / 2, 0));
+        object.add(plate);
+        return { instanceId: SPEAKERS, object: plate, ...SPEAKER_PLATE, sites, outlines, movable: false };
+      });
+    }
     const { object, width, height, front, jacks } = speakers,
       places = layout().speakers,
       middle = (of: (at: (typeof places)[number]) => number) =>
@@ -179,6 +202,25 @@ export function createSignalDesk({
         caseBounds = new THREE.Box3();
       for (const { unit } of things.standing()) caseBounds.union(unit.footprint().case.clone().applyMatrix4(toRack));
       return { project: deskPatch(project, desk), caseBounds };
+    },
+    pick(ray, reach) {
+      const { cableInHand, cables = [] } = props().desk ?? {};
+      for (const flap of flaps.values()) flap.mark({ cables, skipped: cableInHand?.cable ?? null });
+      const speaker = shownSpeakerPanels().flatMap(({ object, sites }) => {
+        const at = object.localToWorld(new THREE.Vector3(SPEAKER_PLATE.width / 2, -SPEAKER_PLATE.height / 2, 0)),
+          distance = ray.origin.distanceTo(at),
+          port = sites.find(site => site.kind === 'port')!;
+        return ray.distanceToPoint(at) <= Math.max(SPEAKER_REACH_MM, reach * distance)
+          ? [{ distance, target: { on: 'jack' as const, thing: SPEAKERS, id: port.id } }]
+          : [];
+      });
+      const back = pickBack(backs(), ray, reach, 0);
+      return speaker[0] && !(back && back.distance <= speaker[0].distance) ? speaker[0] : back;
+    },
+    panels: () => [...[...flaps.values()].map(flap => flap.panel), ...shownSpeakerPanels()],
+    collectAnchors(anchors) {
+      for (const flap of flaps.values()) flap.collectAnchors(anchors);
+      for (const { object, sites } of shownSpeakerPanels()) collectSiteAnchors(anchors, SPEAKERS, object, sites);
     },
     dispose() {
       for (const unit of [...flaps.keys()]) takeDown(unit);

@@ -16,6 +16,27 @@ export const SPEAKER_PLATE = { width: 30, height: 26, x: -SPEAKER.width / 2 + 34
 
 const UP = new THREE.Vector3(0, 1, 0);
 
+/** The hardware of the jack of one speaker, on a plate of its own. */
+export function describeSpeakerJack(port: (typeof SPEAKER_JACKS)[number]) {
+  const placed = { ...port, xMm: SPEAKER_PLATE.width / 2, yMm: SPEAKER_PLATE.height / 2 };
+  const definition: Definition = {
+    id: `speaker.${port.id}`,
+    manufacturer: '',
+    model: 'Speaker',
+    variant: '',
+    hp: SPEAKER_PLATE.width / HP_MM,
+    panelHeightMm: SPEAKER_PLATE.height,
+    ports: [placed],
+    controls: [],
+    screens: [],
+    screwHeads: [],
+    sockets: [],
+    screws: [],
+    sources: [],
+  };
+  return describePanelHardware(definition, { values: {} });
+}
+
 /** The jacks by which the speakers on the desk can be patched, one on each. */
 export type SpeakerJacks = {
   object: THREE.Group;
@@ -39,23 +60,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
   object.add(batches.object);
 
   const jacks = SPEAKER_JACKS.map(port => {
-    const placed = { ...port, xMm: SPEAKER_PLATE.width / 2, yMm: SPEAKER_PLATE.height / 2 };
-    const definition: Definition = {
-      id: `speaker.${port.id}`,
-      manufacturer: '',
-      model: 'Speaker',
-      variant: '',
-      hp: SPEAKER_PLATE.width / HP_MM,
-      panelHeightMm: SPEAKER_PLATE.height,
-      ports: [placed],
-      controls: [],
-      screens: [],
-      screwHeads: [],
-      sockets: [],
-      screws: [],
-      sources: [],
-    };
-    const { parts, sites, outlines } = describePanelHardware(definition, { values: {} });
+    const { parts, sites, outlines } = describeSpeakerJack(port);
     const group = new THREE.Group(),
       face = new THREE.Mesh(plate, paint);
     face.position.set(SPEAKER_PLATE.width / 2, -SPEAKER_PLATE.height / 2, -1);
