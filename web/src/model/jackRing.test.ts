@@ -22,6 +22,13 @@ test('every jack its plug goes into is ringed, the ones that complete the cable 
   assert.equal(at('both', port('out'))?.strength, 'strong');
 });
 
+test('a ring tells a jack that goes both ways from an input, and takes one of no known direction for an input', () => {
+  assert.deepEqual(
+    (['in', 'out', 'both', 'unknown'] as const).map(direction => at(direction, null)?.form),
+    ['in', 'out', 'both', 'in'],
+  );
+});
+
 test('with no fixed end, or one on a passive mult, any direction completes it', () => {
   for (const fixed of [null, port('both')])
     for (const direction of ['in', 'out', 'both'] as const) assert.equal(at(direction, fixed)?.strength, 'strong');

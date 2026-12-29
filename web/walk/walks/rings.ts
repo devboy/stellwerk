@@ -50,7 +50,7 @@ async function ringsFor(visitor: Visitor, jack?: Jack) {
   return rings;
 }
 
-/** Whole around inputs, broken around outputs, for every jack the library knows. */
+/** Whole around all but outputs, broken around those, for every jack the library knows. */
 async function forms({ check, visit }: Walker) {
   const visitor = await visit({ prepare, device: { deviceScaleFactor: 2 } }),
     { hand, page, stepBack } = visitor,

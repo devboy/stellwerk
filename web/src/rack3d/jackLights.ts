@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { JackRing } from '../model/jackRing.ts';
+import { INNER_RING, type JackRing } from '../model/jackRing.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
 import { ringRadiusMm } from './hardwareParts.ts';
@@ -38,10 +38,13 @@ void main() {
 }`;
 const table = ringBreaksTable();
 
+/** How the shader is told the form of a ring. */
+const FORM_CODES: Readonly<Record<JackRing['form'], number>> = { in: 0, out: 1, both: -1 };
+
 /**
- * `ringKind` is: an output, completes the cable, has a plug in it, stands in a rack that is not worked on. An input is
+ * `ringKind` is: the form, completes the cable, has a plug in it, stands in a rack that is not worked on. An input is
  * ringed by a whole line, an output by the same line in pieces, which lie fixed on the jack and do not turn with the
- * picture.
+ * picture, and a jack that goes both ways by a second whole line inside the first.
  */
 const fragmentShader = /* glsl */ `
 varying vec2 at;
@@ -53,6 +56,7 @@ float stroke( float away, float width, float soft ) { return 1.0 - smoothstep( w
 void main() {
   float out_ = ringKind.x, strong = ringKind.y, stacked = ringKind.z, elsewhere = ringKind.w;
   float width = max( 0.2, perPixel * 0.34 ), away = abs( length( at ) - radius );
+  if ( out_ < -0.5 ) away = min( away, abs( length( at ) - radius * ${INNER_RING} ) );
   float pieces = 1.0;
   if ( out_ > 0.5 ) {
     // How far the gaps are open goes by the ring's size on screen, see ringBreaks.
@@ -148,7 +152,7 @@ export function createJackLights(): JackLights {
           new THREE.InstancedBufferAttribute(
             new Float32Array(
               jacks.flatMap(({ ring }) => [
-                +(ring.form === 'out'),
+                FORM_CODES[ring.form],
                 +(ring.strength === 'strong'),
                 +ring.stacked,
                 +ring.elsewhere,
