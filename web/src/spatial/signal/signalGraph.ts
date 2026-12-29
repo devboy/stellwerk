@@ -3,6 +3,7 @@ import type { Patched } from '../../model/patched.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isMidi } from '../../model/cableWords.ts';
 import { isPin } from '../../model/leads.ts';
+import { isWholeThing } from '../../model/desk/wiring.ts';
 import { KINDS, type SignalKind } from './signalKinds.ts';
 
 /** One cable, read in the direction its signal takes. */
@@ -15,6 +16,8 @@ export type Stream = {
   /** False where neither jack says which way the signal goes; the order of the cable decides then. */
   certain: boolean;
   kind: SignalKind;
+  /** Both its ends are on one device. */
+  withinDevice: boolean;
 };
 
 /** Which module feeds which. */
@@ -70,9 +73,11 @@ export function readSignals(project: Patched): SignalGraph {
       to = portAt(cable.to);
     if (!from || !to) return [];
     const reversed = leaning(from) < leaning(to);
+    const at = definitionOf(cable.from.instanceId);
     return [
       {
         cableId: cable.id,
+        withinDevice: cable.from.instanceId === cable.to.instanceId && !!at && isWholeThing(at),
         source: reversed ? cable.to : cable.from,
         destination: reversed ? cable.from : cable.to,
         reversed,

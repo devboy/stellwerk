@@ -26,7 +26,7 @@ export const STUDIO_KINDS = Object.keys(STUDIO_NAMES) as StudioDecor[];
 export const HOLDER = 'holder';
 const HOLDER_NAME = 'Cable holder';
 /** How far it hangs out from the side of its rack. */
-const HUNG_MM = 130;
+export const HUNG_MM = 130;
 /** The room of its stand. */
 const STAND = { width: 110, depth: 50, crown: 60 };
 

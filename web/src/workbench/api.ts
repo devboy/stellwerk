@@ -14,7 +14,7 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Definition, Desk, DeskOp, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
+import type { Definition, Desk, DeskEnd, DeskOp, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
@@ -201,6 +201,9 @@ export type RackInView = {
   modulesLocked: boolean;
 };
 
+/** A jack or pin a new cable can start in: of the rack at hand, or of anything on the desk. */
+export type CableStart = { rack: Endpoint } | { desk: DeskEnd };
+
 export interface Workbench {
   /** Null without a rack in view. */
   rack: RackInView | null;
@@ -284,6 +287,11 @@ export interface Workbench {
   turning: Turning;
   /** Takes a cable from the holder, or starts one in a jack. */
   takeCable(from?: Endpoint): void;
+  /**
+   * A new cable from the jack or pin under the pointer, in the rack or on the desk; else from the chosen one; else a
+   * loose one.
+   */
+  takeCableHere(chosen?: CableStart): void;
   pullPlug(cableId: string, side: CableSide): void;
   takeModules(ids: readonly string[], leader: string, grip?: Point | null): void;
   /** Takes modules into the hand and asks for the exact place to put them. */

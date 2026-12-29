@@ -5,7 +5,7 @@ import { createStreamCoat } from './streamCoat.ts';
 test('a cable that others matter more than turns faint but stays, and is solid again outside the signal world', () => {
   const coat = createStreamCoat({ color: '#83bbff', kind: 'audio', reversed: false, certain: true });
   const solidity = (strength: number, level: number) => {
-    coat.show(strength, level, 0, 100);
+    coat.show(strength, level, 0, 100, 800);
     return coat.jacket.opacity;
   };
   assert.equal(solidity(1, 0.8), 1);

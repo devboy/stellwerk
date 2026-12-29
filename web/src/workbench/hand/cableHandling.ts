@@ -68,10 +68,12 @@ export function cableHandling({ project, now, hold, ready, send, notify, miss, o
     onPlugged(made.value as string);
   };
   return {
+    /** False if nothing may be taken now, which has been said. */
     takeCable(like: CableToBe, from?: Endpoint) {
-      if (!ready()) return;
+      if (!ready()) return false;
       if (from) begin(like, from);
       else holdCable(takeLooseCable(like));
+      return true;
     },
     /** Settles the kind of the loose cable in hand, whose first end went somewhere the rack's own hand does not see. */
     settleLead(lead: Lead) {

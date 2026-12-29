@@ -93,6 +93,15 @@ const THICK = 1.45;
 const PLUG_INSERTION = 1.2;
 const axisY = new THREE.Vector3(0, 1, 0);
 
+/** How thick the cable is that runs between these two ends. */
+export function jacketRadius(ends: readonly Pick<CableAnchor, 'socket'>[]): number {
+  const kinds = ends.map(end => plugKind(end.socket));
+  return (
+    JACKET_RADIUS *
+    (kinds.some(kind => kind?.startsWith('hdmi')) ? THICK : kinds.every(kind => kind === 'clip') ? THIN : 1)
+  );
+}
+
 const unit = (direction: THREE.Vector3) =>
   direction.lengthSq() > 1e-12 ? direction.clone().normalize() : axisY.clone();
 
@@ -463,10 +472,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       });
       seat();
       version += 1;
-      const kinds = ends.map(end => plugKind(end.socket));
-      radius =
-        JACKET_RADIUS *
-        (kinds.some(kind => kind?.startsWith('hdmi')) ? THICK : kinds.every(kind => kind === 'clip') ? THIN : 1);
+      radius = jacketRadius(ends);
       drawJacket(points);
     },
     style(color) {

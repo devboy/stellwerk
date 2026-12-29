@@ -42,8 +42,8 @@ export type DeskPointerParts = {
   pointerHeld(): boolean;
   /** Moves the cable in hand to where the ray points, onto a jack if given. */
   aimHand(ray: THREE.Ray, jack: Endpoint | null): void;
-  /** The pointer left the rack for the desk, where it is on this jack or on none. */
-  leftRack(hover: HoverTarget | null): void;
+  /** The pointer left the rack for this on the desk; `hover` is the jack there, if it is on one. */
+  leftRack(target: DeskTarget, hover: HoverTarget | null): void;
   /** The camera is taken by hand. */
   cameraTaken(): void;
 };
@@ -201,7 +201,7 @@ export function createDeskPointer({
     if (thing !== named) desk()?.onPointThing((named = thing));
     if (!target && !pointing) return;
     pointing = !!target;
-    if (target) leftRack(hoverOf(target));
+    if (target) leftRack(target, hoverOf(target));
   };
   let back: BackHold = NO_BACK,
     held = false,
@@ -351,7 +351,12 @@ export function createDeskPointer({
           if (event.buttons) return false;
           if (pointerHeld()) {
             point(null);
-            return false;
+            const under = hit(rayAt(at))?.target;
+            if (!under) return false;
+            // Nothing lights up under an open menu, but a key still means what the pointer is on.
+            leftRack(under, null);
+            canvas.style.cursor = 'default';
+            return true;
           }
           const ray = rayAt(at),
             found = hit(ray);

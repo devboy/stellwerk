@@ -29,7 +29,7 @@ export type WorkbenchReport = {
   ): { x: number; y: number } | null;
   /** In 3D: every jack in client pixels and in the scene, and the ends of every drawn cable. */
   jacks(): { key: string; at: { x: number; y: number } | null; world: readonly number[] }[];
-  lines(): { id: string | null; ends: readonly (readonly number[])[] }[];
+  lines(): { id: string | null; ends: readonly (readonly number[])[]; middle: readonly number[] }[];
   /** In 3D: how many times a cable has been worked out so far. */
   hung(): number;
 };
