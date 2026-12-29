@@ -135,6 +135,8 @@ scenario(
     await app.seeIn3D();
     await app.seeAllLoaded();
     await app.changeTo2D();
+    // The flat view takes no input until the fold to it has ended, which a slow runner draws for long.
+    await page.locator('.rack3d-layer__below:not([inert])').waitFor();
     await app.putOnDesk('PULSAR-23');
     await page.keyboard.press('0');
     const pin = (name: string) =>
@@ -146,7 +148,6 @@ scenario(
     for (const other of ['BD TRIG', 'SD TRIG']) {
       await clip.click();
       await page.getByText('Click a pin').waitFor();
-      // By the keys: with the scene being drawn behind the flat view, a press of the pointer can last too long to be a click.
       await pin('CLOCK 16').press('Enter');
       await page.getByText('Click the other pin').waitFor();
       await pin(other).press('Enter');
@@ -155,13 +156,27 @@ scenario(
       await menu.waitFor({ state: 'hidden' });
     }
 
-    /** Where the middle of each cable is, once the flow has arrived. Its light never stops, so the picture never rests. */
+    /** Waits for so many pictures to be drawn. */
+    const pictures = (count: number) =>
+      page.evaluate(
+        count =>
+          new Promise<void>(done => {
+            const next = (left: number) => (left ? requestAnimationFrame(() => next(left - 1)) : done());
+            next(count);
+          }),
+        count,
+      );
+    /**
+     * Where the middle of each cable is, once the flow has arrived. Its light never stops, so the picture never rests; and
+     * no picture moves it on by more than a twentieth of a second, so arriving is a matter of pictures, not of time.
+     */
     const flow = async () => {
       await page.keyboard.press('x');
       await page.locator('.signal-layer').waitFor();
+      await pictures(30);
       let before = '';
       return hand.until(async () => {
-        await page.waitForTimeout(1000);
+        await pictures(10);
         const middles = (await hand.report()).lines.map(({ middle }) => middle),
           now = JSON.stringify(middles),
           still = middles.length === 2 && now === before;
